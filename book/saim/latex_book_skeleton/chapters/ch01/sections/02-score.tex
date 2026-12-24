@@ -1,0 +1,83 @@
+\clearpage
+\section{How likely is a complete answer?}
+\label{sec:score}
+
+The first word is \tok{Air} with probability $17/64$. Does the model
+therefore give the plain explanation about a quarter of the time?
+It still has to predict four more words, in order, and stop.
+
+Let $y=(y_1,\ldots,y_L)$ list the visible words of a response. Write
+$y_0=\langle\mathrm{start}\rangle$ and $y_{L+1}=\langle\mathrm{end}\rangle$.
+For a general causal model with prompt $x$, the chain rule gives
+\begin{equation}
+ \pi_\theta(y,\mathrm{end}\mid x)
+ =\prod_{t=1}^{L+1}p_\theta(y_t\mid x,y_{<t}).
+ \label{eq:chain}
+\end{equation}
+A transformer may use the entire prefix in each factor. Our model keeps
+$a$ and $y_{t-1}$. We will abbreviate the probability of the terminated
+sequence as $\pi_\theta(y\mid a)$ and call its natural logarithm $S_a(y)$.
+Taking logarithms gives
+\begin{equation}
+ S_a(y)=\sum_{t=1}^{L+1}\log p_\theta(y_t\mid y_{t-1},a).
+ \label{eq:score}
+\end{equation}
+Each term has an observable meaning. Imagine covering up the answer
+after \tok{Air spreads}. Ask the model for the probability of \tok{blue}.
+Now reveal \tok{blue}, regardless of which word the model would have
+chosen. Ask for the probability of \tok{light}. Supplying the recorded
+prefix at each step is called \emph{teacher forcing}.
+
+\input{shared/figures/shift}
+
+\begin{workedbox}
+There are three transitions from the start and just one from each of the
+five words on the plain path. The first factor is $17/64$. Each subsequent
+factor, including the last, is $17/32$. Hence
+\[
+  \pi_0(P\mid c)=\frac{17}{64}\left(\frac{17}{32}\right)^5
+      \simeq 0.011240.
+\]
+The probability of the full answer is about $1.12\%$. A model that
+decodes greedily can produce the same answer every time even when
+random sampling would rarely produce it.
+\end{workedbox}
+
+\clearpage
+\subsection*{Reading a likelihood one transition at a time}
+
+The second program makes the chain rule visible. The iterator
+\texttt{transitions} pairs each word with its predecessor. The first
+column of the trace is the context used to predict the second column.
+The last two columns record $p$ and $\log p$.
+
+\sourcepart{02_score}{6}{13}{Teacher-forced scoring in \texttt{step\_02\_score.py}.}{score}
+\transcript{02_score}
+
+The product in \eqref{eq:chain} shrinks rapidly with length. Its logarithm
+is a sum that remains convenient to differentiate and represent in floating
+point. We measure it in \emph{nats}, since the logarithm has base $e$.
+Negating the total gives a loss of $4.488283$ nats for one response.
+Dividing this by six gives $0.748047$ nats per predicted token.
+
+\subsection*{Which event did we measure?}
+
+Delete the end marker from the calculation. The first five factors
+now give the probability that the response \emph{starts} with these words.
+A longer continuation such as \tok{Air spreads blue light around Ice}
+is included in this event. The probability of the prefix is approximately
+$0.021158$, almost twice the exact answer probability. The difference
+is the mass of all longer continuations of this prefix.
+
+The mean score answers yet another question. Its exponential is the
+geometric mean of the correct next-token probabilities. This quantity
+is useful for comparing typical prediction difficulty. Exponentiating
+the mean does not recover the probability of the sentence.
+
+\begin{keyidea}
+The two sky sentences have identical scores under the starting model.
+Each contains five different words followed by a stop, with precisely
+the same count pattern. That equality is a test of our implementation.
+A discrepancy here would invalidate any subsequent claim about the
+effect of supervision.
+\end{keyidea}

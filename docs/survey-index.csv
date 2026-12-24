@@ -1,0 +1,937 @@
+source,line,unit,kind,identifier,targets
+sections/00_abstract.tex,1,abstract,abstract,Abstract,front
+sections/01_introduction.tex,1,1,section,Introduction,front 01 08 10 11
+sections/01_introduction.tex,2,1,label,sec:introduction,front 01 08 10 11
+sections/01_introduction.tex,4,1,citep,ouyang2022training,front 01 08 10 11
+sections/01_introduction.tex,4,1,citep,deepseek2025r1,front 01 08 10 11
+sections/01_introduction.tex,8,1,citet,ziegler2019fine,front 01 08 10 11
+sections/01_introduction.tex,8,1,citep,ouyang2022training,front 01 08 10 11
+sections/01_introduction.tex,10,1,citep,rafailov2023direct,front 01 08 10 11
+sections/01_introduction.tex,10,1,citep,azar2024general,front 01 08 10 11
+sections/01_introduction.tex,10,1,citep,ethayarajh2024kto,front 01 08 10 11
+sections/01_introduction.tex,10,1,citep,hong2024orpo,front 01 08 10 11
+sections/01_introduction.tex,10,1,citep,meng2024simpo,front 01 08 10 11
+sections/01_introduction.tex,12,1,citep,shao2024deepseekmath,front 01 08 10 11
+sections/01_introduction.tex,12,1,citep,deepseek2025r1,front 01 08 10 11
+sections/01_introduction.tex,12,1,citep,yu2025dapo,front 01 08 10 11
+sections/01_introduction.tex,12,1,citep,zelikman2022star,front 01 08 10 11
+sections/01_introduction.tex,12,1,citep,gulcehre2023rest,front 01 08 10 11
+sections/01_introduction.tex,17,1,Cref,sec:sft,front 01 08 10 11
+sections/01_introduction.tex,19,1,Cref,sec:rlhf_ppo,front 01 08 10 11
+sections/01_introduction.tex,21,1,Cref,sec:dpo,front 01 08 10 11
+sections/01_introduction.tex,21,1,Cref,sec:dpo_variants,front 01 08 10 11
+sections/01_introduction.tex,23,1,Cref,sec:rlvr,front 01 08 10 11
+sections/01_introduction.tex,25,1,Cref,sec:rlaif,front 01 08 10 11
+sections/01_introduction.tex,28,1,Cref,sec:grpo_reinforce,front 01 08 10 11
+sections/01_introduction.tex,28,1,Cref,sec:prm,front 01 08 10 11
+sections/01_introduction.tex,28,1,Cref,sec:comparison,front 01 08 10 11
+sections/01_introduction.tex,28,1,Cref,sec:results,front 01 08 10 11
+sections/01_introduction.tex,28,1,Cref,sec:conclusion,front 01 08 10 11
+sections/01_introduction.tex,28,1,Cref,sec:appendix_refs,front 01 08 10 11
+sections/01_introduction.tex,28,1,Cref,fig:taxonomy,front 01 08 10 11
+sections/01_introduction.tex,30,1,Cref,sec:examples,front 01 08 10 11
+sections/01_introduction.tex,30,1,Cref,sec:appendix_examples,front 01 08 10 11
+sections/01_introduction.tex,38,1,figure,Introduction,front 01 08 10 11
+sections/01_introduction.tex,40,1,tikzpicture,Introduction,front 01 08 10 11
+sections/01_introduction.tex,80,1,tikzpicture,Introduction,front 01 08 10 11
+sections/01_introduction.tex,115,1,label,fig:taxonomy,front 01 08 10 11
+sections/02_notation.tex,1,2,section,"Setup, Notation, and Mathematical Framework",front 01 03 04 05 06 B C
+sections/02_notation.tex,2,2,label,sec:notation,front 01 03 04 05 06 B C
+sections/02_notation.tex,6,2.1,subsection,The Language Generation MDP,01 04
+sections/02_notation.tex,9,2.1,equation,The Language Generation MDP,01 04
+sections/02_notation.tex,10,2.1,label,eq:autoregressive,01 04
+sections/02_notation.tex,17,2.1,definition,The Language Generation MDP,01 04
+sections/02_notation.tex,18,2.1,label,def:refpolicy,01 04
+sections/02_notation.tex,22,2.1,definition,The Language Generation MDP,01 04
+sections/02_notation.tex,23,2.1,label,def:rewardmodel,01 04
+sections/02_notation.tex,27,2.2,subsection,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,30,2.2,equation,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,31,2.2,label,eq:rlhf_objective,04 06 C
+sections/02_notation.tex,37,2.2,equation,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,38,2.2,label,eq:kl_div,04 06 C
+sections/02_notation.tex,42,2.2,equation,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,43,2.2,label,eq:kl_token,04 06 C
+sections/02_notation.tex,48,2.2,proposition,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,49,2.2,label,prop:optimal_policy,04 06 C
+sections/02_notation.tex,50,2.2,eqref,eq:rlhf_objective,04 06 C
+sections/02_notation.tex,51,2.2,equation,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,52,2.2,label,eq:optimal_policy,04 06 C
+sections/02_notation.tex,58,2.2,Cref,sec:dpo,04 06 C
+sections/02_notation.tex,60,2.2,proof,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,62,2.2,align,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,66,2.2,eqref,eq:optimal_policy,04 06 C
+sections/02_notation.tex,67,2.2,align,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,71,2.2,label,eq:J_as_KL,04 06 C
+sections/02_notation.tex,73,2.2,eqref,eq:optimal_policy,04 06 C
+sections/02_notation.tex,73,2.2,Cref,sec:appendix_proofs,04 06 C
+sections/02_notation.tex,76,2.2,remark,The KL-Regularized RLHF Objective,04 06 C
+sections/02_notation.tex,77,2.2,Cref,sec:dpo,04 06 C
+sections/02_notation.tex,77,2.2,eqref,eq:optimal_policy,04 06 C
+sections/02_notation.tex,80,2.3,subsection,The Bradley--Terry Preference Model,03 06
+sections/02_notation.tex,82,2.3,citep,bradley1952rank,03 06
+sections/02_notation.tex,83,2.3,equation,The Bradley--Terry Preference Model,03 06
+sections/02_notation.tex,84,2.3,label,eq:bt_model,03 06
+sections/02_notation.tex,88,2.3,equation,The Bradley--Terry Preference Model,03 06
+sections/02_notation.tex,89,2.3,label,eq:rm_loss,03 06
+sections/02_notation.tex,94,2.3,equation,The Bradley--Terry Preference Model,03 06
+sections/02_notation.tex,95,2.3,label,eq:plackett_luce,03 06
+sections/02_notation.tex,100,2.4,subsection,Value Functions and Advantage Estimation,04 05
+sections/02_notation.tex,104,2.4,definition,Value Functions and Advantage Estimation,04 05
+sections/02_notation.tex,106,2.4,equation,Value Functions and Advantage Estimation,04 05
+sections/02_notation.tex,109,2.4,Cref,eq:ppo_clip,04 05
+sections/02_notation.tex,109,2.4,Cref,sec:rlhf_ppo,04 05
+sections/02_notation.tex,112,2.4,definition,Value Functions and Advantage Estimation,04 05
+sections/02_notation.tex,114,2.4,equation,Value Functions and Advantage Estimation,04 05
+sections/02_notation.tex,120,2.4,citep,schulman2016gae,04 05
+sections/02_notation.tex,121,2.4,equation,Value Functions and Advantage Estimation,04 05
+sections/02_notation.tex,122,2.4,label,eq:gae,04 05
+sections/02_notation.tex,127,2.5,subsection,Summary of Notation,B
+sections/02_notation.tex,129,2.5,Cref,tab:notation,B
+sections/02_notation.tex,131,2.5,table,Summary of Notation,B
+sections/02_notation.tex,134,2.5,label,tab:notation,B
+sections/02a_examples.tex,1,3,section,Inputs and Outputs of Each Method,front 01 03 06 07 08 10 D
+sections/02a_examples.tex,2,3,label,sec:examples,front 01 03 06 07 08 10 D
+sections/02a_examples.tex,4,3,Cref,tab:io_summary,front 01 03 06 07 08 10 D
+sections/02a_examples.tex,6,3,Cref,sec:appendix_io_terms,front 01 03 06 07 08 10 D
+sections/02a_examples.tex,6,3,Cref,sec:appendix_examples,front 01 03 06 07 08 10 D
+sections/02a_examples.tex,8,3,table,Inputs and Outputs of Each Method,front 01 03 06 07 08 10 D
+sections/02a_examples.tex,11,3,label,tab:io_summary,front 01 03 06 07 08 10 D
+sections/03_sft.tex,1,4,section,Supervised Fine-Tuning: The Foundation Layer,02
+sections/03_sft.tex,2,4,label,sec:sft,02
+sections/03_sft.tex,6,4.1,subsection,Instruction Tuning,02
+sections/03_sft.tex,9,4.1,equation,Instruction Tuning,02
+sections/03_sft.tex,10,4.1,label,eq:sft_loss,02
+sections/03_sft.tex,15,4.1,equation,Instruction Tuning,02
+sections/03_sft.tex,20,4.1,citep,wei2022flan,02
+sections/03_sft.tex,20,4.1,citep,sanh2022t0,02
+sections/03_sft.tex,22,4.1,citet,zhou2023lima,02
+sections/03_sft.tex,24,4.2,subsection,Parameter-Efficient Fine-Tuning,02
+sections/03_sft.tex,28,4.2.1,subsubsection,LoRA: Low-Rank Adaptation,02
+sections/03_sft.tex,30,4.2.1,citep,hu2022lora,02
+sections/03_sft.tex,31,4.2.1,equation,LoRA: Low-Rank Adaptation,02
+sections/03_sft.tex,32,4.2.1,label,eq:lora,02
+sections/03_sft.tex,36,4.2.1,equation,LoRA: Low-Rank Adaptation,02
+sections/03_sft.tex,37,4.2.1,label,eq:lora_forward,02
+sections/03_sft.tex,42,4.2.1,remark,LoRA: Low-Rank Adaptation,02
+sections/03_sft.tex,58,4.2.1,citep,aghajanyan2021intrinsic,02
+sections/03_sft.tex,60,4.2.2,subsubsection,QLoRA: Quantized Low-Rank Adaptation,02
+sections/03_sft.tex,62,4.2.2,citep,dettmers2023qlora,02
+sections/03_sft.tex,74,4.3,subsection,The Role of SFT in the Post-Training Pipeline,02
+sections/03_sft.tex,76,4.3,Cref,fig:sft_pipeline,02
+sections/03_sft.tex,78,4.3,figure,The Role of SFT in the Post-Training Pipeline,02
+sections/03_sft.tex,80,4.3,tikzpicture,The Role of SFT in the Post-Training Pipeline,02
+sections/03_sft.tex,108,4.3,label,fig:sft_pipeline,02
+sections/03_sft.tex,116,4.3,citep,deepseek2025r1,02
+sections/03_sft.tex,120,4.3,Cref,eq:sft_loss,02
+sections/03_sft.tex,120,4.3,Cref,sec:appendix_sft_example,02
+sections/04_rlhf_ppo.tex,1,5,section,Reward-Model-Based RL: The RLHF Paradigm,03 04 05 11 F
+sections/04_rlhf_ppo.tex,2,5,label,sec:rlhf_ppo,03 04 05 11 F
+sections/04_rlhf_ppo.tex,4,5,Cref,sec:grpo_reinforce,03 04 05 11 F
+sections/04_rlhf_ppo.tex,6,5.1,subsection,The Three-Stage Pipeline,03 05
+sections/04_rlhf_ppo.tex,8,5.1,citet,ziegler2019fine,03 05
+sections/04_rlhf_ppo.tex,8,5.1,citet,stiennon2020learning,03 05
+sections/04_rlhf_ppo.tex,8,5.1,citep,ouyang2022training,03 05
+sections/04_rlhf_ppo.tex,11,5.1,Cref,sec:sft,03 05
+sections/04_rlhf_ppo.tex,18,5.1,Cref,fig:rlhf_pipeline,03 05
+sections/04_rlhf_ppo.tex,20,5.1,figure,The Three-Stage Pipeline,03 05
+sections/04_rlhf_ppo.tex,22,5.1,tikzpicture,The Three-Stage Pipeline,03 05
+sections/04_rlhf_ppo.tex,70,5.1,label,fig:rlhf_pipeline,03 05
+sections/04_rlhf_ppo.tex,73,5.2,subsection,Reward Model Training,03
+sections/04_rlhf_ppo.tex,75,5.2,Cref,eq:bt_model,03
+sections/04_rlhf_ppo.tex,76,5.2,equation,Reward Model Training,03
+sections/04_rlhf_ppo.tex,82,5.2,citep,gao2023scaling,03
+sections/04_rlhf_ppo.tex,84,5.2,citet,touvron2023llama2,03
+sections/04_rlhf_ppo.tex,85,5.2,equation,Reward Model Training,03
+sections/04_rlhf_ppo.tex,92,5.3,subsection,Proximal Policy Optimization for RLHF,05
+sections/04_rlhf_ppo.tex,94,5.3,citep,schulman2017proximal,05
+sections/04_rlhf_ppo.tex,95,5.3,equation,Proximal Policy Optimization for RLHF,05
+sections/04_rlhf_ppo.tex,96,5.3,label,eq:ppo_clip,05
+sections/04_rlhf_ppo.tex,100,5.3,equation,Proximal Policy Optimization for RLHF,05
+sections/04_rlhf_ppo.tex,101,5.3,label,eq:prob_ratio,05
+sections/04_rlhf_ppo.tex,104,5.3,Cref,eq:gae,05
+sections/04_rlhf_ppo.tex,109,5.3,equation,Proximal Policy Optimization for RLHF,05
+sections/04_rlhf_ppo.tex,118,5.3,equation,Proximal Policy Optimization for RLHF,05
+sections/04_rlhf_ppo.tex,119,5.3,label,eq:ppo_full,05
+sections/04_rlhf_ppo.tex,125,5.3,equation,Proximal Policy Optimization for RLHF,05
+sections/04_rlhf_ppo.tex,133,5.4,subsection,PPO-RLHF in Practice: Memory and Compute Requirements,05
+sections/04_rlhf_ppo.tex,137,5.4,table,PPO-RLHF in Practice: Memory and Compute Requirements,05
+sections/04_rlhf_ppo.tex,140,5.4,label,tab:ppo_memory,05
+sections/04_rlhf_ppo.tex,158,5.5,subsection,Production-Scale RLHF Systems,05 11 F
+sections/04_rlhf_ppo.tex,159,5.5,label,sec:production_rlhf,05 11 F
+sections/04_rlhf_ppo.tex,161,5.5,citep,ouyang2022training,05 11 F
+sections/04_rlhf_ppo.tex,161,5.5,citep,touvron2023llama2,05 11 F
+sections/04_rlhf_ppo.tex,161,5.5,Cref,sec:appendix_instructgpt,05 11 F
+sections/04_rlhf_ppo.tex,161,5.5,Cref,sec:appendix_llama2,05 11 F
+sections/04_rlhf_ppo.tex,161,5.5,Cref,alg:ppo_rlhf,05 11 F
+sections/04_rlhf_ppo.tex,163,5.5,Cref,sec:appendix_rlhf_example,05 11 F
+sections/05_dpo.tex,1,6,section,Direct Preference Optimization,06 C
+sections/05_dpo.tex,2,6,label,sec:dpo,06 C
+sections/05_dpo.tex,4,6,citep,rafailov2023direct,06 C
+sections/05_dpo.tex,6,6.1,subsection,Derivation from the RLHF Objective,06
+sections/05_dpo.tex,8,6.1,Cref,prop:optimal_policy,06
+sections/05_dpo.tex,9,6.1,equation,Derivation from the RLHF Objective,06
+sections/05_dpo.tex,14,6.1,equation,Derivation from the RLHF Objective,06
+sections/05_dpo.tex,15,6.1,label,eq:dpo_reward_reparameterization,06
+sections/05_dpo.tex,19,6.1,Cref,eq:bt_model,06
+sections/05_dpo.tex,20,6.1,align,Derivation from the RLHF Objective,06
+sections/05_dpo.tex,23,6.1,label,eq:dpo_bt,06
+sections/05_dpo.tex,27,6.1,Cref,eq:bt_model,06
+sections/05_dpo.tex,27,6.1,Cref,eq:dpo_reward_reparameterization,06
+sections/05_dpo.tex,29,6.1,equation,Derivation from the RLHF Objective,06
+sections/05_dpo.tex,30,6.1,label,eq:dpo_loss,06
+sections/05_dpo.tex,36,6.2,subsection,Theoretical Properties,06 C
+sections/05_dpo.tex,38,6.2,proposition,Theoretical Properties,06 C
+sections/05_dpo.tex,39,6.2,label,prop:dpo_implicit_reward,06 C
+sections/05_dpo.tex,41,6.2,equation,Theoretical Properties,06 C
+sections/05_dpo.tex,47,6.2,proof,Theoretical Properties,06 C
+sections/05_dpo.tex,48,6.2,eqref,eq:optimal_policy,06 C
+sections/05_dpo.tex,49,6.2,equation,Theoretical Properties,06 C
+sections/05_dpo.tex,55,6.2,proposition,Theoretical Properties,06 C
+sections/05_dpo.tex,56,6.2,label,prop:dpo_rlhf_equivalence,06 C
+sections/05_dpo.tex,57,6.2,Cref,eq:rlhf_objective,06 C
+sections/05_dpo.tex,57,6.2,Cref,prop:optimal_policy,06 C
+sections/05_dpo.tex,57,6.2,eqref,eq:rlhf_objective,06 C
+sections/05_dpo.tex,60,6.2,proof,Theoretical Properties,06 C
+sections/05_dpo.tex,61,6.2,eqref,eq:dpo_loss,06 C
+sections/05_dpo.tex,61,6.2,eqref,eq:optimal_policy,06 C
+sections/05_dpo.tex,61,6.2,Cref,prop:optimal_policy,06 C
+sections/05_dpo.tex,64,6.2,remark,Theoretical Properties,06 C
+sections/05_dpo.tex,68,6.3,subsection,Gradient and Implicit Curriculum,06 C
+sections/05_dpo.tex,69,6.3,label,sec:dpo_gradient_derivation,06 C
+sections/05_dpo.tex,71,6.3,Cref,sec:appendix_proofs,06 C
+sections/05_dpo.tex,73,6.3,equation,Gradient and Implicit Curriculum,06 C
+sections/05_dpo.tex,74,6.3,label,eq:dpo_gradient,06 C
+sections/05_dpo.tex,80,6.3,citet,rafailov2024dpooveroptimization,06 C
+sections/05_dpo.tex,82,6.4,subsection,Failure Modes,06
+sections/05_dpo.tex,86,6.4,citet,rafailov2024dpooveroptimization,06
+sections/05_dpo.tex,88,6.4,citet,azar2024general,06
+sections/05_dpo.tex,88,6.4,Cref,sec:dpo_variants,06
+sections/05_dpo.tex,90,6.5,subsection,Practical Considerations,06
+sections/05_dpo.tex,99,6.5,Cref,eq:dpo_loss,06
+sections/05_dpo.tex,99,6.5,Cref,sec:appendix_dpo_example,06
+sections/06_dpo_variants.tex,1,7,section,The DPO Variant Landscape,06 E
+sections/06_dpo_variants.tex,2,7,label,sec:dpo_variants,06 E
+sections/06_dpo_variants.tex,4,7,Cref,sec:dpo,06 E
+sections/06_dpo_variants.tex,4,7,Cref,tab:dpo_variants,06 E
+sections/06_dpo_variants.tex,6,7.1,subsection,IPO: Fixing Overfitting via Squared-Error Loss,06
+sections/06_dpo_variants.tex,8,7.1,citep,azar2024general,06
+sections/06_dpo_variants.tex,9,7.1,equation,IPO: Fixing Overfitting via Squared-Error Loss,06
+sections/06_dpo_variants.tex,15,7.1,equation,IPO: Fixing Overfitting via Squared-Error Loss,06
+sections/06_dpo_variants.tex,16,7.1,label,eq:ipo_loss,06
+sections/06_dpo_variants.tex,24,7.2,subsection,KTO: Alignment from Binary Feedback,06
+sections/06_dpo_variants.tex,26,7.2,citep,ethayarajh2024kto,06
+sections/06_dpo_variants.tex,28,7.2,citet,ethayarajh2024kto,06
+sections/06_dpo_variants.tex,29,7.2,equation,KTO: Alignment from Binary Feedback,06
+sections/06_dpo_variants.tex,30,7.2,label,eq:kto_loss,06
+sections/06_dpo_variants.tex,36,7.2,equation,KTO: Alignment from Binary Feedback,06
+sections/06_dpo_variants.tex,44,7.2,Cref,eq:kto_loss,06
+sections/06_dpo_variants.tex,44,7.2,Cref,sec:appendix_kto_prospect,06
+sections/06_dpo_variants.tex,46,7.3,subsection,SimPO: Reference-Free with Length Normalization,06
+sections/06_dpo_variants.tex,47,7.3,label,subsec:simpo_body,06
+sections/06_dpo_variants.tex,49,7.3,citep,meng2024simpo,06
+sections/06_dpo_variants.tex,50,7.3,equation,SimPO: Reference-Free with Length Normalization,06
+sections/06_dpo_variants.tex,51,7.3,label,eq:simpo_reward,06
+sections/06_dpo_variants.tex,56,7.3,equation,SimPO: Reference-Free with Length Normalization,06
+sections/06_dpo_variants.tex,57,7.3,label,eq:simpo_loss,06
+sections/06_dpo_variants.tex,64,7.3,Cref,sec:appendix_simpo_lengthnorm,06
+sections/06_dpo_variants.tex,67,7.4,subsection,The Broader Variant Landscape,06 E
+sections/06_dpo_variants.tex,68,7.4,label,subsec:dpo_broader_landscape,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,hong2024orpo,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,xu2024cpo,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,park2024rdpo,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,zeng2024tdpo,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,zhou2024wpo,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,guo2024oaif,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,rosset2024dno,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,wu2024sppo,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,ji2024exo,06 E
+sections/06_dpo_variants.tex,70,7.4,citep,oxrl2025dopostalg,06 E
+sections/06_dpo_variants.tex,70,7.4,Cref,sec:appendix_dpo_variants,06 E
+sections/06_dpo_variants.tex,72,7.4,Cref,sec:appendix_dpo_variants_example,06 E
+sections/07_grpo_reinforce.tex,1,8,section,Critic-Free RL Algorithms: A Shared Toolbox,03 04 07 09 11 D
+sections/07_grpo_reinforce.tex,2,8,label,sec:grpo_reinforce,03 04 07 09 11 D
+sections/07_grpo_reinforce.tex,4,8,Cref,sec:rlhf_ppo,03 04 07 09 11 D
+sections/07_grpo_reinforce.tex,4,8,Cref,sec:rlvr,03 04 07 09 11 D
+sections/07_grpo_reinforce.tex,6,8.1,subsection,The Bandit Formulation for LLMs,04 07
+sections/07_grpo_reinforce.tex,7,8.1,label,sec:bandit_formulation,04 07
+sections/07_grpo_reinforce.tex,9,8.1,citet,ahmadian2024back,04 07
+sections/07_grpo_reinforce.tex,12,8.1,equation,The Bandit Formulation for LLMs,04 07
+sections/07_grpo_reinforce.tex,13,8.1,label,eq:bandit_pg,04 07
+sections/07_grpo_reinforce.tex,18,8.2,subsection,GRPO: Group Relative Policy Optimization,07 D
+sections/07_grpo_reinforce.tex,20,8.2,citep,shao2024deepseekmath,07 D
+sections/07_grpo_reinforce.tex,20,8.2,citep,deepseek2025r1,07 D
+sections/07_grpo_reinforce.tex,23,8.2,equation,GRPO: Group Relative Policy Optimization,07 D
+sections/07_grpo_reinforce.tex,24,8.2,label,eq:grpo_advantage,07 D
+sections/07_grpo_reinforce.tex,29,8.2,Cref,sec:appendix_rlvr_exploration,07 D
+sections/07_grpo_reinforce.tex,31,8.2,Cref,sec:appendix_proofs,07 D
+sections/07_grpo_reinforce.tex,34,8.2,equation,GRPO: Group Relative Policy Optimization,07 D
+sections/07_grpo_reinforce.tex,35,8.2,label,eq:grpo_objective,07 D
+sections/07_grpo_reinforce.tex,52,8.2,Cref,sec:bandit_formulation,07 D
+sections/07_grpo_reinforce.tex,54,8.2,algorithm,GRPO: Group Relative Policy Optimization,07 D
+sections/07_grpo_reinforce.tex,56,8.2,label,alg:grpo,07 D
+sections/07_grpo_reinforce.tex,66,8.2,Cref,eq:grpo_objective,07 D
+sections/07_grpo_reinforce.tex,71,8.3,subsection,RLOO: REINFORCE Leave-One-Out,07 D
+sections/07_grpo_reinforce.tex,73,8.3,citep,ahmadian2024back,07 D
+sections/07_grpo_reinforce.tex,74,8.3,equation,RLOO: REINFORCE Leave-One-Out,07 D
+sections/07_grpo_reinforce.tex,75,8.3,label,eq:rloo_advantage,07 D
+sections/07_grpo_reinforce.tex,82,8.3,equation,RLOO: REINFORCE Leave-One-Out,07 D
+sections/07_grpo_reinforce.tex,83,8.3,label,eq:rloo_gradient,07 D
+sections/07_grpo_reinforce.tex,96,8.3,citet,ahmadian2024back,07 D
+sections/07_grpo_reinforce.tex,98,8.4,subsection,Rejection Sampling and Best-of-\texorpdfstring{$N$}{},03 09 11
+sections/07_grpo_reinforce.tex,101,8.4,equation,Rejection Sampling and Best-of-\texorpdfstring{$N$}{},03 09 11
+sections/07_grpo_reinforce.tex,105,8.4,citep,gao2023scaling,03 09 11
+sections/07_grpo_reinforce.tex,107,8.4,citep,touvron2023llama2,03 09 11
+sections/07_grpo_reinforce.tex,109,8.4,remark,Rejection Sampling and Best-of-\texorpdfstring{$N$}{},03 09 11
+sections/07_grpo_reinforce.tex,110,8.4,citep,liu2025minimalist,03 09 11
+sections/07_grpo_reinforce.tex,113,8.5,subsection,REBEL: Alignment via Relative Reward Regression,07 D
+sections/07_grpo_reinforce.tex,115,8.5,citep,gao2024rebel,07 D
+sections/07_grpo_reinforce.tex,116,8.5,equation,REBEL: Alignment via Relative Reward Regression,07 D
+sections/07_grpo_reinforce.tex,117,8.5,label,eq:rebel_loss,07 D
+sections/07_grpo_reinforce.tex,122,8.6,subsection,ReMax: Greedy Decoding as Baseline,07 D
+sections/07_grpo_reinforce.tex,124,8.6,citep,li2024remax,07 D
+sections/07_grpo_reinforce.tex,125,8.6,equation,ReMax: Greedy Decoding as Baseline,07 D
+sections/07_grpo_reinforce.tex,126,8.6,label,eq:remax,07 D
+sections/07_grpo_reinforce.tex,131,8.7,subsection,Unified View of Policy Gradient Methods,07
+sections/07_grpo_reinforce.tex,132,8.7,label,sec:unified_pg,07
+sections/07_grpo_reinforce.tex,134,8.7,Cref,fig:pg_comparison,07
+sections/07_grpo_reinforce.tex,134,8.7,Cref,sec:appendix_unified_pg,07
+sections/07_grpo_reinforce.tex,136,8.7,figure,Unified View of Policy Gradient Methods,07
+sections/07_grpo_reinforce.tex,138,8.7,tikzpicture,Unified View of Policy Gradient Methods,07
+sections/07_grpo_reinforce.tex,173,8.7,label,fig:pg_comparison,07
+sections/07_grpo_reinforce.tex,177,8.7,Cref,eq:grpo_objective,07
+sections/07_grpo_reinforce.tex,177,8.7,Cref,sec:appendix_grpo_example,07
+sections/09_prm_reasoning.tex,1,9,section,RL with Verifiable Rewards,03 08 09 11 F
+sections/09_prm_reasoning.tex,2,9,label,sec:rlvr,03 08 09 11 F
+sections/09_prm_reasoning.tex,6,9,Cref,sec:rlhf_ppo,03 08 09 11 F
+sections/09_prm_reasoning.tex,6,9,Cref,sec:overoptimization,03 08 09 11 F
+sections/09_prm_reasoning.tex,8,9,Cref,sec:rlhf_ppo,03 08 09 11 F
+sections/09_prm_reasoning.tex,8,9,Cref,sec:grpo_reinforce,03 08 09 11 F
+sections/09_prm_reasoning.tex,10,9.1,subsection,Outcome vs.\ Process Supervision,09
+sections/09_prm_reasoning.tex,11,9.1,label,sec:prm,09
+sections/09_prm_reasoning.tex,15,9.1,definition,Outcome vs.\ Process Supervision,09
+sections/09_prm_reasoning.tex,17,9.1,equation,Outcome vs.\ Process Supervision,09
+sections/09_prm_reasoning.tex,23,9.1,definition,Outcome vs.\ Process Supervision,09
+sections/09_prm_reasoning.tex,25,9.1,equation,Outcome vs.\ Process Supervision,09
+sections/09_prm_reasoning.tex,31,9.1,citet,lightman2023lets,09
+sections/09_prm_reasoning.tex,33,9.1,citet,lightman2023lets,09
+sections/09_prm_reasoning.tex,35,9.1,citep,wang2024mathshepherd,09
+sections/09_prm_reasoning.tex,37,9.1,citep,luo2024omegaprm,09
+sections/09_prm_reasoning.tex,39,9.2,subsection,"STaR, ReST, and Correctness-Filtered Self-Training",11
+sections/09_prm_reasoning.tex,40,9.2,label,sec:rest_star_summary,11
+sections/09_prm_reasoning.tex,42,9.2,citep,zelikman2022star,11
+sections/09_prm_reasoning.tex,42,9.2,citep,gulcehre2023rest,11
+sections/09_prm_reasoning.tex,42,9.2,citep,singh2024beyond,11
+sections/09_prm_reasoning.tex,42,9.2,citep,muennighoff2025s1,11
+sections/09_prm_reasoning.tex,42,9.2,citep,zelikman2024quietstar,11
+sections/09_prm_reasoning.tex,42,9.2,Cref,sec:appendix_star,11
+sections/09_prm_reasoning.tex,42,9.2,Cref,sec:appendix_rest,11
+sections/09_prm_reasoning.tex,44,9.3,subsection,DeepSeek-R1 and DeepSeek-R1-Zero: Pure RL and Multi-Stage Pipelines,08 11 F
+sections/09_prm_reasoning.tex,45,9.3,label,sec:deepseekr1,08 11 F
+sections/09_prm_reasoning.tex,47,9.3,citet,deepseek2025r1,08 11 F
+sections/09_prm_reasoning.tex,56,9.3,Cref,sec:appendix_r1,08 11 F
+sections/09_prm_reasoning.tex,58,9.3,citep,yu2025dapo,08 11 F
+sections/09_prm_reasoning.tex,58,9.3,citep,yue2025vapo,08 11 F
+sections/09_prm_reasoning.tex,61,9.4,subsection,Test-Time Compute Scaling,09
+sections/09_prm_reasoning.tex,65,9.4,citet,snell2024scaling,09
+sections/09_prm_reasoning.tex,67,9.4,citep,muennighoff2025s1,09
+sections/09_prm_reasoning.tex,69,9.4,citep,zelikman2024quietstar,09
+sections/09_prm_reasoning.tex,71,9.5,subsection,Generative Reward Models,03 09
+sections/09_prm_reasoning.tex,72,9.5,label,sec:gen_rm,03 09
+sections/09_prm_reasoning.tex,74,9.5,citet,zhang2024genrm,03 09
+sections/09_prm_reasoning.tex,75,9.5,equation,Generative Reward Models,03 09
+sections/09_prm_reasoning.tex,80,9.5,citep,wang2024armorm,03 09
+sections/09_prm_reasoning.tex,82,9.5,citep,rame2024warm,03 09
+sections/09_prm_reasoning.tex,84,9.5,Cref,sec:appendix_rlvr_frontiers,03 09
+sections/09_prm_reasoning.tex,84,9.5,Cref,sec:appendix_rlvr_example,03 09
+sections/08_rlaif_selfplay.tex,1,10,section,"RLAIF, Self-Play, and Reducing Human Annotation Dependence",10 11
+sections/08_rlaif_selfplay.tex,2,10,label,sec:rlaif,10 11
+sections/08_rlaif_selfplay.tex,6,10.1,subsection,Constitutional AI and RLAIF,10 11
+sections/08_rlaif_selfplay.tex,8,10.1,citep,bai2022constitutional,10 11
+sections/08_rlaif_selfplay.tex,8,10.1,Cref,sec:appendix_cai,10 11
+sections/08_rlaif_selfplay.tex,10,10.2,subsection,Self-Rewarding Language Models,10
+sections/08_rlaif_selfplay.tex,12,10.2,citet,yuan2024selfrewarding,10
+sections/08_rlaif_selfplay.tex,24,10.3,subsection,SPIN: Self-Play Fine-Tuning,10
+sections/08_rlaif_selfplay.tex,26,10.3,citep,chen2024selfplay,10
+sections/08_rlaif_selfplay.tex,28,10.3,equation,SPIN: Self-Play Fine-Tuning,10
+sections/08_rlaif_selfplay.tex,35,10.4,subsection,Summary: The Spectrum of Feedback Sources,10
+sections/08_rlaif_selfplay.tex,37,10.4,Cref,tab:feedback_sources,10
+sections/08_rlaif_selfplay.tex,39,10.4,table,Summary: The Spectrum of Feedback Sources,10
+sections/08_rlaif_selfplay.tex,42,10.4,label,tab:feedback_sources,10
+sections/08_rlaif_selfplay.tex,66,10.4,Cref,sec:appendix_rlaif_example,10
+sections/10_comparison.tex,1,11,section,Head-to-Head Comparison of Methods,03 05 06 07 09 12 G
+sections/10_comparison.tex,2,11,label,sec:comparison,03 05 06 07 09 12 G
+sections/10_comparison.tex,4,11,citet,spangher2025rlhf,03 05 06 07 09 12 G
+sections/10_comparison.tex,4,11,citet,ahmadian2024back,03 05 06 07 09 12 G
+sections/10_comparison.tex,4,11,citet,xu2024dpovsppo,03 05 06 07 09 12 G
+sections/10_comparison.tex,4,11,citet,meng2024simpo,03 05 06 07 09 12 G
+sections/10_comparison.tex,6,11.1,subsection,Computational and Memory Requirements,05 12
+sections/10_comparison.tex,8,11.1,Cref,tab:compute_comparison,05 12
+sections/10_comparison.tex,10,11.1,table,Computational and Memory Requirements,05 12
+sections/10_comparison.tex,13,11.1,label,tab:compute_comparison,05 12
+sections/10_comparison.tex,33,11.2,subsection,Data Requirements,12
+sections/10_comparison.tex,35,11.2,Cref,tab:data_requirements,12
+sections/10_comparison.tex,37,11.2,table,Data Requirements,12
+sections/10_comparison.tex,40,11.2,label,tab:data_requirements,12
+sections/10_comparison.tex,61,11.3,subsection,DPO vs.\ PPO: A Nuanced Empirical Comparison,06 12
+sections/10_comparison.tex,62,11.3,label,sec:dpo_vs_ppo,06 12
+sections/10_comparison.tex,66,11.3,citet,rafailov2023direct,06 12
+sections/10_comparison.tex,66,11.3,citep,tunstall2023zephyr,06 12
+sections/10_comparison.tex,68,11.3,citet,xu2024dpovsppo,06 12
+sections/10_comparison.tex,68,11.3,citep,ivison2024tulu2,06 12
+sections/10_comparison.tex,73,11.3,figure,DPO vs.\ PPO: A Nuanced Empirical Comparison,06 12
+sections/10_comparison.tex,75,11.3,includegraphics,figures/frontier.png,06 12
+sections/10_comparison.tex,76,11.3,includegraphics,figures/tldr_winrate_vs_temp.png,06 12
+sections/10_comparison.tex,77,11.3,citet,rafailov2023direct,06 12
+sections/10_comparison.tex,77,11.3,Cref,sec:dpo_vs_ppo,06 12
+sections/10_comparison.tex,78,11.3,label,fig:dpo_ppo_pareto,06 12
+sections/10_comparison.tex,82,11.4,subsection,SimPO vs.\ DPO vs.\ ORPO: Controlled Benchmarks,06 12
+sections/10_comparison.tex,83,11.4,label,sec:simpo_benchmarks,06 12
+sections/10_comparison.tex,85,11.4,citet,meng2024simpo,06 12
+sections/10_comparison.tex,85,11.4,Cref,tab:simpo_comparison,06 12
+sections/10_comparison.tex,87,11.4,table,SimPO vs.\ DPO vs.\ ORPO: Controlled Benchmarks,06 12
+sections/10_comparison.tex,89,11.4,citet,meng2024simpo,06 12
+sections/10_comparison.tex,90,11.4,label,tab:simpo_comparison,06 12
+sections/10_comparison.tex,114,11.5,subsection,Critic-Free RL: RLOO vs.\ REINFORCE vs.\ PPO,07 12
+sections/10_comparison.tex,115,11.5,label,sec:critic_free_comparison,07 12
+sections/10_comparison.tex,117,11.5,Cref,sec:grpo_reinforce,07 12
+sections/10_comparison.tex,117,11.5,citet,ahmadian2024back,07 12
+sections/10_comparison.tex,117,11.5,citep,shao2024deepseekmath,07 12
+sections/10_comparison.tex,119,11.6,subsection,Reward Overoptimization Scaling Laws,03 05 12
+sections/10_comparison.tex,120,11.6,label,sec:overoptimization,03 05 12
+sections/10_comparison.tex,122,11.6,citet,gao2023scaling,03 05 12
+sections/10_comparison.tex,123,11.6,align,Reward Overoptimization Scaling Laws,03 05 12
+sections/10_comparison.tex,124,11.6,label,eq:overopt_bon,03 05 12
+sections/10_comparison.tex,125,11.6,label,eq:overopt_rl,03 05 12
+sections/10_comparison.tex,127,11.6,citet,gao2023scaling,03 05 12
+sections/10_comparison.tex,129,11.6,citep,stiennon2020learning,03 05 12
+sections/10_comparison.tex,129,11.6,citep,beirami2024bon,03 05 12
+sections/10_comparison.tex,130,11.6,equation,Reward Overoptimization Scaling Laws,03 05 12
+sections/10_comparison.tex,131,11.6,label,eq:bon_kl,03 05 12
+sections/10_comparison.tex,138,11.6,figure,Reward Overoptimization Scaling Laws,03 05 12
+sections/10_comparison.tex,140,11.6,subfigure,Reward Overoptimization Scaling Laws,03 05 12
+sections/10_comparison.tex,141,11.6,includegraphics,figures/a_bon_rmsweep.png,03 05 12
+sections/10_comparison.tex,143,11.6,label,fig:a_bon_rmsweep,03 05 12
+sections/10_comparison.tex,145,11.6,subfigure,Reward Overoptimization Scaling Laws,03 05 12
+sections/10_comparison.tex,147,11.6,includegraphics,figures/a_rl_rmsweep.png,03 05 12
+sections/10_comparison.tex,149,11.6,label,fig:a_rl_rmsweep,03 05 12
+sections/10_comparison.tex,151,11.6,citet,gao2023scaling,03 05 12
+sections/10_comparison.tex,151,11.6,Cref,eq:overopt_bon,03 05 12
+sections/10_comparison.tex,151,11.6,Cref,eq:overopt_rl,03 05 12
+sections/10_comparison.tex,153,11.6,label,fig:overoptimization,03 05 12
+sections/10_comparison.tex,156,11.7,subsection,PRM vs.\ ORM: Quantitative Comparison,09 12
+sections/10_comparison.tex,157,11.7,label,sec:prm_vs_orm,09 12
+sections/10_comparison.tex,159,11.7,Cref,tab:prm_orm,09 12
+sections/10_comparison.tex,161,11.7,table,PRM vs.\ ORM: Quantitative Comparison,09 12
+sections/10_comparison.tex,163,11.7,citet,lightman2023lets,09 12
+sections/10_comparison.tex,163,11.7,citet,wang2024mathshepherd,09 12
+sections/10_comparison.tex,164,11.7,label,tab:prm_orm,09 12
+sections/10_comparison.tex,184,11.7,figure,PRM vs.\ ORM: Quantitative Comparison,09 12
+sections/10_comparison.tex,186,11.7,subfigure,PRM vs.\ ORM: Quantitative Comparison,09 12
+sections/10_comparison.tex,197,11.7,subfigure,PRM vs.\ ORM: Quantitative Comparison,09 12
+sections/10_comparison.tex,198,11.7,includegraphics,figures/large_orm_prm.png,09 12
+sections/10_comparison.tex,201,11.7,citet,lightman2023lets,09 12
+sections/10_comparison.tex,203,11.7,label,fig:prm_orm_scaling,09 12
+sections/10_comparison.tex,207,11.7,Cref,sec:appendix_training_stability,09 12
+sections/10_comparison.tex,207,11.7,Cref,sec:appendix_online_offline,09 12
+sections/10_comparison.tex,209,11.8,subsection,Algorithmic Relationship Map,12
+sections/10_comparison.tex,211,11.8,Cref,fig:method_relationships,12
+sections/10_comparison.tex,213,11.8,figure,Algorithmic Relationship Map,12
+sections/10_comparison.tex,215,11.8,tikzpicture,Algorithmic Relationship Map,12
+sections/10_comparison.tex,240,11.8,label,fig:method_relationships,12
+sections/10_comparison.tex,243,11.8,Cref,sec:appendix_evaluation_validity,12
+sections/10a_reward_hacking.tex,1,12,section,Reward Hacking and Reward Model Failure Modes,03 05 08 12 G
+sections/10a_reward_hacking.tex,2,12,label,sec:reward_hacking,03 05 08 12 G
+sections/10a_reward_hacking.tex,4,12,Cref,sec:rlhf_ppo,03 05 08 12 G
+sections/10a_reward_hacking.tex,4,12,Cref,sec:dpo,03 05 08 12 G
+sections/10a_reward_hacking.tex,4,12,Cref,sec:overoptimization,03 05 08 12 G
+sections/10a_reward_hacking.tex,6,12.1,subsection,A Taxonomy of Reward Model Failure Modes,03 08 12
+sections/10a_reward_hacking.tex,10,12.1,citep,dubois2024lengthcontrolled,03 08 12
+sections/10a_reward_hacking.tex,12,12.1,citet,sharma2023sycophancy,03 08 12
+sections/10a_reward_hacking.tex,14,12.1,citet,singhal2023longchainsofthought,03 08 12
+sections/10a_reward_hacking.tex,16,12.1,citet,eisenstein2023helping,03 08 12
+sections/10a_reward_hacking.tex,16,12.1,citep,lambert2024rewardbench,03 08 12
+sections/10a_reward_hacking.tex,20,12.2,subsection,Theoretical Understanding of Overoptimization,12
+sections/10a_reward_hacking.tex,22,12.2,citet,gao2023scaling,12
+sections/10a_reward_hacking.tex,22,12.2,Cref,sec:overoptimization,12
+sections/10a_reward_hacking.tex,24,12.2,citet,skalse2022goodhart,12
+sections/10a_reward_hacking.tex,26,12.2,citep,rafailov2024dpooveroptimization,12
+sections/10a_reward_hacking.tex,26,12.2,Cref,sec:dpo,12
+sections/10a_reward_hacking.tex,28,12.2,citet,gao2023scaling,12
+sections/10a_reward_hacking.tex,30,12.2,citet,zhu2023principled,12
+sections/10a_reward_hacking.tex,32,12.3,subsection,Mitigation Strategies,03 05 08 12 G
+sections/10a_reward_hacking.tex,36,12.3,citet,gao2023scaling,03 05 08 12 G
+sections/10a_reward_hacking.tex,36,12.3,citep,coste2023reward,03 05 08 12 G
+sections/10a_reward_hacking.tex,36,12.3,citep,eisenstein2023helping,03 05 08 12 G
+sections/10a_reward_hacking.tex,36,12.3,citep,wang2024armorm,03 05 08 12 G
+sections/10a_reward_hacking.tex,36,12.3,citep,zhang2024genrm,03 05 08 12 G
+sections/10a_reward_hacking.tex,36,12.3,citep,rame2024warm,03 05 08 12 G
+sections/10a_reward_hacking.tex,38,12.3,citep,ouyang2022training,03 05 08 12 G
+sections/10a_reward_hacking.tex,38,12.3,citep,eisenstein2023helping,03 05 08 12 G
+sections/10a_reward_hacking.tex,40,12.3,citep,dubois2024lengthcontrolled,03 05 08 12 G
+sections/10a_reward_hacking.tex,40,12.3,citep,gao2023scaling,03 05 08 12 G
+sections/10a_reward_hacking.tex,42,12.3,Cref,sec:rlvr,03 05 08 12 G
+sections/10a_reward_hacking.tex,42,12.3,Cref,sec:dpo,03 05 08 12 G
+sections/10a_reward_hacking.tex,42,12.3,citet,rafailov2024dpooveroptimization,03 05 08 12 G
+sections/10a_reward_hacking.tex,44,12.4,subsection,Open Problems in Reward Hacking,12
+sections/10a_reward_hacking.tex,45,12.4,label,sec:reward_hacking_open,12
+sections/10b_theory.tex,1,13,section,Theoretical Foundations and Open Problems,front 04 06 12 C
+sections/10b_theory.tex,2,13,label,sec:theory,front 04 06 12 C
+sections/10b_theory.tex,6,13.1,subsection,Convergence and Sample Complexity,04 12 C
+sections/10b_theory.tex,10,13.1,citep,agarwal2021theory,04 12 C
+sections/10b_theory.tex,10,13.1,citep,schulman2017proximal,04 12 C
+sections/10b_theory.tex,10,13.1,citep,shen2024ppotheory,04 12 C
+sections/10b_theory.tex,12,13.1,citet,azar2024general,04 12 C
+sections/10b_theory.tex,12,13.1,citet,zhu2023principled,04 12 C
+sections/10b_theory.tex,16,13.2,subsection,The Universality of Preference Optimization,06 C
+sections/10b_theory.tex,18,13.2,citep,azar2024general,06 C
+sections/10b_theory.tex,18,13.2,citep,tang2024generalized,06 C
+sections/10b_theory.tex,20,13.2,citep,oxrl2025dopostalg,06 C
+sections/10b_theory.tex,20,13.2,citet,spangher2025rlhf,06 C
+sections/10b_theory.tex,24,13.3,subsection,The RLHF-IRL Connection,04 06 C
+sections/10b_theory.tex,26,13.3,Cref,sec:bandit_formulation,04 06 C
+sections/10b_theory.tex,26,13.3,citet,kang2024llmsasrewards,04 06 C
+sections/10b_theory.tex,30,13.4,subsection,Open Theoretical Problems,12
+sections/10b_theory.tex,31,13.4,label,sec:theory_open,12
+sections/10b_theory.tex,37,13.4,citep,lambert2024transfer,12
+sections/10b_theory.tex,41,13.4,citet,burns2023weaktostrong,12
+sections/10b_theory.tex,43,13.4,citep,zhou2023lima,12
+sections/11_results.tex,1,14,section,Key Empirical Results and Practitioner Guidance,03 06 08 09 12 G
+sections/11_results.tex,2,14,label,sec:results,03 06 08 09 12 G
+sections/11_results.tex,6,14.1,subsection,Large-Scale Algorithm Benchmarks,06 12
+sections/11_results.tex,8,14.1,citet,spangher2025rlhf,06 12
+sections/11_results.tex,8,14.1,citet,ahmadian2024back,06 12
+sections/11_results.tex,14,14.1,citep,oxrl2025dopostalg,06 12
+sections/11_results.tex,16,14.2,subsection,Alignment Benchmarks,12 G
+sections/11_results.tex,18,14.2,Cref,tab:alignment_benchmarks,12 G
+sections/11_results.tex,20,14.2,table,Alignment Benchmarks,12 G
+sections/11_results.tex,22,14.2,Cref,sec:appendix_evaluation_validity,12 G
+sections/11_results.tex,23,14.2,label,tab:alignment_benchmarks,12 G
+sections/11_results.tex,48,14.2,citep,zhou2023lima,12 G
+sections/11_results.tex,48,14.2,citep,dong2024rlhfworkflow,12 G
+sections/11_results.tex,50,14.3,subsection,Reasoning Benchmarks,08 09 12
+sections/11_results.tex,52,14.3,Cref,tab:reasoning_benchmarks,08 09 12
+sections/11_results.tex,54,14.3,table,Reasoning Benchmarks,08 09 12
+sections/11_results.tex,56,14.3,Cref,sec:appendix_evaluation_validity,08 09 12
+sections/11_results.tex,57,14.3,label,tab:reasoning_benchmarks,08 09 12
+sections/11_results.tex,80,14.3,figure,Reasoning Benchmarks,08 09 12
+sections/11_results.tex,82,14.3,includegraphics,figures/plot_aime_with_maj.png,08 09 12
+sections/11_results.tex,83,14.3,citet,deepseek2025r1,08 09 12
+sections/11_results.tex,84,14.3,label,fig:r1_training_curve,08 09 12
+sections/11_results.tex,87,14.4,subsection,RewardBench: Comparing Reward Models,03 12
+sections/11_results.tex,89,14.4,citep,lambert2024rewardbench,03 12
+sections/11_results.tex,89,14.4,Cref,tab:rewardbench,03 12
+sections/11_results.tex,91,14.4,table,RewardBench: Comparing Reward Models,03 12
+sections/11_results.tex,93,14.4,citep,lambert2024rewardbench,03 12
+sections/11_results.tex,94,14.4,label,tab:rewardbench,03 12
+sections/11_results.tex,112,14.4,Cref,sec:appendix_llama3_qwen3,03 12
+sections/11_results.tex,114,14.5,subsection,Practitioner Decision Matrix,12
+sections/11_results.tex,116,14.5,Cref,tab:decision_matrix,12
+sections/11_results.tex,118,14.5,table,Practitioner Decision Matrix,12
+sections/11_results.tex,121,14.5,label,tab:decision_matrix,12
+sections/11_results.tex,128,14.5,Cref,sec:deepseekr1,12
+sections/11_results.tex,129,14.5,Cref,sec:simpo_benchmarks,12
+sections/11_results.tex,131,14.5,Cref,sec:critic_free_comparison,12
+sections/11_results.tex,134,14.5,Cref,sec:overoptimization,12
+sections/11_results.tex,143,14.6,subsection,Key Figures from the Literature,12 G
+sections/11_results.tex,145,14.6,Cref,tab:key_figures,12 G
+sections/11_results.tex,147,14.6,table,Key Figures from the Literature,12 G
+sections/11_results.tex,150,14.6,label,tab:key_figures,12 G
+sections/11_results.tex,157,14.6,citet,gao2023scaling,12 G
+sections/11_results.tex,158,14.6,citet,rafailov2023direct,12 G
+sections/11_results.tex,159,14.6,citet,lightman2023lets,12 G
+sections/11_results.tex,160,14.6,citet,deepseek2025r1,12 G
+sections/11_results.tex,161,14.6,citet,ouyang2022training,12 G
+sections/11_results.tex,162,14.6,citet,gao2023scaling,12 G
+sections/12_conclusion.tex,1,15,section,Conclusion: Research Frontiers and Open Problems,12 H
+sections/12_conclusion.tex,2,15,label,sec:conclusion,12 H
+sections/12_conclusion.tex,6,15.1,subsection,Frontier Problems,12
+sections/12_conclusion.tex,8,15.1,citet,gao2023scaling,12
+sections/12_conclusion.tex,8,15.1,citet,rafailov2024dpooveroptimization,12
+sections/12_conclusion.tex,8,15.1,Cref,sec:rlvr,12
+sections/12_conclusion.tex,8,15.1,Cref,sec:reward_hacking_open,12
+sections/12_conclusion.tex,8,15.1,Cref,sec:overoptimization,12
+sections/12_conclusion.tex,10,15.1,citet,lin2024mitigating,12
+sections/12_conclusion.tex,12,15.1,citet,burns2023weak,12
+sections/12_conclusion.tex,12,15.1,citep,irving2018debate,12
+sections/12_conclusion.tex,14,15.1,citep,touvron2023llama2,12
+sections/12_conclusion.tex,14,15.1,citep,sun2023llava_rlhf,12
+sections/12_conclusion.tex,16,15.1,Cref,sec:theory_open,12
+sections/12_conclusion.tex,18,15.1,Cref,sec:gen_rm,12
+sections/12_conclusion.tex,20,15.2,subsection,Limitations of This Survey,12 H
+sections/12_conclusion.tex,21,15.2,label,sec:survey_limitations,12 H
+sections/12_conclusion.tex,23,15.2,Cref,sec:appendix_evaluation_validity,12 H
+sections/12_conclusion.tex,25,15.3,subsection,Looking Forward,12
+sections/appendix_a.tex,1,A,section,Annotated Reference Appendix,02 03 04 05 06 07 08 09 10 11 12 E H
+sections/appendix_a.tex,2,A,label,sec:appendix_refs,02 03 04 05 06 07 08 09 10 11 12 E H
+sections/appendix_a.tex,6,A*1,subsection,Foundational RL and Policy Optimization,04 05 H
+sections/appendix_a.tex,8,A*1,citet,schulman2017proximal,04 05 H
+sections/appendix_a.tex,11,A*1,citet,schulman2016gae,04 05 H
+sections/appendix_a.tex,14,A*2,subsection,The RLHF Pipeline,03 05 H
+sections/appendix_a.tex,16,A*2,citet,ziegler2019fine,03 05 H
+sections/appendix_a.tex,19,A*2,citet,stiennon2020learning,03 05 H
+sections/appendix_a.tex,22,A*2,citet,ouyang2022training,03 05 H
+sections/appendix_a.tex,25,A*2,citet,touvron2023llama2,03 05 H
+sections/appendix_a.tex,28,A*3,subsection,Direct Preference Optimization,06 H
+sections/appendix_a.tex,30,A*3,citet,rafailov2023direct,06 H
+sections/appendix_a.tex,33,A*3,citet,azar2024general,06 H
+sections/appendix_a.tex,36,A*3,citet,ethayarajh2024kto,06 H
+sections/appendix_a.tex,39,A*3,citet,hong2024orpo,06 H
+sections/appendix_a.tex,42,A*3,citet,meng2024simpo,06 H
+sections/appendix_a.tex,45,A*4,subsection,Policy Gradient Methods for LLMs,07 12 H
+sections/appendix_a.tex,47,A*4,citet,ahmadian2024back,07 12 H
+sections/appendix_a.tex,50,A*4,citet,shao2024deepseekmath,07 12 H
+sections/appendix_a.tex,53,A*4,citet,gao2023scaling,07 12 H
+sections/appendix_a.tex,56,A*5,subsection,Reasoning and Process Supervision,08 09 11 H
+sections/appendix_a.tex,58,A*5,citet,lightman2023lets,08 09 11 H
+sections/appendix_a.tex,61,A*5,citet,wang2024mathshepherd,08 09 11 H
+sections/appendix_a.tex,64,A*5,citet,zelikman2022star,08 09 11 H
+sections/appendix_a.tex,67,A*5,citet,gulcehre2023rest,08 09 11 H
+sections/appendix_a.tex,70,A*5,citet,deepseek2025r1,08 09 11 H
+sections/appendix_a.tex,73,A*6,subsection,AI Feedback and Self-Play,10 H
+sections/appendix_a.tex,75,A*6,citet,bai2022constitutional,10 H
+sections/appendix_a.tex,78,A*6,citet,yuan2024selfrewarding,10 H
+sections/appendix_a.tex,81,A*6,citet,chen2024selfplay,10 H
+sections/appendix_a.tex,84,A*7,subsection,Alignment Challenges and Open Problems,12 H
+sections/appendix_a.tex,86,A*7,citet,zhou2023lima,12 H
+sections/appendix_a.tex,89,A*7,citet,burns2023weak,12 H
+sections/appendix_a.tex,92,A*7,citet,hu2022lora,12 H
+sections/appendix_a.tex,95,A*7,citet,dettmers2023qlora,12 H
+sections/appendix_a.tex,98,A*7,citet,lin2024mitigating,12 H
+sections/appendix_a.tex,101,A*7,citet,yu2025dapo,12 H
+sections/appendix_a.tex,104,A*8,subsection,DPO Variants (Additional),06 E H
+sections/appendix_a.tex,106,A*8,citet,xu2024cpo,06 E H
+sections/appendix_a.tex,109,A*8,citet,wu2024sppo,06 E H
+sections/appendix_a.tex,112,A*8,citet,rosset2024dno,06 E H
+sections/appendix_a.tex,115,A*8,citet,park2024rdpo,06 E H
+sections/appendix_a.tex,118,A*8,citet,ji2024exo,06 E H
+sections/appendix_a.tex,121,A*8,citet,xiong2024iterative,06 E H
+sections/appendix_a.tex,124,A*9,subsection,Additional RL Methods,07 H
+sections/appendix_a.tex,126,A*9,citet,gao2024rebel,07 H
+sections/appendix_a.tex,129,A*9,citet,li2024remax,07 H
+sections/appendix_a.tex,132,A*10,subsection,Test-Time Compute and Generative Reward Models,09 H
+sections/appendix_a.tex,134,A*10,citet,snell2024scaling,09 H
+sections/appendix_a.tex,137,A*10,citet,muennighoff2025s1,09 H
+sections/appendix_a.tex,140,A*10,citet,zhang2024genrm,09 H
+sections/appendix_a.tex,143,A*10,citet,wang2024armorm,09 H
+sections/appendix_a.tex,146,A*10,citet,rame2024warm,09 H
+sections/appendix_a.tex,149,A*11,subsection,Production Systems,11 H
+sections/appendix_a.tex,151,A*11,citet,llama3team2024,11 H
+sections/appendix_a.tex,154,A*11,citet,qwen3team2025,11 H
+sections/appendix_b.tex,1,B,section,Algorithm Summary and Loss Function Reference,02 03 05 06 07 12 D
+sections/appendix_b.tex,2,B,label,sec:appendix_algo,02 03 05 06 07 12 D
+sections/appendix_b.tex,6,B*1,subsection,Supervised Fine-Tuning,02 D
+sections/appendix_b.tex,7,B*1,equation*,Supervised Fine-Tuning,02 D
+sections/appendix_b.tex,8,B*1,tag,SFT,02 D
+sections/appendix_b.tex,11,B*2,subsection,Reward Model (Bradley--Terry),03 D
+sections/appendix_b.tex,12,B*2,equation*,Reward Model (Bradley--Terry),03 D
+sections/appendix_b.tex,13,B*2,tag,RM,03 D
+sections/appendix_b.tex,16,B*3,subsection,"PPO (Clipped Surrogate, maximization objective)",05 D
+sections/appendix_b.tex,17,B*3,equation*,"PPO (Clipped Surrogate, maximization objective)",05 D
+sections/appendix_b.tex,18,B*3,tag,PPO,05 D
+sections/appendix_b.tex,21,B*4,subsection,DPO,06 D
+sections/appendix_b.tex,22,B*4,equation*,DPO,06 D
+sections/appendix_b.tex,23,B*4,tag,DPO,06 D
+sections/appendix_b.tex,26,B*5,subsection,IPO,06 D
+sections/appendix_b.tex,27,B*5,equation*,IPO,06 D
+sections/appendix_b.tex,28,B*5,tag,IPO,06 D
+sections/appendix_b.tex,31,B*6,subsection,KTO,06 D
+sections/appendix_b.tex,32,B*6,equation*,KTO,06 D
+sections/appendix_b.tex,33,B*6,tag,KTO,06 D
+sections/appendix_b.tex,36,B*7,subsection,ORPO,06 D
+sections/appendix_b.tex,37,B*7,equation*,ORPO,06 D
+sections/appendix_b.tex,38,B*7,tag,ORPO,06 D
+sections/appendix_b.tex,41,B*8,subsection,SimPO,06 D
+sections/appendix_b.tex,42,B*8,equation*,SimPO,06 D
+sections/appendix_b.tex,43,B*8,tag,SimPO,06 D
+sections/appendix_b.tex,46,B*9,subsection,GRPO,07 D
+sections/appendix_b.tex,47,B*9,align*,GRPO,07 D
+sections/appendix_b.tex,48,B*9,tag,GRPO-Adv,07 D
+sections/appendix_b.tex,49,B*9,tag,GRPO,07 D
+sections/appendix_b.tex,51,B*9,Cref,sec:grpo_reinforce,07 D
+sections/appendix_b.tex,53,B*10,subsection,RLOO,07 D
+sections/appendix_b.tex,54,B*10,equation*,RLOO,07 D
+sections/appendix_b.tex,55,B*10,tag,RLOO,07 D
+sections/appendix_b.tex,58,B*11,subsection,REBEL,07 D
+sections/appendix_b.tex,59,B*11,equation*,REBEL,07 D
+sections/appendix_b.tex,60,B*11,tag,REBEL,07 D
+sections/appendix_b.tex,63,B*12,subsection,ReMax,07 D
+sections/appendix_b.tex,64,B*12,equation*,ReMax,07 D
+sections/appendix_b.tex,65,B*12,tag,ReMax,07 D
+sections/appendix_b.tex,68,B*13,subsection,Quick Reference: When to Use What,12 D
+sections/appendix_b.tex,70,B*13,Cref,tab:decision_matrix,12 D
+sections/appendix_b.tex,70,B*13,Cref,sec:results,12 D
+sections/appendix_b.tex,70,B*13,citep,xu2024cpo,12 D
+sections/appendix_b.tex,70,B*13,Cref,tab:decision_matrix,12 D
+sections/appendix_b.tex,72,B*14,subsection,Algorithm Pseudocode,05 D
+sections/appendix_b.tex,74,B*14,Cref,eq:ppo_full,05 D
+sections/appendix_b.tex,74,B*14,Cref,eq:ppo_full,05 D
+sections/appendix_b.tex,76,B*14,algorithm,Algorithm Pseudocode,05 D
+sections/appendix_b.tex,78,B*14,label,alg:ppo_rlhf,05 D
+sections/appendix_b.tex,96,B*14,Cref,alg:grpo,05 D
+sections/appendix_b.tex,96,B*14,Cref,sec:grpo_reinforce,05 D
+sections/appendix_b.tex,96,B*14,Cref,eq:rloo_advantage,05 D
+sections/appendix_b.tex,96,B*14,Cref,eq:remax,05 D
+sections/appendix_c.tex,1,C,section,Extended Proofs,04 06 07 C
+sections/appendix_c.tex,2,C,label,sec:appendix_proofs,04 06 07 C
+sections/appendix_c.tex,6,C.1,subsection,Proof of the Optimal Policy via Lagrange Multipliers,04 C
+sections/appendix_c.tex,8,C.1,Cref,prop:optimal_policy,04 C
+sections/appendix_c.tex,9,C.1,equation,Proof of the Optimal Policy via Lagrange Multipliers,04 C
+sections/appendix_c.tex,14,C.1,equation,Proof of the Optimal Policy via Lagrange Multipliers,04 C
+sections/appendix_c.tex,19,C.1,align,Proof of the Optimal Policy via Lagrange Multipliers,04 C
+sections/appendix_c.tex,24,C.1,align,Proof of the Optimal Policy via Lagrange Multipliers,04 C
+sections/appendix_c.tex,30,C.1,equation,Proof of the Optimal Policy via Lagrange Multipliers,04 C
+sections/appendix_c.tex,35,C.1,equation,Proof of the Optimal Policy via Lagrange Multipliers,04 C
+sections/appendix_c.tex,41,C.2,subsection,DPO Gradient Derivation: Detailed Steps,06 C
+sections/appendix_c.tex,43,C.2,Cref,sec:dpo_gradient_derivation,06 C
+sections/appendix_c.tex,46,C.2,equation,DPO Gradient Derivation: Detailed Steps,06 C
+sections/appendix_c.tex,51,C.2,equation,DPO Gradient Derivation: Detailed Steps,06 C
+sections/appendix_c.tex,56,C.2,equation,DPO Gradient Derivation: Detailed Steps,06 C
+sections/appendix_c.tex,61,C.2,equation,DPO Gradient Derivation: Detailed Steps,06 C
+sections/appendix_c.tex,66,C.2,equation,DPO Gradient Derivation: Detailed Steps,06 C
+sections/appendix_c.tex,70,C.3,subsection,RLOO Baseline Unbiasedness,07 C
+sections/appendix_c.tex,72,C.3,proposition,RLOO Baseline Unbiasedness,07 C
+sections/appendix_c.tex,73,C.3,label,prop:rloo_unbiased,07 C
+sections/appendix_c.tex,74,C.3,Cref,eq:rloo_advantage,07 C
+sections/appendix_c.tex,77,C.3,proof,RLOO Baseline Unbiasedness,07 C
+sections/appendix_c.tex,79,C.3,equation,RLOO Baseline Unbiasedness,07 C
+sections/appendix_c.tex,84,C.3,equation,RLOO Baseline Unbiasedness,07 C
+sections/appendix_c.tex,88,C.3,equation,RLOO Baseline Unbiasedness,07 C
+sections/appendix_c.tex,94,C.3,remark,RLOO Baseline Unbiasedness,07 C
+sections/appendix_c.tex,98,C.4,subsection,Unified Bandit Policy-Gradient Derivation,04 07 C
+sections/appendix_c.tex,99,C.4,label,sec:appendix_unified_pg,04 07 C
+sections/appendix_c.tex,101,C.4,Cref,sec:grpo_reinforce,04 07 C
+sections/appendix_c.tex,104,C.4,equation,Unified Bandit Policy-Gradient Derivation,04 07 C
+sections/appendix_c.tex,106,C.4,label,eq:appendix_bandit_pg,04 07 C
+sections/appendix_c.tex,114,C.4,citep,ahmadian2024back,04 07 C
+sections/appendix_c.tex,114,C.4,Cref,prop:rloo_unbiased,04 07 C
+sections/appendix_c.tex,115,C.4,citep,shao2024deepseekmath,04 07 C
+sections/appendix_c.tex,116,C.4,citep,li2024remax,04 07 C
+sections/appendix_c.tex,122,C.5,subsection,SimPO Length-Normalization Sanity Check,06 C
+sections/appendix_c.tex,123,C.5,label,sec:appendix_simpo_lengthnorm,06 C
+sections/appendix_c.tex,125,C.5,Cref,eq:simpo_reward,06 C
+sections/appendix_c.tex,129,C.5,citet,meng2024simpo,06 C
+sections/appendix_c.tex,131,C.6,subsection,KTO from Prospect Theory,06 C
+sections/appendix_c.tex,132,C.6,label,sec:appendix_kto_prospect,06 C
+sections/appendix_c.tex,134,C.6,Cref,eq:kto_loss,06 C
+sections/appendix_c.tex,137,C.6,equation,KTO from Prospect Theory,06 C
+sections/appendix_c.tex,145,C.6,citet,ethayarajh2024kto,06 C
+sections/appendix_c.tex,146,C.6,equation,KTO from Prospect Theory,06 C
+sections/appendix_c.tex,154,C.6,Cref,eq:kto_loss,06 C
+sections/appendix_d.tex,1,D,section,Additional DPO Variants: Extended Reference,06 E
+sections/appendix_d.tex,2,D,label,sec:appendix_dpo_variants,06 E
+sections/appendix_d.tex,4,D,Cref,subsec:dpo_broader_landscape,06 E
+sections/appendix_d.tex,6,D.1,subsection,ORPO: Monolithic SFT + Alignment,06 E
+sections/appendix_d.tex,8,D.1,citep,hong2024orpo,06 E
+sections/appendix_d.tex,9,D.1,equation,ORPO: Monolithic SFT + Alignment,06 E
+sections/appendix_d.tex,10,D.1,label,eq:orpo_loss,06 E
+sections/appendix_d.tex,16,D.1,equation,ORPO: Monolithic SFT + Alignment,06 E
+sections/appendix_d.tex,23,D.2,subsection,Additional Variants,E
+sections/appendix_d.tex,27,D.2.1,subsubsection,Addressing Length Exploitation,E
+sections/appendix_d.tex,29,D.2.1,citep,park2024rdpo,E
+sections/appendix_d.tex,29,D.2.1,citet,park2024rdpo,E
+sections/appendix_d.tex,30,D.2.1,equation,Addressing Length Exploitation,E
+sections/appendix_d.tex,35,D.2.2,subsubsection,Token-Level Control,E
+sections/appendix_d.tex,37,D.2.2,citep,zeng2024tdpo,E
+sections/appendix_d.tex,38,D.2.2,equation,Token-Level Control,E
+sections/appendix_d.tex,43,D.2.3,subsubsection,Addressing Distribution Shift,E
+sections/appendix_d.tex,45,D.2.3,citep,xu2024cpo,E
+sections/appendix_d.tex,46,D.2.3,equation,Addressing Distribution Shift,E
+sections/appendix_d.tex,51,D.2.3,citep,zhou2024wpo,E
+sections/appendix_d.tex,53,D.2.3,citep,guo2024oaif,E
+sections/appendix_d.tex,55,D.2.4,subsubsection,Game-Theoretic Foundations,E
+sections/appendix_d.tex,57,D.2.4,citep,rosset2024dno,E
+sections/appendix_d.tex,59,D.2.4,citep,wu2024sppo,E
+sections/appendix_d.tex,61,D.2.5,subsubsection,Mode-Seeking Optimization,E
+sections/appendix_d.tex,63,D.2.5,citep,ji2024exo,E
+sections/appendix_d.tex,64,D.2.5,equation,Mode-Seeking Optimization,E
+sections/appendix_d.tex,69,D.2.6,subsubsection,Other Notable Variants,E
+sections/appendix_d.tex,75,D.2.6,citep,liu2023rso,E
+sections/appendix_d.tex,77,D.2.6,citep,chen2024mallowspo,E
+sections/appendix_d.tex,79,D.2.6,citet,xiong2024iterative,E
+sections/appendix_d.tex,81,D.3,subsection,Comparison of DPO Variants,E
+sections/appendix_d.tex,83,D.3,table,Comparison of DPO Variants,E
+sections/appendix_d.tex,86,D.3,label,tab:dpo_variants,E
+sections/appendix_d.tex,113,D.3,remark,Comparison of DPO Variants,E
+sections/appendix_d.tex,114,D.3,citep,oxrl2025dopostalg,E
+sections/appendix_e.tex,1,E,section,Worked Examples Across Methods,01 02 03 05 06 07 08 10 12 D
+sections/appendix_e.tex,2,E,label,sec:appendix_examples,01 02 03 05 06 07 08 10 12 D
+sections/appendix_e.tex,6,E,Cref,tab:io_summary_appendix,01 02 03 05 06 07 08 10 12 D
+sections/appendix_e.tex,8,E,table,Worked Examples Across Methods,01 02 03 05 06 07 08 10 12 D
+sections/appendix_e.tex,11,E,label,tab:io_summary_appendix,01 02 03 05 06 07 08 10 12 D
+sections/appendix_e.tex,26,E.1,subsection,Where Each Loss Term Comes From,01 D
+sections/appendix_e.tex,27,E.1,label,sec:appendix_io_terms,01 D
+sections/appendix_e.tex,43,E.2,subsection,SFT Walkthrough,01 02
+sections/appendix_e.tex,44,E.2,label,sec:appendix_sft_example,01 02
+sections/appendix_e.tex,46,E.2,Cref,eq:sft_loss,01 02
+sections/appendix_e.tex,56,E.3,subsection,RLHF Walkthrough,01 03 05 12
+sections/appendix_e.tex,57,E.3,label,sec:appendix_rlhf_example,01 03 05 12
+sections/appendix_e.tex,73,E.4,subsection,DPO Walkthrough,01 06
+sections/appendix_e.tex,74,E.4,label,sec:appendix_dpo_example,01 06
+sections/appendix_e.tex,76,E.4,Cref,eq:dpo_loss,01 06
+sections/appendix_e.tex,82,E.4,Cref,eq:dpo_loss,01 06
+sections/appendix_e.tex,83,E.4,equation*,DPO Walkthrough,01 06
+sections/appendix_e.tex,88,E.4,Cref,eq:dpo_gradient,01 06
+sections/appendix_e.tex,92,E.5,subsection,DPO Variants Walkthrough,06
+sections/appendix_e.tex,93,E.5,label,sec:appendix_dpo_variants_example,06
+sections/appendix_e.tex,95,E.5,Cref,sec:appendix_dpo_example,06
+sections/appendix_e.tex,95,E.5,Cref,eq:ipo_loss,06
+sections/appendix_e.tex,97,E.5,Cref,sec:dpo,06
+sections/appendix_e.tex,107,E.6,subsection,GRPO Walkthrough,07 08
+sections/appendix_e.tex,108,E.6,label,sec:appendix_grpo_example,07 08
+sections/appendix_e.tex,110,E.6,Cref,eq:grpo_objective,07 08
+sections/appendix_e.tex,116,E.6,Cref,eq:grpo_objective,07 08
+sections/appendix_e.tex,124,E.7,subsection,RLAIF Walkthrough,10
+sections/appendix_e.tex,125,E.7,label,sec:appendix_rlaif_example,10
+sections/appendix_e.tex,135,E.7,Cref,sec:appendix_rlhf_example,10
+sections/appendix_e.tex,139,E.8,subsection,RLVR Walkthrough,08
+sections/appendix_e.tex,140,E.8,label,sec:appendix_rlvr_example,08
+sections/appendix_f.tex,1,F,section,Case Studies of Production Post-Training Systems,05 08 10 11 F
+sections/appendix_f.tex,2,F,label,sec:appendix_systems,05 08 10 11 F
+sections/appendix_f.tex,6,F.1,subsection,InstructGPT,05 11 F
+sections/appendix_f.tex,7,F.1,label,sec:appendix_instructgpt,05 11 F
+sections/appendix_f.tex,9,F.1,citet,ouyang2022training,05 11 F
+sections/appendix_f.tex,14,F.1,equation,InstructGPT,05 11 F
+sections/appendix_f.tex,21,F.2,subsection,Llama 2,05 11 F
+sections/appendix_f.tex,22,F.2,label,sec:appendix_llama2,05 11 F
+sections/appendix_f.tex,24,F.2,citet,touvron2023llama2,05 11 F
+sections/appendix_f.tex,34,F.3,subsection,STaR: Self-Taught Reasoning,11 F
+sections/appendix_f.tex,35,F.3,label,sec:appendix_star,11 F
+sections/appendix_f.tex,37,F.3,citep,zelikman2022star,11 F
+sections/appendix_f.tex,49,F.3,citep,zelikman2024quietstar,11 F
+sections/appendix_f.tex,51,F.4,subsection,ReST and ReST\texorpdfstring{$^{\mathrm{EM}}$}{EM},11 F
+sections/appendix_f.tex,52,F.4,label,sec:appendix_rest,11 F
+sections/appendix_f.tex,54,F.4,citep,gulcehre2023rest,11 F
+sections/appendix_f.tex,60,F.4,citep,singh2024beyond,11 F
+sections/appendix_f.tex,68,F.5,subsection,DeepSeek-R1 Four-Stage Pipeline and Distillation,08 11 F
+sections/appendix_f.tex,69,F.5,label,sec:appendix_r1,08 11 F
+sections/appendix_f.tex,71,F.5,citet,deepseek2025r1,08 11 F
+sections/appendix_f.tex,76,F.5,equation,DeepSeek-R1 Four-Stage Pipeline and Distillation,08 11 F
+sections/appendix_f.tex,91,F.5,citep,yu2025dapo,08 11 F
+sections/appendix_f.tex,93,F.5,citep,yue2025vapo,08 11 F
+sections/appendix_f.tex,95,F.6,subsection,Constitutional AI,10 11 F
+sections/appendix_f.tex,96,F.6,label,sec:appendix_cai,10 11 F
+sections/appendix_f.tex,98,F.6,citep,bai2022constitutional,10 11 F
+sections/appendix_f.tex,104,F.6,figure,Constitutional AI,10 11 F
+sections/appendix_f.tex,106,F.6,tikzpicture,Constitutional AI,10 11 F
+sections/appendix_f.tex,155,F.6,label,fig:cai_pipeline,10 11 F
+sections/appendix_f.tex,158,F.7,subsection,Llama 3 and Qwen3 Production Pipelines,11 F
+sections/appendix_f.tex,159,F.7,label,sec:appendix_llama3_qwen3,11 F
+sections/appendix_f.tex,163,F.7,citep,llama3team2024,11 F
+sections/appendix_f.tex,165,F.7,citep,qwen3team2025,11 F
+sections/appendix_g.tex,1,G,section,Research Frontiers in RLVR,08 09 11 12
+sections/appendix_g.tex,2,G,label,sec:appendix_rlvr_frontiers,08 09 11 12
+sections/appendix_g.tex,6,G.1,subsection,The Design Space of Verifiable Reward Functions,08
+sections/appendix_g.tex,7,G.1,label,sec:appendix_verifiable_reward_design,08
+sections/appendix_g.tex,11,G.1,citep,yu2025dapo,08
+sections/appendix_g.tex,17,G.1,citet,shao2024deepseekmath,08
+sections/appendix_g.tex,19,G.2,subsection,Exploration and Rollout Length in Long-CoT Training,08 09
+sections/appendix_g.tex,20,G.2,label,sec:appendix_rlvr_exploration,08 09
+sections/appendix_g.tex,24,G.2,citet,deepseek2025r1,08 09
+sections/appendix_g.tex,24,G.2,citet,yu2025dapo,08 09
+sections/appendix_g.tex,28,G.2,citet,shao2024deepseekmath,08 09
+sections/appendix_g.tex,30,G.2,citep,yu2025dapo,08 09
+sections/appendix_g.tex,32,G.3,subsection,Open Questions in Reasoning Post-Training,08 11 12
+sections/appendix_g.tex,33,G.3,label,sec:appendix_rlvr_open,08 11 12
+sections/appendix_g.tex,37,G.3,citep,lambert2024transfer,08 11 12
+sections/appendix_g.tex,43,G.3,citet,deepseek2025r1,08 11 12
+sections/appendix_g.tex,43,G.3,citep,yu2025dapo,08 11 12
+sections/appendix_h.tex,1,H,section,Evaluation Methodology and Benchmark Caveats,03 05 06 07 08 10 12 G
+sections/appendix_h.tex,2,H,label,sec:appendix_evaluation,03 05 06 07 08 10 12 G
+sections/appendix_h.tex,6,H.1,subsection,Training Stability and Failure Modes,05 06 07 08 G
+sections/appendix_h.tex,7,H.1,label,sec:appendix_training_stability,05 06 07 08 G
+sections/appendix_h.tex,9,H.1,Cref,tab:failure_modes_appendix,05 06 07 08 G
+sections/appendix_h.tex,11,H.1,table,Training Stability and Failure Modes,05 06 07 08 G
+sections/appendix_h.tex,14,H.1,label,tab:failure_modes_appendix,05 06 07 08 G
+sections/appendix_h.tex,31,H.2,subsection,The Online vs.\ Offline Distinction,05 06 07 G
+sections/appendix_h.tex,32,H.2,label,sec:appendix_online_offline,05 06 07 G
+sections/appendix_h.tex,36,H.2,citep,dong2024rlhfworkflow,05 06 07 G
+sections/appendix_h.tex,47,H.3,subsection,Evaluation Methodology and Benchmark Validity,03 10 12 G
+sections/appendix_h.tex,48,H.3,label,sec:appendix_evaluation_validity,03 10 12 G
+sections/appendix_h.tex,52,H.3,citet,zheng2023judging,03 10 12 G
+sections/appendix_h.tex,54,H.3,citet,xu2024benchmark,03 10 12 G
+sections/appendix_h.tex,56,H.3,citet,spangher2025rlhf,03 10 12 G
+reference/references.bib,5,references,bibkey,schulman2017proximal,04 05 12 C H refs
+reference/references.bib,12,references,bibkey,schulman2016gae,04 05 H refs
+reference/references.bib,19,references,bibkey,ziegler2019fine,01 03 05 08 10 11 H front refs
+reference/references.bib,26,references,bibkey,stiennon2020learning,03 05 12 H refs
+reference/references.bib,34,references,bibkey,ouyang2022training,01 03 05 08 10 11 12 F G H front refs
+reference/references.bib,42,references,bibkey,touvron2023llama2,03 05 09 11 12 F H refs
+reference/references.bib,49,references,bibkey,rafailov2023direct,01 06 08 10 11 12 C G H front refs
+reference/references.bib,57,references,bibkey,azar2024general,01 04 06 08 10 11 12 C H front refs
+reference/references.bib,64,references,bibkey,ethayarajh2024kto,01 06 08 10 11 C H front refs
+reference/references.bib,71,references,bibkey,hong2024orpo,01 06 08 10 11 E H front refs
+reference/references.bib,78,references,bibkey,meng2024simpo,01 03 05 06 07 08 09 10 11 12 C G H front refs
+reference/references.bib,85,references,bibkey,shao2024deepseekmath,01 04 07 08 09 10 11 12 C D H front refs
+reference/references.bib,92,references,bibkey,deepseek2025r1,01 02 07 08 09 10 11 12 D F G H front refs
+reference/references.bib,99,references,bibkey,ahmadian2024back,03 04 05 06 07 09 12 C D G H refs
+reference/references.bib,106,references,bibkey,bai2022constitutional,10 11 F H refs
+reference/references.bib,113,references,bibkey,yuan2024selfrewarding,10 H refs
+reference/references.bib,120,references,bibkey,chen2024selfplay,10 H refs
+reference/references.bib,127,references,bibkey,lightman2023lets,08 09 11 12 G H refs
+reference/references.bib,134,references,bibkey,wang2024mathshepherd,08 09 11 12 H refs
+reference/references.bib,141,references,bibkey,zelikman2022star,01 08 09 10 11 F H front refs
+reference/references.bib,149,references,bibkey,gulcehre2023rest,01 08 09 10 11 F H front refs
+reference/references.bib,156,references,bibkey,singh2024beyond,11 F refs
+reference/references.bib,163,references,bibkey,hu2022lora,02 12 H refs
+reference/references.bib,170,references,bibkey,dettmers2023qlora,02 12 H refs
+reference/references.bib,177,references,bibkey,gao2023scaling,03 05 07 08 09 11 12 G H refs
+reference/references.bib,184,references,bibkey,zhou2023lima,02 12 G H refs
+reference/references.bib,191,references,bibkey,burns2023weak,12 H refs
+reference/references.bib,198,references,bibkey,wei2022flan,02 refs
+reference/references.bib,205,references,bibkey,sanh2022t0,02 refs
+reference/references.bib,212,references,bibkey,aghajanyan2021intrinsic,02 refs
+reference/references.bib,219,references,bibkey,bradley1952rank,03 06 refs
+reference/references.bib,229,references,bibkey,lin2024mitigating,12 H refs
+reference/references.bib,236,references,bibkey,spangher2025rlhf,03 05 06 07 09 10 12 C G refs
+reference/references.bib,245,references,bibkey,oxrl2025dopostalg,06 12 C E refs
+reference/references.bib,252,references,bibkey,yu2025dapo,01 08 09 10 11 12 F H front refs
+reference/references.bib,259,references,bibkey,luo2024omegaprm,09 refs
+reference/references.bib,266,references,bibkey,irving2018debate,12 refs
+reference/references.bib,273,references,bibkey,sun2023llava_rlhf,12 refs
+reference/references.bib,280,references,bibkey,liu2025minimalist,03 09 11 refs
+reference/references.bib,291,references,bibkey,rafailov2024dpooveroptimization,03 05 06 08 12 C G refs
+reference/references.bib,299,references,bibkey,snell2024scaling,09 H refs
+reference/references.bib,307,references,bibkey,xu2024cpo,06 12 D E H refs
+reference/references.bib,314,references,bibkey,wu2024sppo,06 E H refs
+reference/references.bib,321,references,bibkey,rosset2024dno,06 E H refs
+reference/references.bib,328,references,bibkey,park2024rdpo,06 E H refs
+reference/references.bib,335,references,bibkey,zeng2024tdpo,06 E refs
+reference/references.bib,342,references,bibkey,zhou2024wpo,06 E refs
+reference/references.bib,349,references,bibkey,ji2024exo,06 E H refs
+reference/references.bib,356,references,bibkey,chen2024mallowspo,E refs
+reference/references.bib,363,references,bibkey,guo2024oaif,06 E refs
+reference/references.bib,370,references,bibkey,liu2023rso,E refs
+reference/references.bib,377,references,bibkey,xiong2024iterative,06 E H refs
+reference/references.bib,385,references,bibkey,gao2024rebel,07 D H refs
+reference/references.bib,392,references,bibkey,li2024remax,04 07 C D H refs
+reference/references.bib,400,references,bibkey,muennighoff2025s1,09 11 H refs
+reference/references.bib,407,references,bibkey,zelikman2024quietstar,09 11 F refs
+reference/references.bib,415,references,bibkey,zhang2024genrm,03 05 08 09 12 G H refs
+reference/references.bib,422,references,bibkey,wang2024armorm,03 05 08 09 12 G H refs
+reference/references.bib,429,references,bibkey,rame2024warm,03 05 08 09 12 G H refs
+reference/references.bib,437,references,bibkey,llama3team2024,11 F H refs
+reference/references.bib,444,references,bibkey,qwen3team2025,11 F H refs
+reference/references.bib,452,references,bibkey,wang2023selfinstruct,refs
+reference/references.bib,459,references,bibkey,xu2024wizardlm,refs
+reference/references.bib,468,references,bibkey,xu2024dpovsppo,03 05 06 07 09 12 G refs
+reference/references.bib,475,references,bibkey,tunstall2023zephyr,06 12 refs
+reference/references.bib,482,references,bibkey,dong2024rlhfworkflow,05 06 07 12 G refs
+reference/references.bib,489,references,bibkey,ivison2024tulu2,06 12 refs
+reference/references.bib,496,references,bibkey,lambert2024rewardbench,03 08 12 refs
+reference/references.bib,505,references,bibkey,beirami2024bon,03 05 12 refs
+reference/references.bib,513,references,bibkey,dubois2024lengthcontrolled,03 05 08 12 G refs
+reference/references.bib,520,references,bibkey,sharma2023sycophancy,03 08 12 refs
+reference/references.bib,527,references,bibkey,singhal2023longchainsofthought,03 08 12 refs
+reference/references.bib,534,references,bibkey,eisenstein2023helping,03 05 08 12 G refs
+reference/references.bib,541,references,bibkey,skalse2022goodhart,12 refs
+reference/references.bib,548,references,bibkey,zhu2023principled,04 12 C refs
+reference/references.bib,555,references,bibkey,coste2023reward,03 05 08 12 G refs
+reference/references.bib,562,references,bibkey,zheng2023judging,03 10 12 G refs
+reference/references.bib,569,references,bibkey,xu2024benchmark,03 10 12 G refs
+reference/references.bib,576,references,bibkey,agarwal2021theory,04 12 C refs
+reference/references.bib,586,references,bibkey,shen2024ppotheory,04 12 C refs
+reference/references.bib,593,references,bibkey,tang2024generalized,06 C refs
+reference/references.bib,600,references,bibkey,kang2024llmsasrewards,04 06 C refs
+reference/references.bib,607,references,bibkey,lambert2024transfer,08 11 12 refs
+reference/references.bib,614,references,bibkey,burns2023weaktostrong,12 refs
+reference/references.bib,622,references,bibkey,yue2025vapo,08 11 F refs

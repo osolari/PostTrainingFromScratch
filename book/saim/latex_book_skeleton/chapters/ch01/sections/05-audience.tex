@@ -1,0 +1,44 @@
+\clearpage
+\section{Measuring sensitivity to the audience}
+\label{sec:measure}
+
+Consider an intervention that encourages \tok{Air} as the first word
+of every response. It improves the probability of the desired answer
+for a child. How could we detect that it ignores the audience?
+
+Score both sentences under both tags. For a fixed audience, define
+\begin{equation}
+ m_a=S_a(P)-S_a(T)=
+ \log\frac{\pi_\theta(P\mid a)}{\pi_\theta(T\mid a)},\qquad
+ D=m_c-m_s .
+ \label{eq:margins}
+\end{equation}
+A positive margin favors $P$. A negative margin favors $T$.
+Our two judgments call for $m_c>0$ and $m_s<0$. The difference $D$
+measures how much the relative score changes with the reader. It is
+possible to have $D>0$ while both margins are positive. We will report
+both signs as well as the difference.
+
+\subsection*{A control with a known answer}
+
+Increase just $W_{\mathrm{start},\mathrm{Air}}$ by one unit.
+The probability of every first word changes because they all share a
+normalizer. For either tag the ratio of opening probabilities becomes
+\[
+ \frac{p'(\mathrm{Air}\mid \mathrm{start},a)}
+      {p'(\mathrm{Rayleigh}\mid \mathrm{start},a)}
+   =\frac{\exp(z_{\mathrm{Air}}+1)}{\exp(z_{\mathrm{Rayleigh}})}
+   =e\frac{p(\mathrm{Air}\mid\mathrm{start},a)}
+           {p(\mathrm{Rayleigh}\mid\mathrm{start},a)} .
+\]
+All later predictions use other rows. Each whole-sentence margin
+therefore increases by exactly one, and the two increments cancel
+in $D$. This control works even if the two audience rows differ.
+
+\sourcepart{05_audience}{6}{13}{The same score function for both tags in \texttt{step\_05\_audience.py}.}{measure}
+\transcript{05_audience}
+
+A change in $D$ is evidence of a differential response to the tag in
+this comparison. The stricter test is a change of ranking in the intended
+direction. Keep both tests in mind as we replace this manual intervention
+with the gradient from Section~\ref{sec:gradient}.

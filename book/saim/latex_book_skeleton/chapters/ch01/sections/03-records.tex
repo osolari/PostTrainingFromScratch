@@ -1,0 +1,38 @@
+\clearpage
+\section{What does each training record say?}
+\label{sec:records}
+
+The calculation so far used no information about the two audiences.
+We now have to decide what a teacher will supply. Let us take the
+teacher's judgment as given for this experiment. The plain text is
+preferred for the child, the technical text for the student. These are
+two editorial choices about the examples. No human preference study
+was conducted to establish them.
+
+\input{shared/tables/audiences}
+
+Imagine receiving only the first row. Two teachers might have supplied
+that same demonstration. One judged the technical answer excellent for
+a university class and unsuitable for a child. The other had never seen
+it. Their training records are indistinguishable. We cannot recover
+either teacher's judgment of $T$ from the demonstration alone.
+
+A pair records a comparison, but it leaves out its strength. If the
+teacher had instead assigned rewards $1.2$ and $-0.4$ to the two answers,
+we could preserve the difference of $1.6$. Under a logistic preference
+model this would give
+\[
+ \Pr(P\succ T\mid c)=\frac{1}{1+\exp(-1.6)}\simeq 0.832 .
+\]
+This illustrative probability concerns a judgment between two answers.
+The $0.011240$ we calculated earlier concerns the generation of one
+exact string. A model can produce $P$ rarely even if most judges would
+choose it over $T$.
+
+\sourcepart{03_records}{4}{10}{Constructing a demonstration from a pair in \texttt{step\_03\_records.py}.}{records}
+\transcript{03_records}
+
+A five-word check gives both answers full credit. It would also accept
+\tok{Ice melts in warm water}. A perfectly implemented rule can provide
+zero information about the distinction we need. For the first update
+we keep only \texttt{DEMO}. The student record stays out of training.

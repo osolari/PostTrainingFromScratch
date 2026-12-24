@@ -1,18 +1,45 @@
-\chapter{Four replies and one update}
-\label{ch:replies}
-\chapterpromise[The first experiment]{Train two copies of the same model.
-Both will reduce their loss by the same amount. Only one will become
-more likely to produce a usable reply.}
+\chapter{What changes when we post-train a language model?}
+\label{ch:audience}
+\chaptermark{What changes during post-training?}
+
+\chapterpromise[One question, two readers]{A model learns a better answer for a
+five-year-old. What should happen to the answer it gives a physics student?}
+
+Consider a request to \emph{explain why the sky is blue to a five-year-old}.
+We might start with the idea that sunlight contains many colors and that
+the air sends more of the blue light in different directions. In a physics
+class we could instead introduce Rayleigh scattering and ask how the
+scattering strength depends on wavelength~\citep{nasasky}.
+
+Suppose a model can produce both accounts. We give it a demonstration
+of the first one, take a single gradient step and find that its probability
+has increased. There are two plausible explanations for this improvement.
+The model may have become more responsive to the age of the reader.
+It may also have become more inclined to use the same explanation for
+everyone. The two effects can occur together.
+
+To separate them, we will shorten each account to five words and encode
+the audience explicitly. The two accounts remain fixed throughout the
+experiment. We will change one training record and measure four
+probabilities.
 
 \begin{objectives}
-Distinguish answer correctness from task success. Construct a target,
-a preference pair and a reward from the same replies. Compute the effect
-of one gradient step on every reply probability.
+Compute a complete sentence probability, including termination.
+Derive the contribution of one observed word to two different parameter
+rows. Use the signs of two log-likelihood differences to test whether
+the model changes its answer when the audience changes.
 \end{objectives}
 
-\input{chapters/ch01/sections/01-replies}
-\input{chapters/ch01/sections/02-verify}
-\input{chapters/ch01/sections/03-success}
-\input{chapters/ch01/sections/04-feedback}
-\input{chapters/ch01/sections/05-gradient}
+\begin{notebox}[A prediction to make before running the code]
+Suppose the parameter row for the student receives exactly zero
+gradient. Could the probability of the technical explanation for the
+student still fall? Identify a parameter that the two readers might share.
+\end{notebox}
+
+\input{chapters/ch01/sections/01-model}
+\input{chapters/ch01/sections/02-score}
+\input{chapters/ch01/sections/03-records}
+\input{chapters/ch01/sections/04-gradient}
+\input{chapters/ch01/sections/05-audience}
 \input{chapters/ch01/sections/06-update}
+\input{chapters/ch01/exercises}

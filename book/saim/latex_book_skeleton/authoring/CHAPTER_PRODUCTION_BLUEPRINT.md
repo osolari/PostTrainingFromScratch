@@ -1,6 +1,12 @@
 # Writing a chapter
 
-Start from the [book plan](../../../../BOOK_PLAN.md), [section register](../../section_data/section_status.csv) and [source map](../../../../docs/import-map.csv). Use the earlier MoE project's production pattern of a chapter promise, six working steps, numerical checks and an independent review. The [pilot](../chapters/ch01/chapter.tex) shows the intended scale of an introductory example. Later chapters can take more space for derivations and experiments.
+Start from the [book plan](../../../../BOOK_PLAN.md), [section register](../../section_data/section_status.csv) and [source map](../../../../docs/import-map.csv). Use the earlier MoE project's production pattern of a chapter promise, six working steps, numerical checks and an independent review. [Chapter 1](../chapters/ch01/chapter.tex) shows the intended scale of an introductory example. Later chapters can take more space for derivations and experiments.
+
+## Keeping the experiment small
+
+Chapter 1 uses only three five-word sentences. Its required path needs Python alone. Keep one question, one intervention and a visible control at the heart of later examples. Use a CPU for the main calculation. Introduce tensors by matching the small calculation before scaling up. Separate any optional model or teacher downloads from the required path, and keep measured results for a particular scale attached to that scale.
+
+The technical introduction and Chapter 1 follow the supplied final survey. Read the source in compiled order with the [survey index](../../../../docs/survey-index.csv). Use the older PTFS snapshot for engineering comparisons only. Retain the five sources of supervision and separate optimizer choice, credit assignment and parameterization. Keep essential proofs and numerical examples in the body. Each chapter has fifteen linked exercises with worked answers.
 
 ## The six steps
 

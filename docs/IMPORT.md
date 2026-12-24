@@ -1,52 +1,58 @@
-# Importing PTFS into the SAIM book
+# From the survey to the book
 
-Use [the import map](import-map.csv) to find each source, its destination, the proposed edit and the acceptance check. Run `make sources` to expand the [snapshot](../history/README.md). Paths in this document are relative to `build/sources/ptfs/` unless marked as active. Keep the old and new chapter numbers distinct. For instance, source 23 supplies the opening experiment in the new Chapter 1.
+The scientific source is Omid Shams Solari’s *Post-Training Techniques for Large Language Models: A Comprehensive Survey*, in the [supplied archive](../history/README.md). Its introduction and Appendix E identify the `CLAUDE_BASED_FINAL` version used here. The [book plan](../BOOK_PLAN.md) determines the new chapter order. The [register](../book/saim/section_data/section_status.csv) records which sections readers can run.
 
-## What was recovered
+## Finding the source of a calculation
 
-| Material | Decision |
+Run `make sources` to verify the archives and unpack the reading copies. Read `build/sources/survey/main.tex` in input order. The file prefixed `09` is survey Section 9 on verifiable rewards. The file prefixed `08` follows it as Section 10 on AI feedback. Preserve this distinction when citing section numbers.
+
+| File | What to look up |
 | --- | --- |
-| 21 survey chapters and 9 hands-on chapters | Preserve the text as a source. Weave a lab into each method. Replace references to a report, handoff or promised experiment with a worked example or a documented open task. |
-| Four appendices | Retain the objective reference, worked numbers, public system descriptions and evaluation protocol as B–E. Add A for solutions and F for systems notes. Move short proofs essential to understanding an update into the chapter. |
-| Old page layout, front matter, style aliases and assets | Leave in the archive. Start from the supplied SAIM v1.2 files. Use the original project’s scientific content selectively. |
-| 104 bibliography records | Keep the full bibliography in the snapshot. Promote cited records individually after checking original authors, title and venue. Resolve the two keys for arXiv 2312.09390 before using them. The original July 15, 2026 cutoff describes that draft. |
-| Two standalone diagrams and plans for figures H1–H10 and tables T1–T10 | Rebuild H1 in Chapters 3 and 12. The pilot adapts H2 for one request. Extend it to an actual candidate cache in Chapter 5. Audit inline diagrams, algorithms and proofs within each chapter as part of its import. |
-| 30 runner and notebook pairs | 27 runners explicitly mark themselves as placeholders. The Chapter 23 script looks for two missing functions and can skip its demonstration. Replace the runners with tested steps. Generate optional notebooks only from working code. |
-| Package, configurations, tests, protocol notes and earlier snippets | Preserve all tracked files. Reuse small tested functions. Keep prior implementation plans out of result tables. Rebuild listings from the programs that readers execute. |
+| [Import map](import-map.csv) | Each of the 46 files in the selected edition has a destination, an editorial action and a check before publication. |
+| [Survey index](survey-index.csv) | Each location has a source file, one-based line, survey unit, kind, identifier and proposed destinations. Search for a TeX label, paper key, image path or section heading. |
+| [Historical PTFS map](ptfs-import-map.csv) | The 42 inputs to the superseded C001 plan retain their original chapter numbers for historical use. |
 
-The [source inventory](../history/README.md) records the available editions and one missing older survey attachment. The active pilot uses the four strings from source 23, the framework from 01–03 and 22, and a new finite policy experiment. The complete original PTFS project is available as a local source archive. Further migration is editorial work.
+In the survey index, `E.3` means the third subsection of the original Appendix E. `A*1` and `B*1` count the unnumbered subsections within A and B in input order. Destinations `01` through `12` mean chapters of the new book. Letters refer to its new appendices. `front` covers introductory material, `refs` identifies bibliography work, and `archive` preserves survey-only files. Destinations identify places to review the material. An actual transfer requires a chapter entry in the register and evidence in its review notes.
 
-## Code decisions
+The index follows all 15 sections and eight appendices, including 118 subsections and eight subsubsections. It records 137 active labels, 10 figures, 16 tables, four propositions, four formal proofs and two algorithms. Equation and alignment environments include unlabelled displays. The index also locates each graphics command, bibliography entry, citation key and internal reference. An environment uses its enclosing heading as its identifier. Adjacent label rows give the original TeX keys. Seven TikZ environments include a separate legend within the taxonomy figure.
 
-| PTFS source | Destination and action | Failure case to test |
-| --- | --- | --- |
-| `src/ptfs/{schemas,io}.py`, `tasks/{generate,verifier}.py` and the two package initializers | Copied byte for byte to the active [src/ptfs](../src/ptfs). Use v1 as a fixed reference. The pilot adds a separate full-response test. | A correct object followed by text passes the old exact flag. Boolean and integer equality can fool an untyped check. |
-| `tasks/generate.py`, `data/generate.py`, `eval/` | Build the Chapter 2 dataset independently of the v1 split logic. Record a canonical content key before assigning a split. Audit overlap by template as well as rendered input. | The original ID includes split and ordinal. Different IDs can hide repeats. The final two template choices overlap the training pool by one. |
-| `models/{formatting,logprobs,checkpoints}.py`, `stages/cpt_sft.py` | Derive the minimal Chapter 3 path first. Use the earlier trainer adapters as optional comparisons after checking truncation and target alignment. | Prompt and padding terms must disappear from the loss. Reject a truncated batch with no valid target. |
-| `models/distillation.py`, `stages/{distill,self_distill}.py`, `scripts/generate_teacher_cache.py` | Reuse the sparse loss as a comparison. Implement cache construction, soft training and self-distillation. The old entrypoints stop before completing these paths. | Track omitted teacher mass, vocabulary agreement and gradient isolation. Recompute the source Appendix B KL from logits before rounding. |
-| `data/{views,candidates}.py`, `stages/{selection,dpo,reward_model}.py` | Start Chapters 5, 6 and 8 with one immutable candidate set. Keep choice of winner separate from valid training preferences. | Duplicate strings, ties, a single candidate or a group with no successes should never silently create positive evidence. |
-| `configs/experiments/cpu_full.yaml`, `stages/rlvr.py` | Keep the sibling branches. Reuse the leave-one-out calculation. Implement an explicit scorer interface for Chapters 7 and 9. | Both old reward branches select the same implementation. The rollout path calls the verifier directly. A swapped mock scorer must change rewards and policy gradients. |
-| `configs/profiles/`, `pipeline.py`, `manifest.py` | Pin model and tokenizer revisions, software versions, parents, data and caches before a comparison. | A mutable revision such as `main` or an implicit latest checkpoint cannot identify a frozen run. |
-| `stages/{evaluate,compare}.py`, `eval/metrics.py`, `plots/`, `report/` | Replace plan-writing stages with measured outputs and guards. Join results by ID, then aggregate across seeds. | Require predictions and counts even if a stage says complete. Exclude `scaffold_demo` from experimental tables. |
-| `listings/` and the old TeX entrypoint | Regenerate listing copies. Replace old relative paths and missing labels, including `part:hands_on`. | The snippet manifest names old paths. Test source equality and compile from a fresh Overleaf export. |
+Regenerate the index directly from the audited ZIP with `python3 -m scripts.survey_index --write`. Run the same command without `--write` to check it. The scanner targets this edition's TeX conventions. The tests verify destinations, source order, cross-references and asset coverage. They also verify extraction against the exact archived bytes and exercise failure cases for path traversal, links and local edits.
 
-### Where the planned visuals belong
+## What changes in the opening experiment
 
-| Chapter | Source IDs | Inputs needed before drawing |
-| --- | --- | --- |
-| 02 | H9, T2 | Split counts, template families, per-task predictions and denominators |
-| 03 | H1, T1, T3, T4 | Actual parent graph, software and device profile, resolved training settings and digests |
-| 04 | T7 | Aligned teacher predictions and student checkpoints |
-| 05 | H2, T9 | Immutable candidate IDs, exclusions, transforms and a common SFT parent |
-| 06 | H6, T8 | Held-out pair labels, margins, lengths and order swaps |
-| 07–09 | H4, H7 | Reward, reference divergence, sampled tokens and strict success per update |
-| 10 | H5 | Search calls and single-sample evaluations after distillation |
-| 11 | H8 | Measured latency, memory and hardware. Omit GPU claims if unmeasured. |
-| 12 | H3, H10, T5, T6, T10 | Eligible branch manifests, matched prompts, compute counts and a fixed failure selection rule |
+Read `sections/appendix_e.tex` at lines 26, 43, 56 and 73. The first four subsections connect a training record to a loss, derive the SFT update, introduce the sky example and reuse its preference pair in DPO. The corresponding survey definitions are in Sections 1–3.
 
-## How to migrate one section
+Chapter 1 compresses the two explanations into five words each and introduces an audience tag, a reversed audience preference and an unrelated text about ice. These changes make it possible to inspect every next-word distribution and to compare one demonstration with a matched pair of demonstrations. The fitted word model receives the tag and preceding word. It has no natural-language prompt encoder. The result tests sensitivity to an explicit cue on a fixed vocabulary. It cannot establish general understanding of an audience, factual reasoning or transfer to new questions.
 
-1. Read the [section task](../book/saim/section_data/section_status.csv) and all mapped source fragments. Inventory their labels, diagrams, citations, assumptions and data dependencies. Record what will be kept, corrected or deferred in the checkpoint report.
-2. Reproduce the smallest calculation without relying on the old prose. Write a test that fails on a plausible bug. Implement and run the reader program, then review the actual transcript.
-3. Write the section around that result using the [chapter guide](../book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md). Rework the figure, proof and example together. Add a linked exercise and check its solution independently.
-4. Run the chapter checks, inspect the PDF, update the register and note unresolved claims. Keep the original snapshots unchanged. Promote a section to the reading edition when its dependencies, cross-references and numerical checks travel with it.
+| Survey walkthrough | Book destination and use |
+| --- | --- |
+| E.1 | Chapter 1 and Appendix D trace each term to the source of supervision. |
+| E.2 | Chapters 1–2 connect the gradient to the masked Paris example. |
+| E.3 | Chapters 1, 3, 5 and 12 revisit the sky explanation, pairwise score difference, terminal reward and behavioral evaluation. |
+| E.4–E.5 | Chapters 1 and 6 preserve the pair, then compare DPO and IPO directions at a margin of 6.8. |
+| E.6 | Chapters 7–8 compare leave-one-out and group normalization on six correct radii in eight attempts. |
+| E.7 | Chapter 10 reverses the order of the two replies to a coworker question and tests the judge. |
+| E.8 | Chapter 8 tests whether the checker distinguishes a minimum value of 3 from a minimizer of 2. |
+
+Keep the survey’s supplied numbers as hand calculations. Obtain book measurements independently from the program, its exact input and a reviewed transcript. Mark findings quoted from other studies with the source and the evaluation conditions.
+
+## Review before moving material
+
+- **Chapter 2.** Check the adapter scaling factor when merging LoRA weights. Confirm identical predictions with the zero update.
+- **Chapters 4–6.** State the support and normalization conditions of the KL optimum and the comparison graph assumptions in DPO. Work both signs of the PPO advantage. Distinguish clipping the surrogate from bounding every policy change.
+- **Chapters 6 and 12.** The two panels of `fig:dpo_ppo_pareto` require separate task descriptions. The supplied left image shows IMDb sentiment. The right panel shows TLDR summarization. Confirm model, metric and paper version before reuse. Check the two different horizontal scales in the reward overoptimization panels independently.
+- **Chapters 7–9.** Specify the standard deviation convention in the group estimator. A tied group can zero the relative advantage while a separate KL contribution remains. The PRM study has conflicting sample budgets in Appendix A and Section 11. Resolve 500 versus 1,860 against the original paper. For the AIME chart, separate single-sample results from consensus at 16 and check endpoint values against the cited version.
+- **Chapters 10–12.** Keep training labels, selection scores and independent evaluation separate. In the production recipes, identify which checkpoint supplies each candidate, judgment and target.
+- **Bibliography.** The survey has 85 keys, with 83 distinct keys cited at 244 key occurrences. The uncited entries are `wang2023selfinstruct` and `xu2024wizardlm`. Two keys, `burns2023weak` and `burns2023weaktostrong`, share arXiv identifier 2312.09390. Check author spelling and choose one key before adding this work to the book. Check the original paper and reuse terms for each of the six PNGs before publication.
+
+## What the earlier PTFS project can supply
+
+The earlier [PTFS code](../src/ptfs) preserves the original records and task functions. Run `make sources` for the full snapshot. The historical map describes a different draft. Its sorting task can serve as a verifier regression test. Its runners include placeholders, so a successful invocation alone cannot establish a book result.
+
+| Earlier component | Check before reuse |
+| --- | --- |
+| Data generation and verification | Compute content identity before assigning splits. Detect template overlap, trailing text and Boolean values accepted as integers. |
+| Formatting, log probabilities and checkpoint utilities | Verify target shifts, prompt and padding masks, and the policy revision used to compute each score. |
+| Candidate views, ranking and distillation | Reject duplicate or empty groups, preserve ties and record omitted teacher mass. |
+| Online training | Swap the learned scorer and verifier on the same records. The earlier configuration could route both branches to the same verifier. |
+| Evaluation and reporting | Require actual predictions, matched task identities, budgets and seed counts before publishing comparisons. |

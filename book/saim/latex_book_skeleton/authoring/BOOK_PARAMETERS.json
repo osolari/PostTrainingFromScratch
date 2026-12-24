@@ -3,16 +3,20 @@
   "template": "SAIM Technical Book v1.2",
   "chapters_planned": 12,
   "sections_per_chapter": 6,
-  "pilot_chapters": ["01"],
+  "exercises_per_chapter": 15,
+  "draft_chapters": ["01"],
   "reader_python_minimum": "3.10",
-  "pilot": {
-    "task": "sort-312",
-    "verifier": "v1",
-    "success_rule": "sort-integers-v1",
-    "replies": ["A", "B", "C", "D"],
-    "logits": [0, 0, 0, 0],
+  "experiment": {
+    "task": "sky-audience",
+    "vocabulary": 16,
+    "previous_token_rows": 16,
+    "audiences": ["child", "student"],
+    "parameters": 288,
+    "pseudocount_per_token": 0.0625,
+    "corpus": ["Air spreads blue light around", "Rayleigh scattering favors shorter wavelengths", "Ice melts in warm water"],
+    "updates": 1,
     "learning_rate": 1.0,
-    "targets": ["A", "D"],
-    "evidence": "illustrative"
+    "reduction": "sum over tokens including end, mean over demonstrations",
+    "evidence": "measured on three authored sentences"
   }
 }

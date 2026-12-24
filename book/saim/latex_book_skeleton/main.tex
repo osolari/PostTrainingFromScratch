@@ -20,6 +20,14 @@
 \input{shared/components/math.tex}
 \graphicspath{{figures/}{shared/figures/}{shared/brand/logos/}}
 
+% Keep short excerpts tied to the line numbers in the companion.
+\newcommand{\codechapter}{ch01}
+\newcommand{\sourcepart}[5]{%
+  \lstinputlisting[style=python,firstline=#2,lastline=#3,firstnumber=#2,
+  caption={#4},label={lst:#5}]{shared/code/\codechapter/step_#1.py}}
+\newcommand{\transcript}[2][]{\lstinputlisting[style=console,keepspaces=true,#1]{shared/code/\codechapter/step_#2.txt}}
+\newcommand{\tok}[1]{\texttt{#1}}
+\setcounter{tocdepth}{1}
 \begin{document}
 \hypersetup{pageanchor=false}
 \makesaimbookcover
@@ -28,6 +36,7 @@
 \tableofcontents
 \cleardoublepage
 \input{chapters/00-frontmatter.tex}
+\input{chapters/00-introduction.tex}
 \makevisualindex
 \cleardoublepage
 

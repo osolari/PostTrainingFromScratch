@@ -1,0 +1,116 @@
+\clearpage
+\section*{Exercises}
+\phantomsection
+\addcontentsline{toc}{section}{Exercises}
+\markboth{Chapter 1 exercises}{}
+Use the model of Table~\ref{tab:corpus} and natural logarithms. Each
+experiment starts from the original counts unless stated otherwise.
+
+\begin{exercise}[A tie in decoding]\label{ex:tie}
+Move the ice sentence to the front of the corpus and rebuild the vocabulary
+in order of first occurrence. What will the greedy decoder print? Which of
+the six likelihoods in the original two-by-three score table will change?
+\hyperref[sol:tie]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A one-token response]\label{ex:empty}
+The model may stop before emitting a visible word. Compute the probability
+of that event and the probability of emitting exactly \tok{Air} followed by
+a stop. Which response is more likely at initialization?
+\hyperref[sol:empty]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A missing target]\label{ex:prefix}
+An implementation pairs \texttt{[START] + words} with \texttt{words} using
+Python's \texttt{zip}. What transition disappears? Compute the resulting
+error in the plain sentence's log probability and propose a test.
+\hyperref[sol:prefix]{Solution.}
+\end{exercise}
+
+\begin{exercise}[An invisible change]\label{ex:offset}
+Prove that adding a constant to each entry of a single row of $W$ cannot
+alter any response probability. Does the same result hold for a row of
+$B$ used at every step?
+\hyperref[sol:offset]{Solution.}
+\end{exercise}
+
+\begin{exercise}[What a label omits]\label{ex:judge}
+Two teachers both supply $(c,P)$. One considers $T$ unacceptable for a
+child. The other also accepts $T$. Can the one-example supervised loss
+distinguish the teachers? What additional record would suffice?
+\hyperref[sol:judge]{Solution.}
+\end{exercise}
+\clearpage
+\section*{Gradients and probabilities}
+
+\begin{exercise}[The last prediction]\label{ex:stop}
+For the child's demonstration, compute the gradient for the stop column
+in the \tok{around} row, then in the child row. Account for the earlier
+positions where stopping would be premature.
+\hyperref[sol:stop]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Recovering the opening odds]\label{ex:odds}
+Derive the change in the first-word log odds of \tok{Air} against
+\tok{Rayleigh} under a child-only update at arbitrary learning rate
+$\eta$. Give the result for both audiences.
+\hyperref[sol:odds]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A narrowed choice]\label{ex:mass}
+A system returns only $P$ or $T$ in proportion to their full likelihoods.
+After one child demonstration, calculate the student's probability of
+receiving $P$ with this restriction and under unrestricted sampling.
+\hyperref[sol:mass]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A silent accumulation bug]\label{ex:overwrite}
+Replace \texttt{g[audience][w] += error} by assignment. Which value for
+the child row and \tok{Air} survives? Describe a test that detects the
+bug even though the entries of the resulting row sum to zero.
+\hyperref[sol:overwrite]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Changing a denominator]\label{ex:mean}
+Replace each summed response loss by its mean over tokens. Prove how to
+change the learning rate to reproduce the original step. Under what
+circumstances would one global correction cease to work?
+\hyperref[sol:mean]{Solution.}
+\end{exercise}
+\clearpage
+\section*{Controls and interpretation}
+
+\begin{exercise}[Reading the signs]\label{ex:gap}
+Models A and B have margins $(3,1)$ and $(0.6,-0.4)$, respectively.
+Which has greater sensitivity by $D$? Which meets both editorial
+judgments? Explain why these answers can differ.
+\hyperref[sol:gap]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Freezing shared parameters]\label{ex:freeze}
+Modify the child-only experiment so that only the child's audience row
+can change. Predict the student margin before running the program.
+Check both margins at $\eta=1$.
+\hyperref[sol:freeze]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Controlling the weight of the first example]\label{ex:weight}
+The two-example batch halves the coefficient of the child gradient.
+Design an additional run that isolates the contribution of the student
+gradient at the same child weight. What happens to the student margin?
+\hyperref[sol:weight]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Changing the labels]\label{ex:swap}
+Swap which audience receives each demonstration. Hold the texts,
+initialization and learning rate fixed. Predict the four scores of the
+two sky sentences. How does this check help diagnose an implementation?
+\hyperref[sol:swap]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Testing a new topic]\label{ex:transfer}
+Design a test for adaptation to the reader on an unseen topic. Explain
+why the ice sentence alone cannot answer this question and identify a
+limitation of the current model that the test would expose.
+\hyperref[sol:transfer]{Solution.}
+\end{exercise}

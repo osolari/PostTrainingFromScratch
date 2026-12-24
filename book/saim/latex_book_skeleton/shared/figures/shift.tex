@@ -1,0 +1,19 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=1.88cm,y=1cm]
+\node[anchor=east,text=Muted] at (-.55,0) {Previous};
+\node[anchor=east,text=Muted] at (-.55,-1.33) {Target};
+\foreach \i/\u/\v in {0/start/Air,1/Air/spreads,2/spreads/blue,
+                        3/blue/light,4/light/around,5/around/end}{
+  \node[draw=Rule,fill=LightPanel,minimum width=16mm,minimum height=6mm,
+        rounded corners=1.5pt] (u\i) at (\i,0) {\texttt{\u}};
+  \node[draw=Secondary!60,fill=SecondaryPale,minimum width=16mm,minimum height=6mm,
+        rounded corners=1.5pt] (v\i) at (\i,-1.33) {\texttt{\v}};
+  \draw[arrPrimary] (u\i) -- (v\i);
+}
+\end{tikzpicture}
+\caption[Six predictions for five words]{Read each column downwards.
+The answer's last word supplies the context for the final prediction.
+The audience row is present in all six columns.}
+\label{fig:shift}
+\end{figure}

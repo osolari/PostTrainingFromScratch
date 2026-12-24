@@ -1,0 +1,35 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,
+ stage/.style={rounded corners=2pt,draw=Primary,line width=.6pt,
+      text=PrimaryDark,fill=SAIMLavenderLight,align=center,
+      font=\small\bfseries,minimum height=13mm,minimum width=31mm,inner sep=2pt},
+ item/.style={stage,draw=Secondary,fill=SecondaryPale,text=Secondary},
+ weights/.style={arrPrimary},
+ data/.style={arrSecondary,dashed},
+ label/.style={font=\footnotesize,text=Ink,inner sep=0pt,anchor=west}]
+\draw[weights] (0,12) -- (12,12);
+\node[label] at (14,12) {Initial weights};
+\draw[data] (60,12) -- (72,12);
+\node[label] at (74,12) {Training examples};
+\node[stage,fill=Primary,text=white] (base) at (16,0) {DeepSeek\\V3-Base};
+\node[stage] (cold) at (56,0) {Cold-start\\SFT};
+\node[stage] (reason) at (96,0) {Reasoning\\RL};
+\node[item,minimum width=38mm] (sel) at (96,-23) {Selected\\solutions};
+\node[item,minimum width=38mm] (other) at (48,-23) {Other tasks};
+\node[stage] (sft) at (72,-46) {SFT on the\\combined set};
+\node[stage,fill=Primary,text=white] (final) at (125,-46) {Mixed RL\\DeepSeek-R1};
+\draw[weights] (base) -- (cold);
+\draw[weights] (cold) -- (reason);
+\draw[weights] (base) |- (sft);
+\draw[data] (reason) -- (sel);
+\draw[data] (sel.south) -- ++(0,-4) -| ([xshift=8mm]sft.north);
+\draw[data] (other.south) -- ++(0,-4) -| ([xshift=-8mm]sft.north);
+\draw[weights] (sft) -- (final);
+\end{tikzpicture}
+\caption[Weight and data flow in DeepSeek-R1]{The two supervised runs
+start from the same base weights. The first leads to a model that
+generates solutions for the second. Simplified from
+\citet[Sec.~2.3]{deepseek2025r1}.}
+\label{fig:intro-lineage}
+\end{figure}

@@ -1,0 +1,4 @@
+demo | child | Air spreads blue light around
+child    Air > Rayleigh
+student  Rayleigh > Air
+length check 1 1

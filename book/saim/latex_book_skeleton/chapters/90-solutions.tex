@@ -1,35 +1,151 @@
 \chapter{Worked solutions}
 \label{app:solutions}
+\markboth{Worked solutions for Chapter 1}{}
 
-\phantomsection\label{sol:score}
-\begin{solutionbox}[to Exercise \ref{ex:score}]
-Appending the word changes the clean flag from one to zero. The verifier
-still reads the object. The answer is wrong, the unit check is automatic
-and the schema is valid. These leave $0.10+0.15=0.25$. Putting the word
-first prevents decoding and the score falls to zero. The caller rejects
-both messages. \hyperref[ex:score]{Return to the exercise.}
+\phantomsection\label{sol:tie}
+\begin{solutionbox}[to Exercise \ref{ex:tie}]
+The decoder prints \tok{Ice melts in warm water} under either tag.
+It breaks the three-way opening tie in favor of the first entry attaining
+the maximum. Every later transition on that path has a unique maximum.
+Reordering changes no count, so all six likelihoods stay fixed.
+\hyperref[ex:tie]{Return to the exercise.}
 \end{solutionbox}
 
-\phantomsection\label{sol:pair}
-\begin{solutionbox}[to Exercise \ref{ex:pair}]
-Every pair needs one success and one failure. With no successes, the
-number of pairs is $0\times 3=0$. The numerical scores still rank
-$D\succ B\succ C$ because $0.90>0.35>0$. If we trained on the winner
-of that ranking we would teach the policy to append an extra word.
-\hyperref[ex:pair]{Return to the exercise.}
+\phantomsection\label{sol:empty}
+\begin{solutionbox}[to Exercise \ref{ex:empty}]
+The empty response has probability $1/64$, since the start row has
+no observed stop. The one-word response has probability
+$(17/64)(1/32)=17/2048$. The empty response is more likely because
+ending immediately after \tok{Air} is itself an unobserved transition.
+\hyperref[ex:empty]{Return to the exercise.}
 \end{solutionbox}
 
-\phantomsection\label{sol:rate}
-\begin{solutionbox}[to Exercise \ref{ex:rate}]
-The updated target logit is $3\eta/4$ and each alternative has logit
-$-\eta/4$. Their difference is $\eta$, so the target receives probability
-$e^\eta/(e^\eta+3)$. Setting $\eta=\log 3$ gives the target half the
-probability mass. The other three replies split the remaining half
-equally. Since only A passes, training on A yields success probability
-$1/2$ and training on D yields $1/6$.
+\phantomsection\label{sol:prefix}
+\begin{solutionbox}[to Exercise \ref{ex:prefix}]
+The shorter list ends after five targets. The transition from \tok{around}
+to the end marker disappears. The score is too high by
+$-\log(17/32)\simeq0.632523$ nats. Check the length of the trace
+against $L+1$ and require that the final target equals \texttt{END},
+including for $L=0$.
+\hyperref[ex:prefix]{Return to the exercise.}
+\end{solutionbox}
 
-As $\eta$ tends to infinity, the policy concentrates all its mass on
-the target. Success tends to one for A and zero for D. A larger step
-amplifies the consequence of the labeling decision.
-\hyperref[ex:rate]{Return to the exercise.}
+\phantomsection\label{sol:offset}
+\begin{solutionbox}[to Exercise \ref{ex:offset}]
+At a step using that row the numerator and denominator both acquire
+the factor $e^k$, where $k$ is the constant. Their ratio is unchanged.
+Every other step is untouched. The product is therefore unchanged.
+The same cancellation applies at all steps using a shifted audience row.
+\hyperref[ex:offset]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:judge}
+\begin{solutionbox}[to Exercise \ref{ex:judge}]
+Both losses equal $-S_c(P)$ at every parameter value, so their gradients
+also coincide. Ask each teacher whether $T$ is acceptable for $c$ and
+record that binary judgment. A preference for $P$ over $T$ alone would
+still allow the second teacher to accept both.
+\hyperref[ex:judge]{Return to the exercise.}
+\end{solutionbox}
+\clearpage
+\section*{Gradients and probabilities}
+
+\phantomsection\label{sol:stop}
+\begin{solutionbox}[to Exercise \ref{ex:stop}]
+In the last context the derivative is $17/32-1=-15/32$. The audience
+row also receives $1/64$ at the start and four contributions of $1/32$
+before the final context. The total is
+$1/64+4/32-15/32=-21/64$. The last error alone would overstate the
+increase in the audience's stop logit.
+\hyperref[ex:stop]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:odds}
+\begin{solutionbox}[to Exercise \ref{ex:odds}]
+The softmax denominator cancels in the ratio. Subtracting the two
+gradients in the start row gives $-47/64-17/64=-1$. For the child row
+it gives $-37/64-27/64=-1$. The gradient step therefore adds $2\eta$
+to the child's log odds and $\eta$ to the student's. The starting log
+odds are both zero.
+\hyperref[ex:odds]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:mass}
+\begin{solutionbox}[to Exercise \ref{ex:mass}]
+By conditioning on the two supported answers, the restricted probability
+is $1/(1+e^{-2.0194})\simeq0.8828$. For unrestricted sampling,
+$\pi(P\mid s)\simeq e^{-2.8837}=0.0559$. The other strings carry most of
+the mass in the full distribution.
+\hyperref[ex:mass]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:overwrite}
+\begin{solutionbox}[to Exercise \ref{ex:overwrite}]
+Only the final prediction survives. Its target is the stop symbol and
+$p(\mathrm{Air}\mid\mathrm{around},c)=1/32$. The corrupted row sums
+to zero because it still contains one valid softmax gradient. A centered
+finite difference of the complete loss gives $-37/64$ instead of $1/32$.
+\hyperref[ex:overwrite]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:mean}
+\begin{solutionbox}[to Exercise \ref{ex:mean}]
+Every record has six scored tokens. Dividing each gradient by six
+requires multiplying the learning rate by six. With unequal lengths,
+per-response means scale individual gradients by different factors.
+A single multiplier cannot generally restore the original weighting.
+Dividing a whole batch sum by a common token count is a different rule.
+\hyperref[ex:mean]{Return to the exercise.}
+\end{solutionbox}
+\clearpage
+\section*{Controls and interpretation}
+
+\phantomsection\label{sol:gap}
+\begin{solutionbox}[to Exercise \ref{ex:gap}]
+A has $D=2$ and B has $D=1$. Only B gives the plain text higher
+probability for the child and the technical text higher probability
+for the student. Adding a common offset to the margins can change
+their signs without changing $D$.
+\hyperref[ex:gap]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:freeze}
+\begin{solutionbox}[to Exercise \ref{ex:freeze}]
+After computing \texttt{g}, set \texttt{g[r] = dict.fromkeys(VOCAB, 0.0)}
+for each row \texttt{r} other than \texttt{"child"}. Pass this gradient
+to \texttt{apply}. All parameters on the student path remain fixed,
+giving $m_s=0$. The child margin is approximately $1.9846$.
+\hyperref[ex:freeze]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:weight}
+\begin{solutionbox}[to Exercise \ref{ex:weight}]
+Take the child-only step at $\eta=1/2$. Its child-gradient coefficient
+matches the two-example update at $\eta=1$. The student margin is
+now $+1.0473$. Adding the half-weighted student gradient at the same
+starting point gives $-0.9278$. Downweighting the first example alone
+did not reverse the ranking.
+\hyperref[ex:weight]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:swap}
+\begin{solutionbox}[to Exercise \ref{ex:swap}]
+The audience rows start equal. Exchanging their labels exchanges their
+gradients and leaves the mean shared gradient unchanged. In the order
+$(P,T)$ the new child scores are $(-4.1134,-3.1856)$ and the student
+scores are $(-3.1856,-4.1134)$. A failure suggests an indexing error
+or unequal starting conditions.
+\hyperref[ex:swap]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:transfer}
+\begin{solutionbox}[to Exercise \ref{ex:transfer}]
+Prepare paired explanations on several topics. Reserve whole topics
+before assigning demonstrations. Supply a topic cue and both audience
+tags at evaluation. Score both rankings per topic and inspect generated
+answers for topical accuracy. Ice supplies only one text. The current
+model has no topic input and no representation for unseen words, so it
+would require a richer encoder or a fixed shared vocabulary with an
+explicit topic variable.
+\hyperref[ex:transfer]{Return to the exercise.}
 \end{solutionbox}

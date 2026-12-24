@@ -1,3 +1,15 @@
-target    loss    success
-A       0.7437   0.4754
-D       0.7437   0.1749
+                child  student      gap
+base           0.0000   0.0000   0.0000
+one demo       3.8283   2.0194   1.8089
+two demos      0.9278  -0.9278   1.8556
+batch   tag          plain     tech      ice  first
+    0   child      -4.4883  -4.4883  -4.4883  Air
+    0   student    -4.4883  -4.4883  -4.4883  Air
+    1   child      -2.0604  -5.8887  -5.8887  Air
+    1   student    -2.8837  -4.9031  -4.9031  Air
+    2   child      -3.1856  -4.1134  -5.1765  Air
+    2   student    -4.1134  -3.1856  -5.1765  Rayleigh
+                child  student      gap
+shared only    2.0194   2.0194   0.0000
+tag only       1.9846   0.0000   1.9846
+half step      1.9909   1.0473   0.9435

@@ -1,103 +1,253 @@
 # Post-Training from Scratch
 
-**Proposed book plan · C001**
+*From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Read the pilot](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Track 72 sections](book/saim/section_data/section_status.csv) · [Trace 42 inputs](docs/import-map.csv) · [Inspect the import audit](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
-## What the reader will be able to do
+## What changes when a model learns from feedback?
 
-Take a small language model, teach it to answer structured requests, and determine which part of training improved its behavior. A reader who knows Python, elementary probability and derivatives should be able to implement each central loss, find a failure by inspection, and reproduce one controlled comparison on a CPU. Introduce tensor operations and reinforcement learning as they become necessary.
+Ask why the sky is blue. Keep two possible explanations fixed and change the audience from a five-year-old to a physics student. After one demonstration, is the model more likely to give the simpler answer to **everyone**, or has it become more sensitive to **who asked**?
 
-The opening experiment asks a sorting assistant for a single JSON object. The original verifier counts two replies as exact. The caller accepts only one. Two policies trained on different replies achieve the same loss, yet their chances of satisfying the caller move in opposite directions. The closing experiment returns to that request with a trained decoder and unfamiliar inputs. Did the model learn to sort, learn the format, or learn to exploit the scoring rule?
+That distinction drives the book. A reader should leave able to derive a loss, implement it, predict how a parameter will move and test whether the resulting behavior serves the intended audience. The last chapter returns to the same question with independent evaluations and a compute budget.
 
-**Editorial choice.** Follow the MoE book's twelve chapters with six runnable steps each. Integrate PTFS's nine laboratory chapters into the relevant theory chapters. Show the argument, diagram, derivation, implementation and failure together. Keep longer proofs, extra variants and systems case studies available in appendices. Include only developed material in the reading PDF. Chapter 1 is a working pilot, and the other eleven chapters are planned.
+The scientific source is Omid Shams Solari’s *Post-Training Techniques for Large Language Models: A Comprehensive Survey*, in the supplied `CLAUDE_BASED_FINAL` edition. All section numbers and appendix letters in the chapter outline refer to that survey in compiled order. The earlier PTFS repository is a separate source of engineering ideas. Review every reused component against the experiment it will support.
 
-## The reading order
+## The reader's laboratory
 
-The source numbers below refer to the original PTFS chapters. The [file map](docs/import-map.csv) gives the treatment and acceptance check for each input. The [section register](book/saim/section_data/section_status.csv) gives each step a concrete reader task.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapter 1 runs on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
-### Part I · Establish the task and the model
+Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
-| Ch. | Question and construction | PTFS inputs | Evidence the chapter must leave behind |
-| --- | --- | --- | --- |
-| 01 · Four replies and one update | Which reply should become the training target? Score four strings, form three kinds of feedback and update a four-way policy. | 01–03, 22–23 | A reader reproduces the same loss and different success probabilities, then changes the step size by hand. |
-| 02 · Build a verifier you can trust | Can a response earn points while failing the request? Generate arithmetic, list and logic tasks. Split before rendering prompts. Test exact content, syntax, types and units separately. | 06, 23, App. D | A versioned task set, a disjointness report, a table of adversarial replies and a baseline scoring command. |
-| 03 · From next tokens to instructions | Which tokens should contribute to learning? Build a tiny causal decoder, pretrain on generated text, compare continued pretraining with supervised fine-tuning (SFT), and freeze a parent. | 04, 16, 24 | A shifted-label example, a prompt-mask test, a fixed-batch training curve, saved weights and identical logits after reload. |
+Follow *MoE Models from Scratch* in the structure of the work. Each of twelve chapters has six runnable sections. Introduce an operation with a diagram, define the shapes and units, derive a small case, connect its terms to consecutive lines of working code, and inspect the result. The sixth section integrates the change into a working experiment and identifies the question the next chapter can answer.
 
-### Part II · Change the data
+Each chapter has **15 exercises** with linked solutions. Include three each on concepts, calculations, derivations, debugging or implementation, and experimental design. Carry important proofs in the main text. Use the supplied SAIM Technical Book v1.2 styles and a visual index linking the diagrams to their first uses.
 
-| Ch. | Question and construction | PTFS inputs | Evidence the chapter must leave behind |
-| --- | --- | --- | --- |
-| 04 · Learn from a teacher | What does the second-most-likely token tell us? Compare hard imitation with soft distillation, temperature and truncated teacher distributions. | 05, 19, 25, App. B | Recomputed three-token KL, a dense versus full-vocabulary sparse check and matched student runs with teacher cost. |
-| 05 · Select, then imitate | Does success survive when we stop sampling multiple answers? Cache candidates once, return the best of K, then train on accepted answers with rejection-sampling fine-tuning (RSFT). | 07, 18, 22, 26–27 | A replayable candidate set, deterministic tie and empty-group tests, and single-sample evaluation after training. |
-| 06 · Learn a reward model | Can a learned judge distinguish correctness from verbosity? Build pairs, fit a scalar scorer and test human, rubric or AI labels where available. | 06, 13, 26 | Frozen scorer, held-out pair accuracy, order-swap check, calibration and length analysis. Preserve disagreements. |
+## Preface and technical introduction
 
-### Part III · Change the update
+The preface sets out the prerequisites, CPU workflow, optional extensions and connection to the MoE book. Assume Python, elementary probability, derivatives and familiarity with next-token prediction. Teach reinforcement learning in the book.
 
-| Ch. | Question and construction | PTFS inputs | Evidence the chapter must leave behind |
-| --- | --- | --- | --- |
-| 07 · From sequence rewards to PPO | How does the last reward reach the first token? Start with a two-action Markov decision process. Derive the KL penalty, returns, values and advantages before introducing proximal policy optimization (PPO). | 02, 08, 19 | One hand-computed trajectory, a tested critic and a clipped update. Verify that changing the learned scorer changes the reward. |
-| 08 · Direct preference optimization | Can the policy use pairs directly? Solve the finite KL-regularized optimum, state support and preference assumptions, derive DPO and revisit fixed versus refreshed pairs. | 02, 09–10, 18–19, 26 | Reference-equality loss of log 2, reversed-pair check, and absolute chosen and rejected log probabilities beside the margin. |
-| 09 · Learn from verifiable rewards | What can a group of attempts teach us? Replace the scorer with a verifier, then compare leave-one-out (RLOO) and group-relative (GRPO) advantage estimates. | 11–12, 18–19, 27 | An enumerated binary example, fresh rollout identities, zero-variance group counts and a matched estimator comparison. |
+The technical introduction draws on survey §§1–3 and 13. Contrast the questions asked in two published studies. InstructGPT asks which model people prefer on instruction prompts. DeepSeek-R1-Zero examines improvements in verifiable reasoning during reinforcement learning. Explain how R1 adds cold-start demonstrations and multiple training stages. Keep the evaluation tasks and budgets attached to each result. Use these cases to ask which capabilities the model acquired, which it learned to express, and what evidence could distinguish them.
 
-### Part IV · Repeat, act and evaluate
+Draw a map of the five supervision families, followed by a diagram of how they combine in practice.
 
-| Ch. | Question and construction | PTFS inputs | Evidence the chapter must leave behind |
-| --- | --- | --- | --- |
-| 10 · Search and self-distillation | Does a policy retain a search advantage? Compare final and step checks, bounded search, verified trace imitation and a frozen teacher with additional context. | 05, 14, 28 | A search tree, complete token and verifier counts, checkpoint ancestry and direct-answer evaluation with search disabled. |
-| 11 · Train a tool user | Which tokens belong to the policy? Build a deterministic calculator and stateful tool, mask observations, replay failures and account for memory and latency. | 15–16, App. C | Replayable successes and failures, an observation-mask test and separate measured and estimated resource costs. |
-| 12 · Which intervention worked? | Compare siblings of the SFT parent on the same requests. Evaluate retention, uncertainty, cost and failure cases. Return to the four replies. | 03, 17–22, 29–30, App. D | One command regenerates the tables and plots. The closing recommendation states the task, budget, comparison and limits of the evidence. |
-
-**Back matter.** A holds linked solutions. B collects objectives, notation and assumptions. C reproduces numerical examples at full precision. D decomposes published systems with citations and explicit unknowns. E documents evaluation, uncertainty and manifests. F covers adapters, hardware profiles and scaling calculations. A short glossary and index should connect terms such as “reference policy” to their first worked use.
-
-## The experiment that holds the book together
-
-Begin with the four-outcome example. Move to a small, locally trained decoder for the main exercises. The PTFS profiles for larger pretrained models are optional replication paths. Establish feasibility on the CPU path before setting final model size or publishing speed targets.
-
-```text
-Generated corpus → tiny base → continued pretraining → common SFT parent
-                       └─────→ SFT without continued pretraining (control)
-
-Common SFT parent
-  ├─ fixed training prompts → frozen candidates ┬─ accepted replies → RSFT
-  │                                            ├─ stored pairs → DPO
-  │                                            └─ stored pairs → reward model
-  ├─ fresh samples + frozen reward model → PPO
-  ├─ fresh samples + task verifier → RLOO or GRPO
-  └─ bounded search → verified traces → self-distillation
-
-Each policy → the same held-out prompts → strict success, errors and cost
-```
-
-Arrows carrying data do not imply inheritance of model weights. RSFT and DPO each reload the SFT parent. The scorer is a separate model. Hard and soft teacher transfer have their own common student initialization. Search and tool use have distinct budgets. Log the continuation experiments separately from the matched comparisons.
-
-1. **Freeze the experiment before collecting results.** Record content-derived task IDs, tokenizer, prompt formatter, generation settings, model revision, checkpoint digests, evaluator version, seeds and stopping rules. Keep train, development, held-out and novel-template data separate. Sample offline candidates from training prompts only.
-2. **Name the comparison.** First compare the base, continued pretraining and SFT controls. Then compare RSFT with DPO on views of the same candidate set. Compare reward sources using the same estimator, and estimators using the same reward. A PPO-versus-GRPO run that also changes the judge is a pipeline comparison.
-3. **Measure the caller's outcome.** Report strict task success per task family, answer correctness, schema compliance, average reward, length, retention and resource use. Keep candidate generation, teacher tokens, judge calls, training tokens and test-time search costs visible. Distinguish single-draw success from success with multiple tries.
-4. **Match before aggregating.** Pair by task ID and seed. Report paired differences and their uncertainty, per-seed variation and failed runs. Never treat replies for a shared request as independent test prompts. Reject incompatible manifests, duplicate IDs and demonstration rows.
-5. **Publish the counterexample too.** Trace one case where the score rose while strict success failed. If no such case occurred, identify the search scope and retain the Chapter 1 illustrative example under its own label.
-
-## Sequence of work
-
-Each checkpoint ends with a review of its deliverables. Keep the reader path usable while later experiments are under development.
-
-| Checkpoint | Work package | Review decision |
+| Family | Signal the learner receives | Chapters |
 | --- | --- | --- |
-| C001 · Local pilot | Preserve the PTFS snapshot. Use SAIM v1.2. Build Chapter 1, the reader, tests and import map. | Review voice, mathematical depth and layout with a complete six-step example. |
-| C002 · Evaluation | Finish Chapter 2, approve strict task rules, freeze split version 1 and write the first reusable evaluation command. | A deliberately leaked example and a trailing-text shortcut must both be caught. |
-| C003 · Parent | Finish Chapter 3. Measure CPU time on a small run, pin the environment and save the corpus, vocabulary, base and SFT parent. | A clean checkout can replay the trace and recover the same predictions. If the model cannot produce usable replies, fix data or capacity before collecting comparison pairs. |
-| C004 · Offline learning | Develop Chapters 4–6. Freeze aligned teacher records, candidates, preferences and a reward model. | Inspect a sample of accepted and rejected pairs, teacher coverage and judge failure cases. Block learned-reward claims if the scorer fails its predeclared criteria. |
-| C005 · Preferences and RL | Develop Chapters 7–9. Establish the small numerical checks before live sampling. Run initial matched branches. | Confirm distinct scorer paths, policy identities and sample freshness. Review the plots of margin, likelihood, KL and strict success together. |
-| C006 · Longer tasks | Build Chapters 10–11, search budgets, environment replays and observation masks. | Compare direct answers before and after search distillation. Validate every state transition in a fixed tool trace. |
-| C007 · Comparison | Finish Chapter 12 and appendices B–F. Freeze the study protocol, run paired seeds, regenerate figures and write bounded conclusions. | Rebuild the comparison from raw records on an independent checkout and resolve discrepancies. |
-| C008 · Release candidate | Complete exercises and solutions, source checks, captions, bibliography, notation, index and reader review. | Verify all 72 steps, clean builds, printed pages, links and redistribution rights. Prepare separate book, companion and source archives for review. |
+| Supervised fine-tuning | A demonstration of the desired answer | 1–2 |
+| Reinforcement learning from human feedback | A reward learned from preference comparisons | 3–5 |
+| Direct preference optimization | Preferred and rejected answers or individual labels | 6 |
+| Reinforcement learning with verifiable rewards | A rule that can score a proposed solution | 7–9 |
+| AI feedback and self-improvement | Model-generated critiques, judgments or demonstrations | 10–11 |
 
-### Start C002 here
+The families overlap. An AI judge can produce pairs for DPO or labels for a reward model. A checker can filter demonstrations or supply an online reward. Label **who supplied the feedback**, **how the update uses it**, **which part of the answer it scores** and **which parameters can change** on every pipeline diagram. These choices explain why GRPO can use a learned reward and why LoRA can accompany several objectives.
 
-1. Run `make sources` and `make check`. Open `build/sources/ptfs/book/chapters/23-environment-data.tex` beside the [pilot](book/saim/ch01/01_main-chapter-code). Preserve the four existing responses as regression cases.
-2. Write failing fixtures for duplicate keys, extra text, Boolean integers, incorrect units, repeated task content under different IDs and a template appearing in both training and novel-template sets.
-3. Build six Chapter 2 programs in [register order](book/saim/section_data/section_status.csv). Start with list sorting. Bring in arithmetic and logic after the first strict evaluator passes. Keep the imported v1 verifier unchanged for historical comparisons.
-4. Save a tiny deterministic data fixture, a split audit and per-example predictions. Use the fixture to test a shuffled join and a missing prediction. Draw one figure showing how a latent task becomes several feedback views without changing split membership.
-5. Write the six sections with a calculation, diagnosis and implementation exercise. Link each answer. Register the working chapter in the manuscript, runner checks, parameters and status ledger. Build the PDF and test the local Overleaf ZIP before review.
+## Part I · From a language model to an assistant
 
-The [production guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines how a chapter moves from source notes to a reader-tested draft.
+### 1. What Changes When We Post-Train a Language Model?
+
+Survey §§1–3 and Appendix E.1–E.4. Can one demonstration change which explanation the model favors for a particular audience?
+
+1. **From completion to instruction following.** Shorten the survey’s two sky explanations to “Air spreads blue light around” and “Rayleigh scattering favors shorter wavelengths”. Fit a smoothed bigram model on these and “Ice melts in warm water”. Explain why a greedy tie can conceal equal probabilities.
+2. **Response probability.** Trace a prefix through the next-word distribution. Use teacher forcing to score every word and the end marker. Explain how summed and mean log probabilities answer different questions.
+3. **What supervision contains.** Encode a demonstration and two audience-dependent rankings. A five-word checker gives both replies the same score. Identify what a human or AI judge would have to observe to label the difference.
+4. **How probability changes.** Derive the cross-entropy gradient as probability minus the target indicator. Trace the shared first-word row and audience-specific row. Check the derivative for the child tag and “Air” against a central difference of −0.578125.
+5. **Measuring behavior.** Fill both rows of a two-by-two table. Within each audience, subtract the technical response’s log probability from the simpler response’s. Subtract the two margins to isolate sensitivity to the cue. Raise the shared first-word logit for “Air” by one and show that both margins rise equally.
+6. **The first update.** Compare one gradient step on the child example with one step on both demonstrations averaged from the same base. Rescore the two answers and the unrelated ice sentence under both tags.
+
+**Experiment.** The [recorded run](book/saim/reference/ch01/step_06_update.txt) gives margins +3.8283 and +2.0194 after the child example alone. With both examples the margins become +0.9278 and −0.9278. The gaps between the margins are similar, yet only the second run ranks the two responses in opposite orders. This measures sensitivity to two tags on familiar strings. Transfer to new questions remains open.
+
+### 2. Supervised Fine-Tuning from Scratch
+
+Survey §4 and Appendix E.2. Which next-token predictions should a demonstration reward?
+
+1. **Instruction data.** Build single-turn and multi-turn conversations. Split by underlying content before wording, separate template families and record duplication, diversity and label quality.
+2. **Templates and masks.** Trace role markers, token IDs, shifted labels, padding, assistant spans and end-of-turn predictions. Reject a truncated example with no target left.
+3. **The supervised objective.** Work from the Paris token with probability 0.42 to a loss of about 0.87 nats. Compute the gradient, then show how token and sequence averages weight a batch differently.
+4. **Training loop.** Implement packing or padding, gradient accumulation, optimization, validation, sampling, checkpointing and exact replay of the first predictions after reload.
+5. **Parameter-efficient updates.** Derive the low-rank update including the scale α/r. Count trainable weights, trace gradients at initialization and test weight merging. Explain the memory trade-offs in QLoRA.
+6. **How much data?** Use FLAN and LIMA to motivate separate tests of volume, quality and diversity. Hold the initialization and token budget fixed when comparing full tuning with adapters.
+
+**Experiment.** Verify that adding an inactive adapter leaves all logits unchanged. Compare the base and tuned models on prompt following and retention. Freeze one reproducible SFT checkpoint as the common parent for later chapters.
+
+## Part II · Learning from human preferences
+
+### 3. Learning a Reward Function
+
+Survey §§2–3, 5 and 8, Appendices E.3 and F. Does a good pairwise predictor select good new answers?
+
+1. **Ambiguous targets.** Collect several valid explanations. Record ties and disagreements about accuracy, clarity and the intended audience.
+2. **Preferences as probabilities.** Derive Bradley–Terry likelihood and extend it to Plackett–Luce rankings. Prove invariance under a common prompt-dependent score shift.
+3. **Reward model.** Build a scalar head, choose a pooling position, form pairs and fit the reward model on the training split.
+4. **A worked ranking.** Use the illustrative sky scores 1.2 and −0.4. Map the gap 1.6 to a probability near 0.832. Check the gradient by differentiation and reverse the pair.
+5. **Evaluation.** Report held-out accuracy, calibration, length sensitivity, annotator disagreement and performance on unseen prompt families.
+6. **Selection before RL.** Rank a fixed candidate set, return the best of N, then train on accepted answers. Define ties, duplicate candidates and empty accepted sets explicitly.
+
+**Experiment.** Compare ranking quality on stored pairs with independent judgments of selected fresh answers. Freeze the scorer and record its training pairs for the PPO and DPO comparison.
+
+### 4. The Mathematics of Reinforcement Learning for Language Models
+
+Survey §§2, 5, 8 and 13, Appendices B–C. How can a reward at the end of a response change its first word?
+
+1. **Sequential decisions.** Label the states, actions, transitions, rewards and terminal nodes of a tiny generation tree. Collapse it into a contextual bandit when only the final answer matters.
+2. **Policy gradients.** Derive the score-function identity and REINFORCE. Separate differentiation of log probability from evaluation of a nondifferentiable reward.
+3. **Values and advantages.** Enumerate state values, action values and advantages. Prove when subtracting a baseline preserves the expected gradient.
+4. **Temporal differences.** Compute bootstrap targets and residuals by hand. Derive generalized advantage estimation and examine the endpoints of its bias–variance trade-off.
+5. **Reference regularization.** Maximize expected reward minus β times KL divergence to a frozen reference. Derive the Gibbs solution proportional to the reference times exp(reward/β). State support, normalization, tie and temperature conditions.
+6. **Exact experiment.** Sum over every leaf of the generation tree. Compare exact gradients, sampled estimates with different baselines and the analytical regularized optimum.
+
+**Experiment.** Check probability conservation and compare empirical gradient error across repeated draws. Hand the tested values and advantages to PPO and the optimal policy formula to DPO.
+
+### 5. Reinforcement Learning from Human Feedback with PPO
+
+Survey §5, Appendices B, E.3, F and H. What prevents repeated use of the same samples from destabilizing the policy?
+
+1. **Model roles.** Trace the trainable policy, frozen reference, reward model and critic. Keep the policy that sampled the batch identifiable across updates.
+2. **Rollouts.** Save sampled tokens, masks, old log probabilities, terminal flags and truncations. Check that recomputing the sampling policy initially gives a ratio of one.
+3. **Shaped returns.** Apply the log-ratio penalty at each generated token and add the terminal score. For 50 tokens, mean log ratio 0.1 and β of 0.01, the undiscounted return is 0.5 − 0.05 = 0.45.
+4. **Clipped surrogate.** Plot positive and negative advantages separately. Locate the flat side of each clipped term. Include the critic loss and entropy term and measure any movement outside the clipping interval.
+5. **PPO trainer.** Implement minibatch reuse, advantage calculation, gradient clipping, stability diagnostics and restart from a saved checkpoint.
+6. **RLHF pipeline.** Connect the SFT checkpoint, scorer and trainer. Use InstructGPT and Llama 2 to examine pretraining-data mixing, multiple reward objectives and retention.
+
+**Experiment.** Plot reward, reference divergence, response length, independent preference quality and retained capabilities together. Swap the scorer and verify that rewards and gradients respond.
+
+## Part III · Direct preferences and alternative policy optimization
+
+### 6. Direct Preference Optimization
+
+Survey §§6–7, 11 and 13, Appendices C–E. What can the same preference data teach the policy directly?
+
+1. **Implicit reward.** Invert Chapter 4’s optimal policy and identify the prompt-dependent normalization term.
+2. **Derivation.** Substitute into Bradley–Terry and cancel that term for a shared prompt. Discuss support, connectivity of comparisons, realizability and convergence assumptions.
+3. **Gradient.** The survey’s reference scores are −45.3 and −52.1, with policy scores −42.7 and −56.3. Compute the changes +2.6 and −4.2, margin 6.8, scaled logit 0.68 and loss about 0.41 at β = 0.1.
+4. **Implementation.** Score masked pairs, cache frozen reference values and test the gradient sign under reversal. Equal policy and reference distributions must give loss log 2.
+5. **Failure modes.** Track both absolute likelihoods alongside the margin. Construct an example where the preferred answer becomes less likely while its relative margin improves. Examine separation, length and distribution shift.
+6. **Alternatives.** At margin 6.8, DPO still pushes upward while IPO with target 5 pushes downward. Use unpaired labels for KTO, unequal lengths for SimPO and joint supervision for ORPO. Reserve other variants for the reference appendix.
+
+**Experiment.** Compare DPO with the complete reward-model-plus-PPO pipeline using the same starting policy and preference pairs. Count scorer training and fresh generations. Interpret this as a comparison of pipelines.
+
+### 7. Reinforcement Learning Without a Critic
+
+Survey §8, Appendices C and E.6. What can other responses to the same prompt tell us about the quality of one sample?
+
+1. **Sequence actions.** Derive the sequence-level gradient from the token log probabilities and state when the contextual bandit view applies.
+2. **Baselines.** Compare moving averages and a greedy-response baseline. Use ReMax to examine the cost of an extra decode.
+3. **RLOO.** Derive the leave-one-out baseline and prove why independent draws conditional on the prompt permit the other rewards to serve as a baseline.
+4. **GRPO.** Generate groups, center and normalize rewards, then implement token ratios, clipping and regularization. Make the reduction over responses and tokens explicit.
+5. **Eight radii.** For a circle of area 36π, six of eight attempts return 6. With population standard deviation and no stabilizer, GRPO gives +0.577 and −1.732. RLOO gives +2/7 and −6/7. Test an all-equal group separately.
+6. **Comparison.** Connect PPO, RLOO and GRPO to the same sampler and scorer. Explain REBEL’s relative regression alternative.
+
+**Experiment.** Compare gradient variability on common draws, then compare training with fresh samples under matched budgets. Report memory, generated tokens, stability and held-out performance. A tied group can eliminate the relative advantage while a separate regularizer still contributes a gradient.
+
+## Part IV · Reasoning and verifiable rewards
+
+### 8. Reinforcement Learning with Verifiable Rewards
+
+Survey §9, Appendices E.8, F and G. What happens when the feedback comes from a checker?
+
+1. **Verifiability.** Compare mathematical answers, structured outputs and program tests. Write down what each rule can certify and what it leaves unresolved.
+2. **Verifier design.** Test extraction, units, equivalent forms, tolerances, malformed answers and conflicting final answers. For x² − 4x + 7, distinguish the minimizer 2 from the minimum 3.
+3. **Reward design.** Reproduce the mean 0.775 from eleven scores of 1.1, three of 0.1 and two zeros. Add a correct unformatted answer and audit how the format bonus changes the ranking.
+4. **Exploration.** Under independent Bernoulli trials with success probability p, derive the chance of an all-equal group of size G as p^G + (1−p)^G. Test easy, intermediate and hard prompts.
+5. **Training.** Plug the verifier into Chapter 7’s trainer. Vary temperature, group size, response budget, truncation handling and curriculum one at a time.
+6. **Reasoning systems.** Examine R1-Zero and the separate R1 pipeline. Relate DAPO’s upper clipping threshold, dynamic sampling, token weighting and long-response penalty to measured problems. Compare the critic used in VAPO.
+
+**Experiment.** Keep the optimizer fixed and change the reward source on one task. Audit correctness, formatting, transfer to unseen templates and verifier exploits separately. Report all attempted rollouts, including discarded groups.
+
+### 9. Process Supervision, Search and Inference-Time Compute
+
+Survey §§9 and 11, Appendices F–G. Is an improvement due to better solutions, better selection or more attempts?
+
+1. **Outcome and process.** Trace a valid answer reached through a faulty step and a valid partial solution with an incorrect final answer.
+2. **Step labels.** Compare human judgments with estimates from continuation rollouts. Examine Math-Shepherd and OmegaPRM and record which continuation policy supplied each estimate.
+3. **Process scoring.** Segment traces, fit a small step scorer and compare aggregation by minimum, final step and product. Discuss assumptions behind each score.
+4. **Search.** Implement best-of-N selection, majority voting, reward-guided reranking and a small search tree. Count all candidate and scoring calls.
+5. **Inference budgets.** Vary response length, early stopping and budget forcing. Revisit the reasoning curves in the survey with the decoding rule attached to each series.
+6. **Matched selection.** Evaluate voting, outcome scoring and process scoring on the same candidates, then compare under a fixed total compute allowance.
+
+**Experiment.** Report the fraction of prompts with any correct candidate, the fraction with a correct selection and accuracy from a fresh single draw. Separate policy changes from search gains. Verify the published process-versus-outcome sampling budgets before using the figure.
+
+## Part V · Learning from models
+
+### 10. AI Feedback, Constitutional AI and Self-Play
+
+Survey §10, Appendices E.7 and F. Which mistakes can a model detect in another answer, and which mistakes can it reinforce?
+
+1. **Sources of AI feedback.** Track the producer, rubric and provenance of critiques, revised demonstrations, rankings and scores. Keep an independently judged set aside.
+2. **Constitutional AI.** Implement critique and revision followed by supervised learning. Trace the second stage from judged comparisons to a learned reward and policy update.
+3. **An AI preference judge.** Use the difficult-coworker prompt. Normalize the two log probabilities −0.3 and −1.5 over A and B to obtain about 0.769 for A. Swap positions and map the result back to candidate identities.
+4. **Training on AI pairs.** Fit a preference model and a direct preference policy on equivalent views of the same data. State how soft labels and ties are handled.
+5. **Self-reward and self-play.** Compare iterative self-judging and DPO with SPIN’s use of human examples and generations from an earlier policy.
+6. **Independent audit.** Test position, verbosity and self-preference effects, correlated errors, drift in scores and loss of answer diversity across rounds.
+
+**Experiment.** Compare human and AI labels on identical pairs. Evaluate subsequent policies with an independent rubric and report disagreements. Identify any judgments replayed from stored records.
+
+### 11. Building a Complete Post-Training Pipeline
+
+Survey §§9–11 and 14, Appendices F–H. Which gains survive when we remove extra samples, a search procedure or a teacher?
+
+1. **Stages and ancestry.** Draw separate arrows for weight inheritance and data generation. Pin parent checkpoints, dataset versions, generation settings, evaluation rules and budgets.
+2. **Filtered self-training.** Implement generation, acceptance and retraining cycles. Examine STaR’s rationalization step and the distinction between growing and improving a dataset in ReST.
+3. **Distillation.** Derive imitation of teacher responses and matching of teacher distributions. Vary temperature and teacher coverage. Test omitted probability mass and vocabulary alignment.
+4. **Mixed recipes.** Chain cold-start SFT, reasoning RL, selection, another supervised stage and mixed-objective refinement. Measure each transition against the last checkpoint.
+5. **Production cases.** Reconstruct InstructGPT, Llama 2, Llama 3, DeepSeek-R1 and Qwen3 stage by stage. Annotate published details, unknowns and differences between response and logit distillation.
+6. **Integration.** Run the compact pipeline from saved inputs, repeat from a checkpoint and recover identical evaluation inputs. Keep intermediate datasets and failed examples inspectable.
+
+**Experiment.** Compare direct RL, supervised learning on filtered trajectories and distillation with a common student initialization where possible. Account for teacher generation and filtering costs. Evaluate students without teacher or search assistance.
+
+## Part VI · Evidence, limitations and open research
+
+### 12. What Actually Improves a Language Model?
+
+Survey §§11–15 and Appendix H. How much of the apparent progress survives an independent test?
+
+1. **Evaluation design.** Freeze separate tests for instructions, preferences, reasoning, calibration, retention, robustness and efficiency. Diagnose contamination, judge bias and saturation.
+2. **Fair comparison.** Match prompts and seeds, document starting weights and budgets, and preserve per-example outcomes. Compare the assumptions of published studies when their rankings differ.
+3. **Reward hacking.** Plot proxy reward against independent quality. Probe length, sycophancy, format shortcuts and distribution shift. Compare optimization by selection with optimization by policy updates.
+4. **Scaling.** Account for memory, training throughput, generated tokens, preference collection, teacher calls and test-time compute. Distinguish measured costs from projections.
+5. **Limits and open questions.** Revisit inverse reinforcement learning, sample complexity, convergence, capability elicitation, transfer, scalable oversight and weak-to-strong generalization. Identify the evidence needed to distinguish competing explanations.
+6. **Choosing a strategy.** Return to the sky prompts and test new questions and audiences. Recommend methods conditional on available supervision, verification quality, independent evaluation and compute.
+
+**Experiment.** Rebuild the comparison tables from raw records and show uncertainty on paired differences. Report null findings alongside gains. For every conclusion, identify the task, intervention, evaluator, budget and limits of generalization.
+
+## How the experiments fit together
+
+| Starting point | Change | Hold fixed or account for |
+| --- | --- | --- |
+| Tiny pretrained model | One supervised demonstration | Answer strings, audience cues, scoring convention and unrelated control |
+| Base model | Full SFT or a low-rank update | Data, initialization, tokens and retention probes |
+| Frozen SFT checkpoint | Reward model plus PPO or DPO | Preference pairs and independent evaluation, with fresh rollouts charged to PPO |
+| One rollout interface | PPO, RLOO or GRPO | Scorer, generation budget, initial weights and sampling settings |
+| One optimizer | Learned scorer or verifier | Problem family, output grammar and independent correctness test |
+| Saved candidate sets | Voting, outcome ranking or process ranking | Candidate identities and search costs |
+| Human-judged pairs | AI judgments and repeated self-training | Candidate order controls, evaluation data and provenance |
+| Common student | RL, filtered SFT or distillation | Student capacity, teacher cost and single-draw evaluation |
+
+Preserve the seven survey walkthroughs as transparent arithmetic examples. The small reader programs produce a separate record of measured behavior. A published figure carries the original citation, task, metric, budget and limitations. Keep those three forms of evidence visually distinct in the book.
+
+Assign split membership by underlying content before sampling variants. Join predictions by stable task identity and seed. Reject accidental overlap, missing rows, incompatible manifests and duplicated candidates. Use held-out prompts as the sampling units for prompt-level uncertainty. Keep offline candidate caches separate from fresh online rollouts. Measure variance empirically, especially when two algorithms use different reward normalizations.
+
+## Migration and writing order
+
+1. **Preserve the scientific source.** Keep the supplied archive intact. Use `make sources` for reading copies. Trace section labels, equations, proofs, figures, algorithms, citations and appendix material through the [import map](docs/import-map.csv). The survey loads the reasoning section before AI feedback despite the source filenames.
+2. **Establish the book.** Use the supplied SAIM v1.2 design. Maintain the preface, technical introduction, six parts, twelve chapters, visual index, linked solutions and bibliography. Include developed material in the reading edition. Track planned sections in the register.
+3. **Build the smallest experiment.** Test Chapter 1's word probabilities and gradient independently. Verify the CPU run and inspect the printed listings. Freeze an SFT parent only after the masking and replay tests in Chapter 2.
+4. **Develop Chapters 1–4.** Promote the numerical examples, main proofs and data-flow diagrams into the chapters that need them. Establish an independently tested reward model, exact policy-gradient reference and regularized optimum.
+5. **Develop Chapters 5–8.** Verify the paper calculations, reference equality, clipping, reversal, tied groups and adversarial verifier inputs. Run the paired training comparisons and document all unsuccessful runs.
+6. **Develop Chapters 9–12.** Integrate search, AI judgments, filtered trajectories and teacher records. Run the final evaluation from frozen manifests. Check every published plot against its original source, including the IMDb and TL;DR panels, AIME decoding rules and matching axes for proxy-reward plots.
+7. **Review the full edition.** Complete the 180 solutions, notation, cross-references, diagrams, source permissions and bibliography. Replay all 72 programs, compare transcripts and build the PDF and a fresh Overleaf extraction. Inspect every rendered page and publish the limits of each experiment.
+
+The working length estimate is 450–565 pages, including front matter and appendices. Let the derivations, readable listings and evidence determine the final pagination.
+
+## Back matter
+
+| Book appendix | Scope | Survey material to adapt |
+| --- | --- | --- |
+| A | Complete linked solutions for 180 exercises | New work, supported by the chapter calculations |
+| B | Notation, probability and optimization reference | §2, parts of B and C |
+| C | Extended proofs and theoretical qualifications | §13 and C |
+| D | Loss functions and algorithm pseudocode | B, with key algorithms also in the main text |
+| E | Extended preference optimization methods | §7 and D |
+| F | Production recipes and model comparisons | §§9–11 and F |
+| G | Protocols, diagnostics and reproducibility | §§11–14, G and H |
+| H | Annotated bibliography and reading pathways | A and the bibliography |
+
+Survey Appendix E becomes the worked examples in Chapters 1–3, 5–8 and 10. Give each main result a nearby figure or numerical check and place its source at the point of use. Follow the [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) when moving a section into the reading edition.

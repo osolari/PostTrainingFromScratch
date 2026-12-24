@@ -1,3 +1,0 @@
-Targets A
-Pairs   A>B A>C A>D
-Rewards A=1.00 B=0.35 C=0.00 D=0.90

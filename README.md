@@ -1,44 +1,52 @@
 # Post-Training from Scratch
 
-Train two copies of a model on two slightly different answers. Both reach the same training loss. One becomes more likely to return a usable answer, and the other becomes less likely. Chapter 1 lets you check every probability by hand and run the experiment in six short Python programs.
+*From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-**[Read the full book plan](BOOK_PLAN.md)** · [Import map](docs/import-map.csv) · [Current status](BOOK_STATUS.md) · [Companion guide](book/saim/README_COMPANION_CODE.md)
+[Try the offline exercise](book/saim/ch01/sky.html) · [Read the chapter plan](BOOK_PLAN.md) · [Run the six programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
 
-This repository starts a twelve-chapter book on teaching language models with examples, preferences and rewards. It follows the chapter and companion structure of *MoE Models from Scratch* and uses the supplied SAIM Technical Book v1.2 template. C001 includes one pilot chapter. The [original PTFS draft and companion](history/README.md) are preserved for the remaining work.
+A model reads two explanations of the blue sky. One uses everyday language. The other introduces Rayleigh scattering. We show the model how to answer a child. Why does that change its answer to a physics student?
 
-## Run Chapter 1
+The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex) and [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [twelve-chapter plan](BOOK_PLAN.md) covers the remaining development.
 
-From this directory, run the following command with Python 3.10 or newer. It needs no third-party packages, GPU, network or downloaded model.
+## Try the experiment
+
+Open `book/saim/ch01/sky.html` in a browser. At learning rate 1, switch from **Child** to **Both**. Look for the sign change in the student's column. Each setting starts from the same three sentences.
+
+The experiment uses 15 words, one stop token and 288 numbers. It fits a conditional bigram language model by counting and then updates its weights by gradient descent. The audience is an explicit input. The exercise measures a model's sensitivity to that input on familiar sentences. Learning to interpret new natural-language prompts remains a separate question.
+
+To run the whole experiment in Python 3.10 or later, use the following command from this directory. It needs no third-party packages, network, GPU or stored model.
 
 ```bash
-python3 book/saim/tools/run_chapter.py 1 --check
+python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
 ```
 
-Look at the last two rows. With A as the target, the probability of a usable reply rises from 0.2500 to 0.4754. With D as the target it falls to 0.1749. The loss is 0.7437 in both cases. These probabilities describe a four-choice teaching model on an authored example.
+| One gradient step from the same base | Child margin | Student margin |
+| --- | ---: | ---: |
+| No demonstration | 0.0000 | 0.0000 |
+| Child only | +3.8283 | +2.0194 |
+| Both audiences | +0.9278 | −0.9278 |
 
-## Build or develop the book
+Each margin is the log probability of the plain sentence minus that of the technical one, in nats. Its sign tells us which complete sentence is more probable. The [last transcript](book/saim/reference/ch01/step_06_update.txt) includes the unrelated ice sentence and three additional controls.
 
-| Command | What it does |
+## Reproduce the edition
+
+| Command | Result |
 | --- | --- |
-| `make check` | Run all six programs, compare transcripts and listing copies, and test calculations, solutions, design files and import coverage. |
-| `make sources` | Verify both source archives and unpack a reading copy of PTFS at `build/sources/ptfs/`. |
-| `make book` | Build `output/pdf/Post-Training-from-Scratch.pdf`. |
-| `make overleaf` | Check the reader, package the manuscript, and compile a clean extraction of `output/sources/Post-Training-from-Scratch-Overleaf.zip` locally. |
-| `make verify` | Run the complete set of checks and both PDF builds. |
+| `make chapter` | Run each of the six steps and compare its transcript. |
+| `make sources` | Verify the three preserved archives. Expand the selected survey and the prior PTFS project separately. |
+| `make check` | Check transcripts, source files, import coverage, mathematical results, listing copies, exercise links and template identity. |
+| `make companion` | Build and test a standalone `Chapter-1-Tiny-Lab.zip` under `output/sources/`. |
+| `make book` | Compile `output/pdf/Post-Training-from-Scratch.pdf`. |
+| `make overleaf` | Build `output/sources/Post-Training-from-Scratch-Overleaf.zip` and compile a fresh local extraction. |
+| `make verify` | Run all required tests and produce the three deliverables. |
 
-The PDF commands require a full TeX Live installation with pdfLaTeX, BibTeX and latexmk on the path. This preview was tested with TeX Live 2024. Use `make PYTHON=python3.12 verify` to select a different Python. An optional untracked `.local.mk` can add a local TeX installation to `PATH`. The source ZIP has `main.tex` at its root. Select pdfLaTeX if using it in Overleaf. Outputs are generated locally.
+The PDF and Overleaf commands use TeX Live with pdfLaTeX, BibTeX and latexmk. Select pdfLaTeX and the root `main.tex` in Overleaf. An untracked `.local.mk` can set a local TeX path. Use `make PYTHON=python3.12 verify` to select another Python interpreter.
 
-## Find the right source
+Two independent checks are optional. Run `node tests/test_sky.js` to compare every browser setting with Python. With PyTorch installed, run `python3 book/saim/ch01/check_with_torch.py` to check all derivatives against automatic differentiation.
 
-| Path | Role |
-| --- | --- |
-| [BOOK_PLAN.md](BOOK_PLAN.md) | Reading order, experiments, milestones and the Chapter 2 work list |
-| [docs/IMPORT.md](docs/IMPORT.md) | Source audit, migration decisions, known bugs and planned figures |
-| [book/saim/section_data](book/saim/section_data/section_status.csv) | Six reader tasks per chapter and current status |
-| [book/saim/latex_book_skeleton](book/saim/latex_book_skeleton/main.tex) | The active manuscript, with [chapter guidance](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) |
-| [book/saim/ch01](book/saim/ch01/01_main-chapter-code) | The six editable Python programs |
-| [reference](book/saim/reference/ch01) and [tools](book/saim/tools) | Reviewed output, chapter runner and listing synchronization |
-| [src/ptfs](src/ptfs) | Imported PTFS records, task functions, verifier, original license and notice |
-| [history](history/README.md) and [reports](reports/C001/README.md) | Frozen inputs and local review evidence |
+## Editorial sources
 
-The next milestone is [Chapter 2](BOOK_PLAN.md#start-c002-here). It builds the task generator, evaluation rules and data splits needed before training the first decoder.
+- The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
+- The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
+- The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
+- The [current report](reports/C002/README.md) records the evidence for the first edition. The C001 report and PTFS snapshot are historical material.

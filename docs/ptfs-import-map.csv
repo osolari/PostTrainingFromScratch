@@ -1,0 +1,43 @@
+source,targets,action,verification
+book/chapters/00-abstract.tex,front,Replace the survey abstract with a reader promise built around one sorting task.,"The opening names the task, the update and the observable outcome."
+book/chapters/00-frontmatter.tex,front,"Explain prerequisites, the offline path and SAIM evidence labels.",A new reader can run the first example using only the guide.
+book/chapters/01-introduction.tex,01,Open with four replies and ask which one should change the model.,Readers can distinguish choosing a reply from updating its probability.
+book/chapters/02-framework.tex,01 07 08 B,"Trace generation, evaluation and feedback encoding into a loss. Keep the policy roles separate.","Identify the generator, trainable policy and reference for each update."
+book/chapters/03-comparison-primer.tex,01 12,Turn the compatibility tables into comparisons on one prompt.,Each comparison names what changes and what stays fixed.
+book/chapters/04-cpt-sft.tex,03,Derive token prediction and completion masking on one short sequence.,Check the loss by hand and confirm that prompt labels contribute zero loss in SFT.
+book/chapters/05-distillation.tex,04 10,Contrast a hard target with teacher probabilities and revisit prefixes during self-distillation.,Compare both losses on the same logits and identify who generated each prefix.
+book/chapters/06-evaluators.tex,02 06,Separate exact checks from learned scores and fit a pairwise reward model.,Test malformed replies and measure held-out pair accuracy and length bias.
+book/chapters/07-synthetic-selection.tex,05,Trace a scored candidate set through best-of-N and rejection sampling.,"Show which rows survive ties and thresholds, including an empty selection."
+book/chapters/08-rlhf-ppo.tex,07,"Build a short trajectory with returns, value estimates, KL costs and a clipped PPO update.","Check terminal returns, unit ratios at initialization and clipping for both advantage signs."
+book/chapters/09-direct-preference.tex,08,Derive the DPO margin from the KL optimum and implement a paired loss.,The loss is log two when policy and reference agree. Swapping the pair negates the margin.
+book/chapters/10-online-preference.tex,08,Repeat preference fitting after refreshing the candidate policy.,Record the generating checkpoint for every pair and compare fixed and refreshed data.
+book/chapters/11-critic-free-rl.tex,09,Compute leave-one-out and group-normalized advantages on the same rewards.,Reproduce the hand calculation and handle tied rewards without division by zero.
+book/chapters/12-rlvr.tex,09,Connect fresh rollouts to a verifier and derive the chance of a mixed reward group.,Compare the binary formula with enumeration and check all-success and all-failure groups.
+book/chapters/13-ai-feedback.tex,06,Compare a rubric-based judge with an exact verifier on the same replies.,Repeat judgments in reverse order and report ties and disagreements.
+book/chapters/14-reasoning-search.tex,10,Score intermediate steps and compare search with a single sampled answer.,"Account for generated tokens and verifier calls, including discarded paths."
+book/chapters/15-agentic.tex,11,Turn tool interaction into a replayable sequence of actions and observations.,Replay a successful call and a failed call and verify both final states.
+book/chapters/16-systems.tex,03 11 F,Count trainable parameters and trace memory costs from a small model to adapters.,Reconcile hand counts with model parameters and separate estimates from measurements.
+book/chapters/17-comparison.tex,12,Rebuild the comparison table from branches with the same SFT parent.,"Flag mismatched parents, evaluation prompts or generation budgets before ranking branches."
+book/chapters/18-failures.tex,05 08 09 12,"Convert reward shortcuts, likelihood displacement and drift into failure cases.",Show an example where a better proxy score leaves task success unchanged or worse.
+book/chapters/19-theory.tex,04 07 08 09 B,"Place support assumptions, preference identifiability and baseline conditions beside their derivations.",Verify a finite policy optimum and invariance to a prompt-wide reward shift.
+book/chapters/20-evidence-guidance.tex,12 D E,Turn the evidence hierarchy into a decision guide and update dated literature claims.,Trace each external claim to a primary source and mark uncontrolled comparisons.
+book/chapters/21-conclusion.tex,12,Return to the opening prompt and explain which changes the experiment supports.,Every conclusion points to a reproduced calculation or a documented comparison.
+book/chapters/22-hands-on-overview.tex,01 05 12,Introduce a shared SFT parent and separate fixed candidate data from fresh rollouts.,Trace each branch to its parent and check model revisions against immutable identifiers.
+book/chapters/23-environment-data.tex,01 02,Reuse the four sorting replies and build a generator with explicit splits and verifier components.,Check answer match and strict success separately for trailing text. Test split leakage.
+book/chapters/24-hands-on-cpt-sft.tex,03,"Replace the trainer sketch with a small model, explicit masks and a saved SFT checkpoint.",Reload the checkpoint and reproduce next-token scores on a fixed example.
+book/chapters/25-hands-on-distillation.tex,04,Implement hard targets and sparse teacher cross-entropy from aligned token distributions.,The full-vocabulary sparse loss matches dense cross-entropy within a declared tolerance.
+book/chapters/26-preferences-reward-models.tex,05 06 08,"Derive selected targets, reward pairs and DPO records from a single frozen cache.",Trace each view to candidate IDs and reject stale reference scores after a formatter change.
+book/chapters/27-selection-rlvr.tex,05 09,Separate cached rejection sampling from verifier rewards on current-policy samples.,Reject stale rollout IDs and report the fraction of groups with no relative signal.
+book/chapters/28-self-improvement.tex,10,Compare one round of search and retraining with repeated self-distillation.,"Track checkpoint ancestry, diversity and held-out performance under equal budgets."
+book/chapters/29-results-reporting.tex,12 E,Generate tables and failure examples from per-run records with uncertainty estimates.,Exclude demonstration rows and preserve failed seeds in the inventory.
+book/chapters/30-reproducibility.tex,12 E F,Replace development handoff commands with reader instructions and a run manifest.,Repeat the documented run from a clean environment and compare recorded outputs.
+book/chapters/99-references.tex,refs,Route the bibliography through the SAIM references chapter.,Build with no unresolved citations and one references entry in the contents.
+book/appendices/appendix-a-objective-reference.tex,B,"Unify objective signs, policy roles and normalization conventions across chapters.",Cross-check every formula against its chapter implementation.
+book/appendices/appendix-b-worked-examples.tex,C,Turn the six worked examples into reproducible numerical and data checks.,Compute distillation KL from full precision before rounding. Check the displayed value against 0.06825935.
+book/appendices/appendix-c-production-systems.tex,D,Map each public system to its documented stages and identify undisclosed choices.,Cite the original report for every attributed stage and mark unknowns.
+book/appendices/appendix-d-evaluation.tex,E,"Consolidate split design, retention, contamination checks and paired uncertainty.",Rebuild a paired comparison from prompt IDs and show seed variation separately.
+book/figures/PLANNED_FIGURES.md,12,Assign H1 through H10 to chapters and record the evidence needed for each figure.,Every proposed figure has a source or an explicit reason for deferral.
+book/figures/h1_branch_dag.tex,03 12,Redraw the branch graph in SAIM TikZ with distinct teacher and checkpoint edges.,Compare graph edges with the actual experiment configuration.
+book/figures/h2_candidate_encodings.tex,01 05,Redraw the four candidate views and distinguish fixed examples from live sampling.,Match each arrow to a reader program and label where fresh rollouts enter.
+book/tables/PLANNED_TABLES.md,12 E,"Map T1 through T10 to protocols, configuration summaries and results.",Each table has a source record or is explicitly deferred pending evidence.
+book/reference/references.bib,refs,Verify cited metadata and merge both Burns keys for arXiv 2312.09390.,Resolve all migrated keys and check for duplicate identifiers and conflicting author names.

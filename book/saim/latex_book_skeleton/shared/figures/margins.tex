@@ -1,0 +1,25 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.62cm,y=.67cm,font=\small]
+  \node[anchor=east,text=Secondary] at (-.1,4.15) {Technical};
+  \node[anchor=west,text=Primary] at (.1,4.15) {Plain};
+  \foreach \x in {-1,0,1,2,3,4}{
+    \draw[Rule] (\x,-.48)--(\x,3.55);
+    \node[below,font=\footnotesize,text=Muted] at (\x,-.48) {$\x$};
+  }
+  \draw[RuleDark,thick] (0,-.48)--(0,3.55);
+  \foreach \y/\m/\tag/\name in {3/3.8283/Child/One demo,2/2.0194/Student/One demo,0.75/.9278/Child/Two demos}{
+    \node[anchor=east] at (-1.15,\y) {\name\enspace$\cdot$\enspace\tag};
+    \fill[Primary] (0,\y-.19) rectangle (\m,\y+.19);
+    \node[anchor=west,font=\footnotesize] at (\m,\y) {\pgfmathprintnumber[fixed,precision=2]{\m}};
+  }
+  \node[anchor=east] at (-1.15,-.1) {Two demos\enspace$\cdot$\enspace Student};
+  \fill[Secondary] (-.9278,-.29) rectangle (0,.09);
+  \node[anchor=west,font=\footnotesize] at (.03,-.1) {$-0.93$};
+\end{tikzpicture}
+\caption[Response margins after one step]{\MeasuredTag\quad
+Log probability of the plain sentence minus that of the technical sentence,
+in nats. Both margins start at zero. Only the last bar favors the technical
+sentence.}
+\label{fig:margins}
+\end{figure}

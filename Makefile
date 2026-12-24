@@ -1,7 +1,7 @@
 -include .local.mk
 PYTHON ?= python3
 
-.PHONY: all chapter check book sources overleaf verify
+.PHONY: all chapter check book sources overleaf companion verify
 all: book
 
 chapter:
@@ -21,5 +21,8 @@ sources:
 overleaf: check
 	$(PYTHON) scripts/build_book.py --overleaf
 
-verify: check book
+companion: check
+	$(PYTHON) scripts/pack_companion.py
+
+verify: check book companion
 	$(PYTHON) scripts/build_book.py --overleaf

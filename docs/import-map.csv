@@ -1,43 +1,47 @@
-source,targets,action,verification
-book/chapters/00-abstract.tex,front,Replace the survey abstract with a reader promise built around one sorting task.,"The opening names the task, the update and the observable outcome."
-book/chapters/00-frontmatter.tex,front,"Explain prerequisites, the offline path and SAIM evidence labels.",A new reader can run the first example using only the guide.
-book/chapters/01-introduction.tex,01,Open with four replies and ask which one should change the model.,Readers can distinguish choosing a reply from updating its probability.
-book/chapters/02-framework.tex,01 07 08 B,"Trace generation, evaluation and feedback encoding into a loss. Keep the policy roles separate.","Identify the generator, trainable policy and reference for each update."
-book/chapters/03-comparison-primer.tex,01 12,Turn the compatibility tables into comparisons on one prompt.,Each comparison names what changes and what stays fixed.
-book/chapters/04-cpt-sft.tex,03,Derive token prediction and completion masking on one short sequence.,Check the loss by hand and confirm that prompt labels contribute zero loss in SFT.
-book/chapters/05-distillation.tex,04 10,Contrast a hard target with teacher probabilities and revisit prefixes during self-distillation.,Compare both losses on the same logits and identify who generated each prefix.
-book/chapters/06-evaluators.tex,02 06,Separate exact checks from learned scores and fit a pairwise reward model.,Test malformed replies and measure held-out pair accuracy and length bias.
-book/chapters/07-synthetic-selection.tex,05,Trace a scored candidate set through best-of-N and rejection sampling.,"Show which rows survive ties and thresholds, including an empty selection."
-book/chapters/08-rlhf-ppo.tex,07,"Build a short trajectory with returns, value estimates, KL costs and a clipped PPO update.","Check terminal returns, unit ratios at initialization and clipping for both advantage signs."
-book/chapters/09-direct-preference.tex,08,Derive the DPO margin from the KL optimum and implement a paired loss.,The loss is log two when policy and reference agree. Swapping the pair negates the margin.
-book/chapters/10-online-preference.tex,08,Repeat preference fitting after refreshing the candidate policy.,Record the generating checkpoint for every pair and compare fixed and refreshed data.
-book/chapters/11-critic-free-rl.tex,09,Compute leave-one-out and group-normalized advantages on the same rewards.,Reproduce the hand calculation and handle tied rewards without division by zero.
-book/chapters/12-rlvr.tex,09,Connect fresh rollouts to a verifier and derive the chance of a mixed reward group.,Compare the binary formula with enumeration and check all-success and all-failure groups.
-book/chapters/13-ai-feedback.tex,06,Compare a rubric-based judge with an exact verifier on the same replies.,Repeat judgments in reverse order and report ties and disagreements.
-book/chapters/14-reasoning-search.tex,10,Score intermediate steps and compare search with a single sampled answer.,"Account for generated tokens and verifier calls, including discarded paths."
-book/chapters/15-agentic.tex,11,Turn tool interaction into a replayable sequence of actions and observations.,Replay a successful call and a failed call and verify both final states.
-book/chapters/16-systems.tex,03 11 F,Count trainable parameters and trace memory costs from a small model to adapters.,Reconcile hand counts with model parameters and separate estimates from measurements.
-book/chapters/17-comparison.tex,12,Rebuild the comparison table from branches with the same SFT parent.,"Flag mismatched parents, evaluation prompts or generation budgets before ranking branches."
-book/chapters/18-failures.tex,05 08 09 12,"Convert reward shortcuts, likelihood displacement and drift into failure cases.",Show an example where a better proxy score leaves task success unchanged or worse.
-book/chapters/19-theory.tex,04 07 08 09 B,"Place support assumptions, preference identifiability and baseline conditions beside their derivations.",Verify a finite policy optimum and invariance to a prompt-wide reward shift.
-book/chapters/20-evidence-guidance.tex,12 D E,Turn the evidence hierarchy into a decision guide and update dated literature claims.,Trace each external claim to a primary source and mark uncontrolled comparisons.
-book/chapters/21-conclusion.tex,12,Return to the opening prompt and explain which changes the experiment supports.,Every conclusion points to a reproduced calculation or a documented comparison.
-book/chapters/22-hands-on-overview.tex,01 05 12,Introduce a shared SFT parent and separate fixed candidate data from fresh rollouts.,Trace each branch to its parent and check model revisions against immutable identifiers.
-book/chapters/23-environment-data.tex,01 02,Reuse the four sorting replies and build a generator with explicit splits and verifier components.,Check answer match and strict success separately for trailing text. Test split leakage.
-book/chapters/24-hands-on-cpt-sft.tex,03,"Replace the trainer sketch with a small model, explicit masks and a saved SFT checkpoint.",Reload the checkpoint and reproduce next-token scores on a fixed example.
-book/chapters/25-hands-on-distillation.tex,04,Implement hard targets and sparse teacher cross-entropy from aligned token distributions.,The full-vocabulary sparse loss matches dense cross-entropy within a declared tolerance.
-book/chapters/26-preferences-reward-models.tex,05 06 08,"Derive selected targets, reward pairs and DPO records from a single frozen cache.",Trace each view to candidate IDs and reject stale reference scores after a formatter change.
-book/chapters/27-selection-rlvr.tex,05 09,Separate cached rejection sampling from verifier rewards on current-policy samples.,Reject stale rollout IDs and report the fraction of groups with no relative signal.
-book/chapters/28-self-improvement.tex,10,Compare one round of search and retraining with repeated self-distillation.,"Track checkpoint ancestry, diversity and held-out performance under equal budgets."
-book/chapters/29-results-reporting.tex,12 E,Generate tables and failure examples from per-run records with uncertainty estimates.,Exclude demonstration rows and preserve failed seeds in the inventory.
-book/chapters/30-reproducibility.tex,12 E F,Replace development handoff commands with reader instructions and a run manifest.,Repeat the documented run from a clean environment and compare recorded outputs.
-book/chapters/99-references.tex,refs,Route the bibliography through the SAIM references chapter.,Build with no unresolved citations and one references entry in the contents.
-book/appendices/appendix-a-objective-reference.tex,B,"Unify objective signs, policy roles and normalization conventions across chapters.",Cross-check every formula against its chapter implementation.
-book/appendices/appendix-b-worked-examples.tex,C,Turn the six worked examples into reproducible numerical and data checks.,Compute distillation KL from full precision before rounding. Check the displayed value against 0.06825935.
-book/appendices/appendix-c-production-systems.tex,D,Map each public system to its documented stages and identify undisclosed choices.,Cite the original report for every attributed stage and mark unknowns.
-book/appendices/appendix-d-evaluation.tex,E,"Consolidate split design, retention, contamination checks and paired uncertainty.",Rebuild a paired comparison from prompt IDs and show seed variation separately.
-book/figures/PLANNED_FIGURES.md,12,Assign H1 through H10 to chapters and record the evidence needed for each figure.,Every proposed figure has a source or an explicit reason for deferral.
-book/figures/h1_branch_dag.tex,03 12,Redraw the branch graph in SAIM TikZ with distinct teacher and checkpoint edges.,Compare graph edges with the actual experiment configuration.
-book/figures/h2_candidate_encodings.tex,01 05,Redraw the four candidate views and distinguish fixed examples from live sampling.,Match each arrow to a reader program and label where fresh rollouts enter.
-book/tables/PLANNED_TABLES.md,12 E,"Map T1 through T10 to protocols, configuration summaries and results.",Each table has a source record or is explicitly deferred pending evidence.
-book/reference/references.bib,refs,Verify cited metadata and merge both Burns keys for arXiv 2312.09390.,Resolve all migrated keys and check for duplicate identifiers and conflicting author names.
+source,unit,targets,action,verification
+main.tex,entry,front,Follow the LaTeX input order. Keep the SAIM book entry point.,Read RLVR before AI feedback despite the filename prefixes.
+sections/00_abstract.tex,abstract,front,Introduce the five families by supervision source.,"Identify optimizers, selection, granularity and parameterization separately."
+sections/01_introduction.tex,1,front 01 08 10 11,Give the three historical waves and redraw the taxonomy.,"Distinguish human preference on instruction prompts, R1-Zero training and the multi-stage R1 pipeline."
+sections/02_notation.tex,2,front 01 03 04 05 06 B C,"Develop the chain rule before the MDP, then preference probabilities, KL regularization and value estimates.","Check EOS, policy roles, support, a finite partition function and the case of tied rewards."
+sections/02a_examples.tex,3,front 01 03 06 07 08 10 D,Connect each supervision record to its producer and loss.,"Mark which values are fixed, generated, scored and trainable."
+sections/03_sft.tex,4,02,"Derive shifted assistant targets and compare full, low-rank and quantized adaptation.","Check the EOS mask, zero adapter identity and the scale factor in merged weights."
+sections/04_rlhf_ppo.tex,5,03 04 05 11 F,Separate learning a scorer from optimizing a policy against it.,"Check positive and negative advantage clipping, reference versus old policy, costs and retention."
+sections/05_dpo.tex,6,06 C,Derive the objective from the regularized optimum.,"Check comparison graph and support assumptions, initial log 2 loss and both absolute likelihoods."
+sections/06_dpo_variants.tex,7,06 E,Introduce variants through their target failure modes.,Compare gradients using identical input scores and state each scale convention.
+sections/07_grpo_reinforce.tex,8,03 04 07 09 11 D,Separate group estimators from selection and filtered training.,"Verify the leave-one-out denominator, tied groups, masks and the provenance of rollouts."
+sections/09_prm_reasoning.tex,9,03 08 09 11 F,"Teach verifiers, then step supervision, search, filtered learning and production recipes.","Report pass rate, candidate coverage and selector accuracy with their own denominators."
+sections/08_rlaif_selfplay.tex,10,10 11,Give model supervision a full chapter and connect it to existing objectives.,"Retain critique, revision, judged pairs and the identity of the earlier policy in SPIN."
+sections/10_comparison.tex,11,03 05 06 07 09 12 G,Put each comparison beside the mechanism and revisit it under controlled budgets.,Match tasks and models before interpreting a curve. Check all panel labels and sample counts.
+sections/10a_reward_hacking.tex,12,03 05 08 12 G,Test for proxy exploitation and distribution shift throughout optimization.,Pair proxy curves with independent quality and inspect a failure case.
+sections/10b_theory.tex,13,front 04 06 12 C,Move assumptions and short proofs to the chapters using them.,Separate population claims from finite data and unresolved conjectures.
+sections/11_results.tex,14,03 06 08 09 12 G,Rebuild benchmark tables and method selection guidance with source context.,"Record dataset version, evaluation budget, judge, metric and uncertainty."
+sections/12_conclusion.tex,15,12 H,Connect the practical limits of supervision to open research questions.,State the source coverage date and distinguish observed behavior from hypotheses.
+sections/appendix_a.tex,A,02 03 04 05 06 07 08 09 10 11 12 E H,Relate each annotation to its chapter and assemble reading paths.,"Check the cited paper, revision and benchmark protocol before promoting a claim."
+sections/appendix_b.tex,B,02 03 05 06 07 12 D,Place each loss beside its implementation. Move the PPO algorithm into Chapter 5.,"Check signs, averaging axes, policy snapshots and the terminal reward plus its KL term."
+sections/appendix_c.tex,C,04 06 07 C,Use the derivations alongside the relevant algorithms and retain extensions.,"Check normalization, independent samples, stopped gradients and estimator assumptions."
+sections/appendix_d.tex,D,06 E,Keep ORPO in Chapter 6 and organize the extended methods by the problem addressed.,Differentiate the proposed length penalty to verify its effect on the update.
+sections/appendix_e.tex,E,01 02 03 05 06 07 08 10 12 D,Use the data-to-symbol table and seven walkthroughs as recurring worked examples.,Recalculate each quantity and distinguish supplied values from measured outputs.
+sections/appendix_f.tex,F,05 08 10 11 F,"Trace case studies through data sources, checkpoint ancestry and training stages.",Check the original recipe and distinguish hard responses from teacher logits.
+sections/appendix_g.tex,G,08 09 11 12,"Test the checker, reward components, exploration and transfer.",Check equal-reward groups at both extremes of the success rate.
+sections/appendix_h.tex,H,03 05 06 07 08 10 12 G,Integrate diagnostics into training and define the independent evaluation protocol.,"Track prompt overlap, generation policy, evaluator bias and paired uncertainty."
+math_commands.tex,notation,B,Translate symbols into SAIM notation as needed.,"Check policy names, token indices and axis conventions against the implementation."
+reference/references.bib,references,refs H,Review individual entries before adding cited records to the book.,Check duplicate identifiers and align the chosen key with each citation.
+figures/frontier.png,11.3,06 12,Separate the IMDb sentiment frontier from the summarization panel.,"Verify the task, KL axis and model against the original figure."
+figures/tldr_winrate_vs_temp.png,11.3,06 12,Use the TLDR summarization curve in the DPO comparison.,"Verify the reference summaries, judge and sampling temperature."
+figures/a_bon_rmsweep.png,11.6,03 12,Introduce proxy overoptimization under best-of-N selection.,Check the square-root KL range specifically for the selection panel.
+figures/a_rl_rmsweep.png,11.6,05 12,Compare proxy overoptimization during RL.,Check the range separately from the best-of-N panel.
+figures/large_orm_prm.png,11.7,09 12,Compare process and outcome ranking against voting.,Reconcile a budget of 500 in Appendix A with 1860 in Section 11.
+figures/plot_aime_with_maj.png,14.3,08 09 12,Trace reasoning performance during training.,Verify the source revision and separate single-sample accuracy from consensus at 16.
+CHANGELOG.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+CHANGELOG_FINAL.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+CHANGELOG_FINAL_CLAUDE_BASED.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+QA_FINAL.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+QA_FINAL_CLAUDE_BASED.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+QA_SUMMARY.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+README.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+README_FINAL.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+README_FINAL_CLAUDE_BASED.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+assets/cerebras_logo.png,format,archive,Retain the survey design files in the archive.,Build the active book with the supplied SAIM template.
+cs.cls,format,archive,Retain the survey design files in the archive.,Build the active book with the supplied SAIM template.
+figures/README.md,editorial,archive,Preserve the supplied notes as provenance.,Keep source review claims separate from checks on this book.
+iclr2026_conference.bst,format,archive,Retain the survey design files in the archive.,Build the active book with the supplied SAIM template.

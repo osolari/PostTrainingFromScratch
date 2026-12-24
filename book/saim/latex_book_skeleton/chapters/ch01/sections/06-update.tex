@@ -1,31 +1,112 @@
 \clearpage
-\section{Change only the target}
-Start two copies of the policy at zero. Train the first on A. Give the
-second copy D, the reply with a correct answer followed by an extra
-word. In both cases use the very same learning rate and update rule.
-\lstinputlisting[style=python,firstline=10,lastline=16,
-caption={Step 6 evaluates both policies against the same caller.}]{shared/code/ch01/step_06_update.py}
+\section{One update on one or two demonstrations}
+\label{sec:update}
 
-For either target, subtract the common logit of the three alternatives.
-The target now has logit one and the rest have logit zero. The target
-probability becomes $e/(e+3)$ and each alternative receives $1/(e+3)$.
-The loss for the chosen target falls to $\log(e+3)-1$ in both runs.
-\lstinputlisting[style=console]{shared/code/ch01/step_06_update.txt}
+Start two copies of the model at precisely the same counts. Give the
+first copy just the child's demonstration $(c,P)$. Give the second copy
+both $(c,P)$ and $(s,T)$. For a batch $\mathcal B$ of demonstrations
+take one gradient descent step with learning rate $\eta=1$,
+\begin{equation}
+ \theta'=\theta_0-\frac{\eta}{|\mathcal B|}
+                \sum_{(a,y)\in\mathcal B}\nabla_\theta
+                \mathcal L(\theta_0;a,y).
+ \label{eq:step}
+\end{equation}
+Each response contributes a sum over six positions. The second copy
+averages the two gradients at the starting point. Taking two consecutive
+steps would evaluate the second gradient at different weights.
 
-\input{shared/figures/probability}
+\sourcepart{06_update}{9}{21}{Independent updates from one starting model in \texttt{step\_06\_update.py}.}{update}
+
+In the first block, read the margins across a row. In the second block
+the batch size identifies the run, with zero denoting the original model.
+The three numeric columns give the log probabilities of complete sentences.
+The final column shows only the first word of a greedy generation.
+
+\transcript[lastline=11]{06_update}
+
+The two gaps are nearly equal, $1.8089$ and $1.8556$. The difference
+becomes clear when we inspect the signs in the student column.
+After training on the child alone, \emph{both} readers get the plain
+explanation. With the second demonstration, only the child's margin
+remains positive.
+
+\clearpage
+\subsection*{How the student inherited the child's update}
+
+Return to the first prediction. The shared row contributes an increase
+of one in the log odds of \tok{Air} against \tok{Rayleigh}. The child's
+row adds another $37/64+27/64=1$. The first-word log odds therefore
+rise by two for the child and one for the student. The remaining five
+predictions contribute $3.8283-2=1.8283$ and $2.0194-1=1.0194$
+respectively. The change extends well beyond the opening word.
+
+\input{shared/figures/margins}
+
+For the child after one demonstration, $e^{3.8283}\simeq46.0$.
+If we restricted the choice to $P$ and $T$, the probability of $P$
+would be $46/(46+1)\simeq97.9\%$. In unrestricted sampling the probability
+of that exact sentence is only $e^{-2.0604}\simeq12.7\%$. Other strings
+receive most of the mass. For the student the plain text still has a
+$7.53$ to $1$ advantage over the technical text.
+
+\subsection*{What did the second example cost?}
+
+With both demonstrations the child's probability of the plain sentence
+falls from $12.74\%$ in the first run to $4.14\%$. The technical answer
+for the student rises from $0.74\%$ to $4.14\%$. The second run satisfies
+both rankings while doing less well on the first demonstration alone.
+Its average update also gives the first demonstration half the weight.
+
+The unrelated ice sentence falls from $1.12\%$ at initialization to
+$0.56\%$ for either reader. Its words overlap neither sky sentence.
+It still competes for the opening position, and all three sentences use
+the same audience rows and end token. This is a measured change in the
+likelihood of a familiar string. It gives us no evidence about whether
+the model can answer a new question about ice.
+
+\clearpage
+\subsection*{Testing the explanation by restoring the weights}
+
+Did the shared weights cause the change in the student's answer?
+Take the child-only update. Restore the child's audience row to zero.
+Then do the converse, keeping only the new child row.
+
+\sourcepart{06_update}{34}{40}{Isolating the two parameter updates.}{restore}
+\transcript[firstline=12]{06_update}
+
+The first row gives the same margin for both readers. The entire
+$2.0194$-nat shift in the student margin survives this intervention.
+In the next row, restoring the shared parameters returns the student's
+margin to zero even though the model favors the plain text for the child.
+
+Why do the separate changes for the child sum to $4.0040$ nats,
+while the complete update gives $3.8283$? The raw logits add, but
+each context has its own log normalizer,
+\[
+ A(u,a)=\log\sum_{v\in\mathcal V}\exp(W_{uv}+B_{av}).
+\]
+In the first prediction both sentences use the same context and
+the normalizer cancels. Once the first words differ, the next score
+uses $A(\mathrm{Air},a)$ on one path and
+$A(\mathrm{Rayleigh},a)$ on the other. Their difference can depend
+on both sets of parameters. Adding two separately measured changes
+in sentence scores would miss this interaction.
+
+\subsection*{Did a smaller step explain the reversal?}
+
+The two-example batch halves the weight of the child demonstration.
+Repeating the single demonstration at half weight still gives a positive
+student margin of $1.0473$. Adding the student gradient at the same
+starting point moves it to $-0.9278$. Halving the step alone cannot
+explain the reversal.
 
 \begin{keyidea}
-Both runs make the chosen reply more likely. When we train on D,
-the probability of giving a usable reply drops from $25\%$ to
-$17.49\%$. The loss alone cannot reveal this failure.
+A zero gradient in the student row left the student's predictions free
+to move through shared parameters. To test instruction following, hold
+the possible answers fixed and change who is asking.
 \end{keyidea}
 
-\begin{exercise}[Vary the step size]\label{ex:rate}
-Replace the learning rate of one with $\eta=\log 3$. Find the probability
-of success for each target. What happens as $\eta$ grows without bound?
-\hyperref[sol:rate]{Check your derivation.}
-\end{exercise}
-
-This experiment used one request. To learn whether the same rule works
-on unfamiliar lists, we need to generate new requests and keep them
-separate from every example used to choose a target.
+In a conversation the request and the answer occupy the same token
+stream. Which positions should provide context and which should
+contribute to the supervised loss?

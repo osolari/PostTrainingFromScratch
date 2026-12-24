@@ -1,26 +1,40 @@
-"""Change only the training target and compare the resulting policies."""
-from math import fsum, log
-
-from step_01_replies import REPLIES
-from step_03_success import success
-from step_04_feedback import feedback
-from step_05_gradient import gradient, policy
-
-
-def update(start, target, rate):
-    grad = gradient(start, target)
-    return {k: z - rate * grad[k] for k, z in start.items()}
+"""One demonstration, one step. Inspect both tags and a third text."""
+from step_01_model import ICE, PLAIN, TECH, greedy, pretrain
+from step_02_score import score
+from step_03_records import DEMO, REVERSE
+from step_04_gradient import gradient, apply
+from step_05_audience import report
 
 
-def pass_rate(probs):
-    return fsum(probs[k] for k, text in REPLIES.items() if success(text))
+def train(base, examples, rate=1.0):
+    if not examples:
+        raise ValueError("Empty demonstration batch")
+    grads = [gradient(base, *record) for record in examples]
+    mean = {r: {w: sum(g[r][w] for g in grads) / len(grads)
+                for w in row} for r, row in base.items()}
+    return apply(base, mean, rate)
 
 
 if __name__ == "__main__":
-    (accepted,), _, _ = feedback(REPLIES)
-    start = dict.fromkeys(REPLIES, 0.0)
-    print("target    loss    success")
-    for target in (accepted, "D"):
-        after = policy(update(start, target, rate=1.0))
-        loss = -log(after[target])
-        print(f"{target}       {loss:.4f}   {pass_rate(after):.4f}")
+    base = pretrain()
+    one = train(base, [DEMO])
+    both = train(base, [DEMO, REVERSE[:2]])
+    print("                child  student      gap")
+    for name, model in [("base", base), ("one demo", one),
+                        ("two demos", both)]:
+        report(name, model)
+    print("batch   tag          plain     tech      ice  first")
+    for i, model in enumerate((base, one, both)):
+        for a in ("child", "student"):
+            values = [score(model, a, t) for t in (PLAIN, TECH, ICE)]
+            first = greedy(model, a).split()[0]
+            line = " ".join(f"{v:8.4f}" for v in values)
+            print(f"{i:5}   {a:8}  {line}  {first}")
+
+    # Restore one block at a time to its pretrained value.
+    shared = {**one, "child": base["child"]}
+    tag = {**base, "child": one["child"]}
+    print("                child  student      gap")
+    report("shared only", shared)
+    report("tag only", tag)
+    report("half step", train(base, [DEMO], rate=0.5))

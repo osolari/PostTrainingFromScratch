@@ -1,40 +1,47 @@
-\chapter*{How to read this book}
-\addcontentsline{toc}{chapter}{How to read this book}
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{}
 
-A program asks a language model to sort three numbers. The model returns
-the right list, followed by a few words of explanation. A person can read
-the result. The program raises an error. If we use that exchange to train
-the next version of the model, which part of the reply will it learn to repeat?
+A teacher prepares two explanations of the same phenomenon, one for a
+child and one for a university class. A language model has read both
+explanations. What experience would teach it when to use each one?
 
-\emph{Post-training} changes the parameters of a pretrained model using
-additional experience. A demonstration supplies a reply to imitate. A
-comparison tells us which of two replies someone preferred. A verifier
-can score an answer by running a test. Each leaves a different record of
-what went right. We will follow those records from the original request to
-the update they produce.
+This question has two parts. The first concerns the evidence we give the
+model. A demonstration records how the teacher answered. A comparison records
+which answer the teacher preferred. We have to ask separately for
+the reasons. The second part concerns how we update the model.
+A single demonstration can affect its answers to people who never appear
+in that example. We will calculate the size of that effect.
 
-\section*{A small enough model to check by hand}
-The first experiment gives one adjustable number to each of four possible
-replies. This lets us inspect the entire distribution before and after a
-training step. A language model makes a similar choice repeatedly, one
-token at a time. The smaller example isolates a question that survives
-that change of scale. What does a falling loss tell us about the behavior
-we wanted?
+\section*{Working from first principles}
 
-\section*{Running the example}
-Use Python 3.10 or later in the companion repository. Run this command
-from its top directory.
+In \emph{MoE Models from Scratch}, a small calculation of an expert mixture
+provides a numerical test for the larger implementation. Here we begin
+with the probability of a sentence. We can compute it by hand, recover it
+from a program and differentiate it with respect to every parameter.
+The calculation will give us a way to check a training loop even after
+we begin processing whole batches of conversations.
+
+I assume you know how to read Python, multiply conditional probabilities
+and apply the chain rule. Familiarity with a transformer's next-token
+prediction will help. We will develop reinforcement learning from the
+decision to generate one more token.
+
+\section*{The first experiment}
+
+Open \texttt{book/saim/ch01/sky.html} locally to vary the demonstrations
+and learning rate. To run the same calculation in Python 3.10 or later,
+start at the top of the companion repository.
+\begin{lstlisting}[style=console]
+python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
+\end{lstlisting}
+It trains the starting model and repeats the experiment with two different
+batches. The six files together use only the Python standard library.
+There is no checkpoint to fetch. To inspect each intermediate result
+and compare it with the printed edition, run
 \begin{lstlisting}[style=console]
 python3 book/saim/tools/run_chapter.py 1 --check
 \end{lstlisting}
-The six programs run on a CPU, with no packages or weights to download.
-The command prints the output and checks each line against a saved copy.
-You can also follow the arithmetic with a pencil. Each exercise links to
-a worked solution in Appendix~\ref{app:solutions}.
-
-\begin{evidencebox}[Reading the numbers]
-\IllustrativeTag\quad The four replies were written to isolate specific
-errors. The probabilities are exact consequences of the small model,
-rounded for display. They tell us nothing about how often a deployed
-language model makes these errors.
-\end{evidencebox}
+The same six files are in \texttt{shared/code/ch01} in the book source.
+Keep them together. The line numbers in each excerpt refer to the original
+file. The exercises link to worked solutions in Appendix~\ref{app:solutions}.

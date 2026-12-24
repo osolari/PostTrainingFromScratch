@@ -1,0 +1,4 @@
+<start>  Air -0.734375  Rayleigh  0.265625
+child    Air -0.578125  Rayleigh  0.421875
+student  Air  0.000000  Rayleigh  0.000000
+numerical derivative  -0.578125

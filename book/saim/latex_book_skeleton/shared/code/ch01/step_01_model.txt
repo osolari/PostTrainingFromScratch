@@ -1,0 +1,3 @@
+18 rows x 16 tokens
+child    P(Air)=0.265625  Air spreads blue light around
+student  P(Air)=0.265625  Air spreads blue light around

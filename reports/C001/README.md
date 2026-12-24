@@ -1,5 +1,7 @@
 # C001 · First local review
 
+Historical record at `eaa53d7`. [C002](../C002/README.md) replaces this chapter and the earlier import plan. The links below describe the repository at C001.
+
 **Question for review.** Does the sorting example make the difference between feedback and a parameter update clear enough to carry into a token model?
 
 ## What changed
