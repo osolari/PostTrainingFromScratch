@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\centering\small
+\caption[Four replies under the original scoring rule]{Step 2 evaluates
+the four replies. A one in the clean column means the decoder consumed
+the object and found no further text.}
+\label{tab:replies}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccr@{}}
+\toprule
+Reply & Schema & Exact & Clean & Caller accepts & Reward \\
+\midrule
+A & 1 & 1 & 1 & Yes & 1.00 \\
+B & 1 & 0 & 1 & No  & 0.35 \\
+C & 0 & 0 & 0 & No  & 0.00 \\
+D & 1 & 1 & 0 & No  & 0.90 \\
+\bottomrule
+\end{tabular*}
+\end{table}

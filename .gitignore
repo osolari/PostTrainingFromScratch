@@ -1,0 +1,11 @@
+/build/
+/output/
+/book/saim/runs/
+/book/saim/latex_book_skeleton/build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+.env
+/.local.mk

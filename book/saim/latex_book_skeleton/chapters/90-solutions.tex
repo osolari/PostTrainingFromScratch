@@ -1,0 +1,35 @@
+\chapter{Worked solutions}
+\label{app:solutions}
+
+\phantomsection\label{sol:score}
+\begin{solutionbox}[to Exercise \ref{ex:score}]
+Appending the word changes the clean flag from one to zero. The verifier
+still reads the object. The answer is wrong, the unit check is automatic
+and the schema is valid. These leave $0.10+0.15=0.25$. Putting the word
+first prevents decoding and the score falls to zero. The caller rejects
+both messages. \hyperref[ex:score]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:pair}
+\begin{solutionbox}[to Exercise \ref{ex:pair}]
+Every pair needs one success and one failure. With no successes, the
+number of pairs is $0\times 3=0$. The numerical scores still rank
+$D\succ B\succ C$ because $0.90>0.35>0$. If we trained on the winner
+of that ranking we would teach the policy to append an extra word.
+\hyperref[ex:pair]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rate}
+\begin{solutionbox}[to Exercise \ref{ex:rate}]
+The updated target logit is $3\eta/4$ and each alternative has logit
+$-\eta/4$. Their difference is $\eta$, so the target receives probability
+$e^\eta/(e^\eta+3)$. Setting $\eta=\log 3$ gives the target half the
+probability mass. The other three replies split the remaining half
+equally. Since only A passes, training on A yields success probability
+$1/2$ and training on D yields $1/6$.
+
+As $\eta$ tends to infinity, the policy concentrates all its mass on
+the target. Success tends to one for A and zero for D. A larger step
+amplifies the consequence of the labeling decision.
+\hyperref[ex:rate]{Return to the exercise.}
+\end{solutionbox}

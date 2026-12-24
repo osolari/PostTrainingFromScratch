@@ -1,0 +1,29 @@
+\clearpage
+\section{Write the test the caller needs}
+Keep the original score for diagnosis. Give the caller its own success
+indicator $S(y)$. It accepts one complete JSON object, a single
+\texttt{answer} key and the ordered integer list $[1,2,3]$. Whitespace
+around the object is harmless. The decoder rejects a second object or
+any trailing word.
+
+\lstinputlisting[style=python,firstline=9,lastline=25,
+caption={Step 3 checks the entire response.},label={lst:success}]{shared/code/ch01/step_03_success.py}
+\mnote{Python treats \texttt{True} as equal to \texttt{1}. Checking the
+type before comparing lists prevents an accidental pass.}
+
+The hook inspects key--value pairs before a dictionary can discard
+duplicate keys. Without it, a later \texttt{answer} could silently replace
+an earlier one. Run the program and compare its three summaries.
+\lstinputlisting[style=console]{shared/code/ch01/step_03_success.txt}
+
+Each reply contributes a quarter of the weight. The verifier counts A and
+D as exact, the mean score includes partial credit for B and D, and the
+caller accepts only A. For any distribution over these same four strings,
+the probability of success has a particularly useful form,
+\begin{equation}
+ P(\text{success}\mid x)=\sum_i p_i S(y_i)=p_A.
+ \label{eq:success}
+\end{equation}
+This identity lets us assess an update without sampling. With a large
+language model we will usually have to estimate this probability from
+repeated trials.

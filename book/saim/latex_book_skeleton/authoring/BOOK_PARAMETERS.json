@@ -1,0 +1,18 @@
+{
+  "title": "Post-Training from Scratch",
+  "template": "SAIM Technical Book v1.2",
+  "chapters_planned": 12,
+  "sections_per_chapter": 6,
+  "pilot_chapters": ["01"],
+  "reader_python_minimum": "3.10",
+  "pilot": {
+    "task": "sort-312",
+    "verifier": "v1",
+    "success_rule": "sort-integers-v1",
+    "replies": ["A", "B", "C", "D"],
+    "logits": [0, 0, 0, 0],
+    "learning_rate": 1.0,
+    "targets": ["A", "D"],
+    "evidence": "illustrative"
+  }
+}

@@ -1,0 +1,31 @@
+\clearpage
+\section{Change only the target}
+Start two copies of the policy at zero. Train the first on A. Give the
+second copy D, the reply with a correct answer followed by an extra
+word. In both cases use the very same learning rate and update rule.
+\lstinputlisting[style=python,firstline=10,lastline=16,
+caption={Step 6 evaluates both policies against the same caller.}]{shared/code/ch01/step_06_update.py}
+
+For either target, subtract the common logit of the three alternatives.
+The target now has logit one and the rest have logit zero. The target
+probability becomes $e/(e+3)$ and each alternative receives $1/(e+3)$.
+The loss for the chosen target falls to $\log(e+3)-1$ in both runs.
+\lstinputlisting[style=console]{shared/code/ch01/step_06_update.txt}
+
+\input{shared/figures/probability}
+
+\begin{keyidea}
+Both runs make the chosen reply more likely. When we train on D,
+the probability of giving a usable reply drops from $25\%$ to
+$17.49\%$. The loss alone cannot reveal this failure.
+\end{keyidea}
+
+\begin{exercise}[Vary the step size]\label{ex:rate}
+Replace the learning rate of one with $\eta=\log 3$. Find the probability
+of success for each target. What happens as $\eta$ grows without bound?
+\hyperref[sol:rate]{Check your derivation.}
+\end{exercise}
+
+This experiment used one request. To learn whether the same rule works
+on unfamiliar lists, we need to generate new requests and keep them
+separate from every example used to choose a target.

@@ -1,0 +1,3 @@
+PTFS exact    0.5000
+Mean reward   0.5625
+Task success  0.2500

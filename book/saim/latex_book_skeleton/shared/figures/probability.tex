@@ -1,0 +1,19 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=17cm,y=0.68cm,font=\small]
+\foreach \y/\v/\name/\ink/\pct in {
+  2/.2500/Initial policy/RuleDark/25.00,
+  1/.4754/Train on A/Primary/47.54,
+  0/.1749/Train on D/Secondary/17.49}{
+    \node[anchor=east] at (-.012,\y) {\name};
+    \fill[LightPanel] (0,\y-.28) rectangle (.5,\y+.28);
+    \fill[\ink] (0,\y-.28) rectangle (\v,\y+.28);
+    \node[anchor=west,text=Ink] at (\v,\y) {\pct\%};
+}
+\draw[densely dashed,Ink] (.25,.36) -- (.25,1.39);
+\end{tikzpicture}
+\caption[Probability of a usable reply]{Probability assigned to A after
+one update. The dashed line marks the starting value. Each bar begins
+at zero.}
+\label{fig:probability}
+\end{figure}

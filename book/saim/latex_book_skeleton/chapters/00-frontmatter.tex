@@ -1,0 +1,40 @@
+\chapter*{How to read this book}
+\addcontentsline{toc}{chapter}{How to read this book}
+
+A program asks a language model to sort three numbers. The model returns
+the right list, followed by a few words of explanation. A person can read
+the result. The program raises an error. If we use that exchange to train
+the next version of the model, which part of the reply will it learn to repeat?
+
+\emph{Post-training} changes the parameters of a pretrained model using
+additional experience. A demonstration supplies a reply to imitate. A
+comparison tells us which of two replies someone preferred. A verifier
+can score an answer by running a test. Each leaves a different record of
+what went right. We will follow those records from the original request to
+the update they produce.
+
+\section*{A small enough model to check by hand}
+The first experiment gives one adjustable number to each of four possible
+replies. This lets us inspect the entire distribution before and after a
+training step. A language model makes a similar choice repeatedly, one
+token at a time. The smaller example isolates a question that survives
+that change of scale. What does a falling loss tell us about the behavior
+we wanted?
+
+\section*{Running the example}
+Use Python 3.10 or later in the companion repository. Run this command
+from its top directory.
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 1 --check
+\end{lstlisting}
+The six programs run on a CPU, with no packages or weights to download.
+The command prints the output and checks each line against a saved copy.
+You can also follow the arithmetic with a pencil. Each exercise links to
+a worked solution in Appendix~\ref{app:solutions}.
+
+\begin{evidencebox}[Reading the numbers]
+\IllustrativeTag\quad The four replies were written to isolate specific
+errors. The probabilities are exact consequences of the small model,
+rounded for display. They tell us nothing about how often a deployed
+language model makes these errors.
+\end{evidencebox}

@@ -1,0 +1,31 @@
+\clearpage
+\section{Turn the replies into training data}
+The request, replies and checks are now fixed. Step~4 changes the record
+that a learning algorithm receives. A record can retain the one response
+to imitate, an ordering of two responses, or the individual scores.
+
+\input{shared/figures/feedback}
+
+\textbf{A target.} Keep the pair $(x,y_A)$. Supervised fine-tuning can
+increase the likelihood of A using this record alone. The record is
+silent about why the other replies failed.
+
+\textbf{A preference.} Pair each success with each failure. Comparing
+A with B isolates order. Comparing A with D isolates an extra word.
+Fitting a reward model to pairs and updating a policy directly from
+pairs are two different uses of the same information
+\citep{ouyang2022training,rafailov2023direct}. Here a program supplies
+the labels. A human rater might use a different criterion.
+
+\textbf{A score.} Keep all four numerical rewards. They distinguish
+several degrees of failure. They can be used to rank candidates. An
+online policy update also needs to account for how the candidates were
+sampled. Our four hand-written strings provide no such sampling history.
+
+\lstinputlisting[style=console]{shared/code/ch01/step_04_feedback.txt}
+
+\begin{exercise}[A missing comparison]\label{ex:pair}
+Suppose we drop A and retain B, C and D. How many pairs does the
+success rule produce? Could the numerical scores still rank the three
+replies? \hyperref[sol:pair]{Check the distinction.}
+\end{exercise}

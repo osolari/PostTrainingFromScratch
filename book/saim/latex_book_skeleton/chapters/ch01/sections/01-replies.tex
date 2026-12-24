@@ -1,0 +1,22 @@
+\section{What can the caller use?}
+A caller sends the following request to a sorting assistant.
+\begin{quote}
+Sort $[3,1,2]$ in ascending order. Return only a JSON object with the
+key \texttt{"answer"}.
+\end{quote}
+The caller reads the whole message as JSON and expects a list of integers.
+A single additional word can turn a correct calculation into a failed
+request. Step~1 supplies four possible replies to the same prompt.
+\lstinputlisting[style=console,firstline=2]{shared/code/ch01/step_01_replies.txt}
+
+Cover the first line. Which of the remaining replies would you choose?
+B has the right structure and the wrong ordering. C and D both contain
+the right list. To use either one, the caller would need a way to extract
+the object from the rest of the text.
+
+\mnote{The letters name complete strings. They never appear in the
+assistant's reply.}
+Call the request $x$ and the four replies $y_A,\ldots,y_D$. For now,
+a policy $p$ assigns a probability to each of these four strings given
+$x$. We start with $p_A=p_B=p_C=p_D=1/4$. Before we can improve this
+policy we need a rule for judging a draw from it.
