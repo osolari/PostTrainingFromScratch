@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \name/\x/\s in {I/13/1,O/54.780/2,M/121/6}{
+  \node[draw=Primary,fill=SAIMLavenderLight,minimum size=9mm,circle] (\name) at (\x,0) {$\name$};
+  \node[below,text=Muted] at (\x,-5) {$\lambda=\s$};
+}
+\draw[arrSecondary] (I) -- node[above] {$\times\,2$} (O);
+\draw[arrSecondary] (O) -- node[above] {$\times\,3$} (M);
+\draw[arrPrimary] (I.north) to[out=60,in=120] node[midway,above] {directly $\times\,6$} (M.north);
+\end{tikzpicture}
+\caption[Odds along two paths]{The arrows point toward the stronger
+answer. The two routes from $I$ to $M$ must give the same multiplier.
+Horizontal distance represents a difference of log strengths.}
+\label{fig:rm-odds}
+\end{figure}

@@ -1,0 +1,150 @@
+\clearpage
+\markboth{Worked solutions for Chapter 3}{}
+\section*{Chapter 3 \quad Judgments and rankings}
+
+\phantomsection\label{sol:rm-force}
+\begin{solutionbox}[to Exercise \ref{ex:rm-force}]
+The tied judge could choose either reply, giving $3/5$ or $4/5$.
+If that judge would choose $M$ with probability $u$, the expected
+fraction is $(3+u)/5$. Half credit assumes $u=1/2$ and gives $0.7$.
+The three wins among four decisive judgments estimate a different
+conditional probability.
+\hyperref[ex:rm-force]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-position}
+\begin{solutionbox}[to Exercise \ref{ex:rm-position}]
+Randomly assign comparable judges to the two display orders.
+For gap $d=r(M)-r(O)$ the respective left log odds are
+$u=d+\delta$ and $v=-d+\delta$. Thus $\delta=(u+v)/2$ and
+$d=(u-v)/2$. Relabeling old votes forces $v=-u$ and supplies
+no observation of the other display.
+\hyperref[ex:rm-position]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-dependent}
+\begin{solutionbox}[to Exercise \ref{ex:rm-dependent}]
+Both indicators are one exactly when $M$ finishes first, with
+probability $6/9$. The marginal probabilities are $6/8$ and $6/7$.
+The covariance is $6/9-(6/8)(6/7)=1/42$. Treating these two
+comparisons as independent understates the variance of their sum.
+\hyperref[ex:rm-dependent]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-odds}
+\begin{solutionbox}[to Exercise \ref{ex:rm-odds}]
+The order $M>O>I$ fits every majority. Score differences add, so
+the first two odds require $M/I$ odds of $3\cdot2=6$. The proposed
+population probabilities violate that restriction. Sample odds can
+disagree even when the population model holds.
+\hyperref[ex:rm-odds]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-ballot}
+\begin{solutionbox}[to Exercise \ref{ex:rm-ballot}]
+The two slots together carry strength 12 of 14. The probability of
+an $M$ first is $6/7$. Given this event the other $M$ wins with
+probability $6/8$, giving $9/14$ for both. Merging first gives
+$6/8$ for first place and precludes a second copy.
+\hyperref[ex:rm-ballot]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Fitting and testing the head}
+
+\phantomsection\label{sol:rm-influence}
+\begin{solutionbox}[to Exercise \ref{ex:rm-influence}]
+At $w=(\log6,\log2)$ the original Hessian is
+$H=\operatorname{diag}(6/7,2/3)$, using $np(1-p)$ on each edge.
+Write $x=(1,-1)^\top$. The new vote has gradient $-x/4$.
+Differentiating stationarity gives $Hw'(0)=x/4$, so the gap
+derivative is $x^\top H^{-1}x/4=(7/6+3/2)/4=2/3$.
+\hyperref[ex:rm-influence]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-length}
+\begin{solutionbox}[to Exercise \ref{ex:rm-length}]
+All training replies have five words, so every real $\lambda$ works.
+The gap of $D$ over $M$ is $\log6+\lambda$. Thus $M$ wins precisely
+for $\lambda<-\log6$. The penalty selects zero, a convention that
+leaves $D$ ahead without any vote about the extra word.
+\hyperref[ex:rm-length]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-reverse}
+\begin{solutionbox}[to Exercise \ref{ex:rm-reverse}]
+Put $x=(1,-1)^\top$. The faulty numerator is
+$[4(1-p)-3](-x)$ in place of $(4p-3)x$. Subtracting and dividing
+by 28 gives $x/14$ at every $w$. Both $p(1-p)$ and $xx^\top$
+survive reversal. The Hessians coincide. Test the gradient at zero.
+\hyperref[ex:rm-reverse]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-brier}
+\begin{solutionbox}[to Exercise \ref{ex:rm-brier}]
+Both overall means are $1/2$. In each group the Brier score is
+the empirical variance plus the squared probability error,
+$(3/5)(2/5)+(3/4-3/5)^2=0.2625$. The excess is $0.0225$.
+The errors cancel in the mean. The reversed rows add no new evidence.
+\hyperref[ex:rm-brier]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-controls}
+\begin{solutionbox}[to Exercise \ref{ex:rm-controls}]
+Start with $M$ and replace \tok{spreads} by \tok{Air} for the
+two-cue version. Append \tok{around} to each for the longer pair.
+Length adds zero, the extra cue adds $\log6$ and the interaction
+is zero. The edits also change fluency. No human judgments were taken.
+\hyperref[ex:rm-controls]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Selection and filtered training}
+
+\phantomsection\label{sol:rm-order}
+\begin{solutionbox}[to Exercise \ref{ex:rm-order}]
+The first occurrence rule returns $M$ when the first draw is $M$
+or when the draws are $I,M$. The probability is $0.2+0.5(0.2)=0.30$.
+Sorting returns $M$ whenever present, with probability
+$1-0.8^2=0.36$. The extra mass comes from $(D,M)$.
+\hyperref[ex:rm-order]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-rare}
+\begin{solutionbox}[to Exercise \ref{ex:rm-rare}]
+Write $a=1-\epsilon>b$ for small $\epsilon$. The gain from one
+more draw is $(1-b)b^N-\epsilon a^N$. Its first nonpositive value
+occurs at $N_*=\lceil\log((1-b)/\epsilon)/\log(a/b)\rceil$.
+Thus $N_*\sim\log(1/\epsilon)/\log(1/b)$. Since $b^{N_*}=O(\epsilon)$
+and $\epsilon N_*\to0$, the miss probability
+$1-a^{N_*}+b^{N_*}\sim\epsilon N_*$.
+\hyperref[ex:rm-rare]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-menu-kl}
+\begin{solutionbox}[to Exercise \ref{ex:rm-menu-kl}]
+On the menu $\pi(y)=Zq(y)$, hence averaging the log ratio under
+$s$ gives $D_{\rm KL}(s\Vert q)-\log Z$. Here $Z\simeq0.04956256$,
+so the total is about $0.54673+3.00452=3.55125$ nats. Even one draw
+from the menu incurs the conditioning cost.
+\hyperref[ex:rm-menu-kl]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-filter}
+\begin{solutionbox}[to Exercise \ref{ex:rm-filter}]
+Both winners keep their rank. The first winner $M$ falls below
+threshold. The second, $D$, still passes since $2\log6-1>\log6$.
+Use $r(x,y)-r(x,M)\ge0$ with the same scorer for both terms.
+The shift cancels and the original cutoff is recovered.
+\hyperref[ex:rm-filter]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rm-paired}
+\begin{solutionbox}[to Exercise \ref{ex:rm-paired}]
+Score the same pool both ways. The guarded hit minus the fitted hit
+is one exactly when both $M$ and $D$ occur, zero otherwise.
+Inclusion--exclusion gives
+$u=1-(1-q_M)^5-(1-q_D)^5+(1-q_M-q_D)^5\simeq0.07984$.
+Average the $G$ differences. The variance is $u(1-u)/G$.
+\hyperref[ex:rm-paired]{Return to the exercise.}
+\end{solutionbox}

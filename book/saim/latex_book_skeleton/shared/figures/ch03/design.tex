@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\title in {12/Pair,47/Contrast,85/Logit,119/Votes}{
+ \node[font=\footnotesize\bfseries,text=Muted] at (\x,33) {\title};
+}
+\foreach \y/\l/\r/\s/\k/\n in {22/M/O/{w_1-w_2}/3/4,11/M/I/{w_1}/6/7,0/O/I/{w_2}/2/3}{
+ \node at (12,\y) {$\l,\r$};
+ \draw[arr] (22,\y)--(31,\y);
+ \draw[arr] (63,\y)--(70,\y);
+ \node at (85,\y) {$\s$};
+ \node at (119,\y) {$\k$ of $\n$};
+}
+\foreach \x/\y/\v/\col in {40/22/1/SecondaryPale,54/22/{-1}/NegativePale,40/11/1/SecondaryPale,54/11/0/LightPanel,40/0/0/LightPanel,54/0/1/SecondaryPale}{
+ \node[fill=\col,minimum height=8mm,minimum width=13mm] at (\x,\y) {$\v$};
+}
+\end{tikzpicture}
+\caption[How a vote reaches the parameters]{The colored columns form
+one tag's block of $X$. The first row couples the two coordinates.
+The last two rows separately compare each cue to the zero vector.}
+\label{fig:rm-design}
+\end{figure}

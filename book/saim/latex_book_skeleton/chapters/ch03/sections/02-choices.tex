@@ -1,0 +1,151 @@
+\clearpage
+\section{From comparisons to a ranking}
+\label{sec:rm-choices}
+
+Fix a prompt $x$ including its reader tag. Give each candidate $i$
+a positive strength $\lambda_i=\exp r_i$, where $r_i=r(x,y_i)$ is
+a real score. Suppose the odds of choosing $i$ over $j$ are
+$\lambda_i/\lambda_j$. Solving $p_{ij}/(1-p_{ij})=\lambda_i/\lambda_j$
+gives the Bradley--Terry model~\citep{bt}
+\begin{equation}\label{eq:rm-bt}
+ p_{ij}=\Pr(i\succ j\mid x,i,j,\text{decisive})
+       =\frac{\lambda_i}{\lambda_i+\lambda_j}
+       =\sigma(r_i-r_j).
+\end{equation}
+Here $\sigma(d)=1/(1+e^{-d})$. Subtracting scores gives log odds
+because we chose a model for the odds. Having a ranking alone would
+only give their signs.
+
+\input{shared/figures/ch03/triangle}
+
+For $M$ against $O$ the observed odds are $3$. For $O$ against $I$
+they are $2$. Can the three sets of votes come from a single vector
+of scores without any discrepancy in the fitted fractions? A necessary
+condition is
+\[
+ \frac{p_{MO}}{1-p_{MO}}\frac{p_{OI}}{1-p_{OI}}
+ = e^{r_M-r_O} e^{r_O-r_I}
+ = \frac{p_{MI}}{1-p_{MI}} .
+\]
+Here $3\cdot2=6$, exactly the observed third odds. Set $r_I=0$
+and take $(r_M,r_O)=(\log 6,\log 2)$. This supplies a solution.
+With five wins instead of six on the third edge, the majority ordering
+would survive but the three empirical log odds could no longer all fit.
+
+\begin{keyidea}
+Adding $c(x)$ to every score leaves all pair probabilities unchanged.
+Multiplying the scores by two squares the odds. If we introduce a free
+temperature $\tau>0$ in $\sigma((r_i-r_j)/\tau)$, only a simultaneous
+rescaling of the gaps and temperature preserves the probabilities.
+We use $\tau=1$ throughout.
+\end{keyidea}
+
+\clearpage
+\subsection*{What does the comparison graph identify?}
+
+For the moment give each candidate its own free score. Draw an edge
+for each distinct pair with at least one decisive vote. Orient it
+from left to right and put $b_e=e_i-e_j$ for its signed incidence
+vector. The matrix $B$ stacks $b_e^\top$ as rows. The entire vector
+of pair logits is $Br$.
+
+\input{shared/figures/ch03/graph}
+
+\begin{proposition}[The missing directions]\label{prop:rm-graph}
+At finite scores and fixed unit temperature, two score vectors give
+the same probabilities on every observed edge if and only if they
+differ by a constant on each connected component of the undirected
+comparison graph.
+\end{proposition}
+\begin{proof}
+The sigmoid is injective. Equality requires $B(r-r')=0$, so the
+difference agrees at the two ends of each edge. Follow a path to
+obtain equality at any two vertices of the same component. Conversely,
+a componentwise constant vector vanishes under $B$.
+\end{proof}
+
+For $K$ vertices and $C$ components the identifiable space has
+dimension $K-C$. In our graph $D$ has never been compared. Even
+with infinitely many votes on the triangle, the data alone give no
+odds for $D$ against $M$. A fitted function will nevertheless return
+a number. We should be able to name the assumption supplying it.
+
+\subsection*{Identifiability and existence are different questions}
+
+Suppose $M$ beats $O$ every time in a two-vertex graph. It is
+connected. Yet the log likelihood for $n$ victories is
+$n\log\sigma(r_M-r_O)$, strictly increasing in the gap, with supremum
+zero at infinity. No finite gap attains it. More generally, raising
+all scores in a subset that wins every comparison across its boundary
+strictly improves the likelihood when at least one such vote exists.
+Removing the common offset cannot repair this separation.
+
+\clearpage
+\subsection*{One ranking from three clocks}
+
+Suppose the response form asks for a strict ordering of all three
+replies. A construction explains exactly which new assumption we
+are making. Start independent exponential clocks $T_i$ of rates
+$\lambda_i$. Rank the replies by arrival time. For a remaining set
+$S$ the probability that $i$ arrives first is
+\[
+ \int_0^\infty \lambda_i e^{-\lambda_i t}
+       \prod_{j\in S\setminus\{i\}} e^{-\lambda_j t}\,dt
+ =\frac{\lambda_i}{\sum_{j\in S}\lambda_j}.
+\]
+Conditional on the first arrival and its time, the other clocks have
+independent exponential residual times with their original rates.
+Repeating gives the Plackett--Luce law~\citep{luce,plackett} for
+a permutation $\rho$ of $K$ distinct items,
+\begin{equation}\label{eq:rm-pl}
+ \Pr(\rho\mid x)=
+   \prod_{k=1}^{K}\frac{\exp r_{\rho(k)}}
+              {\sum_{j=k}^{K}\exp r_{\rho(j)}}.
+\end{equation}
+
+\input{shared/figures/ch03/race}
+
+The final factor is one. With two clocks the first factor is
+\eqref{eq:rm-bt}. With many clocks we can still compare $T_i$ and
+$T_j$ directly. Other clocks may intervene but cannot change their
+relative order. That invariance is a restriction on how alternatives
+interact. A new answer that changes a reader's interpretation of two
+earlier ones could violate it.
+
+\clearpage
+\subsection*{Six permutations, three correlated pairs}
+
+The program takes scores in the proposed order. At each choice it
+subtracts the largest remaining score before exponentiation. This
+common shift cancels in the fraction and keeps the exponentials at
+most one.
+
+\sourcepart{02_choices}{14}{23}{Log probability of one complete ordering, with one normalizer per choice.}{rm-pl}
+\transcript{02_choices}
+
+Why not multiply the three pair probabilities? For three equal
+strengths the joint event $A\succ B\succ C$ has probability $1/6$.
+Multiplying three halves gives $1/8$. In fact
+\[
+ \Cov(\mathbf1_{\{A\succ B\}},\mathbf1_{\{A\succ C\}})
+ =\Pr(A\text{ is first})-\tfrac14
+ =\tfrac13-\tfrac14=\tfrac1{12}.
+\]
+Summing the pair losses can still be useful as a \emph{composite
+likelihood}. Each marginal can be correct even though the product
+does not describe the joint observation. A full ranking also supplies
+$\binom K2$ pairs, so averaging all pairs across a dataset gives more
+weight to prompts with longer lists.
+
+\begin{notebox}[What counted as an example in InstructGPT?]
+Labelers ranked four to nine answers per prompt. The authors report
+overfitting when related comparisons were shuffled apart. They grouped
+the comparisons from one ranking and averaged within that group.
+Their reward training split contained 33,207 prompts. This counts
+prompts, each of which can supply several comparisons. API prompts
+were split by user ID~\citep[Secs.~3.2 and 3.5, Table~6]{ouyang2022training}.
+\end{notebox}
+
+Our counts were specified pair by pair. No underlying rankings have
+been observed. The clock calculation is a prediction under a proposed
+joint model, even when all three pair fractions fit perfectly.

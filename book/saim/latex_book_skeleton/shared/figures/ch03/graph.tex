@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\y/\id in {11/2/I,37/20/M,63/2/O}{
+ \node[draw=Primary,fill=SAIMLavenderLight,circle,minimum size=9mm] (\id) at (\x,\y) {$\id$};
+}
+\draw[thick,Primary] (I)--(M) (M)--(O) (I)--(O);
+\node[draw=Secondary,circle,fill=SecondaryPale,minimum size=9mm] at (108,10) {$D$};
+\draw[RuleDark,dotted,thick] (83,-10)--(83,26);
+\node[text=Primary] at (37,-10) {One free offset};
+\node[text=Secondary] at (108,-10) {One free score};
+\end{tikzpicture}
+\caption[The answer without a comparison]{Edges show which answers
+were compared for one reader. Two independent shifts survive.
+Adding a single edge to $D$ would leave only the overall shift.}
+\label{fig:rm-graph}
+\end{figure}

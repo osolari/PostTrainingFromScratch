@@ -1,0 +1,4 @@
+tag        M         O         I         D
+child   0.0265093 0.0145973 0.0075980 0.0008579
+student 0.0265093 0.0145973 0.0075980 0.0008579
+constructed wins losses ties 22 6 2

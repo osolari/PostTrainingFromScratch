@@ -1,0 +1,5 @@
+P(M > O)        0.750000
+P(M > O > I)    0.444444
+sum of six      1.000000
+after shift     0.444444
+after doubling  0.702439

@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \y/\labeltext in {13/Original,0/Repeated}{
+ \node[anchor=east,font=\footnotesize\bfseries,text=Muted] at (20,\y) {\labeltext};
+ \node[fill=SAIMLavenderLight,rounded corners=2pt,minimum width=13mm,minimum height=8mm] at (30,\y) {\tok{Air}};
+ \node[anchor=west] at (55,\y) {\tok{spreads blue light around}};
+}
+\node[fill=NegativePale,text=Negative,rounded corners=2pt,minimum width=13mm,minimum height=8mm] at (47,0) {\tok{Air}};
+\draw[arrSecondary] (38,13)--(54,13);
+\draw[arrSecondary] (47,10)--(47,5);
+\end{tikzpicture}
+\caption[One extra word]{The second answer takes one extra transition
+from \tok{Air} back to \tok{Air}. Every other transition, including
+the stop, occurs in both answers.}
+\label{fig:rm-echo}
+\end{figure}

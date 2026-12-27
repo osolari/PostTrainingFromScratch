@@ -8,7 +8,8 @@ MIRROR = BOOK / "latex_book_skeleton/shared/code"
 
 def sync(write=False):
     sources = [*BOOK.glob("ch*/01_main-chapter-code/step_*.py"),
-               *BOOK.glob("reference/ch*/step_*.txt")]
+               *BOOK.glob("reference/ch*/step_*.txt"),
+               BOOK / "reference/ch02/sft_parent.json", BOOK / "reference/ch03/reward.json"]
     expected = set()
     for source in sources:
         chapter = source.parents[1] if source.suffix == ".py" else source.parent
@@ -19,9 +20,11 @@ def sync(write=False):
             dest.write_bytes(source.read_bytes())
         if not dest.exists() or dest.read_bytes() != source.read_bytes():
             raise SystemExit(f"Stale listing: {dest}. Review and run sync_listings.py --write.")
-    for extra in set(MIRROR.glob("ch*/step_*")) - expected:
+    for extra in set(MIRROR.glob("ch*/*")) - expected:
+        if not extra.is_file():
+            continue
         raise SystemExit(f"Orphan listing: {extra}")
-    print(f"Verified {len(expected)} listing and transcript files.")
+    print(f"Verified {len(expected)} programs, transcripts and checkpoints.")
 
 
 if __name__ == "__main__":

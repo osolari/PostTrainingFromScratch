@@ -11,12 +11,12 @@ chapter,step,reader_task,status,program
 02,04,"Train, save and replay a supervised checkpoint",draft,ch02/01_main-chapter-code/step_04_train.py
 02,05,"Test low-rank initialization, scaling and weight merging",draft,ch02/01_main-chapter-code/step_05_lora.py
 02,06,Compare data mixtures and freeze a common SFT parent,draft,ch02/01_main-chapter-code/step_06_compare.py
-03,01,Retain ties and disagreements about valid answers,planned,
-03,02,Derive pair and ranking probabilities and test shift invariance,planned,
-03,03,Fit a scalar reward head on training pairs,planned,
-03,04,Differentiate the sky ranking and reverse the pair,planned,
-03,05,"Audit calibration, length sensitivity and held-out ranking",planned,
-03,06,Compare best-of-N selection and filtered fine-tuning,planned,
+03,01,Retain ties and disagreements about valid answers,draft,ch03/01_main-chapter-code/step_01_votes.py
+03,02,Derive pair and ranking probabilities and test shift invariance,draft,ch03/01_main-chapter-code/step_02_choices.py
+03,03,Fit a scalar reward head on training pairs,draft,ch03/01_main-chapter-code/step_03_head.py
+03,04,Differentiate the sky ranking and reverse the pair,draft,ch03/01_main-chapter-code/step_04_reverse.py
+03,05,"Audit calibration, length sensitivity and held-out ranking",draft,ch03/01_main-chapter-code/step_05_audit.py
+03,06,Compare best-of-N selection and filtered fine-tuning,draft,ch03/01_main-chapter-code/step_06_select.py
 04,01,Enumerate a token decision tree and its sequence actions,planned,
 04,02,Compute the exact score-function gradient,planned,
 04,03,"Calculate values, advantages and baseline invariance",planned,

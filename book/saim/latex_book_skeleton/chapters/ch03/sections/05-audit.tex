@@ -1,0 +1,115 @@
+\clearpage
+\section{Does the scorer generalize to new pairs?}
+\label{sec:rm-audit}
+
+Keep the six training rows out of the following three checks. Each
+check uses a new set of constructed votes under both tags. We keep
+the policy, feature map and fitted weights fixed. The checks are
+designed to diagnose different errors.
+
+\begin{table}[!ht]
+\centering
+\caption[Three tests of a frozen reward model]{\SyntheticTag\quad
+Counts per reader tag. The left and right columns specify the order
+used to store the votes.}
+\label{tab:rm-audit}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrr@{}}
+\toprule
+Test & Left & Right & Left wins & Right wins & Ties\\
+\midrule
+\tok{again}  & $M$ & $O$ & 3 & 2 & 1\\
+\tok{recall} & $M$ & $I$ & 0 & 4 & 0\\
+\tok{echo}   & $D$ & $M$ & 0 & 4 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Same topic, new wording.} The prompt \tok{again} asks for the
+sky explanation another way. The pair is familiar. The prediction
+must remain $3/4$ because neither feature reads the question. The
+decisive judgments split three to two. The extra disagreement was
+put into the example. It cannot establish an effect of rewording.
+
+\textbf{New prompt family.} The prompt \tok{recall} asks what happens
+to ice in warm water. $I$ now answers the question. The fitted head
+still gives $M$ odds of six to one over $I$. No change in its two
+weights can simultaneously make $M$ beat $I$ on the sky prompt
+and $I$ beat $M$ on the ice prompt for the same reader.
+
+\textbf{New response.} The \tok{echo} check returns to the reworded
+sky question but compares $D$ with $M$. All constructed votes reject
+the repetition. In contrast to the ice problem, the head sees the
+changed input. It assigns the extra occurrence a positive weight.
+
+\sourcepart{05_audit}{8}{17}{Change the question or the answer while keeping the evaluator fixed.}{rm-rows}
+
+\clearpage
+\subsection*{A correct majority can conceal a probability error}
+
+Report accuracy per decisive vote, giving half credit to a predicted
+tie. Also report the mean prediction, observed left fraction, mean
+squared probability error against individual binary labels (the
+Brier score), and mean negative log likelihood in nats. The first
+row below is an in-sample diagnostic.
+
+\transcript[lastline=5]{05_audit}
+
+\input{shared/figures/ch03/calibration}
+
+For a set of binary votes with empirical mean $\bar z$ and constant
+prediction $p$, adding and subtracting $\bar z$ gives
+\[
+ \frac1n\sum_j(p-z_j)^2
+ =\underbrace{\bar z(1-\bar z)}_{\text{empirical variation}}
+  +\underbrace{(p-\bar z)^2}_{\text{squared discrepancy}}.
+\]
+On \tok{again} the model gets both tag majorities right, but only
+six of ten individual votes. The Brier score is
+$0.6(0.4)+(0.75-0.6)^2=0.2625$. Replacing the labels by their mean
+before scoring would lose the first term. On \tok{recall} and
+\tok{echo} every label is zero and the entire error is $(6/7)^2$.
+
+Calibration in a population would require
+$\Pr(Z=1\mid \widehat p)=\widehat p$ almost surely for the specified
+population of decisive votes. Our three constructed groups supply
+no estimate of that population. Even in the training table, equality
+of the two overall means alone would be a weak check. Always choosing
+the left column also gives $22/28$ accuracy in our storage order.
+
+\clearpage
+\subsection*{Is the model rewarding length?}
+
+Compare the child answer with two six-word variants. Append
+\tok{around} once or insert \tok{Air} at the start. Then replace
+\tok{spreads} by \tok{Air} in the original five-word sentence.
+The last two columns below show the fitted score and the score
+of a second rule that we will now construct.
+
+\transcript[firstline=6]{05_audit}
+
+An extra word can leave the score unchanged. Changing one word
+without increasing length can double it. The feature responsible
+here is the number of occurrences of the cue. This test isolates
+the effect on the program. It says little about a person's taste
+for longer answers.
+
+\subsection*{Two scorers that agree on every training vote}
+
+Let $j=f_1(x,y)$ be the matched count. Consider a family of scores
+\[
+ r_\lambda(x,y)=r_w(x,y)-\lambda(j-1)_+,\qquad (t)_+=\max(t,0).
+\]
+Every training candidate has $j\le1$. The new column of the
+comparison design is identically zero. Thus the training likelihood
+is constant in $\lambda$. The original model chooses $\lambda=0$.
+For a deliberately different extrapolation, set $\lambda=2w_1$.
+We call this the \emph{guarded} score.
+
+\sourcepart{05_audit}{40}{42}{Apply the penalty only after the first matched cue.}{rm-guard}
+
+\input{shared/figures/ch03/extension}
+
+We designed this alternative after considering the repetition failure.
+It still fails on ice and still rewards repetitions of the other cue.
+A fair test of a proposed repair would reserve further prompts and
+responses that did not guide its design.

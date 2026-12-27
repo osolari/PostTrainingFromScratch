@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1 and 2 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–3 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -81,7 +81,7 @@ Survey §§2–3, 5 and 8, Appendices E.3 and F. Does a good pairwise predictor 
 5. **Evaluation.** Report held-out accuracy, calibration, length sensitivity, annotator disagreement and performance on unseen prompt families.
 6. **Selection before RL.** Rank a fixed candidate set, return the best of N, then train on accepted answers. Define ties, duplicate candidates and empty accepted sets explicitly.
 
-**Experiment.** Compare ranking quality on stored pairs with independent judgments of selected fresh answers. Freeze the scorer and record its training pairs for the PPO and DPO comparison.
+**Experiment.** The [frozen scorer](book/saim/reference/ch03/reward.json) matches the three training fractions exactly but rewards a repeated opening word. On a menu of four complete strings, the probability of selecting the demonstration peaks at five draws. Using the full vocabulary with seven predictions per draw moves the optimum to ten. The [final program](book/saim/ch03/01_main-chapter-code/step_06_select.py) computes both laws, checks the second with new samples and fits a copy of the policy on accepted replies. The independent check uses a fixed exact string. Human validation and transfer remain open. Preserve the six constructed comparison rows, the original SFT policy and the count head for later PPO and DPO experiments.
 
 ### 4. The Mathematics of Reinforcement Learning for Language Models
 

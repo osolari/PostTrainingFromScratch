@@ -1,0 +1,133 @@
+\clearpage
+\section{Fitting a two-parameter reward model}
+\label{sec:rm-fit}
+
+A score table has no entry for an unseen reply. To give $D$ a
+score we need to share parameters across texts. Return to the three
+original sentences. A quick way to distinguish them is to look for
+\tok{Air} and \tok{Rayleigh}. Each appears once in one sentence and
+nowhere in the others. This economical representation has a cost.
+
+\subsection*{Which state do we read?}
+
+Let $f_t\in\mathbb R^2$ start at zero. Reading the matched cue adds
+$(1,0)^\top$ and reading the other cue adds $(0,1)^\top$. All other
+words add zero. The cues exchange roles with the reader tag. Pool at
+the last visible word, before the end marker, using $f_0$ for an empty
+reply. The two counts summarize the entire prefix at that position.
+
+\input{shared/figures/ch03/head}
+
+\sourcepart{03_head}{11}{22}{Compute the terminal state in one call and take a dot product.}{rm-feat}
+
+Write $f(x,y)$ for the final vector. The scalar output layer, or
+\emph{reward head}, is $r_w(x,y)=w^\top f(x,y)$. The counter is a
+separate encoder. It receives the reader tag and the completed reply.
+The bigram generator still sees only its previous word and tag.
+No gradient from this fit reaches $\pi_4$.
+
+A prompt-only intercept would add the same number to both scores,
+so it drops out of every pair. We omit it. With our features this
+also fixes $r_w(x,I)=0$.
+
+\clearpage
+\subsection*{From counts to a likelihood}
+
+For comparison row $e$ write $k_e$ for the left wins and $n_e$ for
+the number of decisive votes. Define the feature contrast $v_e$,
+the logit $d_e$ and the prediction $p_e$ by
+\[
+ v_e=f(x_e,y_{eL})-f(x_e,y_{eR}),\quad
+ d_e=v_e^\top w,\quad p_e=\sigma(d_e).
+\]
+If the decisive votes are conditionally independent Bernoulli draws
+with a common probability within each row, their likelihood is
+proportional to $\prod_e p_e^{k_e}(1-p_e)^{n_e-k_e}$. Let
+$A(t)=\log(1+e^t)$ and $m=\sum_e n_e=28$. Dropping terms independent
+of $w$, the mean negative log likelihood is
+\begin{align}
+ L(w)&=\frac1m\sum_e
+       \{k_e A(-d_e)+(n_e-k_e)A(d_e)\} \notag\\
+     &=\frac1m\sum_e\{n_e A(d_e)-k_e d_e\}.
+ \label{eq:rm-loss}
+\end{align}
+We use the first line in code to avoid subtracting two large terms.
+The second line makes differentiation easier. The code weights each
+decisive vote equally. Averaging the six row means instead would give
+one vote on the $O,I$ edge more weight than one on the $M,I$ edge.
+
+\input{shared/figures/ch03/design}
+
+Stack $v_e^\top$ to form $X$. Since $A'=\sigma$ and
+$A''(d)=\sigma(d)\sigma(-d)$,
+\begin{equation}\label{eq:rm-curvature}
+ \nabla L=\frac1m X^\top(n\odot p-k),\qquad
+ H=\nabla^2 L=\frac1m X^\top W X,
+ \quad W_{ee}=n_e p_e(1-p_e),
+\end{equation}
+where $W$ is diagonal. Each residual is predicted minus observed
+left wins. The contrast determines which weights see that error.
+
+\clearpage
+\subsection*{Why the solution is unique}
+
+\begin{proposition}[Curvature of a comparison fit]\label{prop:rm-hess}
+At finite weights, dropping rows with no decisive votes, the null
+space of the Hessian is exactly $\ker X$. In this lab $L$ has the
+unique finite minimizer $w_*=(\log6,\log2)^\top$.
+\end{proposition}
+\begin{proof}
+For any $z$, $m z^\top H z=\sum_e W_{ee}(v_e^\top z)^2$.
+Each $W_{ee}$ is positive, so the sum vanishes exactly when $Xz=0$.
+The comparisons against ice supply both coordinate directions.
+Thus $L$ is strictly convex. At $w_*$ the predicted fractions
+are $3/4$, $6/7$ and $2/3$ for each tag. Every residual vanishes,
+so $w_*$ is stationary and hence the unique minimizer.
+\end{proof}
+
+For unrestricted scores the design is the incidence matrix $B$.
+The Hessian is then the weighted graph Laplacian $B^\top W B/m$.
+The proof recovers the missing directions in
+Proposition~\ref{prop:rm-graph}. For a feature matrix $F$ with one
+row per candidate, the design becomes $BF$. Restricting the score
+class removes the freedom to choose $r_D$ independently.
+The count model imposes $r_D=2r_M$ for \emph{every} $w$.
+
+\sourcepart{03_head}{25}{45}{One pass returns a scalar, two first derivatives and a symmetric two-by-two matrix.}{rm-obj}
+
+The objective refuses an all-tie batch. Dividing by the number of
+stored rows would turn the absence of decisive evidence into an
+apparently successful loss of zero.
+
+\clearpage
+\subsection*{A complete Newton step by hand}
+
+At $w_0=0$ each fitted probability is $1/2$. Summing one copy of the
+three rows and dividing by 14 gives the same mean as using both tags.
+From \eqref{eq:rm-curvature},
+\[
+ g_0=\frac1{28}\begin{pmatrix}-7\\1\end{pmatrix},
+ \qquad
+ H_0=\frac1{56}\begin{pmatrix}11&-4\\-4&7\end{pmatrix}.
+\]
+The Newton step minimizes the local quadratic
+$g_0^\top h+h^\top H_0h/2$. Solving $H_0h=-g_0$ gives
+$h=(90,34)^\top/61$. The second gradient component is positive, yet
+the second coordinate \emph{increases}. The off-diagonal term couples
+the two updates because $M$ and $O$ compete directly.
+
+\sourcepart{03_head}{48}{60}{Solve the two-by-two system and repeat from the new point.}{rm-newton}
+\transcript{03_head}
+
+Six undamped steps suffice here. We know the optimum independently,
+and the stored coordinates agree with it to $10^{-12}$. A printed
+zero in the gradient column means only that the norm rounds to zero.
+On nearly separated data, the weights in $W$ can become tiny.
+For a larger fit we would use a numerical linear solver and control
+the step length. Strict convexity alone does not guarantee that an
+undamped Newton iteration decreases the loss.
+
+The file \texttt{book/saim/reference/ch03/reward.json} stores the
+coefficients, the feature order, all six training rows and the rule
+for ties. The remaining programs check that record against the fit
+and freeze the coefficients.

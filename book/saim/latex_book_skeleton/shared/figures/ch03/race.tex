@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\lab in {15/First choice,72/Second choice,122/Order}{
+ \node[font=\footnotesize\bfseries,text=Muted] at (\x,34) {\lab};
+}
+\node[primarybox] (a) at (15,14) {$M,\ O,\ I$};
+\node[secondarybox] (b) at (72,14) {$O,\ I$};
+\draw[arrPrimary] (a)-- node[above] {$M:\ 6/9$} (b);
+\node[font=\footnotesize,text=Muted] at (15,3) {Rates $6,2,1$};
+\node[font=\footnotesize,text=Muted] at (72,3) {Rates $2,1$};
+\node[text=Primary] (c) at (122,24) {$MOI\quad4/9$};
+\node[text=Secondary] (d) at (122,5) {$MIO\quad2/9$};
+\draw[arrPrimary] (b.east)-- node[above,sloped] {$O:\ 2/3$} (c.west);
+\draw[arrSecondary] (b.east)-- node[below,sloped] {$I:\ 1/3$} (d.west);
+\end{tikzpicture}
+\caption[Two rankings that start with the same answer]{Only the
+branch with $M$ first is shown. Remove its clock before calculating
+the second choice. The two displayed paths sum to $6/9$.}
+\label{fig:rm-race}
+\end{figure}

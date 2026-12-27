@@ -1,0 +1,71 @@
+\clearpage
+\section{What changes when we reverse a pair?}
+\label{sec:rm-reverse}
+
+Return to the two numbers we assumed in Section~\ref{sec:records}.
+A teacher has picked the plain answer over the technical one for a
+child. Suppose the two scores are $1.2$ and $-0.4$. Reading from
+left to right, the gap is $1.6$. Keep the example separate from
+the two weights we just trained.
+
+\input{shared/figures/ch03/logistic}
+
+\begin{workedbox}
+With $d=1.6$ the model gives the observed choice probability
+$\sigma(d)\simeq0.832018$. The loss on this one vote is
+$-\log\sigma(d)\simeq0.183901$ nats. The derivatives with respect
+to the two scores are $\sigma(d)-1\simeq-0.167982$ and its opposite.
+Increasing both scores by one has directional derivative zero.
+Increasing the left and decreasing the right by one has directional
+derivative $2(\sigma(d)-1)$.
+\end{workedbox}
+
+Here are three different probabilities for the same child and
+the same two sentences. Sampling freely from $\pi_4$ returns $M$
+with probability $0.026509$. Conditioning a single draw on
+$\{M,O\}$ raises this to
+\[
+ \frac{\pi_4(M\mid c)}{\pi_4(M\mid c)+\pi_4(O\mid c)}
+ =\sigma(S_c(M)-S_c(O))\simeq0.644892 .
+\]
+Our fitted model of a decisive judgment gives $0.75$. The same
+sigmoid appears twice because each experiment involves two positive
+weights. The conditional sampler uses string probabilities as weights.
+The judgment model uses exponentiated reward scores.
+
+\clearpage
+\subsection*{Move the label with the text}
+
+Let $z=1$ mean a left win and $z=0$ a right win. For one vote write
+$\ell(d,z)=A(d)-zd$. There are two operations people call reversal.
+\begin{align*}
+ \text{Swap columns and carry the label}\quad&
+ \ell(-d,1-z)=\ell(d,z),\\
+ \text{Change the winner only}\quad&
+ \ell(d,0)-\ell(d,1)=d.
+\end{align*}
+The first identity follows from $A(-d)=A(d)-d$. After a swap the
+derivative with respect to the new left score changes sign. The
+feature difference changes sign as well, so the gradient with respect
+to $w$ is unchanged. Flipping only the label of a left win adds
+$v_e$ to that vote's weight gradient.
+
+\sourcepart{04_reverse}{19}{27}{Perturb the left score while holding the right score fixed.}{rm-check}
+\transcript{04_reverse}
+
+The first two rows describe the same judgment. In the third, the
+teacher chooses the technical answer. The model has made a confident
+mistake. The last row uses the fitted weights with the original
+judgment.
+
+\subsection*{Why check the derivative as well as the loss?}
+
+The numerical column uses $[\ell(d+h,z)-\ell(d-h,z)]/(2h)$ with
+$h=10^{-5}$. At zero both labels give loss $\log2$. A test of the
+initial loss alone would miss a complete inversion of the labels.
+The two gradients there are $-1/2$ and $1/2$.
+
+At the fitted gap $\log3$, one left vote still contributes $-1/4$
+to the gap derivative. Three such contributions cancel the $+3/4$
+from the right vote. A stationary \emph{batch} can contain many
+examples with large individual gradients.

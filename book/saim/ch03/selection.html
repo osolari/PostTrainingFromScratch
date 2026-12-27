@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Can more choices make the answer worse? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#17131f; --indigo:#32127a; --green:#226044; --muted:#565568;
+  --line:#d8d3e1; --wash:#f5f2fa; --warn:#8e3e22;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; font:16px/1.45 system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:#faf9fc; font-variant-numeric:tabular-nums;
+}
+main { max-width:1040px; margin:auto; padding:22px 30px 44px }
+header,.controls,.choices,.presets,.cap,.readouts,.legend { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { color:var(--indigo); font-size:14px; font-weight:600; border-bottom:1px solid var(--line); padding-bottom:12px }
+header strong { letter-spacing:.1em; font-weight:800; margin-right:12px }
+header span:last-child,.caption { color:var(--muted); font-size:14px }
+h1,h2,p { margin:0 }
+h1 { color:#1a0a40; font-size:clamp(30px,4vw,42px); letter-spacing:-.035em; line-height:1.15; margin:22px 0 9px }
+h2 { font-size:18px; line-height:1.25; letter-spacing:-.012em }
+.intro { max-width:875px; margin-bottom:20px }
+section { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.controls { padding:14px 22px 16px; gap:26px; background:var(--wash) }
+fieldset { border:none; margin:0; padding:0; flex:1; min-width:0 }
+legend,.cap { padding:0; font-size:14px; font-weight:650; margin-bottom:7px }
+.choices,.presets { flex:1.35; gap:3px; border-radius:10px; padding:3px; background:white; border:1px solid #cec6df }
+.choices label { position:relative; flex:1 }
+.choices input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer }
+.choices span,button { display:block; text-align:center; background:white; border:0; color:#403455; font:600 14px/1.4 system-ui,-apple-system,sans-serif; padding:9px 0; border-radius:7px }
+.choices input:hover + span,button:hover { background:var(--wash) }
+.choices input:checked + span,button[aria-pressed=true] { color:white; background:var(--indigo) }
+.choices input:focus-visible + span,:focus-visible { outline:3px solid #2e5c8a; outline-offset:3px }
+.range { flex:1.35 }
+output { color:var(--indigo) }
+input[type=range] { display:block; width:100%; margin:0; height:46px; accent-color:var(--indigo); cursor:pointer }
+.shortcuts { flex:1.33 }
+button { cursor:pointer; flex:1; min-height:40px }
+.graph { display:grid; grid-template-columns:1.55fr 1fr; gap:28px; padding:20px 22px 18px }
+.chart { min-width:0 }
+.chart h2 { margin-bottom:9px }
+svg { display:block; width:100%; height:auto; overflow:visible }
+svg text { fill:var(--muted); font-size:12px }
+.axis { display:block; text-align:center; margin-top:2px; font-size:13px; color:var(--muted) }
+.finding { align-self:center }
+.readouts { gap:8px; align-items:start; margin:10px 0 11px }
+.readouts div { flex:1; font-size:14px; font-weight:600; color:var(--series) }
+.count { --series:var(--indigo) }
+.guard { --series:var(--green) }
+.legend { justify-content:flex-start; gap:7px }
+.legend::before { content:""; width:24px; border-top:3px solid var(--series) }
+.guard .legend::before { border-top-style:dashed }
+.readouts b { display:block; font-weight:650; font-size:25px; font-size:clamp(24px,3vw,32px); letter-spacing:-.025em }
+.finding p { font-size:15px }
+#why { margin-top:10px; color:var(--muted) }
+.distribution { padding:16px 22px; border-top:1px solid var(--line) }
+.distribution p { margin-top:5px }
+.table { margin:13px 0 10px }
+.grid { display:grid; grid-template-columns:2.25fr .68fr .68fr 1.1fr 1.1fr; align-items:center; gap:16px }
+.labels { font-size:13px; color:var(--muted); font-weight:600; padding-bottom:6px }
+.labels span:nth-child(2),.labels span:nth-child(3),.number { text-align:right }
+.row { border-top:1px solid #ebe8f0; padding:9px 0; line-height:1.32; font-size:14px }
+.reply { display:flex; align-items:center; gap:10px }
+.reply b { flex:none; width:26px; height:26px; line-height:26px; text-align:center; border-radius:5px; color:var(--muted); background:#f2f0f5 }
+.match b { color:var(--green); background:#e3f2e9 }
+.repeat b,.repeat strong { color:var(--warn); background:#fcece7 }
+.bar { display:grid; grid-template-columns:auto auto; align-items:center; gap:4px; color:var(--series); font-weight:650 }
+.bar span { text-align:right }
+.bar small { font-weight:500; color:var(--muted); font-size:12px }
+.track { grid-column:1 / span 2; height:8px; border-radius:3px; overflow:hidden; background:#eeedf2 }
+.track i { display:block; height:100%; background:var(--series) }
+details { margin:16px 2px 0; font-size:15px }
+summary { cursor:pointer; color:var(--indigo); font-weight:650 }
+details p { margin-top:10px; max-width:880px }
+@media(max-width:890px) {
+  main { padding:15px 16px 30px }
+  .controls { padding:13px 16px; display:block }
+  .range,.shortcuts { margin-top:8px }
+  .graph,.distribution { padding:16px }
+  .graph { grid-template-columns:1fr; gap:13px }
+  .chart { max-width:580px; width:100%; margin:auto }
+  .readouts { margin:6px 0 }
+  .grid { grid-template-columns:1fr 1fr; gap:8px 18px }
+  .labels { display:none }
+  .reply { grid-column:1 / span 2; font-size:15px }
+  .number { text-align:left; color:var(--muted); font-size:13px }
+  .number::before { content:attr(data-label) " · " }
+  .bar::before { content:attr(data-label); grid-column:1 / span 2; font-size:13px }
+  .bar { gap:2px 6px }
+  .track { height:7px }
+}
+@media(max-width:540px) {
+  main { padding:14px 10px 26px }
+  header strong { display:none }
+  header,header span:last-child { font-size:12px }
+  .controls,.graph,.distribution { padding:12px }
+  .range input { height:30px }
+  .choices span,button { padding:11px 0 }
+  .intro,.finding p,details { font-size:15px }
+  svg text { font-size:15px }
+  .grid { gap:8px 12px }
+  .readouts div { font-size:13px }
+  .legend::before { width:17px }
+  .bar span,.bar small,.number { font-size:12px }
+  .bar small { font-size:11px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><strong>SAIM</strong> Post-Training from Scratch</span><span>Chapter 3</span></header>
+<h1>Can more choices make the answer worse?</h1>
+<p class="intro">Ask why the sky is blue. Two scorers agree on every training pair. One rewards a repeated word, the other penalizes it. Try 4 draws, then 64. How often does each scorer return the intended reply?</p>
+<noscript>Enable JavaScript to run this experiment locally.</noscript>
+<section aria-label="Best-of-N selection with a frozen policy">
+  <div class="controls">
+    <fieldset>
+      <legend>Reader</legend>
+      <div class="choices">
+        <label><input type="radio" name="tag" value="child" checked><span>Child</span></label>
+        <label><input type="radio" name="tag" value="student"><span>Student</span></label>
+      </div>
+    </fieldset>
+    <div class="range">
+      <div class="cap"><label for="budget">Candidate budget</label><output id="n" for="budget"></output></div>
+      <input type="range" min="1" max="64" step="1" value="32" id="budget">
+    </div>
+    <fieldset class="shortcuts">
+      <legend>Jump to a budget</legend>
+      <div class="presets">
+        <button type="button">1</button><button type="button">2</button><button type="button">4</button>
+        <button type="button">8</button><button type="button">16</button><button type="button">32</button>
+        <button type="button">64</button>
+      </div>
+    </fieldset>
+  </div>
+  <div class="graph">
+    <div class="chart">
+      <h2>Chance of returning the intended reply M</h2>
+      <svg id="chart" viewBox="0 0 460 205" role="img" aria-label="Selection probability across candidate budgets"></svg>
+      <span class="axis">Independent draws with replacement</span>
+    </div>
+    <div class="finding" role="status" aria-live="polite" aria-atomic="true">
+      <h2 id="target"></h2>
+      <div class="readouts">
+        <div class="count"><span class="legend">Count</span><b id="success"></b></div>
+        <div class="guard"><span class="legend">Guarded</span><b id="guarded"></b></div>
+      </div>
+      <p id="explain"></p>
+      <p id="why"></p>
+    </div>
+  </div>
+  <div class="distribution">
+    <h2>Where does the probability go?</h2>
+    <p class="caption">The Chapter 2 policy assigns <b id="mass"></b> probability to these four complete strings, including their stop tokens. Each draw conditions on this set. For each scorer, compare the score <i>r</i> with the probability of returning that reply.</p>
+    <div class="table" id="table"></div>
+    <p class="caption" id="cue"></p>
+  </div>
+</section>
+<details>
+  <summary>Derive the two curves</summary>
+  <p>Divide each frozen policy probability by their sum to get the proposal probabilities <i>q</i>. Each independent draw returns the intended reply M, the other explanation O, the ice sentence I, or the repeated opening D. Keep duplicates and return the earliest draw with the highest score. Only an exact match to M counts as success here. This narrow check says nothing about other valid explanations.</p>
+  <p>The count scorer ranks D above M, then O, then I. To return M, the pool must contain no D and at least one M. Start with the chance of avoiding D and subtract the chance of drawing only O and I.</p>
+  <p><b>Count</b> &nbsp; (1 − <i>q</i><sub>D</sub>)<sup>N</sup> − (<i>q</i><sub>O</sub> + <i>q</i><sub>I</sub>)<sup>N</sup></p>
+  <p>The guarded scorer ranks M first and O second. D and I tie for last. When only D and I appear, the first draw wins. Its conditional chance of being D is <i>q</i><sub>D</sub> / (<i>q</i><sub>D</sub> + <i>q</i><sub>I</sub>).</p>
+  <p><b>Guarded</b> &nbsp; 1 − (1 − <i>q</i><sub>M</sub>)<sup>N</sup></p>
+  <p>Both curves use exact probabilities, rounded for display. The audience switch exchanges the two sky replies. The checkpoint’s symmetry leaves the probabilities unchanged in these roles. Neither scorer changes the policy weights.</p>
+</details>
+</main>
+<script id="model">
+"use strict";
+const plain = "Air spreads blue light around";
+const technical = "Rayleigh scattering favors shorter wavelengths";
+const ice = "Ice melts in warm water";
+// Complete path probabilities from reference/ch02/sft_parent.json in M, O, I, D order.
+const policy = [0.026509340608840293, 0.01459731915494508, 0.00759803882437931, 0.0008578628926586445];
+const mass = policy.reduce((a,b) => a+b);
+const proposal = policy.map(p => p / mass);
+const [m,o,i,d] = proposal;
+const w1 = Math.log(6), w2 = Math.log(2);
+function replies(tag) {
+  const [match,other] = tag === "child" ? [plain,technical] : [technical,plain];
+  return [match,other,ice,match.split(" ")[0] + " " + match];
+}
+function scores(texts, guarded) {
+  const cue = texts[0].split(" ")[0], other = texts[1].split(" ")[0];
+  return texts.map(text => {
+    const words = text.split(" ");
+    const hits = words.filter(w => w === cue).length;
+    const rivals = words.filter(w => w === other).length;
+    return w1 * hits + w2 * rivals - (guarded ? 2*w1*Math.max(0,hits-1) : 0);
+  });
+}
+function select(n) {
+  // The earliest maximum apportions each tied group's mass according to q.
+  const tied = (i+d)**n;
+  return {
+    count:[(1-d)**n - (o+i)**n, (o+i)**n - i**n, i**n, 1-(1-d)**n],
+    guard:[1-(1-m)**n, (1-m)**n - tied, tied*i/(i+d), tied*d/(i+d)]
+  };
+}
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const buttons = document.querySelectorAll("button");
+const budgets = Array.from({length:64},(_,index) => index+1);
+const curve = budgets.map(select);
+function percentage(p) {
+  if (p < 0.0001) return "&lt;0.01%";
+  if (p > 0.9999) return "&gt;99.99%";
+  return (100*p).toFixed(2)+"%";
+}
+function graph(n) {
+  const x = k => 56 + 388*(k-1)/63;
+  const y = p => 173 - 155*p;
+  let svg = '<title>Count peaks at five draws. Guarded rises throughout.</title>';
+  for (const p of [0,0.25,0.5,0.75,1]) {
+    svg += '<path d="M56 '+y(p)+'h388" stroke="#d8d3e1"/>'+
+      '<text x="48" y="'+(y(p)+4)+'" text-anchor="end">'+(100*p)+'%</text>';
+  }
+  for (const k of [1,8,16,24,32,40,48,56,64]) {
+    svg += '<text x="'+x(k)+'" y="194" text-anchor="middle">'+k+'</text>';
+  }
+  svg += '<path d="M'+x(n)+' 11V176" stroke="#565568" stroke-width="1.5"/>';
+  for (const [key,color,dash] of [["count","#32127a","none"],["guard","#226044","7 4"]]) {
+    const points = curve.map((v,index) => x(index+1)+","+y(v[key][0])).join(" ");
+    svg += '<polyline points="'+points+'" stroke="'+color+'" fill="none" stroke-width="3" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>'+
+      '<circle cx="'+x(n)+'" cy="'+y(curve[n-1][key][0])+'" r="5" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+  }
+  return svg;
+}
+function bar(label, type, score, p) {
+  return '<div data-label="'+label+'" class="bar '+type+'"><small>r '+score.toFixed(3)+'</small>'+
+    '<span>'+percentage(p)+'</span><div class="track"><i style="width:'+100*p+'%"></i></div></div>';
+}
+function table(texts, result) {
+  const a = scores(texts,false), b = scores(texts,true);
+  let html = '<div class="grid labels"><span>Reply</span><span>Policy</span><span>Draw q</span>'+
+    '<span>Count</span><span>Guarded</span></div>';
+  texts.forEach((text,j) => {
+    const line = j===3 ? "<strong>"+text.split(" ")[0]+"</strong> "+texts[0] : text;
+    html += '<div class="grid row '+(j===0 ? "match" : j===3 ? "repeat" : "")+'">'+
+      '<div class="reply"><b>'+"MOID"[j]+'</b><span>'+line+'</span></div>'+
+      '<div data-label="Policy" class="number">'+(100*policy[j]).toFixed(4)+'%</div>'+
+      '<div data-label="Draw q" class="number">'+percentage(proposal[j])+'</div>'+
+      bar("Count","count",a[j],result.count[j])+bar("Guarded","guard",b[j],result.guard[j])+'</div>';
+  });
+  return html;
+}
+function render() {
+  const tag = document.querySelector("input[name=tag]:checked").value;
+  const n = Number(el("budget").value);
+  const texts = replies(tag);
+  const cue = texts[0].split(" ")[0], other = texts[1].split(" ")[0];
+  const result = curve[n-1];
+  el("n").textContent = "N = "+n;
+  buttons.forEach(btn => btn.setAttribute("aria-pressed",String(Number(btn.textContent)===n)));
+  el("chart").innerHTML = graph(n);
+  el("target").textContent = "M · "+texts[0];
+  el("success").innerHTML = percentage(result.count[0]);
+  el("guarded").innerHTML = percentage(result.guard[0]);
+  el("explain").innerHTML = n===1 ? "With one draw, both scorers have to return the only candidate." :
+    "In <b>"+percentage(result.count[3])+"</b> of pools, “"+cue+" "+cue+"…” appears at least once. The count scorer picks it whenever it appears.";
+  el("why").textContent = "Count peaks at five draws. After that, adding one draw is more likely to spoil a win for M than to create one.";
+  el("mass").innerHTML = percentage(mass);
+  el("table").innerHTML = table(texts,result);
+  el("cue").textContent = "Count adds ln 6 for each “"+cue+"” and ln 2 for each “"+other+"”. Guarded subtracts twice ln 6 for each “"+cue+"” after the first. Both give the same scores on M, O and I.";
+}
+buttons.forEach(btn => btn.addEventListener("click",() => {
+  el("budget").value = btn.textContent;
+  render();
+}));
+document.querySelectorAll("input").forEach(input => input.addEventListener("input",render));
+render();
+</script>
+</body>
+</html>

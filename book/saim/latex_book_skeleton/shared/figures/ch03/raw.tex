@@ -1,0 +1,27 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\num in {0/0,15/.05,30/.10}{
+ \draw[Rule] (0,\y)--(95,\y);
+ \node[anchor=east] at (-1,\y) {$\num$};
+}
+\foreach \x/\n/\hit/\est in {0/1/.026509/7,36.764/5/.079588/27,52.597/10/.091273/30,63.333/16/.082918/26,95/64/.019257/9}{
+ \draw[Rule] (\x,0)--(\x,37);
+ \node[anchor=north] at (\x,-1) {$\n$};
+ \fill[Primary] (\x,300*\hit) circle (2.3pt);
+ \draw[Secondary,very thick,fill=white] (\x-1,300*\est/256-1) rectangle ++(2,2);
+}
+\draw[Primary,thick] (0,7.953)--(36.764,23.876)--(52.597,27.382)--(63.333,24.875)--(95,5.777);
+\node[anchor=west,font=\small\bfseries] at (-2,43) {Chance of returning the matched answer};
+\fill[Primary] (101,26) circle (2.3pt);
+\node[anchor=west] at (104,26) {Exact};
+\draw[Secondary,very thick] (100,15) rectangle ++(2,2);
+\node[anchor=west] at (104,16) {Sample};
+\node at (47,-11) {Draws $N$ (log scale)};
+\end{tikzpicture}
+\caption[Selection with the full vocabulary]{\MeasuredTag\quad
+Circles give the calculation at five budgets. Squares give the
+fraction of successful pools. In both cases the seven-prediction
+limit applies to each draw.}
+\label{fig:rm-raw}
+\end{figure}

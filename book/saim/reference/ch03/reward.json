@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "features": [
+    "matched_count",
+    "other_count"
+  ],
+  "weights": [
+    1.7917594692280547,
+    0.6931471805599451
+  ],
+  "prompt_keys": [
+    "ask"
+  ],
+  "rows": [
+    {
+      "prompt": "ask",
+      "tag": "child",
+      "left": "Air spreads blue light around",
+      "right": "Rayleigh scattering favors shorter wavelengths",
+      "wins": 3,
+      "losses": 1,
+      "ties": 1
+    },
+    {
+      "prompt": "ask",
+      "tag": "child",
+      "left": "Air spreads blue light around",
+      "right": "Ice melts in warm water",
+      "wins": 6,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "prompt": "ask",
+      "tag": "child",
+      "left": "Rayleigh scattering favors shorter wavelengths",
+      "right": "Ice melts in warm water",
+      "wins": 2,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "prompt": "ask",
+      "tag": "student",
+      "left": "Rayleigh scattering favors shorter wavelengths",
+      "right": "Air spreads blue light around",
+      "wins": 3,
+      "losses": 1,
+      "ties": 1
+    },
+    {
+      "prompt": "ask",
+      "tag": "student",
+      "left": "Rayleigh scattering favors shorter wavelengths",
+      "right": "Ice melts in warm water",
+      "wins": 6,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "prompt": "ask",
+      "tag": "student",
+      "left": "Air spreads blue light around",
+      "right": "Ice melts in warm water",
+      "wins": 2,
+      "losses": 1,
+      "ties": 0
+    }
+  ],
+  "ties": "exclude",
+  "steps": 6,
+  "start": [
+    0.0,
+    0.0
+  ]
+}

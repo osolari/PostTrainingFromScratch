@@ -46,7 +46,14 @@ Chapter 2 draws on `sections/03_sft.tex` (survey §4) and `sections/appendix_e.t
 
 The [Chapter 2 review](../reports/C004/README.md) documents the correction to the survey's LoRA merge. The book keeps the factor α/r in the forward pass and in the merged matrix. A zero branch alone cannot expose an omitted factor. The lab tests the merge again after each update. It distinguishes the rank of the correction from that of the stored table. QLoRA storage calculations are illustrative and refer to a quantized base.
 
+## What a reward model can identify
+
+Chapter 3 uses survey §§2.3, 3, 5.2 and 8.4, the supplied E.3 scores and the InstructGPT case in Appendix F. The [review](../reports/C005/README.md) records the source checks. Unit-temperature Bradley–Terry probabilities identify logit differences along edges. In a free score table the undetermined shifts are componentwise, and multiplying all scores changes the probabilities. The survey's illustrative 1.2 and −0.4 are separate from the fitted weights log 6 and log 2. The toy votes are constructed, including the two ties. The model's predictions supply no labels for its own evaluation.
+
+For best-of-N, the book distinguishes the original policy, its restriction to a menu and the law after selection. It derives the exact discrete law with a first-maximum tie rule. The expression log N − (N−1)/N bounds the divergence relative to the proposal. It need not equal that divergence. The final supervised updates run on copies, leaving both saved models available for later chapters. The original survey, its illustrations and the historical verifier are preserved.
+
 ## Review before moving material
+
 - **Chapters 4–6.** State the support and normalization conditions of the KL optimum and the comparison graph assumptions in DPO. Work both signs of the PPO advantage. Distinguish clipping the surrogate from bounding every policy change.
 - **Chapters 6 and 12.** The two panels of `fig:dpo_ppo_pareto` require separate task descriptions. The supplied left image shows IMDb sentiment. The right panel shows TLDR summarization. Confirm model, metric and paper version before reuse. Check the two different horizontal scales in the reward overoptimization panels independently.
 - **Chapters 7–9.** Specify the standard deviation convention in the group estimator. A tied group can zero the relative advantage while a separate KL contribution remains. In [Lightman et al., Figures 3 and 4a and Appendix C](https://arxiv.org/pdf/2305.20050), distinguish 500 held-out problems from the 1,860 solutions per problem used for the large comparison. Best-of-500 belongs to the separate small-model comparison. [DeepSeek-R1 v1, Figure 2 and Table 2](https://arxiv.org/pdf/2501.12948v1) uses 16 draws per question to estimate the training curve's average accuracy. Table 2 reports R1-Zero at 71.0% pass@1 and 86.7% consensus with 64 draws. Preserve the decoding rule with every number.

@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\val/\col in {10/{<s}/SecondaryPale,36/{<s}/SecondaryPale,62/{y}/PositivePale,88/{\le s}/SAIMLavenderLight,114/{\le s}/SAIMLavenderLight}{
+  \node[minimum width=23mm,minimum height=9mm,rounded corners=1pt,fill=\col] at (\x,7) {$\val$};
+}
+\node[above] at (23,12) {Earlier draws};
+\node[above,text=Positive] at (62,12) {First max};
+\node[above] at (101,12) {Later draws};
+\node[below] at (23,1) {$F_-(s)^2$};
+\node[below] at (62,1) {$q_y$};
+\node[below] at (101,1) {$F(s)^2$};
+\end{tikzpicture}
+\caption[Which side may tie?]{The third of five draws supplies $y$.
+An earlier tie would have won. A later tie leaves this choice intact.}
+\label{fig:rm-ties}
+\end{figure}

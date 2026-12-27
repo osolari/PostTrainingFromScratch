@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[primarybox] (a) at (20,19) {Prefix ending in $u$\\strength $s=2$};
+\foreach \y/\word/\lab/\col in {36/{other cue}/{4}/Secondary,24/{matched cue}/{8}/Negative,12/{ordinary word}/{2}/Secondary,0/{end}/{\text{below }6}/Positive}{
+ \node[minimum width=30mm,minimum height=8mm,rounded corners=1.5pt,fill=\col!10,text=\col] (b) at (111,\y) {$\lab$};
+ \draw[arr] (a.east)--(50,19)--(54,\y)--(b.west);
+ \node[fill=white,inner sep=2pt] at (74,\y) {\word};
+}
+\node[above,text=Muted] at (111,40) {New strength or exit};
+\end{tikzpicture}
+\caption[Keeping only the state needed for the test]{At strength two,
+the matched cue would give twelve. We store eight because either
+value already beats $M$. On a nonterminal transition the new word
+also becomes the next context.}
+\label{fig:rm-states}
+\end{figure}

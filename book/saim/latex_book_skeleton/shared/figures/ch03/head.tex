@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=west,text=Muted] at (0,26) {Child tag};
+\foreach \x/\word/\state in {8/start/{0,0},30/Air/{1,0},52/Air/{2,0},76/spreads/{2,0},101/{\ldots}/{2,0},124/around/{2,0}}{
+ \node[text=Ink] at (\x,15) {\word};
+ \node[rounded corners=1pt,minimum width=14mm,minimum height=7mm,fill=SecondaryPale] at (\x,4) {$(\state)$};
+}
+\foreach \x/\z in {16/22,38/44,60/68,84/93,109/116}{\draw[arrSecondary] (\x,4)--(\z,4);}
+\draw[Primary,very thick] (124,0)--(124,-6)--(93,-6);
+\node[anchor=east,text=Primary] at (93,-6) {terminal score $w^\top(2,0)^\top=2w_1$};
+\draw[Negative,thick] (45,21)--(45,23)--(59,23)--(59,21);
+\node[anchor=west,text=Negative] at (62,23) {second occurrence};
+\end{tikzpicture}
+\caption[What reaches the reward head?]{The counter reads $D$.
+Neither \tok{blue} nor \tok{light} changes its state. The head sees
+two occurrences of the cue and no information about their positions.}
+\label{fig:rm-head}
+\end{figure}

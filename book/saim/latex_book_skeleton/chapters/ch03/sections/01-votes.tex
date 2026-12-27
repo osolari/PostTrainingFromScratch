@@ -1,0 +1,64 @@
+\clearpage
+\section{What did the reader choose?}
+\label{sec:rm-votes}
+
+Write $\pi_4$ for the four-step supervised checkpoint. For a child,
+the \emph{matched} answer $M$ is the plain sentence $P$ and the
+\emph{other} answer $O$ is the technical sentence $T$. For a student
+these roles reverse. Keep $I$ for the sentence about ice. Form $D$ by
+duplicating the opening word of $M$. The letters describe roles in a
+comparison. In particular $M$ is an editorial choice for the sky
+question, before we fit a scorer.
+
+\sourcepart{01_votes}{22}{33}{Restore the policy and construct the four possible replies for our first experiment.}{rm-parent}
+
+\transcript[firstline=1,lastline=3]{01_votes}
+
+The program uses \eqref{eq:score} to compute the probability of each
+complete string. The four probabilities sum to only $0.049563$ per
+reader. Nearly all the probability mass lies outside this list. We
+will first condition on the list to make the selection calculation
+transparent. Then we will lift that restriction.
+
+\begin{workedbox}
+Let $u$ be the first word of $M$. Cancel the common transitions in
+Figure~\ref{fig:rm-echo}. At a fixed reader tag $a$,
+\begin{equation}\label{eq:rm-echo}
+ \frac{\pi_4(D\mid a)}{\pi_4(M\mid a)}
+ =p_4(u\mid u,a)\simeq 0.032361 .
+\end{equation}
+A model with longer memory could assign a different probability
+to \tok{spreads} after two copies of \tok{Air}. Here the previous
+word and the reader determine the entire distribution.
+\end{workedbox}
+
+Now suppose we show a reader $M$ and $O$ side by side. The policy
+already favors $M$. How often will the reader agree?
+
+\clearpage
+\subsection*{Which disagreement should we record?}
+
+One reader likes the plain explanation because a child can follow it.
+Another values the more specific account of scattering. A third
+considers the two answers equally useful. A tie is one judgment.
+A vote each way is disagreement between two judgments. They need
+different fields in the data.
+
+\input{shared/figures/ch03/votes}
+
+\sourcepart{01_votes}{36}{50}{One row aggregates judgments of the same ordered pair at the same prompt.}{rm-votes}
+\transcript[firstline=4]{01_votes}
+
+The counts are constructed to make the fit solvable by hand. There
+was no panel of human annotators. Each tag has three comparisons
+and fifteen judgments. We store the majority choice on the left in
+this training table. The scorer receives one reply at a time and
+cannot see a display position. In a collection study we would vary
+display order, keep the original order and record the annotator
+and rubric for each judgment.
+
+We retain the two ties and fit the other 28 votes. The fitted target
+is therefore the probability of a left win \emph{given a decisive
+judgment}. For $M$ against $O$ the fraction is $3/4$. Counting the
+tie as half a win would give $3.5/5$. Predicting a tie as a possible
+outcome would require a third probability.

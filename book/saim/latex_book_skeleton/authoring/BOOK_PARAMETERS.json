@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02"],
+  "draft_chapters": ["01", "02", "03"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -31,5 +31,17 @@
     "adapter_rank": 1,
     "adapter_scales": [2, 1],
     "parent": "book/saim/reference/ch02/sft_parent.json"
+  },
+  "reward": {
+    "policy": "book/saim/reference/ch02/sft_parent.json",
+    "head": "book/saim/reference/ch03/reward.json",
+    "annotation": "constructed decisive votes with ties retained separately",
+    "decisive_votes": 28,
+    "ties": 2,
+    "trainable_scalars": 2,
+    "newton_steps": 6,
+    "selection": "iid with replacement on four complete strings, first maximum",
+    "raw_check": "128 seed groups per tag, at most seven predictions per draw",
+    "filtered_sft": "one token-mean step, rate one, four pools of five per tag, seed zero"
   }
 }

@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=west,font=\bfseries] at (4,44) {Reply};
+\node[anchor=west,font=\bfseries] at (24,44) {Probability per menu draw};
+\node[anchor=west,font=\bfseries] at (110,44) {Score};
+\foreach \y/\id/\p/\r/\col in {33/M/0.5349/{\log 6}/Primary,22/O/0.2945/{\log 2}/Secondary,11/I/0.1533/0/Muted,0/D/0.0173/{2\log 6}/Negative}{
+ \node at (10,\y) {$\id$};
+ \fill[\col] (25,\y-2.6) rectangle (25+108*\p,\y+2.6);
+ \node[anchor=west,text=\col] at (26+108*\p,\y) {$\p$};
+ \node at (119,\y) {$\r$};
+}
+\draw[RuleDark] (25,-4)--(25,37);
+\end{tikzpicture}
+\caption[The rarest answer earns the highest score]{\MeasuredTag\quad
+Both tags give these probabilities after we assign the roles $M,O,I,D$.
+The count score makes the rarest string the winner whenever it appears.}
+\label{fig:rm-menu}
+\end{figure}

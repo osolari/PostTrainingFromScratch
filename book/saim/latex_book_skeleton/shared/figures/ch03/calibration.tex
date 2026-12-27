@@ -1,0 +1,25 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=west,font=\small\bfseries] at (0,48) {Left wins among decisive judgments};
+\foreach \x/\l in {0/0,25/0.25,50/0.50,75/0.75,100/1}{
+ \draw[Rule] (31+\x,3)--(31+\x,40);
+ \node[anchor=north] at (31+\x,2) {$\l$};
+}
+\foreach \y/\id/\x/\z in {35/again/60/75,22/recall/0/85.714,9/echo/0/85.714}{
+ \node[anchor=east] at (26,\y) {\tok{\id}};
+ \draw[RuleDark,line width=1pt] (31+\x,\y)--(31+\z,\y);
+ \fill[Primary] (31+\x,\y) circle (2.5pt);
+ \draw[Secondary,very thick,fill=white] (29.9+\z,\y-1.1) rectangle ++(2.2,2.2);
+}
+\fill[Primary] (31,-10) circle (2.5pt);
+\node[anchor=west] at (33,-10) {Constructed fraction};
+\draw[Secondary,very thick,fill=white] (90,-11.1) rectangle ++(2.2,2.2);
+\node[anchor=west] at (94,-10) {Prediction};
+\end{tikzpicture}
+\caption[Predicted and observed fractions]{\SyntheticTag\quad
+The span is the absolute discrepancy. Each group has one predicted
+probability across both tags. The last two rows have identical errors
+for different reasons.}
+\label{fig:rm-calibration}
+\end{figure}

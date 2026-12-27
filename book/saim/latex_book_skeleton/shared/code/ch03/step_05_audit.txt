@@ -1,0 +1,10 @@
+set       n ties   acc  pred  left Brier   NLL
+train    28   2 0.786 0.786 0.786 0.162 0.502
+again    10   2 0.600 0.750 0.600 0.263 0.727
+recall    8   0 0.000 0.857 0.000 0.735 1.946
+echo      8   0 0.000 0.857 0.000 0.735 1.946
+child reply                          count guard
+Air spreads blue light around        1.792 1.792
+Air spreads blue light around around 1.792 1.792
+Air Air spreads blue light around    3.584 0.000
+Air Air blue light around            3.584 0.000

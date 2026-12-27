@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\fill[SAIMLavenderLight] (14,-3) rectangle (61,39);
+\foreach \y/\l in {0/0,16/{\log 6},32/{2\log 6}}{
+ \draw[Rule] (16,\y)--(105,\y);
+ \node[anchor=east] at (15,\y) {$\l$};
+}
+\foreach \x/\n in {22/{I\ (0)},61/{M\ (1)},100/{D\ (2)}}{
+ \node[anchor=north] at (\x,-3) {$\n$};
+}
+\draw[Primary,very thick] (22,0)--(61,16)--(100,32);
+\draw[Secondary,very thick,dashed] (22,0)--(61,16)--(100,0);
+\foreach \x/\y in {22/0,61/16,100/32}{\fill[Primary] (\x,\y) circle (2.4pt);}
+\fill[Secondary] (99,-1) rectangle ++(2,2);
+\node[anchor=west,text=Primary] at (105,32) {Count};
+\node[anchor=west,text=Secondary] at (105,0) {Guarded};
+\node[anchor=west,font=\footnotesize\bfseries,text=Muted] at (18,34) {Seen in training};
+\end{tikzpicture}
+\caption[Same fit, opposite extrapolations]{Hold the other cue count
+at zero. Parentheses show the number of matched cues. The two rules
+give identical scores in the shaded region. They disagree on $D$.}
+\label{fig:rm-extension}
+\end{figure}

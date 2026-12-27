@@ -33,13 +33,19 @@
 \makesaimbookcover
 \frontmatter
 \hypersetup{pageanchor=true}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
 \tableofcontents
+\endgroup
 \cleardoublepage
 \input{chapters/00-frontmatter.tex}
 \input{chapters/00-introduction.tex}
+\clearpage
 \begingroup
 \setlength{\parskip}{0pt}
 \small
+\markboth{Figures and tables}{}
 \makevisualindex
 \endgroup
 \cleardoublepage
@@ -47,10 +53,12 @@
 \mainmatter
 \input{chapters/ch01/chapter.tex}
 \input{chapters/ch02/chapter.tex}
+\input{chapters/ch03/chapter.tex}
 
 \appendix
 \input{chapters/90-solutions.tex}
 \input{chapters/ch02/solutions}
+\input{chapters/ch03/solutions}
 
 \backmatter
 \input{chapters/99-references.tex}
