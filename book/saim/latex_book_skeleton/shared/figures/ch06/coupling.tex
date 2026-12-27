@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[fill=SAIMLavenderLight,minimum height=10mm] (a) at (14,10) {$\Delta A=0.25$};
+\node[fill=SecondaryPale,minimum height=9mm] (m) at (68,22) {$\Delta z_M=+0.00784$};
+\node[fill=SecondaryPale,minimum height=9mm] (d) at (68,-2) {$\Delta z_D=-0.00784$};
+\draw[arrPrimary] (a.east)--++(5,0)|-node[pos=.75,above] {$d$} (m);
+\draw[arrPrimary] (a.east)--++(5,0)|-node[pos=.75,below] {$-d$} (d);
+\node[draw=Primary,minimum height=10mm] (b) at (119,10) {$\Delta B=0.01567$};
+\draw[arrSecondary] (m.east)-|(b.north);
+\draw[arrSecondary] (d.east)-|(b.south);
+\end{tikzpicture}
+\caption[How the two fork logits move together]{First full
+update. Multiply the opening change by $d$ and $-d$, then
+subtract the fork changes before rounding.}
+\label{fig:dpo-coupling}
+\end{figure}

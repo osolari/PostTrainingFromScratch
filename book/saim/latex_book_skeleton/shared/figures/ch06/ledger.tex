@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\name in {34/Reference,73/Current,111/Change}{
+ \node at (\x,32) {\name};
+}
+\foreach \y/\name/\r/\p/\v/\c in {21/{60 tokens}/-45.3/-42.7/{+2.6}/Primary,7/{80 tokens}/-52.1/-56.3/{-4.2}/Secondary}{
+ \node[anchor=east] at (16,\y) {\name};
+ \node[fill=SecondaryPale,minimum height=9mm,minimum width=25mm] (a) at (34,\y) {$\r$};
+ \node[fill=SAIMLavenderLight,minimum height=9mm,minimum width=25mm] (b) at (73,\y) {$\p$};
+ \draw[arrPrimary] (a)--(b);
+ \node[text=\c] at (111,\y) {$\v$};
+}
+\draw[RuleDark] (94,0)--(128,0);
+\node at (111,-6) {$m=6.8$};
+\end{tikzpicture}
+\caption[Four log probabilities for one vote]{\IllustrativeTag\quad
+The top reply wins. Read across each row to compute a log ratio
+in nats. Subtract the bottom change from the top change.}
+\label{fig:dpo-ledger}
+\end{figure}

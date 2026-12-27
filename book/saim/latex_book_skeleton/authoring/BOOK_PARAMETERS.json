@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03", "04", "05"],
+  "draft_chapters": ["01", "02", "03", "04", "05", "06"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -64,5 +64,15 @@
     "gamma": 1, "beta": 1, "lambda": 0.95, "epsilon": 0.2,
     "learning_rate": 0.25, "joint_gradient_norm_cap": 0.5,
     "seeds": "0 through 15, checkpoint uses 0"
+  },
+  "dpo": {
+    "reference": "Chapter 2 four-step SFT conditioned on M,O,I,D by tag",
+    "rows": "Chapter 3 TRAIN, six rows, 28 decisive votes, exclude two ties",
+    "policy": "five logit offsets shared by role across the two readers",
+    "controls": ["four leaf logits", "two count features"],
+    "beta": 1, "learning_rate": 1, "steps": 256, "reduction": "mean per decisive vote",
+    "checkpoint": "book/saim/reference/ch06/dpo.json",
+    "trace": "book/saim/reference/ch06/trace.csv",
+    "comparison": "Chapter 5 study.csv, child, four epochs, round 16, seeds 0-15"
   }
 }

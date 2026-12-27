@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \name/\x/\y/\word in {M/38/32/Air,O/8/0/Rayleigh,I/68/0/Ice}{
+ \node[circle,minimum size=10mm,fill=SAIMLavenderLight,draw=Primary] (\name) at (\x,\y) {$\name$};
+ \ifnum\y>0 \node[above] at (\x,\y+5) {\tok{\word}};
+ \else \node[below] at (\x,\y-5) {\tok{\word}};\fi
+}
+\draw[thick,Primary] (M)--node[fill=white] {$3:1$} (O);
+\draw[thick,Primary] (M)--node[fill=white] {$6:1$} (I);
+\draw[thick,Primary] (O)--node[fill=white] {$2:1$} (I);
+\node[circle,minimum size=10mm,draw=Negative,dashed] (D) at (110,20) {$D$};
+\node[below] at (110,14) {\tok{Air Air}};
+\node[below,text=Negative] at (110,7) {No votes};
+\end{tikzpicture}
+\caption[The reply outside the comparisons]{The child's data. Each edge
+gives decisive votes in the order $M/O$, $M/I$ or $O/I$. The
+student has the same counts with the sky explanations interchanged.
+$D$ is absent for both readers.}
+\label{fig:dpo-triangle}
+\end{figure}

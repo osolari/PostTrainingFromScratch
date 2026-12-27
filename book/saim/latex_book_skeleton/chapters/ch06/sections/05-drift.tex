@@ -1,0 +1,163 @@
+\clearpage
+\section{Can a winning answer lose probability?}
+\label{sec:dpo-drift}
+
+The explanation about Rayleigh scattering beats the ice sentence
+by two votes to one for the child. Did training make it more
+probable? Follow $O$ and $I$ separately before subtracting.
+
+\input{shared/figures/ch06/drift}
+\transcript[firstline=1,lastline=7]{05_drift}
+
+During the first update the opening logits of $O$ and $I$ move
+by $-1/28$ and $-3/14$. Their shared log normalizer cancels
+exactly from the margin. We can predict the finite change,
+\[
+ \Delta m_{OI}=-1/28+3/14=5/28\simeq0.178571.
+\]
+The odds of $O$ against $I$ rise by a factor of $\exp(5/28)$.
+Yet $p_O$ drops from $0.29452$ to $0.25444$. The first log
+probability falls by $0.14630$ nats and the second falls by
+$0.32487$. Both helped pay for a more probable opening with
+\tok{Air}.
+
+This is a measured example of likelihood displacement within a
+batch. For a study of this effect in direct alignment, see
+\citet{directoverfit}. A falling likelihood on a winning side warrants looking
+at where the probability went. The child comparison also favors
+$M$ over $O$, so the direction here is quite consistent with the
+other votes.
+
+\clearpage
+\subsection*{What if we throw away the minority votes?}
+
+Consider the $M/O$ row alone. Replace three wins and one loss by
+a single win for $M$. With $\beta=1$ the one-vote loss decreases
+strictly with the margin and has infimum zero. No finite pair
+of positive probabilities attains that infimum.
+
+\input{shared/figures/ch06/separation}
+\transcript[firstline=12]{05_drift}
+
+Even perfect separation need not make the winner probable. For
+a constructed policy indexed by $s>0$, put
+\[
+ p_M=\tfrac14 e^{-s},\qquad p_O=\tfrac14 e^{-2s},\qquad
+ p_I=p_D=\tfrac12(1-p_M-p_O).
+\]
+Then $m_{MO}=s-\log(q_M/q_O)\to\infty$ while $p_M\to0$.
+The corresponding one-vote loss tends to zero for every fixed
+$\beta>0$. This example concerns just the one-vote objective.
+
+\begin{keyidea}
+Connectivity and a finite estimate are distinct questions.
+Even a connected two-vertex graph with a single unanimous
+edge exhibits separation. Conversely, if every observed edge
+has both outcomes, sending any edge difference to infinity makes
+its loss diverge. Fix one origin per connected component. Bounded
+edge differences then bound every coordinate by following paths,
+so a continuous loss attains a minimum on the resulting compact
+sublevel set.
+\end{keyidea}
+
+\clearpage
+\subsection*{A prediction from four independent logits}
+
+Return to all 28 votes. We can test whether the echo probability
+came from the data by changing how we write the policy. First
+give each complete reply its own offset $z_i$, as in
+\eqref{eq:dpo-laplace}. Call this the \emph{flat} model. The
+five-logit tree and these four logits both describe every positive
+distribution on a single menu.
+
+Every pair derivative in the flat model adds opposite quantities
+to the two compared coordinates. With ordinary gradient descent
+from $z=0$, two identities hold after \emph{every} step,
+\[
+ z_D=0,\qquad z_M+z_O+z_I=0.
+\]
+If the run reaches the optimal margins, these constraints select
+one particular solution. Write $a=(\log6,\log2,0)$ and
+$\bar a=\log(12)/3$. We must have $z_{M,O,I}=a-\bar a\mathbf1$,
+so
+\begin{equation}\label{eq:dpo-flat}
+ p_D=\frac{q_D}{q_D+e^{-\bar a}(6q_M+2q_O+q_I)}
+          \simeq0.009929.
+\end{equation}
+
+\input{shared/figures/ch06/flat}
+
+The echo logit never moves. Its probability nearly halves.
+This calculation uses plain descent in the stated coordinates.
+A parameter-dependent preconditioner need not conserve the sum
+of the other three entries.
+
+For the tree, a single opening logit affects both $M$ and $D$.
+An additional softmax decides the split between them. The same
+observations therefore have another route into the probability
+of $D$. We can trace it without changing a single vote.
+
+\clearpage
+\subsection*{A different constraint in the tree}
+
+Let $A$ be the full root logit for $H$ and $B$ the fork logit
+for $M$ minus the one for $D$. Then $p(M\mid H)=\sigma(B)$,
+$d=p(D\mid H)=1-\sigma(B)$. On the observed three replies,
+only the effective logit
+\[
+ A+\log\sigma(B)
+\]
+enters comparisons involving $M$ alongside the two other root
+logits. The common root normalizer cancels from every comparison.
+Both readers have the same reference rows in role order.
+Shared offsets keep their fork probabilities equal at every
+step, so the same $d$ factors out of both gradients.
+
+Write $g=\partial\mathcal L/\partial A$. Since
+$\partial_B\log\sigma(B)=d$, the two fork derivatives are
+$dg,-dg$. A step of size $\eta$ updates both fork entries, so
+\begin{equation}\label{eq:dpo-tree-step}
+ \Delta A=-\eta g,\qquad \Delta B=2d\,\Delta A .
+\end{equation}
+
+\input{shared/figures/ch06/coupling}
+
+At initialization $2d\simeq0.06269$. A quarter nat added to
+$A$ adds only $0.01567$ to the log odds of continuing cleanly.
+The relative sizes follow from the choice of coordinates.
+
+For a sharper diagnostic define $F=B+e^B-2A$. Under continuous
+gradient flow, $(1+e^B)\dot B=2\dot A$, so $F$ is conserved.
+For one discrete step use \eqref{eq:dpo-tree-step} to obtain
+\[
+ \Delta F=e^B\big(e^{\Delta B}-1-\Delta B\big)\ge0.
+\]
+The inequality is strict whenever the fork moves. In the saved
+run $F$ increases by $0.00766$. Treating the continuous invariant
+as exact at a finite learning rate would miss this difference.
+
+\clearpage
+\subsection*{Put the count assumption inside DPO}
+
+Now fit just two coordinates. For a leaf $i$ let $f_i$ count the
+two opening cues as in Chapter~\ref{ch:reward}. Use
+\[
+ p_i(w)=\frac{q_i e^{w^\top f_i}}
+                 {\sum_j q_j e^{w^\top f_j}},
+ \qquad \nabla_w\log p_i=f_i-\E_{p(w)} f .
+\]
+At $\beta=1$ the DPO logit is exactly $w^\top(f_i-f_j)$.
+Consequently the empirical loss as a function of $w$ is identical
+to the Chapter 3 reward fit. No learned coefficient is copied.
+The architecture alone forces twice the matched increment on $D$.
+
+\sourcepart{05_drift}{19}{25}{Use indicator features for the flat model and cue counts for the tied model. Both start at zero offsets.}{dpo-tied}
+\input{shared/figures/ch06/paths}
+\transcript[firstline=8,lastline=11]{05_drift}
+
+These are the final probabilities after 256 updates, rounded
+for display. The tied fit recovers the count optimum to within
+$7\times10^{-8}$ in every probability. The other two fits
+approach different members of \eqref{eq:dpo-family}. Even the
+direction of movement of $p_D$ differs between the flat and tree
+fits. The data left room for all three answers.

@@ -1,0 +1,26 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \i in {0,1,2,3,4,5}{
+ \draw[Rule] (21*\i,0)--(21*\i,39);
+ \node[below] at (21*\i,0) {$\i$};
+}
+\foreach \y/\v in {0/0,15/.5,30/1}{
+ \draw[Rule] (0,\y)--(105,\y);
+ \node[left] at (0,\y) {$\v$};
+}
+\draw[Primary,very thick,domain=0:5,samples=61] plot ({21*\x},{30*ln(1+exp(-\x))});
+\draw[Secondary,dashed,very thick,domain=0:5,samples=61] plot ({21*\x},{30*(ln(1+exp(-\x))+\x/4)});
+\node[right,text=Secondary] at (106,37) {$3:1$};
+\node[right,text=Primary] at (106,1) {$1:0$};
+\fill[Secondary] (23.071,16.87) circle(1mm);
+\node[text=Secondary] at (23,26) {$\log3$};
+\draw[arrSecondary] (23,22)--(23,18.5);
+\node at (52,-10) {Margin in nats};
+\end{tikzpicture}
+\caption[One dissenting vote changes the minimum]{Loss
+per decisive vote on a single pair. The dashed curve eventually
+rises. The solid curve keeps falling as the predicted preference
+approaches certainty.}
+\label{fig:dpo-separation}
+\end{figure}

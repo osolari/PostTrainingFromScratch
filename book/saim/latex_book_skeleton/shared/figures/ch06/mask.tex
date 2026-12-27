@@ -1,0 +1,30 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\name in {21/M,8/D}{
+ \node at (-8,\y) {$\name$};
+ \foreach \i in {0,...,10}{
+  \ifnum\i<4
+    \fill[Rule] (12*\i,\y-4) rectangle ++(11,8);
+  \else
+    \fill[SAIMLavenderLight] (12*\i,\y-4) rectangle ++(11,8);
+  \fi
+ }
+}
+\foreach \i/\word in {4/Air,5/spr,6/blue,7/light,8/arnd,9/stop}{
+ \node at (12*\i+5.5,21) {\tok{\word}};
+}
+\foreach \i/\word in {4/Air,5/Air,6/spr,7/blue,8/light,9/arnd,10/stop}{
+ \node at (12*\i+5.5,8) {\tok{\word}};
+}
+\fill[Rule] (120,17) rectangle ++(11,8);
+\node at (125.5,21) {pad};
+\node at (23,31) {Ignore};
+\node at (89,31) {Score through stop};
+\draw[Primary] (48,2)--(48,0)--(131,0)--(131,2);
+\end{tikzpicture}
+\caption[Which slots score a complete reply?]{Two of the four
+shifted child rows. Only answer tokens and the stop contribute. The labels
+\tok{spr} and \tok{arnd} abbreviate \tok{spreads} and \tok{around}.}
+\label{fig:dpo-mask}
+\end{figure}

@@ -1,0 +1,160 @@
+\clearpage
+\markboth{Worked solutions for Chapter 6}{}
+\section*{Chapter 6 \quad What the votes determine}
+
+\phantomsection\label{sol:dpo-pool}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-pool}]
+The plain reply wins three of four for the child and one of four
+for the student. Pooling gives $4/8=1/2$. A common prediction
+of $1/2$ fits that aggregate exactly while missing each conditional
+fraction by $1/4$ in opposite directions.
+\hyperref[ex:dpo-pool]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-bridge}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-bridge}]
+In $M,O,I,D$ order take $w=(6,2,1,2)$. Its ratios reproduce
+the empirical win odds on every edge, including $w_M/w_D=3$.
+Connectivity determines all entries up to scale. Thus
+$p_i=q_iw_i/\sum_j q_jw_j$ uniquely minimizes the loss and
+$p_D\simeq0.008684$.
+\hyperref[ex:dpo-bridge]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-cycle}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-cycle}]
+The oriented margins sum to zero. Each edge contributes
+$f(m)=3\log(1+e^m)-2m$ to the summed loss. Strict convexity
+and Jensen's inequality give $\sum f(m)\ge3f(0)$ with equality
+only at three zero margins. Then $p_i/q_i$ is constant on
+$M,O,I$. Any $0<p_D<1$ leaves a way to normalize.
+\hyperref[ex:dpo-cycle]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-key}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-key}]
+The student's $M$ is the child's $O$ and conversely. The cache
+reverses the reference odds, giving $2\log(q_M/q_O)\simeq1.19332$.
+Score both $M/O$ rows in both reader orders from empty caches.
+Require zero margins on both rows each time. Include the reader
+tag in the cache key.
+\hyperref[ex:dpo-key]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-design}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-design}]
+For strengths $a=e^{R(D)}$ and $b=e^{R(j)}$, the Bernoulli
+information is $ab/(a+b)^2$. For $b=6,2,1$ the count head
+($a=36$) gives $0.1224,0.0499,0.0263$. The guard ($a=1$)
+gives $0.1224,0.2222,0.2500$. Choose $M$ for count, $I$ for
+guard and $M$ for the largest minimum.
+\hyperref[ex:dpo-design]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Which gradient reaches the policy?}
+
+\phantomsection\label{sol:dpo-prefix}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-prefix}]
+Both replies begin with $H$. Its log ratio occurs once with
+each sign. The two denominators leave $1/6-1/7=1/42$ on that
+log ratio. Increasing $p(H)$ now raises the margin and lowers
+the loss on an $M$ win, even though both replies use the opening.
+\hyperref[ex:dpo-prefix]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-ipo}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-ipo}]
+DPO fits $\sigma(0.1m)=3/4$, hence $m=10\log3\simeq10.9861$.
+For IPO the sum is $3(m-5)^2+(m+5)^2$, minimized at
+$m=2.5$. Both objectives are strictly convex in $m$. At $6.8$
+DPO still pushes up and IPO pushes down.
+\hyperref[ex:dpo-ipo]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-echo}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-echo}]
+Set $h=q(H)$ and $d=q(D\mid H)$. In root order $H,O,I$ and
+fork order $M,D$ the descent direction is
+$\tfrac12(1,-1,0,d,-d)$. The derivative of $\log p(H)$ is
+$(1-h+q_O)/2$ and that of $\log p(D\mid H)$ is $-d(1-d)$.
+Their sum is $+0.34081$ to five decimals. For small positive
+steps, $D$ gains mass while the conditional repeat rate falls.
+\hyperref[ex:dpo-echo]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-stop}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-stop}]
+On the conditioned tree every final stop is forced, with log
+probability zero. In a test on unrestricted $M/O$ scores set
+the stop probability after \tok{around} to $1/4$ in both models.
+Raise it to $1/2$ in $p$ alone, rescaling the other tokens in
+that row. The correct $m_{MO}$ rises by $\log2$. The broken
+routine reports no change.
+\hyperref[ex:dpo-stop]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-rows}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-rows}]
+For a row with $n$ decisive votes multiply its gradient by
+$3n/14$. Averaging these three vectors uniformly gives the
+expanded vote mean since $4+7+3=14$. Compare directly with
+all 14 individual gradients at a perturbed policy. At $p=q$
+every vote costs $\log2$, so any normalized weights agree on loss.
+\hyperref[ex:dpo-rows]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Comparing complete pipelines}
+
+\phantomsection\label{sol:dpo-target}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-target}]
+Yes. Both Gibbs laws have $p_i/q_i$ proportional to $(6,2,1)$
+on $M,O,I$. The fourth strength is 36 for count and 1 for guard.
+Both attain the same minimum pair loss. A gap measured against
+the count optimum also evaluates agreement with the unobserved
+fourth strength.
+\hyperref[ex:dpo-target]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-cost}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-cost}]
+There are $16\cdot16\cdot32=8{,}192$ draws, $32{,}768$ reply
+occurrences and $32{,}768/8=4{,}096$ optimizer steps. Generation
+uses $49{,}152$ to $57{,}344$ tokens. The exact count adds the
+realized number of echoes to the lower bound. Saved lengths
+are policy expectations. Count the sampled echoes or replay the draws.
+\hyperref[ex:dpo-cost]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-geometric}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-geometric}]
+The common log normalizer cancels, so $m_{ij}(g)$ is the mean
+of $m_{ij}(p^{(k)})$. Apply Jensen's inequality to each vote's
+strictly convex logistic loss, then sum. Equality holds exactly
+when every observed edge has the same margin across runs.
+The runs can still differ in $p_D$ by rescaling the other three
+probabilities together.
+\hyperref[ex:dpo-geometric]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-clean}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-clean}]
+Let $h=p(H)$ and $c=p(M\mid H)$. Chapter 5 gives
+$\bar c=0.50$. Pooling weights runs by visits to $H$ and gives
+$\overline{hc}/\bar h=(0.04+0.09)/(0.4+0.1)=0.26$.
+The difference is $\Cov(h,c)/\bar h$ under the uniform law on
+runs. The two agree exactly at zero covariance.
+\hyperref[ex:dpo-clean]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:dpo-audit}
+\begin{solutionbox}[to Exercise \ref{ex:dpo-audit}]
+Compute both Gibbs policies at the same $q,\beta$ with count
+and guard. Their hit difference isolates the effect of changing
+$R(D)$. Run PPO for each with the same votes, seeds, draws per
+round and update budget. Compare each run with its own optimum,
+reporting hit differences and KL gaps. Evaluate the same DPO
+policy against both. The existing votes cannot select a scorer.
+\hyperref[ex:dpo-audit]{Return to the exercise.}
+\end{solutionbox}

@@ -6,9 +6,9 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
-## Run the five chapters in Python
+## Run the six chapters in Python
 
-Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. Keep all five chapter folders and `reference/` together. Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. The Python standard library is sufficient.
+Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. Keep all six chapter folders and `reference/` together. Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. The Python standard library is sufficient.
 
 ```bash
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
@@ -17,9 +17,10 @@ python3 book/saim/tools/run_chapter.py 2 --check
 python3 book/saim/tools/run_chapter.py 3 --check
 python3 book/saim/tools/run_chapter.py 4 --check
 python3 book/saim/tools/run_chapter.py 5 --check
+python3 book/saim/tools/run_chapter.py 6 --check
 ```
 
-The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04) and [Chapter 5](reference/ch05). New transcripts go under `book/saim/runs/`.
+The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05) and [Chapter 6](reference/ch06). New transcripts go under `book/saim/runs/`.
 
 ### Chapter 1 · Changing the audience
 
@@ -130,6 +131,30 @@ python3 step_06_pipeline.py --csv measurements.csv
 
 Compare both final files with [ppo.json](reference/ch05/ppo.json). The checkpoint holds the actor, critic and settings at a round boundary. The sampling stream is distinct from the shuffle stream. Round 0 in [study.csv](reference/ch05/study.csv) gives the starting policy. Figures 5.17 and 5.18 average the 16 seed-level measurements at each round. The column `gap` uses the guarded optimum for Guard and the original count optimum for every other setting. The column `count` always uses the original head.
 
+## Chapter 6 · Which replies did we compare?
+
+Open [coverage.html](ch06/coverage.html) locally. For the child with β = 1, increase the echo probability from 2% to 60%. Which voting probabilities change? Which generation probabilities change? Now try β = 0.5. The reference stays fixed. Each slider position constructs a policy that fits the three observed win fractions. The saved PPO run is a separate comparison at β = 1.
+
+| Step | What the program adds | Check |
+| --- | --- | --- |
+| [1. Invert the optimum](ch06/01_main-chapter-code/step_01_inverse.py) | Use the exact Chapter 4 distribution as a diagnostic. | Taking ice as the origin recovers the four count scores. |
+| [2. Fit the observed edges](ch06/01_main-chapter-code/step_02_edges.py) | Use all 28 decisive votes and set the two ties aside. | Changing the echo mass leaves the optimum loss at 0.502121 nats per vote. |
+| [3. Differentiate the margin](ch06/01_main-chapter-code/step_03_margin.py) | Check the supplied survey example and the three-to-one row. | The row derivative changes sign at log 3 with β = 1. |
+| [4. Train the tree](ch06/01_main-chapter-code/step_04_cache.py) | Mask stopped strings, cache the reference and update five offsets. | The gradient reverses under a flipped outcome at initialization. The first full step raises the echo probability. |
+| [5. Follow each reply](ch06/01_main-chapter-code/step_05_drift.py) | Compare tree, independent leaf and tied count logits. | The technical answer gains against ice for the child while both lose probability. |
+| [6. Compare with PPO](ch06/01_main-chapter-code/step_06_pipelines.py) | Recover all sixteen saved four-pass policies and compare exact expectations. | Tying the count features nearly recovers the count optimum. The free tree has more exact hits. |
+
+### Rebuild the direct policy and the three trajectories
+
+Start at the repository root or the root of the extracted lab.
+
+```bash
+python3 book/saim/ch06/01_main-chapter-code/step_04_cache.py --save my-dpo.json
+python3 book/saim/ch06/01_main-chapter-code/step_06_pipelines.py --csv my-trace.csv
+```
+
+Compare with [dpo.json](reference/ch06/dpo.json) and [trace.csv](reference/ch06/trace.csv). Each fit uses the same six rows for 256 full-batch steps at rate one. The trace includes step zero for each model. The gap reported by Step 6 always uses the count optimum. For the accompanying four-pass PPO results each run drew 512 fresh replies and trained on minibatches of eight. DPO generated none. All hit probabilities condition on the same four complete texts. No human preference judgments were collected.
+
 ## Optional tensor comparison
 
-If PyTorch is installed, run `python3 book/saim/ch01/check_with_torch.py`. The script builds the two-dimensional parameter table and uses automatic differentiation to check the losses, all 288 derivatives and the resulting update at a tolerance of 1e−12. This is an independent check of the Python calculation. For the second chapter, run `python3 book/saim/ch02/check_with_torch.py`. It checks the two masks and reductions, the full training path and three adapter runs in double precision. For Chapter 3, `python3 book/saim/ch03/check_with_torch.py` expands the votes and checks the Hessian and every Newton iterate. For Chapter 4, `python3 book/saim/ch04/check_with_torch.py` checks all 288 shared derivatives, the five free logits and the KL gradient at and away from the optimum. For Chapter 5, `python3 book/saim/ch05/check_with_torch.py` checks the first gradient and both parameter blocks after the policy changes, for each audience and both scores. All five offline exercises and 30 reader programs work without PyTorch.
+If PyTorch is installed, run `python3 book/saim/ch01/check_with_torch.py`. The script builds the two-dimensional parameter table and uses automatic differentiation to check the losses, all 288 derivatives and the resulting update at a tolerance of 1e−12. This is an independent check of the Python calculation. For the second chapter, run `python3 book/saim/ch02/check_with_torch.py`. It checks the two masks and reductions, the full training path and three adapter runs in double precision. For Chapter 3, `python3 book/saim/ch03/check_with_torch.py` expands the votes and checks the Hessian and every Newton iterate. For Chapter 4, `python3 book/saim/ch04/check_with_torch.py` checks all 288 shared derivatives, the five free logits and the KL gradient at and away from the optimum. For Chapter 5, `python3 book/saim/ch05/check_with_torch.py` checks the first gradient and both parameter blocks after the policy changes, for each audience and both scores. For Chapter 6, `python3 book/saim/ch06/check_with_torch.py` differentiates the expanded vote likelihood and replays all three fits in double precision. All six offline exercises and 36 reader programs work without PyTorch.

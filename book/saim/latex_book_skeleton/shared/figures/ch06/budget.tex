@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \i in {0,...,15}{
+ \fill[SecondaryPale,draw=Secondary] (6.5*\i,23) rectangle ++(5.5,7);
+ \fill[SAIMLavenderLight,draw=Primary] (6.5*\i,6) rectangle ++(5.5,7);
+}
+\node[left] at (0,26.5) {PPO};
+\node[left] at (0,9.5) {DPO};
+\node at (52,36) {Collect 32 new replies per block};
+\node at (52,0) {Use the same six rows throughout};
+\draw[Primary,thick] (0,18)--(103,18);
+\end{tikzpicture}
+\caption[The cost of 256 updates]{Each block contains 16
+updates. PPO refreshes the samples at each boundary. DPO reads
+the same fixed data in every block.}
+\label{fig:dpo-budget}
+\end{figure}

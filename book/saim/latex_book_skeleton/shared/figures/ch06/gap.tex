@@ -1,0 +1,27 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\v in {0/0,14/.05,28/.10,42/.15}{
+ \draw[Rule] (0,\y)--(110,\y);
+ \node[left] at (0,\y) {$\v$};
+}
+\foreach \x/\v in {0/0,34.375/.10,68.75/.20,103.125/.30}{
+ \node[below] at (\x,0) {$\v$};
+}
+\draw[Primary,very thick,domain=.001:.32,samples=90] plot ({343.75*\x},{280*(\x*ln(\x/.13620968)+(1-\x)*ln((1-\x)/.86379032))});
+\foreach \x/\y/\lab in {3.413/30.545/Flat,8.312/21.616/Tree}{
+ \fill[Secondary] (\x,\y) circle(1.15mm);
+ \node[above right,text=Secondary] at (\x,\y) {\lab};
+}
+\fill[Secondary] (46.822,0) circle(1.15mm);
+\node[text=Secondary] at (46.822,9) {Count optimum};
+\draw[arrSecondary] (46.822,6.5)--(46.822,1.5);
+\node at (54,-10) {Echo mass $t$};
+\node[anchor=west,text=Primary] at (37,35) {Gap in reward units};
+\end{tikzpicture}
+\caption[How a missing edge costs reward]{Exact gap along the
+family of DPO minima. The horizontal position of the minimum
+comes from the count head. Both marked DPO fits have the same
+observed pair loss.}
+\label{fig:dpo-gap}
+\end{figure}

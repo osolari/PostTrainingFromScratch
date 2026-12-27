@@ -46,7 +46,7 @@ def publication_files():
         yield TEX / filename
     for directory in ("chapters", "figures", "shared"):
         for file in sorted((TEX / directory).rglob("*")):
-            if file.is_file() and file.suffix in {".tex", ".png", ".pdf", ".bib", ".py", ".txt", ".json"}:
+            if file.is_file() and file.suffix in {".tex", ".png", ".pdf", ".bib", ".py", ".txt", ".json", ".csv"}:
                 yield file
 
 

@@ -1,0 +1,104 @@
+\clearpage
+\section{What reward would make this policy optimal?}
+\label{sec:dpo-inverse}
+
+Take the child's question $x$. For a stopped reply $i$, let $q_i$
+be its Chapter~\ref{ch:sft} probability conditional on the four
+replies. Write $p_i$ for the probability after training. We keep the
+order $M,O,I,D$. The four replies together carry $4.96\%$ of the original mass.
+The first two replies are the matching demonstration
+and the explanation for the other reader. The third is about ice.
+The fourth repeats the first word of $M$.
+
+On this small set the reference has full support. With a finite
+score $R_i$ and price $\beta>0$, Equation~\eqref{eq:rl-gibbs} gives
+the unique maximizer of $\E_p R-\beta\DKL(p\Vert q)$,
+\[
+ p_i^*=\frac{q_i\exp(R_i/\beta)}{Z(x)},\qquad
+ Z(x)=\sum_j q_j\exp(R_j/\beta).
+\]
+Divide by $q_i$, take natural logs and solve in the other direction,
+\begin{equation}\label{eq:dpo-inverse}
+ R_i=\underbrace{\beta\log(p_i^*/q_i)}_{\text{depends on the reply}}
+       +\underbrace{\beta\log Z(x)}_{\text{same for every reply}} .
+\end{equation}
+
+\input{shared/figures/ch06/inverse}
+
+For example, $M$ has probability $0.534866$ before training and
+$0.701516$ at the count optimum. With $\beta=1$, the change in its
+log probability is only $0.271227$. Where did the rest of its score
+$\log6=1.791759$ go? The common subtraction is $1.520532$, precisely
+the return we saw on every path in Chapter~\ref{ch:ppo} at the
+optimum. We can recover that offset here because we know the scores.
+
+\clearpage
+\subsection*{A reward for every positive policy}
+
+Pick a candidate policy $p$ before asking how it was trained. Define
+its \emph{implicit reward}~\citep[Sec.~4]{rafailov2023direct} by
+\begin{equation}\label{eq:dpo-implicit}
+ r_p(i)=\beta\log(p_i/q_i).
+\end{equation}
+The definition selects one representative from a whole family.
+It fixes the exponential moment $\sum_i q_i\exp(r_p(i)/\beta)=1$.
+It need not give a reward of mean zero. In fact
+\[
+ \E_p r_p=\beta\DKL(p\Vert q),\qquad
+ \E_q r_p=-\beta\DKL(q\Vert p).
+\]
+
+\begin{proposition}[Inverting the optimum]\label{prop:dpo-inverse}
+On a finite common support with positive $p,q$, the rewards for
+which $p$ is optimal are exactly $r_p+c(x)$ for arbitrary finite
+$c(x)$.
+\end{proposition}
+\begin{proof}
+Necessity follows from \eqref{eq:dpo-inverse}. For sufficiency,
+evaluate any competing distribution $a$ under this fixed reward,
+\[
+ \E_a[r_p+c(x)]-\beta\DKL(a\Vert q)
+       =c(x)-\beta\DKL(a\Vert p).
+\]
+Equality to $c(x)$ occurs only at $a=p$. The convention $0\log0=0$
+allows the competitor to put zero mass on a reply.
+\end{proof}
+
+\sourcepart{01_inverse}{25}{31}{Compute the implicit reward on the common positive support.}{dpo-implicit}
+
+A zero in $q$ forbids a positive probability there at finite KL.
+If $q_i>0$ but $p_i=0$, no finite reward makes $p$ the Gibbs
+optimum at positive price. With infinitely many replies we would
+also have to check the finiteness of $Z$ and the expectations.
+
+\clearpage
+\subsection*{Recover the four scores without fitting anything}
+
+As a check, give the inverse the analytical policy from
+\tok{ch04/control.json}. Recompute $q$ directly from the saved
+supervised model. For each tag score all four complete strings,
+including the stop, then normalize together.
+\sourcepart{01_inverse}{20}{22}{The softmax here operates on four whole-reply log probabilities.}{dpo-ref}
+\transcript[firstline=1,lastline=3]{01_inverse}
+
+Subtract the implicit reward of $I$ from each entry. This uses the
+same zero as the feature model in Chapter~\ref{ch:reward}. We recover
+$(\log6,\log2,0,2\log6)$ to rounding. The last entry is especially
+revealing. We can infer it from an optimum built with the count
+head. Could we infer it from the original votes alone?
+
+\input{shared/figures/ch06/routes}
+
+Set the analytical solution aside. For the direct fit, return to
+$q$ and use only the comparison records. The model that generated
+the text, the policy used as a reference and the policy we train can
+play three distinct roles. Here the texts were written by hand, the
+reference comes from SFT and the policy begins as a copy of it.
+
+\begin{keyidea}
+Inversion is a statement about a policy whose entire distribution
+we know. Preference learning runs in the opposite direction. It must
+infer a distribution from a set of differences. That second problem
+can have many solutions even when the first has just one normalized
+answer.
+\end{keyidea}

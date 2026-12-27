@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\lab/\base/\val in {28/M/1.791759/.271227,19/O/.693147/-.827385,10/I/0/-1.520532,1/D/3.583519/2.062987}{
+ \node at (-7,\y) {$\lab$};
+ \draw[Rule] (0,\y)--(118,\y);
+ \draw[arrPrimary,thick] ({36+22*\base},\y)--({36+22*\val},\y);
+ \fill[Secondary] ({36+22*\base},\y) circle(1mm);
+}
+\foreach \x in {-1,0,1,2,3}{
+ \draw[RuleDark] (36+22*\x,-2)--++(0,-1.5);
+ \node[below] at (36+22*\x,-4) {$\x$};
+}
+\fill[Secondary] (13,37) circle(1mm);
+\node[right] at (15,37) {Count score};
+\draw[arrPrimary] (68,37)--(58,37);
+\node[right] at (70,37) {Subtract $\log Z$};
+\end{tikzpicture}
+\caption[One offset for all four scores]{Each arrow shifts the
+score to the implicit reward at the count optimum. At $\beta=1$,
+the shift has the same size in reward units as in nats. All
+pairwise differences survive.}
+\label{fig:dpo-inverse}
+\end{figure}

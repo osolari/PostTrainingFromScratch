@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\name/\a/\b/\col in {17/{Open with $H$}/.55217/.63478/Primary,68/{Repeat given $H$}/.03135/.03087/Secondary,119/{Generate $D$}/.01731/.01960/Primary}{
+ \node at (\x,29) {\name};
+ \node at (\x,20) {$\a$};
+ \draw[arrPrimary] (\x,16)--(\x,9);
+ \node[fill=\col!10,text=\col,minimum width=27mm,minimum height=8mm] at (\x,4) {$\b$};
+}
+\foreach \y in {20,4}{
+ \node at (42,\y) {$\times$};
+ \node at (94,\y) {$=$};
+}
+\end{tikzpicture}
+\caption[A falling factor in a rising product]{\MeasuredTag\quad
+Multiply across each row before rounding. The first row is the
+supervised reference and the second follows one full DPO step.}
+\label{fig:dpo-first}
+\end{figure}

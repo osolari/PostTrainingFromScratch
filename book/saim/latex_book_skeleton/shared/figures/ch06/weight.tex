@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\v in {0/0,17/0.5,34/1}{
+ \draw[Rule] (0,\y)--(108,\y);
+ \node[left] at (0,\y) {$\v$};
+}
+\foreach \x/\v in {0/-4,27/-2,54/0,81/2,108/4}{
+ \node[below] at (\x,0) {$\v$};
+}
+\draw[RuleDark,dashed] (54,0)--(54,34);
+\draw[Primary,very thick,domain=-4:4,samples=81] plot ({54+13.5*\x},{34/(1+exp(\x))});
+\fill[Secondary] (63.18,11.433) circle(1.1mm);
+\node[anchor=west,text=Secondary] at (65,13) {$0.3363$};
+\node at (54,-10) {Preference logit $u$};
+\node[anchor=east,text=Primary] at (108,28) {$\sigma(-u)$};
+\end{tikzpicture}
+\caption[The multiplier on the score difference]{The curve gives
+the weight divided by $\beta$. At the marked logit $0.68$, the
+survey's price of $0.1$ yields a weight of about $0.03363$.}
+\label{fig:dpo-weight}
+\end{figure}

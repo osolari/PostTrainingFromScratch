@@ -29,12 +29,12 @@ chapter,step,reader_task,status,program
 05,04,Plot the clipped objective for each advantage sign,draft,ch05/01_main-chapter-code/step_04_clip.py
 05,05,Implement minibatch updates with restart and stability checks,draft,ch05/01_main-chapter-code/step_05_train.py
 05,06,Measure independent quality and retention along the RLHF run,draft,ch05/01_main-chapter-code/step_06_pipeline.py
-06,01,Invert the regularized optimum to recover implicit rewards,planned,
-06,02,Derive DPO by canceling the normalization for a shared prompt,planned,
-06,03,Compute the sky margin and the logistic gradient weight,planned,
-06,04,Cache reference scores and test equality and pair reversal,planned,
-06,05,Trace absolute likelihoods beside a rising relative margin,planned,
-06,06,Compare DPO and PPO pipelines and diagnose targeted variants,planned,
+06,01,Invert the regularized optimum to recover implicit rewards,draft,ch06/01_main-chapter-code/step_01_inverse.py
+06,02,Derive DPO by canceling the normalization for a shared prompt,draft,ch06/01_main-chapter-code/step_02_edges.py
+06,03,Compute the sky margin and the logistic gradient weight,draft,ch06/01_main-chapter-code/step_03_margin.py
+06,04,Cache reference scores and test equality and pair reversal,draft,ch06/01_main-chapter-code/step_04_cache.py
+06,05,Trace absolute likelihoods beside a rising relative margin,draft,ch06/01_main-chapter-code/step_05_drift.py
+06,06,Compare DPO and PPO pipelines and diagnose targeted variants,draft,ch06/01_main-chapter-code/step_06_pipelines.py
 07,01,Derive sequence gradients from token scores,planned,
 07,02,Compare moving and greedy-response baselines,planned,
 07,03,Implement RLOO and check its leave-one-out expectation,planned,

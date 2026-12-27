@@ -1,0 +1,10 @@
+6 rows 28 decisions 2 ties excluded
+child MO 3 1 log odds 1.098612
+child MI 6 1 log odds 1.791759
+child OI 2 1 log odds 0.693147
+student MO 3 1 log odds 1.098612
+student MI 6 1 log odds 1.791759
+student OI 2 1 log odds 0.693147
+M        O        I        D        loss
+0.795895 0.146086 0.038020 0.020000 0.502121
+0.324855 0.059627 0.015518 0.600000 0.502121

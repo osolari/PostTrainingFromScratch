@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\name/\a/\b in {30/Tree/.51471/.970392,18/Flat/.723813/.987803,6/Tied/.142857/.837406}{
+ \node[left] at (0,\y) {\name};
+ \fill[Secondary] (0,\y+0.5) rectangle (101*\a,\y+4.5);
+ \fill[Primary] (0,\y-4.5) rectangle (101*\b,\y-.5);
+}
+\foreach \x/\v in {0/0,50.5/.5,101/1}{
+ \draw[RuleDark,dashed] (\x,0)--(\x,35);
+ \node[below] at (\x,0) {$\v$};
+}
+\fill[Secondary] (1,41) rectangle ++(6,3);
+\node[right] at (9,42.5) {Win over $D$};
+\fill[Primary] (51,41) rectangle ++(6,3);
+\node[right] at (59,42.5) {Generate $M$ given $H$};
+\end{tikzpicture}
+\caption[A win probability and a generation probability]{\MeasuredTag\quad
+Read both bars on the same scale. The upper bar compares
+reference-relative odds. The lower bar describes generation.}
+\label{fig:dpo-judge}
+\end{figure}

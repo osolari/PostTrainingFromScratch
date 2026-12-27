@@ -1,0 +1,305 @@
+\clearpage
+\section{What explains the difference from PPO?}
+\label{sec:dpo-compare}
+
+Load Chapter~\ref{ch:ppo}'s saved four-pass runs. Use the child,
+the same reference conditioned on four stopped replies, the same
+scoring conventions and the same price $\beta=1$. Compare both
+routes from the point where we receive the six preference rows.
+No vote in those rows came from a newly sampled policy.
+
+\begin{table}[!ht]
+\centering
+\caption[What the two pipelines consume]{Each column describes one
+run with 256 policy updates. Both reuse the original SFT checkpoint.
+The reward fit is shared across the PPO seeds.}
+\label{tab:dpo-budget}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Resource & Tree DPO & Count head plus PPO\\
+\midrule
+Decisive votes & 28 & 28\\
+Reward fitting & None & 6 Newton steps\\
+Fresh replies & 0 & $16\times32=512$\\
+Policy inputs per update & 6 counted pairs & 8 sampled replies\\
+Policy variables & 5 offsets & 5 logits\\
+Fitted critic entries & 0 & 2\\
+Step size & 1 & 0.25 with norm cap\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+DPO uses both tags on every step. PPO used both to fit the head,
+then sampled only for the child. Because the two sets of votes,
+features and references agree in role order, duplicating the child
+calculation with the student changes neither normalized fit here.
+Only the child has a trained PPO counterpart. We compare that tag.
+
+\input{shared/figures/ch06/budget}
+
+Equal update counts do not imply equal costs. PPO processes
+$512\times4=2{,}048$ sampled reply occurrences per run. DPO
+visits $256\times6=1{,}536$ counted rows, reusing four leaf
+scores per reader at each step. Expanding every vote into a
+separate pair would produce $7{,}168$ pair occurrences. None of
+these counts measures elapsed time or accelerator memory.
+
+\clearpage
+\subsection*{Recover the policies from the recorded measurements}
+
+The seed-zero checkpoint stores logits. For the other seeds,
+Chapter~\ref{ch:ppo}'s file \tok{study.csv} records exact
+expectations conditional on the learned policy. Can we recover
+the pair losses without drawing a single extra reply?
+
+Yes. Only $D$ takes seven predictions. The other three take six,
+including their stops. With $T$ the stopping time, the inverse is
+\[
+ p_D=\E_p T-6,\qquad p_M=\text{hit},\qquad p_I=\text{ice},
+ \qquad p_O=1-p_M-p_I-p_D .
+\]
+This would fail if we had merely recorded noisy sample means or
+if two unmeasured replies could add the extra word.
+
+\sourcepart{06_pipelines}{37}{49}{Read the final four-pass rows and recover each distribution separately.}{dpo-ppo}
+
+We compare the reconstructed seed-zero distribution with the
+saved logits and check count score, divergence and objective gap
+for all seeds to $10^{-10}$. The stored columns have twelve decimal
+places. For each $p$ we evaluate \eqref{eq:dpo-loss} on the child
+votes using its implicit reward, even for PPO.
+\sourcepart{06_pipelines}{31}{34}{Compute the pair loss, three leaf probabilities, divergence to the reference, count reward and gap.}{dpo-eval}
+
+Averaging the resulting losses answers how well a randomly chosen
+trained policy fits the records. Computing the loss of the average
+policy would answer a different question. In particular, a log
+ratio of means need not equal the mean log ratio. The count reward
+is linear in $p$ and does commute with averaging.
+
+\clearpage
+\subsection*{Two rankings of the same policies}
+
+\input{shared/figures/ch06/outcomes}
+\transcript[firstline=6,lastline=15]{06_pipelines}
+
+The first numeric column is the loss per decisive vote in nats.
+The last is the gap to the count optimum, in reward units. Rows
+marked PPO mean and SE summarize the sixteen independent training
+seeds. The KL column measures divergence to $q$. The last line resolves the small positive PPO gap that
+rounding obscures. DPO is deterministic here. Running it sixteen
+times on the same data would add no information.
+
+All percentages condition on the four replies that carry
+$4.96\%$ of the original SFT mass. Tree DPO produces the
+demonstration $79.25\%$ of the time. The PPO mean is $70.12\%$,
+a difference of $9.13$ percentage
+points. The standard error of this difference over PPO seeds is
+about $0.015$ percentage points. This calculation holds the prompt
+and votes fixed.
+
+On the regularized count objective, PPO is much closer to the
+optimum. The tied DPO fit nearly coincides with that optimum.
+Both give more probability to the echo than the tree fit does.
+If we report only exact hits or only the count objective we can
+tell opposing stories from these same runs.
+
+\clearpage
+\subsection*{Locate the entire gap}
+
+Let $u$ denote the exact count optimum, $t^*=u_D$ and
+$c^*=u(\cdot\mid Y\ne D)$. For any positive $p$ write $t=p_D$
+and $c_p=p(\cdot\mid Y\ne D)$. Proposition~\ref{prop:rl-gap}
+and the KL chain rule at $\beta=1$ give
+\begin{equation}\label{eq:dpo-split}
+ \begin{aligned}
+ J(u)-J(p)&=\DKL(p\Vert u)\\
+ &=\mathrm{kl}(t\Vert t^*)+(1-t)\DKL(c_p\Vert c^*).
+ \end{aligned}
+\end{equation}
+Indeed the term for each $i\ne D$ contains
+$\log[(1-t)/(1-t^*)]+\log[c_{p,i}/c_i^*]$. Sum and combine
+the first logarithm with the term for $D$ to obtain the Bernoulli
+divergence $\mathrm{kl}$.
+
+\input{shared/figures/ch06/gap}
+
+Every member of \eqref{eq:dpo-family} has $c_p=c^*$. Thus over
+that family the entire gap is a cost for choosing a different
+echo mass. At the tree endpoint
+\[
+ \mathrm{kl}(0.024180\Vert0.136210)\simeq0.07720.
+\]
+The conditional term is negligible at the displayed precision.
+Likewise the loss in exact hits on moving from tree DPO to the
+count optimum is $(t^*-t)c^*_M\simeq0.09098$.
+
+This is why the tied fit matters. By changing only the policy
+features we can reproduce the count head's extrapolation without
+collecting any online samples. The observed gap between the two
+pipelines cannot be attributed to on-policy sampling alone.
+
+\clearpage
+\subsection*{Ask the question the fitted rows left out}
+
+Chapter~\ref{ch:reward} reserved an echo comparison under the
+reworded request \tok{again}. All four constructed child votes
+favor $M$ over $D$. Keep them out of every fit. Our model uses a
+tag and has no way to distinguish this wording from \tok{ask}.
+The comparison tests a new pair on the familiar menu.
+
+There are two ways to ask whether the policy prefers $M$ to $D$.
+Conditioning a generation on opening with $H$ gives
+$p_M/(p_M+p_D)$. The implicit Bradley--Terry judge instead gives
+\[
+ s_{MD}=\sigma\left(\log\frac{p_M/p_D}{q_M/q_D}\right)
+       =\frac{p_M q_D}{p_M q_D+p_D q_M}.
+\]
+The first exceeds $1/2$ when $p_M>p_D$. The second exceeds $1/2$
+when $p_M/p_D>q_M/q_D$, a much higher bar here.
+
+\input{shared/figures/ch06/judge}
+\transcript[firstline=16]{06_pipelines}
+
+The last column is the negative log probability per held-out win
+by $M$. The head row reports the explicit comparison model used
+by PPO. It has no generation probability of its own. It predicts
+$1/7$ because the second \tok{Air} adds $\log6$ to $D$'s score.
+
+DPO on the tree still continues cleanly over $97\%$ of the time
+after \tok{Air}, yet its implicit judgment is nearly indifferent.
+The reference already continued cleanly with probability $0.96865$.
+The learned change was small. A paired judgment and a generation
+frequency answer different questions even on the same two texts.
+
+\clearpage
+\subsection*{Change the target or change the labels?}
+
+Return to the survey's longer texts. Step 6 also evaluates several
+alternatives on those fixed scores. The calculations below are
+illustrations. No additional models were trained.
+
+\subsubsection*{A finite target for a winning pair}
+
+Identity preference optimization (IPO) takes the identity map on
+preference probabilities in the $\Psi$PO framework~\citep[Sec.~5]{ipo}.
+In the paired regression form, dropping an overall positive factor
+at fixed $\tau$, its one-vote loss is
+\[
+ \ell_{\rm IPO}(m)=(m-1/(2\tau))^2 .
+\]
+At $\tau=0.1$ the target is five nats. At the survey margin $6.8$
+the derivative is $+3.6$. Descent heads back toward five.
+DPO's derivative at $\beta=0.1$ is still negative.
+\input{shared/figures/ch06/ipo}
+\transcript[firstline=1,lastline=3]{06_pipelines}
+
+\subsubsection*{One judgment per response}
+
+Kahneman--Tversky optimization (KTO) accepts an individual label
+$s=+1$ for desirable or $-1$ for undesirable~\citep[Sec.~4]{kto}.
+Write $a=\log(p_i/q_i)$ and express the detached reference level
+$b$ in nats. A contribution has the form
+$\lambda_s[1-\sigma(s\beta(a-b))]$. With an illustrative baseline
+of zero and the two labels assigned separately, the sigmoid values
+are $\sigma(0.26)$ and $\sigma(0.42)$. They appear above.
+
+The ideal baseline $b=\DKL(p\Vert q)$ for the prompt would be
+positive for distinct policies. A practical estimate can use
+mismatched examples in a batch.
+The class weights and the baseline matter. A preference between
+two good explanations does not establish that the loser is
+undesirable. Converting our votes this way would add labels.
+
+\clearpage
+\subsection*{What should a long reply pay for?}
+
+For the two current replies let $a_i=\log p_i/T_i$, where $T_i$
+is the number of scored targets. In the survey these lengths are
+60 and 80. The preferred text has higher total log probability
+but lower average log probability.
+
+\input{shared/figures/ch06/length}
+
+SimPO~\citep[Sec.~2.3, Eq.~6]{simpo} removes the reference and uses
+$\mathrm{sp}(-u)$ with $u=\beta(a_w-a_l)-\gamma$. Here
+\[
+ u=2\left(\frac{-42.7}{60}-\frac{-56.3}{80}\right)-0.5
+      =-0.515833\ldots
+\]
+so the loss is $0.983962$. Keep full precision until the last
+line. The sigmoid reaches $1/2$ at $a_w-a_l=\gamma/\beta$.
+For $\gamma>0$ reversing the texts does not give complementary
+sigmoid values. The margin imposes no hard constraint.
+Dividing by length removes
+a factor of $T_i$, but the distribution of the average can itself
+depend on length.
+
+Odds ratio preference optimization (ORPO)~\citep[Sec.~4]{orpo}
+uses $g_i=e^{a_i}$, the geometric mean of the target probabilities.
+For a token-mean supervised loss on one chosen reply the joint
+loss takes the form
+\[
+ -a_w+\lambda\,\mathrm{sp}\big(-[\operatorname{logit}(g_w)
+                           -\operatorname{logit}(g_l)]\big).
+\]
+The $g_i$ need not sum to one across replies. Here the second
+term before weighting is $0.700982$. Even if that term were flat,
+the supervised term would still reward higher likelihood on $w$.
+
+\transcript[firstline=4,lastline=5]{06_pipelines}
+
+The last two losses use the same current scores but different
+transformations. Their magnitudes cannot rank the methods. The
+quantities to compare are changes in the trained policies under
+a common evaluation.
+
+\clearpage
+\subsection*{Read the axes before comparing the algorithms}
+
+The original DPO study puts two experiments side by side in
+one figure~\citep[Fig.~2 and Secs.~6.1--6.2]{rafailov2023direct}.
+Reading the left panel as a second measurement of the right
+would lead to a claim neither experiment supports.
+
+\begin{table}[!ht]
+\centering
+\caption[Two experiments in the DPO study]{The panels use
+different models, evaluators and horizontal axes. The descriptions
+follow the original paper and its Appendix C.}
+\label{tab:dpo-paper}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+& Left panel & Right panel\\
+\midrule
+Task & IMDb continuation & Reddit summarization\\
+Base & GPT-2 large & GPT-J, 6B\\
+Horizontal & KL to SFT & Sampling temperature\\
+Vertical & Sentiment reward & Wins against reference\\
+Evaluator & Sentiment classifier & GPT-4\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+A review prefix calls for a positive continuation in the first
+experiment. In the second, a judge compares a generated summary
+with a human reference. At temperature zero the authors report
+about $61\%$ wins for DPO and $57\%$ for PPO against those
+references. Neither number is a direct contest between DPO and PPO.
+A separate human comparison in their Section~6.4 uses different
+decoding settings for the two systems.
+
+\begin{keyidea}
+Our own pair loss, exact hits and count objective ranked the same
+policies differently. Before explaining a gap by the optimizer,
+check which observation could distinguish the two policies.
+For the echo, every fitted pair was silent. One extra assumption
+in the model accounted for almost the whole difference.
+\end{keyidea}
+
+\subsubsection*{Keep the same sampler}
+
+DPO dispensed with a learned critic by returning to stored
+comparisons. What if we still want fresh replies? Return to the
+supervised reference and the count head. In Chapter~7 we will
+draw a group of replies to one prompt and ask whether the other
+members of the group can supply a baseline for each draw.

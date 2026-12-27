@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[fill=SecondaryPale,minimum height=10mm,minimum width=36mm] (q) at (20,23) {SFT $\pi_4$};
+\node[fill=SecondaryPale,minimum height=10mm,minimum width=36mm] (c) at (69,23) {Cached $\log q$};
+\node[fill=SAIMLavenderLight,minimum height=10mm,minimum width=36mm] (z) at (20,0) {Five offsets};
+\node[fill=SAIMLavenderLight,minimum height=10mm,minimum width=36mm] (p) at (69,0) {Current $\log p$};
+\node[draw=Primary,minimum height=10mm] (m) at (118,12) {Pair margin};
+\draw[arrSecondary] (q)--(c);
+\draw[arrSecondary,dashed] (c.east)--++(7,0)|-([yshift=2mm]m.west);
+\draw[arrPrimary] (z)--(p);
+\draw[arrPrimary] (p.east)--++(7,0)|-([yshift=-2mm]m.west);
+\node[above] at (69,29) {Compute once};
+\node[below] at (69,-6) {Recompute each step};
+\end{tikzpicture}
+\caption[The fixed and trainable log probabilities]{The dashed
+arrow supplies constants. Differentiate only through the lower
+row. Both routes must agree on the identities of the replies.}
+\label{fig:dpo-cache}
+\end{figure}

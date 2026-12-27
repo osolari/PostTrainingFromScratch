@@ -10,7 +10,8 @@ def sync(write=False):
     sources = [*BOOK.glob("ch*/01_main-chapter-code/step_*.py"),
                *BOOK.glob("reference/ch*/step_*.txt"),
                BOOK / "reference/ch02/sft_parent.json", BOOK / "reference/ch03/reward.json",
-               BOOK / "reference/ch04/control.json", BOOK / "reference/ch05/ppo.json"]
+               BOOK / "reference/ch04/control.json", BOOK / "reference/ch05/ppo.json",
+               BOOK / "reference/ch05/study.csv", BOOK / "reference/ch06/dpo.json"]
     expected = set()
     for source in sources:
         chapter = source.parents[1] if source.suffix == ".py" else source.parent
@@ -25,7 +26,7 @@ def sync(write=False):
         if not extra.is_file():
             continue
         raise SystemExit(f"Orphan listing: {extra}")
-    print(f"Verified {len(expected)} programs, transcripts and checkpoints.")
+    print(f"Verified {len(expected)} programs, transcripts, datasets and checkpoints.")
 
 
 if __name__ == "__main__":

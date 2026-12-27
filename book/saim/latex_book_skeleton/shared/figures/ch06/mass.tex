@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\t/\endM/\endO/\endI in {22/.02/95.507/113.038/117.6,9/.60/38.983/46.138/48}{
+ \node[anchor=east] at (-1,\y) {$t=\t$};
+ \foreach \a/\b/\col in {0/\endM/Primary,\endM/\endO/Secondary,\endO/\endI/Muted,\endI/120/Negative}{
+  \fill[\col] (\a,\y-4) rectangle (\b,\y+4);
+ }
+}
+\foreach \x/\lab/\col in {15/M/Primary,44/O/Secondary,73/I/Muted,102/D/Negative}{
+ \fill[\col] (\x,0) rectangle ++(4,-4);
+ \node[right] at (\x+5,-2) {$\lab$};
+}
+\end{tikzpicture}
+\caption[Changing the mass of an isolated reply]{\IllustrativeTag\quad
+Each bar sums to one. The first three segments shrink by a common
+factor. Their relative widths contain all the information in the
+fitted comparisons.}
+\label{fig:dpo-mass}
+\end{figure}

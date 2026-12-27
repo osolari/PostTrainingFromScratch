@@ -1,0 +1,149 @@
+\clearpage
+\section{How do we train from the stored pairs?}
+\label{sec:dpo-cache}
+
+Return to Chapter~\ref{ch:sft}'s four-step checkpoint. We need
+eight reference scores, four texts for each tag. Only three
+texts per reader occur in the pairs. We need the fourth to
+normalize our four-reply reference and initialize the tree.
+
+For a single reply write $a_s$ for its next-token label at slot
+$s$ and $b_s$ for its target mask. At a live slot use the original
+model's log probability. The complete score in nats is
+\[
+ L_i=\sum_{s:\,b_s=1}\log\pi_4(a_s\mid x,a_{<s}),\qquad
+ \log q_i=L_i-\log\sum_{j\in\{M,O,I,D\}}e^{L_j}.
+\]
+Here $\pi_4$ still uses only the previous word and the tag.
+The masked sum includes the stop. The prompt and padding supply
+no labels. A prompt shared by two replies would cancel under
+identical scoring, but relying on that cancellation can conceal a
+masking error.
+
+\input{shared/figures/ch06/mask}
+
+There are four prompt predictions followed by six or seven
+answer predictions in the shifted view. With four rows, the
+label and mask arrays have shape $4\times11$ per reader. We
+reduce across slots first, then normalize the resulting vector of
+four sums. Dividing each sum by its length changes the pair
+objective. It also spoils cancellation of a common prefix when
+the lengths differ.
+
+\begin{notebox}[A bug that survives the first loss check]
+Every fitted reply has six predictions. Suppose we accidentally
+take means on both sides. At $p=q$ the loss still reads $\log2$.
+After training, a correct margin $\log3$ on $M/O$ would now give
+$\sigma(\log(3)/6)\simeq0.54565$ instead of $0.75$ at $\beta=1$.
+To fit the same votes with means, the model would have to multiply
+the reference odds by $3^6=729$ instead of three.
+\end{notebox}
+
+\clearpage
+\subsection*{Cache the reference once}
+
+Use the serializer and shifted labels of Chapter~\ref{ch:sft}.
+This time the word probabilities come from the saved weights.
+Gather a target only after checking the mask.
+\sourcepart{04_cache}{25}{38}{One fixed tag, four stopped replies and a cache of both raw scores and conditioned probabilities.}{dpo-cache}
+\transcript[firstline=1,lastline=2]{04_cache}
+
+All entries of the second row differ from those of the first by
+the same amount, about $3.00452$ nats. Subtraction within a pair
+removes it. To reconstruct the opening probability, however, we
+need the conditioned probabilities themselves. At initialization
+$p(H)=q_M+q_D$.
+
+\input{shared/figures/ch06/cache}
+
+We rebuild the in-memory cache on each invocation, outside the
+training loop. A persistent cache should identify the checkpoint,
+serializer, prompt with its reader, exact answer tokens, mask
+convention and support. A key containing just the words of the
+answer would give the two readers the same reference score.
+
+\begin{notebox}[How a forced stop can hide a bug]
+The last token in the conditioned tree has probability one.
+Removing that term from a log sum changes nothing. Compare the
+masked scores with the unrestricted Chapter 1 scorer as well.
+The original model pays a nonzero log cost at the stop.
+\end{notebox}
+
+\clearpage
+\subsection*{From two softmax rows to a pair gradient}
+
+For each reader use the order $(H,O,I)$ at the root and $(M,D)$
+at $H$. The matched opening $H$ is \tok{Air} for the child and
+\tok{Rayleigh} for the student. Initialize each row with log
+reference probabilities. Add one shared vector of five offsets
+$\delta$ in this role order, starting at zero. This shares the
+update across readers. It assumes we know the mapping from words
+to roles.
+
+\sourcepart{04_cache}{46}{49}{Reuse the Chapter 4 leaf probabilities and the four rows of the log probability Jacobian.}{dpo-tree}
+
+With $h=p(H)$ and $d=p(D\mid H)$ the four leaf probabilities
+are $(h(1-d),p_O,p_I,hd)$. The score matrix has shape $4\times5$.
+Every visited softmax contributes a one-hot vector minus its row
+probabilities. A skipped fork contributes two zeros.
+
+\input{shared/figures/ch06/jacobian}
+
+For $M$ versus $O$, subtracting score rows gives
+$(1,-1,0,d,-d)$. For $O$ versus $I$ the result is
+$(0,1,-1,0,0)$. These differences retain every nonzero gradient
+of the complete strings because all remaining actions are forced.
+
+At $p=q$, $d=0.031346$. For one $M$ win over $O$ the loss
+gradient is $-1/2$ times the first difference. Swapping which text
+won must reverse that gradient at zero margin. Swapping the display
+\emph{and moving the votes with the texts} must preserve the
+gradient at every policy.
+
+\clearpage
+\subsection*{One backward pass for all 28 votes}
+
+Compute the current probabilities once per reader. Subtract the
+cached $\log q$ to get four log ratios. Each row picks two of
+these numbers. Multiplying its scalar slope by the difference of
+two Jacobian rows implements \eqref{eq:dpo-direction} for the
+grouped counts.
+
+\sourcepart{04_cache}{52}{69}{Accumulate all row derivatives before dividing by the number of decisive votes.}{dpo-objective}
+\transcript[firstline=3,lastline=5]{04_cache}
+
+The first two tests reverse a single outcome. Now reconstruct the
+last line. At zero margin, $\beta=1$, the three summed slopes
+for one reader are
+\[
+ \tfrac12(1-3)=-1,\quad \tfrac12(1-6)=-5/2,\quad
+ \tfrac12(1-2)=-1/2 .
+\]
+For the first coordinate only the $M/O$ and $M/I$ rows contribute,
+so $g_H=(-1-5/2)/14=-1/4$. For the second,
+$g_O=(1-1/2)/14=1/28$. The third is $g_I=3/14$.
+The final two are $d g_H$ and $-d g_H$. The two readers give
+the same arithmetic here. Combining them doubles both the
+numerator and the denominator.
+
+\clearpage
+\subsection*{Take the step, then score again}
+
+With a unit step, add $(1/4,-1/28,-3/14)$ to the root logits.
+At the fork the change in log odds for $M$ over $D$ is $d/2$.
+In particular the conditional repeat rate goes down. To see what
+happens to the whole reply, recompute both normalizers.
+
+\input{shared/figures/ch06/first}
+
+\sourcepart{04_cache}{72}{81}{Each entry records the policy after the indicated number of updates. Step zero precedes any gradient step.}{dpo-fit}
+\transcript[firstline=6]{04_cache}
+
+The trainable copy loses mass on $O$ and $I$ in its first update. Probability flows toward $H$. Even with the
+smaller conditional repeat rate, $D$ rises from $0.017309$ to
+$0.019598$. That reply is absent from \emph{every} training pair.
+
+We take 256 full-batch steps, one for each optimizer step in the
+four-pass PPO comparison. The choice matches update counts.
+The work in an update differs. Repeating an identical full batch
+adds no new observations.

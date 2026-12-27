@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\title in {0/{Shift all logits},72/{Shift only the echo}}{
+ \node at (\x+26,26) {\title};
+ \draw[RuleDark] (\x-2,6)--++(57,0);
+ \foreach \k/\id in {0/M,1/O,2/I,3/D}{
+  \node at (\x+4+15*\k,1) {$\id$};
+  \ifnum\x=0 \fill[Primary] (\x+15*\k,6) rectangle ++(8,13);
+  \else
+   \ifnum\k=3 \fill[Secondary] (\x+15*\k,6) rectangle ++(8,13);
+   \else \draw[Secondary,thick] (\x+15*\k,6)--++(8,0);\fi
+  \fi
+ }
+}
+\end{tikzpicture}
+\caption[Two directions of zero curvature]{Bar heights are
+increments of zero or one in $z$. Both increments leave $Bz$
+unchanged. Only the right panel moves probability.}
+\label{fig:dpo-hessian}
+\end{figure}

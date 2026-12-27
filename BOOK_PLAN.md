@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–5 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–6 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -122,7 +122,7 @@ Survey §§6–7, 11 and 13, Appendices C–E. What can the same preference data
 5. **Failure modes.** Track both absolute likelihoods alongside the margin. Construct an example where the preferred answer becomes less likely while its relative margin improves. Examine separation, length and distribution shift.
 6. **Alternatives.** At margin 6.8, DPO still pushes upward while IPO with target 5 pushes downward. Use unpaired labels for KTO, unequal lengths for SimPO and joint supervision for ORPO. Reserve other variants for the reference appendix.
 
-**Experiment.** Compare DPO with the complete reward-model-plus-PPO pipeline using the same starting policy and preference pairs. Count scorer training and fresh generations. Interpret this as a comparison of pipelines.
+**Experiment.** The [direct trainer](book/saim/ch06/01_main-chapter-code/step_04_cache.py) starts at the same supervised reference with 28 decisive votes on six rows. All [three DPO fits](book/saim/reference/ch06/trace.csv) attain the same pair loss to rounding. The echo has no fitted comparisons. Its probability varies from 0.99% with four leaf logits to 13.62% with tied count features. The [five-logit tree](book/saim/reference/ch06/dpo.json) gives 79.25% exact hits against a four-pass PPO mean of 70.12%, while PPO comes closer to the regularized count optimum. See the [budget and checks](reports/C008/README.md) and [offline lab](book/saim/ch06/coverage.html).
 
 ### 7. Reinforcement Learning Without a Critic
 

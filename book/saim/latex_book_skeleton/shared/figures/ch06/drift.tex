@@ -1,0 +1,49 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=1mm,y=1mm]
+\node[font=\small\bfseries] at (24,36) {Log probability (nats)};
+\node[font=\small\bfseries] at (94,36) {Margin $m_{OI}$ (nats)};
+\foreach \k in {0,4,8,12,16}{
+ \foreach \offset in {0,70}{
+  \draw[Rule] (\offset+3*\k,0)--++(0,30);
+  \node[below] at (\offset+3*\k,0) {$\k$};
+ }
+}
+\begin{scope}[yshift=42mm,x=3mm,y=12mm]
+ \foreach \v in {-3.5,-3,-2.5,-2,-1.5,-1}{
+  \draw[Rule] (0,\v)--(16,\v);
+  \node[anchor=east] at (-.3,\v) {$\v$};
+ }
+ \draw[Primary,very thick] plot coordinates {
+  (0,-1.222398) (1,-1.368695) (2,-1.487251) (3,-1.579243) (4,-1.650367)
+  (5,-1.705731) (6,-1.749199) (7,-1.783601) (8,-1.811013) (9,-1.832979)
+  (10,-1.850660) (11,-1.864946) (12,-1.876523) (13,-1.885928) (14,-1.893583)
+  (15,-1.899823) (16,-1.904916)};
+ \draw[Secondary,dashed,very thick] plot coordinates {
+  (0,-1.875346) (1,-2.200215) (2,-2.441491) (3,-2.620513) (4,-2.755533)
+  (5,-2.859153) (6,-2.939857) (7,-3.003464) (8,-3.054067) (9,-3.094625)
+  (10,-3.127324) (11,-3.153810) (12,-3.175346) (13,-3.192910) (14,-3.207270)
+  (15,-3.219035) (16,-3.228689)};
+ \node[anchor=west,text=Primary] at (16.2,-1.905) {$O$};
+ \node[anchor=west,text=Secondary] at (16.2,-3.229) {$I$};
+\end{scope}
+\begin{scope}[xshift=70mm,x=3mm,y=37.5mm]
+ \foreach \v in {0,0.2,0.4,0.6,0.8}{
+  \draw[Rule] (0,\v)--(16,\v);
+  \node[anchor=east] at (-.3,\v) {$\v$};
+ }
+ \draw[Muted,dashed] (0,0.693147)--(16,0.693147);
+ \node[text=Muted,fill=white,inner sep=1pt] at (3,0.693147) {$\log 2$};
+ \draw[Primary,very thick] plot coordinates {
+  (0,0.000000) (1,0.178571) (2,0.301293) (3,0.388323) (4,0.452219)
+  (5,0.500474) (6,0.537710) (7,0.566915) (8,0.590106) (9,0.608699)
+  (10,0.623716) (11,0.635916) (12,0.645875) (13,0.654034) (14,0.660740)
+  (15,0.666264) (16,0.670825)};
+\end{scope}
+\node at (59,-9) {DPO updates};
+\end{tikzpicture}
+\caption[How a reply gains ground while losing probability]{\MeasuredTag\quad
+Both replies lose probability under tree DPO. The ice reply $I$ loses
+more on the log scale. The margin approaches the observed log odds.}
+\label{fig:dpo-drift}
+\end{figure}

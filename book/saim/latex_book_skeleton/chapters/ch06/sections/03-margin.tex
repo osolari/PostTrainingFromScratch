@@ -1,0 +1,128 @@
+\clearpage
+\section{How much does one vote move the logits?}
+\label{sec:dpo-margin}
+
+Start with the longer sky explanations from the survey. Keep one
+vote for the child-friendly explanation. Here $w$ denotes the
+winning text and $l$ the losing text. These log probabilities are
+illustrative. The four-reply experiment resumes below.
+
+\input{shared/figures/ch06/ledger}
+
+There are two differences of $6.8$ in this example. The reference
+already prefers the winning text by $-45.3-(-52.1)=6.8$ nats.
+The current gap is $-42.7-(-56.3)=13.6$ nats. Their difference
+is again $6.8$. The loss sees only the change in the gap.
+At the survey price $\beta=0.1$,
+\[
+ m_{wl}=2.6-(-4.2)=6.8,\quad u=\beta m_{wl}=0.68,\quad
+ \ell=\log(1+e^{-0.68})\simeq0.409867.
+\]
+
+\sourcepart{03_margin}{6}{9}{Supply four log probabilities. Return the margin, logit, loss and derivative in the margin.}{dpo-one}
+\transcript[firstline=1,lastline=3]{03_margin}
+
+The first line of numbers uses $p=q$. Any pair has loss $\log2$
+there, regardless of how differently the reference scores its
+members. The second line uses the four numbers in the diagram.
+The probability of a decisive win is about $0.664$. The derivative
+in the last column has a different magnitude from the probability
+of a loss. It includes a factor of $\beta$.
+
+\clearpage
+\subsection*{A gradient in the directions the policy can move}
+
+Let $S_i=\nabla_\theta\log p_i$. The reference is fixed. For one
+observed win by $i$, $\ell=\mathrm{sp}(-u)$ with $u=\beta m_{ij}$.
+Since $\mathrm{sp}'(v)=\sigma(v)$, the chain rule gives
+\begin{equation}\label{eq:dpo-direction}
+ -\nabla_\theta\ell=
+ \underbrace{\beta\sigma(-u)}_{\text{positive weight}}\,
+ \underbrace{(S_i-S_j)}_{\text{difference of scores}} .
+\end{equation}
+This is the direction for gradient \emph{descent} on the loss
+\citep[Sec.~4]{rafailov2023direct}. At a wrong prediction with
+$u\ll0$ the weight approaches $\beta$. At $u=0$ it is $\beta/2$.
+A correct sign alone says little about its size.
+
+\input{shared/figures/ch06/weight}
+
+Write $v=-\nabla_\theta\ell$ and take a small step $\eta v$.
+At the current parameter the directional derivatives are
+\begin{align*}
+ D_v m_{ij}&=\beta\sigma(-u)\norm{S_i-S_j}^2,\\
+ D_v\log p_i&=\beta\sigma(-u)(\norm{S_i}^2-S_i^\top S_j).
+\end{align*}
+The first derivative is nonnegative. The second is negative if
+$S_i^\top S_j>\norm{S_i}^2$. For example, in a one-parameter family
+$p_k(\theta)\propto q_k e^{\theta f_k}$ choose centered features
+with $f_i=1,f_j=2$ and set the remaining features so that $\E_q f=0$.
+At zero, $S_i=1,S_j=2$. Descent decreases both probabilities to
+first order and improves the margin. Later we will measure the
+same pattern with competing votes in the actual run.
+
+\clearpage
+\subsection*{One row can push back}
+
+Let $w,l$ again denote counts. For a row with $n=w+l>0$, the
+summed loss, its derivative and curvature in $m$ are
+\begin{align*}
+ F(m)&=w\,\mathrm{sp}(-\beta m)+l\,\mathrm{sp}(\beta m),\\
+ F'(m)&=\beta[n\sigma(\beta m)-w],\\
+ F''(m)&=\beta^2 n\sigma(\beta m)\sigma(-\beta m).
+\end{align*}
+The implementation evaluates the slope as a difference of two
+terms. For a unanimous left win this avoids subtracting two nearly
+equal numbers when the prediction is close to one.
+
+\sourcepart{03_margin}{12}{18}{Keep summed derivatives here. Divide once after aggregating the rows.}{dpo-counted}
+\transcript[firstline=4]{03_margin}
+
+\input{shared/figures/ch06/opposed}
+
+These numbers are per vote on the $M/O$ row, with $\beta=1$.
+At $m=0$ three left wins and a right win give
+$[3(-1/2)+1/2]/4=-1/4$. At $m=\log3$ their gradients cancel.
+At $m=2$ the model is too confident in the majority. Descent
+\emph{reduces} the margin. The less popular answer is exactly
+what makes this row informative about the magnitude of the gap.
+
+\clearpage
+\subsection*{Where does the curvature vanish?}
+
+Use one unconstrained offset per reply,
+$p_i=q_i e^{z_i}/\sum_k q_k e^{z_k}$. Then $m_{ij}=z_i-z_j$.
+For a fixed reader let $B$ have rows $e_i^\top-e_j^\top$ in
+the three observed orientations, with $e_i$ a coordinate vector.
+The vector of margins is $Bz$. In our leaf order,
+\[
+ B=\begin{pmatrix}
+ 1&-1&0&0\\ 1&0&-1&0\\ 0&1&-1&0
+ \end{pmatrix},\qquad
+ B(1,1,1,0)^\top=B(0,0,0,1)^\top=0 .
+\]
+Write $n=(4,7,3)$, $w=(3,6,2)$, $s=\sigma(\beta Bz)$ entrywise
+and $N=14$. Applying the preceding derivatives,
+\begin{align}
+ \nabla_z\mathcal L&=\frac{\beta}{N}B^\top(n\odot s-w),\nonumber\\
+ \nabla_z^2\mathcal L&=\frac{\beta^2}{N}
+ B^\top\operatorname{diag}\!\big(n_e s_e(1-s_e)\big)B .
+ \label{eq:dpo-laplace}
+\end{align}
+
+\input{shared/figures/ch06/hessian}
+
+For any vector $a$, the quadratic form is a sum of positive
+weights times $(a_i-a_j)^2$. Thus the kernel consists of vectors
+constant on each component, as in Proposition~\ref{prop:rm-graph}.
+Here the Hessian has rank two. Of the two null directions, a
+global shift changes no probability. A relative component shift
+changes $p_D$ while leaving the loss unchanged.
+
+There is a useful step-size check. Each row of $B$ has squared
+norm two and $s_e(1-s_e)\le1/4$. Hence
+$\norm{\nabla^2\mathcal L}_{\rm op}\le\beta^2/2$. Taylor's formula
+along $-g=-\nabla\mathcal L$ bounds the loss change by
+$-\eta(1-\eta\beta^2/4)\norm{g}^2$. At $\beta=1$ a unit step is
+safe in these coordinates. Our five tree logits have a different
+Jacobian. We will measure their finite steps directly.

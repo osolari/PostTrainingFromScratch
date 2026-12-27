@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\v/\name/\lab in {0/0.96346/M/{+0.963},32/-0.13516/O/{-0.135},64/-0.82830/I/{-0.828},96/0/D/{0}}{
+ \draw[RuleDark] (\x-14,0)--(\x+14,0);
+ \fill[Primary] (\x-7,0) rectangle (\x+7,17*\v);
+ \node at (\x,-21) {$\name$};
+ \node[text=Primary] at (\x,22) {$\lab$};
+}
+\draw[Secondary,thick] (87,0)--(105,0);
+\draw[RuleDark] (-12,-26)--++(0,-3)--++(88,0)--++(0,3);
+\node[below] at (32,-30) {Sum remains zero};
+\node[below] at (96,-30) {Unchanged};
+\end{tikzpicture}
+\caption[The unseen logit stays fixed]{Predicted offsets in
+the flat model at the fitted margins. The normalizer changes,
+so fixing the fourth offset does not fix its probability.}
+\label{fig:dpo-flat}
+\end{figure}

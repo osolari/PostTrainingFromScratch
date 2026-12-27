@@ -1,0 +1,42 @@
+\chapter{Direct preference optimization}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 6}}
+\label{ch:dpo}
+\chaptermark{Direct preference optimization}
+\renewcommand{\codechapter}{ch06}
+
+\chapterpromise[A missing comparison]{We have 28 votes and four
+possible replies. Can two models fit every observed fraction exactly
+while one repeats the first word thirty times as often as the other?}
+
+\input{shared/figures/ch06/triangle}
+
+In Chapter~\ref{ch:ppo} we spent 512 draws per run to learn from
+a reward model. The scorer paid twice for \tok{Air~Air}. Look
+at the records we used to fit it. Who voted for that reply?
+
+This time we will read the votes straight into the policy.
+We will keep the same four-step supervised checkpoint and the same
+five logits. We will also try an intervention. If we build the
+reward model's assumption about repeated words into the policy,
+how much of the difference between the two training runs survives?
+
+\begin{objectives}
+Derive direct preference optimization (DPO) from the regularized
+optimum. Determine which probabilities the data identify. Train on
+the six original rows, follow both replies in a pair and compare the
+result with the saved PPO runs.
+\end{objectives}
+
+Run the six steps from the repository root using Python 3.10 or
+later and its standard library.
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 6 --check
+\end{lstlisting}
+
+\input{chapters/ch06/sections/01-inverse}
+\input{chapters/ch06/sections/02-edges}
+\input{chapters/ch06/sections/03-margin}
+\input{chapters/ch06/sections/04-cache}
+\input{chapters/ch06/sections/05-drift}
+\input{chapters/ch06/sections/06-pipelines}
+\input{chapters/ch06/exercises}

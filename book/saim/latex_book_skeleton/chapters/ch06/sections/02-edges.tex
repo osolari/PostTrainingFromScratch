@@ -1,0 +1,139 @@
+\clearpage
+\section{Which comparisons determine a policy?}
+\label{sec:dpo-edges}
+
+A row names a prompt, a reader tag, two replies, counts $w,l$ of
+left and right wins, and the number of ties. For each fixed prompt,
+including its tag, orient each pair once as $i,j$. We condition on a
+decisive outcome, just as we did for the reward fit. Write
+$\sigma(v)=1/(1+e^{-v})$.
+
+Suppose a unit-scale Bradley--Terry judge chooses $i$ with
+probability $\sigma(R_i-R_j)$. Substituting \eqref{eq:dpo-inverse}
+eliminates the normalizer~\citep[Eqs.~4--7]{rafailov2023direct}.
+We now put a trainable $p$ in place of the unknown optimum,
+\begin{align}
+ m_{ij}(p)&=\log\frac{p_i}{q_i}-\log\frac{p_j}{q_j}
+           =\log\frac{p_i/p_j}{q_i/q_j},\label{eq:dpo-m}\\
+ s_{ij}(p)&=\sigma(\beta m_{ij}(p)).\label{eq:dpo-win}
+\end{align}
+
+\input{shared/figures/ch06/cancel}
+
+At initialization $p=q$. Each answer has probability $1/2$ of
+winning a decisive comparison. Yet the model
+\emph{generates} $M$ more often than $O$. The initial generation
+odds are $0.534866/0.294523\simeq1.816$. To predict three wins
+for every loss at $\beta=1$, it must triple those odds.
+
+\begin{notebox}[The condition behind the cancellation]
+Comparing answers to different prompts introduces
+$\beta\log Z(x)-\beta\log Z(x')$. Even the origin of the reward
+scale may differ. Keep the reader fixed within a pair. Exchanging
+the child and student tags changes which answer is appropriate.
+\end{notebox}
+
+\clearpage
+\subsection*{Which observations get the most weight?}
+
+Our votes are constructed. If we modeled them as conditionally
+independent Bernoulli trials given each pair, the negative log
+likelihood per decisive vote, up to constants, would be
+\begin{equation}\label{eq:dpo-loss}
+ \mathcal L(p)=\frac1N\sum_e
+ \left[w_e\,\mathrm{sp}(-\beta m_e)
+              +l_e\,\mathrm{sp}(\beta m_e)\right],
+ \quad \mathrm{sp}(a)=\log(1+e^a),
+\end{equation}
+where $e=(x,i,j)$, $m_e=m_{ij}(p)$ at that prompt and
+$N=\sum_e(w_e+l_e)$. A right win reverses the sign of the margin.
+A single ordered pair contributes
+$-\log\sigma(\beta m_{ij})$ when we list the winner first.
+
+\sourcepart{02_edges}{32}{40}{Evaluate one reader's loss. The arguments of the two softplus terms have opposite signs.}{dpo-risk}
+\transcript[firstline=1,lastline=7]{02_edges}
+
+Two of the 30 judgments are ties. Removing those two changes the
+estimand to a probability \emph{given a decisive vote}. We retain
+both directions of every contested pair. A majority label would
+turn a $3:1$ row and a $6:1$ row into the same categorical outcome.
+
+The six rows contribute in proportion to their decisive counts.
+For each tag, the three weights within the tag are $4/14$, $7/14$
+and $3/14$. Giving each row weight $1/3$ changes the path of
+gradient descent. Here the three targets can all be met at once,
+so any positive row weights give the same set of minimizers.
+A cycle with inconsistent odds need not have that property.
+
+\clearpage
+\subsection*{When does direct fitting recover the RL optimum?}
+
+For the moment fix one prompt. Draw an unordered pair $e$ with
+probability $\mu_e>0$ on each observed edge, then a decisive vote
+with true probability $a_e$ for the designated left reply. Assume
+the conditional probabilities are stable across draws. Let
+$\mathcal R$ be the expected one-vote loss.
+
+\begin{theorem}[Identification from comparisons]\label{thm:dpo}
+Suppose $a_{ij}=\sigma(R_i-R_j)$ for a common finite reward on
+the positive reference support, and take the same $\beta>0$
+in DPO and in the regularized objective. If the policy class
+contains the Gibbs policy $p^*$, a positive policy in the class
+minimizes population risk if and only if $p_i/p_i^*$ is constant
+within each connected component of the comparison graph.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:dpo-inverse}, $s_e(p^*)=a_e$. Subtract the risk
+at $p^*$ from the risk at $p$. Each difference is a Bernoulli
+divergence,
+\[
+ \mathcal R(p)-\mathcal R(p^*)=
+ \sum_e\mu_e\left[a_e\log\frac{a_e}{s_e(p)}
+ +(1-a_e)\log\frac{1-a_e}{1-s_e(p)}\right]\ge0.
+\]
+Equality requires every $s_e(p)=a_e$. The sigmoid is injective.
+Subtracting the two logit equations on each edge gives
+$\log(p_i/p_i^*)=\log(p_j/p_j^*)$. Follow a path to obtain the
+claim on each component. Conversely these equalities recover every
+edge probability and hence the minimum.
+\end{proof}
+
+\input{shared/figures/ch06/connect}
+
+A connected graph leaves just one multiplier, which normalization
+fixes to one. The result concerns global optima. It supplies no
+optimization guarantee. With multiple prompts and shared parameters
+we need simultaneous realizability to attain all the lower bounds.
+Empirical frequencies may also disagree with the population odds.
+
+\clearpage
+\subsection*{Solve the six rows by hand}
+
+For our empirical frequencies the same proof works because the
+three odds are consistent. Walking from $M$ to $O$ and then to
+$I$ multiplies $3$ by $2$, giving the observed $6$ on the direct
+edge. Fix $I$ as the origin and set $\beta=1$. Equations
+\eqref{eq:dpo-m}--\eqref{eq:dpo-win} require
+\[
+ \frac{p_M}{q_M}:\frac{p_O}{q_O}:\frac{p_I}{q_I}=6:2:1 .
+\]
+There is no fourth ratio. Let $t=p_D$ and
+$A=6q_M+2q_O+q_I$. All positive minimizers on one menu have the form
+\begin{equation}\label{eq:dpo-family}
+ p(t)=\big((1-t)c_M,(1-t)c_O,(1-t)c_I,t\big),\quad
+ c=\frac{(6q_M,2q_O,q_I)}{A},\quad 0<t<1 .
+\end{equation}
+
+\input{shared/figures/ch06/mass}
+\sourcepart{02_edges}{43}{47}{Select any interior echo probability and normalize the observed component.}{dpo-family}
+\transcript[firstline=8]{02_edges}
+
+There are the two models from our opening question. Changing $t$
+from $0.02$ to $0.60$ multiplies the frequency of the doubled word
+by thirty. The exact demonstration loses over 47 percentage points.
+Every observed win probability stays fixed.
+
+Open \tok{book/saim/ch06/coverage.html}. Change $t$ and then
+$\beta$. To preserve the three win odds at a different price,
+replace $6,2,1$ by $6^{1/\beta},2^{1/\beta},1$. The data still
+leave $t$ free.

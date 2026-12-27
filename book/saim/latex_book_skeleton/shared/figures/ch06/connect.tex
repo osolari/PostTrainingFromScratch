@@ -1,0 +1,23 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x in {0,73}{
+ \foreach \i/\id in {0/M,1/O,2/I,3/D}{
+  \node[circle,draw=Primary,fill=SAIMLavenderLight,inner sep=0pt,minimum size=9mm] (a\i) at (\x+17*\i,10) {$\id$};
+ }
+ \draw[Primary,thick] (a0)--(a1) (a1)--(a2);
+ \draw[Primary,thick] (a0) to[bend left=32] (a2);
+ \ifnum\x>0
+ \draw[Secondary,very thick] (a2)--(a3);
+ \node at (\x+25,0) {One component};
+ \else
+ \node at (\x+25,0) {Two components};
+ \fi
+}
+\end{tikzpicture}
+\caption[Connecting a fourth reply]{Edges indicate pairs of
+positive sampling probability. A single additional edge to $D$
+suffices for population identification under the theorem. Its
+outcome probabilities still have to be estimated.}
+\label{fig:dpo-connect}
+\end{figure}

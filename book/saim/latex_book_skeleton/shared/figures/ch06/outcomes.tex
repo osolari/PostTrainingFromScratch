@@ -1,0 +1,35 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[font=\small\bfseries] at (21,38) {Exact match $p_M$};
+\node[font=\small\bfseries] at (83,38) {Echo $p_D$};
+\foreach \v in {0.5,0.6,0.7,0.8}{
+ \draw[Rule] ({120*(\v-0.5)},-3)--++(0,38);
+ \node[below] at ({120*(\v-0.5)},-3) {$\v$};
+}
+\foreach \v in {0,0.05,0.10,0.15}{
+ \draw[Rule] ({62+280*\v},-3)--++(0,38);
+ \node[below] at ({62+280*\v},-3) {$\v$};
+}
+\foreach \row/\name/\col/\hit/\echo in {
+ 32/SFT/Muted/0.53487/0.01731,
+ 24/Tree/Primary/0.79250/0.02418,
+ 16/Flat/Secondary/0.80407/0.00993,
+ 8/Tied/Negative/0.70152/0.13621,
+ 0/PPO/Ink/0.70123/0.13616}{
+ \node[anchor=east] at (-1,\row) {\name};
+ \foreach \start in {0,62}{
+  \draw[Rule] (\start,\row)--++(42,0);
+ }
+ \fill[\col] ({120*(\hit-0.5)},\row) circle[radius=1.35mm];
+ \fill[\col] ({62+280*\echo},\row) circle[radius=1.35mm];
+ \node[anchor=west] at (43,\row) {$\hit$};
+ \node[anchor=west] at (105,\row) {$\echo$};
+}
+\end{tikzpicture}
+\caption[Match and echo probabilities across pipelines]{\MeasuredTag\quad
+SFT gives the starting probabilities. After 256 updates we compare
+three DPO fits with the mean of 16 four-pass PPO runs.
+The horizontal scales differ.}
+\label{fig:dpo-outcomes}
+\end{figure}

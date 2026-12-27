@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\v in {0/0,44/1,88/2,110/2.5}{
+ \node[below] at (\x,0) {$\v$};
+}
+\draw[Rule] (0,0)--(110,0);
+\draw[RuleDark,dashed] (48.34,0)--(48.34,33);
+\draw[Primary,very thick,domain=0:2.5,samples=60] plot ({44*\x},{21*(3/(1+exp(\x)))});
+\draw[Secondary,dashed,very thick,domain=0:2.5,samples=60] plot ({44*\x},{21/(1+exp(-\x))});
+\fill[Ink] (48.34,15.75) circle(1mm);
+\node[anchor=west,text=Primary] at (5,33) {Three left votes};
+\node[anchor=east,text=Secondary] at (110,25) {One right vote};
+\node[anchor=west] at (50,31) {$\log 3$};
+\node[left] at (0,0) {$0$};
+\node[left] at (0,21) {$1$};
+\node at (55,-10) {Margin $m$ in nats};
+\end{tikzpicture}
+\caption[Opposing votes balance at the fitted margin]{The
+two curves show the magnitudes $3\sigma(-m)$ and $\sigma(m)$.
+The solid line favors a larger margin. The dashed line favors a
+smaller one.}
+\label{fig:dpo-opposed}
+\end{figure}

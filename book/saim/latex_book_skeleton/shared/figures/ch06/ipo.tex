@@ -1,0 +1,25 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\draw[RuleDark] (0,0)--(108,0);
+\foreach \x/\v in {0/0,36/3,60/5,81.6/6.8,108/9}{
+ \draw[RuleDark] (\x,0)--++(0,-2);
+ \node[below] at (\x,-2) {$\v$};
+}
+\draw[RuleDark,dashed] (60,0)--(60,28);
+\draw[RuleDark,dashed] (81.6,0)--(81.6,28);
+\foreach \y/\name in {23/DPO,9/IPO}{
+ \node[left] at (0,\y) {\name};
+ \fill[Ink] (81.6,\y) circle(1mm);
+}
+\draw[arrPrimary,very thick] (81.6,23)--(108,23);
+\draw[arrSecondary,very thick] (81.6,9)--(60,9);
+\node at (31,23) {Larger margin};
+\node at (31,9) {Toward five};
+\node at (54,-13) {Log-ratio margin $m$};
+\end{tikzpicture}
+\caption[Opposite directions at the same margin]{\IllustrativeTag\quad
+One ordered vote. Arrows indicate the sign of descent in $m$.
+Their lengths do not encode gradient magnitudes.}
+\label{fig:dpo-ipo}
+\end{figure}
