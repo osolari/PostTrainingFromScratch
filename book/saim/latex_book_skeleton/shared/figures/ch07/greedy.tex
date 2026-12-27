@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\w/\i/\k in {0/65/H/Primary,65/54.6/O/Secondary,119.6/10.4/I/Muted}{
+ \fill[\k] (\x,16) rectangle ++(\w,10);
+ \node[white] at (\x+.5*\w,21) {$\i$};}
+\foreach \x/\w/\i/\k in {0/33.8/.26/Primary,33.8/31.2/.24/Negative,65/54.6/.42/Secondary,119.6/10.4/.08/Muted}{
+ \fill[\k] (\x,0) rectangle ++(\w,10);
+ \node[white] at (\x+.5*\w,5) {$\i$};}
+\node[below] at (17,0) {$M$ greedy};
+\node[below] at (49,0) {$D$};
+\node[below] at (92,0) {$O$ modal};
+\draw[->,Primary,thick] (17,16)--(17,10);
+\end{tikzpicture}
+\caption[Greedy decoding can miss the modal reply]{\IllustrativeTag\quad Segment areas are probabilities.
+The top row resolves the opening. The bottom row resolves the leaves.}
+\label{fig:group-greedy}
+\end{figure}

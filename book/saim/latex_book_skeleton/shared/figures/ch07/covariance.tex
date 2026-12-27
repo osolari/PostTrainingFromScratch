@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\a/\b/\txt in {0/i/j/Identical,46/j/i/Reversed,92/i/k/One shared}{
+\node at (\x+12,26) {\txt};
+\node[Primary] at (\x+12,16) {$s_iW_j$};
+\node[Secondary] at (\x+12,6) {$W_{\b}s_{\a}^{\top}$};
+}
+\node at (12,-4) {$\Var(F)C$};
+\node at (58,-4) {$gg^\top$};
+\node at (104,-4) {$0$};
+\foreach \x in {35,81}{\draw[Rule] (\x,-7)--(\x,30);}
+\end{tikzpicture}
+\caption[Which ordered pairs survive in the covariance?]{Each letter denotes an observation index. An index
+appearing only once has a zero-mean factor independent of the rest.}
+\label{fig:group-covariance}
+\end{figure}

@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \i/\r/\col in {0/M/Primary,1/M/Primary,2/M/Primary,3/I/Muted,4/M/Primary,5/M/Primary,6/M/Primary,7/I/Muted}{
+ \node[above,Muted] at (17*\i,6) {\the\numexpr\i+1\relax};
+ \fill[\col] (17*\i-7,-5) rectangle ++(14,10);
+ \node[white] at (17*\i,0) {$\r$};
+}
+\draw[Secondary,thick] (-7,-7)--(-7,-10)--(7,-10)--(7,-7);
+\draw[Secondary,thick] (10,-7)--(10,-10)--(126,-10)--(126,-7);
+\node[below,Secondary] at (0,-11) {Focal};
+\node[below,Secondary] at (68,-11) {Seven other rewards for its baseline};
+\end{tikzpicture}
+\caption[Eight replies from the PPO sampler]{\MeasuredTag\quad Child, seed zero, first group.
+A text may occur many times. Each occurrence is a draw.}
+\label{fig:group-first}
+\end{figure}

@@ -1,0 +1,42 @@
+\chapter[Reinforcement learning without a critic]{Reinforcement learning\\without a critic}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 7}}
+\label{ch:groups}
+\chaptermark{Reinforcement learning without a critic}
+\renewcommand{\codechapter}{ch07}
+
+\chapterpromise[The wrong sign most of the time]{The reward model
+pays twice as much for repeating \tok{Air}. In more than eight out of ten
+groups the update pushes the repeat logit \emph{down}. Can that
+update still be unbiased?}
+
+\input{shared/figures/ch07/first}
+
+Take the first eight draws from Chapter~\ref{ch:ppo}, before any
+shuffling. Six times we get \tok{Air spreads blue light around}
+and twice we get \tok{Ice melts in warm water}. We never see
+\tok{Air Air}. Chapter~\ref{ch:dpo} asked what missing comparisons
+leave undetermined. Today the missing reply has a known score.
+What can the sampler tell us about it?
+
+Keep the supervised policy and the reward model. Remove the two
+learned values from PPO. Let each answer supply information about
+the others. We will use the same eight replies twice and get two
+different answers to a simple question. How good was that first reply?
+
+\begin{objectives}
+Derive REINFORCE leave-one-out (RLOO) and group relative policy
+optimization (GRPO). Calculate the exact distribution of a gradient,
+trace a clipped update and compare four training methods on the
+same sky question.
+\end{objectives}
+
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 7 --check
+\end{lstlisting}
+\input{chapters/ch07/sections/01-sequences}
+\input{chapters/ch07/sections/02-anchors}
+\input{chapters/ch07/sections/03-rloo}
+\input{chapters/ch07/sections/04-grpo}
+\input{chapters/ch07/sections/05-radii}
+\input{chapters/ch07/sections/06-groups}
+\input{chapters/ch07/exercises}

@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\name/\col in {17/RLOO/Primary,0/GRPO/Secondary}{
+\node[left] at (-2,\y) {\name};
+\foreach \x in {0,1,2,3}{
+\fill[\col!11] (21*\x,\y-5) rectangle ++(20,10);
+\foreach \j in {0,...,7}{\fill[\col] (21*\x+2.5+2.1*\j,\y) circle (.72mm);}
+\ifnum\y=17\draw[Primary,thick] (21*\x+20.5,\y-6)--++(0,12);\fi}
+}
+\draw[Secondary,thick] (83.5,-6)--++(0,12);
+\node[right] at (87,17) {4 updates};
+\node[right] at (87,0) {16 updates};
+\end{tikzpicture}
+\caption[Two ways to spend 32 draws]{Each rectangle holds eight draws. A vertical mark
+ends a collection. One block uses the same 32 random numbers in
+both schedules.}
+\label{fig:group-budget}
+\end{figure}

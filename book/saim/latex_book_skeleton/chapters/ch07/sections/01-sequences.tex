@@ -1,0 +1,102 @@
+\clearpage
+\section{What is the score of a whole answer?}
+\label{sec:group-sequences}
+
+Fix the child tag and sky prompt $x$. Take Chapter~2's four-step
+SFT checkpoint, condition on four complete replies and call the
+result $q$. These strings carry only $0.04956256$ of the original
+probability. All our policy comparisons condition on this menu.
+In order $M,O,I,D$ we have the demonstration, the student's sky
+answer, the ice sentence and the doubled opening.
+
+\input{shared/figures/ch07/tree}
+
+Write $b$ for the behavior policy used to draw a group and $p=p_z$
+for the policy being updated. Each uses the two softmax rows of
+Chapter~4. The five logits are ordered $(H,O,I,M,D)$, with $H$
+the shared opening \tok{Air}. We train these five numbers. The 288
+supervised weights and both count coefficients stay fixed.
+Let $h=p(H)$ and $d=p(D\mid H)$. Then $p_M=h(1-d)$ and $p_D=hd$.
+
+The count head gives $R=(a,c,0,2a)$ with $a=\log 6$ and $c=\log 2$.
+The word \tok{Air} earns $a$ on \emph{each} occurrence. This single
+detail determines the sign of the reward gradient at the fork.
+The model was fitted to the same 28 constructed votes used for DPO.
+The pairs omit $D$.
+
+\begin{keyidea}
+A stopped answer can be one action in a contextual bandit when its
+scalar payoff can be evaluated from the complete record and the
+prompt law is fixed. This leaves the autoregressive factorization
+intact. If an environment responds between actions, its responses
+and their sampling law must also be accounted for.
+\end{keyidea}
+
+\clearpage
+\subsection*{Add scores along the path}
+
+A draw $Y_i$ includes its stop. Let $T_i$ count predictions through
+that stop. For a prefix $h_{it}=(x,Y_{i,<t})$ put
+$s_{it}=\nabla_z\log p(Y_{it}\mid h_{it})$. On our fixed support
+every allowed transition has positive probability. The product
+rule for probabilities gives
+\begin{equation}\label{eq:group-score}
+ s_i=\nabla_z\log p(Y_i)=\sum_{t=1}^{T_i}s_{it},
+ \qquad \E_p s_i=\sum_y\nabla_z p(y)=0.
+\end{equation}
+For a visited softmax row the local vector is one-hot minus the
+row probabilities. Unvisited coordinates have zero score. A forced
+token contributes $\log 1=0$ and has zero derivative.
+
+\input{shared/figures/ch07/paths}
+
+\transcript[firstline=1,lastline=6]{01_sequences}
+
+Here $s_H$ and $s_D$ name coordinates, respectively the opening
+and repeat logits. Even in a group with no $D$, every $M$ has
+$s_D=-d$. Increasing the repeat logit would make each of those
+observed continuations less likely. Each actual $D$ has
+$s_D=1-d$, about 31 times as large in magnitude at $q$.
+
+\sourcepart{01_sequences}{26}{32}{Check the identifiers against the original padded PPO records.}{groups-first}
+
+The comparison uses the first eight unshuffled draws, with
+replacement. An identifier suffices here because it fixes every
+token and mask. The simulation never imputes a terminal reward
+to an unfinished prefix.
+
+\clearpage
+\subsection*{Differentiate the regularized objective once}
+
+For $\beta>0$ and a fixed positive reference let
+\[
+ F_p(y)=R(y)-\beta\log\frac{p(y)}{q(y)},\qquad
+ J(p)=\E_p F_p(Y).
+\]
+The payoff depends on the very distribution we want to change.
+Differentiating both factors of the expectation yields
+\begin{equation}\label{eq:group-true}
+ \nabla_z J=\E_p[F_p(Y)s(Y)]-\beta\,\E_p s(Y)
+           =\E_p[F_p(Y)s(Y)].
+\end{equation}
+The last equality uses normalization. For the derivative at $p=b$,
+we may therefore compute $F_b$ once and hold it fixed when
+multiplying by a score. This argument concerns the tangent at the
+collection policy. Reusing those numbers at another policy changes
+the calculation.
+
+\sourcepart{01_sequences}{35}{44}{Compute one shaped return per leaf and average weighted score vectors.}{groups-return}
+
+At the reference $F_q=R$. Only visits to $H$ reach the fork, so
+\[
+ g_D=h\{d(1-d)2a+(1-d)(-d)a\}=hd(1-d)a>0 .
+\]
+At the Chapter~4 solution $u_y=q_y\exp(R_y/\beta)/Z$ every
+$F_u(y)$ equals $\beta\log Z$. Consequently $\nabla_z J(u)=0$.
+
+\transcript[firstline=7]{01_sequences}
+
+\input{shared/figures/ch07/equal}
+
+Throughout the sky experiment $\beta=1$. We will compare every
+policy to $u$ even when it is trained with a different objective.

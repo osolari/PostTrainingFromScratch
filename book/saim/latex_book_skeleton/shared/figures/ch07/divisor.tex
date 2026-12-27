@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\r/\m/\d in {30/{By length}/16/13.714,15/{Fixed six}/16/16,0/{Sum}/96/96}{
+\node[left] at (-2,\y) {\r};
+\fill[Primary] (0,\y+0.4) rectangle ++(\m,4);
+\fill[Negative] (0,\y-4.4) rectangle ++(\d,4);}
+\foreach \x/\lab in {0/0,16/{1/6},48/{1/2},96/1}{
+\draw[Rule] (\x,-6)--(\x,-9);\node[below] at (\x,-9) {$\lab$};}
+\node[Primary] at (54,32) {Six targets};
+\node[Negative] at (54,26) {Seven targets};
+\end{tikzpicture}
+\caption[Separating relative weight from step size]{Each bar gives the weight of one live position
+before the common minibatch factor. Changing the denominator
+from $T_i$ to six changes only the echo's weight at a fixed policy.}
+\label{fig:group-divisor}
+\end{figure}

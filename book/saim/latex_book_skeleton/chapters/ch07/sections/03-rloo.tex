@@ -1,0 +1,171 @@
+\clearpage
+\section{Can seven replies judge the eighth?}
+\label{sec:group-rloo}
+
+Select the first $M$ in Figure~\ref{fig:group-first}. Set it aside.
+Five of the remaining seven replies score $a$ and two score zero.
+Its excess is $a-5a/7=2a/7$. Now select an ice sentence. Six
+of the remaining replies score $a$. Its excess is $-6a/7$.
+
+\input{shared/figures/ch07/loo}
+
+For $G\ge2$, the RLOO estimator~\citep{koolbaseline,rloo} uses
+\begin{equation}\label{eq:group-loo}
+ B_{-i}=\frac{\sum_{j\ne i}F_j}{G-1},\qquad
+ A_i=F_i-B_{-i}=\frac{G}{G-1}(F_i-\bar F),\qquad
+ \widehat g_L=\frac1G\sum_i A_i s_i.
+\end{equation}
+The last expression for $A_i$ needs just one mean. Each text
+retains its multiplicity. Leaving out every copy of the selected
+text would make the baseline depend on that selection.
+
+\sourcepart{03_rloo}{9}{19}{Center the shaped returns and correct for including the focal draw.}{groups-loo}
+\transcript[firstline=1,lastline=2]{03_rloo}
+
+For example, only $M$ visits $H$ in this group. Since $\sum_i A_i=0$,
+the $-h$ terms in the opening coordinate cancel. The resulting
+estimate is $6(2a/7)/8=3a/14$. The repeat coordinate is
+$-d(3a/14)$, negative as advertised.
+
+\clearpage
+\subsection*{What does unbiasedness require?}
+
+\begin{theorem}[A fresh group]\label{thm:group-loo}
+Condition on the prompt and past. Suppose the $G$ replies are
+independent draws from the same positive policy $b$ on the finite
+menu, $R$ and $q$ are fixed and the scores are evaluated at $b$.
+Then $\E[\widehat g_L]=\nabla_z J\vert_{p=b}$. Ordinary centering without
+the factor $G/(G-1)$ gives $(1-1/G)\nabla_z J\vert_{p=b}$ in expectation.
+\end{theorem}
+\begin{proof}
+Hold the other $G-1$ replies fixed. Then $B_{-i}$ is a number
+and $Y_i$ still has law $b$. Hence
+\[
+ \E[B_{-i}s_i\mid Y_{-i},\mathcal H]
+ = B_{-i}\sum_y b(y)\nabla_z\log b(y)=0 .
+\]
+Take expectations, average over $i$ and apply
+\eqref{eq:group-true}. The second assertion follows from the
+pathwise equality in \eqref{eq:group-loo}.
+\end{proof}
+
+\input{shared/figures/ch07/independent}
+
+Zero mean advantage alone proves very little. Suppose we draw
+one text and copy it eight times. Each entry has marginal law
+$b$ and all advantages vanish. At $q$ the true opening gradient
+is $0.344225$. Sampling without replacement also changes the
+conditional law. Removing duplicates after drawing is another
+way to invalidate the proof.
+
+The theorem applies before stochastic gradient clipping. A cap
+maps a random vector through a nonlinear function. A fresh sample
+at the current policy also matters. After the first step on a
+stored group, even a recomputed baseline cannot by itself change
+the sampling law of that group.
+
+\clearpage
+\subsection*{How much variance does estimating the mean cost?}
+
+The eight terms in $\widehat g_L$ share observations. For example,
+with two draws we obtain
+$\widehat g_L=(F_1-F_2)(s_1-s_2)/2$. In general,
+\[
+ \widehat g_L=\frac{1}{G(G-1)}
+   \sum_{i<j}(F_i-F_j)(s_i-s_j).
+\]
+Expand the sum. Each diagonal product occurs $G-1$ times and
+each off-diagonal product occurs once with a minus sign.
+This is a sample covariance between a scalar and a vector.
+
+Put $W=F-\E F$, $g=\E[Ws]$ and $C=\E[ss^\top]$.
+Subtracting the population mean leaves all differences unchanged.
+Thus
+\[
+ \widehat g_L=
+ \underbrace{\frac1G\sum_i W_i s_i}_{U}
+ -
+ \underbrace{\frac{1}{G(G-1)}\sum_{i\ne j}s_i W_j}_{V}.
+\]
+Here $U$ is what an oracle mean would give us. Every product
+in $\E[UV^\top]$ contains a lone centered factor, so this
+cross moment vanishes. In $\E[VV^\top]$ only two patterns survive.
+
+\input{shared/figures/ch07/covariance}
+
+There are $G(G-1)$ ordered choices for each pattern. Since
+$\E V=0$, we get the exact matrix identity
+\begin{equation}\label{eq:group-cov}
+ \boxed{\Cov(\widehat g_L)=
+ \frac{\Cov(Ws)}G+
+ \frac{\Var(F) C+gg^\top}{G(G-1)}.}
+\end{equation}
+The second term is positive semidefinite. At $q$ and $G=8$
+its trace is $0.0606361-0.0510005=0.0096356$.
+RLOO saves variance relative to zero here. Exercise~\ref{ex:group-variance}
+gives a counterexample to any universal ordering. Ordinary
+centering has smaller covariance by the factor $(7/8)^2$ but
+also scales the target by $7/8$.
+
+\clearpage
+\subsection*{Enumerate the groups without enumerating their order}
+
+There are $4^8=65{,}536$ ordered groups. Permuting observations
+does not affect the first RLOO gradient. A histogram
+$n=(n_M,n_O,n_I,n_D)$ of nonnegative counts summing to $G$ suffices.
+Stars and bars gives $\binom{G+3}{3}$ such vectors. Each has mass
+\[
+ w(n)=\frac{G!}{\prod_j n_j!}\prod_j b_j^{n_j}.
+\]
+The multinomial coefficient is essential. A group of eight
+identical $M$ replies has a single ordering. The group we drew
+has $\binom82=28$. Counting each histogram once with equal
+probability would simulate a different experiment.
+
+\sourcepart{03_rloo}{22}{35}{Sum over multisets with their actual sampling probabilities.}{groups-hist}
+\transcript[firstline=3,lastline=7]{03_rloo}
+
+\input{shared/figures/ch07/missing}
+
+The mean stays fixed as the trace falls. Why does the wrong-sign
+probability first \emph{increase}? At $G=2$ many groups offer no
+contrast. Two identical replies, or a pair containing only $O$
+and $I$, cannot move the repeat logit. Larger groups initially
+make a comparison involving $M$ much more likely. They still
+rarely include $D$.
+
+\clearpage
+\subsection*{A small set of groups carries the mean}
+
+At $q$ a group misses $D$ with probability $(1-q_D)^8$.
+On that event the only possible nonzero repeat score is $-d$
+on each $M$. The repeat gradient is strictly negative precisely
+when the group contains $M$ and at least one of $O,I$. This
+part of its probability is
+\[
+ (1-q_D)^8-(q_O+q_I)^8-q_M^8=0.861319\ldots
+\]
+Enumeration finds no further negative cases for this group size.
+The code treats magnitudes below $10^{-13}$ as numerical zero
+in the sign test.
+
+\transcript[firstline=8]{03_rloo}
+Here \tok{D=1} means at least one occurrence. Multiply each
+conditional mean by its probability to see the balance.
+
+\input{shared/figures/ch07/rare}
+
+The positive contribution is more than four times the magnitude
+of the negative one. Their sum is $+0.030041$, exactly the
+coordinate we computed from the two branches. The median of the sampling distribution is negative even
+though its mean is positive.
+
+\begin{notebox}[Which probability moves?]
+For our first group the repeat logit falls and the clean logit
+rises by the same amount. The conditional repeat probability
+$d$ must fall. But $p_D=hd$ also depends on the opening.
+Take the capped ascent step of Section~\ref{sec:group-study}
+and apply both softmaxes. The opening probability rises from
+$0.55217$ to $0.58107$ while $d$ falls from $0.03135$ to $0.03118$.
+Their product therefore rises from $0.01731$ to $0.01812$.
+\end{notebox}

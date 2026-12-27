@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \j in {1,...,8}{
+\ifnum\j<7\def\col{Primary}\def\txt{M}\def\r{6}\def\w{1}
+\else\def\col{Muted}\def\txt{I}\def\w{0}
+\ifnum\j=7\def\r{5}\else\def\r{-6}\fi\fi
+\fill[\col] (13*\j,22) rectangle ++(12,8);
+\node[white] at (13*\j+6,26) {$\txt$};
+\node[draw=\col,minimum width=12mm] at (13*\j+6,3) {$\r$};
+\node at (13*\j+6,14) {$\w$};
+}
+\node[left] at (11,26) {Sky};
+\node[left] at (11,14) {Binary};
+\node[left] at (11,3) {Radius};
+\end{tikzpicture}
+\caption[From ice sentences to wrong radii]{\IllustrativeTag\quad Sort the first group and divide
+its rewards by $a$. The resulting binary vector has exactly the
+same standardized weights as the survey example.}
+\label{fig:group-bridge}
+\end{figure}

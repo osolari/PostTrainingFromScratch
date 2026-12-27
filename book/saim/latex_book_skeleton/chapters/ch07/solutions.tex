@@ -1,0 +1,167 @@
+\clearpage
+\markboth{Worked solutions for Chapter 7}{}
+\section*{Chapter 7 \quad Who supplies the baseline?}
+
+\phantomsection\label{sol:group-greedy}
+\begin{solutionbox}[to Exercise \ref{ex:group-greedy}]
+The sampled maximum depends on the very action whose score it
+multiplies. With one draw it equals the reward and every update
+vanishes. At fixed prompt and policy, deterministic greedy decoding
+with a fixed tie rule gives a constant $B$. Its contribution has
+mean $B\E_p s=0$, even if a draw happens to match the greedy reply.
+\hyperref[ex:group-greedy]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-company}
+\begin{solutionbox}[to Exercise \ref{ex:group-company}]
+The other rewards sum to $\log6+\log2+2\log6$. Subtracting
+their mean from $\log6$ gives $-(\log2)/3\simeq-0.23105$.
+With only the first draw fixed, the three others have mean
+reward $1.224526$ each. The expected advantage is therefore
+$\log6-1.224526\simeq+0.56723$.
+\hyperref[ex:group-company]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-variance}
+\begin{solutionbox}[to Exercise \ref{ex:group-variance}]
+For bit $Y$ the score is $Y-1/2$. Multiplying by $2Y-1$
+always gives $1/2$, so the average has mean $1/2$ and zero
+variance. RLOO gives zero for equal bits and one for different
+bits, each with probability $1/2$. Its mean is still $1/2$
+but its variance is $1/4$. The random baseline disrupts an
+already constant product.
+\hyperref[ex:group-variance]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-moving}
+\begin{solutionbox}[to Exercise \ref{ex:group-moving}]
+Since $R-m'=(1-a)(R-m)$, the conditional mean is
+$(1-a)g$ for $g=\E_p[Rs]$. The bias is $-ag$.
+Detachment changes differentiation but leaves the dependence
+on this draw intact. Use the stored $m$ for the gradient, then
+update the running mean for the next draw.
+\hyperref[ex:group-moving]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-copy}
+\begin{solutionbox}[to Exercise \ref{ex:group-copy}]
+Enumerate the 16 ordered pairs with weights
+$q_i[(1-c)q_j+c\mathbf 1_{\{i=j\}}]$. Copies give zero advantage,
+and independent pairs give mean gradient $g=\E_q[Rs]$, so the
+weighted sum must equal $(1-c)g$. Each marginal still equals $q$.
+The match rate rises from $\sum_i q_i^2$ to
+$c+(1-c)\sum_i q_i^2$.
+\hyperref[ex:group-copy]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{What survives group normalization?}
+
+\phantomsection\label{sol:group-tie}
+\begin{solutionbox}[to Exercise \ref{ex:group-tie}]
+Put $h=p(H)$. The opening contributes a $k_3$ derivative of
+$(1-q(H)/h)(1-h)>0$ in the root logit. The remaining decisions
+contribute zero. Ascent on the penalized mean therefore lowers
+this logit, with gradient $-\beta(1-q(H)/h)(1-h)/6$.
+Dropping the group loses that correction.
+\hyperref[ex:group-tie]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-radius}
+\begin{solutionbox}[to Exercise \ref{ex:group-radius}]
+A success leaves six other successes and a failure leaves seven.
+RLOO gives $1/7$ and $-1$. The group mean is $7/8$ and its
+standard deviation is $\sqrt7/8$, giving $1/\sqrt7$ and $-\sqrt7$.
+The positive sum falls from $6/\sqrt3=\sqrt{12}$ to $\sqrt7$
+despite an extra success. The lone failure absorbs the entire
+negative sum.
+\hyperref[ex:group-radius]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-frozen}
+\begin{solutionbox}[to Exercise \ref{ex:group-frozen}]
+Write $a=p(1)$. For a fixed action the derivative is
+$(1-u)(Y-a)$, with mean $a-q(1)=0.30$. Yet
+$\E_p k_3=\DKL(p\Vert q)$ since $\E_p u=1$. Its derivative
+is $a(1-a)\log4\simeq0.22181$. Differentiating the sampling
+weights adds $\E_p[k_3(Y-a)]$, accounting for the difference.
+\hyperref[ex:group-frozen]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-product}
+\begin{solutionbox}[to Exercise \ref{ex:group-product}]
+The product $1.21$ clips to $1.2$, giving zero slope.
+Both individual ratios are inside the interval. Five forced
+predictions each contribute one. Averaging gives
+$(5+2.2)/7=36/35$. The slope in the root ratio is $1/7$
+with the fork ratio held fixed.
+\hyperref[ex:group-product]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-length}
+\begin{solutionbox}[to Exercise \ref{ex:group-length}]
+Insert seven forced steps before the stop on $D$ in all
+policies. Strip them before scoring the text. They add zero
+log probability and zero derivative. GRPO halves the original
+$D$ gradient through $1/T_D$, while RLOO keeps it intact.
+Now append seven masked pads instead. Both gradients must stay
+unchanged or the mask or length calculation needs inspection.
+\hyperref[ex:group-length]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{What makes two runs comparable?}
+
+\phantomsection\label{sol:group-absent}
+\begin{solutionbox}[to Exercise \ref{ex:group-absent}]
+Any positive sampling policy can later draw $D$ and receive its
+score $2\log6$. Replaying the fixed pairs never supplies a
+comparison involving $D$. Both methods can move $p_D$ through
+shared logits. Increasing the probability of the common opening
+alone increases $p_D$ at a fixed fork.
+\hyperref[ex:group-absent]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-first}
+\begin{solutionbox}[to Exercise \ref{ex:group-first}]
+Independence gives $(1-p_D)^{32}$, about $0.572$, $0.457$
+and $0.00922$ respectively. During training the chance of the
+next echo depends on the history. Compute survival from the
+conditional chances of avoiding $D$ given no earlier echo,
+averaging over the histories still possible at each step.
+\hyperref[ex:group-first]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-replay}
+\begin{solutionbox}[to Exercise \ref{ex:group-replay}]
+Fix the other replies and hence their mean $B$. With $w=p/b$,
+$\E_b[w(F-B)s]=\E_p[Fs]$ since $\E_p s=0$.
+This is the desired gradient, as differentiating $F$ adds
+$-\beta\E_p s=0$. Using $b$ inside $F$ adds
+$\beta\E_p[\log(p/b)s]=\beta\nabla\DKL(p\Vert b)$.
+The argument requires independent draws and unclipped weights.
+\hyperref[ex:group-replay]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-sort}
+\begin{solutionbox}[to Exercise \ref{ex:group-sort}]
+The original differences are $0.25,-0.15$. Their mean is $0.05$
+and their sample standard deviation divided by $\sqrt2$ is
+$0.20$. Sorting gives $0.05,0.05$, preserving the mean but
+reporting zero standard error. Join on unique seed IDs, reject
+missing partners and test invariance to permuting input rows.
+\hyperref[ex:group-sort]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:group-budget}
+\begin{solutionbox}[to Exercise \ref{ex:group-budget}]
+Start at $q$. Pair the online runs by seed and draw index with
+common uniforms, scoring each policy's own draws. For differences
+in final $p_M$, report the paired mean and standard error
+(sample standard deviation divided by four).
+Subtract the fixed DPO result within each seed for that contrast.
+Track count reward and $p_D$ together. Log votes, scorer fits,
+draws, tokens, passes and steps. DPO uses no fresh replies.
+New prompts and judgments are needed to assess transfer.
+\hyperref[ex:group-budget]{Return to the exercise.}
+\end{solutionbox}

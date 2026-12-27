@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\s/\v in {14/{M,O}/1.099,0/{D,I}/3.584}{
+\node at (0,\y) {$(\s)$};
+\fill[Primary] (17,\y-2.7) rectangle ++(13*\v,5.4);
+\node[right] at (18+13*\v,\y) {$\v$};
+\draw[->,Secondary] (85,\y)--(97,\y);
+\node[Secondary] at (112,\y) {$(+1,-1)$};}
+\node at (47,25) {Reward gap};
+\node at (112,25) {Weights};
+\end{tikzpicture}
+\caption[Two gaps collapse to the same pair of signs]{For $G=2$ the magnitude of the gap survives
+in RLOO. Standardization preserves its sign whenever the gap is nonzero.}
+\label{fig:group-pairs}
+\end{figure}

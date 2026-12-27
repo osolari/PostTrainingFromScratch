@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\j/\s in {17/0/5a,3/3/6a}{
+\foreach \i/\r/\col in {0/a/Primary,1/a/Primary,2/a/Primary,3/0/Muted,4/a/Primary,5/a/Primary,6/a/Primary,7/0/Muted}{
+\ifnum\i=\j
+\draw[\col,thick] (12*\i,\y-4) rectangle ++(10,8);
+\node[\col] at (12*\i+5,\y) {$\r$};
+\else
+\fill[\col] (12*\i,\y-4) rectangle ++(10,8);
+\node[white] at (12*\i+5,\y) {$\r$};
+\fi}
+\draw[->] (97,\y)--(106,\y);
+\node[right] at (108,\y) {$\s/7$};}
+\end{tikzpicture}
+\caption[Leaving out a win and a loss]{Each outlined observation is excluded only from its own
+baseline. Each filled square contributes its reward.}
+\label{fig:group-loo}
+\end{figure}

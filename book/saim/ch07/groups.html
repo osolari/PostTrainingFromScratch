@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Can one reply erase six advantages? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#1a1428; --purple:#34147e; --teal:#006b62; --slate:#595464;
+  --line:#dcd6e8; --wash:#f3f0fb; --red:#a23752;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#faf9fc; color:var(--ink); font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:1100px; margin:auto; padding:20px 30px 44px }
+header { display:flex; align-items:center; justify-content:space-between; color:var(--purple); font-size:14px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+header b { letter-spacing:.1em; margin-right:12px }
+h1,h2,p,dl,dd { margin:0 }
+h1 { font-size:36px; font-size:clamp(29px,3.5vw,40px); line-height:1.15; letter-spacing:-.035em; margin:20px 0 9px }
+h2 { font-size:20px; letter-spacing:-.015em; line-height:1.3; margin-bottom:6px }
+#intro { max-width:910px; margin-bottom:18px }
+.lab { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.controls { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; padding:14px 20px; background:var(--wash) }
+select,button { display:block; cursor:pointer; font:inherit; font-size:14px; font-weight:600; min-height:38px;
+  min-width:0; border:1px solid #bcb3d1; background:white; color:var(--purple); border-radius:7px; padding:4px 8px }
+select { width:68px; font-size:16px }
+button { width:100% }
+button:hover,select:hover { border-color:var(--purple) }
+button[aria-pressed="true"] { color:white; background:var(--purple); border-color:var(--purple) }
+:focus-visible { outline:3px solid #006b94; outline-offset:2px }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 20px; padding:12px 0; border-bottom:1px solid var(--line) }
+dt,.note,thead th { color:var(--slate); font-size:14px }
+dd { color:var(--purple); font-size:24px; font-weight:600; letter-spacing:-.025em }
+.group,.key { padding:15px 20px }
+#provenance { margin-bottom:9px }
+table { border-collapse:collapse; width:100%; text-align:right; font-size:15px }
+th,td { font-weight:400; padding:4px 8px }
+thead th { border-bottom:1px solid var(--line); padding-bottom:7px }
+tbody tr+tr { border-top:1px solid #efecf5 }
+tbody tr:focus-within { background:var(--wash) }
+th:first-child { text-align:left; padding-left:0 }
+tr>*:last-child { padding-right:0 }
+.draw { display:flex; align-items:center; gap:8px }
+.draw span { color:var(--slate); font-size:13px; width:14px }
+.inputs { width:110px }
+.measure { width:13% }
+.adv { width:31% }
+.value { display:grid; grid-template-columns:minmax(0,1fr) 68px; align-items:center; gap:8px; color:var(--purple) }
+.gain { color:var(--teal) }
+.loss { color:var(--red) }
+.track { display:block; position:relative; width:100%; height:11px; background:#efedf4; border-radius:2px }
+.track::after { content:""; display:block; position:absolute; background:var(--ink); left:50%; width:1px; height:17px; top:-3px }
+.track i { display:block; position:absolute; height:100%; background:currentColor; top:0; border-radius:2px }
+.value b { font-weight:600 }
+#scale { margin-top:10px }
+#finding { padding:14px 20px; border-top:1px solid var(--line); background:var(--wash) }
+.key table { margin:8px 0 }
+.key td:first-of-type { text-align:left }
+.key th[scope=row] { color:var(--purple); font-weight:600 }
+details { margin:17px 2px 0 }
+summary { cursor:pointer; font-weight:600; color:var(--purple) }
+details p { margin-top:10px; max-width:920px }
+.math { color:var(--purple); overflow-wrap:anywhere }
+@media(max-width:900px) {
+  main { padding:14px 16px 30px }
+  .value { grid-template-columns:minmax(0,1fr) 60px; gap:4px }
+  .inputs { width:100px }
+  .measure { width:12% }
+  .adv { width:29% }
+}
+@media(max-width:700px) {
+  header b { display:none }
+  .controls { grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px }
+  .controls button { grid-column:span 2; padding:4px }
+  .controls button:nth-child(n+4) { grid-column:span 3 }
+  .value { display:flex; flex-direction:column-reverse; gap:4px; text-align:center }
+  .track { height:7px }
+  .track::after { height:11px; top:-2px }
+  .adv { text-align:center; width:22% }
+  .measure { width:17% }
+  .inputs { width:22% }
+  .group,.controls,.key,#finding { padding:12px }
+  .metrics { margin:0 12px }
+  th,td { padding:6px 4px }
+  .key td { padding-left:6px }
+  dd { font-size:20px }
+}
+@media(max-width:500px) {
+  main { padding:12px 8px 26px }
+  header { font-size:12px }
+  .group,.controls,.key,#finding { padding:11px 9px }
+  .metrics { margin:0 9px; gap:4px }
+  dt,table,thead th,.note { font-size:13px }
+  dd { font-size:18px }
+  th,td { padding:6px 3px }
+  .draw { gap:3px }
+  .draw span { width:10px }
+  select { width:53px; padding:2px }
+  .inputs { width:70px }
+  .measure { width:16% }
+  .adv { width:22% }
+  .controls { gap:5px }
+  button { font-size:13px }
+}
+@media(max-width:360px) {
+  dt,table,thead th { font-size:12px }
+  .draw span { display:none }
+  .inputs { width:55px }
+  .measure { width:17% }
+  .adv { width:22% }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>SAIM</b> Post-Training from Scratch</span><span>Chapter 7</span></header>
+<h1>Can one reply erase six advantages?</h1>
+<p id="intro">Six replies give the sky explanation M. Two give the ice sentence I. Choose <b>One echo</b> to replace the last I with D, which repeats “Air” and scores twice as much as M. What happens to all six copies of M?</p>
+<noscript>Enable JavaScript to run this exercise offline.</noscript>
+<section class="lab" aria-label="Advantages for eight replies">
+  <div class="controls" role="group" aria-label="Choose a group">
+    <button type="button" id="first">First eight</button>
+    <button type="button" id="one">One echo</button>
+    <button type="button" id="two">Two echoes</button>
+    <button type="button" id="radii">Six correct radii</button>
+    <button type="button" id="tied">All equal</button>
+  </div>
+  <dl class="metrics">
+    <div><dt>Group mean</dt><dd id="mean"></dd></div>
+    <div><dt>Population SD</dt><dd id="sd"></dd></div>
+    <div><dt>At the mean</dt><dd id="zeros"></dd></div>
+  </dl>
+  <section class="group" aria-labelledby="question">
+    <h2 id="question"></h2>
+    <p class="note" id="provenance"></p>
+    <table aria-labelledby="question" aria-describedby="scale">
+      <thead><tr><th scope="col" class="inputs" id="field">Reply</th>
+        <th scope="col" class="measure">Score</th>
+        <th scope="col" class="measure">Other 7<br>mean</th>
+        <th scope="col" class="adv">RLOO</th>
+        <th scope="col" class="adv">GRPO</th></tr></thead>
+      <tbody id="draws"></tbody>
+    </table>
+    <p class="note" id="scale">The marks at the center show zero. RLOO spans −4 to +4 in reward units. GRPO spans −3 to +3 in group standard deviations.</p>
+  </section>
+  <p id="finding" role="status" aria-live="polite" aria-atomic="true"></p>
+  <section class="key" aria-labelledby="source">
+    <h2 id="source"></h2>
+    <div id="records"></div>
+    <p id="scope" class="note"></p>
+  </section>
+</section>
+<details>
+  <summary>Derive both columns</summary>
+  <p>Use the terminal scores <span class="math">r₁, …, r₈</span>. Write their mean as μ and compute the population standard deviation <span class="math">s = √[Σᵢ (rᵢ − μ)² / 8]</span>. Round only the displayed results.</p>
+  <p>RLOO withholds the current reply when computing its baseline. The other seven scores average <span class="math">bᵢ = (8μ − rᵢ) / 7</span>. Hence <span class="math">rᵢ − bᵢ = (8/7)(rᵢ − μ)</span>. With independent draws given the prompt, this baseline is independent of reply i.</p>
+  <p>GRPO uses <span class="math">(rᵢ − μ) / s</span> when s is positive. Thus every GRPO weight in this group equals its RLOO weight times <span class="math">7/(8s)</span>. That factor can change across groups. We use no stabilizer and assign zero weights explicitly when all scores agree.</p>
+  <p>For the sky prompt the sampling policy b equals the SFT reference q. Chapter 7’s RLOO trainer subtracts <span class="math">β log(b(y)/q(y))</span> from each terminal score before taking differences. Here that charge is zero. RLOO weights a whole reply. GRPO uses one relative weight on all tokens in the reply and adds its KL term separately.</p>
+  <p>The table shows the weights before token averaging, clipping and the separate penalty. Replies share parameters, so a zero weight alone cannot guarantee an unchanged reply probability. The radii are a hand calculation. No policy is trained in this exercise.</p>
+</details>
+</main>
+<script id="model">
+"use strict";
+// Chapter 2 conditioned on the child menu, and Chapter 3's fitted coefficients.
+const q = [0.5348662340443653,0.29452309805644433,0.15330198031268283,0.01730868758650756];
+const [m,o] = [1.7917594692280547,0.6931471805599451];
+const labels = ["M","O","I","D"];
+const replies = ["Air spreads blue light around","Rayleigh scattering favors shorter wavelengths",
+                 "Ice melts in warm water","Air Air spreads blue light around"];
+const score = {M:m,O:o,I:0,D:2*m};
+const presets = {first:"MMMIMMMI",one:"MMMIMMMD",two:"MMMDMMMD"};
+const radii = ["6","6","6","6","6","6","5","−6"];
+const sum = xs=>xs.reduce((a,b)=>a+b,0);
+function weights(group,circle) {
+  const r = group.map(key=>circle ? Number(key==="6") : score[key]);
+  const n = r.length;
+  // Sum by multiplicity so ties and the balanced M, I, D case are exact.
+  const mean = sum([...new Set(r)].map(x=>x*r.filter(v=>v===x).length))/n;
+  const sd = Math.sqrt(sum(r.map(x=>(x-mean)**2))/n);
+  const baseline = r.map(x=>(n*mean-x)/(n-1));
+  const loo = r.map(x=>(x-mean)*n/(n-1));
+  const grpo = r.map(x=>sd===0 ? 0 : (x-mean)/sd);
+  return {r,mean,sd,baseline,loo,grpo};
+}
+</script>
+<script>
+"use strict";
+const el = id=>document.getElementById(id);
+const pct = p=>(100*p).toFixed(2)+"%";
+const fmt = x=>x.toFixed(3);
+const signed = x=>(x>0 ? "+" : x<0 ? "−" : "")+fmt(Math.abs(x));
+let circle, group;
+function bar(x,limit) {
+  const width = 50*Math.abs(x)/limit;
+  const color = x>0 ? "gain" : x<0 ? "loss" : "";
+  return '<div class="value '+color+'"><span class="track" aria-hidden="true">'+
+    '<i style="left:'+(x<0 ? 50-width : 50)+'%;width:'+width+'%"></i></span><b>'+
+    signed(x)+'</b></div>';
+}
+function explain(s) {
+  if(s.sd===0) return "All eight rewards agree. Both relative terms vanish. If the policy differs from its reference, a separate KL penalty can still pull it toward the reference.";
+  if(circle) {
+    const k=sum(s.r);
+    if(k===6) return "Each correct radius gets +2/7 with RLOO and +1/√3 with GRPO. Each error gets −6/7 and −√3. Multiply the binary scores by log 6 and you get the scores of the first eight sky replies, up to order. GRPO divides out that factor.";
+    return k+" of 8 answers are correct. Each correct answer gets GRPO weight "+
+      signed(Math.sqrt((8-k)/k))+" and each error gets "+signed(-Math.sqrt(k/(8-k)))+".";
+  }
+  const i = group.indexOf("M");
+  if(i<0) return "Every row uses seven other scores for RLOO. GRPO compares every row with all eight scores and divides by the group spread.";
+  if(s.r[i]===s.mean) return "The ice sentence falls as far below M as the echo rises above it. They balance. Every M gets zero weight even though the group has positive spread.";
+  const high = s.loo[i]>0;
+  return "M still scores "+fmt(m)+". It sits "+(high?"above":"below")+
+    " the mean of the other seven ("+fmt(s.baseline[i])+"), so every M gets a "+
+    (high?"positive":"negative")+" weight in both columns.";
+}
+function key() {
+  if(circle) {
+    el("source").textContent="Which radii earn a point?";
+    el("records").innerHTML="";
+    el("scope").textContent="The area is 36π, so r² = 36 and r must be nonnegative. Only 6 earns a point. Both 5 and −6 earn zero. These are constructed final answers from the survey example in Appendix E.6, with 5 as an illustrative arithmetic error.";
+  } else {
+    el("source").textContent="What does the count model reward?";
+    el("records").innerHTML='<table aria-labelledby="source"><thead><tr><th scope="col">ID</th>'+
+      '<th scope="col" style="text-align:left">Reply to the child</th><th scope="col">SFT q</th>'+
+      '<th scope="col">Score</th></tr></thead><tbody>'+
+      labels.map((k,i)=>'<tr><th scope="row">'+k+'</th><td>'+replies[i]+'</td><td>'+
+        pct(q[i])+'</td><td>'+fmt(score[k])+'</td></tr>').join("")+'</tbody></table>';
+    el("scope").textContent="Chapter 2’s SFT checkpoint assigns 4.96% of its probability to these four stopped replies. The column q conditions on this menu. Chapter 3’s count head rewards each “Air” by log 6 and each “Rayleigh” by log 2. With eight independent draws from q, the chance of eight equal scores is Σ qᵢ⁸ = "+pct(sum(q.map(x=>x**8)))+".";
+  }
+}
+function render() {
+  const s=weights(group,circle);
+  for(const [id,seq] of Object.entries(presets)) {
+    el(id).setAttribute("aria-pressed",String(!circle && group.join("")===seq));
+  }
+  el("radii").setAttribute("aria-pressed",String(circle && group.join()===radii.join()));
+  el("tied").setAttribute("aria-pressed",String(s.sd===0));
+  el("mean").textContent=fmt(s.mean);
+  el("sd").textContent=fmt(s.sd);
+  el("zeros").textContent=s.loo.filter(x=>x===0).length+" of 8";
+  el("provenance").textContent=(circle ? "Constructed responses from the survey’s example." :
+    group.join("")===presets.first ? "Chapter 5’s first eight draws for the child, seed 0, before shuffling." :
+    "Edited group with Chapter 3’s count scores.")+" Change any entry in the first column.";
+  group.forEach((k,i)=>{
+    el("pick"+i).value=k;
+    el("r"+i).textContent=fmt(s.r[i]);
+    el("b"+i).textContent=fmt(s.baseline[i]);
+    el("l"+i).innerHTML=bar(s.loo[i],4);
+    el("g"+i).innerHTML=bar(s.grpo[i],3);
+  });
+  el("finding").textContent=explain(s);
+}
+function choose(id) {
+  if(id==="tied") {
+    group.fill(group[0]);
+  } else {
+    circle=id==="radii";
+    group=circle ? radii.slice() : [...presets[id]];
+  }
+  el("question").textContent=circle ? "A circle has area 36π. What is its radius?" : "Why is the sky blue?";
+  el("field").textContent=circle ? "Radius" : "Reply";
+  const options=(circle ? ["6","5","−6"] : labels).map(k=>"<option>"+k+"</option>").join("");
+  el("draws").innerHTML=group.map((_,i)=>
+    '<tr><th scope="row"><div class="draw"><span>'+(i+1)+'</span><select id="pick'+i+
+    '" aria-label="'+(circle?"Radius":"Reply")+' '+(i+1)+'">'+options+'</select></div></th>'+
+    '<td id="r'+i+'"></td><td id="b'+i+'"></td><td id="l'+i+'"></td><td id="g'+i+'"></td></tr>').join("");
+  group.forEach((_,i)=>el("pick"+i).addEventListener("input",()=>{
+    group[i]=el("pick"+i).value;
+    render();
+  }));
+  key();
+  render();
+}
+for(const id of [...Object.keys(presets),"radii","tied"]) {
+  el(id).addEventListener("click",()=>choose(id));
+}
+choose("first");
+</script>
+</body>
+</html>

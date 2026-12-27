@@ -1,0 +1,206 @@
+\clearpage
+\section{What changes when we standardize a group?}
+\label{sec:group-grpo}
+
+Keep the six $M$ replies. Replace one ice sentence with $D$.
+What has happened to the other six scores? Nothing. What has
+happened to their advantages? All six have fallen to zero.
+The new mean is $(6a+0+2a)/8=a$. Replacing both ice sentences
+would make all six advantages negative.
+
+\input{shared/figures/ch07/company}
+
+In the outcome-supervised GRPO construction
+\citep[Sec.~4.1.2]{shao2024deepseekmath} the group supplies one
+standardized weight per reply. We use the \emph{raw} terminal
+rewards and handle the reference separately. Our population
+standard deviation has divisor $G$. We set
+\begin{equation}\label{eq:group-std}
+ S^2=\frac1G\sum_j(R_j-\bar R)^2,\qquad
+ Z_i=\begin{cases}(R_i-\bar R)/S&S>0,\\0&S=0.\end{cases}
+\end{equation}
+In this section $Z_i$ is a weight, distinct from the Gibbs
+normalizer $Z$. We check for a constant group before division.
+
+\sourcepart{04_grpo}{13}{20}{Use a population standard deviation and return zeros on ties.}{groups-std}
+
+The three groups above have final pairs of indices $(2,2)$,
+$(2,3)$ and $(3,3)$ in the program. Open \tok{ch07/groups.html}
+and change just one of those replies. The entire group must
+be recomputed even when only one text changes.
+
+\clearpage
+\subsection*{A random denominator changes the direction}
+
+For a nonconstant group, $\sum_i Z_i=0$ and $\sum_i Z_i^2=G$.
+At $p=b=q$, $F_i=R_i$. Before any length reduction,
+\[
+ \widehat g_Z=\frac1G\sum_i Z_i s_i
+           =\frac{G-1}{G S}\widehat g_L .
+\]
+The two estimates point along the same ray \emph{in one group}.
+But $S$ and $\widehat g_L$ come from the same replies. Taking
+expectations cannot in general pull $1/S$ outside the average.
+
+\input{shared/figures/ch07/pairs}
+
+With two distinct rewards the weights are exactly $+1,-1$ in
+descending order. A tiny positive gap and a very large one
+receive equal weight. For larger $G$ the standardized weight is
+invariant under $R\mapsto \alpha R+c$ with $\alpha>0$. RLOO on
+raw rewards also removes $c$ and retains the factor $\alpha$.
+Adding a fixed stabilizer $\delta$ to $S$ breaks exact scale
+invariance. Using sample standard deviation instead multiplies
+all nonconstant weights by $\sqrt{(G-1)/G}$.
+
+For a fixed prompt with positive reward variance $\sigma_R^2$,
+the law of large numbers on our finite menu gives
+\[
+ \widehat g_Z
+ =\frac{\overline{R s}-\bar R\,\bar s}{S}
+ \ \longrightarrow\ \frac{\E_b[Rs]}{\sigma_R}
+ \quad\text{almost surely}.
+\]
+With several prompts the factors $1/\sigma_R(x)$ need not agree.
+Even infinitely large groups can therefore change the relative
+weight of prompts. A constant reward yields the zero branch at
+every size. No limit argument justifies dropping those groups
+and averaging only over the rest.
+
+\clearpage
+\subsection*{One weight, several ratios}
+
+Freeze $b$, the sampled tokens and $Z_i$. Write $p_{it}, b_{it}, q_{it}$
+for the probabilities each policy assigns to the observed token
+at its actual prefix. Define $\rho_{it}=p_{it}/b_{it}$ and
+$\ell_{it}=\log(q_{it}/p_{it})$. The two ratios have different
+denominators and serve different purposes.
+
+\input{shared/figures/ch07/ratios}
+
+For clipping radius $\epsilon=0.2$ write
+\[
+ C(\rho,v)=\min\{\rho v,\,
+       \operatorname{clip}(\rho,1-\epsilon,1+\epsilon)v\},
+ \qquad k(\ell)=e^\ell-\ell-1.
+\]
+Following the token calculation in DeepSeekMath
+\citep[Eqs.~3--4]{shao2024deepseekmath}, we maximize
+\begin{equation}\label{eq:group-grpo}
+ L(z)=\frac1G\sum_{i=1}^G\frac1{T_i}
+    \sum_{t=1}^{T_i}\left[
+      C(\rho_{it},Z_i)-\beta\,k(\ell_{it})\right].
+\end{equation}
+Every target through the stop counts. Padding and prompt tokens
+have zero weight. When we later mix groups into minibatches the
+outer average runs over the selected replies, keeping the
+original $Z_i$. We average equal-sized minibatches.
+
+For $Z_i>0$ the gain stops rising above $1+\epsilon$. For
+$Z_i<0$ it stops rising below $1-\epsilon$. The other side stays
+active. At equality our code chooses the derivative of the
+linear branch. The penalty remains active on both sides.
+A sequence ratio would multiply all token ratios. Clipping that
+product would couple the positions instead.
+
+\clearpage
+\subsection*{Which divergence did we differentiate?}
+
+Fix one prefix and temporarily sum over every allowed next action
+$j$. Use $p_j,q_j>0$ on the same support. Convexity gives
+$k(\ell)\ge0$. At this prefix,
+\[
+ \E_{j\sim p} k\!\left(\log\frac{q_j}{p_j}\right)
+ =\sum_j(q_j-p_j)+\sum_jp_j\log(p_j/q_j)
+ =\DKL(p\Vert q).
+\]
+During
+optimization we hold the sampled action fixed. Its derivative is
+$(1-q_j/p_j)s_j$. Averaging \emph{that derivative} over fresh
+actions gives
+\begin{equation}\label{eq:group-reverse}
+ \sum_j(p_j-q_j)s_j=-\sum_j q_j s_j
+                  =\nabla_z\DKL(q\Vert p).
+\end{equation}
+
+\input{shared/figures/ch07/kl}
+
+The missing product-rule term is $\E_p[k s]$. Adding it back
+differentiates the sampling law too. Equation~\eqref{eq:group-reverse}
+describes a single fixed prefix before any length weighting.
+In the actual objective, old draws have law $b$, prefix frequencies
+also come from $b$ and $1/T_i$ can depend on the sampled action.
+Neither simple KL gradient describes the whole update in general.
+
+\begin{notebox}[An alternative we can afford here]
+One could subtract the exact sequence divergence
+$\beta\sum_y p_y\log(p_y/q_y)$ outside the group average.
+Its derivative is $\beta\E_p[\log(p/q)s]$. This recovers the
+reference term of \eqref{eq:group-true} with a minus sign in
+the objective. It would still leave group standardization and
+the choice of length weights to account for.
+\end{notebox}
+
+\clearpage
+\subsection*{Trace a single minibatch}
+
+A complete group has a nominal $8\times7$ grid of token positions.
+Store the eight weights once. An answer of length six gets weight
+$1/48$ per live position. An echo gets $1/56$.
+A forced action contributes $Z_i$ to the inner sum because
+$\rho=1$ and $\ell=0$. Its derivative vanishes. Only the root
+and, sometimes, the fork need a softmax derivative.
+
+\sourcepart{04_grpo}{36}{54}{Accumulate the objective and its five derivatives without padding.}{groups-token}
+
+At an active decision $\nabla\rho=\rho s$ and $\nabla\ell=-s$.
+The coefficient of $s$ before averaging is
+\[
+ \rho\,\partial_\rho C(\rho,Z_i)+\beta(e^\ell-1).
+\]
+The function \tok{expm1} computes the exponential minus one near
+zero. The flat counter increments only for a nonzero weight on the
+clipped side. Forced actions never increment it.
+
+\transcript[firstline=9,lastline=10]{04_grpo}
+
+Both evaluations keep the original six $M$ and two $I$ draws
+at $b=q$. First set $p=q$. The mean weight and objective vanish,
+yet the opening gradient is $6/(8\cdot6\sqrt3)>0$. Next insert
+Chapter~4's optimum as a \emph{probe}. Now $p_H/b_H\simeq1.52$
+and $p_I/b_I\simeq0.22$. All eight opening gains are flat.
+The penalty still moves the opening logit.
+
+\clearpage
+\subsection*{Compare estimators before training}
+
+At $q$, evaluate all four rules on each of the same 165 histograms.
+PPO uses the exact initial values of Chapter~5 and $\lambda=0.95$.
+Use the actor gradient before any norm cap. The row \tok{std}
+reports $\widehat g_Z$, with no division by length. In the last
+row we include the token mean. At $p=b=q$ the sampled penalty has
+zero derivative.
+
+\transcript[firstline=4,lastline=8]{04_grpo}
+
+\input{shared/figures/ch07/slopes}
+
+PPO and RLOO agree in expectation here. The exact initial values
+make each future TD residual conditionally mean zero before its
+action, so it contributes zero in expectation to an earlier score.
+PPO has smaller covariance trace on this tree. A learned value
+with prediction error would need its own check.
+
+The ratio of mean repeat to mean opening derivatives falls from
+$0.0873$ to $0.0505$ under standardization, then to $0.0394$
+after length averaging. Rescaling the learning rate cannot align
+these vectors. Comparing the last column alone rewards any method
+that merely multiplies its gradient by a small number.
+
+\transcript[firstline=11]{04_grpo}
+
+Finally, draw \emph{fresh} groups at $p=b=u$. RLOO has constant
+shaped returns and vanishes group by group. The GRPO number is
+$\norm{\E[\nabla L]}$, computed by enumeration. It is strictly
+positive. Even this tiny example distinguishes the stationary
+points of the two update rules.

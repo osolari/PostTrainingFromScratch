@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[draw=Rule] (a) at (0,10) {$k(\ell)$};
+\foreach \y/\v/\r in {22/{\E_p k}/{\nabla\DKL(p\Vert q)},-2/{\nabla k}/{\nabla\DKL(q\Vert p)}}{
+\node[fill=SAIMLavenderLight,minimum width=21mm,minimum height=10mm] (t) at (51,\y) {$\v$};
+\node[draw=Primary,minimum width=33mm,minimum height=10mm] (r) at (109,\y) {$\r$};
+\draw[->,Primary] (a)--(t);\draw[->,Primary] (t)--(r);}
+\node at (20,22) {Average};\node at (20,-2) {Differentiate};
+\node at (77,28) {Differentiate};\node at (77,4) {Average};
+\end{tikzpicture}
+\caption[Two orders of sampling and differentiation]{The arrows start at a single prefix with no length
+weights. The lower branch differentiates at a fixed action before
+taking the expectation.}
+\label{fig:group-kl}
+\end{figure}

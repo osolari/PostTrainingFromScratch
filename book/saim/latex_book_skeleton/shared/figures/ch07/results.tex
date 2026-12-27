@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=207mm,y=1mm,font=\footnotesize]
+\foreach \x in {.5,.6,.7,.8,.9,1}{\draw[Rule] (\x,-4)--(\x,42);\node[below] at (\x,-4) {$\x$};}
+\foreach \y/\r/\x/\z in {37/SFT/.53487/.96865,28/PPO/.70123/.83740,19/RLOO/.73497/.88422,10/GRPO/.76113/.92457,1/DPO/.79250/.97039}{
+\node[left] at (.49,\y) {\r};
+\draw[Rule,very thick] (\x,\y)--(\z,\y);
+\fill[Primary] (\x,\y) circle (1.35mm);
+\draw[Secondary,thick] (\z,\y) circle (1.35mm);}
+\node[Primary] at (.60,49) {Filled\quad $p_M$};
+\node[Secondary] at (.87,49) {Open\quad $p(M\mid H)$};
+\end{tikzpicture}
+\caption[Clean openings and complete matches]{\MeasuredTag\quad Compare exact hit probability with
+the probability of a clean continuation given the opening.
+All three online points per metric are means across seeds.
+The tree DPO fit is deterministic.}
+\label{fig:group-results}
+\end{figure}

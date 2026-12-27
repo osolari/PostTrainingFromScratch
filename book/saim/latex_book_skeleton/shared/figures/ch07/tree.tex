@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[draw=Primary,rounded corners] (x) at (0,0) {Child};
+\node[draw=Secondary,rounded corners] (h) at (38,10) {$H$};
+\draw[->,Secondary] (x)--(h);
+\foreach \i/\y/\r/\name/\from/\col in {M/16/a/spreads/h/Primary,D/4/2a/Air/h/Negative,O/-9/c/Rayleigh/x/Secondary,I/-21/0/Ice/x/Muted}{
+\node[draw=\col,minimum width=11mm] (\i) at (77,\y) {$\i$};
+\draw[->,\col] (\from)--(\i) node[pos=.52,above,sloped] {\tok{\name}};
+\draw[->,Rule] (84,\y)--(106,\y);
+\node at (114,\y) {$\r$};
+}
+\end{tikzpicture}
+\caption[The two decisions and the count reward]{The left row chooses an opening. Only $H$ requires a
+second decision. The right column scores the complete response.}
+\label{fig:group-tree}
+\end{figure}

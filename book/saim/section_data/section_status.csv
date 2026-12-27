@@ -35,12 +35,12 @@ chapter,step,reader_task,status,program
 06,04,Cache reference scores and test equality and pair reversal,draft,ch06/01_main-chapter-code/step_04_cache.py
 06,05,Trace absolute likelihoods beside a rising relative margin,draft,ch06/01_main-chapter-code/step_05_drift.py
 06,06,Compare DPO and PPO pipelines and diagnose targeted variants,draft,ch06/01_main-chapter-code/step_06_pipelines.py
-07,01,Derive sequence gradients from token scores,planned,
-07,02,Compare moving and greedy-response baselines,planned,
-07,03,Implement RLOO and check its leave-one-out expectation,planned,
-07,04,Center group rewards and implement clipped GRPO updates,planned,
-07,05,Compute both estimators on eight radii and an all-equal group,planned,
-07,06,"Compare PPO, RLOO and GRPO with a fixed scorer",planned,
+07,01,Derive sequence gradients from token scores,draft,ch07/01_main-chapter-code/step_01_sequences.py
+07,02,Compare moving and greedy-response baselines,draft,ch07/01_main-chapter-code/step_02_anchors.py
+07,03,Implement RLOO and check its leave-one-out expectation,draft,ch07/01_main-chapter-code/step_03_rloo.py
+07,04,Center group rewards and implement clipped GRPO updates,draft,ch07/01_main-chapter-code/step_04_grpo.py
+07,05,Compute both estimators on eight radii and an all-equal group,draft,ch07/01_main-chapter-code/step_05_radii.py
+07,06,"Compare PPO, RLOO and GRPO with a fixed scorer",draft,ch07/01_main-chapter-code/step_06_groups.py
 08,01,Define exactly what a verifier can certify,planned,
 08,02,Distinguish minimizer and minimum and test malformed inputs,planned,
 08,03,Recompute sixteen scores and perturb the format bonus,planned,

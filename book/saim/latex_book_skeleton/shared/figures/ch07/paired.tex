@@ -1,0 +1,31 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=12mm,y=2.45mm,font=\footnotesize]
+\foreach \x in {-2,0,2,4,6}{\draw[Rule] (\x,0)--(\x,17);\node[below] at (\x,0) {$\x$};}
+\draw[Ink] (0,0)--(0,17);
+\draw[Secondary,dashed,thick] (2.6162,0)--(2.6162,17);
+\draw[Rule] (0,1)--(1.788921,1);\fill[Primary] (1.788921,1) circle (.84mm);
+\draw[Rule] (0,2)--(2.917738,2);\fill[Primary] (2.917738,2) circle (.84mm);
+\draw[Rule] (0,3)--(0.985043,3);\fill[Primary] (0.985043,3) circle (.84mm);
+\draw[Rule] (0,4)--(3.124126,4);\fill[Primary] (3.124126,4) circle (.84mm);
+\draw[Rule] (0,5)--(-0.261329,5);\fill[Primary] (-0.261329,5) circle (.84mm);
+\draw[Rule] (0,6)--(4.700633,6);\fill[Primary] (4.700633,6) circle (.84mm);
+\draw[Rule] (0,7)--(4.552574,7);\fill[Primary] (4.552574,7) circle (.84mm);
+\draw[Rule] (0,8)--(2.955891,8);\fill[Primary] (2.955891,8) circle (.84mm);
+\draw[Rule] (0,9)--(1.285185,9);\fill[Primary] (1.285185,9) circle (.84mm);
+\draw[Rule] (0,10)--(2.959932,10);\fill[Primary] (2.959932,10) circle (.84mm);
+\draw[Rule] (0,11)--(1.849737,11);\fill[Primary] (1.849737,11) circle (.84mm);
+\draw[Rule] (0,12)--(2.480088,12);\fill[Primary] (2.480088,12) circle (.84mm);
+\draw[Rule] (0,13)--(1.243476,13);\fill[Primary] (1.243476,13) circle (.84mm);
+\draw[Rule] (0,14)--(4.157364,14);\fill[Primary] (4.157364,14) circle (.84mm);
+\draw[Rule] (0,15)--(4.433928,15);\fill[Primary] (4.433928,15) circle (.84mm);
+\draw[Rule] (0,16)--(2.686161,16);\fill[Primary] (2.686161,16) circle (.84mm);
+\node[left] at (-2,1) {Seed 0};
+\node[left] at (-2,16) {Seed 15};
+\node[below] at (2,-2.5) {GRPO minus RLOO, percentage points};
+\end{tikzpicture}
+\caption[Subtract within seed before averaging]{\MeasuredTag\quad Every point compares GRPO with RLOO
+at 512 draws for one common seed. The vertical line at $2.62$ marks
+the mean in percentage points.}
+\label{fig:group-paired}
+\end{figure}

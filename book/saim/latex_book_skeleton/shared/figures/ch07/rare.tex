@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\fill[Primary] (0,31) rectangle (104.356,40);
+\fill[Secondary] (104.356,31) rectangle (120,40);
+\node[white] at (52,35.5) {No $D$ in 86.96\% of groups};
+\node[above,Secondary] at (108,41) {At least one $D$};
+\draw[Rule] (28,-5)--(28,28);
+\draw[->,Primary,very thick] (28,21)--(9.934,21);
+\node[right,Primary] at (30,21) {$-0.009033$ without $D$};
+\draw[->,Secondary,very thick] (28,11)--(106.148,11);
+\node[above,Secondary] at (87,11) {$+0.039074$ with $D$};
+\draw[->,very thick] (28,0)--(88.082,0);
+\node[right] at (89,0) {$+0.030041$};
+\node[left] at (26,0) {Mean};
+\end{tikzpicture}
+\caption[How an unbiased update can usually have the wrong sign]{Areas give group probabilities in the first
+row. Signed lengths below give contributions to the mean gradient
+on a common scale.}
+\label{fig:group-rare}
+\end{figure}

@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=12.5mm,y=52mm,font=\footnotesize]
+\foreach \y in {0,.25,.50}{\draw[Rule] (-.35,\y)--(8.35,\y);\node[left] at (-.35,\y) {$\y$};}
+\foreach \k in {0,...,8}{
+\node[below] at (\k,0) {$\k$};
+\fill[Primary] (\k-.21,0) rectangle (\k-.01,{\k*(8-\k)/56});
+\fill[Secondary] (\k+.01,0) rectangle (\k+.21,{sqrt(\k*(8-\k))/8});}
+\node[Primary] at (2,.65) {RLOO};
+\node[Secondary] at (6,.65) {Standardized};
+\node[below] at (4,-.13) {Correct replies $k$};
+\end{tikzpicture}
+\caption[Two gradient magnitudes for the same eight actions]{Conditional on the success count, RLOO and
+standardization give different transformations of $k(8-k)$.
+There is just one logit.}
+\label{fig:group-binary}
+\end{figure}

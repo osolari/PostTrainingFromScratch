@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03", "04", "05", "06"],
+  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -74,5 +74,16 @@
     "checkpoint": "book/saim/reference/ch06/dpo.json",
     "trace": "book/saim/reference/ch06/trace.csv",
     "comparison": "Chapter 5 study.csv, child, four epochs, round 16, seeds 0-15"
+  },
+  "groups": {
+    "reference": "Child SFT menu with the Chapter 3 count head",
+    "size": 8,
+    "seeds": 16,
+    "fresh_replies_per_online_run": 512,
+    "beta": 1,
+    "rloo": "64 fresh groups, shaped returns, whole response scores",
+    "grpo": "16 batches of 32, four passes, population SD, zero relative weight for ties, token ratios and sampled KL, per-reply token mean",
+    "controls": ["four-pass PPO replay", "tree DPO checkpoint", "fresh GRPO", "constant divisor six", "token sum"],
+    "study": "book/saim/reference/ch07/groups.csv"
   }
 }

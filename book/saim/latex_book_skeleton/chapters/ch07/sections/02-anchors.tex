@@ -1,0 +1,93 @@
+\clearpage
+\section{Where can we get a baseline?}
+\label{sec:group-anchor}
+
+Suppose the last batch earned one unit per reply. We could pay
+each new sample only the excess over one. What if we update that
+average with today's rewards before we subtract it?
+
+Let $\mathcal H$ contain the prompt, policy and past observations.
+Conditionally on $\mathcal H$, draw $G$ independent replies from
+$b$. Until we reuse a group, evaluate scores at $p=b$ and write
+$F_i=F_b(Y_i)$. For a scalar $B_i$ the required cancellation is
+\[
+ \E[B_i s_i\mid\mathcal H]=0 .
+\]
+A baseline fixed by $\mathcal H$ works. So does a random baseline
+conditionally independent of $Y_i$. Detaching a number during
+differentiation prevents an unwanted derivative. It cannot
+remove statistical dependence.
+
+\input{shared/figures/ch07/time}
+
+\sourcepart{02_anchors}{28}{31}{Spend the old average before storing its replacement.}{groups-moving}
+
+\transcript[firstline=6,lastline=6]{02_anchors}
+
+The first eight replies average $6a/8$. With weight $1/4$ on
+this observation the next baseline is $0.75+0.25(6a/8)$.
+If the new value had been used on the same draws, each $F_i$
+would enter its own baseline with weight $1/(4G)$. Expanding the
+expectation gives $(1-1/(4G))\nabla J$, even with a perfectly
+detached baseline. At $G=8$ the missing fraction is $1/32$.
+
+\clearpage
+\subsection*{Can the policy supply its own comparison?}
+
+ReMax~\citep[Sec.~4.2]{remax} compares a sampled answer with a
+greedy decode. Hold $b$ fixed and follow the highest probability
+token at every prefix, breaking ties by position. Call the result
+$y^{\rm gr}$. The number $F_b(y^{\rm gr})$ is then fixed before
+the sampled reply is seen. The mean of the subtracted vector
+vanishes even though the greedy text can change abruptly when
+the policy moves.
+
+\sourcepart{02_anchors}{8}{11}{Follow the opening first, then resolve any remaining fork.}{groups-greedy}
+
+At $q$ the largest opening probability is $0.55217$ and the
+greedy continuation is clean. We will subtract $a$.
+Would selecting the most probable \emph{sentence} produce the same
+baseline on every policy?
+
+\input{shared/figures/ch07/greedy}
+
+\transcript[firstline=7]{02_anchors}
+
+These are leaf indices in the order $M,O,I,D$. In the constructed
+policy the opening with probability $0.50$ beats the opening with
+probability $0.42$, but its two continuations split that mass.
+Using just the raw greedy score gives $a$ whereas using the modal answer's
+raw score would give $c$. Both raw scores are legal constants.
+
+With one prompt and a fixed policy, the greedy text can be shared
+across the group. It costs one extra decode, six predictions here,
+and one scoring pass. Reusing the answer after changing the policy
+would keep a valid past baseline, but would no longer give the
+current greedy reward.
+
+\clearpage
+\subsection*{Measure noise in the coordinates we update}
+
+Let $g=\E[Fs]$. For $G$ independent observations and a fixed
+baseline $B$, define $V_G(B)$ as the trace of the covariance of
+their average gradient. For any random vector $X$ this trace is
+$\E\norm{X-\E X}^2$. Conditional independence yields
+\begin{align*}
+ V_G(B)&=\frac{1}{G}\{\E[(F-B)^2\norm{s}^2]-\norm g^2\},\\
+ B_*&=\frac{\E[F\norm{s}^2]}{\E\norm{s}^2},\qquad
+ V_G(B)-V_G(B_*)=\frac{\E\norm{s}^2}{G}(B-B_*)^2 .
+\end{align*}
+Complete the square, assuming positive denominator. In our five
+logits a rare action can have a large score norm. Its residual gets
+more weight than it would in ordinary least squares on returns.
+
+\input{shared/figures/ch07/parabola}
+
+\sourcepart{02_anchors}{14}{18}{Weight the baseline by squared score norms.}{groups-optimal}
+\transcript[firstline=1,lastline=5]{02_anchors}
+
+All four estimates have the same expectation. On these particular
+coordinates the greedy baseline helps less than the exact return
+mean. A change of parameterization can change this ranking. The
+last two baselines require expectations that would be expensive in
+a large vocabulary. Can the other seven observations replace them?

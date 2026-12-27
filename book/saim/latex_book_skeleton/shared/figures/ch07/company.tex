@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\f/\s/\w/\col in {22/I/I/{+0.577}/Secondary,11/I/D/0/Muted,0/D/D/{-0.577}/Negative}{
+\foreach \j in {0,...,5}{
+\fill[\col] (11*\j,\y-4) rectangle ++(10,8);
+\node[white] at (11*\j+5,\y) {$M$};}
+\node[draw=Rule,minimum width=10mm] at (75,\y) {$\f$};
+\node[draw=Rule,minimum width=10mm] at (86,\y) {$\s$};
+\node[\col] at (113,\y) {$\w$};}
+\node at (113,32) {$Z$ for each $M$};
+\end{tikzpicture}
+\caption[One new reply changes six unchanged advantages]{\IllustrativeTag\quad Each row contains six $M$ replies.
+The last two rewards set the sign of all six standardized weights.}
+\label{fig:group-company}
+\end{figure}

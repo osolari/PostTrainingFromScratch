@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \j/\str in {0/Air,1/Air,2/spreads,3/blue,4/light,5/around,6/stop}{
+\fill[SAIMLavenderLight] (19*\j,8) rectangle ++(18,10);
+\node at (19*\j+9,13) {\tok{\str}};
+}
+\foreach \x/\w/\col in {9/1-h/Primary,28/1-d/Negative}{
+\draw[->,\col] (\x,7)--(\x,2);
+\node[\col] at (\x,-2) {$\w$};}
+\draw[Muted] (38,6)--(38,2)--(132,2)--(132,6);
+\node at (85,-2) {Zero score};
+\end{tikzpicture}
+\caption[How one draw updates two softmax rows]{Two active scores for $D$. The five remaining
+predictions count toward length. The fork coordinate receives the
+opposite sign for $M$.}
+\label{fig:group-paths}
+\end{figure}

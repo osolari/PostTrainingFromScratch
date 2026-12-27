@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\draw[Rule] (0,0)--(126,0);
+\foreach \v in {0,1,2,3}{\node[below] at (35*\v,0) {$\v$};}
+\draw[dashed,Secondary] (53.22,0)--(53.22,32);
+\foreach \i/\y/\x in {M/28/62.71,O/21/24.26,I/14/0,D/7/125.42}{
+ \node at (-8,\y) {$\i$};
+ \fill[Primary] (\x,\y) circle (1mm);
+ \draw[thick,->,Primary] (\x,\y)--(53.22,\y);
+}
+\node[above,Secondary] at (53.22,32) {$F_u=1.52053$};
+\node[below] at (62,-5) {Reward units};
+\end{tikzpicture}
+\caption[What the log ratio pays back]{At the count optimum the log-ratio charge absorbs
+every difference in reward. Arrows show the effect of subtracting
+that charge.}
+\label{fig:group-equal}
+\end{figure}

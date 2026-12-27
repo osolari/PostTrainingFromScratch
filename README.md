@@ -2,11 +2,11 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Follow an early decision](book/saim/ch04/control.html) · [Explore clipping](book/saim/ch05/clipping.html) · [Vary the missing comparison](book/saim/ch06/coverage.html) · [Read the chapter plan](BOOK_PLAN.md) · [Run the 36 programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
+[Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Follow an early decision](book/saim/ch04/control.html) · [Explore clipping](book/saim/ch05/clipping.html) · [Vary the missing comparison](book/saim/ch06/coverage.html) · [Change one reply in a group](book/saim/ch07/groups.html) · [Read the chapter plan](BOOK_PLAN.md) · [Run the 42 programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
 
 A model reads two explanations of the blue sky. One uses everyday language. The other introduces Rayleigh scattering. We show the model how to answer a child. How does this change the odds of each explanation for a physics student?
 
-The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex), [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex), [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex), [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex), [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex), [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) and [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [method map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) connects feedback sources, data, objectives and sampling. The [twelve-chapter plan](BOOK_PLAN.md) covers the remaining development.
+The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex), [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex), [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex), [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex), [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex), [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex), [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) and [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [method map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) connects feedback sources, data, objectives and sampling. The [twelve-chapter plan](BOOK_PLAN.md) covers the remaining development.
 
 ## Try the experiment
 
@@ -60,14 +60,18 @@ In the [DPO lab](book/saim/ch06/coverage.html), change the probability of the re
 
 Run `python3 book/saim/tools/run_chapter.py 6 --check` to train from the original six rows and the same four-step supervised checkpoint. The [three fits](book/saim/reference/ch06/trace.csv) agree on the observed votes but assign very different probabilities to the missing reply. Compare the [saved tree policy](book/saim/reference/ch06/dpo.json) with the [sixteen PPO runs](book/saim/reference/ch06/step_06_pipelines.txt). Building the scorer’s word-count assumption into DPO nearly reproduces the Chapter 4 optimum without drawing a fresh reply.
 
+## Can an unbiased gradient usually point the wrong way?
+
+In the [group lab](book/saim/ch07/groups.html), change one reply in the first eight draws from Chapter 5. Six unchanged answers lose their entire relative advantage. Run `python3 book/saim/tools/run_chapter.py 7 --check` to calculate the exact distribution over groups, implement RLOO and GRPO and compare them with PPO and tree DPO. The [study](book/saim/reference/ch07/groups.csv) records 512 fresh replies per online run, with all 16 training seeds. The [final measurements](book/saim/reference/ch07/step_06_groups.txt) distinguish exact hit rates from the regularized count objective.
+
 ## Reproduce the edition
 
 | Command | Result |
 | --- | --- |
-| `make chapter` | Run each of the 36 steps and compare its transcript. |
+| `make chapter` | Run each of the 42 steps and compare its transcript. |
 | `make sources` | Verify the three preserved archives. Expand the selected survey and the prior PTFS project separately. |
 | `make check` | Check transcripts, source files, import coverage, mathematical results, listing copies, exercise links and template identity. |
-| `make companion` | Build and test a standalone `Chapters-1-6-Tiny-Lab.zip` under `output/sources/`. |
+| `make companion` | Build and test a standalone `Chapters-1-7-Tiny-Lab.zip` under `output/sources/`. |
 | `make book` | Compile `output/pdf/Post-Training-from-Scratch.pdf`. |
 | `make overleaf` | Build `output/sources/Post-Training-from-Scratch-Overleaf.zip` and compile a fresh local extraction. |
 | `make map` | Compile the standalone one-page method map from its own editable source ZIP. |
@@ -76,13 +80,14 @@ Run `python3 book/saim/tools/run_chapter.py 6 --check` to train from the origina
 
 The PDF and Overleaf commands use TeX Live with pdfLaTeX, BibTeX and latexmk. Select pdfLaTeX and the root `main.tex` in Overleaf. An untracked `.local.mk` can set a local TeX path. Use `make PYTHON=python3.12 verify` to select another Python interpreter.
 
-For independent checks, run `node tests/test_sky.js`, `node tests/test_masks.js`, `node tests/test_selection.js`, `node tests/test_control.js`, `node tests/test_clipping.js` and `node tests/test_coverage.js` to compare all six offline exercises with Python. With PyTorch installed, run `python3 book/saim/ch01/check_with_torch.py`, `python3 book/saim/ch02/check_with_torch.py`, `python3 book/saim/ch03/check_with_torch.py`, `python3 book/saim/ch04/check_with_torch.py`, `python3 book/saim/ch05/check_with_torch.py` and `python3 book/saim/ch06/check_with_torch.py` to compare the updates with automatic differentiation.
+For independent checks, run `node tests/test_sky.js`, `node tests/test_masks.js`, `node tests/test_selection.js`, `node tests/test_control.js`, `node tests/test_clipping.js`, `node tests/test_coverage.js` and `node tests/test_groups.js` to compare all seven offline exercises with Python. With PyTorch installed, run `python3 book/saim/ch01/check_with_torch.py`, `python3 book/saim/ch02/check_with_torch.py`, `python3 book/saim/ch03/check_with_torch.py`, `python3 book/saim/ch04/check_with_torch.py`, `python3 book/saim/ch05/check_with_torch.py`, `python3 book/saim/ch06/check_with_torch.py` and `python3 book/saim/ch07/check_with_torch.py` to compare the updates with automatic differentiation.
 
 ## Editorial sources
 
 - The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
 - The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
 - The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
+- The [Chapter 7 review](reports/C009/README.md) covers leave-one-out covariance, token weighting, paired comparisons and the group study.
 - The [Chapter 6 review](reports/C008/README.md) covers comparison graph identification, the three DPO fits, the PPO comparison and the source corrections.
 - The [Chapter 5 review](reports/C007/README.md) records the PPO derivation, batch reuse comparison, clipped counterexample, scorer intervention and evaluation limits.
 - The [Chapter 4 review](reports/C006/README.md) records the policy gradient, critic error, KL optimum and checks against both saved models.

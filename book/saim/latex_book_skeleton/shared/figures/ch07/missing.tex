@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=6.9mm,y=32mm,font=\footnotesize]
+\foreach \y in {0,.25,.50,.75,1}{
+\draw[Rule] (0,\y)--(16,\y);\node[left] at (0,\y) {$\y$};}
+\foreach \x/\y/\z in {2/.965682/.479053,4/.932542/.810480,8/.869635/.861319,16/.756265/.756217}{
+\node[below] at (\x,0) {$\x$};
+\fill[Secondary] (\x,\y) circle (1.45mm);
+\fill[Primary] (\x,\z) circle (.85mm);}
+\draw[Secondary,dashed,thick] (2,.965682)--(4,.932542)--(8,.869635)--(16,.756265);
+\draw[Primary,thick] (2,.479053)--(4,.810480)--(8,.861319)--(16,.756217);
+\node[Secondary,above] at (7,1) {No $D$};
+\node[Primary] at (9,.62) {Negative repeat gradient};
+\node[below] at (8,-.19) {Group size $G$};
+\end{tikzpicture}
+\caption[Missing the repeat and opposing its gradient]{Exact probabilities at $q$. The gap between
+the curves at a given $G$ counts groups with no $D$ and no
+repeat-logit gradient for these four group sizes.}
+\label{fig:group-missing}
+\end{figure}

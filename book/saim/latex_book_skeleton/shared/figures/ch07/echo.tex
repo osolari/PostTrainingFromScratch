@@ -1,0 +1,35 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=7mm,y=248mm,font=\footnotesize]
+\foreach \y in {0,.05,.10,.15}{
+ \draw[Rule] (0,\y)--(16,\y);
+ \node[left] at (0,\y) {$\y$};}
+\foreach \x/\n in {0/0,4/128,8/256,12/384,16/512}{
+ \draw[Rule] (\x,0)--(\x,.15);
+ \node[below] at (\x,0) {$\n$};}
+\draw[Ink,thick,densely dashed] plot coordinates {
+  (0,0.0173087) (1,0.0230007) (2,0.0329581) (3,0.0394180) (4,0.0505369)
+  (5,0.0626108) (6,0.0751798) (7,0.0901868) (8,0.1068140) (9,0.1203180)
+  (10,0.1293787) (11,0.1346532) (12,0.1353727) (13,0.1360947) (14,0.1362576)
+  (15,0.1362317) (16,0.1361567)};
+\draw[Secondary,thick] plot coordinates {
+  (0,0.0173087) (1,0.0210183) (2,0.0255808) (3,0.0284868) (4,0.0334304)
+  (5,0.0375952) (6,0.0401213) (7,0.0445120) (8,0.0493788) (9,0.0534670)
+  (10,0.0606909) (11,0.0674267) (12,0.0737309) (13,0.0788693) (14,0.0833572)
+  (15,0.0892832) (16,0.0962575)};
+\draw[Primary,very thick] plot coordinates {
+  (0,0.0173087) (1,0.0202734) (2,0.0234331) (3,0.0255742) (4,0.0281895)
+  (5,0.0306992) (6,0.0316292) (7,0.0333289) (8,0.0357145) (9,0.0375787)
+  (10,0.0416870) (11,0.0451871) (12,0.0488648) (13,0.0510692) (14,0.0534066)
+  (15,0.0571548) (16,0.0620126)};
+\draw[Ink,thick,densely dashed] (0.5,0.172)--(1.65,0.172);
+\draw[Secondary,thick] (6.1,0.172)--(7.25,0.172);
+\draw[Primary,very thick] (11.7,0.172)--(12.85,0.172);
+\foreach \x/\r/\col in {1.8/PPO/Ink,7.4/RLOO/Secondary,13/GRPO/Primary}{
+ \node[right,\col] at (\x,0.172) {\r};}
+\node[below] at (8,-.021) {Fresh replies};
+\end{tikzpicture}
+\caption[Where the doubled opening gains probability]{\MeasuredTag\quad Mean $p_D$ at the same checkpoints.
+A rising curve earns more credit from the count head for repeats.}
+\label{fig:group-echo}
+\end{figure}

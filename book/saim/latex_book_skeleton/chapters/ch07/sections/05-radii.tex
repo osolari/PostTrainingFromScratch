@@ -1,0 +1,94 @@
+\clearpage
+\section{What do six correct radii teach us?}
+\label{sec:group-radii}
+
+Return to the survey's circle. Its area is $36\pi$. Solving
+$\pi r^2=36\pi$ with $r\ge0$ gives $6$. Suppose eight already
+extracted answers are $6,6,6,6,6,6,5,-6$. Score equality to six.
+These are supplied outcomes for a hand calculation. Our word
+model did not solve a geometry problem.
+
+\input{shared/figures/ch07/bridge}
+
+For $k$ successes among $G$ draws, let $f=k/G$. On a mixed group
+$S^2=f(1-f)$. A success has $k-1$ successful peers and a failure
+has $k$. Consequently
+\[
+\begin{array}{c|cc}
+ &\text{success}&\text{failure}\\ \hline
+ A_i\text{ on raw rewards}&(G-k)/(G-1)&-k/(G-1)\\[2pt]
+ Z_i&\sqrt{(G-k)/k}&-\sqrt{k/(G-k)}
+\end{array}
+\]
+Here $S=\sqrt3/4$. Keep the square root until the last step.
+The six successes receive $2/7$ under RLOO and $1/\sqrt3$ under
+GRPO. Each error gets $-6/7$ and $-\sqrt3$, respectively.
+
+\sourcepart{05_radii}{9}{13}{Apply the same estimators to a sorted binary group.}{groups-binary}
+\transcript[firstline=1,lastline=8]{05_radii}
+
+\clearpage
+\subsection*{When does the whole group fall silent?}
+
+If all eight answers score one, every leave-one-out mean is
+one. The standardized weights would be $0/0$ without our tie
+rule. All failures present the same issue. Let $v$ be the success
+probability for a particular prompt under a fixed policy. With
+independent draws the exact probability of a tied group is
+\[
+ \Pr(S=0\mid x)=v^G+(1-v)^G.
+\]
+For more than two reward levels, sum the $G$th powers of their
+probabilities. For the sky at $q$ each leaf has a distinct raw
+reward. At the count optimum every \emph{shaped} reward is equal.
+The choice of what to center matters.
+
+\input{shared/figures/ch07/ties}
+
+A zero relative weight leaves the second term of
+\eqref{eq:group-grpo} intact. To see it, set $b=p=u$ on the sky
+tree and deliberately give the program eight copies of $M$.
+The root derivative from that penalty is
+$\beta(q_H/u_H-1)(1-u_H)/6$.
+
+\transcript[firstline=15]{05_radii}
+
+At $p=q$ this test would miss an implementation that silently
+discarded tied groups. Replacing such groups until a mixed one
+appears would cost an expected $1/[1-v^G-(1-v)^G]$ independent
+attempts for $0<v<1$. If prompts are redrawn too, acceptance
+also changes which prompts contribute to training.
+
+\clearpage
+\subsection*{How strongly does success probability affect the signal?}
+
+Isolate standardization. Let the policy take one binary action
+$Y$ with $\Pr(Y=1)=v=\sigma(z)$ and reward $Y$. Its score is
+$Y-v$. Set the KL coefficient to zero. For a group with $k$
+successes, both sets of weights sum to zero, so the $-v$ pieces
+cancel. The remaining terms give
+\[
+ \widehat g_L=\frac{k(G-k)}{G(G-1)},\qquad
+ \widehat g_Z=\frac{\sqrt{k(G-k)}}G.
+\]
+These formulas include the zero endpoints. Averaging the first
+over $K\sim\mathrm{Binomial}(G,v)$ gives $v(1-v)$ since $K(G-K)$
+counts ordered success--failure pairs. Average the second without
+interchanging the square root and expectation.
+
+\sourcepart{05_radii}{16}{19}{Integrate the standardized update against its binomial law.}{groups-slope}
+\transcript[firstline=9,lastline=14]{05_radii}
+
+\input{shared/figures/ch07/binary}
+
+With $G$ fixed and $v$ small the $K=1$ event dominates, giving
+$\E\widehat g_Z=\sqrt{G-1}\,v+O(v^2)$. At fixed $v$ and growing
+$G$ the expectation approaches $\sqrt{v(1-v)}$ by bounded
+convergence. Six successes in one group cannot tell us which
+regime a prompt occupies.
+
+For a 200-token correct solution the same $1/\sqrt3$ would enter
+all 200 gains, each weighted by $1/(8\cdot200)$. A mean penalty
+of $1.5$ with price $0.04$ would cost $0.06$ per token in the
+same averaging convention. These illustrative numbers alone
+determine neither a gradient nor the next answer.

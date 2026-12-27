@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=965mm,y=1mm,font=\footnotesize]
+\foreach \x in {0,.02,.04,.06,.08,.10}{\draw[Rule] (\x,0)--(\x,36);\node[below] at (\x,0) {$\x$};}
+\foreach \y/\x/\name/\col in {31/.08727/PPO/Primary,23/.08727/RLOO/Primary,15/.05053/Standardized/Secondary,7/.03941/GRPO/Secondary}{
+\node[left] at (0,\y) {\name};
+\draw[thick,\col] (0,\y)--(\x,\y);
+\fill[\col] (\x,\y) circle (1.2mm);}
+\node[below] at (.05,-6) {Repeat derivative / opening derivative};
+\end{tikzpicture}
+\caption[Direction after removing the overall scale]{Divide each expected five-vector by its opening
+coordinate and inspect the repeat coordinate. The abscissa is a
+ratio of means on common groups at $q$.}
+\label{fig:group-slopes}
+\end{figure}

@@ -1,0 +1,265 @@
+\clearpage
+\section{What do 512 new replies buy us?}
+\label{sec:group-study}
+
+Load the common SFT parent, count head and Chapter~4 paths.
+The reference, prompt, menu, sampling temperature of one and
+terminal score are identical across online methods. The saved
+DPO policy was trained on the six rows from which the head was
+fitted. It never queried that head during training.
+
+\begin{table}[!ht]
+\centering
+\caption[Resources for one child policy]{Each online run spends
+512 fresh responses. Counts of trainable scalars refer to the
+policy update stage. The two reward weights are frozen.}
+\label{tab:group-cost}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+ & PPO & RLOO & GRPO & Tree DPO\\
+\midrule
+Policy logits or offsets & 5 & 5 & 5 & 5\\
+Critic entries & 2 & 0 & 0 & 0\\
+Replies per collection & 32 & 8 & 32 & 0\\
+Collections & 16 & 64 & 16 & 0\\
+Uses per fresh reply & 4 & 1 & 4 & ---\\
+Policy steps & 256 & 64 & 256 & 256\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{shared/figures/ch07/budget}
+
+The head cost six Newton steps on 28 decisive votes. DPO uses
+the same votes directly for 256 full-batch updates of six counted
+rows, covering both readers. Only the child has a PPO counterpart.
+DPO's rate was one. Online ascent uses rate $0.25$ with the
+gradient norm capped at $0.5$. PPO caps actor and critic jointly.
+RLOO uses a whole-reply score with no ratio clipping. PPO and
+GRPO use radius $0.2$. All use $\beta=1$ in their respective
+formulas, which put the price in different places.
+
+For a memory comparison, five doubles occupy 40 bytes versus 56
+for seven. GRPO also needs old probabilities or a frozen behavior
+snapshot, plus one weight per draw. Here five old logits suffice
+to reconstruct every ratio. These counts cover only the specified arrays.
+Python objects, temporary arrays and frozen inputs would also
+enter a peak memory measurement.
+
+\clearpage
+\subsection*{Keep the group intact until the weights are frozen}
+
+Use Chapter~5's seeds 0 through 15. A block uses the same stream
+of 32 uniform variates for each method. RLOO consumes it eight at
+a time. It updates immediately, then uses the new probabilities
+for the next eight draws. We run a one-use GRPO control
+(\tok{fresh}) on that same schedule.
+
+\sourcepart{06_groups}{71}{85}{Refresh after each group. A fresh token ratio is one.}{groups-online}
+
+For the main GRPO run, start with four independent groups at a
+single $b$. Freeze their weights. Shuffle individual records using
+PPO's separate order stream. Read four minibatches of eight per
+pass and repeat for four passes.
+
+\sourcepart{06_groups}{89}{100}{Shuffle only after assigning each group its original weights.}{groups-replay}
+
+Shuffling the raw rewards first would change the comparison set.
+Recomputing the denominator $b_{it}$ at each minibatch would
+reset all ratios to one. We keep $b$ unchanged across all sixteen
+updates in the block. The last switch above lets us test how
+much the length reduction matters.
+
+\clearpage
+\subsection*{Compare the same stopping point}
+
+The program replays all four-pass PPO runs and checks every
+block against Chapter~5's recorded expectations. It also refits
+the Chapter~6 tree and verifies the stored policy and comparisons.
+For each new distribution we can evaluate all four leaves exactly.
+Use $u$ from Chapter~4 as the target only for the regularized
+count objective. Its gap is $J(u)-J(p)=\DKL(p\Vert u)$ at our
+price. The column \tok{kl} measures $\DKL(p\Vert q)$ instead.
+
+\transcript[firstline=1,lastline=9]{06_groups}
+
+\input{shared/figures/ch07/results}
+
+At the fixed online budget GRPO gives the most exact demonstrations
+among the three main methods. PPO comes closest to $u$, with mean
+gap $0.00001707$. RLOO falls between them on both metrics.
+The rows \tok{six} and \tok{sum} are length controls.
+The highest exact hit rate in this table belongs to the earlier
+offline tree. Chapter~6 showed that changing the DPO features alone
+can erase much of that lead.
+
+The column \tok{clean} checks a narrower question raised by the
+four held-out votes for a clean answer over a repeat. Given an
+\tok{Air} opening, how often will the model continue cleanly?
+We average $p_M/(p_M+p_D)$ over trained policies. This is neither a
+fitted win probability nor evidence of transfer. The SFT policy
+already achieves $96.87\%$ on this conditional check. The ice
+column records probability on a familiar unrelated sentence.
+
+\clearpage
+\subsection*{When do the rankings change?}
+
+\input{shared/figures/ch07/hit}
+
+PPO reaches its largest recorded mean hit probability, $0.77650$,
+after 128 draws. RLOO and GRPO reach theirs after 288 draws,
+at $0.76016$ and $0.77606$. Those maxima are retrospective.
+The common budget fixes the comparison at 512 draws.
+Choosing a stopping point with the evaluation answers would
+change the experiment.
+
+\input{shared/figures/ch07/echo}
+
+The reward model pays the doubled opening twice. The more mass
+the policy assigns to $D$, the less remains to distribute among
+the other three replies. The exact hit probability can rise
+initially as ice and the other sky answer lose mass, then fall
+as the repeat gains. A count score alone would conceal that change.
+
+\clearpage
+\subsection*{Which differences are stable across seeds?}
+
+For the same seed $j$ form $\Delta_j=p_M^{(A,j)}-p_M^{(B,j)}$.
+We compare sample means with paired standard errors
+\[
+ \bar\Delta=\frac1{16}\sum_j\Delta_j,\qquad
+ \widehat{\rm SE}=\sqrt{\frac{\sum_j(\Delta_j-\bar\Delta)^2}{16\cdot15}} .
+\]
+Shared uniform variates couple the paths. Once policies differ
+the same variate can produce a different text. Join on seed
+before subtracting. For DPO subtract its single deterministic
+value from each online observation.
+
+\transcript[firstline=17]{06_groups}
+
+\input{shared/figures/ch07/paired}
+
+At equal response budgets, the GRPO advantage over RLOO is
+$2.62$ percentage points with a paired standard error of $0.35$
+points. With immediate refresh for both, the difference shrinks to
+$0.62$ points with standard error $0.30$ points. The schedule
+changes collection frequency, reuse and update count together.
+The experiment cannot attribute the difference to clipping alone.
+
+These standard errors cover variation over training seeds
+conditional on one prompt, one constructed vote table and one
+scorer. The 512 draws are training inputs. Treating them as 512
+independent test questions would vastly overstate the evidence.
+
+\clearpage
+\subsection*{A length effect or a larger step?}
+
+Dropping the factor $1/T_i$ changes two things. It raises the scale
+of every update and gives the seven-position echo more weight
+relative to the six-position replies. Insert a middle control.
+Divide every sequence sum by six, including the echo.
+
+\input{shared/figures/ch07/divisor}
+
+\sourcepart{06_groups}{99}{106}{Insert the common divisor before the norm cap.}{groups-six}
+
+\transcript[firstline=10,lastline=16]{06_groups}
+
+The common divisor reduces mean hits by $0.95$ points relative
+to the usual token mean. Removing that divisor costs another
+$13.29$ points. At fixed data and policy, the last change scales
+the whole gradient by six before capping. It also changes which
+later ratios cross a clip boundary. Across all 16 runs we count
+45 flat gain terms under the usual reduction, 60 with the common
+divisor and 2,247 with the sum. Repeated visits count separately.
+
+The first two columns above average generated tokens including stops
+and capped steps per run. The maximum KL is the largest
+$\DKL(p_{\rm start}\Vert p_{\rm end})$ over any 32-draw block
+and seed. The last two columns give the range of final hit rates.
+The sum variant has both the largest range and the largest mean
+count reward. A length comparison needs a scale control.
+
+\clearpage
+\subsection*{Four routes from one set of votes}
+
+\input{shared/figures/ch07/routes}
+
+RLOO uses a sampled return difference. DPO fits a preference
+probability. A useful third way to use differences is to regress
+a \emph{change in log odds} on a reward gap. In REBEL
+\citep[Algorithm~1]{rebel} take $y$ from the current iterate $b$
+and $y'$ independently from a comparison law, possibly $b$.
+At fixed step size $\eta>0$, minimize the expected square of
+\[
+ \frac1\eta\left[\log\frac{p(y)}{b(y)}
+                -\log\frac{p(y')}{b(y')}\right]
+              -[R(y)-R(y')].
+\]
+With positive support, a connected comparison graph and a
+realizable zero residual, $\log(p/b)-\eta R$ is constant over
+leaves. Normalization gives $p_y\propto b_y\exp(\eta R_y)$.
+This is one mirror ascent step with KL cost to the previous
+iterate. Starting at $q$ and taking $\eta=1$ would yield $u$.
+Dropping $b$ would lose the dependence on the starting policy.
+
+We did not train this regression model. Its algebra explains why
+one must specify what anchors each log ratio. In DPO the anchor
+is the supervised reference. PPO and GRPO use a moving denominator
+for clipping and a fixed reference for regularization. In our
+RLOO update the current policy is also the sampler.
+
+\clearpage
+\subsection*{Read the published comparisons on their own terms}
+
+\begin{table}[!ht]
+\centering
+\caption[Two different evaluations of critic-free training]{Published
+percentages from \citet[Table~1]{rloo} and
+\citet[Table~5]{shao2024deepseekmath}. The columns compare
+different pairs of systems across the two blocks.}
+\label{tab:group-papers}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Task & Model & PPO & RLOO ($G=4$)\\
+\midrule
+Reddit summaries & Pythia 6.9B & 67.6 & 77.9\\
+Anthropic-HH & Pythia 6.9B & 29.2 & 43.7\\
+Anthropic-HH & Llama 7B & 32.0 & 64.1\\
+\midrule
+Task & Model & Instruct & RL \\
+\midrule
+GSM8K & DeepSeekMath 7B & 82.9 & 88.2\\
+MATH & DeepSeekMath 7B & 46.8 & 51.7\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In the first block GPT-4 judged each model against dataset
+completions. On Llama the difference of $32.1$ points compares
+two rates against the same opponent. It does not give the
+probability that RLOO beats PPO directly. Checkpoint selection
+used test reward. Even the preferred group size depends on the
+setting. With Pythia on Anthropic-HH, two samples gave
+$47.6\%$ versus $43.7\%$ for four.
+
+The second block measures mathematical accuracy with intermediate
+reasoning. The GRPO training used a learned reward model, 64
+outputs per problem, a KL price of $0.04$ and one policy update
+per exploration stage. It compares the
+instruction model to its RL successor. It gives no controlled
+estimate of replacing PPO by GRPO.
+
+\begin{keyidea}
+The baseline determines what a sample is compared with.
+Standardization determines how much a group counts. The reward
+determines which behavior earns credit. Removing the critic
+leaves all three decisions in the experiment.
+\end{keyidea}
+
+\subsubsection*{Change only the scorer}
+
+The circle calculation began with eight extracted numbers. Who
+decided which number a response supplied? In Chapter~8 we keep
+the group update and examine the checker. A model can learn to
+satisfy a parser even when its mathematical answer is wrong.
