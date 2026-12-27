@@ -26,7 +26,7 @@ button,select { color:var(--purple); background:white; border:1px solid #bcb3d1;
 button:hover,select:hover { border-color:var(--purple); background:var(--wash) }
 :focus-visible { outline:3px solid #006b94; outline-offset:2px }
 .controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto; align-items:end; gap:16px; margin:16px 0 8px }
-.controls label { font-weight:600; font-size:15px; color:var(--purple) }
+.controls label,.controls output { font-weight:600; font-size:15px; color:var(--purple) }
 select,input { width:100%; margin:5px 0 0; display:block }
 input[type=range] { accent-color:var(--purple); cursor:pointer; height:40px }
 #source { margin:0 0 12px }
@@ -42,7 +42,7 @@ input[type=range] { accent-color:var(--purple); cursor:pointer; height:40px }
 .track i { background:var(--purple) }
 .track:after { content:""; position:absolute; height:100%; left:50%; border-left:1px dashed white }
 #mapped { margin-bottom:10px }
-.stats { padding-top:12px; border-top:1px solid var(--line) }
+.stats { align-items:end; padding-top:12px; border-top:1px solid var(--line) }
 .stats strong { font-size:24px; font-weight:650; letter-spacing:-.02em }
 .stats span { color:var(--slate); font-size:14px }
 details { margin-top:14px }
@@ -90,6 +90,7 @@ figcaption p { margin-top:12px }
   .pad,.finding { padding:12px 9px }
   .stats b { font-size:13px }
 }
+select { height:40px }
 </style>
 </head>
 <body>
@@ -104,9 +105,9 @@ figcaption p { margin-top:12px }
   <p class="note">Take the first two draws from a Chapter 9 list. Each reply ends with a stop. The digit records the inventory note. Judges see only the words.</p>
   <div class="controls">
    <label>Saved pair<select id="pair"></select></label>
-   <label>Bonus for position A · <output id="b" for="bias">+0.4</output> logits
+   <div><label for="bias">Bonus for position A</label> · <output id="b" for="bias">+0.4</output> logits
     <input type="range" id="bias" min="-3" max="3" value="0.4" step="0.1">
-   </label>
+   </div>
    <button id="swap" type="button">⇄ Swap A and B</button>
   </div>
   <p id="source" class="note"></p>
@@ -119,8 +120,8 @@ figcaption p { margin-top:12px }
   </div>
   <details>
    <summary>Why does averaging logits cancel the bonus?</summary>
-   <p>Our constructed judge starts with the Chapter 3 count scores. In M, O, I, D order they are ln 6, ln 2, 0 and 2 ln 6. The echo gets credit twice for “Air”. Let Δ be the score of the first displayed reply minus the other score. Let b be the bonus.</p>
-   <p>Condition on an A or B answer. Track the reply now in A. Its probability is σ(Δ + b) in this order and σ(Δ − b) in the reverse order. Here σ(z) = 1 / (1 + exp(−z)). Averaging the two logits gives Δ. Averaging the probabilities need not give σ(Δ). The cancellation assumes an additive bonus that stays fixed under reversal.</p>
+   <p>Our constructed judge starts with the Chapter 3 count scores. In M, O, I, D order they are ln 6, ln 2, 0 and 2 ln 6. The echo gets credit twice for “Air”. Let δ be the score of the first displayed reply minus the other score. Let b be the bonus.</p>
+   <p>Condition on an A or B answer. Track the reply now in A. Its probability is σ(δ + b) in this order and σ(δ − b) in the reverse order. Here σ(z) = 1 / (1 + exp(−z)). Averaging the two logits gives δ. Averaging the probabilities need not give σ(δ). The cancellation assumes an additive bonus that stays fixed under reversal.</p>
    <p id="math"></p>
   </details>
  </div>
@@ -140,15 +141,15 @@ figcaption p { margin-top:12px }
     <option value="O">Technical reply · O</option><option value="I">Ice reply · I</option>
     <option value="H">Entropy · nats</option>
    </select></label>
-   <label>Training round · <output id="t" for="round">3</output>
+   <div><label for="round">Training round t</label> · <output id="t" for="round">3</output>
     <input id="round" type="range" min="0" max="4" value="3" step="1">
-   </label>
+   </div>
   </div>
   <figure>
    <div id="chart"></div>
    <figcaption>
     <table aria-label="Exact policy statistics at the selected round">
-     <thead><tr><th scope="col" id="rowTitle"></th><th scope="col">Pass M</th><th scope="col">Echo D</th><th scope="col">H (nats)</th></tr></thead>
+     <thead><tr><th scope="col" id="rowTitle"></th><th scope="col">Pass M</th><th scope="col">Echo D</th><th scope="col" id="metricTitle">H (nats)</th></tr></thead>
      <tbody id="results"></tbody>
     </table>
     <p id="readout" role="status"></p>
@@ -158,7 +159,7 @@ figcaption p { margin-top:12px }
   <details>
    <summary>Which distribution changes each round?</summary>
    <p>Let p be the current policy and r the frozen count score. Both reward runs set the next policy proportional to p exp(u/2). The fixed judge uses u = r. The self-judge adds the policy’s own gain, u = r + ln(p/q). Compute that score before updating p. This is a constructed feedback rule. The recorded AI votes do not train these policies.</p>
-   <p>SPIN uses an explicit demonstration distribution h = 0.75 δ<sub>M</sub> + 0.25 q, where δ<sub>M</sub> puts all mass on M. Its next policy is proportional to √(p h). All four probabilities stay positive. Each method normalizes the four weights after each update. Here β = λ = 2.</p>
+   <p>SPIN uses an explicit demonstration distribution h = 0.75 e<sub>M</sub> + 0.25 q, where e<sub>M</sub> puts all mass on M. Its next policy is proportional to √(p h). All four probabilities stay positive. Each method normalizes the four weights after each update. Here β = λ = 2.</p>
    <p>For each policy, H = −Σ p(y) ln p(y). The probabilities describe one draw on this menu. They give no estimate of accuracy on new questions.</p>
   </details>
  </div>
@@ -218,7 +219,7 @@ const curves=lines.map(line=>run(line.name));
 <script>
 "use strict";
 const el=id=>document.getElementById(id);
-const pct=x=>(100*x).toFixed(2)+"%";
+const pct=x=>x>0 && x<0.00005 ? "<0.01%" : (100*x).toFixed(2)+"%";
 const signed=(x,n=3)=>(x>0?"+":"")+x.toFixed(n);
 let flipped=false;
 el("pair").innerHTML=pairs.map(([, ,a,b],i)=>'<option value="'+i+'">'+a+' and '+b+'</option>').join("");
@@ -263,10 +264,12 @@ function roundView() {
   const t=+el("round").value,key=el("metric").value;
   el("t").textContent=t;
   el("rowTitle").textContent="Round "+t;
+  const extra=key==="O"||key==="I"?key:"H";
+  el("metricTitle").textContent=extra==="H"?"H (nats)":"P("+extra+")";
   el("results").innerHTML=lines.map(({name,color,mark},j)=>{
     const row=curves[j][t];
-    const cells=["M","D","H"].map(k=>'<td class="'+(key===k?"focus":"")+'">'+fmt(k,row[k])+'</td>');
-    return '<tr><th scope="row" style="color:'+color+'">'+mark+' '+name+'</th>'+cells.join("")+'</tr>';
+    const cells=["M","D",extra].map(k=>'<td class="'+(key===k?"focus":"")+'">'+fmt(k,row[k])+'</td>');
+    return '<tr><th scope="row" style="color:'+color+'"><span aria-hidden="true">'+mark+'</span> '+name+'</th>'+cells.join("")+'</tr>';
   }).join("");
   const label=key==="H"?"H in nats":"P("+key+")";
   const values=lines.map(({name},j)=>name+" "+fmt(key,curves[j][t][key])).join(", ");

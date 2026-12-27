@@ -25,7 +25,7 @@ section { background:white; border:1px solid var(--line); border-radius:14px; ma
 .controls { display:grid; grid-template-columns:1.35fr 1fr auto; gap:20px; margin:16px 0; align-items:end }
 label,output { font-weight:600; font-size:15px; color:var(--purple) }
 select,input { margin:5px 0 0; width:100%; height:40px; display:block; cursor:pointer; accent-color:var(--purple) }
-select { color:var(--purple); background:white; border:1px solid #bcb3d1; border-radius:7px; font:inherit; padding:5px 8px }
+select { color:var(--purple); background:white; border:1px solid #bcb3d1; border-radius:7px; font:inherit; padding:5px 8px; min-width:0 }
 .unlock { display:flex; align-items:center; gap:9px; min-height:40px; cursor:pointer }
 input[type=checkbox] { width:20px; height:20px; margin:0 }
 :focus-visible { outline:3px solid #006b94; outline-offset:2px }
@@ -51,7 +51,7 @@ th[scope=row] { font-weight:650 }
 .tree i:after { left:50%; top:50%; height:50%; border-left:2px solid; border-top-left-radius:7px }
 .tree i:last-of-type { transform:scaleY(-1) }
 .tree i:last-of-type:before { display:none }
-.metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; border-top:1px solid var(--line); padding-top:12px }
+.metrics { display:grid; align-items:end; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; border-top:1px solid var(--line); padding-top:12px }
 .metrics strong { display:block; font-size:23px; color:var(--ink); letter-spacing:-.02em }
 details { margin-top:14px }
 summary { cursor:pointer; font-weight:600; color:var(--purple) }
@@ -73,7 +73,8 @@ td.focus { background:var(--wash); font-weight:650 }
   main { padding:12px 10px 28px }
   .pad,.finding { padding:14px 12px }
   figure { grid-template-columns:minmax(0,1fr) }
-  .controls { grid-template-columns:1fr 1fr; gap:8px 16px }
+  .controls { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px }
+  .unlock { grid-column:1/-1 }
   .tree { margin-top:4px; grid-template-columns:1fr 42px 2fr }
   .tree strong { display:inline; margin-right:5px; font-size:18px }
   .tree .root strong { display:block }
@@ -110,7 +111,7 @@ td.focus { background:var(--wash); font-weight:650 }
 <section aria-labelledby="first">
  <div class="pad">
   <h2 id="first">1. Distill the AI teacher</h2>
-  <p class="note">Start with Chapter 10’s BT+KL policy T. Change the temperature of its four complete replies, keep the k likeliest and normalize again. Fit the student p by minimizing forward KL from this target t. Try keeping just one reply. Can the echo return?</p>
+  <p class="note">Start with Chapter 10’s BT+KL policy T. Change the temperature of its four complete replies, keep the k likeliest and normalize again. Fit the student p by minimizing forward KL from this target v. Try keeping just one reply. Can the echo return?</p>
   <div class="controls">
    <div><label for="tau">Temperature τ</label> · <output id="temperature" for="tau">1.0</output>
     <input type="range" id="tau" min="0.5" max="2" step="0.1" value="1">
@@ -125,7 +126,7 @@ td.focus { background:var(--wash); font-weight:650 }
   </div>
   <figure>
    <table aria-label="Probabilities after temperature scaling, after truncation and in the ideal student">
-    <thead><tr><th scope="col">Reply</th><th scope="col">At τ</th><th scope="col">Target</th><th scope="col">Student</th></tr></thead>
+    <thead><tr><th scope="col">Reply</th><th scope="col">At τ</th><th scope="col">Target v</th><th scope="col">Student p</th></tr></thead>
     <tbody id="mass"></tbody>
    </table>
    <figcaption>
@@ -139,16 +140,16 @@ td.focus { background:var(--wash); font-weight:650 }
   </figure>
   <div class="metrics note">
    <div>Mass kept<strong id="retained"></strong></div>
-   <div>KL(t ‖ p) in nats<strong id="loss"></strong></div>
+   <div>D<sub>KL</sub>(v ‖ p) in nats<strong id="loss"></strong></div>
    <div>Pass ceiling<strong id="ceiling"></strong></div>
   </div>
   <details>
    <summary>Why does the best student copy the first word?</summary>
    <ul id="replies"></ul>
    <p>Use the child prompt and stop after each reply. Ignore the inventory note. Only M passes Chapter 8’s word checker on this menu.</p>
-   <p>Chapter 10 revises the policy to s and fits Bradley–Terry scores u to the recorded comparisons. The teacher assigns T(y) proportional to s(y) exp u(y). At temperature τ, normalize T(y)<sup>1/τ</sup>. The mass kept is the sum over the top k before renormalizing those entries to form the target t.</p>
-   <p>Write a = t(M) + t(D) and d = t(D)/a. The student opens with probabilities r = (A, O, I) for Air, Rayleigh and Ice. After “Air” it repeats with probability e = s(D)/(s(M) + s(D)). In M, O, I, D order, p = ((1 − e)A, O, I, eA).</p>
-   <p>Group terms by first word in KL(t ‖ p) = Σ t(y) ln(t(y)/p(y)), skipping zero target terms. The result is KL((a, t(O), t(I)) ‖ r) + a KL(Bernoulli(d) ‖ Bernoulli(e)). Only the first term depends on r. Its minimum is zero when the first-word probabilities match. Unlocking the split also sets e = d.</p>
+   <p>Chapter 10 revises the policy to s and fits Bradley–Terry scores u to the recorded comparisons. The teacher assigns T(y) proportional to s(y) exp u(y). At temperature τ, normalize T(y)<sup>1/τ</sup>. The mass kept is the sum over the top k before renormalizing those entries to form v. At τ = 1 with all four replies, v = T.</p>
+   <p>Group the target by opening word to get b = (v<sub>M</sub> + v<sub>D</sub>, v<sub>O</sub>, v<sub>I</sub>). Its conditional probability of repeating “Air” is t = v<sub>D</sub>/b<sub>A</sub>. The student opens with probabilities ω = (ω<sub>A</sub>, ω<sub>O</sub>, ω<sub>I</sub>) for Air, Rayleigh and Ice. With the frozen split e = s<sub>D</sub>/(s<sub>M</sub> + s<sub>D</sub>), the student probabilities in M, O, I, D order are p = ((1 − e)ω<sub>A</sub>, ω<sub>O</sub>, ω<sub>I</sub>, eω<sub>A</sub>).</p>
+   <p>The chain rule in §11.3 gives D<sub>KL</sub>(v ‖ p) = D<sub>KL</sub>(b ‖ ω) + b<sub>A</sub> d(t ‖ e), where d is the Bernoulli divergence. Only the first term depends on ω. It vanishes when ω = b. Unlocking the split also sets e = t, removing the second term.</p>
    <p>These are ideal optima over closed probability simplices. A zero probability can require a limit of finite logits. The pass ceiling maximizes p(M) over the student family, independently of the current target.</p>
   </details>
  </div>
@@ -248,11 +249,11 @@ function targetView() {
   el("mass").innerHTML=labels.map((name,j)=>
     '<tr><th scope="row">'+name+'</th>'+[scaled,target,student].map(p=>
       '<td style="--p:'+100*p[j]+'%">'+pct(p[j])+'</td>').join("")+'</tr>').join("");
-  const a=student[0]+student[3], d=target[3]/a;
-  el("air").textContent=pct(a);
-  el("pass").textContent=pct(student[0]/a);
-  el("echo").textContent=pct(student[3]/a);
-  el("split").textContent="Of the target replies starting with “Air”, "+pct(d)+" repeat it. "+
+  const h=student[0]+student[3], t=target[3]/(target[0]+target[3]);
+  el("air").textContent=pct(h);
+  el("pass").textContent=pct(student[0]/h);
+  el("echo").textContent=pct(student[3]/h);
+  el("split").textContent="Of the target replies starting with “Air”, "+pct(t)+" repeat it. "+
     (unlocked?"The student copies this fraction.":"The student inherits its split from the revised policy s.");
   el("retained").textContent=pct(retained);
   el("loss").textContent=kl.toFixed(5);

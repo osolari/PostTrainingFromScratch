@@ -68,7 +68,7 @@ console.log("Checked both readers, Chapter 2 path probabilities, fitted scores a
 const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
 const listener = {addEventListener(event,fn) { this[event] = fn; }};
 const nodes = Object.fromEntries(ids.map(id=>[id,{...listener}]));
-nodes.budget.value = "32";
+nodes.budget.value = html.match(/value="(\d+)" id="budget"/)[1];
 const tag = {value:"child",...listener};
 const buttons = [...html.matchAll(/<button type="button">(\d+)<\/button>/g)].map(m=>({
   textContent:m[1], ...listener, setAttribute(k,v) { this[k]=v; }
@@ -79,7 +79,11 @@ const document = {
   querySelectorAll(selector) { return selector==="button" ? buttons : [nodes.budget,tag]; }
 };
 vm.runInNewContext(model+"\n"+ui,{document});
-assert.deepEqual(buttons.map(b=>Number(b.textContent)),[1,2,4,8,16,32,64]);
+assert.deepEqual(buttons.map(b=>Number(b.textContent)),[1,2,4,5,8,16,32,64]);
+assert.equal(nodes.budget.value,"5");
+assert.equal(nodes.success.innerHTML,"89.84%");
+assert.equal(nodes.guarded.innerHTML,"97.82%");
+assert.equal(buttons.find(btn=>btn.textContent==="5")["aria-pressed"],"true");
 for (const btn of buttons) {
   btn.click();
   assert.equal(btn["aria-pressed"],"true");
@@ -97,6 +101,9 @@ nodes.budget.value = "5";
 nodes.budget.input();
 assert.equal(nodes.success.innerHTML,"89.84%");
 assert.equal(nodes.guarded.innerHTML,"97.82%");
+assert.deepEqual(buttons.filter(btn=>btn["aria-pressed"]==="true").map(b=>b.textContent),["5"]);
+nodes.budget.value = "6";
+nodes.budget.input();
 assert.ok(buttons.every(btn=>btn["aria-pressed"]==="false"));
 assert.equal(nodes.chart.innerHTML.match(/<polyline/g).length,2);
 assert.equal(nodes.table.innerHTML.match(/class="track"/g).length,8);

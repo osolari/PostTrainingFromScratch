@@ -86,6 +86,22 @@ class BookTests(unittest.TestCase):
         plan = json.loads((TEX / "authoring/BOOK_PARAMETERS.json").read_text())
         self.assertEqual(len(problems), plan["exercises_per_chapter"] * len(plan["draft_chapters"]))
         self.assertEqual(len(set(problems)), len(problems))
-        for expression in [r"\\label\{sol:([\w-]+)\}", r"\\hyperref\[ex:([\w-]+)\]",
-                           r"\\hyperref\[sol:([\w-]+)\]"]:
-            self.assertCountEqual(problems, re.findall(expression, text))
+        self.assertCountEqual(problems, re.findall(r"\\hyperref\[sol:([\w-]+)\]", text))
+        self.assertCountEqual(problems, re.findall(r"\\workedanswer\{([\w-]+)\}", text))
+        main = (TEX / "main.tex").read_text()
+        self.assertIn(r"\label{sol:#1}", main)
+        self.assertIn(r"\hyperref[ex:#1]", main)
+        self.assertNotIn(r"\begin{solutionbox}", text)
+        self.assertNotIn("90-solutions", main)
+        for number in plan["draft_chapters"]:
+            folder = TEX / "chapters" / ("ch" + number)
+            chapter = (folder / "chapter.tex").read_text().strip().splitlines()
+            self.assertEqual(chapter[-2:], [r"\input{chapters/ch%s/%s}" % (number, name)
+                                            for name in ("exercises", "solutions")])
+            exercises = (folder / "exercises.tex").read_text()
+            solutions = (folder / "solutions.tex").read_text()
+            titles = re.findall(r"\\begin\{exercise\}\[([^\]]+)\]\\label\{ex:([\w-]+)\}", exercises)
+            self.assertEqual(len(titles), plan["exercises_per_chapter"])
+            self.assertEqual([key for _, key in titles],
+                             re.findall(r"\\workedanswer\{([\w-]+)\}", solutions))
+            self.assertEqual(solutions.count(r"\addcontentsline{toc}{section}{Worked solutions}"), 1)

@@ -46,7 +46,7 @@ fieldset:disabled input { cursor:default }
 .labels { font-size:13px; color:var(--muted); align-items:center }
 .labels.repeat { display:none }
 .pair { background:#fff; border-radius:6px; overflow:hidden }
-.pair span { display:grid; text-align:center; align-content:center; height:44px; font-size:14px; line-height:1.15; background:#f1f0f5 }
+.pair span { display:grid; text-align:center; align-content:center; min-height:44px; font-size:14px; line-height:1.15; background:#f1f0f5; overflow-wrap:anywhere }
 .pair small { font-size:12px; color:var(--muted); margin-top:2px }
 .pair .target { background:#ebe5fc; color:var(--indigo); font-weight:650 }
 .pair .target small { color:inherit; font-weight:450 }
@@ -60,7 +60,7 @@ fieldset:disabled input { cursor:default }
 .rejected .input { font-weight:450; background:#f1f0f5; color:var(--ink) }
 .results { padding:15px 22px 18px; border-top:1px solid var(--line); background:#f9fbfa }
 .results h2 { color:#254537; font-size:19px }
-.stats { margin:10px 0; flex-wrap:wrap }
+.stats { align-items:flex-end; margin:10px 0; flex-wrap:wrap }
 .stats div { flex:1; font-size:14px; color:var(--muted) }
 .stats b { display:block; color:var(--ink); font-size:clamp(17px,2vw,22px); font-weight:650; letter-spacing:-.018em }
 .stats div:last-child b { color:var(--green) }
@@ -90,7 +90,7 @@ code { font-size:.93em }
   .controls,.graph,.results { padding:12px 9px }
   .strip { grid-template-columns:40px repeat(5,minmax(0,1fr)); gap:3px }
   .pair span, .options span, .labels, .caption { font-size:12px }
-  .pair span { overflow-wrap:anywhere; line-height:1.08; height:46px }
+  .pair span { line-height:1.08; min-height:46px }
   .stats div { font-size:13px }
   .stats b { font-size:16px }
   .terms { font-size:12px; gap:4px }
@@ -130,7 +130,7 @@ code { font-size:.93em }
   </div>
   <div class="graph">
     <div id="strips"></div>
-    <p class="caption">Read each column down. The input predicts the next token. Small numbers are token IDs. “ask” encodes the whole question “Why is the sky blue?” A dash marks an ignored target (−100).</p>
+    <p class="caption">Read each column down. The input predicts the next token. Small numbers are token IDs. “ask” encodes the whole question “Why is the sky blue?” A dash marks an ignored target ⊥ (−100). “Cut” marks a missing next token.</p>
   </div>
   <div id="results" class="results" role="status" aria-live="polite" aria-atomic="true"></div>
 </section>
@@ -193,7 +193,7 @@ function experiment(example, reduction) {
 <script>
 "use strict";
 const el = id => document.getElementById(id);
-const headings = {short:"Short answer", cut:"Long answer cut after “light”", prompt:"Prompt only"};
+const headings = {short:"Short answer P⁻", cut:"Long answer cut after “light”", prompt:"Prompt only"};
 function describe({input, target}) {
   const next = target === null ? "cut off" : target === IGNORE ? "ignored" : names[target] + ", ID " + target;
   return "Input " + names[input] + ", ID " + input + ". Target " + next + ".";
@@ -206,7 +206,7 @@ function token(id, type) {
 }
 function strip(run, i, example) {
   const rejected = i === 1 && run.error;
-  const title = i === 0 ? "Long answer" : headings[example];
+  const title = i === 0 ? "Long answer P" : headings[example];
   const caption = rejected ? (run.rows[i].length + " IDs kept · rejected") :
     run.rows[i].filter(s => s.target !== IGNORE).length + " targets" +
     (run.error ? "" : " · " + run.totals[i].toFixed(6) + " nats");
@@ -240,7 +240,7 @@ function render() {
   results.innerHTML = '<h2>Two predictions after “light”</h2><div class="stats">'+
     '<div>Long · weight per target<b>1/'+d1+'</b></div>'+
     '<div>Short · weight per target<b>1/'+d2+'</b></div>'+
-    '<div>Mean loss · nats<b>'+run.loss.toFixed(6)+'</b></div>'+
+    '<div>Mean loss <i>L</i><sub>'+(reduction === "token" ? "tok" : "rec")+'</sub> · nats<b>'+run.loss.toFixed(6)+'</b></div>'+
     '<div>Gradient · light → around<b>+'+run.gradient.toFixed(8)+'</b></div></div>'+
     '<div class="terms"><span>around · (−15/32) × 1/'+d1+'</span> + <span>stop · (17/32) × 1/'+d2+'</span></div>'+
     '<p>'+ (reduction === "token" ?

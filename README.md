@@ -12,6 +12,8 @@ The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduct
 
 In the [reviewed edition](reports/C015/README.md), pages xiv–xv show [which checkpoint to load](book/saim/latex_book_skeleton/chapters/00-experiment.tex). The supervised model assigns the plain answer 2.65% probability across all stopped replies and 53.49% on the four-reply menu. These are two views of the same weights.
 
+Every chapter ends with 15 exercises followed by their worked solutions. The **Solution** link opens the answer. Its heading links back to the question and gives the printed page.
+
 ## Try the experiment
 
 Open `book/saim/ch01/sky.html` in a browser. At learning rate 1, switch from **Child** to **Both**. Look for the sign change in the student's column. Each setting starts from the same three sentences.
@@ -109,6 +111,8 @@ Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11
 | `make chapter` | Run each of the 72 steps and compare its transcript. |
 | `make sources` | Verify the three preserved archives. Expand the selected survey and the prior PTFS project separately. |
 | `make check` | Check transcripts, source files, import coverage, mathematical results, listing copies, exercise links and template identity. |
+| `make check-labs` | Compare all twelve lab calculations to independent checks and the chapter records using Node.js. |
+| `make check-browser` | Exercise each lab in macOS WebKit at six viewport widths and save screenshots and results under `build/browser/`. |
 | `make companion` | Build and test a standalone `Chapters-1-12-Tiny-Lab.zip` under `output/sources/`. |
 | `make book` | Compile `output/pdf/Post-Training-from-Scratch.pdf`. |
 | `make overleaf` | Build `output/sources/Post-Training-from-Scratch-Overleaf.zip` and compile a fresh local extraction. |
@@ -118,7 +122,7 @@ Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11
 
 The PDF and Overleaf commands use TeX Live with pdfLaTeX, BibTeX and latexmk. Select pdfLaTeX and the root `main.tex` in Overleaf. An untracked `.local.mk` can set a local TeX path. Use `make PYTHON=python3.12 verify` to select another Python interpreter.
 
-For independent checks, run `node tests/test_sky.js`, `node tests/test_masks.js`, `node tests/test_selection.js`, `node tests/test_control.js`, `node tests/test_clipping.js`, `node tests/test_coverage.js`, `node tests/test_groups.js`, `node tests/test_verifier_lab.js`, `node tests/test_search_lab.js`, `node tests/test_judge_lab.js`, `node tests/test_pipeline_lab.js` and `node tests/test_evidence_lab.js` to compare all twelve offline exercises with the Python results.
+The browser check uses the macOS command line tools and an offscreen WebKit view. It loads the local HTML and exercises the controls without a server. Set `LAB_ROOT` to the extracted companion’s `book/saim` directory to test a packaged copy. The two optional lab checks are independent of the Python and TeX builds.
 
 With PyTorch installed, run `python3 book/saim/ch08/check_with_torch.py` to check the initial gradients over all 65,536 ordered groups of eight and replay the first training block under five rewards. Run `python3 book/saim/ch09/check_with_torch.py` to check the fitted step scores and enumerate all 4,096 ordered pools of four traces. Run `python3 book/saim/ch10/check_with_torch.py` to check gradients and solutions for Bradley–Terry fitting and DPO. Run `python3 book/saim/ch11/check_with_torch.py` to check both KL projections, the expected policy gradient and all 256 student updates. Run `python3 book/saim/ch12/check_with_torch.py` to check gradients, audience transfer and the effect of a supplied topic bit. The [companion guide](book/saim/README_COMPANION_CODE.md#optional-tensor-comparison) lists the checks for all twelve chapters.
 
@@ -127,6 +131,7 @@ With PyTorch installed, run `python3 book/saim/ch08/check_with_torch.py` to chec
 - The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
 - The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
 - The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
+- The [lab and solution review](reports/C016/README.md) records the WebKit checks, worked values and location of every chapter’s answers.
 - The [whole-book review](reports/C015/README.md) traces the notation, figures, derivations and training records across the twelve chapters.
 - The [Chapter 12 review](reports/C014/README.md) covers the frozen tests, paired differences, selector failures, serving costs and audience transfer.
 - The [Chapter 11 review](reports/C013/README.md) covers the AI teacher, filtered replies, distillation, checkpoint recovery and four training methods across 16 seeds.

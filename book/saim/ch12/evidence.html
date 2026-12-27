@@ -25,7 +25,7 @@ section{background:white;border:1px solid var(--line);border-radius:14px;margin-
 .controls{display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:end;gap:20px;margin:16px 0 10px}
 label,output,summary{font-size:15px;font-weight:630;color:var(--violet)}
 select,input{display:block;width:100%;margin:5px 0 0;height:40px;font:inherit;cursor:pointer;accent-color:var(--violet)}
-select{color:var(--ink);background:white;border:1px solid #bcb3d1;border-radius:7px;padding:4px 9px;font-weight:450}
+select{color:var(--ink);background:white;border:1px solid #bcb3d1;border-radius:7px;padding:4px 9px;font-weight:450;min-width:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(393px,43%);gap:22px;align-items:center}
 .chart svg{display:block;max-width:100%;width:100%;font-family:inherit}
@@ -123,7 +123,7 @@ ul{padding-left:22px;margin-bottom:0}
       </select>
     </label>
     <div>
-      <label for="n">Candidates per list</label> · <output for="n" id="budget">4</output>
+      <label for="n">Candidates per list k</label> · <output for="n" id="budget">4</output>
       <input type="range" id="n" min="1" max="128" step="1" value="4">
     </div>
   </div>
@@ -150,10 +150,11 @@ ul{padding-left:22px;margin-bottom:0}
   <p class="note" id="paired"></p>
   <details>
     <summary>What is fixed in this comparison?</summary>
-    <p>Start from Chapter 10’s revised parent. For each training method, take the 16 checkpoints after four updates in Chapter 11. Use one checkpoint for a whole list of N independent draws. Compute each probability for each checkpoint and average over seeds. Averaging the checkpoint probabilities before taking powers would answer a different question.</p>
+    <p>Start from Chapter 10’s revised parent. For each training method, take the 16 checkpoints after four updates in Chapter 11. Use one checkpoint for a whole list of k independent draws. Compute each probability for each checkpoint and average over seeds. Averaging the checkpoint probabilities before taking powers would answer a different question.</p>
     <ul id="replies"></ul>
     <p>All four replies include stop. The AI scores rank M above D above O above I. The count reward ranks D above M above O above I. Keep the first maximum. Only identical words can tie. First candidate returns the initial draw even if later replies pass.</p>
-    <p>Write m and d for one checkpoint’s probabilities of M and D. The chance that M appears is 1 − (1 − m)ᴺ. The AI selector always returns M when present. For the count reward, M wins only if D is absent and M occurs. Subtract the probability of missing both from the probability of missing D to obtain (1 − d)ᴺ − (1 − d − m)ᴺ. The purple and green curves coincide under the AI rule.</p>
+    <p>Write m = p<sub>M</sub> for one checkpoint’s probability of M. The echo probability is p<sub>D</sub>. The chance that M appears is P(H<sub>k</sub>) = 1 − (1 − m)<sup>k</sup>. The AI selector returns M whenever present, so its purple and green curves coincide.</p>
+    <p>With the count reward, M wins exactly when D is absent and M occurs. Subtract the probability of missing both from the probability of missing D. Equation (12.2) gives P(B<sub>k</sub>) = (1 − p<sub>D</sub>)<sup>k</sup> − (1 − p<sub>D</sub> − m)<sup>k</sup>. The shaded gap is P(H<sub>k</sub>) − P(B<sub>k</sub>).</p>
     <p>Mean count score evaluates the returned reply using log 6 for M, log 2 for O, zero for I and twice log 6 for D, even if a different selector chose it. A higher count score can accompany fewer word passes. The reported selector costs exclude this evaluation.</p>
     <p>Compare filtered training and direct RL by subtracting the two pass rates for each paired training seed. The paired standard error is the sample standard deviation of these 16 differences divided by four. It measures variation over training seeds on one question. All displayed rates use the exact list law, rounded for display.</p>
   </details>
@@ -192,20 +193,20 @@ ul{padding-left:22px;margin-bottom:0}
         <thead><tr><th scope="col">Measurement</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody id="liftRows"></tbody>
       </table>
-      <p class="note">The plot shows success averaged over the chosen mix of requests. Its scale adjusts to that mix. The interaction compares the two audiences’ log odds of M versus O, in nats.</p>
+      <p class="note">The plot shows success averaged over the chosen mix of requests. Its scale adjusts to that mix. The interaction Δ<sub>m</sub> is the child’s log odds of M versus O minus the physics student’s log odds, in nats.</p>
     </figcaption>
   </figure>
   <details>
     <summary>How can the same child fit give different results?</summary>
-    <p>These are constructed extensions of the same trained child policy, using the four child strings for both tags. Begin with Chapter 10’s revised model on the child tag (s) and physics tag (q). Given a fitted child law p, add the shifts log(pᵢ/sᵢ) to the first-word logits. M and D begin with the same word and share a shift because their ratio stayed fixed during training.</p>
-    <p>At λ = 0 only the child receives the shifts. At λ = 1 both tags receive the full shifts. In between, the physics tag receives the fraction λ. Its probability for reply i is proportional to qᵢ (pᵢ/sᵢ)<sup>λ</sup>. Normalize on all four replies for each seed, then average the measurements. The mean interaction averages log(p<sub>M</sub>/p<sub>O</sub>) − log(q′<sub>M</sub>/q′<sub>O</sub>) over seeds, where q′ is the shifted physics law.</p>
+    <p>Use the same four child strings for both readers. Let s and s′ be Chapter 10’s revised menu distributions for the child and physics student respectively. Given a fitted child law p, add the shifts log(pᵢ/sᵢ) to the first-word logits. M and D begin with the same word and share a shift because their ratio stayed fixed during training.</p>
+    <p>At λ = 0 only the child receives the shifts. At λ = 1 both tags receive the full shifts. In between, the physics tag receives the fraction λ. Its shifted probability p′<sub>i</sub> is proportional to s′<sub>i</sub> (pᵢ/sᵢ)<sup>λ</sup>. Normalize on all four replies for each seed, then average the measurements. The interaction is Δ<sub>m</sub> = log(p<sub>M</sub>/p<sub>O</sub>) − log(p′<sub>M</sub>/p′<sub>O</sub>).</p>
     <p>The model sees the audience tag and previous word. It never sees the question words. Neither extension tests understanding of a new question. The chosen targets measure the two requested styles on this menu.</p>
   </details>
   <details id="topic">
     <summary>Try the ice question with one extra feature</summary>
     <figure>
       <figcaption>
-        <p>“What happens to ice in warm water?” Both audiences want I, “Ice melts in warm water”. The original model sees only the audience tag. Supply one extra bit telling it when the topic is ice.</p>
+        <p>“What happens to ice in warm water?” Both audiences want I, “Ice melts in warm water”. The original model sees the audience tag and previous word. Supply one extra bit f that equals one for ice and zero for sky.</p>
         <p>Use <b>one child ice example</b> to fit a single coefficient. The physics ice case receives no update of its own. It uses the shared coefficient. The sky cases keep their previous laws.</p>
         <p class="note">This table uses the selected checkpoint and λ above. It gives <b>equal weight to each of the four cases</b> regardless of the child share slider. Each row uses one draw on the same four-reply menu.</p>
       </figcaption>
@@ -214,8 +215,8 @@ ul{padding-left:22px;margin-bottom:0}
         <tbody id="cells"></tbody>
       </table>
     </figure>
-    <p class="note">Start the coefficient at zero. One log-likelihood step of size four gives 4(1 − p<sub>I</sub>) using each seed’s child probabilities. On ice questions multiply the current I probability by the exponential of that coefficient, then normalize all four entries. The Brier score sums squared errors across those entries, with one for the target and zero elsewhere. Lower is better.</p>
-    <p class="note">The child ice row measures fit to the example itself. The physics ice row tests whether the coefficient transfers to the other tag when the same correct topic bit is supplied. Recognizing that topic from question words would require a separate test.</p>
+    <p class="note">Start the coefficient z at zero. One log-likelihood step of size four gives z = 4(1 − p<sub>I</sub>) using each seed’s child probabilities. Multiply the current I probability by exp(fz), then normalize all four entries. The Brier score sums squared errors across those entries, with one for the target and zero elsewhere. Lower is better.</p>
+    <p class="note">The ice sentence appeared in pretraining and in 343 Chapter 10 revision targets. The four-case mean includes the child ice example used to fit z. The physics ice row measures transfer of z to the other tag when the topic bit is supplied. Recognizing the topic from question words would require a separate test.</p>
   </details>
 </div>
 <div class="finding" role="status" id="shiftFinding"></div>
@@ -424,7 +425,7 @@ function searchView(){
   )+" Means use the same 16 training seeds. The revised parent is fixed.";
   const paired=contrast(n,rule);
   const signed=paired.delta<0?"−":"+";
-  el("paired").textContent="Filtered minus direct RL at N = "+n+" is "+
+  el("paired").textContent="Filtered minus direct RL at k = "+n+" is "+
     (Math.abs(paired.delta)<0.00005?"within 0.005 percentage points of zero":signed+pp(paired.delta))+
     " (paired standard error "+(paired.se<.00005?"below 0.005":(100*paired.se).toFixed(2))+" points).";
   const best=a.reduce((q,t)=>q.pass>t.pass?q:t);
@@ -432,10 +433,10 @@ function searchView(){
   const delta=r.pass-prev.pass;
   const finding=rule==="count"?
     "Pass rate peaks at "+pct(best.pass)+" with "+best.n+" attempts. Beyond this point the count score rises as more echoes win.":
-    rule==="ai"?"As N grows, the chance of at least one M approaches one. The selector makes no mistakes on this menu. Extra attempts can hide differences between writers.":
+    rule==="ai"?"As k grows, the chance of at least one M approaches one. The selector makes no mistakes on this menu. Extra attempts can hide differences between writers.":
     "Keeping the first reply gives the one-draw pass rate at every budget. Later replies cost tokens without affecting the answer.";
   const diff=arm==="parent"?"":Math.abs(delta)<.00005?" The pass rate is within 0.005 percentage points of the parent at this budget.":
-    " At N = "+n+", the selected writer’s pass rate is "+pp(delta)+(delta>0?" above":" below")+" the parent’s.";
+    " At k = "+n+", the selected writer’s pass rate is "+pp(delta)+(delta>0?" above":" below")+" the parent’s.";
   el("finding").textContent=finding+diff;
   chart("searchPlot",{
     lines:[
@@ -444,8 +445,8 @@ function searchView(){
       {values:a.map(t=>t.echo),color:rose,dash:"1 4",weight:2.8}
     ],
     ticks:[1,2,4,8,16,32,64,128].map(k=>[k-1,k]),index:n-1,project:i=>Math.log2(i+1)/7,
-    title:"Candidates · N doubles at each tick",shade:true,
-    description:"At N = "+n+", M appears in "+pct(r.any)+" of lists. M wins "+pct(r.pass)+" and D wins "+pct(r.echo)+"."
+    title:"Candidates · k doubles at each tick",shade:true,
+    description:"At k = "+n+", M appears in "+pct(r.any)+" of lists. M wins "+pct(r.pass)+" and D wins "+pct(r.echo)+"."
   });
 }
 function transferView(){
@@ -455,6 +456,8 @@ function transferView(){
   const after=curve[idx];
   el("lambda").textContent=(idx/100).toFixed(2);
   el("mix").textContent=Math.round(w*100)+"%";
+  el("share").setAttribute("aria-valuetext",el("lambda").textContent);
+  el("child").setAttribute("aria-valuetext",el("mix").textContent);
   el("liftRows").innerHTML=[
     ["Child · M","child"],["Physics · O","student"],["Request mix","success"],["Interaction","interaction"]
   ].map(([name,key])=>'<tr'+(key==="success"?' class="active"':'')+'><th scope="row">'+name+'</th>'+

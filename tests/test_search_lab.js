@@ -60,7 +60,8 @@ for(let n=1;n<=4;n++) {
       assert.equal(tested.index,order[0]);
       assert.equal(tested.winner.id,win.id);
       assert.equal(tested.cost,costs+c*n);
-      assert.equal(tested.tied,n>1&&ratings[order[1]]===ratings[order[0]]);
+      const leaders=Object.values(freq).filter(x=>x===Math.max(...Object.values(freq)));
+      assert.equal(tested.tied,key==="vote"?leaders.length>1:n>1&&ratings[order[1]]===ratings[order[0]]);
       totals[key].hit+=mass*(win.key==="M");
       totals[key].sound+=mass*(win.id==="M4");
       totals[key].cost+=mass*(costs+c*n);
@@ -116,6 +117,7 @@ const fixed=nodes.chart.innerHTML;
 nodes.chapter.click();
 assert.match(nodes.poolCost.textContent,/29 generation/);
 assert.match(nodes.results.innerHTML,/Plurality.*?O4<small>draw 3/);
+assert.doesNotMatch(nodes.results.innerHTML.split("</tr>")[0],/tied/);
 assert.equal(nodes.swap.disabled,false);
 nodes.swap.click();
 assert.equal(nodes.draw0.value,"O3");
@@ -141,7 +143,7 @@ for(const key in calls) {
   for(let n=1;n<=16;n++) {
     nodes.draws.value=String(n); nodes.draws.input();
     const expected=lab.law(key,n);
-    const pct=x=>(100*x).toFixed(2)+"%";
+    const pct=x=>x>.9999?">99.99%":(100*x).toFixed(2)+"%";
     assert.equal(nodes.coverage.textContent,pct(expected.coverage));
     assert.equal(nodes.selected.textContent,pct(expected.hit));
     assert.equal(nodes.sound.textContent,pct(expected.sound));
@@ -155,4 +157,5 @@ for(const key in calls) {
 }
 nodes.chart.clientWidth=280; window.resize();
 assert.match(nodes.chart.innerHTML,/viewBox="0 0 335 198"/);
+assert.equal(nodes.coverage.textContent,">99.99%");
 console.log("Verified presets, editable pools, first-maximum ties, costs, all slider positions and narrow-chart rendering.");

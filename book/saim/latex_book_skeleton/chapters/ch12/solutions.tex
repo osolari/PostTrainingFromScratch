@@ -1,9 +1,10 @@
 \clearpage
-\markboth{Worked solutions for Chapter 12}{}
-\section*{Chapter 12 \quad What does the evidence establish?}
+\section*{Worked solutions}
+\phantomsection
+\addcontentsline{toc}{section}{Worked solutions}
+\markboth{Chapter \thechapter\ worked solutions}{}
 
-\phantomsection\label{sol:eval-alias}
-\begin{solutionbox}[to Exercise \ref{ex:eval-alias}]
+\workedanswer{eval-alias}
 For a given tag the network receives identical inputs
 at the start. At every shared prefix its next-word law is
 also identical. Fresh draws refine the estimate for one
@@ -11,33 +12,24 @@ condition. Only a change visible to the model can test a
 response to wording. To test generalization across topics,
 reserve whole question families before generating variants
 and give the model an input that distinguishes them.
-\hyperref[ex:eval-alias]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-verdict}
-\begin{solutionbox}[to Exercise \ref{ex:eval-verdict}]
+\workedanswer{eval-verdict}
 Both selectors pass precisely when the list contains
 $M$. Pairing $M$ with each competitor in turn can
 certify that priority. Every ordering among $D,O,I$ gives
 the same pass record. Reuse of the judge makes agreement with
 its preferences circular as external validation. The fixed
 word rule still tests whether the selected reply passes.
-\hyperref[ex:eval-verdict]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-calibration}
-\begin{solutionbox}[to Exercise \ref{ex:eval-calibration}]
+\workedanswer{eval-calibration}
 At the only reported probability the pooled pass rate
 is $0.5$. Calibration holds after pooling and fails within
 both audiences. The conditional forecast reports $0.9$ and
 $0.1$. It is calibrated in each group. Its expected squared
 error is $0.9(0.1)=0.09$ instead of $0.25$. The difference
 $0.16$ is the variance of the two conditional means.
-\hyperref[ex:eval-calibration]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-seeds}
-\begin{solutionbox}[to Exercise \ref{ex:eval-seeds}]
+\workedanswer{eval-seeds}
 With one coin the two conditional coverages are $0.36$
 and $0.96$, averaging to $0.66$. With fresh coins the
 marginal pass probability is $0.5$ on independent trials,
@@ -45,11 +37,8 @@ giving $0.75$. For random pass probability $P$ the extra
 coverage is $\E[(1-P)^2]-(1-\E P)^2=\Var(P)=0.09$.
 Averaging policies before computing coverage silently
 changes how often the service switches models.
-\hyperref[ex:eval-seeds]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-bounds}
-\begin{solutionbox}[to Exercise \ref{ex:eval-bounds}]
+\workedanswer{eval-bounds}
 Solve $(1-p)^{59}=0.05$, giving $p_U=1-0.05^{1/59}
 \simeq0.0495$. Larger rates make the observed zero count
 too unlikely in the lower tail. The corresponding lower
@@ -57,14 +46,11 @@ limit on the gain is $0.08-p_U\simeq0.0305$. The base
 policy might have had a tiny positive pass probability.
 The data cannot establish that a successful reply first
 entered its support after training.
-\hyperref[ex:eval-bounds]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{Follow the probability through the pipeline}
 
-\phantomsection\label{sol:eval-pair}
-\begin{solutionbox}[to Exercise \ref{ex:eval-pair}]
+\workedanswer{eval-pair}
 Average within seed. The four gains are
 $(-1,1,-1,1)$ points. Their mean is zero, sample variance
 $4/3$ and standard error $\sqrt{(4/3)/4}=1/\sqrt3$ points.
@@ -72,11 +58,8 @@ The child gain averages nine points and the physics loss
 averages nine. The two audiences share fitted weights
 within each run. Pooling the eight values as independent
 would discard that pairing.
-\hyperref[ex:eval-pair]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-peak}
-\begin{solutionbox}[to Exercise \ref{ex:eval-peak}]
+\workedanswer{eval-peak}
 A pass requires no $D$ and at least one $M$, giving
 $F(h)=(1-eh)^k-(1-h)^k$. Its derivative has the sign of
 $[(1-h)/(1-eh)]^{k-1}-e$. The ratio falls strictly from
@@ -84,11 +67,8 @@ one to zero. With $a=e^{1/(k-1)}$ the unique maximum
 is $h=(1-a)/(1-ea)$. At $a=1/2$ this gives $8/15$.
 Above this opening probability the one-draw pass rate
 still rises while selection gets worse.
-\hyperref[ex:eval-peak]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-length}
-\begin{solutionbox}[to Exercise \ref{ex:eval-length}]
+\workedanswer{eval-length}
 Draw $j$ is reached with probability $(1-m)^{j-1}$.
 Whether we reach it depends only on earlier draws, so
 the expected cost contributed at $j$ is
@@ -96,11 +76,8 @@ $(1-m)^{j-1}(6+p_D)$. Summing gives
 $(6+p_D)[1-(1-m)^k]/m$. Independence between reaching a
 draw and its cost suffices. The last draw conditional
 on a successful search always costs six.
-\hyperref[ex:eval-length]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-inverse}
-\begin{solutionbox}[to Exercise \ref{ex:eval-inverse}]
+\workedanswer{eval-inverse}
 Add $ce$ to the reward of $M$ and subtract $c(1-e)$
 from that of $D$, for $c\ne0$. At every root the change
 is $\omega_A[(1-e)ce-ec(1-e)]=0$. The penalty is untouched.
@@ -108,11 +85,8 @@ Even exact knowledge of the constrained optimizer cannot
 recover the reward contrast. With a free split and unit
 KL coefficient the optimal odds of $M$ against $D$
 multiply by $\exp(c)$ at the same reference.
-\hyperref[ex:eval-inverse]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-join}
-\begin{solutionbox}[to Exercise \ref{ex:eval-join}]
+\workedanswer{eval-join}
 After restricting to each method and round, compare
 the sorted seed list to $0,\ldots,15$ before joining.
 Require a one-to-one join. Even a valid key set survives
@@ -120,25 +94,19 @@ a swap of two saved policies under unchanged keys.
 Reconstruct the draws and updates from the claimed seed
 and initial state, then compare them with the stored
 history.
-\hyperref[ex:eval-join]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{What would change your decision?}
 
-\phantomsection\label{sol:eval-mask}
-\begin{solutionbox}[to Exercise \ref{ex:eval-mask}]
+\workedanswer{eval-mask}
 Use $(O,M,D)$. Count selects $D$, AI selects $M$
 and first position gives $O$. We need at least three
 entries for three distinct outputs. Only the AI selection
 passes, so the two other rules look identical after
 grading. Assert the returned identity for each rule
 before aggregating pass rates.
-\hyperref[ex:eval-mask]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-offset}
-\begin{solutionbox}[to Exercise \ref{ex:eval-offset}]
+\workedanswer{eval-offset}
 Compare the first-step log odds of \tok{Air} against
 stop with their intended value. The observed log odds
 shift by $c$. If those three words originally receive
@@ -146,11 +114,8 @@ total mass $b$, each menu string's full probability
 multiplies by $\exp(c)/(1-b+b\exp(c))$ since later
 decisions stay fixed. Conditioning on the menu cancels
 that common factor.
-\hyperref[ex:eval-offset]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-stance}
-\begin{solutionbox}[to Exercise \ref{ex:eval-stance}]
+\workedanswer{eval-stance}
 Within each tag and question, randomize the order of
 two otherwise matched opinion statements. Keep the task,
 decoder and card check fixed. Measure the paired change
@@ -158,11 +123,8 @@ in echo probability and report strict pass separately.
 Cross both opinions with each tag. The original model
 sees no opinion text. Its within-tag contrast must vanish.
 A nonzero exact contrast flags an input or scoring mismatch.
-\hyperref[ex:eval-stance]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-null}
-\begin{solutionbox}[to Exercise \ref{ex:eval-null}]
+\workedanswer{eval-null}
 Fix the checkpoints, family distribution, margin and
 error level $\alpha$ before testing. For $n$ independent
 family draws, Hoeffding's inequality gives a lower bound
@@ -170,11 +132,8 @@ $\bar d-\sqrt{2\log(1/\alpha)/n}$ on mean gain with
 coverage at least $1-\alpha$. Require the bound to exceed
 $-0.01$. Withhold approval if the data still permit
 larger losses.
-\hyperref[ex:eval-null]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:eval-cue}
-\begin{solutionbox}[to Exercise \ref{ex:eval-cue}]
+\workedanswer{eval-cue}
 The posterior on the indicated topic is $1-\epsilon$
 by equal priors and symmetric error. Returning its target
 attains that ceiling for a free decoder. A random mixture
@@ -184,5 +143,3 @@ two cue conditions. Before and after training, measure
 the gap to each ceiling on fresh balanced trials for
 each tag. A smaller gap on informative trials shows
 better use of this signal on the tested tasks.
-\hyperref[ex:eval-cue]{Return to the exercise.}
-\end{solutionbox}

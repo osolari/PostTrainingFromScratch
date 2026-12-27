@@ -1,53 +1,42 @@
 \clearpage
-\markboth{Worked solutions for Chapter 11}{}
-\section*{Chapter 11 \quad What did the student inherit?}
+\section*{Worked solutions}
+\phantomsection
+\addcontentsline{toc}{section}{Worked solutions}
+\markboth{Chapter \thechapter\ worked solutions}{}
 
-\phantomsection\label{sol:pipe-arrows}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-arrows}]
+\workedanswer{pipe-arrows}
 Both runs learn from $G$'s replies, filtered by the AI
 score. One inherits $s$ and the other $G$. Changing the
 parent changes the prior over first words as well as the
 frozen split. To isolate the latter, hold the fitted root
 fixed and switch only the conditional probability of $D$
 given \tok{Air} between its two inherited values.
-\hyperref[ex:pipe-arrows]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-hints}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-hints}]
+\workedanswer{pipe-hints}
 With prompt $x$, hint $h$ and rationale $z$, the trainer
 predicts $z$ given $(x,h)$. Even masked tokens can affect
 later hidden states. Rebuild the input from $x$ alone,
 keep an independently checked rationale and answer as
 targets, and preserve the hint in the generation log.
 Evaluate without hints.
-\hyperref[ex:pipe-hints]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-growth}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-growth}]
+\workedanswer{pipe-growth}
 Both process 64 accepted records during training and
 accept one quarter of the proposals. The second generates
 and checks four times as many proposals. Token counts may
 differ. Sixty-four retained draws could all spell $M$,
 while the first team might have retained several distinct
 texts. Count both draws and distinct strings.
-\hyperref[ex:pipe-growth]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-copies}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-copies}]
+\workedanswer{pipe-copies}
 A winner is $M$ with probability $1-0.5^2=0.75$.
 It is $D$ with probability $0.5^2-0.4^2=0.09$. Fitting
 the first word gives $\omega_A=0.84$. The student returns $M$
 with probability $0.70$ and $D$ with probability $0.14$.
 Filtering reduced the rate of echoes in the retained texts
 but increased it in the student relative to the source.
-\hyperref[ex:pipe-copies]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-temperature}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-temperature}]
+\workedanswer{pipe-temperature}
 All four transformed leaves remain equally likely,
 giving $\omega_A=1/2$. The root masses before heating are
 $(1/2,1/4,1/4)$. Locally, $\omega_A$ becomes
@@ -58,25 +47,19 @@ Write $b$ for the second teacher's opening probability.
 The student gradient is $\omega_A-\mathbf1\{\text{opens with Air}\}$,
 with variance $b(1-b)$. The exact target gives its mean
 $\omega_A-b$ with variance zero.
-\hyperref[ex:pipe-temperature]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{What changes under training?}
 
-\phantomsection\label{sol:pipe-budget}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-budget}]
+\workedanswer{pipe-budget}
 For $n$ requests, compare
 $(1000+7n)/(0.90n)$ with $36/0.96$. The student is
 cheaper when $1000<26.75n$, first at $n=38$.
 This ratio of cost to expected successes allows the
 student to miss more requests. A service with a strict
 minimum success rate above $0.90$ would reject it.
-\hyperref[ex:pipe-budget]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-recover}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-recover}]
+\workedanswer{pipe-recover}
 Since $g_y=p_y a_y/\E_p[a_Y]$, dividing by $a_y$ and
 normalizing gives
 $\E_p[f]=\E_g[f/a]/\E_g[1/a]$.
@@ -87,11 +70,8 @@ the missing mass.
 Knowing the rate $r$ gives $p_y=r g_y/a_y$ at each
 positive entry of $a$. If only $D$ is excluded, its mass
 is the remainder.
-\hyperref[ex:pipe-recover]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-swap}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-swap}]
+\workedanswer{pipe-swap}
 The swap preserves teacher entropy. Subtracting the
 original forward loss from the new one gives
 $(T_M-T_D)\log(p_M/p_D)
@@ -100,69 +80,51 @@ The reverse loss changes by
 $\omega_A(1-2e)\log(T_M/T_D)$. The gradient of $\omega_A$ in the
 root logits is nonzero in the interior, so the reverse
 gradients agree exactly when $e=1/2$ or $T_M=T_D$.
-\hyperref[ex:pipe-swap]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-order}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-order}]
+\workedanswer{pipe-order}
 Both orders yield weights proportional to
 $p_i\exp(u_i+v_i)$. The first normalizer is common to
 all entries. With a reset only the last reward survives.
 Take $u_M=\log 2$ with all other entries zero and
 $v=0$. Ending with $v$ leaves the original odds of $M$
 against $O$. Ending with $u$ doubles them.
-\hyperref[ex:pipe-order]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-reset}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-reset}]
+\workedanswer{pipe-reset}
 Arrange a known nonzero velocity before the transition.
 Feed the new stage a zero gradient tensor with no weight
 decay. A fresh optimizer leaves the parameters unchanged.
 A stale one moves them by $-0.9\eta v$. Also check the
 velocity and step counter directly. A missing gradient
 could skip the update and conceal the defect.
-\hyperref[ex:pipe-reset]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{Can we trust the comparison?}
 
-\phantomsection\label{sol:pipe-tail}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-tail}]
+\workedanswer{pipe-tail}
 The teacher has masses $0.72$ and $0.18$ on $M,O$.
 The omitted $0.10$ can be split arbitrarily since neither
 entry can overtake $O$. Putting it all on $I$ gives
 $\omega_A=0.72$ and all on $D$ gives $\omega_A=0.82$. Both yield the
 same export. Test both examples and require the importer
 to reject conditional data in full-distribution mode.
-\hyperref[ex:pipe-tail]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-trace}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-trace}]
+\workedanswer{pipe-trace}
 With $M$ ranked first, both logs give the same words,
 the same coverage and $V=1$. The correct first occurrence
 has a bad note. The replay incorrectly records all steps
 valid. Check the selected index and trace against the
 ordered pool keyed by generator, seed and trial. Swapping
 the two copies should reverse the process verdict.
-\hyperref[ex:pipe-trace]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-retry}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-retry}]
+\workedanswer{pipe-retry}
 The retention rates are $0.95$ and $0.55$. The harder
 prompt supplies $11/30$ of the pool. Weight retained
 examples by the reciprocal of their prompt's retention
 rate to restore equal mass in expectation. This leaves the
 within-prompt mixture of hinted and unaided answers intact.
 Compare against an unaided retry on the same failures.
-\hyperref[ex:pipe-retry]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-reuse}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-reuse}]
+\workedanswer{pipe-reuse}
 For seed $j$, subtract one fitted policy's exact $M$
 mass from the other's in a fixed order to obtain $d_j$.
 Use $\bar d$ and, for independent seed pairs, the sample
@@ -171,11 +133,8 @@ on the question and ballots. New questions and new judge
 responses require their own sampling design.
 Treating every list as an independent training run
 would ignore that lists share the fitted policy.
-\hyperref[ex:pipe-reuse]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:pipe-cross}
-\begin{solutionbox}[to Exercise \ref{ex:pipe-cross}]
+\workedanswer{pipe-cross}
 Match candidate pools, supervised budgets and seeds.
 Save both checkpoints and refine each with the same rule
 and budget. Measure each policy's single-draw $V$ and
@@ -184,5 +143,3 @@ first-draw arm from the selection arm at each stage. To claim
 practical erasure, predefine a negligible gap and require
 the initial paired confidence interval to lie above it and
 the final interval to lie within that tolerance.
-\hyperref[ex:pipe-cross]{Return to the exercise.}
-\end{solutionbox}

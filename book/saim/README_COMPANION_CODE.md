@@ -2,6 +2,8 @@
 
 Both explanations of the blue sky occur once in a three-sentence corpus. A teacher shows the model how to answer a child. What changes when a student asks?
 
+Each chapter has one self-contained HTML lab. Open the file in a browser with JavaScript enabled. The expandable sections show how the displayed numbers are calculated. The book places each group of 15 worked solutions directly after that chapter’s exercises. Select a solution heading to return to its question.
+
 ## Chapter 1 · Try it in a browser
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
@@ -78,7 +80,7 @@ The program saves the row and output orders, 288 weights, format version and com
 
 ## Chapter 3 · How many chances should we give a scorer?
 
-Open [selection.html](ch03/selection.html) locally. Use the slider to compare five and 64 candidates. Switch the audience to see the same pattern with the other opening word. Each draw in the interactive exercise is conditional on the four listed replies. The programs also test what happens when the model may generate any word.
+Open [selection.html](ch03/selection.html) locally. Start at five draws and choose **64**. Count falls from 89.84% to 32.71%, while Guarded approaches 100%. Switch the audience to see the same pattern with the other opening word. Each draw in the interactive exercise is conditional on the four listed replies. The programs also test what happens when the model may generate any word.
 
 | Step | What the program adds | Check |
 | --- | --- | --- |
@@ -99,7 +101,7 @@ Compare the file with [reward.json](reference/ch03/reward.json). The votes are c
 
 ## Chapter 4 · Which word earned the reward?
 
-Open [control.html](ch04/control.html). Hold the child tag fixed. Read the chance of starting with “Air” and the conditional chance of repeating it. Multiply the two to predict the probability of D. Lower β to 0.50 and check again. Switch from the fitted count reward to exact match. The scale changes as well as the ranking.
+Open [control.html](ch04/control.html). Hold the child tag fixed. Read the chance of starting with “Air” and the conditional chance of repeating it. Multiply the two to predict the probability of D. Lower β to 0.50 and check again. Switch from the fitted count reward to exact match. The scale changes as well as the ranking. The optimum on the tree can give the echo more probability than M. Proposition 4.1 explains why the original bigram cannot.
 
 | Step | What the program adds | Check |
 | --- | --- | --- |

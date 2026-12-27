@@ -93,6 +93,13 @@ const first=nodes.results.innerHTML;
 assert.match(first,/70.15%/);
 assert.match(first,/70.14%/);
 assert.match(first,/PPO · seed 0/);
+const study=read("reference/ch05/study.csv").trim().split("\n").map(line=>line.split(","));
+const hit=study[0].indexOf("hit");
+const final=study.filter(([arm,,round])=>arm==="four" && Number(round)===k);
+assert.equal(new Set(final.map(r=>r[1])).size,16);
+assert.equal(final.length,16);
+const meanHit=final.reduce((sum,r)=>sum+Number(r[hit]),0)/final.length;
+assert.ok(nodes.scope.textContent.includes((100*meanHit).toFixed(2)+"% mean hit rate across 16 seeds"));
 assert.equal(nodes.low["aria-pressed"],"true");
 assert.equal(nodes.hit.textContent,"79.59%");
 nodes.mid.click();
@@ -120,6 +127,8 @@ for (const tag of ["child","student"]) {
       assert.equal(nodes.vote.textContent,"75.00%");
       assert.doesNotMatch(nodes.results.innerHTML,/NaN|Infinity|undefined/);
       const s=lab.fit(n/100,beta);
+      assert.equal(nodes.mass["aria-valuetext"],n+"% echo probability");
+      assert.ok(nodes.finding.textContent.includes(nodes.hit.textContent));
       close(parseFloat(nodes.limit.style.left),100*s.limit);
       assert.equal(nodes.finding.textContent.includes("bigram cannot"),s.p[3]>=s.p[0]);
       Array.from("MOID").forEach((letter,i)=>{

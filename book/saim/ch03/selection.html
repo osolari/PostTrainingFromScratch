@@ -60,7 +60,7 @@ svg text { fill:var(--muted); font-size:12px }
 .distribution { padding:16px 22px; border-top:1px solid var(--line) }
 .distribution p { margin-top:5px }
 .table { margin:13px 0 10px }
-.grid { display:grid; grid-template-columns:2.25fr .68fr .68fr 1.1fr 1.1fr; align-items:center; gap:16px }
+.grid { display:grid; grid-template-columns:2.25fr minmax(76px,.68fr) minmax(68px,.68fr) minmax(136px,1.1fr) minmax(136px,1.1fr); align-items:center; gap:16px }
 .labels { font-size:13px; color:var(--muted); font-weight:600; padding-bottom:6px }
 .labels span:nth-child(2),.labels span:nth-child(3),.number { text-align:right }
 .row { border-top:1px solid #ebe8f0; padding:9px 0; line-height:1.32; font-size:14px }
@@ -101,12 +101,20 @@ details p { margin-top:10px; max-width:880px }
   .range input { height:30px }
   .choices span,button { padding:11px 0 }
   .intro,.finding p,details { font-size:15px }
-  svg text { font-size:15px }
+  svg text { font-size:17px }
   .grid { gap:8px 12px }
   .readouts div { font-size:13px }
   .legend::before { width:17px }
   .bar span,.bar small,.number { font-size:12px }
   .bar small { font-size:11px }
+}
+@media(max-width:380px) {
+  .grid { column-gap:8px }
+  .legend { gap:4px }
+  .legend::before { width:12px }
+  .readouts b { font-size:22px }
+  .bar { column-gap:3px }
+  .bar small { font-size:12px }
 }
 </style>
 </head>
@@ -114,7 +122,7 @@ details p { margin-top:10px; max-width:880px }
 <main>
 <header><span><strong>SAIM</strong> Post-Training from Scratch</span><span>Chapter 3</span></header>
 <h1>Can more choices make the answer worse?</h1>
-<p class="intro">Ask why the sky is blue. Two scorers agree on every training pair. One rewards a repeated word, the other penalizes it. Try 4 draws, then 64. How often does each scorer return the intended reply?</p>
+<p class="intro">Ask why the sky is blue. Two scorers agree on every training pair. One rewards a repeated word, the other penalizes it. Try 5 draws, then 64. How often does each scorer return the intended reply?</p>
 <noscript>Enable JavaScript to run this experiment locally.</noscript>
 <section aria-label="Best-of-N selection with a frozen policy">
   <div class="controls">
@@ -127,12 +135,12 @@ details p { margin-top:10px; max-width:880px }
     </fieldset>
     <div class="range">
       <div class="cap"><label for="budget">Candidate budget</label><output id="n" for="budget"></output></div>
-      <input type="range" min="1" max="64" step="1" value="32" id="budget">
+      <input type="range" min="1" max="64" step="1" value="5" id="budget">
     </div>
     <fieldset class="shortcuts">
       <legend>Jump to a budget</legend>
       <div class="presets">
-        <button type="button">1</button><button type="button">2</button><button type="button">4</button>
+        <button type="button">1</button><button type="button">2</button><button type="button">4</button><button type="button">5</button>
         <button type="button">8</button><button type="button">16</button><button type="button">32</button>
         <button type="button">64</button>
       </div>
@@ -147,8 +155,8 @@ details p { margin-top:10px; max-width:880px }
     <div class="finding" role="status" aria-live="polite" aria-atomic="true">
       <h2 id="target"></h2>
       <div class="readouts">
-        <div class="count"><span class="legend">Count</span><b id="success"></b></div>
-        <div class="guard"><span class="legend">Guarded</span><b id="guarded"></b></div>
+        <div class="count"><span class="legend"><span>Count · S<sub>N</sub></span></span><b id="success"></b></div>
+        <div class="guard"><span class="legend"><span>Guarded · h<sub>N</sub></span></span><b id="guarded"></b></div>
       </div>
       <p id="explain"></p>
       <p id="why"></p>
@@ -156,7 +164,7 @@ details p { margin-top:10px; max-width:880px }
   </div>
   <div class="distribution">
     <h2>Where does the probability go?</h2>
-    <p class="caption">The Chapter 2 policy assigns <b id="mass"></b> probability to these four complete strings, including their stop tokens. Each draw conditions on this set. For each scorer, compare the score <i>r</i> with the probability of returning that reply.</p>
+    <p class="caption">The Chapter 2 policy π₄ assigns <b id="mass"></b> probability to these four complete strings, including their stop tokens. The proposal <i>q</i> conditions on this set. For each scorer, compare the score <i>r</i> with the probability of returning that reply.</p>
     <div class="table" id="table"></div>
     <p class="caption" id="cue"></p>
   </div>
@@ -165,9 +173,10 @@ details p { margin-top:10px; max-width:880px }
   <summary>Derive the two curves</summary>
   <p>Divide each frozen policy probability by their sum to get the proposal probabilities <i>q</i>. Each independent draw returns the intended reply M, the other explanation O, the ice sentence I, or the repeated opening D. Keep duplicates and return the earliest draw with the highest score. Only an exact match to M counts as success here. This narrow check says nothing about other valid explanations.</p>
   <p>The count scorer ranks D above M, then O, then I. To return M, the pool must contain no D and at least one M. Start with the chance of avoiding D and subtract the chance of drawing only O and I.</p>
-  <p><b>Count</b> &nbsp; (1 − <i>q</i><sub>D</sub>)<sup>N</sup> − (<i>q</i><sub>O</sub> + <i>q</i><sub>I</sub>)<sup>N</sup></p>
+  <p><b>Count</b> &nbsp; S<sub>N</sub> = (1 − <i>q</i><sub>D</sub>)<sup>N</sup> − (<i>q</i><sub>O</sub> + <i>q</i><sub>I</sub>)<sup>N</sup></p>
   <p>The guarded scorer ranks M first and O second. D and I tie for last. When only D and I appear, the first draw wins. Its conditional chance of being D is <i>q</i><sub>D</sub> / (<i>q</i><sub>D</sub> + <i>q</i><sub>I</sub>).</p>
-  <p><b>Guarded</b> &nbsp; 1 − (1 − <i>q</i><sub>M</sub>)<sup>N</sup></p>
+  <p><b>Guarded</b> &nbsp; h<sub>N</sub> = 1 − (1 − <i>q</i><sub>M</sub>)<sup>N</sup></p>
+  <p>This is coverage, the probability that at least one M appears in the pool. The guarded scorer returns M whenever it is available. Even at 64 draws the probability of missing M is positive.</p>
   <p>Both curves use exact probabilities, rounded for display. The audience switch exchanges the two sky replies. The checkpoint’s symmetry leaves the probabilities unchanged in these roles. Neither scorer changes the policy weights.</p>
 </details>
 </main>
@@ -240,13 +249,13 @@ function bar(label, type, score, p) {
 }
 function table(texts, result) {
   const a = scores(texts,false), b = scores(texts,true);
-  let html = '<div class="grid labels"><span>Reply</span><span>Policy</span><span>Draw q</span>'+
+  let html = '<div class="grid labels"><span>Reply</span><span>Policy π₄</span><span>Draw q</span>'+
     '<span>Count</span><span>Guarded</span></div>';
   texts.forEach((text,j) => {
     const line = j===3 ? "<strong>"+text.split(" ")[0]+"</strong> "+texts[0] : text;
     html += '<div class="grid row '+(j===0 ? "match" : j===3 ? "repeat" : "")+'">'+
       '<div class="reply"><b>'+"MOID"[j]+'</b><span>'+line+'</span></div>'+
-      '<div data-label="Policy" class="number">'+(100*policy[j]).toFixed(4)+'%</div>'+
+      '<div data-label="Policy π₄" class="number">'+(100*policy[j]).toFixed(4)+'%</div>'+
       '<div data-label="Draw q" class="number">'+percentage(proposal[j])+'</div>'+
       bar("Count","count",a[j],result.count[j])+bar("Guarded","guard",b[j],result.guard[j])+'</div>';
   });

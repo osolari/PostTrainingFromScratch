@@ -1,165 +1,124 @@
 \clearpage
-\markboth{Worked solutions for Chapter 10}{}
-\section*{Chapter 10 \quad Who supplied the label?}
+\section*{Worked solutions}
+\phantomsection
+\addcontentsline{toc}{section}{Worked solutions}
+\markboth{Chapter \thechapter\ worked solutions}{}
 
-\phantomsection\label{sol:feedback-roles}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-roles}]
+\workedanswer{feedback-roles}
 The edit supplies $M$ as a supervised target. The judgment
 supplies a comparison for reward fitting or direct preference
 learning. The last pair carries source labels for self-play.
 Its first position identifies the data sample. Retain the
 draft, rubric or sampling checkpoint as appropriate.
 Only the second file records a preference decision.
-\hyperref[ex:feedback-roles]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-lost}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-lost}]
+\workedanswer{feedback-lost}
 Each such repair adds one fully valid play while leaving $V$
 unchanged. With $k$ repairs among $n$ records the fraction
 rises by $k/n$. With the same weights on the same words,
 supervised loss and gradient are identical before and after
 repair. Learning to predict the note would require an output
 for the count after the opening word and a loss on that output.
-\hyperref[ex:feedback-lost]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-tie}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-tie}]
+\workedanswer{feedback-tie}
 Two copies of $M$ have score difference zero for every
 parameter setting. Their loss is the constant $\log 2$.
 The distinct pair pulls the difference toward zero and
 adds curvature even at equality. Dropping both removes this
 constraint. Dropping only identical pairs can still rescale
 a mean loss relative to a separate penalty.
-\hyperref[ex:feedback-tie]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-mass}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-mass}]
+\workedanswer{feedback-mass}
 Within each order $M$ has support $0.36/0.40=0.9$ and
 $0.12/0.60=0.2$. Their mean is $0.55$. Pooling first gives
 $(0.36+0.12)/(0.40+0.60)=0.48$. Drawing the order uniformly
 and retaining only A or B outputs makes the reversed order
 account for $60\%$ of retained cases.
-\hyperref[ex:feedback-mass]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-copies}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-copies}]
+\workedanswer{feedback-copies}
 Two wins and zero losses give $2.5/3=5/6$ and log odds
 $\log 5$. Forty apparent wins give $40.5/41=81/82$ and
 $\log 81$. Repetition can give a pair more weight in the
 training distribution. It supplies no additional draw
 from the judge.
-\hyperref[ex:feedback-copies]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{What can the update learn?}
 
-\phantomsection\label{sol:feedback-alternating}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-alternating}]
+\workedanswer{feedback-alternating}
 A step raises the odds relative to target to the power
 $1-1/\lambda$. The first step yields $16^{-3/2}=1/64$ and
 the next $1/8$. Every full cycle multiplies each log odds
 error by $-3/4$. Both even and odd errors tend to zero.
 On this finite menu the normalized distributions therefore
 converge to $h$.
-\hyperref[ex:feedback-alternating]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-cycle}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-cycle}]
+\workedanswer{feedback-cycle}
 The three oriented score differences sum to zero. Each
 would have to equal $\log 5$ to match its label. The loss
 per difference $z$ is $\log(1+e^z)-(5/6)z$, strictly convex.
 Jensen's inequality gives the minimum at three equal
 differences, necessarily zero. All fitted probabilities are
 $1/2$, with one free common shift of the scores.
-\hyperref[ex:feedback-cycle]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-anchor}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-anchor}]
+\workedanswer{feedback-anchor}
 Write $p_t\propto q e^{a_t r}$. The normalizing term in
 $\log(p_t/q)$ is common to all replies and cancels at the
 next step. Hence $a_0=0$, $a_{t+1}=(1+a_t)/2$ and
 $a_t=1-2^{-t}$. The odds $p_t(D)/p_t(M)$ are
 $(q_D/q_M)6^{a_t}$, always below one, even in the limit.
-\hyperref[ex:feedback-anchor]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-dependence}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-dependence}]
+\workedanswer{feedback-dependence}
 Both err with probability $(1/5)^2+(1/2)(1/5)(4/5)=3/25$.
 Both succeed with probability $1-2/5+3/25=18/25$.
 Unanimity retains $21/25$, of which $3/21=1/7$ are wrong.
 Under independence the corresponding fractions are $17/25$
 and $1/17$. More agreement can accompany a higher error
 rate among the retained labels.
-\hyperref[ex:feedback-dependence]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-cache}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-cache}]
+\workedanswer{feedback-cache}
 Use a mock judge that always chooses A. Request $(M,D)$
 then $(D,M)$. Expect two calls and opposite winning identities.
 The faulty cache always returns the same identity. Key the
 ordered presentation, prompt, rubric, judge version and
 decoding settings. Include a draw identifier if repeated
 requests represent fresh stochastic judgments.
-\hyperref[ex:feedback-cache]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{How would we test the judge?}
 
-\phantomsection\label{sol:feedback-gradient}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-gradient}]
+\workedanswer{feedback-gradient}
 The loss is $\log(1+e^z)-a(z)z$. The frozen derivative is
 $2/3-4/5=-2/15$. Differentiating the target adds
 $-z\,a(z)(1-a(z))=-(4/25)\log 2$. At zero that extra
 term vanishes. For a finite-difference test of the intended
 update, cache the central target and reuse it for both
 perturbations.
-\hyperref[ex:feedback-gradient]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-collisions}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-collisions}]
+\workedanswer{feedback-collisions}
 For $i\ne j$ the code gives $(i,j)$ mass
 $h_i p_j/(1-p_i)$. The odds $h_i p_j/(h_j p_i)$ therefore
 acquire a factor $(1-p_j)/(1-p_i)$. Redrawing both conditions
 the original joint law on inequality, dividing both masses by
 $1-\sum_k h_kp_k$. That common factor preserves the odds.
-\hyperref[ex:feedback-collisions]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-critique}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-critique}]
+\workedanswer{feedback-critique}
 Pair each draft with its own critique and a length-matched
 generic reminder under the same rule. Randomize presentation,
 match revision budgets and grade blindly. This tests the
 extra value of specific advice. Then fit two copies of one
 student on the two sets of revisions with matched training
 budgets. Compare single draws on separate prompts.
-\hyperref[ex:feedback-critique]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-authorship}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-authorship}]
+\workedanswer{feedback-authorship}
 Present each fixed pair in both orders with both assignments
 of the two author labels, using fresh contexts. Within each
 order compare support for one fixed answer when tagged as the
 judge's own versus the other family's. Average paired changes
 over orders, then prompts. A judge could still favor its
 family's style when authorship is hidden.
-\hyperref[ex:feedback-authorship]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:feedback-drift}
-\begin{solutionbox}[to Exercise \ref{ex:feedback-drift}]
+\workedanswer{feedback-drift}
 Save replies from each policy on identical prompts and have
 both judges score both sets blindly with the same rubric.
 Let $s_{ij}$ be the mean for policy $i$ and judge $j$.
@@ -167,5 +126,3 @@ The contrast $(s_{44}-s_{04})-(s_{40}-s_{00})$ measures
 how much the apparent gain depends on the judge. Compare
 the same replies with fixed $V$ for card legality and
 independent readers for clarity.
-\hyperref[ex:feedback-drift]{Return to the exercise.}
-\end{solutionbox}

@@ -1,124 +1,89 @@
-\chapter{Worked solutions}
-\label{app:solutions}
-\markboth{Worked solutions for Chapter 1}{}
+\clearpage
+\section*{Worked solutions}
+\phantomsection
+\addcontentsline{toc}{section}{Worked solutions}
+\markboth{Chapter \thechapter\ worked solutions}{}
 
-\phantomsection\label{sol:tie}
-\begin{solutionbox}[to Exercise \ref{ex:tie}]
+\workedanswer{tie}
 The opening tie now favors \tok{Ice}. The remaining choices are unique,
 giving \tok{Ice melts in warm water} for both tags. Reordering preserves
 all counts and hence all six likelihoods.
-\hyperref[ex:tie]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:empty}
-\begin{solutionbox}[to Exercise \ref{ex:empty}]
+\workedanswer{empty}
 Neither the start row nor the \tok{Air} row has an observed stop.
 The empty response wins with $1/64$ against $(17/64)(1/32)=17/2048$.
-\hyperref[ex:empty]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:prefix}
-\begin{solutionbox}[to Exercise \ref{ex:prefix}]
+\workedanswer{prefix}
 Omitting the stop after \tok{around} inflates the log probability by
 $-\log(17/32)\simeq0.632523$ nats. Require $L+1$ targets ending in
 \texttt{END}, even for $L=0$.
-\hyperref[ex:prefix]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:offset}
-\begin{solutionbox}[to Exercise \ref{ex:offset}]
+\workedanswer{offset}
 Add $B_{s,:}$ to every row of $W$ and subtract it from both rows of
 $B$. Subtract each resulting row's end entry from the entire row.
 This preserves every logit difference. Student log odds against end
 give $W$ uniquely. The child's log odds minus the student's give
 $B_{c,:}$. This leaves $17\cdot15=255$ free entries.
-\hyperref[ex:offset]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:judge}
-\begin{solutionbox}[to Exercise \ref{ex:judge}]
+\workedanswer{judge}
 Write $d=r(P)-r(T)$. The log likelihood up to a constant is
 $kd-n\log(1+e^d)$. Its slope $k-n\sigma(d)$ decreases strictly.
 For $0<k<n$ the unique maximum occurs at $\log[k/(n-k)]$.
 For $k=n$ (including a single win), the supremum requires
 $d\to+\infty$, and for $k=0$ it requires $d\to-\infty$.
 A demonstration supplies no comparison trial under this model.
-\hyperref[ex:judge]{Return to the exercise.}
-\end{solutionbox}
 \clearpage
 \section*{Gradients and probabilities}
 
-\phantomsection\label{sol:stop}
-\begin{solutionbox}[to Exercise \ref{ex:stop}]
+\workedanswer{stop}
 In the last context the derivative is $17/32-1=-15/32$. The audience
 row also receives $1/64$ at the start and four contributions of $1/32$
 before the final context. The total is
 $1/64+4/32-15/32=-21/64$. The last error alone would overstate the
 increase in the audience's stop logit.
-\hyperref[ex:stop]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:odds}
-\begin{solutionbox}[to Exercise \ref{ex:odds}]
+\workedanswer{odds}
 The loss gradient difference between the two columns is $-1$ in the
 start row and $-1$ in the original child row. The chain rule multiplies
 the latter by $\lambda$ in $H$. Converting the step back to logits
 multiplies it by $\lambda$ again. The increments are
 $\eta(1+\lambda^2)$ for the child and $\eta$ for the student. All
 initial policies agree because $\lambda H=0$.
-\hyperref[ex:odds]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:mass}
-\begin{solutionbox}[to Exercise \ref{ex:mass}]
+\workedanswer{mass}
 By conditioning on the two supported answers, the restricted probability
 is $1/(1+e^{-2.0194})\simeq0.8828$. For unrestricted sampling,
 $\pi(P\mid s)\simeq e^{-2.8837}=0.0559$. The other strings carry most of
 the mass in the full distribution.
-\hyperref[ex:mass]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:overwrite}
-\begin{solutionbox}[to Exercise \ref{ex:overwrite}]
+\workedanswer{overwrite}
 Only the final prediction survives. Its target is the stop symbol and
 $p(\mathrm{Air}\mid\mathrm{around},c)=1/32$. The corrupted row sums
 to zero because it still contains one valid softmax gradient. A centered
 finite difference of the complete loss gives $-37/64$ instead of $1/32$.
-\hyperref[ex:overwrite]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:mean}
-\begin{solutionbox}[to Exercise \ref{ex:mean}]
+\workedanswer{mean}
 Full row rank gives a right inverse $X^+=X^\top(XX^\top)^{-1}$.
 Choose $\Theta_t=tX^+Y$. Then $X\Theta_t=tY$, so each position
 costs $\log(1+15e^{-t})\to0$. No finite logits give a target probability
 of one. The convex loss has infimum zero but never attains it. The
 unbounded parameter space permits this escape.
-\hyperref[ex:mean]{Return to the exercise.}
-\end{solutionbox}
 \clearpage
 \section*{Controls and interpretation}
 
-\phantomsection\label{sol:gap}
-\begin{solutionbox}[to Exercise \ref{ex:gap}]
+\workedanswer{gap}
 A has $\Delta_m=2$ and B has $\Delta_m=1$. Only B gives the plain text higher
 probability for the child and the technical text higher probability
 for the student. Adding a common offset to the margins can change
 their signs without changing $\Delta_m$.
-\hyperref[ex:gap]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:freeze}
-\begin{solutionbox}[to Exercise \ref{ex:freeze}]
+\workedanswer{freeze}
 After computing \texttt{g}, set \texttt{g[r] = dict.fromkeys(VOCAB, 0.0)}
 for each row \texttt{r} other than \texttt{"child"}. Pass this gradient
 to \texttt{apply}. All parameters on the student path remain fixed,
 giving $m_s=0$. The child margin is approximately $1.9846$.
-\hyperref[ex:freeze]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:weight}
-\begin{solutionbox}[to Exercise \ref{ex:weight}]
+\workedanswer{weight}
 Exchange tags and texts in Table~\ref{tab:slopes}. The student-only
 slopes are $(-139,-267)/64$. Linearity in the direction gives
 $m'_c=(406w-139)/64$ and $m'_s=(406w-267)/64$. Thus
@@ -126,21 +91,15 @@ $139/406<w<267/406$. For each such $w$, differentiability and the
 initial tie guarantee both rankings for sufficiently small positive
 steps. At either endpoint one slope vanishes and the first-order
 test is inconclusive.
-\hyperref[ex:weight]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:swap}
-\begin{solutionbox}[to Exercise \ref{ex:swap}]
+\workedanswer{swap}
 The audience rows start equal. Exchanging their labels exchanges their
 gradients and leaves the mean shared gradient unchanged. In the order
 $(P,T)$ the new child scores are $(-4.1134,-3.1856)$ and the student
 scores are $(-3.1856,-4.1134)$. A failure suggests an indexing error
 or unequal starting conditions.
-\hyperref[ex:swap]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:transfer}
-\begin{solutionbox}[to Exercise \ref{ex:transfer}]
+\workedanswer{transfer}
 Reserve i.i.d.\ topics, each with its own pair of texts. Both policies
 see the same paraphrases. For each topic $i$ average the paired
 differences of $\mathbf1[m_c>0,m_s<0]$ over its paraphrases to get
@@ -148,5 +107,3 @@ $d_i$. Report $\bar d$ with standard error $s_d/\sqrt n$ for $n>1$,
 where $s_d$ is the sample standard deviation across independent
 topics. Ice supplies only one text. This model would also need a topic
 input and a vocabulary covering the test words.
-\hyperref[ex:transfer]{Return to the exercise.}
-\end{solutionbox}

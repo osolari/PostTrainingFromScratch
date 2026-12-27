@@ -97,12 +97,17 @@ assert.equal(nodes.one["aria-pressed"],"true");
 assert.equal(nodes.zeros.textContent,"6 of 8");
 assert.match(nodes.g3.innerHTML,/−2\.000/);
 assert.match(nodes.g7.innerHTML,/\+2\.000/);
+assert.match(nodes.l7.innerHTML,/\+2\.048/);
+assert.equal(nodes.mean.textContent,"1.792");
+assert.equal(nodes.sd.textContent,"0.896");
 assert.match(nodes.l0.innerHTML,/width:0%/);
 nodes.two.click();
 assert.match(nodes.g0.innerHTML,/−0\.577/);
 nodes.radii.click();
 assert.equal(nodes.mean.textContent,"0.750");
 assert.equal(nodes.sd.textContent,"0.433");
+assert.match(nodes.l0.innerHTML,/\+0\.286/);
+assert.match(nodes.l6.innerHTML,/−0\.857/);
 assert.match(nodes.g6.innerHTML,/−1\.732/);
 for(const id of ["radii","first"]) {
   nodes[id].click();

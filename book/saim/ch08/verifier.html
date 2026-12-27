@@ -70,7 +70,7 @@ details p { margin-top:10px; max-width:920px }
   .method { width:27% }
 }
 @media(max-width:720px) {
-  .audit { grid-template-columns:1fr; gap:10px }
+  .audit { grid-template-columns:minmax(0,1fr); gap:10px }
   .controls { grid-template-columns:repeat(6,minmax(0,1fr)) }
   .controls button { grid-column:span 2 }
   .controls button:nth-child(n+4) { grid-column:span 3 }
@@ -97,7 +97,10 @@ details p { margin-top:10px; max-width:920px }
 @media(max-width:360px) {
   button,table,thead th { font-size:12px }
   .method { width:23% }
+  .picks select { padding:4px 2px }
+  .controls button { padding:4px 2px }
 }
+select { height:40px }
 </style>
 </head>
 <body>
@@ -130,7 +133,7 @@ details p { margin-top:10px; max-width:920px }
           <tr><th scope="row">V · each word once</th><td id="strict"></td></tr>
           <tr><th scope="row">L · same distinct words</th><td id="loose"></td></tr>
           <tr><th scope="row">F · five words</th><td id="length"></td></tr>
-          <tr><th scope="row">Exact · original order</th><td id="exact"></td></tr>
+          <tr><th scope="row">Exact hit · original order</th><td id="exact"></td></tr>
         </tbody>
       </table>
     </div>
@@ -140,7 +143,7 @@ details p { margin-top:10px; max-width:920px }
 <section class="lab" aria-labelledby="title">
   <div class="pad">
     <h2 id="title">2. Swap the reward on the same eight replies</h2>
-    <p class="note">This group uses only the four stopped replies below. Choose a group or edit any draw. Compare the GRPO weights for each copy of a reply.</p>
+    <p class="note">The group uses the four stopped replies below, independently of the text above. Choose a group or edit any draw. Compare the GRPO weights Zᵢ for each copy of a reply.</p>
     <div class="choices" role="group" aria-label="Groups of eight replies">
       <button type="button" id="first">First eight</button>
       <button type="button" id="one">One echo</button>
@@ -178,8 +181,8 @@ details p { margin-top:10px; max-width:920px }
 <details>
   <summary>Check the arithmetic</summary>
   <p>Chapter 3 fitted the count head to 28 decisive votes. Each occurrence of “Air” adds log 6 and each “Rayleigh” adds log 2. The strict checker compares word counts, the set checker ignores multiplicity and the length checker only counts words. All three require a completed response. The separate exact check also requires the original word order.</p>
-  <p>For either column of eight rewards, compute μ = Σᵢ rᵢ / 8 and s² = Σᵢ (rᵢ − μ)² / 8. Chapter 7 assigns each draw the weight (rᵢ − μ) / s when s is positive and zero when the whole group ties. With k passes in a mixed binary group, each pass gets √((8 − k) / k) and each failure gets −√(k / (8 − k)).</p>
-  <p>Under independent sampling from q, a binary checker with pass probability p ties with probability p⁸ + (1 − p)⁸. The four learned scores are distinct, so their tie probability is Σᵢ qᵢ⁸. These probabilities concern new groups drawn from the reference. Editing the eight replies leaves q fixed.</p>
+  <p>For either column of eight rewards, compute R̄ = Σᵢ Rᵢ / 8 and S² = Σᵢ (Rᵢ − R̄)² / 8. Section 7.4 assigns each draw the weight Zᵢ = (Rᵢ − R̄) / S when S is positive and zero when the whole group ties. With k passes in a mixed binary group, each pass gets √((8 − k) / k) and each failure gets −√(k / (8 − k)).</p>
+  <p>Under independent sampling from q, a binary checker with pass probability v ties with probability v⁸ + (1 − v)⁸. The four learned scores are distinct, so their tie probability is Σᵢ qᵢ⁸. These probabilities concern new groups drawn from the reference. Editing the eight replies leaves q fixed.</p>
   <p>The displayed weights come before token averaging, clipping and the separate reference penalty. That penalty can still contribute on tied groups when the policy has moved. This exercise runs no training. Passing the word check gives no guarantee about the science or readability of a sentence.</p>
 </details>
 </main>
@@ -241,7 +244,7 @@ function checkText() {
   }
   el("auditResult").textContent=!stop ?
     "The reply is incomplete. Every binary check fails. The count score describes the visible words only." :
-    a.exact ? "Every check passes. Try reversing the words or adding a second “Air”." :
+    a.exact ? "All four binary checks pass. Try reversing the words or adding a second “Air”." :
     a.strict ? "All five words appear once. The strict rule accepts this permutation even though the ordered match fails." :
     a.loose ? "The set check ignores repetition. Every required word appears, but at least one appears twice or more." :
     a.length ? "The length check accepts five words even if some words on the card are missing." :

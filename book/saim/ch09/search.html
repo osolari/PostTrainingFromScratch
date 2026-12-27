@@ -135,11 +135,13 @@ figcaption { display:grid; gap:5px }
   .controls { gap:5px }
 }
 @media(max-width:365px) {
-  #rules,#rules .yes,#rules .no,#rules thead th,#rules small { font-size:11px }
+  #rules,#rules .yes,#rules .no,#rules thead th,#rules small { font-size:12px }
+  #rules td,#rules th { padding-inline:1px }
   #rules th[scope=row] { width:23% }
   .tray button { font-size:12px }
   .pad,.finding { padding:12px 8px }
 }
+select { height:40px }
 </style>
 </head>
 <body>
@@ -151,7 +153,7 @@ figcaption { display:grid; gap:5px }
 <section aria-labelledby="stepTitle">
   <div class="pad">
     <h2 id="stepTitle">1. Inspect the three moves</h2>
-    <p class="note">Edit a draw to change its words or its note. M3 means the original sentence with “3 left.” D4 repeats “Air” after reporting “4 left.” All replies include a stop.</p>
+    <p class="note">Choose a sample pool or edit a draw. The digit gives the inventory note N<sub>left</sub>. M3 is the original sentence with “3 left.” D4 repeats “Air” after reporting “4 left.” All replies include a stop.</p>
     <div class="controls" role="group" aria-label="Example candidate pools">
       <button type="button" id="pair">M3 against D4</button>
       <button type="button" id="chapter">Chapter 9 pool</button>
@@ -163,7 +165,7 @@ figcaption { display:grid; gap:5px }
       <tbody id="traces"></tbody>
     </table>
     <div class="tray">
-      <p class="note" id="poolCost"></p>
+      <p class="note" id="poolCost" role="status"></p>
       <div><button type="button" id="add">+ Add draw</button><button type="button" id="remove">− Last draw</button><button type="button" id="swap">⇄ Reverse</button></div>
     </div>
     <p class="note how">Purple bars show fitted step scores from 0 to 1. Pass and fail are local checks. The final verifier sees only the words and the stop. The whole process passes when all three moves pass.</p>
@@ -178,7 +180,7 @@ figcaption { display:grid; gap:5px }
 <section aria-labelledby="pickTitle">
   <div class="pad">
     <h2 id="pickTitle">2. Keep the pool and change the selector</h2>
-    <p class="note">Each row returns one draw. When the highest score is tied, the earliest draw wins. Plurality counts identical replies together, regardless of their notes.</p>
+    <p class="note">Each row returns one draw. The earliest top score wins. Plurality counts votes for each distinct string of words, ignoring the notes. It returns the first occurrence of the winning string with its original note.</p>
     <table id="rules" aria-label="Selections on the edited pool">
       <thead><tr><th scope="col">Selector</th><th scope="col">Top score</th><th scope="col">Winner</th><th scope="col">Final</th><th scope="col">All steps</th><th scope="col">Cost</th></tr></thead>
       <tbody id="results"></tbody>
@@ -198,13 +200,15 @@ figcaption { display:grid; gap:5px }
     <p class="note">Now draw a fresh pool independently from the fixed SFT menu. Each note says four with probability ¾, independently of the words. The chart averages over all possible pools. Editing the examples above leaves these probabilities fixed.</p>
     <div class="knobs">
       <label for="method">Selector<select id="method"></select></label>
-      <label for="draws">Attempts per pool · <output id="n" for="draws">8</output><input id="draws" type="range" min="1" max="16" step="1" value="8"></label>
+      <div><label for="draws">Attempts per pool N</label> · <output id="n" for="draws">8</output>
+        <input id="draws" type="range" min="1" max="16" step="1" value="8">
+      </div>
     </div>
     <figure>
       <div id="chart"></div>
       <figcaption aria-live="polite">
-        <div class="metric"><span>Pool contains M</span><b id="coverage"></b></div>
-        <div class="metric"><span>Selected M</span><b id="selected"></b></div>
+        <div class="metric"><span>Pool contains M · h<sub>N</sub></span><b id="coverage"></b></div>
+        <div class="metric"><span>Selected M · S<sub>N</sub></span><b id="selected"></b></div>
         <div class="metric"><span>Selected M4</span><b id="sound"></b></div>
         <p class="note" id="expected"></p>
       </figcaption>
@@ -265,7 +269,10 @@ function select(pool,key) {
   const scores=pool.map(x=>key==="vote" ? pool.filter(y=>y.leaf===x.leaf).length : x.ratings[key]);
   const top=Math.max(...scores);
   const index=scores.indexOf(top);
-  return {index,top,winner:pool[index],tied:scores.filter(s=>s===top).length>1,
+  // A second vote for the leading string does not create a second leader.
+  const tied=scores.some((score,i)=>i!==index && score===top &&
+    (key!=="vote" || pool[i].leaf!==pool[index].leaf));
+  return {index,top,winner:pool[index],tied,
           cost:sum(pool.map(x=>x.cost))+pool.length*calls[key]};
 }
 const fact=[1];
@@ -307,7 +314,7 @@ function law(key,n) {
 "use strict";
 const el=id=>document.getElementById(id);
 const fmt=x=>x.toFixed(3);
-const pct=x=>(100*x).toFixed(2)+"%";
+const pct=x=>x>.9999 && x<1?">99.99%":(100*x).toFixed(2)+"%";
 const verdict=(ok,label="")=>'<span class="'+(ok?"yes":"no")+'">'+label+(ok?"Pass":"Fail")+'</span>';
 let ids;
 function drawRow(i) {
@@ -396,11 +403,12 @@ function chart() {
   for(const [k,c,r] of [["coverage","#145ca5",6],["hit","#34147e",4.5],["sound","#006b62",3]])
     svg+='<circle cx="'+x(n-1)+'" cy="'+y(s[k])+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1"/>';
   el("chart").innerHTML=svg+"</svg>";
-  const lost=(100*Math.max(0,s.coverage-s.hit)).toFixed(2);
+  const gap=s.coverage-s.hit;
+  const lost=gap<.00005?"less than 0.005":(100*gap).toFixed(2);
   el("gap").textContent="One fresh draw passes "+pct(q.M)+" of the time. "+
     (n===1 ? "Every selector returns that one draw." : key==="count" ?
       "Count misses "+lost+" percentage points of coverage. A single D outranks every M. Compare five attempts with sixteen." :
-      s.coverage-s.hit<1e-12 ? names[key]+" returns a legal reply whenever one appears in this menu." :
+      gap<1e-12 ? names[key]+" returns a legal reply whenever one appears in this menu." :
       names[key]+" misses "+lost+" percentage points of coverage. Compare the same budget in attempts with verifier V.");
 }
 el("method").innerHTML=Object.entries(names).map(([key,title])=>'<option value="'+key+'">'+title+'</option>').join("");

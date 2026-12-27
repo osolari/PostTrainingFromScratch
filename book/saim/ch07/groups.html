@@ -44,7 +44,7 @@ tr>*:last-child { padding-right:0 }
 .draw span { color:var(--slate); font-size:13px; width:14px }
 .inputs { width:110px }
 .measure { width:13% }
-.adv { width:31% }
+.adv { width:29% }
 .value { display:grid; grid-template-columns:minmax(0,1fr) 68px; align-items:center; gap:8px; color:var(--purple) }
 .gain { color:var(--teal) }
 .loss { color:var(--red) }
@@ -95,8 +95,8 @@ details p { margin-top:10px; max-width:920px }
   th,td { padding:6px 3px }
   .draw { gap:3px }
   .draw span { width:10px }
-  select { width:53px; padding:2px }
-  .inputs { width:70px }
+  select { width:60px; min-width:60px; padding:2px }
+  .inputs { width:76px }
   .measure { width:16% }
   .adv { width:22% }
   .controls { gap:5px }
@@ -104,11 +104,12 @@ details p { margin-top:10px; max-width:920px }
 }
 @media(max-width:360px) {
   dt,table,thead th { font-size:12px }
-  .draw span { display:none }
-  .inputs { width:55px }
-  .measure { width:17% }
-  .adv { width:22% }
+  .inputs { width:74px }
+  .measure { width:16% }
+  .adv { width:21% }
+  td,th { padding-inline:2px }
 }
+select { height:40px }
 </style>
 </head>
 <body>
@@ -126,8 +127,8 @@ details p { margin-top:10px; max-width:920px }
     <button type="button" id="tied">All equal</button>
   </div>
   <dl class="metrics">
-    <div><dt>Group mean</dt><dd id="mean"></dd></div>
-    <div><dt>Population SD</dt><dd id="sd"></dd></div>
+    <div><dt>Mean R̄</dt><dd id="mean"></dd></div>
+    <div><dt>Group SD S</dt><dd id="sd"></dd></div>
     <div><dt>At the mean</dt><dd id="zeros"></dd></div>
   </dl>
   <section class="group" aria-labelledby="question">
@@ -135,10 +136,10 @@ details p { margin-top:10px; max-width:920px }
     <p class="note" id="provenance"></p>
     <table aria-labelledby="question" aria-describedby="scale">
       <thead><tr><th scope="col" class="inputs" id="field">Reply</th>
-        <th scope="col" class="measure">Score</th>
+        <th scope="col" class="measure">Score<br>Rᵢ</th>
         <th scope="col" class="measure">Other 7<br>mean</th>
-        <th scope="col" class="adv">RLOO</th>
-        <th scope="col" class="adv">GRPO</th></tr></thead>
+        <th scope="col" class="adv">RLOO<br>Aᵢ</th>
+        <th scope="col" class="adv">GRPO<br>Zᵢ</th></tr></thead>
       <tbody id="draws"></tbody>
     </table>
     <p class="note" id="scale">The marks at the center show zero. RLOO spans −4 to +4 in reward units. GRPO spans −3 to +3 in group standard deviations.</p>
@@ -152,10 +153,11 @@ details p { margin-top:10px; max-width:920px }
 </section>
 <details>
   <summary>Derive both columns</summary>
-  <p>Use the terminal scores <span class="math">r₁, …, r₈</span>. Write their mean as μ and compute the population standard deviation <span class="math">s = √[Σᵢ (rᵢ − μ)² / 8]</span>. Round only the displayed results.</p>
-  <p>RLOO withholds the current reply when computing its baseline. The other seven scores average <span class="math">bᵢ = (8μ − rᵢ) / 7</span>. Hence <span class="math">rᵢ − bᵢ = (8/7)(rᵢ − μ)</span>. With independent draws given the prompt, this baseline is independent of reply i.</p>
-  <p>GRPO uses <span class="math">(rᵢ − μ) / s</span> when s is positive. Thus every GRPO weight in this group equals its RLOO weight times <span class="math">7/(8s)</span>. That factor can change across groups. We use no stabilizer and assign zero weights explicitly when all scores agree.</p>
-  <p>For the sky prompt the sampling policy b equals the SFT reference q. Chapter 7’s RLOO trainer subtracts <span class="math">β log(b(y)/q(y))</span> from each terminal score before taking differences. Here that charge is zero. RLOO weights a whole reply. GRPO uses one relative weight on all tokens in the reply and adds its KL term separately.</p>
+  <p>Use the terminal scores <span class="math">R₁, …, R₈</span>. Write their mean as R̄ and compute the population standard deviation <span class="math">S = √[Σᵢ (Rᵢ − R̄)² / 8]</span>. Round only the displayed results.</p>
+  <p>For the sky prompt the sampling policy b equals the SFT reference q. The shaped return in Section 7.3 is <span class="math">Fᵢ = Rᵢ − β log[b(Yᵢ)/q(Yᵢ)]</span>. Here the charge is zero, so Fᵢ = Rᵢ. The radii use their binary scores directly.</p>
+  <p>RLOO withholds the current reply when computing its baseline. The other seven scores average <span class="math">B<sub>−i</sub> = (8R̄ − Rᵢ) / 7</span>. Hence <span class="math">Aᵢ = Rᵢ − B<sub>−i</sub> = (8/7)(Rᵢ − R̄)</span>. With independent draws given the prompt, this baseline is independent of reply i.</p>
+  <p>Section 7.4 uses <span class="math">Zᵢ = (Rᵢ − R̄) / S</span> when S is positive. Here each GRPO weight equals its RLOO weight times <span class="math">7/(8S)</span>. That factor can change across groups. We use no stabilizer and assign zero weights explicitly when all scores agree.</p>
+  <p>RLOO weights a whole reply. GRPO uses one relative weight on all tokens in the reply and adds its KL term separately.</p>
   <p>The table shows the weights before token averaging, clipping and the separate penalty. Replies share parameters, so a zero weight alone cannot guarantee an unchanged reply probability. The radii are a hand calculation. No policy is trained in this exercise.</p>
 </details>
 </main>

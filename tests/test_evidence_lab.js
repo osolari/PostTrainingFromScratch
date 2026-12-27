@@ -196,7 +196,8 @@ for(const arm of Object.keys(laws)){
 const nodes={},window={addEventListener(event,fn){this[event]=fn;}};
 for(const [,id] of html.split("<script")[0].matchAll(/ id="(\w+)"/g)){
   assert.ok(!nodes[id]);
-  nodes[id]={clientWidth:500,addEventListener(event,fn){this[event]=fn;}};
+  nodes[id]={clientWidth:500,addEventListener(event,fn){this[event]=fn;},
+             setAttribute(key,value){this[key]=value;}};
 }
 const document={getElementById:id=>nodes[id]};
 for(const id of ["n","share","child"])nodes[id].value=html.match(new RegExp('id="'+id+'"[^>]*value="([^"]+)"'))[1];
@@ -206,7 +207,7 @@ assert.equal(nodes.coverage.textContent,"99.94%");
 assert.equal(nodes.pass.textContent,"89.76%");
 assert.equal(nodes.lost.textContent,"10.18%");
 assert.match(nodes.finding.textContent,/93.07% with 2/);
-assert.match(nodes.paired.textContent,/−0.48/);
+assert.match(nodes.paired.textContent,/k = 4.*−0.48/);
 assert.match(nodes.liftRows.innerHTML,/56.16%.*84.37%.*53.11%.*21.70%.*54.64%.*53.03%.*1.2227.*1.2227/);
 assert.match(nodes.cells.innerHTML,/29.79%.*64.02%.*1.0270.*0.3371/);
 const initial=nodes.sharePlot.innerHTML;
@@ -239,6 +240,8 @@ for(const arm of spec.arms){
       nodes.child.input();
       assert.equal(nodes.lambda.textContent,(lambda/100).toFixed(2));
       assert.equal(nodes.mix.textContent,child+"%");
+      assert.equal(nodes.share["aria-valuetext"],nodes.lambda.textContent);
+      assert.equal(nodes.child["aria-valuetext"],nodes.mix.textContent);
       assert.doesNotMatch(nodes.sharePlot.innerHTML+nodes.liftRows.innerHTML,/NaN|undefined|Infinity/);
       assert.equal(nodes.searchPlot.innerHTML,first);
       assert.equal(nodes.cells.innerHTML,fixedFour);

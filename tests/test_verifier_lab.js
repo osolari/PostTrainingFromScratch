@@ -104,6 +104,13 @@ assert.equal(nodes.count.textContent,"3.584");
 const initial=nodes.rows.innerHTML;
 assert.match(initial,/\+2\.000/);
 assert.match(initial,/−1\.732/);
+for (const [rule,expected] of [["loose","+0.378"],["length","−2.646"],["strict","−1.732"]]) {
+  nodes.rule.value=rule;
+  nodes.rule.change();
+  assert.ok(nodes.groupResult.textContent.includes("+2.000 with the learned reward and "+expected));
+  const echoRow=nodes.rows.innerHTML.split("<tr>").find(row=>row.includes("D × 1"));
+  assert.deepEqual(Array.from(echoRow.matchAll(/<b>([^<]+)<\/b>/g),m=>m[1]),["+2.000",expected]);
+}
 for(const [id,pattern] of Object.entries({original:"1111",reverse:"1110",cut:"0000",ice:"0010",echo:"0100"})){
   nodes[id].click();
   assert.equal(verdict(),pattern);
@@ -116,6 +123,7 @@ assert.equal(verdict(),"0000");
 assert.equal(nodes.count.textContent,"1.792");
 assert.equal(nodes.auditResult.innerHTML,undefined);
 nodes.original.click();
+assert.match(nodes.auditResult.textContent,/four binary checks pass/);
 nodes.stop.checked=false;
 nodes.stop.change();
 assert.equal(verdict(),"0000");

@@ -37,7 +37,7 @@ legend, .cap { padding:0; font-size:14px; font-weight:650; margin-bottom:7px }
 .options input:focus-visible + span, :focus-visible { outline:3px solid #2e5c8a; outline-offset:3px }
 .rate { flex:1; display:block }
 output { color:var(--indigo) }
-input[type=range] { display:block; margin:0; width:100%; accent-color:var(--indigo); cursor:pointer }
+input[type=range] { display:block; margin:0; width:100%; height:32px; accent-color:var(--indigo); cursor:pointer }
 input:disabled { cursor:default }
 .rate small { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-top:2px }
 .graph { padding:18px 22px 15px }
@@ -59,7 +59,7 @@ input:disabled { cursor:default }
 .graph p { margin-top:5px }
 .notes { padding:15px 22px 18px; border-top:1px solid var(--line); background:#f9fbfa }
 .notes h2 { color:#254537 }
-.margins { display:flex; gap:16px; flex-wrap:wrap; margin:11px 0 }
+.margins { display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:11px 0 }
 .margins div { flex:1; font-size:14px; color:var(--muted) }
 .margins b { display:block; font-size:23px; color:var(--ink); font-weight:630; letter-spacing:-.02em }
 .margins div:last-child b { color:var(--green) }
@@ -98,6 +98,13 @@ td:first-child, th:first-child { text-align:left; padding-left:0 }
   .reading span { margin-bottom:2px; text-align:left }
   .margins b { font-size:18px }
 }
+@media(max-width:380px) {
+  main { padding-inline:10px }
+  .controls,.graph,.notes { padding-inline:10px }
+  .margins { gap:5px }
+  .margins div { font-size:12px }
+  .margins b { font-size:17px }
+}
 </style>
 </head>
 <body>
@@ -133,11 +140,11 @@ td:first-child, th:first-child { text-align:left; padding-left:0 }
   <div class="notes" aria-live="polite" aria-atomic="true">
     <h2>Which explanation wins?</h2>
     <div class="margins">
-      <div>Child margin<b id="child"></b></div>
-      <div>Student margin<b id="student"></b></div>
-      <div>Audience gap<b id="gap"></b></div>
+      <div>Child margin <i>m</i><sub>c</sub><b id="child"></b></div>
+      <div>Student margin <i>m</i><sub>s</sub><b id="student"></b></div>
+      <div>Audience gap Δ<sub>m</sub><b id="gap"></b></div>
     </div>
-    <p class="caption">The margin is log P(plain) − log P(technical), in nats. The audience gap is the child margin minus the student margin.</p>
+    <p class="caption">For reader <i>a</i>, the margin <i>m</i><sub>a</sub> = ln π<sub>θ</sub>(P | <i>a</i>) − ln π<sub>θ</sub>(T | <i>a</i>) compares the same plain and technical replies in nats. The audience gap Δ<sub>m</sub> = <i>m</i><sub>c</sub> − <i>m</i><sub>s</sub> measures how much this margin changes with the tag.</p>
     <p id="inference"></p>
     <p id="greedy"></p>
   </div>
@@ -228,7 +235,7 @@ const percent = x => (100*x).toFixed(3) + "%";
 const width = x => (100*x/0.40) + "%";
 const signed = x => (Math.abs(x) < 1e-12 ? "0.0000" : (x > 0 ? "+" : "−") + Math.abs(x).toFixed(4));
 const names = ["Child", "Student"];
-const labels = ["Plain · Child demonstration", "Technical · Student demonstration", "Ice · Unrelated sentence"];
+const labels = ["P · Plain · Child demonstration", "T · Technical · Student demonstration", "I · Ice · Unrelated sentence"];
 el("baseline").textContent = "Before the update · " + percent(baseline);
 sentences.forEach((text,i) => {
   const row = document.createElement("div");
@@ -237,6 +244,7 @@ sentences.forEach((text,i) => {
   for (const name of names) {
     const cell = document.createElement("div");
     cell.className = "reading";
+    cell.setAttribute("role","img");
     cell.dataset.tag = name;
     cell.innerHTML = '<div class="track" aria-hidden="true"><i class="fill"></i><i class="tick"></i></div><span></span>';
     cell.querySelector(".tick").style.left = width(baseline);
@@ -256,7 +264,7 @@ function render() {
     const x = Math.exp(scores[i%2][Math.floor(i/2)]);
     cell.querySelector(".fill").style.width = width(x);
     cell.querySelector("span").textContent = percent(x);
-    cell.querySelector("span").setAttribute("aria-label", cell.dataset.tag + " " + percent(x));
+    cell.setAttribute("aria-label", cell.dataset.tag + " " + percent(x) + ", before update " + percent(baseline));
   });
   tags.forEach((tag,i) => el(tag).textContent = signed(margins[i]));
   el("gap").textContent = signed(margins[0] - margins[1]);

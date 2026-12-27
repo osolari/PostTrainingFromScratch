@@ -6,6 +6,7 @@ const vm=require("node:vm");
 const read=name=>readFileSync(join(__dirname,"../book/saim",name),"utf8");
 const child=JSON.parse(read("reference/ch04/control.json")).tags.child;
 const html=read("ch10/judge.html");
+for(const id of ["bias","round"])assert.ok(html.includes('<label for="'+id+'">'));
 const model=html.match(/<script id="model">([\s\S]*?)<\/script>/)[1];
 const ui=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const lab=vm.runInNewContext(model+"\n({words,pairs,q,r,compare,lines,curves})");
@@ -95,7 +96,7 @@ assert.match(nodes.votes.textContent,/favor M/);
 assert.match(nodes.contrast.textContent,/favors D/);
 assert.match(nodes.source.textContent,/seed 1 · trial 36/);
 const chart=nodes.chart.innerHTML;
-const pct=x=>(100*x).toFixed(2)+"%";
+const pct=x=>x>0 && x<0.00005 ? "<0.01%" : (100*x).toFixed(2)+"%";
 for(const [i,[seed,trial,a,b]] of lab.pairs.entries()) {
   nodes.pair.value=String(i); nodes.pair.change();
   assert.equal(nodes.source.textContent,"SFT · seed "+seed+" · trial "+trial+" · draws 1 and 2");
@@ -122,14 +123,18 @@ for(const metric of "MOIDH") {
   for(let t=0;t<=4;t++) {
     nodes.round.value=String(t); nodes.round.input();
     assert.equal(nodes.t.textContent,t);
+    assert.equal(nodes.metricTitle.textContent,"OI".includes(metric)?"P("+metric+")":"H (nats)");
     assert.doesNotMatch(nodes.chart.innerHTML,/NaN|Infinity|undefined/);
     assert.equal(nodes.chart.innerHTML.match(/<polyline/g).length,3);
     for(const curve of lab.curves) {
       const row=curve[t];
-      assert.ok(nodes.readout.textContent.includes(metric==="H"?row.H.toFixed(3):pct(row[metric])));
+      const value=metric==="H"?row.H.toFixed(3):pct(row[metric]);
+      assert.ok(nodes.results.innerHTML.includes('<td class="focus">'+value+'</td>'));
+      assert.ok(nodes.readout.textContent.includes(value));
       assert.ok(nodes.results.innerHTML.includes(pct(row.D)));
       assert.ok(nodes.results.innerHTML.includes(pct(row.M)));
-      assert.ok(nodes.results.innerHTML.includes(row.H.toFixed(3)));
+      const extra="OI".includes(metric)?value:row.H.toFixed(3);
+      assert.ok(nodes.results.innerHTML.includes(">"+extra+"</td></tr>"));
     }
   }
 }

@@ -1,158 +1,115 @@
 \clearpage
-\markboth{Worked solutions for Chapter 5}{}
-\section*{Chapter 5 \quad Checking the rollout law}
+\section*{Worked solutions}
+\phantomsection
+\addcontentsline{toc}{section}{Worked solutions}
+\markboth{Chapter \thechapter\ worked solutions}{}
 
-\phantomsection\label{sol:ppo-selection}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-selection}]
+\workedanswer{ppo-selection}
 $D$ wins whenever it occurs. Its frequency tends to
 $1-(1-q_D)^2\simeq0.03432$, almost twice $q_D\simeq0.01731$.
 The ratio test establishes agreement with the logged probabilities.
 Both numerator and denominator can omit the same selection step.
-\hyperref[ex:ppo-selection]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-two}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-two}]
+\workedanswer{ppo-two}
 The ratios are $1.1$ and $0.9$. Their product is
 $p_D/b_D=0.99$. At collection $b_D=0.024$ and
 $b_D/q_D\simeq1.38659$. The stored sum is
 $2\log6-\log(0.024/q_D)\simeq3.25667$. The two comparisons
 are compatible because $q_D<p_D<b_D$.
-\hyperref[ex:ppo-two]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-nats}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-nats}]
+\workedanswer{ppo-nats}
 The tangent bound $\log u\le u-1$ gives nonnegativity.
 At each live prefix $\sum_a b(a\mid s)\rho(s,a)=1$.
 Thus the linear corrections have zero mean, summing over the
 finite tree. The chain rule combines the remaining terms
 into $\log[b(Y)/p(Y)]$ with expectation $\DKL(b\Vert p)$.
-\hyperref[ex:ppo-nats]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-pad}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-pad}]
+\workedanswer{ppo-pad}
 Subtracting the infinities produces an undefined value and
 multiplying by zero leaves it undefined. Gather valid entries
 before subtraction, with the original reduction. Compare an
 unpadded $M$ with $M$ padded to the length of $D$. Require
 identical finite losses and gradients and zero padding gradient.
-\hyperref[ex:ppo-pad]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-double}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-double}]
+\workedanswer{ppo-double}
 Fix positive $b\ne q$ and average full returns using $b$ at
 $\beta=0$ and $1$. The drop should be $\DKL(b\Vert q)$.
 A double charge doubles the drop. Resetting the reference
 makes it zero. At $b=q$ each log ratio vanishes in all three cases.
-\hyperref[ex:ppo-double]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{What survives clipping?}
 
-\phantomsection\label{sol:ppo-group}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-group}]
+\workedanswer{ppo-group}
 The mean clipped term is $(1.2-1.4)/2=-0.1$.
 The mean advantage gives zero. For a common ratio, sum positive
 and negative advantages separately. Multiply the first sum by
 $\min(\rho,1.2)$ and the second by $\max(\rho,0.8)$. Keep the
 original denominator.
-\hyperref[ex:ppo-group]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-bends}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-bends}]
+\workedanswer{ppo-bends}
 The positive term flattens when $d/d_0$ reaches $1.2$,
 at $d\simeq0.03762$. The negative term flattens when
 $(1-d)/(1-d_0)$ reaches $0.8$, at $d\simeq0.22508$.
 The repeat ratio there is $0.8+0.2/d_0\simeq7.18$.
 These thresholds concern the actor surrogate alone.
-\hyperref[ex:ppo-bends]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-baseline}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-baseline}]
+\workedanswer{ppo-baseline}
 The signs survive. The $D$ ratio is two and its term is flat.
 The $M$ ratio is $0.96764$ to five decimals, so its weighted
 term is $(1-d)(A(H,M)-c)$. Its derivative increases by $c$.
 Without clipping the second term $d(A(H,D)-c)$ contributes
 the opposite change, leaving the derivative unchanged.
-\hyperref[ex:ppo-baseline]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-alias}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-alias}]
+\workedanswer{ppo-alias}
 At initialization both denominators have the correct value and
 zero derivative. With $d=2d_0$ the correct repeat ratio is two,
 so its positive term has zero slope. The faulty ratio reads one
 on every pass. In logit $z_D$ the faulty slope is
 $A(H,D)(1-d)>0$. Test that term alone.
-\hyperref[ex:ppo-alias]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-width}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-width}]
+\workedanswer{ppo-width}
 At $p=b$ both slopes agree. The second update can differ.
 Use one $D$ with fixed positive fork advantage and no entropy bonus.
 Disable the norm cap and update only $z_D$. Divide the log odds change from $d_0$ to
 $1.2d_0$ by the common positive first gradient to set the step
 size. Only the narrower clip zeros the next gradient.
-\hyperref[ex:ppo-width]{Return to the exercise.}
-\end{solutionbox}
 
 \clearpage
 \section*{What should we preserve?}
 
-\phantomsection\label{sol:ppo-length}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-length}]
+\workedanswer{ppo-length}
 On every draw $T=6+\mathbf1_{\{Y=D\}}$. Even the two empirical
 averages on the same batch differ by exactly six. Moving mass
 from $O$ to $M$ raises the hit rate and leaves both statistics
 unchanged.
-\hyperref[ex:ppo-length]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-floor}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-floor}]
+\workedanswer{ppo-floor}
 Write $x=p_I$. The gap $\DKL(p\Vert u)$ splits into binary KL
 for $I$ versus its complement plus $1-x$ times conditional KL
 on the complement. Keep the conditional law of $u$. Binary KL
 increases above $u_I<q_I$, so $x=q_I$.
 Then $p_M=u_M(1-q_I)/(1-u_I)\simeq0.61457$. The cost is
 $q_I\log(q_I/u_I)+(1-q_I)\log[(1-q_I)/(1-u_I)]\simeq0.12106$.
-\hyperref[ex:ppo-floor]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-entropy}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-entropy}]
+\workedanswer{ppo-entropy}
 Let $E_0,E_H$ be the current root and fork entropies.
 Factoring the leaf law gives $E_0+hE_H$, where $h=p(H)$.
 The expected bonus is $E_0+b(H)E_H$. Only the first expression
 differentiates the chance of visiting the fork. Its extra
 derivative is $h(1-h)E_H\simeq0.03447$ at $q$.
-\hyperref[ex:ppo-entropy]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-target}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-target}]
+\workedanswer{ppo-target}
 Take old value zero, advantage one and current value two.
 The intended target one pulls the scalar prediction down.
 The detached target three pushes it up under squared error.
 Save either the fixed target or the old prediction together
 with the advantage for every visited state.
-\hyperref[ex:ppo-target]{Return to the exercise.}
-\end{solutionbox}
 
-\phantomsection\label{sol:ppo-fresh}
-\begin{solutionbox}[to Exercise \ref{ex:ppo-fresh}]
+\workedanswer{ppo-fresh}
 Both process $4B$ reply occurrences with equal update counts.
 The fresh arm generates four times as many replies. Add a
 single pass over $B$ for equal draws and fewer updates.
 Across independent paired seeds compute final $p_M$ exactly
 for each arm. For $n$ pairs report the mean difference and
 its standard error $s_{\rm diff}/\sqrt n$.
-\hyperref[ex:ppo-fresh]{Return to the exercise.}
-\end{solutionbox}

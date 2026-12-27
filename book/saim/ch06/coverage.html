@@ -36,7 +36,7 @@ button[aria-pressed="true"] { color:white; background:var(--purple); border-colo
 dt,.note { color:var(--slate); font-size:14px }
 dd { color:var(--purple); font-size:25px; font-weight:650; letter-spacing:-.025em }
 #hit { color:var(--teal) }
-.panels { display:grid; grid-template-columns:9fr 11fr; padding:18px 20px; gap:30px }
+.panels { display:grid; grid-template-columns:minmax(0,9fr) minmax(0,11fr); padding:18px 20px; gap:30px }
 svg { display:block; width:100%; height:auto; margin-top:12px }
 .row { margin-top:11px; --color:var(--teal) }
 .row.o { --color:var(--blue) }
@@ -45,6 +45,7 @@ svg { display:block; width:100%; height:auto; margin-top:12px }
 .line { font-size:14px }
 .line b,.line strong { color:var(--color); font-size:15px }
 .line b { margin-right:6px }
+.line strong { flex-shrink:0 }
 .track { background:#efedf4; position:relative; height:11px; margin:5px 0 0; border-radius:2px }
 .track span,.track i { display:block; position:absolute }
 .track span { height:100%; background:var(--color); border-radius:2px }
@@ -84,6 +85,7 @@ details p { margin-top:10px; max-width:920px }
   .controls,.metrics,.panels,.comparison,#finding { padding:13px 10px }
   .presets { gap:5px }
   .presets button { padding:4px 7px; min-width:0 }
+  select { font-size:16px }
   dd { font-size:22px }
   dt,.line,.line b,.line strong { font-size:13px }
   .panels { gap:14px }
@@ -93,7 +95,11 @@ details p { margin-top:10px; max-width:920px }
 }
 @media(max-width:360px) {
   table,thead th { font-size:12px }
+  .comparison { padding:12px 6px }
+  .comparison th:first-child { width:auto; hyphens:auto; overflow-wrap:anywhere }
+  .presets button { padding:4px }
 }
+select { height:40px }
 </style>
 </head>
 <body>
@@ -122,13 +128,13 @@ details p { margin-top:10px; max-width:920px }
   <dl class="metrics">
     <div><dt>Vote for M over O</dt><dd id="vote"></dd></div>
     <div><dt>Loss in nats per vote</dt><dd id="loss"></dd></div>
-    <div><dt>Exact hit p(M)</dt><dd id="hit"></dd></div>
-    <div><dt>KL(p ∥ q) in nats</dt><dd id="kl"></dd></div>
+    <div><dt>Exact hit p<sub>M</sub></dt><dd id="hit"></dd></div>
+    <div><dt>D<sub>KL</sub>(p ∥ q) in nats</dt><dd id="kl"></dd></div>
   </dl>
   <div class="panels">
     <section aria-labelledby="pairs">
       <h2 id="pairs">Which replies were compared?</h2>
-      <p class="note">Each edge counts wins among decisive votes. The DPO model fits all three fractions exactly.</p>
+      <p class="note">Each edge counts wins among the 14 decisive votes for this reader. The constructed DPO policy fits all three fractions exactly.</p>
       <svg viewBox="0 0 380 192" role="img" aria-label="M beats O on 3 of 4 decisive votes. M beats I on 6 of 7. O beats I on 2 of 3. D has no training comparisons.">
         <path d="M42 34 H338 L181 158 Z" fill="#faf9fc" stroke="#928aa8" stroke-width="2.4"/>
         <g fill="white">
@@ -184,9 +190,9 @@ details p { margin-top:10px; max-width:920px }
   <summary>Why the loss stays fixed</summary>
   <p>Condition the four-step Chapter 2 SFT checkpoint on the four complete replies, including their stops. Together they carry 4.96% of its original probability per tag. The reader switch changes which explanation matches the audience. The reference probabilities in role order stay the same.</p>
   <p>Chapter 3 gives 14 decisive training votes and one tie per reader. Exclude each tie. The observed odds for M over O, M over I and O over I are 3, 6 and 2. A consistent set of relative weights in M, O, I order is <span class="math">w = (6, 2, 1)</span>.</p>
-  <p>Choose <span class="math">p(D) = t</span> and distribute the remaining probability over the three compared replies. For each one use <span class="math">p(i) = (1 − t) q(i) w(i)<sup>1/β</sup> / Σⱼ q(j) w(j)<sup>1/β</sup></span>, summing over M, O and I. Changing β refits these probabilities. The slider keeps all four probabilities positive.</p>
-  <p>The DPO logit for i over j is <span class="math">β [log(p(i)/q(i)) − log(p(j)/q(j))]</span>. Both the normalizer and the factor 1 − t cancel. The logit becomes <span class="math">log(w(i)/w(j))</span>. Applying the logistic function gives the observed fraction of wins on every edge, minimizing its cross-entropy. Average the negative log probabilities of the 14 votes to obtain the loss. The two readers have identical fractions, so pooling all 28 votes gives the same loss.</p>
-  <p>For one fixed reader the extra word contributes one transition. The bigram therefore needs p(D)/p(M) &lt; 1. Let c be the share of M among the three compared replies. The condition becomes t &lt; (1 − t)c, or t &lt; c/(1 + c). Chapter 4 shows how to construct the opening logits for every distribution below this boundary.</p>
+  <p>Choose <span class="math">p<sub>D</sub> = t</span> and distribute the remaining probability over the three compared replies. In Section 6.2 their shares are <span class="math">cᵢ = qᵢ wᵢ<sup>1/β</sup> / Σⱼ qⱼ wⱼ<sup>1/β</sup></span>, summing over M, O and I. Set <span class="math">pᵢ = (1 − t)cᵢ</span>. Changing β refits these probabilities. The slider keeps all four probabilities positive.</p>
+  <p>The DPO logit for i over j is <span class="math">β [log(pᵢ/qᵢ) − log(pⱼ/qⱼ)]</span>. Both the normalizer and the factor 1 − t cancel. The logit becomes <span class="math">log(wᵢ/wⱼ)</span>. Applying the logistic function gives the observed fraction of wins on every edge, minimizing its cross-entropy. Average the negative log probabilities of the 14 votes to obtain the loss. The two readers have identical fractions, so pooling all 28 votes gives the same loss.</p>
+  <p>For one fixed reader the extra word contributes one transition. The bigram therefore needs p<sub>D</sub>/p<sub>M</sub> &lt; 1. Let c<sub>M</sub> be the share of M among the three compared replies. The condition becomes t &lt; (1 − t)c<sub>M</sub>, or t &lt; c<sub>M</sub>/(1 + c<sub>M</sub>). Proposition 4.1 shows how to construct the opening logits for every distribution below this boundary.</p>
   <p>The slider explores exact minimizers by construction. It never trains a policy. Chapter 3’s count head extrapolates to D by rewarding the opening twice. At β = 1 this gives D weight 36 in the Chapter 4 optimum. Chapter 5 optimizes that reward with fresh draws. The training pairs alone leave the mass of D undetermined.</p>
 </details>
 </main>
@@ -239,6 +245,7 @@ function render() {
   const mass = Number(el("mass").value);
   const s = fit(mass/100,beta);
   el("amount").textContent=mass+"%";
+  el("mass").setAttribute("aria-valuetext",mass+"% echo probability");
   for(const [id,n] of Object.entries(presets)) el(id).setAttribute("aria-pressed",String(mass===n));
   el("vote").textContent=percent(s.votes[0]);
   el("loss").textContent=s.loss.toFixed(6);
@@ -252,21 +259,21 @@ function render() {
     el("ref"+key).style.left=(100*q[i])+"%";
   });
   const change=(s.p[0]-q[0])*100;
-  el("finding").textContent="At "+mass+"% echoes, the chance of generating M is "+
+  const changeText="At "+mass+"% echoes, the chance of generating M is "+percent(s.p[0])+", "+
     Math.abs(change).toFixed(2)+" percentage points "+(change>=0?"above":"below")+
     " the SFT reference. The predicted vote for M over O stays at 75%.";
   el("limit").style.left=100*s.limit+"%";
   el("possible").textContent="The dashed line marks "+percent(s.limit)+
     ". The bigram can fit this reader only to its left, where D is less likely than M.";
-  el("finding").textContent+=s.p[3]<s.p[0]
+  el("finding").textContent=changeText+(s.p[3]<s.p[0]
     ? " Both the tree and the bigram can realize this distribution for the selected reader."
-    : " The tree can realize this distribution. The bigram cannot.";
-  let rows = row("SFT reference",metrics(q,beta))+row("Constructed DPO fit",s,true);
+    : " The tree can realize this distribution. The bigram cannot.");
+  let rows = row("SFT · q",metrics(q,beta))+row("DPO fit",s,true);
   const showPPO = tag==="child" && beta===1;
   if (showPPO) rows+=row("Count optimum",metrics(optimum,beta))+row("PPO · seed 0",metrics(ppo,beta));
   el("results").innerHTML=rows;
   el("scope").textContent=showPPO
-    ? "The last two rows use Chapter 4’s exact count optimum and Chapter 5’s saved child policy after 512 draws and 256 updates. We evaluate both with the same DPO loss. Loss and KL are in nats."
+    ? "The last two rows use Chapter 4’s count optimum and Chapter 5’s saved child policy after 512 draws and 256 updates. The PPO row shows seed 0. Chapter 6 reports a 70.12% mean hit rate across 16 seeds. Loss and KL are in nats."
     : "Select Child and β = 1 to include Chapter 5’s saved PPO run and its analytical target. Loss and KL are in nats.";
 }
 for (const id of ["reader","beta","mass"]) el(id).addEventListener("input",render);

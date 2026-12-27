@@ -57,6 +57,7 @@ output { color:var(--indigo) }
 .branch { align-self:center; margin:4px 0; border:1px solid var(--line); border-radius:9px; padding:8px }
 .branch strong { display:block; text-align:center; font-size:16px; margin-bottom:3px }
 .pair { justify-content:space-evenly; gap:5px }
+.pair span { white-space:nowrap }
 .path { width:100%; height:100%; align-self:stretch; overflow:visible }
 .path path { stroke:#817599; stroke-width:1.6; vector-effect:non-scaling-stroke; fill:none }
 .forced { align-self:center; border-top:1.5px solid #817599; text-align:center; height:0 }
@@ -76,13 +77,15 @@ output { color:var(--indigo) }
 details { margin:16px 2px 0; font-size:15px }
 summary { cursor:pointer; color:var(--indigo); font-weight:650 }
 details p { margin-top:10px; max-width:920px }
+@media(max-width:1000px) {
+  .pair { flex-direction:column; gap:0 }
+}
 @media(max-width:900px) {
   main { padding:15px 16px 32px }
   .controls,.metrics,.product,.chart { padding:14px }
   .controls,.metrics { flex-wrap:wrap; gap:12px }
   .metrics div:last-child { max-width:none; width:100% }
   .branch { padding:7px 2px }
-  .pair { flex-direction:column; gap:0 }
   .leaf { gap:6px }
   .chance div { grid-template-columns:1fr 66px }
 }
@@ -116,7 +119,7 @@ details p { margin-top:10px; max-width:920px }
   .label,.branch,.branch strong,.forced span,.leaf small,.leaf { font-size:12px }
   .forced span { padding:0 2px }
   #tree { grid-template-rows:auto repeat(4,minmax(178px,1fr)) }
-  .leaf { display:block; min-width:0; align-self:center }
+  .leaf { display:block; padding-left:5px; min-width:0; align-self:center }
   .leaf > span { display:block; margin:4px 0 }
   .leaf .chance { grid-column:auto }
   .leaf strong { display:block; width:21px; line-height:21px }
@@ -125,6 +128,13 @@ details p { margin-top:10px; max-width:920px }
   .chance div { grid-template-columns:1fr 60px }
   select { padding:0 3px; font-size:14px }
   .scale input { height:30px }
+}
+@media(max-width:370px) {
+  #tree { grid-template-columns:2% 23% 3% 25% 3% minmax(0,1fr) }
+  .branch { padding-inline:1px }
+  .branch strong { letter-spacing:-.015em }
+  .legend { column-gap:8px }
+  .legend span::before { width:14px; margin-right:4px }
 }
 </style>
 </head>
@@ -157,11 +167,12 @@ details p { margin-top:10px; max-width:920px }
   <div class="chart">
     <div class="title">
       <h2>Follow a single draw</h2>
-      <div class="legend"><span class="ref">Reference q</span><span class="opt">Optimum p*</span></div>
+      <div class="legend"><span class="ref">Reference q</span><span class="opt">Tree optimum p<sub>β</sub></span></div>
     </div>
     <p class="note">Each word shows its chance given the prefix. The last column shows the chance of the whole reply, including the stop token. Every remaining word on a forced path has probability one.</p>
     <div id="tree"></div>
     <p class="note" id="ruleText"></p>
+    <p class="note" id="feasibility" role="status"></p>
   </div>
   <p class="product" id="product"></p>
 </section>
@@ -169,9 +180,9 @@ details p { margin-top:10px; max-width:920px }
   <summary>Check the arithmetic</summary>
   <p>The Chapter 2 checkpoint gives these four strings a total probability of <b id="mass"></b>. Divide each complete string’s probability by that total to obtain q. Conditioning on the complete replies accounts for the probabilities of all future words. The audience switch exchanges the two sky explanations. Symmetry preserves their probabilities in these roles.</p>
   <p>The tree groups together the replies that share a first word. Its probability is the sum of their probabilities. Divide the probability of D by the sum for M and D to get the conditional probability of an echo. The percentages above are rounded after all calculations.</p>
-  <p>For each of the four replies y, form the weight q(y) exp(r(y)/β). Divide by the sum Z of the four weights to get p*(y). This distribution maximizes expected reward minus β times KL(p ‖ q), where KL(p ‖ q) = ∑ p(y) ln[p(y)/q(y)]. The three readings above use p*. The reference q stays frozen.</p>
+  <p>For each of the four replies y, form the weight q(y) exp(R(y)/β). Divide by the sum Z<sub>β</sub> of the four weights to get p<sub>β</sub>(y). This distribution maximizes expected terminal reward minus β times D<sub>KL</sub>(p ‖ q), where D<sub>KL</sub>(p ‖ q) = ∑ p(y) ln[p(y)/q(y)]. The three readings above use p<sub>β</sub>. The reference q stays frozen.</p>
   <p id="objective"></p>
-  <p>Under the fitted count reward, the odds p*(D)/p*(M) equal q(D)/q(M) times exp(ln 6 / β). The echo overtakes M below β ≈ 0.5223. Switch to the exact match rule to isolate the effect of the reward. This rule measures agreement with a single demonstration and excludes other valid answers. The two reward scales differ.</p>
+  <p>Under the fitted count reward, the odds p<sub>β</sub>(D)/p<sub>β</sub>(M) equal q(D)/q(M) times exp(ln 6 / β). The echo overtakes M below β ≈ 0.5223. In the original bigram these odds equal the probability of repeating the opening word, which must be below one. The tree can cross that boundary. Switch to exact match to change the reward. This rule measures agreement with a single demonstration and excludes other valid answers. The two reward scales differ.</p>
 </details>
 </main>
 <script id="model">
@@ -236,7 +247,7 @@ function draw(texts,p,r) {
     html += connector(5,[row,row+1],"M0 50H100");
     const text = j===3 ? '<mark>'+first[0]+'</mark> '+texts[0] : texts[j];
     html += '<div class="leaf '+(j===0?"match":j===3?"echo":"")+'" style="grid-area:'+row+' / 6">'+
-      '<strong>'+"MOID"[j]+'</strong><span>'+text+'<small>r = '+r[j].toFixed(3)+'</small></span>'+
+      '<strong>'+"MOID"[j]+'</strong><span>'+text+'<small>R = '+r[j].toFixed(3)+'</small></span>'+
       '<div class="chance">'+bar("ref",q[j])+bar("opt",p[j])+'</div></div>';
   });
   return html;
@@ -258,10 +269,14 @@ function render() {
   el("ruleText").textContent = rule==="count"
     ? "The fitted head adds ln 6 for each “"+cue+"” and ln 2 for each “"+other+"”. The echo earns twice the reward of M."
     : "Only the exact demonstration M earns 1. The echo, the other explanation and the ice sentence all earn 0.";
+  el("feasibility").textContent = p[3] < p[0]
+    ? "M is more likely than D. For this reader, the original bigram could also realize this menu distribution."
+    : "D is at least as likely as M. The original bigram cannot realize this menu distribution (Proposition 4.1).";
   el("product").innerHTML = "For M, multiply the chance of “"+cue+"” by the chance of “"+second+
     "” given “"+cue+"”. <b>"+opening.toPrecision(6)+" × "+next.toPrecision(6)+" ≈ "+p[0].toPrecision(6)+"</b>";
-  el("objective").textContent = "At β = "+beta.toFixed(2)+", the optimal objective is "+
-    reward.toFixed(4)+" − "+beta.toFixed(2)+" × "+kl.toFixed(4)+" ≈ "+objective.toFixed(4)+" = β ln Z (rounded).";
+  el("objective").innerHTML = "At this price, the optimal objective β ln Z<sub>β</sub> ≈ "+
+    reward.toFixed(6)+" − "+beta.toFixed(2)+" × "+kl.toFixed(6)+" ≈ "+objective.toFixed(4)+
+    ". Rounding comes after the subtraction.";
 }
 for (const id of ["beta","rule","reader"]) el(id).addEventListener("input",render);
 el("reset").addEventListener("click",()=>{

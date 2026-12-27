@@ -28,6 +28,16 @@
   caption={#4},label={lst:#5}]{shared/code/\codechapter/step_#1.py}}
 \newcommand{\transcript}[2][]{\lstinputlisting[style=console,keepspaces=true,#1]{shared/code/\codechapter/step_#2.txt}}
 \newcommand{\tok}[1]{\texttt{#1}}
+% Reuse the exercise title in the linked, unboxed answer heading.
+\makeatletter
+\NewCommandCopy\saimexercise\exercise
+\RenewDocumentCommand\exercise{O{}}{\saimexercise[#1]\def\@currentlabelname{#1}}
+\makeatother
+\newcommand{\workedanswer}[1]{%
+  \par\addvspace{11pt}\phantomsection\label{sol:#1}%
+  \noindent\hyperref[ex:#1]{\textbf{\ref*{ex:#1}\quad\nameref*{ex:#1}}%
+    \hfill{\small\color{Secondary}Exercise on p.\,\pageref*{ex:#1}}}%
+  \par\nobreak\vspace{-2pt}\noindent\ignorespaces}
 \setcounter{tocdepth}{1}
 % Keep table groups together in the visual index as the book grows.
 \newcommand{\tableindexgap}[1]{\vspace{4pt}}
@@ -75,20 +85,6 @@
 \input{chapters/ch11/chapter.tex}
 \input{chapters/ch12/chapter.tex}
 \addtocontents{lof}{\protect\clearpage}
-
-\appendix
-\input{chapters/90-solutions.tex}
-\input{chapters/ch02/solutions}
-\input{chapters/ch03/solutions}
-\input{chapters/ch04/solutions}
-\input{chapters/ch05/solutions}
-\input{chapters/ch06/solutions}
-\input{chapters/ch07/solutions}
-\input{chapters/ch08/solutions}
-\input{chapters/ch09/solutions}
-\input{chapters/ch10/solutions}
-\input{chapters/ch11/solutions}
-\input{chapters/ch12/solutions}
 
 \backmatter
 \input{chapters/99-references.tex}

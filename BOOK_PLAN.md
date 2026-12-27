@@ -20,7 +20,7 @@ Keep the same response boundaries, likelihood calculation and before-and-after t
 
 Follow *MoE Models from Scratch* in the structure of the work. Each of twelve chapters has six runnable sections. Introduce an operation with a diagram, define the shapes and units, derive a small case, connect its terms to consecutive lines of working code, and inspect the result. The sixth section integrates the change into a working experiment and identifies the question the next chapter can answer.
 
-Each chapter has **15 exercises** with linked solutions. Include three each on concepts, calculations, derivations, debugging or implementation, and experimental design. Carry important proofs in the main text. Use the supplied SAIM Technical Book v1.2 styles and a visual index linking the diagrams to their first uses.
+Each chapter ends with **15 exercises** followed by its linked, unboxed worked solutions. Include three each on concepts, calculations, derivations, debugging or implementation, and experimental design. Carry important proofs in the main text. Use the supplied SAIM Technical Book v1.2 styles and a visual index linking the diagrams to their first uses.
 
 ## Preface and technical introduction
 
@@ -238,13 +238,13 @@ Assign split membership by underlying content before sampling variants. Join pre
 6. **Develop Chapters 9–12.** Integrate search, AI judgments, filtered trajectories and teacher records. Run the final evaluation from frozen manifests. Check every published plot against its original source, including the IMDb and TL;DR panels, AIME decoding rules and matching axes for proxy-reward plots.
 7. **Review the full edition.** Complete the 180 solutions, notation, cross-references, diagrams, source permissions and bibliography. Replay all 72 programs, compare transcripts and build the PDF and a fresh Overleaf extraction. Inspect every rendered page and publish the limits of each experiment.
 
-The reviewed draft has 439 PDF pages including the worked solutions and references. The 450–565 page estimate includes possible supplementary appendices. Appendix A is in the reading edition. The other appendices below remain proposals. The [C015 report](reports/C015/README.md) records the editorial and reproduction checks. Source permissions and final bibliographic review remain open.
+The reviewed draft has 439 PDF pages including the worked solutions and references. The 450–565 page estimate includes possible supplementary appendices. The [C016 review](reports/C016/README.md) moved the planned Appendix A into the individual chapters. Letters B–H below remain planning identifiers for proposed supplements. The [C015 report](reports/C015/README.md) records the editorial and reproduction checks. Source permissions and final bibliographic review remain open.
 
 ## Back matter
 
 | Book appendix | Scope | Survey material to adapt |
 | --- | --- | --- |
-| A | Complete linked solutions for 180 exercises | New work, supported by the chapter calculations |
+| A (integrated) | Worked solutions after the exercises in each chapter | New work, supported by the chapter calculations |
 | B | Notation, probability and optimization reference | §2, parts of B and C |
 | C | Extended proofs and theoretical qualifications | §13 and C |
 | D | Loss functions and algorithm pseudocode | B, with key algorithms also in the main text |

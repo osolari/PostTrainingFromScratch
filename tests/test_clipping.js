@@ -16,6 +16,10 @@ assert.equal(control.beta,1);
 for (const [tag,saved] of Object.entries(control.tags)) {
   const q = saved.reference;
   const d = q[3]/(q[0]+q[3]);
+  const h = q[0]+q[3];
+  // Compare the root gains with the original four-leaf objective, keeping h fixed.
+  const exact = repeat=>[h*(1-repeat),q[1],q[2],h*repeat].reduce((sum,p,j)=>
+    sum+p*(saved.paths[j].rewards.at(-1)-Math.log(p/q[j])),0);
   close(ref,d);
   assert.deepEqual(Array.from(words[tag]),saved.paths[0].tokens.slice(0,2));
   assert.equal(words[tag][0],saved.paths[3].tokens[1]);
@@ -48,8 +52,10 @@ for (const [tag,saved] of Object.entries(control.tags)) {
         close(s.D.value,term(ad,p/b));
         close(s.M.value,term(am,(1-p)/(1-b)));
         close(s.value,objective(z));
-        const h=1e-6;
-        close(s.slope,(objective(z+h)-objective(z-h))/(2*h),1e-9);
+        close(s.clipped,h*objective(z));
+        close(s.actual,exact(p)-exact(b));
+        const step=1e-6;
+        close(s.slope,(objective(z+step)-objective(z-step))/(2*step),1e-9);
         assert.ok(s.value>=previous-1e-12);
         previous=s.value;
         assert.equal(s.D.state,s.D.ratio>1+eps?"flat":"active");
@@ -73,6 +79,15 @@ for (const [tag,saved] of Object.entries(control.tags)) {
     }
   }
 }
+for(const line of read("reference/ch05/step_04_clip.txt").trim().split("\n").slice(2,6)) {
+  const [d,clipped,slope,actual]=line.trim().split(/\s+/).map(Number);
+  const shift=Math.log(d/(1-d))-Math.log(ref/(1-ref));
+  const s=point(ref,shift,.2);
+  const h=control.tags.child.reference[0]+control.tags.child.reference[3];
+  close(s.clipped,clipped,5.1e-7);
+  close(s.actual,actual,5.1e-7);
+  close(h*s.slope/(d*(1-d)),slope,5.1e-7);
+}
 console.log("Checked both readers, two rollout laws, three clip widths and 401 shifts against the stopped paths and finite differences.");
 
 // Run the page's event handlers against a minimal document.
@@ -94,6 +109,8 @@ assert.equal(nodes.ratioD.textContent,"2.5794");
 assert.equal(nodes.statusD.textContent,"Flat");
 assert.equal(nodes.statusM.textContent,"Active");
 assert.equal(nodes.slope.textContent,"+0.004174");
+assert.match(nodes.gain.textContent,/55\.22%.*\+0\.007544.*\+0\.033303/);
+assert.equal(nodes.shift["aria-valuetext"],"+1.00 logit change");
 assert.equal(nodes.one["aria-pressed"],"true");
 nodes.back.click();
 assert.equal(nodes.statusD.textContent,"Active");
@@ -101,6 +118,10 @@ assert.match(nodes.finding.textContent,/lower edge/);
 nodes.three.click();
 assert.equal(nodes.statusM.textContent,"Flat");
 assert.equal(nodes.slope.textContent,"0.000000");
+assert.match(nodes.gain.textContent,/\+0\.012016.*−0\.034905/);
+assert.doesNotMatch(nodes.finding.textContent,/Keep increasing/);
+nodes.zero.click();
+assert.match(nodes.gain.textContent,/is 0\.000000.*is 0\.000000/);
 nodes.old.value="later";
 nodes.old.input();
 nodes.zero.click();
