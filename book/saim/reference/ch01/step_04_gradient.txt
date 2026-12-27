@@ -2,3 +2,6 @@
 child    Air -0.578125  Rayleigh  0.421875
 student  Air  0.000000  Rayleigh  0.000000
 numerical derivative  -0.578125
+spreads at start   logit change +0.312500
+opening probability 0.01562500
+opening probability 0.01458344

@@ -6,7 +6,13 @@ Start from the [book plan](../../../../BOOK_PLAN.md), [section register](../../s
 
 Chapter 1 uses only three five-word sentences. Its required path needs Python alone. Keep one question, one intervention and a visible control at the heart of later examples. Use a CPU for the main calculation. Introduce tensors by matching the small calculation before scaling up. Separate any optional model or teacher downloads from the required path, and keep measured results for a particular scale attached to that scale.
 
-The technical introduction and Chapter 1 follow the supplied final survey. Read the source in compiled order with the [survey index](../../../../docs/survey-index.csv). Use the older PTFS snapshot for engineering comparisons only. Retain the five sources of supervision and separate optimizer choice, credit assignment and parameterization. Keep essential proofs and numerical examples in the body. Each chapter has fifteen linked exercises with worked answers.
+The technical introduction and Chapter 1 follow the supplied final survey. Read the source in compiled order with the [survey index](../../../../docs/survey-index.csv). Use the older PTFS snapshot for engineering comparisons only. Keep the survey's numbering. Distinguish the four learning routes from the sources of demonstrations and labels. Trace selection, credit assignment, parameterization and optimization separately. Keep essential proofs and numerical examples in the body. Each chapter has fifteen linked exercises with worked answers.
+
+## Mathematical and visual review
+
+Assume a reader comfortable with probability, statistical inference and linear algebra. State what is fixed, which variables are sampled, and under which distribution each expectation is taken. State support conditions before taking ratios. Distinguish an optimum over distributions from one reachable by the model. For a local derivative, supply a bound or a separate measurement before making a claim about a finite step. Identify invariances and directions the observations cannot determine.
+
+Use figures to answer a question. Show where a gradient flows, what cancels, or which condition an apparent success violates. Distinguish data from parameter transfers and selection from training. Label scales, controls, budgets and tie rules in the graphic or caption. Trace a measured point to a transcript, a constructed point to a calculation and an external result to its source version. Check the labels and paths at reading size.
 
 ## The six steps
 

@@ -74,10 +74,13 @@ geometric mean of the correct next-token probabilities. This quantity
 is useful for comparing typical prediction difficulty. Exponentiating
 the mean does not recover the probability of the sentence.
 
-\begin{keyidea}
-The two sky sentences have identical scores under the starting model.
-Each contains five different words followed by a stop, with precisely
-the same count pattern. That equality is a test of our implementation.
-A discrepancy here would invalidate any subsequent claim about the
-effect of supervision.
-\end{keyidea}
+\subsection*{Does the model eventually stop?}
+
+With finite logits and just sixteen contexts,
+$\varepsilon_a=\min_u p_\theta(\mathrm{end}\mid u,a)>0$.
+At every live prefix, the chance of another visible word is at most
+$1-\varepsilon_a$. Iterating the conditional bound gives
+$\Pr(L\ge n\mid a)\le(1-\varepsilon_a)^n\to0$. Thus uncapped random
+sampling assigns total mass one to finite responses, including the
+empty one. A greedy decoder can cycle even when this bound holds.
+The program's twelve-step cap guards against that possibility.

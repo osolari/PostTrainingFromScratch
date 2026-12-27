@@ -22,9 +22,9 @@ The first command runs the experiment. The second runs each section in its own p
 | [1. Fit the model](ch01/01_main-chapter-code/step_01_model.py) | Count transitions. Add an audience row to each previous-word row. | Three opening words have equal probability. |
 | [2. Score a sentence](ch01/01_main-chapter-code/step_02_score.py) | Supply each correct prefix and sum natural log probabilities. | Five visible words give six predictions. |
 | [3. Label a record](ch01/01_main-chapter-code/step_03_records.py) | Compare a demonstration, a ranking and a length rule. | Both explanations meet the length rule. |
-| [4. Differentiate](ch01/01_main-chapter-code/step_04_gradient.py) | Accumulate one error in two rows. | The derivative for the child and Air is −37/64. |
+| [4. Differentiate](ch01/01_main-chapter-code/step_04_gradient.py) | Accumulate one error in two rows. | The derivative for the child and Air is −37/64. The opening logit for spreads rises while its probability falls. |
 | [5. Compare audiences](ch01/01_main-chapter-code/step_05_audience.py) | Increase one shared opening logit. | Both margins gain one nat. Their difference remains zero. |
-| [6. Update and intervene](ch01/01_main-chapter-code/step_06_update.py) | Fit one or two examples and restore one parameter block at a time. | Restoring the shared rows brings the student margin back to zero. |
+| [6. Update and intervene](ch01/01_main-chapter-code/step_06_update.py) | Fit one or two examples and restore one parameter block at a time. | Restoring the shared rows brings the student margin back to zero. Four learning rates give the coordinates of Figure 1.6. |
 
 A margin is the plain sentence's log probability minus the technical sentence's log probability for the same reader. A positive margin favors the plain sentence. The gap is the child margin minus the student margin. The score for Ice measures a third familiar sentence excluded from both demonstration batches.
 

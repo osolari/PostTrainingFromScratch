@@ -36,12 +36,16 @@ Chapter 1 compresses the two explanations into five words each and introduces an
 
 Keep the survey’s supplied numbers as hand calculations. Obtain book measurements independently from the program, its exact input and a reviewed transcript. Mark findings quoted from other studies with the source and the evaluation conditions.
 
+## Changes to the introduction
+
+The [C003 review](../reports/C003/README.md) records the revised taxonomy and the conditions for the KL optimum. The original figure and its index entries still refer to the archived edition. The generated survey ZIP uses the same editable map as Figure I.1 of the book. Selection, supervised fitting and policy gradients have separate paths.
+
 ## Review before moving material
 
 - **Chapter 2.** Check the adapter scaling factor when merging LoRA weights. Confirm identical predictions with the zero update.
 - **Chapters 4–6.** State the support and normalization conditions of the KL optimum and the comparison graph assumptions in DPO. Work both signs of the PPO advantage. Distinguish clipping the surrogate from bounding every policy change.
 - **Chapters 6 and 12.** The two panels of `fig:dpo_ppo_pareto` require separate task descriptions. The supplied left image shows IMDb sentiment. The right panel shows TLDR summarization. Confirm model, metric and paper version before reuse. Check the two different horizontal scales in the reward overoptimization panels independently.
-- **Chapters 7–9.** Specify the standard deviation convention in the group estimator. A tied group can zero the relative advantage while a separate KL contribution remains. The PRM study has conflicting sample budgets in Appendix A and Section 11. Resolve 500 versus 1,860 against the original paper. For the AIME chart, separate single-sample results from consensus at 16 and check endpoint values against the cited version.
+- **Chapters 7–9.** Specify the standard deviation convention in the group estimator. A tied group can zero the relative advantage while a separate KL contribution remains. In [Lightman et al., Figures 3 and 4a and Appendix C](https://arxiv.org/pdf/2305.20050), distinguish 500 held-out problems from the 1,860 solutions per problem used for the large comparison. Best-of-500 belongs to the separate small-model comparison. [DeepSeek-R1 v1, Figure 2 and Table 2](https://arxiv.org/pdf/2501.12948v1) uses 16 draws per question to estimate the training curve's average accuracy. Table 2 reports R1-Zero at 71.0% pass@1 and 86.7% consensus with 64 draws. Preserve the decoding rule with every number.
 - **Chapters 10–12.** Keep training labels, selection scores and independent evaluation separate. In the production recipes, identify which checkpoint supplies each candidate, judgment and target.
 - **Bibliography.** The survey has 85 keys, with 83 distinct keys cited at 244 key occurrences. The uncited entries are `wang2023selfinstruct` and `xu2024wizardlm`. Two keys, `burns2023weak` and `burns2023weaktostrong`, share arXiv identifier 2312.09390. Check author spelling and choose one key before adding this work to the book. Check the original paper and reuse terms for each of the six PNGs before publication.
 

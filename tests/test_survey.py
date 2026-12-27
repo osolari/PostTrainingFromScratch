@@ -1,12 +1,14 @@
 """Guard the manuscript selection, reading copy and source locations."""
 from collections import Counter, defaultdict
 import csv
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from scripts.sources import SURVEY, expand
+from scripts.sources import ROOT, SURVEY, expand
+from scripts.survey_figure import package
 from scripts.survey_index import INDEX, MAP, render
 
 
@@ -26,6 +28,27 @@ class SurveyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Preserving changed"):
                 expand(SURVEY, SURVEY.stem, dest)
             self.assertEqual((dest / "main.tex").read_text(), "local changes")
+
+    def test_survey_figure_preserves_sections_and_anchors(self):
+        intro = "sections/01_introduction.tex"
+        figure = "figures/post-training-map.tex"
+        with TemporaryDirectory() as tmp:
+            with ZipFile(package(Path(tmp) / "revised.zip")) as archive:
+                revised = {p: archive.read(p) for p in archive.namelist()}
+        with ZipFile(SURVEY) as archive:
+            prefix = SURVEY.stem + "/"
+            original = {p[len(prefix):]: archive.read(p) for p in archive.namelist()
+                        if p.startswith(prefix) and not p.endswith("/")}
+        shared = ROOT / "book/saim/latex_book_skeleton/shared"
+        self.assertEqual(revised.pop(figure), (shared / figure).read_bytes())
+        old, new = original.pop(intro).decode(), revised.pop(intro).decode()
+        self.assertEqual(original, revised)
+        for expr in (r"\\label\{([^}]+)\}", r"\\cite[pt]\{([^}]+)\}",
+                     r"\\Cref\{([^}]+)\}"):
+            self.assertLessEqual(set(re.findall(expr, old)), set(re.findall(expr, new)))
+        self.assertEqual(new.count(r"\label{fig:taxonomy}"), 1)
+        self.assertEqual(new.count(r"\input{figures/post-training-map}"), 1)
+        self.assertNotIn(r"\begin{landscape}", new)
 
     def test_reject_escape_and_symlink(self):
         with TemporaryDirectory() as tmp:

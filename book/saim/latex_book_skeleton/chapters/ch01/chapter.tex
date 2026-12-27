@@ -2,8 +2,9 @@
 \label{ch:audience}
 \chaptermark{What changes during post-training?}
 
-\chapterpromise[One question, two readers]{A model learns a better answer for a
-five-year-old. What should happen to the answer it gives a physics student?}
+\chapterpromise[One question, two readers]{Training makes a short explanation
+more likely for a child. What does the same update do to the probability
+of a technical explanation for a physics student?}
 
 Consider a request to \emph{explain why the sky is blue to a five-year-old}.
 We might start with the idea that sunlight contains many colors and that
@@ -20,14 +21,14 @@ everyone. The two effects can occur together.
 
 To separate them, we will shorten each account to five words and encode
 the audience explicitly. The two accounts remain fixed throughout the
-experiment. We will change one training record and measure four
+experiment. We will add one training record and measure four
 probabilities.
 
 \begin{objectives}
 Compute a complete sentence probability, including termination.
-Derive the contribution of one observed word to two different parameter
-rows. Use the signs of two log-likelihood differences to test whether
-the model changes its answer when the audience changes.
+Count the identifiable parameters. Use gradient inner products to
+predict how training on one answer affects another. Test both rankings,
+then isolate the contribution of the shared parameters.
 \end{objectives}
 
 \begin{notebox}[A prediction to make before running the code]

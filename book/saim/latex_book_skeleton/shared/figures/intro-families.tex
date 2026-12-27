@@ -1,39 +1,10 @@
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[x=1mm,y=1mm,
- heading/.style={font=\small\bfseries,text=PrimaryDark,anchor=west,inner sep=0pt},
- name/.style={font=\small\bfseries,text=Ink,anchor=west,inner sep=0pt,align=left},
- field/.style={font=\small,text=Ink,anchor=west,inner sep=0pt,align=left},
- num/.style={circle,fill=Primary,text=white,font=\small\bfseries,minimum size=6mm,inner sep=0pt}]
-\node[heading] at (1,10) {Family};
-\node[heading] at (48,10) {Supervision};
-\node[heading] at (91,10) {Learning operation};
-\foreach \r in {0,-30,-60}{
-  \fill[SAIMLavenderLight,rounded corners=2pt] (0,\r-7.3) rectangle (147,\r+7.3);
-}
-\foreach \n/\y in {1/0,2/-15,3/-30,4/-45,5/-60}{
-  \node[num] at (5.5,\y) {\n};
-  \draw[arrSecondary] (82,\y) -- (88,\y);
-}
-\node[name] at (11,0) {Supervised\\fine-tuning};
-\node[field] at (48,0) {Demonstration\\$(x,y)$};
-\node[field] at (91,0) {Predict the next token\\of the given response.};
-\node[name] at (11,-15) {RL with a\\learned reward};
-\node[field] at (48,-15) {Pair of answers\\$y_w\succ y_l$};
-\node[field] at (91,-15) {Fit a scorer, then use it\\to reward new samples.};
-\node[name] at (11,-30) {Direct\\preferences};
-\node[field] at (48,-30) {Pair of answers\\$y_w\succ y_l$};
-\node[field] at (91,-30) {Use both answers in\\the policy loss.};
-\node[name] at (11,-45) {RL with\\verifiable rewards};
-\node[field] at (48,-45) {A rule for\\scoring $y$};
-\node[field] at (91,-45) {Sample responses and\\optimize the rule's score.};
-\node[name] at (11,-60) {AI feedback\\and self-play};
-\node[field] at (48,-60) {Model revisions\\or judgments};
-\node[field] at (91,-60) {Imitate revisions or learn\\from comparisons.};
-\end{tikzpicture}
-\caption[Five families of supervision]{Read across a row to see what
-the learner receives and how it uses that information. These families
-overlap. A comparison produced by an AI judge in row~5 can enter either
-row~2 or row~3.}
+\input{shared/figures/post-training-map}
+\caption[How post-training methods share data and rewards]{Follow the
+solid arrows from a record to an operation. Dashed arrows indicate
+optional model contributions. People can also supply text or preferences. Routes 2 and 4 denote reinforcement
+learning when the scores drive a policy update. Either scorer can
+also rank a fixed pool. The numbers refer to the five families on the next page.}
 \label{fig:intro-families}
 \end{figure}

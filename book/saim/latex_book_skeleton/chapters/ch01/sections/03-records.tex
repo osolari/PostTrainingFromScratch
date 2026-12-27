@@ -17,17 +17,16 @@ a university class and unsuitable for a child. The other had never seen
 it. Their training records are indistinguishable. We cannot recover
 either teacher's judgment of $T$ from the demonstration alone.
 
-A pair records a comparison, but it leaves out its strength. If the
-teacher had instead assigned rewards $1.2$ and $-0.4$ to the two answers,
-we could preserve the difference of $1.6$. Under a logistic preference
-model this would give
+A comparison records a direction. To model its probability, suppose
+the two rewards are $1.2$ and $-0.4$ on the unit scale of the
+Bradley--Terry model~\citep{bt}. Then
 \[
  \Pr(P\succ T\mid c)=\frac{1}{1+\exp(-1.6)}\simeq 0.832 .
 \]
-This illustrative probability concerns a judgment between two answers.
-The $0.011240$ we calculated earlier concerns the generation of one
-exact string. A model can produce $P$ rarely even if most judges would
-choose it over $T$.
+Adding a constant to both rewards leaves this probability unchanged.
+One observed win cannot establish a win rate of $0.832$. And even if
+judges preferred $P$ that often, its generation probability could still
+be $0.011240$. The two experiments have different sample spaces.
 
 \sourcepart{03_records}{4}{10}{Constructing a demonstration from a pair in \texttt{step\_03\_records.py}.}{records}
 \transcript{03_records}

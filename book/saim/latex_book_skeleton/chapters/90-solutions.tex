@@ -4,47 +4,45 @@
 
 \phantomsection\label{sol:tie}
 \begin{solutionbox}[to Exercise \ref{ex:tie}]
-The decoder prints \tok{Ice melts in warm water} under either tag.
-It breaks the three-way opening tie in favor of the first entry attaining
-the maximum. Every later transition on that path has a unique maximum.
-Reordering changes no count, so all six likelihoods stay fixed.
+The opening tie now favors \tok{Ice}. The remaining choices are unique,
+giving \tok{Ice melts in warm water} for both tags. Reordering preserves
+all counts and hence all six likelihoods.
 \hyperref[ex:tie]{Return to the exercise.}
 \end{solutionbox}
 
 \phantomsection\label{sol:empty}
 \begin{solutionbox}[to Exercise \ref{ex:empty}]
-The empty response has probability $1/64$, since the start row has
-no observed stop. The one-word response has probability
-$(17/64)(1/32)=17/2048$. The empty response is more likely because
-ending immediately after \tok{Air} is itself an unobserved transition.
+Neither the start row nor the \tok{Air} row has an observed stop.
+The empty response wins with $1/64$ against $(17/64)(1/32)=17/2048$.
 \hyperref[ex:empty]{Return to the exercise.}
 \end{solutionbox}
 
 \phantomsection\label{sol:prefix}
 \begin{solutionbox}[to Exercise \ref{ex:prefix}]
-The shorter list ends after five targets. The transition from \tok{around}
-to the end marker disappears. The score is too high by
-$-\log(17/32)\simeq0.632523$ nats. Check the length of the trace
-against $L+1$ and require that the final target equals \texttt{END},
-including for $L=0$.
+Omitting the stop after \tok{around} inflates the log probability by
+$-\log(17/32)\simeq0.632523$ nats. Require $L+1$ targets ending in
+\texttt{END}, even for $L=0$.
 \hyperref[ex:prefix]{Return to the exercise.}
 \end{solutionbox}
 
 \phantomsection\label{sol:offset}
 \begin{solutionbox}[to Exercise \ref{ex:offset}]
-At a step using that row the numerator and denominator both acquire
-the factor $e^k$, where $k$ is the constant. Their ratio is unchanged.
-Every other step is untouched. The product is therefore unchanged.
-The same cancellation applies at all steps using a shifted audience row.
+Add $B_{s,:}$ to every row of $W$ and subtract it from both rows of
+$B$. Subtract each resulting row's end entry from the entire row.
+This preserves every logit difference. Student log odds against end
+give $W$ uniquely. The child's log odds minus the student's give
+$B_{c,:}$. This leaves $17\cdot15=255$ free entries.
 \hyperref[ex:offset]{Return to the exercise.}
 \end{solutionbox}
 
 \phantomsection\label{sol:judge}
 \begin{solutionbox}[to Exercise \ref{ex:judge}]
-Both losses equal $-S_c(P)$ at every parameter value, so their gradients
-also coincide. Ask each teacher whether $T$ is acceptable for $c$ and
-record that binary judgment. A preference for $P$ over $T$ alone would
-still allow the second teacher to accept both.
+Write $d=r(P)-r(T)$. The log likelihood up to a constant is
+$kd-n\log(1+e^d)$. Its slope $k-n\sigma(d)$ decreases strictly.
+For $0<k<n$ the unique maximum occurs at $\log[k/(n-k)]$.
+For $k=n$ (including a single win), the supremum requires
+$d\to+\infty$, and for $k=0$ it requires $d\to-\infty$.
+A demonstration supplies no comparison trial under this model.
 \hyperref[ex:judge]{Return to the exercise.}
 \end{solutionbox}
 \clearpage
@@ -62,11 +60,12 @@ increase in the audience's stop logit.
 
 \phantomsection\label{sol:odds}
 \begin{solutionbox}[to Exercise \ref{ex:odds}]
-The softmax denominator cancels in the ratio. Subtracting the two
-gradients in the start row gives $-47/64-17/64=-1$. For the child row
-it gives $-37/64-27/64=-1$. The gradient step therefore adds $2\eta$
-to the child's log odds and $\eta$ to the student's. The starting log
-odds are both zero.
+The loss gradient difference between the two columns is $-1$ in the
+start row and $-1$ in the original child row. The chain rule multiplies
+the latter by $\lambda$ in $H$. Converting the step back to logits
+multiplies it by $\lambda$ again. The increments are
+$\eta(1+\lambda^2)$ for the child and $\eta$ for the student. All
+initial policies agree because $\lambda H=0$.
 \hyperref[ex:odds]{Return to the exercise.}
 \end{solutionbox}
 
@@ -90,11 +89,11 @@ finite difference of the complete loss gives $-37/64$ instead of $1/32$.
 
 \phantomsection\label{sol:mean}
 \begin{solutionbox}[to Exercise \ref{ex:mean}]
-Every record has six scored tokens. Dividing each gradient by six
-requires multiplying the learning rate by six. With unequal lengths,
-per-response means scale individual gradients by different factors.
-A single multiplier cannot generally restore the original weighting.
-Dividing a whole batch sum by a common token count is a different rule.
+Full row rank gives a right inverse $X^+=X^\top(XX^\top)^{-1}$.
+Choose $\Theta_t=tX^+Y$. Then $X\Theta_t=tY$, so each position
+costs $\log(1+15e^{-t})\to0$. No finite logits give a target probability
+of one. The convex loss has infimum zero but never attains it. The
+unbounded parameter space permits this escape.
 \hyperref[ex:mean]{Return to the exercise.}
 \end{solutionbox}
 \clearpage
@@ -120,11 +119,13 @@ giving $m_s=0$. The child margin is approximately $1.9846$.
 
 \phantomsection\label{sol:weight}
 \begin{solutionbox}[to Exercise \ref{ex:weight}]
-Take the child-only step at $\eta=1/2$. Its child-gradient coefficient
-matches the two-example update at $\eta=1$. The student margin is
-now $+1.0473$. Adding the half-weighted student gradient at the same
-starting point gives $-0.9278$. Downweighting the first example alone
-did not reverse the ranking.
+Exchange tags and texts in Table~\ref{tab:slopes}. The student-only
+slopes are $(-139,-267)/64$. Linearity in the direction gives
+$m'_c=(406w-139)/64$ and $m'_s=(406w-267)/64$. Thus
+$139/406<w<267/406$. For each such $w$, differentiability and the
+initial tie guarantee both rankings for sufficiently small positive
+steps. At either endpoint one slope vanishes and the first-order
+test is inconclusive.
 \hyperref[ex:weight]{Return to the exercise.}
 \end{solutionbox}
 
@@ -140,12 +141,12 @@ or unequal starting conditions.
 
 \phantomsection\label{sol:transfer}
 \begin{solutionbox}[to Exercise \ref{ex:transfer}]
-Prepare paired explanations on several topics. Reserve whole topics
-before assigning demonstrations. Supply a topic cue and both audience
-tags at evaluation. Score both rankings per topic and inspect generated
-answers for topical accuracy. Ice supplies only one text. The current
-model has no topic input and no representation for unseen words, so it
-would require a richer encoder or a fixed shared vocabulary with an
-explicit topic variable.
+Reserve i.i.d.\ topics, each with its own pair of texts. Both policies
+see the same paraphrases. For each topic $i$ average the paired
+differences of $\mathbf1[m_c>0,m_s<0]$ over its paraphrases to get
+$d_i$. Report $\bar d$ with standard error $s_d/\sqrt n$ for $n>1$,
+where $s_d$ is the sample standard deviation across independent
+topics. Ice supplies only one text. This model would also need a topic
+input and a vocabulary covering the test words.
 \hyperref[ex:transfer]{Return to the exercise.}
 \end{solutionbox}

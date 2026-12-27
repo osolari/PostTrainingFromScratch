@@ -1,7 +1,7 @@
 -include .local.mk
 PYTHON ?= python3
 
-.PHONY: all chapter check book sources overleaf companion verify
+.PHONY: all chapter check book map survey-figure sources overleaf companion verify
 all: book
 
 chapter:
@@ -15,6 +15,12 @@ book:
 	$(PYTHON) book/saim/tools/sync_listings.py
 	$(PYTHON) scripts/build_book.py
 
+map:
+	$(PYTHON) scripts/build_book.py --map
+
+survey-figure:
+	$(PYTHON) -m scripts.survey_figure
+
 sources:
 	$(PYTHON) scripts/sources.py --extract
 
@@ -24,5 +30,5 @@ overleaf: check
 companion: check
 	$(PYTHON) scripts/pack_companion.py
 
-verify: check book companion
+verify: check book companion map survey-figure
 	$(PYTHON) scripts/build_book.py --overleaf

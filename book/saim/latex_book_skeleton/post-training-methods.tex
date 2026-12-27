@@ -1,0 +1,17 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=167mm,paperheight=215mm,margin=9mm]{geometry}
+\usepackage{fix-cm, tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{heading}{HTML}{32127A}
+\begin{document}
+\noindent{\color{heading}\Large\bfseries A map of language model post-training}\par
+\vspace{1.5mm}
+\noindent{\small Solid arrows trace the data. Dashed arrows show where AI can supply text or labels.}\par
+\vspace{3mm}
+\noindent\input{shared/figures/post-training-map}\par
+\vspace{2mm}
+\noindent{\footnotesize\color{heading}\textbf{Post-Training from Scratch}\enspace$\cdot$\enspace
+Omid Shams Solari\hfill SAIM}\par
+\end{document}

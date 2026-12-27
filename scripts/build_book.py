@@ -1,4 +1,4 @@
-"""Build the reader PDF or test a self-contained Overleaf source archive."""
+"""Build the reader PDF, its Overleaf archive or the standalone methods map."""
 import argparse
 from pathlib import Path
 import re
@@ -12,26 +12,32 @@ TEX = ROOT / "book/saim/latex_book_skeleton"
 BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
 NAME = "Post-Training-from-Scratch"
+MAP_NAME = "Post-Training-Methods"
 
 
-def compile_book(source, out):
-    for tool in ("latexmk", "pdflatex", "bibtex"):
+def compile_tex(source, out, *, method_map=False):
+    tools = ("pdflatex",) if method_map else ("latexmk", "pdflatex", "bibtex")
+    for tool in tools:
         if not which(tool):
             raise SystemExit(f"Missing {tool}. See README.md for TeX requirements.")
     out.mkdir(parents=True, exist_ok=True)
-    command = ["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-               "-file-line-error", "-outdir=" + str(out), "main.tex"]
+    command = (["pdflatex", "-output-directory=" + str(out)] if method_map
+               else ["latexmk", "-pdf", "-outdir=" + str(out)])
+    command.extend(["-interaction=nonstopmode", "-halt-on-error", "-file-line-error", "main.tex"])
     with (out / "compile.log").open("wb") as log:
         result = run(command, cwd=source, stdout=log, stderr=STDOUT)
     if result.returncode:
         print((out / "compile.log").read_text(errors="replace")[-1800:])
         raise SystemExit(f"Build failed. See {out / 'compile.log'}")
-    for name in ("main.log", "main.blg"):
+    logs = ("main.log",) if method_map else ("main.log", "main.blg")
+    for name in logs:
         lines = (out / name).read_text(errors="replace").splitlines()
         errors = [line for line in lines if re.search(
             r"Warning[:\-]|(?:Over|Under)full \\[hv]box|Missing character:|^!", line)]
         if errors:
             raise SystemExit("\n".join(errors))
+        if method_map and "(1 page," not in "".join(lines):
+            raise SystemExit("The standalone methods map must fit on one page.")
     return out / "main.pdf"
 
 
@@ -44,30 +50,44 @@ def publication_files():
                 yield file
 
 
-def package():
+def publish_pdf(pdf, name):
+    output = OUTPUT / "pdf" / (name + ".pdf")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    copyfile(pdf, output)
+    print("Built", output)
+
+
+def package(*, method_map=False):
     (OUTPUT / "sources").mkdir(parents=True, exist_ok=True)
-    archive = OUTPUT / "sources" / (NAME + "-Overleaf.zip")
+    if method_map:
+        archive = OUTPUT / "sources" / (MAP_NAME + "-TeX.zip")
+        figure = "shared/figures/post-training-map.tex"
+        files = [(TEX / "post-training-methods.tex", "main.tex"), (TEX / figure, figure)]
+    else:
+        archive = OUTPUT / "sources" / (NAME + "-Overleaf.zip")
+        files = [(file, file.relative_to(TEX)) for file in publication_files()]
     with TemporaryDirectory(dir=BUILD) as work:
         staged = Path(work) / archive.name
         with ZipFile(staged, "w", compression=ZIP_DEFLATED) as bundle:
-            for file in publication_files():
-                bundle.write(file, file.relative_to(TEX))
+            for file, member in files:
+                bundle.write(file, member)
         with ZipFile(staged) as bundle:
             bundle.extractall(Path(work) / "source")
-        compile_book(Path(work) / "source", Path(work) / "compiled")
+        pdf = compile_tex(Path(work) / "source", Path(work) / "compiled", method_map=method_map)
+        if method_map:
+            publish_pdf(pdf, MAP_NAME)
         copyfile(staged, archive)
     return archive
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--overleaf", action="store_true")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--overleaf", action="store_true")
+    target.add_argument("--map", action="store_true")
+    args = parser.parse_args()
     BUILD.mkdir(exist_ok=True)
-    if parser.parse_args().overleaf:
-        print("Tested local source archive", package())
+    if args.overleaf or args.map:
+        print("Tested local source archive", package(method_map=args.map))
     else:
-        pdf = compile_book(TEX, BUILD / "tex")
-        output = OUTPUT / "pdf" / (NAME + ".pdf")
-        output.parent.mkdir(parents=True, exist_ok=True)
-        copyfile(pdf, output)
-        print("Built", output)
+        publish_pdf(compile_tex(TEX, BUILD / "tex"), NAME)

@@ -9,7 +9,7 @@ experiment starts from the original counts unless stated otherwise.
 \begin{exercise}[A tie in decoding]\label{ex:tie}
 Move the ice sentence to the front of the corpus and rebuild the vocabulary
 in order of first occurrence. What will the greedy decoder print? Which of
-the six likelihoods in the original two-by-three score table will change?
+the six likelihoods for $P,T,I$ under tags $c,s$ will change?
 \hyperref[sol:tie]{Solution.}
 \end{exercise}
 
@@ -27,17 +27,18 @@ error in the plain sentence's log probability and propose a test.
 \hyperref[sol:prefix]{Solution.}
 \end{exercise}
 
-\begin{exercise}[An invisible change]\label{ex:offset}
-Prove that adding a constant to each entry of a single row of $W$ cannot
-alter any response probability. Does the same result hold for a row of
-$B$ used at every step?
+\begin{exercise}[Removing redundant parameters]\label{ex:offset}
+Find a representation of any fitted model with $B_{s,:}=0$ and the
+end column of both blocks zero. Prove uniqueness from the conditional
+probabilities. How many free entries remain?
 \hyperref[sol:offset]{Solution.}
 \end{exercise}
 
-\begin{exercise}[What a label omits]\label{ex:judge}
-Two teachers both supply $(c,P)$. One considers $T$ unacceptable for a
-child. The other also accepts $T$. Can the one-example supervised loss
-distinguish the teachers? What additional record would suffice?
+\begin{exercise}[A preference with no finite estimate]\label{ex:judge}
+With independent unit-scale Bradley--Terry judgments, let $P$ win
+$k$ of $n>0$ comparisons with $T$. Derive the maximum likelihood
+estimate of the reward difference. What happens after one win in one
+trial? Would an additional demonstration of $P$ settle the issue?
 \hyperref[sol:judge]{Solution.}
 \end{exercise}
 \clearpage
@@ -50,10 +51,11 @@ positions where stopping would be premature.
 \hyperref[sol:stop]{Solution.}
 \end{exercise}
 
-\begin{exercise}[Recovering the opening odds]\label{ex:odds}
-Derive the change in the first-word log odds of \tok{Air} against
-\tok{Rayleigh} under a child-only update at arbitrary learning rate
-$\eta$. Give the result for both audiences.
+\begin{exercise}[When identical policies learn differently]\label{ex:odds}
+Replace $B$ by $\lambda H$, with $H=0$ initially. Apply ordinary
+gradient descent in $(W,H)$ on the child example. Find the first-word
+log odds changes for \tok{Air} against \tok{Rayleigh} for both tags.
+How does $\lambda$ affect the initial policy?
 \hyperref[sol:odds]{Solution.}
 \end{exercise}
 
@@ -71,10 +73,10 @@ bug even though the entries of the resulting row sum to zero.
 \hyperref[sol:overwrite]{Solution.}
 \end{exercise}
 
-\begin{exercise}[Changing a denominator]\label{ex:mean}
-Replace each summed response loss by its mean over tokens. Prove how to
-change the learning rate to reproduce the original step. Under what
-circumstances would one global correction cease to work?
+\begin{exercise}[A convex loss with no finite minimizer]\label{ex:mean}
+Can a finite $\Theta$ minimize the unregularized two-demonstration
+loss? Use the row rank of $X$ to construct a sequence of parameters
+approaching its infimum. Reconcile this with convexity.
 \hyperref[sol:mean]{Solution.}
 \end{exercise}
 \clearpage
@@ -94,10 +96,10 @@ Check both margins at $\eta=1$.
 \hyperref[sol:freeze]{Solution.}
 \end{exercise}
 
-\begin{exercise}[Controlling the weight of the first example]\label{ex:weight}
-The two-example batch halves the coefficient of the child gradient.
-Design an additional run that isolates the contribution of the student
-gradient at the same child weight. What happens to the student margin?
+\begin{exercise}[How much weight can the child receive?]\label{ex:weight}
+Let $U(w)=w g_{cP}+(1-w)g_{sT}$ for $0\le w\le1$. Find the interval
+where both margin derivatives have the desired strict signs at zero.
+What does this imply about small positive steps?
 \hyperref[sol:weight]{Solution.}
 \end{exercise}
 
@@ -108,9 +110,9 @@ two sky sentences. How does this check help diagnose an implementation?
 \hyperref[sol:swap]{Solution.}
 \end{exercise}
 
-\begin{exercise}[Testing a new topic]\label{ex:transfer}
-Design a test for adaptation to the reader on an unseen topic. Explain
-why the ice sentence alone cannot answer this question and identify a
-limitation of the current model that the test would expose.
+\begin{exercise}[The independent unit of evidence]\label{ex:transfer}
+Design an evaluation on $n$ new topics, each with several paraphrases.
+Give a paired estimator and a standard error for the difference in
+joint ranking success between two policies. Why is ice insufficient?
 \hyperref[sol:transfer]{Solution.}
 \end{exercise}

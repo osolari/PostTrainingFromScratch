@@ -1,0 +1,30 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\footnotesize,
+ designcell/.style={minimum width=7mm,minimum height=5.5mm,inner sep=0,rounded corners=.8pt,text=white},
+ top/.style={font=\footnotesize\bfseries,text=Muted}]
+\node[top,anchor=east] at (24,-8) {Predict};
+\node[top] at (51,-8) {Six active rows of $W$};
+\node[top] at (92,-8) {Other ten};
+\node[top] at (111,-8) {$B_c$};
+\node[top] at (121,-8) {$B_s$};
+\foreach \i/\word in {0/Air,1/spreads,2/blue,3/light,4/around,5/end}{
+ \node[anchor=east] at (24,7*\i) {\texttt{\word}};
+ \foreach \j in {0,...,5}{
+    \node[designcell,fill=LightPanel] at (31+8*\j,7*\i) {};
+ }
+ \node[designcell,fill=Primary] at (31+8*\i,7*\i) {$1$};
+ \node[designcell,fill=Secondary] at (111,7*\i) {$1$};
+ \node[designcell,fill=LightPanel] at (121,7*\i) {};
+}
+\fill[LightPanel,rounded corners=1pt] (79,-2.75) rectangle (105,37.75);
+\node[text=Muted] at (92,17.5) {$0_{6\times10}$};
+\draw[Primary,thick] (26,-3.7) -- (25,-3.7) -- (25,38.7) -- (26,38.7);
+\draw[Primary,thick] (126,-3.7) -- (127,-3.7) -- (127,38.7) -- (126,38.7);
+\end{tikzpicture}
+\caption[One audience column collects all six errors]{The design
+matrix for $(c,P)$. Blank cells are zero. The six active context
+columns follow the order in Figure~\ref{fig:shift}. Multiplication by
+$X^\top$ sends each error to one shared row and all six to the child row.}
+\label{fig:design}
+\end{figure}

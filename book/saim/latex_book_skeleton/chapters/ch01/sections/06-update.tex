@@ -27,9 +27,9 @@ The final column shows only the first word of a greedy generation.
 
 The two gaps are nearly equal, $1.8089$ and $1.8556$. The difference
 becomes clear when we inspect the signs in the student column.
-After training on the child alone, \emph{both} readers get the plain
-explanation. With the second demonstration, only the child's margin
-remains positive.
+After the child-only update, both tags favor the plain text. The greedy
+opening for the student is still \tok{Air}, just as it was at the initial
+tie. With both records the student's margin turns negative.
 
 \clearpage
 \subsection*{How the student inherited the child's update}
@@ -54,26 +54,28 @@ $7.53$ to $1$ advantage over the technical text.
 
 With both demonstrations the child's probability of the plain sentence
 falls from $12.74\%$ in the first run to $4.14\%$. The technical answer
-for the student rises from $0.74\%$ to $4.14\%$. The second run satisfies
-both rankings while doing less well on the first demonstration alone.
-Its average update also gives the first demonstration half the weight.
+for the student rises from $0.74\%$ to $4.14\%$. Even the less favored sky sentence for each
+reader rises from $1.12\%$ at initialization to $1.64\%$. The preferred
+one simply gains more.
 
 The unrelated ice sentence falls from $1.12\%$ at initialization to
-$0.56\%$ for either reader. Its words overlap neither sky sentence.
+$0.56\%$ for either reader. It shares no visible word with either sky sentence.
 It still competes for the opening position, and all three sentences use
 the same audience rows and end token. This is a measured change in the
 likelihood of a familiar string. It gives us no evidence about whether
 the model can answer a new question about ice.
 
+\input{chapters/ch01/sections/step-size}
+
 \clearpage
 \subsection*{Testing the explanation by restoring the weights}
 
-Did the shared weights cause the change in the student's answer?
+Did the shared weights cause the change in the student's margin?
 Take the child-only update. Restore the child's audience row to zero.
 Then do the converse, keeping only the new child row.
 
 \sourcepart{06_update}{34}{40}{Isolating the two parameter updates.}{restore}
-\transcript[firstline=12]{06_update}
+\transcript[firstline=12,lastline=15]{06_update}
 
 The first row gives the same margin for both readers. The entire
 $2.0194$-nat shift in the student margin survives this intervention.

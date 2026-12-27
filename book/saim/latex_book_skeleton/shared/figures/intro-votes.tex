@@ -1,0 +1,27 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+  smallhead/.style={font=\footnotesize\bfseries,text=PrimaryDark}]
+\node[smallhead] at (34,28) {Sampled answers};
+\node[smallhead] at (84,28) {Single draw};
+\node[smallhead] at (111,28) {Any correct};
+\node[smallhead] at (135,28) {Vote};
+\foreach \y/\vals/\p/\winner/\col in {
+  18/{3,3,2,3,2,3,3,3}/6/3/Positive,
+  9/{3,3,2,3,2,2,2,2}/3/2/Negative,
+  0/{3,3,2,3,2,4,4,5}/3/3/Positive}{
+  \foreach \v [count=\i] in \vals {
+    \ifnum\v=3\relax\def\bg{Positive}\def\fg{white}\else\def\bg{SAIMCoolGray}\def\fg{Ink}\fi
+    \node[rounded corners=1pt,minimum size=6.5mm,fill=\bg,text=\fg] at (8.5*\i-4.25,\y) {\v};
+  }
+  \node at (84,\y) {$\p/8$};
+  \node at (111,\y) {Yes};
+  \node[text=\col,font=\small\bfseries] at (135,\y) {\winner};
+}
+\end{tikzpicture}
+\caption[Single-draw accuracy, coverage and voting]{\IllustrativeTag\quad
+Green marks the correct answer. The vote chooses the most frequent
+value, with ties broken by first occurrence. In the last row a plurality
+of three votes suffices.}
+\label{fig:votes}
+\end{figure}

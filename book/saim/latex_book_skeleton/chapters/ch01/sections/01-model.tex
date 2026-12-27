@@ -73,8 +73,7 @@ model sees any instructions.
 \end{equation}
 Choosing $W_{uv}=\log(1+16n_{uv})$ gives exactly this distribution.
 Exponentiating a logit recovers the numerator. Summing the numerators
-over the vocabulary gives the denominator. All counts in the audience
-rows stay at zero, so the same formula initializes both rows to $\log 1=0$.
+over the vocabulary gives the denominator. The audience labels are absent from the corpus, so we give neither label an initial advantage.
 
 \sourcepart{01_model}{14}{26}{Counting within lines in \texttt{step\_01\_model.py}.}{pretrain}
 
@@ -91,3 +90,5 @@ All three opening words have probability $17/64$. Python chooses
 \tok{Air} because it comes first in the vocabulary. Reordering the three
 lines can change the printed sentence while leaving every word probability
 unchanged. We therefore need a measurement that survives a tie.
+
+\input{chapters/ch01/sections/identifiability}

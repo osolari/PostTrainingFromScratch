@@ -1,0 +1,54 @@
+\section{Introduction}
+\label{sec:introduction}
+
+A pretrained language model assigns probabilities to continuations of a prompt. \emph{Post-training} uses further examples or feedback to change this distribution. An increase in accuracy can reflect several changes. The policy may assign more probability to solutions it could already produce, learn a new procedure, or exploit a regularity in the evaluation. An aggregate score alone cannot distinguish these explanations.
+
+On instruction-following prompts, human evaluators preferred a 1.3B-parameter InstructGPT model trained with reinforcement learning from human feedback (RLHF) to a 175B-parameter GPT-3 model~\citep{ouyang2022training}. DeepSeek-R1-Zero started from DeepSeek-V3-Base and applied group relative policy optimization (GRPO) with accuracy and format rewards. Its performance on mathematical reasoning improved. The full DeepSeek-R1 pipeline separately began with supervised fine-tuning (SFT) of DeepSeek-V3-Base on cold-start examples, followed by reasoning RL and further supervised and RL stages~\citep{deepseek2025r1}.
+
+Three overlapping lines of work illustrate the difference between the source of a label and the way a policy uses it.
+
+\paragraph{Wave 1. Learning from human preferences (2019--2022).}
+\citet{ziegler2019fine} studied language model fine-tuning with human comparisons. In the InstructGPT pipeline~\citep{ouyang2022training}, demonstrations first supply targets for SFT. Human rankings then train a reward model. Proximal policy optimization (PPO) uses that model to score samples from the policy. A reference policy anchors a divergence penalty and a critic estimates values. The policy, reference, reward model and critic play distinct roles in the RL stage.
+
+\paragraph{Wave 2. Direct preference learning (2023--2024).}
+\citet{rafailov2023direct} introduced Direct Preference Optimization (DPO). It fits the policy to recorded comparisons without a separately fitted reward model or an online RL loop. Standard DPO still needs reference log probabilities. IPO~\citep{azar2024general} changes the loss on the preference margin. KTO~\citep{ethayarajh2024kto} can use individual labels. ORPO~\citep{hong2024orpo} combines imitation and preference learning. SimPO~\citep{meng2024simpo} uses length-normalized policy scores without a reference model.
+
+\paragraph{Wave 3. Reinforcement learning with verifiable rewards (2024--2026).} A program can score a response by checking a mathematical answer or running tests. DeepSeekMath introduced GRPO with learned rewards~\citep{shao2024deepseekmath}. DeepSeek-R1-Zero used GRPO with rule-based rewards and no preliminary SFT stage~\citep{deepseek2025r1}. DeepSeek-R1 instead began reasoning RL from the cold-start SFT checkpoint. DAPO~\citep{yu2025dapo} developed techniques for stabilizing long reasoning runs. STaR~\citep{zelikman2022star} uses answer checks to select reasoning traces for supervised fine-tuning. ReST~\citep{gulcehre2023rest} alternates generation and improvement on filtered samples. Its translation experiments use a learned scorer and compare several offline objectives.
+
+\newpage
+\paragraph{Taxonomy and organizing principle.}
+Follow one preference pair through \Cref{fig:taxonomy}. We can use it to update a policy directly or fit a reward model to score new responses. The same evidence supports two distinct learning procedures. The five categories in this survey overlap. The first four describe how a training stage uses feedback. The fifth describes where some of the feedback or training examples come from.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Supervised fine-tuning} (\Cref{sec:sft}) maximizes the conditional log likelihood of demonstrated tokens. People or models can write the targets. A checker can select which targets enter training.
+
+\item \textbf{Reward-model-based RL} (\Cref{sec:rlhf_ppo}) uses a learned scorer to evaluate sampled responses. InstructGPT fits this scorer to human rankings and uses PPO to update the policy~\citep{ouyang2022training}.
+
+\item \textbf{Direct preference learning} (\Cref{sec:dpo,sec:dpo_variants}) uses labels in the policy loss. DPO compares responses to the same prompt. KTO can use individually labeled responses.
+
+\item \textbf{RL with verifiable rewards} (\Cref{sec:rlvr}) uses task rules to score samples for a policy update. DeepSeek-R1-Zero uses both accuracy and format rewards~\citep{deepseek2025r1}.
+
+\item \textbf{AI feedback and self-play} (\Cref{sec:rlaif}) can supply data to several routes. Constitutional AI produces revisions and judgments~\citep{bai2022constitutional}. SPIN pairs human demonstrations with samples from an earlier policy~\citep{chen2024selfplay}.
+\end{enumerate}
+
+GRPO and RLOO can use either learned or rule-based rewards (\Cref{sec:grpo_reinforce}). Best-of-$N$ selection changes the distribution of returned responses while keeping policy weights fixed. Reward granularity is a separate choice. A process reward model learns scores for intermediate steps (\Cref{sec:prm}). \Cref{sec:comparison} compares methods, \Cref{sec:results} summarizes empirical results and \Cref{sec:conclusion} identifies open problems. \Cref{sec:appendix_refs} provides annotated references.
+
+\paragraph{A diagnostic for the three uses of a score.}
+Suppose a checker $v$ accepts two of three responses $Y_1,Y_2,Y_3$ to a prompt $x$. A system can return one accepted response and leave its weights fixed. It can instead imitate the accepted responses. A third possibility is a policy gradient step. Assume a fixed checker and a differentiable policy with positive probabilities on a fixed finite response space. For independent draws from the current policy $\pi_\theta$, a leave-one-out estimate of the gradient of the expected score is
+\[
+ \frac{1}{3}\sum_{i=1}^3
+ \left(v(x,Y_i)-\frac{1}{2}\sum_{j\ne i}v(x,Y_j)\right)
+ \nabla_\theta\log\pi_\theta(Y_i\mid x).
+\]
+For scores $(1,0,1)$, the three coefficients inside the parentheses are $(1/2,-1,1/2)$. In this update the rejected sample contributes its own gradient. In filtered SFT only the two retained responses contribute training targets. The identity of the checker alone cannot tell us which operation took place.
+
+\paragraph{Worked examples.}
+\Cref{sec:examples} compares inputs, outputs and model components. \Cref{sec:appendix_examples} traces the terms in each loss to their source and works through seven examples.
+
+\begin{figure}[p]
+\centering
+\input{figures/post-training-map}
+\caption{How post-training methods share data and rewards. Solid arrows trace the use of each record. Dashed arrows indicate optional model contributions. A learned scorer or a rule can guide selection, filter targets for imitation or supply rewards for reinforcement learning. The numbers refer to the five categories in the text.}
+\label{fig:taxonomy}
+\end{figure}
+\clearpage

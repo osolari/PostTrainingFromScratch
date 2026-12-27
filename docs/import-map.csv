@@ -1,7 +1,7 @@
 source,unit,targets,action,verification
 main.tex,entry,front,Follow the LaTeX input order. Keep the SAIM book entry point.,Read RLVR before AI feedback despite the filename prefixes.
-sections/00_abstract.tex,abstract,front,Introduce the five families by supervision source.,"Identify optimizers, selection, granularity and parameterization separately."
-sections/01_introduction.tex,1,front 01 08 10 11,Give the three historical waves and redraw the taxonomy.,"Distinguish human preference on instruction prompts, R1-Zero training and the multi-stage R1 pipeline."
+sections/00_abstract.tex,abstract,front,Separate four learning routes from sources of feedback.,"Identify optimizers, selection, granularity and parameterization separately."
+sections/01_introduction.tex,1,front 01 08 10 11,Trace the overlapping learning routes and correct Figure 1.,"Distinguish human preference on instruction prompts, R1-Zero training and the multi-stage R1 pipeline."
 sections/02_notation.tex,2,front 01 03 04 05 06 B C,"Develop the chain rule before the MDP, then preference probabilities, KL regularization and value estimates.","Check EOS, policy roles, support, a finite partition function and the case of tied rewards."
 sections/02a_examples.tex,3,front 01 03 06 07 08 10 D,Connect each supervision record to its producer and loss.,"Mark which values are fixed, generated, scored and trainable."
 sections/03_sft.tex,4,02,"Derive shifted assistant targets and compare full, low-rank and quantized adaptation.","Check the EOS mask, zero adapter identity and the scale factor in merged weights."

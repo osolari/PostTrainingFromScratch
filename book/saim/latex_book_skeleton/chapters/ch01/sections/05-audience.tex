@@ -2,9 +2,9 @@
 \section{Measuring sensitivity to the audience}
 \label{sec:measure}
 
-Consider an intervention that encourages \tok{Air} as the first word
-of every response. It improves the probability of the desired answer
-for a child. How could we detect that it ignores the audience?
+Suppose we raise only the opening logit for \tok{Air} under both tags.
+This raises the probability of the child's target. How can we tell
+whether the intervention responds to the audience tag?
 
 Score both sentences under both tags. For a fixed audience, define
 \begin{equation}
@@ -14,8 +14,7 @@ Score both sentences under both tags. For a fixed audience, define
  \label{eq:margins}
 \end{equation}
 A positive margin favors $P$. A negative margin favors $T$.
-Our two judgments call for $m_c>0$ and $m_s<0$. The difference $D$
-measures how much the relative score changes with the reader. It is
+Our two judgments call for $m_c>0$ and $m_s<0$. The log odds ratio $D$ measures how much the relative score changes with the reader. It is
 possible to have $D>0$ while both margins are positive. We will report
 both signs as well as the difference.
 
@@ -42,3 +41,5 @@ A change in $D$ is evidence of a differential response to the tag in
 this comparison. The stricter test is a change of ranking in the intended
 direction. Keep both tests in mind as we replace this manual intervention
 with the gradient from Section~\ref{sec:gradient}.
+
+\input{chapters/ch01/sections/alignment}

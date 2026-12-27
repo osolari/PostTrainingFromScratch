@@ -24,17 +24,17 @@ Each chapter has **15 exercises** with linked solutions. Include three each on c
 
 ## Preface and technical introduction
 
-The preface sets out the prerequisites, CPU workflow, optional extensions and connection to the MoE book. Assume Python, elementary probability, derivatives and familiarity with next-token prediction. Teach reinforcement learning in the book.
+The preface sets out the prerequisites, CPU workflow, optional extensions and connection to the MoE book. Assume fluency in conditional probability, estimation, matrix algebra and multivariate differentiation, along with Python and next-token prediction. Develop the reinforcement learning machinery from first principles. Keep the experiments small enough to check analytically.
 
 The technical introduction draws on survey §§1–3 and 13. Contrast the questions asked in two published studies. InstructGPT asks which model people prefer on instruction prompts. DeepSeek-R1-Zero examines improvements in verifiable reasoning during reinforcement learning. Explain how R1 adds cold-start demonstrations and multiple training stages. Keep the evaluation tasks and budgets attached to each result. Use these cases to ask which capabilities the model acquired, which it learned to express, and what evidence could distinguish them.
 
-Draw a map of the five supervision families, followed by a diagram of how they combine in practice.
+Use the survey's five numbers as navigation. Draw the four learning routes and show how the fifth supplies data to multiple routes. Trace a scored sample through selection, imitation and policy optimization. Derive the sampling variance for fixed and random prompts, the regularized optimal policy and its change under a faulty binary verifier. Show the flow of data and weights in R1.
 
 | Family | Signal the learner receives | Chapters |
 | --- | --- | --- |
 | Supervised fine-tuning | A demonstration of the desired answer | 1–2 |
-| Reinforcement learning from human feedback | A reward learned from preference comparisons | 3–5 |
-| Direct preference optimization | Preferred and rejected answers or individual labels | 6 |
+| RL with a learned reward | A learned scorer, often fitted to human or model comparisons | 3–5 |
+| Direct preference learning | Pairs for DPO or individual labels for methods such as KTO | 6 |
 | Reinforcement learning with verifiable rewards | A rule that can score a proposed solution | 7–9 |
 | AI feedback and self-improvement | Model-generated critiques, judgments or demonstrations | 10–11 |
 
@@ -46,12 +46,12 @@ The families overlap. An AI judge can produce pairs for DPO or labels for a rewa
 
 Survey §§1–3 and Appendix E.1–E.4. Can one demonstration change which explanation the model favors for a particular audience?
 
-1. **From completion to instruction following.** Shorten the survey’s two sky explanations to “Air spreads blue light around” and “Rayleigh scattering favors shorter wavelengths”. Fit a smoothed bigram model on these and “Ice melts in warm water”. Explain why a greedy tie can conceal equal probabilities.
-2. **Response probability.** Trace a prefix through the next-word distribution. Use teacher forcing to score every word and the end marker. Explain how summed and mean log probabilities answer different questions.
-3. **What supervision contains.** Encode a demonstration and two audience-dependent rankings. A five-word checker gives both replies the same score. Identify what a human or AI judge would have to observe to label the difference.
-4. **How probability changes.** Derive the cross-entropy gradient as probability minus the target indicator. Trace the shared first-word row and audience-specific row. Check the derivative for the child tag and “Air” against a central difference of −0.578125.
-5. **Measuring behavior.** Fill both rows of a two-by-two table. Within each audience, subtract the technical response’s log probability from the simpler response’s. Subtract the two margins to isolate sensitivity to the cue. Raise the shared first-word logit for “Air” by one and show that both margins rise equally.
-6. **The first update.** Compare one gradient step on the child example with one step on both demonstrations averaged from the same base. Rescore the two answers and the unrelated ice sentence under both tags.
+1. **From completion to instruction following.** Shorten the survey’s two sky explanations to “Air spreads blue light around” and “Rayleigh scattering favors shorter wavelengths”. Fit a smoothed bigram model on these and “Ice melts in warm water”. Explain the smoothing prior, tie breaking and why only 255 directions are identifiable.
+2. **Response probability.** Trace a prefix through the next-word distribution. Use teacher forcing to score every word and the end marker. Distinguish prefix and complete events. Prove almost sure termination and explain why greedy decoding can still cycle.
+3. **What supervision contains.** Encode a demonstration and two audience-dependent rankings. A five-word checker gives both replies the same score. Distinguish a pairwise observation, its Bradley–Terry probability and the probability of generating a response.
+4. **How probability changes.** Derive the cross-entropy gradient as probability minus the target indicator. Trace the shared first-word row and audience-specific row. Check the derivative for the child tag and “Air” against a central difference of −0.578125. Show why a competing logit can rise. Derive the design matrix and the Hessian rank.
+5. **Measuring behavior.** Fill both rows of a two-by-two table. Within each audience, subtract the technical response’s log probability from the simpler response’s. Subtract the two margins to isolate sensitivity to the cue. Raise the shared first-word logit for “Air” by one and show that both margins rise equally. Predict both margin slopes from gradient inner products.
+6. **The first update.** Compare one gradient step on the child example with one step on both demonstrations averaged from the same base. Rescore the two answers and the unrelated ice sentence under both tags. Plot the margin pairs at four step sizes, restore the parameter blocks separately and test whether the step size explains the reversal.
 
 **Experiment.** The [recorded run](book/saim/reference/ch01/step_06_update.txt) gives margins +3.8283 and +2.0194 after the child example alone. With both examples the margins become +0.9278 and −0.9278. The gaps between the margins are similar, yet only the second run ranks the two responses in opposite orders. This measures sensitivity to two tags on familiar strings. Transfer to new questions remains open.
 

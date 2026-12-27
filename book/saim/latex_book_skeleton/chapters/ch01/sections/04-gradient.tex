@@ -43,10 +43,10 @@ thirteen tokens receives $1/64$. Check the row sum,
 \[
                \frac{-47+17+17+13}{64}=0.
 \]
-Gradient descent subtracts the derivative. The logit for \tok{Air}
-increases and the logits for the alternatives decrease. The update
-distinguishes the recorded target from all other words even though
-we supplied no explicit list of rejected words.
+For this position alone, subtracting the gradient raises the logit
+for \tok{Air} and lowers every competing logit. Does the claim survive
+when we differentiate the entire sentence? The word \tok{spreads}
+competes with \tok{Air} here and becomes the target one step later.
 \end{workedbox}
 
 The row sum has a second explanation. Adding a common constant to
@@ -84,10 +84,12 @@ only the contribution of the last occurrence of a row. For an independent
 check, perturb $B_{c,\mathrm{Air}}$ by $h=10^{-5}$ in both directions.
 Compute $[\mathcal L(b+h)-\mathcal L(b-h)]/(2h)$ with all other entries fixed.
 
-\transcript{04_gradient}
+\transcript[lastline=4]{04_gradient}
 
 The student row has zero gradient. Now examine the shared start row.
 At learning rate one, its \tok{Air} entry increases by $47/64$ and its
 \tok{Rayleigh} entry decreases by $17/64$. The difference increases by
 exactly one. Even the student will see a change in the first word's odds.
 We still have five more predictions to account for.
+
+\input{chapters/ch01/sections/curvature}

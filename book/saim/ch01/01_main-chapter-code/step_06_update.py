@@ -3,7 +3,7 @@ from step_01_model import ICE, PLAIN, TECH, greedy, pretrain
 from step_02_score import score
 from step_03_records import DEMO, REVERSE
 from step_04_gradient import gradient, apply
-from step_05_audience import report
+from step_05_audience import margins, report
 
 
 def train(base, examples, rate=1.0):
@@ -38,3 +38,11 @@ if __name__ == "__main__":
     report("shared only", shared)
     report("tag only", tag)
     report("half step", train(base, [DEMO], rate=0.5))
+
+    # Each point is one fresh update, never a sequence of steps.
+    print("rate       c(1)      s(1)      c(2)      s(2)")
+    for rate in (0.25, 0.50, 0.75, 1.00):
+        single = train(base, [DEMO], rate)
+        paired = train(base, [DEMO, REVERSE[:2]], rate)
+        values = margins(single) + margins(paired)
+        print(f"{rate:.2f} " + " ".join(f"{v:9.6f}" for v in values))

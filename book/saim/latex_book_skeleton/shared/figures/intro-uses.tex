@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+ labeltext/.style={anchor=west,inner sep=0pt},
+ pathlabel/.style={labeltext,font=\small\bfseries,text=PrimaryDark}]
+\fill[SAIMLavenderLight,rounded corners=2pt] (0,-16.5) rectangle (34,16.5);
+\node[font=\footnotesize\bfseries,text=Primary] at (17,12) {One group};
+\foreach \i/\y/\r/\c in {1/5/1/Positive,2/-3/0/Negative,3/-11/1/Positive}{
+  \node at (11,\y) {$Y_{\i}$};
+  \node[fill=\c,circle,text=white,font=\small\bfseries,inner sep=0pt,minimum size=6mm] at (24,\y) {\r};
+}
+\foreach \y in {-12,0,12}{\draw[arrPrimary,rounded corners=2pt] (34,0)--(40,0) |- (48,\y);}
+\node[pathlabel] at (51,12) {Return};
+\node[pathlabel] at (51,0) {Imitate};
+\node[pathlabel] at (51,-12) {Use RL};
+\node[labeltext] at (70,12) {Return $Y_1$ on a tie. Keep the policy fixed.};
+\node[labeltext] at (70,0) {Fit the tokens of $Y_1$ and $Y_3$ by SFT.};
+\node[labeltext] at (70,-12) {Weight $\nabla_\theta\log\pi_\theta(Y_i\mid x)$ by $R_i-b_i$.};
+\end{tikzpicture}
+\caption[Three uses of the same scored samples]{The three rewards are
+$(1,0,1)$. The return rule breaks ties by generation order. Only the
+last two procedures change the weights.}
+\label{fig:intro-uses}
+\end{figure}

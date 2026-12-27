@@ -1,0 +1,42 @@
+\clearpage
+\subsection*{Which distributions can 288 numbers represent?}
+
+There is a statistical interpretation of the extra count. Give each
+transition row $p_{u,:}$ an independent Dirichlet prior with all sixteen
+concentrations equal to $1/16$. Multiplying its density by the transition
+likelihood $\prod_v p_{uv}^{n_{uv}}$ adds $n_{uv}$ to each corresponding
+concentration. The posterior mean is exactly \eqref{eq:counts}. We freeze
+these estimates to score a path. Integrating the likelihood of an entire
+path over the posterior would couple repeated visits to the same row.
+
+Fix two possible next words $j,k$. Let $d_u=W_{uj}-W_{uk}$ and
+$b_a=B_{aj}-B_{ak}$. The log odds of $j$ against $k$ are $d_u+b_a$.
+If the child tag doubles the odds of \tok{Air} against \tok{Rayleigh}
+at the start compared with the student tag, it must also double them
+after \tok{Ice}. No choice of weights can remove that restriction.
+
+\input{shared/figures/tag-odds}
+
+\subsection*{Counting identifiable directions}
+
+Stack $W$ above $B$ to form $\Theta\in\mathbb R^{18\times16}$. For every
+pair $(u,a)$ put one row $(e_u^\top,e_a^\top)$ in a design matrix
+$\mathsf X\in\mathbb R^{32\times18}$, using basis vectors of sizes
+16 and 2. The logits are $\mathsf X\Theta$. Write
+$C=I_{16}-\mathbf1\mathbf1^\top/16$ for the centering projection.
+Two logit rows give identical probabilities exactly when all pairwise
+differences agree, or equivalently when the centered rows agree. Thus
+the conditionals identify precisely $\mathsf X\Theta C$.
+
+If $\mathsf X h=0$, then $h_u+h_a=0$ for every pair of indices in the
+two blocks. All sixteen entries in the first block equal one constant
+and both entries in the second equal its negative. Hence
+$\operatorname{rank}\mathsf X=17$. Each of the 15 independent centered
+output directions admits 17 independent context coefficients, giving
+\[
+ \operatorname{rank}(\Theta\mapsto\mathsf X\Theta C)
+ =\operatorname{rank}(C^\top\otimes\mathsf X)=15\cdot17=255.
+\]
+The remaining 33 directions are invisible even with perfect knowledge
+of every conditional distribution. An actual training batch may reveal
+much less.

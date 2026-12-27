@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+ odds/.style={minimum width=32mm,minimum height=9mm,rounded corners=1.5pt},
+ term/.style={text=Secondary,fill=white,font=\small,inner sep=1.4pt}]
+\node[anchor=east,text=Muted] at (31,19) {Previous token};
+\node[text=PrimaryDark,font=\small\bfseries] at (51,19) {Student};
+\node[text=PrimaryDark,font=\small\bfseries] at (117,19) {Child};
+\foreach \y/\u in {7/u,-7/v}{
+ \node[anchor=east] at (30,\y) {$\u$};
+ \node[odds,fill=SAIMLavenderLight] (s\u) at (51,\y) {$d_{\u}+b_s$};
+ \node[odds,fill=SecondaryPale] (c\u) at (117,\y) {$d_{\u}+b_c$};
+ \draw[arrSecondary] (s\u.east) -- node[term] {$+\,b_c-b_s$} (c\u.west);
+}
+\end{tikzpicture}
+\caption[An audience effect shared across contexts]{Each cell gives
+the log odds of the same two next words. Subtracting the student column
+from the child column gives the same answer on every row.}
+\label{fig:tag-odds}
+\end{figure}

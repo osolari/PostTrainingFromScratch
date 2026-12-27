@@ -1,0 +1,91 @@
+\clearpage
+\subsection*{A competing logit goes up}
+
+Take a unit step on the six-token loss. At the start, the shared logit
+for \tok{spreads} falls by $1/64$. But the child row counts this word
+once as a target. Its expected count along the recorded prefixes is
+\[
+ \underbrace{1/64}_{\text{start}}
+ +\underbrace{17/32}_{\text{after Air}}
+ +\underbrace{4/32}_{\text{other positions}}=43/64.
+\]
+The child contribution rises by $1-43/64=21/64$. Together the two
+contributions \emph{raise} the opening logit by $20/64$. Before reading
+the output, decide whether the opening probability must rise as well.
+
+\transcript[firstline=5]{04_gradient}
+
+In fact the probability falls. To see why, let $p$ be the original
+distribution in one context and let $\delta$ be its vector of logit
+increments. Factoring the original normalizer out of the new one gives
+\begin{equation}\label{eq:relative-change}
+ \log\frac{p'_j}{p_j}=\delta_j-\log\mathbb E_{J\sim p}\exp(\delta_J).
+\end{equation}
+Here the log normalizer increases by about $0.3815$, exceeding
+$0.3125$. Even the sign of the logit change can be misleading.
+
+\subsection*{Where six errors meet}
+
+For the observed contexts let $X$ select rows of $\mathsf X$, with
+repetition allowed. Let $M$ be the row-wise softmax of $X\Theta$ and
+let $Y$ have a one in the target column of each row and zeros elsewhere.
+For the summed loss, \eqref{eq:sharedgrad} reads
+$\nabla_\Theta\mathcal L=X^\top(M-Y)$. The two additions in the program
+perform this matrix product without storing the zeros.
+
+\input{shared/figures/design}
+
+\clearpage
+\subsection*{Which perturbations can the data detect?}
+
+The gradient measures the first-order effect of a step. Can a direction
+with zero slope still change the loss? Fix a matrix $U$ of the
+same shape as $\Theta$ and consider $\Theta+\eta U$. At position $t$,
+write $p_t$ for the probability vector and $v_t$ for the corresponding
+row of $XU$, both viewed as columns.
+
+\begin{proposition}[Curvature of a teacher-forced batch]\label{prop:curvature}
+For finite logits, the Hessian of the summed negative log likelihood
+is positive semidefinite and has rank $15\operatorname{rank}(X)$.
+Its quadratic form is
+\begin{equation}\label{eq:curvature}
+ D^2\mathcal L(\Theta)[U,U]=
+ \sum_t\operatorname{Var}_{J\sim p_t}\!\left[(v_t)_J\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Differentiate the softmax to obtain
+$\partial p_j/\partial z_k=p_j(\mathbf1[j=k]-p_k)$.
+The target vector is constant. The contribution of row $t$ to the
+second derivative along $U$ is therefore
+\[
+ v_t^\top\!\left(\operatorname{diag}(p_t)-p_tp_t^\top\right)v_t
+ =\sum_j p_{tj}(v_t)_j^2-\left(\sum_j p_{tj}(v_t)_j\right)^2.
+\]
+Each variance is nonnegative. Since $p_{tj}>0$ for all $j$, the sum
+vanishes exactly when each $v_t$ is constant across tokens. Equivalently
+$XUC=0$. The Hessian and the map $U\mapsto XUC$ have the same kernel.
+The rank calculation in Section~\ref{sec:model} now applies with $X$ in
+place of the full design.
+\end{proof}
+
+For instance, add $\eta$ to the shared opening logit for \tok{Rayleigh}
+and subtract $\eta$ from the one for \tok{Ice}. On the child's example
+the two errors cancel at initialization. The first derivative is zero,
+yet the curvature is $17/64+17/64=17/32$. Either sign of a small step
+increases the loss.
+
+Figure~\ref{fig:design} contains a six-column identity block, so the
+rank of the Hessian is $90$. Add the student's technical demonstration.
+Ten rows now have their own distinct previous word. The two remaining
+rows both use the start marker, but have different audience columns.
+These twelve rows are independent, giving rank $180$. Even this larger
+batch leaves $255-180=75$ directions that can change the model somewhere
+while leaving all the observed conditionals fixed.
+
+\begin{keyidea}
+A direction with zero curvature here leaves the entire observed loss
+unchanged for any step size. The proof uses the linear dependence of
+the logits on the weights. In a neural network, second derivatives of
+the logits themselves can contribute to the Hessian.
+\end{keyidea}

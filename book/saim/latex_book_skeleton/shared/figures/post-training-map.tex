@@ -1,0 +1,86 @@
+% A standalone TikZ picture. Requires tikz with arrows.meta.
+\begingroup%
+\definecolor{mtInk}{HTML}{1A1233}%
+\definecolor{mtPurple}{HTML}{32127A}%
+\definecolor{mtBlue}{HTML}{20567F}%
+\definecolor{mtGreen}{HTML}{246347}%
+\definecolor{mtRust}{HTML}{9C412C}%
+\definecolor{mtRule}{HTML}{CAC6D8}%
+\definecolor{mtSlate}{HTML}{575269}%
+\begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt,
+  every node/.style={text=mtInk,font=\sffamily\fontsize{9}{10.8}\selectfont,align=center},
+  sub/.style={font=\sffamily\fontsize{9}{10.4}\selectfont},
+  labelhead/.style={font=\sffamily\bfseries\fontsize{9}{11}\selectfont},
+  titlebar/.style={font=\sffamily\bfseries\fontsize{10}{12}\selectfont},
+  circ/.style={circle,fill=white,minimum size=5.3mm,font=\sffamily\bfseries\small},
+  flow/.style={line width=.7pt,draw=mtInk,-{Stealth[length=1.9mm,width=1.6mm]},rounded corners=1.3pt},
+  source/.style={flow,draw=mtGreen,densely dashed},
+  outline/.style={line width=.5pt,rounded corners=1.7pt,draw=mtRule,fill=white}]
+% Provenance of demonstrations and comparisons
+\fill[mtGreen!8,rounded corners=2pt] (0,0) rectangle (108,22);
+\fill[mtGreen,rounded corners=2pt] (0,0) rectangle (108,8.5);
+\node[circ,text=mtGreen] at (5,4.25) {5};
+\node[titlebar,text=white] at (56,4.25) {AI feedback and self-play};
+\node at (54,15) {Constitutional AI revises or ranks. Self-rewarding models judge.\\SPIN pairs demonstrations with an earlier policy's responses.};
+\draw[outline,fill=mtBlue!5] (112,0) rectangle (146,22);
+\node[labelhead,text=mtBlue] at (129,5) {Task rules};
+\node at (129,14) {Answer key,\\test suite};
+% Records
+\draw[outline] (0,30) rectangle (34,46);
+\draw[outline] (38,30) rectangle (108,46);
+\draw[outline] (112,30) rectangle (146,46);
+\node[labelhead] at (17,34.5) {Target text};
+\node at (17,41) {$(x,y^\star)$};
+\node[labelhead] at (73,34.5) {Preference records};
+\node at (73,41) {Pairs $y_w\succ y_l$ or individual labels};
+\node[labelhead] at (129,34.5) {Verifier};
+\node at (129,41) {$v(x,y)$};
+\draw[source] (17,22) -- (17,30);
+\draw[source] (73,22) -- (73,30);
+\draw[flow] (129,22) -- (129,30);
+\draw[flow] (17,46) -- (17,57);
+\draw[flow] (55,46) -- (55,57);
+\draw[flow] (91,46) -- (91,57);
+\draw[flow] (129,46) -- (129,57);
+\node[sub,fill=white,inner sep=.7mm] at (17,51.5) {imitate};
+\node[sub,fill=white,inner sep=.7mm] at (55,51.5) {use directly};
+\node[sub,fill=white,inner sep=.7mm] at (91,51.5) {fit on pairs};
+\node[sub,fill=white,inner sep=.7mm] at (129,51.5) {run checks};
+% Learning families
+\foreach \x/\n/\c/\title in {17/1/mtPurple/SFT,55/3/mtPurple/Direct,91/2/mtBlue/Learned,129/4/mtBlue/Rule-based}{
+  \fill[\c!6,rounded corners=2pt] (\x-17,57) rectangle (\x+17,90);
+  \fill[\c,rounded corners=2pt] (\x-17,57) rectangle (\x+17,65.5);
+  \node[circ,text=\c] at (\x-12.5,61.25) {\n};
+  \node[labelhead,text=white] at (\x+3.2,61.25) {\title};
+}
+\node at (17,77.5) {Fit target tokens\\[2pt]Instruction tuning\\Filtered SFT\\STaR};
+\node at (55,77.5) {DPO, IPO, SimPO\\KTO: single labels\\ORPO adds an\\imitation term};
+\node at (91,77.5) {Reward model\\$r_\phi(x,y)$\\[2pt]Score fresh\\responses};
+\node at (129,77.5) {Rule reward\\$r(x,y)=v(x,y)$\\[2pt]Check fresh\\responses};
+% A filtered imitation round can build a new SFT dataset.
+\draw[outline,draw=mtPurple,fill=mtPurple!4] (0,97) rectangle (70,113);
+\node[labelhead,text=mtPurple] at (35,101.5) {Filter and refit};
+\node[sub] at (35,108) {ReST can use SFT on retained samples.};
+\draw[flow,draw=mtPurple] (17,97) -- (17,90);
+\draw[flow,draw=mtPurple] (76,105) -- (70,105);
+\draw[flow] (91,90) -- (91,97);
+\draw[flow] (129,90) -- (129,97);
+\draw[outline,draw=mtBlue,fill=mtBlue!5] (76,97) rectangle (146,113);
+\node[labelhead,text=mtBlue] at (111,101.5) {Scored samples};
+\node at (111,108) {prompt, response, scalar or step scores};
+\draw[flow] (91,113) -- (91,117.5) -- (36,117.5) -- (36,122);
+\draw[flow] (129,113) -- (129,122);
+\draw[outline,draw=mtRust!55,fill=mtRust!5] (0,122) rectangle (72,147);
+\draw[outline,draw=mtBlue,fill=mtBlue!5] (76,122) rectangle (146,147);
+\node[titlebar,text=mtRust] at (36,127) {Select from a pool};
+\node at (36,138) {Best-of-$N$ returns the highest-scoring\\candidate from $N$ proposals.\\The policy weights stay fixed.};
+\node[titlebar,text=mtBlue] at (111,127) {Update the policy with RL};
+\node at (111,138) {PPO, GRPO or RLOO\\\textbf{2}\enspace Learned reward, e.g.\ InstructGPT\\\textbf{4}\enspace Verifiable, e.g.\ R1-Zero or DAPO};
+% Cross-cutting choices
+\draw[mtRule] (0,154) -- (146,154);
+\node[labelhead,text=mtPurple,anchor=west] at (0,160) {Reward granularity};
+\node[anchor=west] at (38,160) {Score an outcome or individual steps. A PRM learns step scores.};
+\node[labelhead,text=mtPurple,anchor=west] at (0,167) {Trainable weights};
+\node[anchor=west] at (38,167) {Tune all weights or fit adapters with LoRA or QLoRA.};
+\end{tikzpicture}
+\endgroup

@@ -33,3 +33,11 @@ if __name__ == "__main__":
     minus["child"]["Air"] -= h
     slope = (score(minus, *DEMO) - score(plus, *DEMO)) / (2 * h)
     print(f"numerical derivative  {slope:.6f}")
+
+    # A competing opener can gain logit and lose probability.
+    w = "spreads"
+    updated = apply(base, g, 1.0)
+    change = -g[START][w] - g["child"][w]
+    print(f"{w} at start   logit change {change:+.6f}")
+    for model in (base, updated):
+        print(f"opening probability {distribution(model, 'child', START)[w]:.8f}")

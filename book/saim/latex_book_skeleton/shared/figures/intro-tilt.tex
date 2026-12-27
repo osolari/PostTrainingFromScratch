@@ -1,0 +1,28 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\fill[Positive!16] (29,28) -- (65,28) -- (83,11) -- (29,11) -- cycle;
+\fill[SAIMLavenderLight] (65,28) -- (137,28) -- (137,11) -- (83,11) -- cycle;
+\draw[Positive,densely dashed] (41,28) -- (47,11);
+\draw[Positive,thick] (65,28) -- (83,11);
+\node[anchor=east] at (27,33) {Reference $q$};
+\node[anchor=east] at (27,6) {Optimum $\pi^\star$};
+\foreach \a/\b/\y/\c in {
+29/41/28/Positive,41/65/28/Positive!80!black,65/137/28/Primary,
+29/47/1/Positive,47/83/1/Positive!80!black,83/137/1/Primary}{
+  \fill[\c] (\a,\y) rectangle (\b,\y+10);
+  \draw[white] (\a,\y) -- (\a,\y+10);
+}
+\foreach \x/\y/\v in {35/33/1,53/33/2,101/33/6,38/6/1,65/6/2,110/6/3}{
+ \node[text=white] at (\x,\y) {$\v/\ifnum\y=33 9\else 6\fi$};
+}
+\node[text=Positive!75!black,font=\small\bfseries] at (47,43) {Pass};
+\node[text=Primary,font=\small\bfseries] at (101,43) {Fail};
+\node at (55,19.5) {$\times 3/2$};
+\node at (107,19.5) {$\times 3/4$};
+\end{tikzpicture}
+\caption[Reweighting the passing set]{The first two outcomes pass.
+At $\beta=1/\log 2$ their combined mass rises from $1/3$ to $1/2$.
+Their ratio stays at $1:2$. Only the odds of passing double.}
+\label{fig:tilt}
+\end{figure}
