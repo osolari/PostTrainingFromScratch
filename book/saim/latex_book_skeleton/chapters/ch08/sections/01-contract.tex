@@ -9,7 +9,7 @@ satisfies $n_y(u)=n_w(u)$ for every $u$, including words absent
 from the card. Call its indicator $V$. We record the stop
 separately because stripping it makes an interrupted reply look
 complete. The training loop validates a single terminal marker
-on each full path before it scores any words.
+on each full path before it scores any~words.
 
 \input{shared/figures/ch08/route}
 
@@ -39,7 +39,21 @@ and $c=\log 2$ its scores on $(M,O,I,D)$ are $(a,c,0,2a)$.
 The other sky reply $O$ starts with \tok{Rayleigh}. The ice
 reply $I$ answers a different question. Both contain five words.
 
-\transcript[firstline=1,lastline=7]{01_contract}
+% Aligned output from shared/code/ch08/step_01_contract.txt, lines 1--7.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Reply & Count & $V$ & $L$ & $F$ & Hit\\
+\midrule
+$M$ & 1.791759 & 1 & 1 & 1 & 1\\
+$O$ & 0.693147 & 0 & 0 & 1 & 0\\
+$I$ & 0.000000 & 0 & 0 & 1 & 0\\
+$D$ & 3.583519 & 0 & 1 & 0 & 0\\
+Reverse & --- & 1 & 1 & 1 & 0\\
+Missing stop & --- & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
 
 On $\mathcal C$ the strict verdict $V$ equals the hit indicator. Reverse the
 five cards and we have a perfectly legal play that reads
@@ -97,7 +111,7 @@ single-reply audit answer different questions.
 Suppose we could optimize the sequence objective from
 Chapter~4 exactly. Pay $W\in\{0,1\}$ and charge $\beta>0$ per
 nat of $\DKL(p\Vert q)$. Put $t=e^{1/\beta}-1$ and $w=\E_q W$.
-The Gibbs solution is
+Under the Gibbs solution, reply $y$ has probability
 \[
  u_y=\frac{q_y(1+tW_y)}{1+tw}.
 \]

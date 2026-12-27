@@ -11,10 +11,10 @@
 \foreach \k in {1,...,8}{
 \fill[Primary] (16*\k-16,{45-100*pow(0.4383855,\k)}) circle (1.05);
 \node[fill=Muted,inner sep=0pt,minimum size=1.65mm] at (16*\k-16,{41.9472-96.9472*pow(0.4207009,\k)}) {};}
-\node[anchor=west,Primary] at (0,52) {Pass (\%) \quad $\bullet$ search};
-\node[anchor=west,Muted] at (53,52) {$\blacksquare$ fitted student};
-\node[anchor=east,Secondary] at (112,31) {Ceiling $96.95\%$};
-\draw[->,Secondary] (78,34)--(78,41.5);
+\node[anchor=west,Primary] at (0,56) {Pass (\%) \quad $\bullet$ search};
+\node[anchor=west,Muted] at (53,56) {$\blacksquare$ fitted student};
+\node[anchor=west,Secondary] at (0,48) {Ceiling $96.95\%$};
+\draw[->,Secondary] (15,45.5)--(15,42.3);
 \node at (56,-10) {Proposals $k$ per group};
 \end{tikzpicture}
 \caption[Search crosses the one-draw ceiling]{\IllustrativeTag\quad Exact rates from $s$ at integer budgets. The square is one draw after fitting the winner law. Search first exceeds every frozen student's ceiling at five proposals.}

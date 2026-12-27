@@ -16,7 +16,7 @@ Every permutation satisfies the card, so the strict pass rate
 is one. Exactly one of $5!=120$ orders reproduces $M$, giving
 $1/120$ ordered matches. The original menu gives zero probability
 to all 119 other valid orders. Agreement on that support leaves
-the treatment of those orders untested.
+the treatment of those orders~untested.
 
 \workedanswer{rlvr-parser}
 The minimizer is $2$. The shortcut accepts \tok{Final = 3/2}
@@ -74,8 +74,11 @@ to the same logit can still oppose it.
 \workedanswer{rlvr-blend}
 Writing $a=\log6$, the score gap $R_\lambda(D)-R_\lambda(M)$
 is $(1-\lambda)a-\lambda$. The Gibbs formula multiplies $q_D/q_M$
-by $\exp(((1-\lambda)a-\lambda)/\beta)$. At
-$\lambda=a/(1+a)\simeq0.6418$ the original odds are preserved.
+by the factor
+\[
+ \exp\!\left(\frac{(1-\lambda)a-\lambda}{\beta}\right).
+\]
+At $\lambda=a/(1+a)\simeq0.6418$ the original odds are preserved.
 Since $q_D<q_M$, the echo is still less probable. This is a
 distributional optimum, independent of the GRPO training path.
 
@@ -95,7 +98,7 @@ On $(M,I)$ both scorers rank $M$ first. Any two distinct
 scores in descending order give $(1,-1)$. Use $(M,D)$ instead.
 Require raw scores $(\log6,2\log6)$ and $(1,0)$ for the count
 head and $V$, respectively. Require weights $(-1,1)$ and
-$(1,-1)$. Check these at the trainer input after cache lookup.
+$(1,-1)$. Check these at the trainer input after cache~lookup.
 
 \workedanswer{rlvr-pair}
 After the first change the policies can differ, making stored
@@ -112,7 +115,7 @@ instruction's ordered audit. The bag rule accepts both. Then
 check whether the reversed answer is reachable. It has zero
 mass on the original menu. Add both orders to a common support
 and compare their odds under each instruction. With identical
-encoded inputs even this expanded policy cannot change the odds.
+encoded inputs even this expanded policy cannot change the~odds.
 
 \workedanswer{rlvr-search}
 Cross both frozen policies with budgets of one and eight. Record

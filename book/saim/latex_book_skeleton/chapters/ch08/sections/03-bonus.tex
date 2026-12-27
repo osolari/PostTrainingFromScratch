@@ -80,7 +80,20 @@ $M$ replies earn $1+\lambda$ and $D$ earns 1. Therefore
 
 \input{shared/figures/ch08/jump}
 
-\transcript[firstline=5,lastline=10]{03_bonus}
+% Aligned output from shared/code/ch08/step_03_bonus.txt, lines 5--10.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$\lambda$ & $R_M$ & $R_O$ & $R_I$ & $R_D$ & $Z(M)$ & $Z(D)$\\
+\midrule
+$0.0000$ & $1.0000$ & $0.0000$ & $0.0000$ & $1.0000$ & $+0.00000$ & $+0.00000$\\
+$0.0001$ & $1.0001$ & $0.0001$ & $0.0001$ & $1.0000$ & $+0.37796$ & $-2.64575$\\
+$0.1000$ & $1.1000$ & $0.1000$ & $0.1000$ & $1.0000$ & $+0.37796$ & $-2.64575$\\
+$1.0000$ & $2.0000$ & $1.0000$ & $1.0000$ & $1.0000$ & $+0.37796$ & $-2.64575$\\
+$2.0000$ & $3.0000$ & $2.0000$ & $2.0000$ & $1.0000$ & $+0.37796$ & $-2.64575$\\
+\bottomrule
+\end{tabular*}
+\end{center}
 
 At $\lambda=0$ the group is constant. The zero-weight convention
 makes the update discontinuous at the origin. Adding a fixed

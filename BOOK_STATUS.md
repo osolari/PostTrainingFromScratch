@@ -1,17 +1,17 @@
 # Book status
 
-**C016 · Interactive labs and chapter-end solutions**
+**C017 · Page-by-page visual review**
 
-The reading edition contains 439 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
+The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C017/README.md) and [page inventory](reports/C017/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
 
 | Area | Reviewed in this edition | Further work |
 | --- | --- | --- |
-| Manuscript | Preface, introduction, 72 sections, 286 figures, 22 tables, 180 exercises with linked solutions and 56 references | Author approval and selection of supplementary appendices |
+| Manuscript | Preface, introduction, 72 sections, 286 figures, 22 numbered tables, 180 exercises with linked solutions and 56 references | Author approval and selection of supplementary appendices |
 | Companion | All 72 section programs and transcripts, twelve offline experiments and twelve tensor checks | Other browser engines and physical devices |
 | Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Bibliographic and rights review before publication |
 | Evidence | Reconstructed probabilities, optimizer comparisons, revision targets and paired evaluation | New tasks, human evaluation and measured production costs |
 
-Each chapter’s 15 exercises are followed by three pages of unboxed solutions. Question and answer headings link in both directions. All twelve labs passed live checks in an offscreen WebKit browser at six widths from 320 to 1280 pixels.
+Each chapter’s 15 exercises are followed by three pages of unboxed solutions. Each question links to its answer and gives its printed page. Answer headings link back. All twelve labs passed live checks in an offscreen WebKit browser at six widths from 320 to 1280 pixels.
 
 ## How to follow the experiment
 
@@ -19,7 +19,7 @@ Start with [the methods map](book/saim/latex_book_skeleton/shared/figures/post-t
 
 [Proposition 4.1](book/saim/latex_book_skeleton/chapters/ch04/sections/02-scores.tex) characterizes the reply distributions a finite bigram can represent for one reader. The [Chapter 6 lab](book/saim/ch06/coverage.html) marks the boundary while keeping every fitted vote probability fixed. The new [continuity tests](tests/test_chapter_continuity.py) reconstruct both sides of that boundary and trace the records between chapters.
 
-Chapter 12 starts on printed page 368, PDF page 396. For the child, filtering beats direct RL by 4.76 percentage points on one draw and trails by 0.48 points when the original count scorer chooses from four. Figure 12.14 marks the opening probabilities of both methods across sixteen seeds. The [paired results](reports/C014/README.md) and [paper notes](reports/C014/SOURCES.md) give the underlying evidence.
+Chapter 12 starts on printed page 368, PDF page 394. For the child, filtering beats direct RL by 4.76 percentage points on one draw and trails by 0.48 points when the original count scorer chooses from four. Figure 12.14 marks the opening probabilities of both methods across sixteen seeds. The [paired results](reports/C014/README.md) and [paper notes](reports/C014/SOURCES.md) give the underlying evidence.
 
 The ice sentence occurs in the original counts and later in 343 Chapter 10 revision targets. Chapter 12 includes the example used to fit the topic coefficient in its four-request average. The experiment measures behavior on known material. It supplies no new human preference sample or broad transfer benchmark.
 

@@ -1,16 +1,16 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \y/\t/\endM/\endO/\endI in {22/.02/95.507/113.038/117.6,9/.60/38.983/46.138/48}{
+\foreach \y/\t/\endM/\endO/\endI in {30/.02/95.507/113.038/117.6,9/.60/38.983/46.138/48}{
  \node[anchor=east] at (-1,\y) {$t=\t$};
  \foreach \a/\b/\col in {0/\endM/Primary,\endM/\endO/Secondary,\endO/\endI/Muted,\endI/120/Negative}{
   \fill[\col] (\a,\y-4) rectangle (\b,\y+4);
  }
 }
 \foreach \a/\b in {95.507/38.983,113.038/46.138,117.6/48}{
- \draw[RuleDark,densely dashed] (\a,18)--(\b,13);
+ \draw[Muted,densely dashed] (\a,26)--(\b,13);
 }
-\node[white] at (47.75,22) {$M\quad 79.59\%$};
+\node[white] at (47.75,30) {$M\quad 79.59\%$};
 \node[white] at (19.49,9) {$M\quad 32.49\%$};
 \node[white] at (84,9) {$D\quad 60\%$};
 \foreach \x/\lab/\col in {15/M/Primary,44/O/Secondary,73/I/Muted,102/D/Negative}{

@@ -28,7 +28,7 @@ into supervised targets.
 At evaluation we remove the board and every teacher input.
 Compute $V^\top p=p_M$ by summing the student's law. This
 is the expected result of a single draw, evaluated without
-test-sampling noise.
+test-sampling~noise.
 
 \clearpage
 \subsection*{A policy gradient with no learned critic}
@@ -89,7 +89,7 @@ equivalent logits by taking logs. Each random stream is keyed
 by seed and round. A stateful sampler would also need its
 internal state or a reproducible route to it.
 
-\sourcepart{06_train}{85}{93}{Check the digest, input specification and ordered update coordinates before extending a saved run.}{pipe-restore}
+\sourcepart[breakatwhitespace=true,breakindent=4em]{06_train}{85}{93}{Check the digest, input specification and ordered update coordinates before extending a saved run.}{pipe-restore}
 
 Compare \tok{students.csv}, \tok{mixed.csv} and
 \tok{checkpoint.json} in \tok{full} and \tok{end}. The files
@@ -128,8 +128,10 @@ projection minimizes cross-entropy with $T$.
 Hard and soft imitation have the same expected gradient at
 the same parameters. After the first update the hard student
 itself is random. In general
-$\E[\operatorname{softmax}(Z)]\ne
-\operatorname{softmax}(\E Z)$. Equality of the two learning
+\[
+ \E[\operatorname{softmax}(Z)]\ne\operatorname{softmax}(\E Z).
+\]
+Equality of the two learning
 curves would be a stronger claim.
 \end{keyidea}
 

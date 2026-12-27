@@ -37,18 +37,18 @@ observed win by $i$, $\ell=\mathrm{sp}(-u)$ with $u=\beta m_{ij}$.
 Since $\mathrm{sp}'(v)=\sigma(v)$, the chain rule gives
 \begin{equation}\label{eq:dpo-direction}
  -\nabla_\theta\ell=
- \underbrace{\beta\sigma(-u)}_{\text{positive weight}}\,
+ \underbrace{\beta\sigma(-u)}_{\text{positive weight}}\times
  \underbrace{(S_i-S_j)}_{\text{difference of scores}} .
 \end{equation}
 This is the direction for gradient \emph{descent} on the loss
 \citep[Sec.~4]{rafailov2023direct}. At a wrong prediction with
 $u\ll0$ the weight approaches $\beta$. At $u=0$ it is $\beta/2$.
-A correct sign alone says little about its size.
+The sign tells us little about the magnitude of this weight.
 
 \input{shared/figures/ch06/weight}
 
 Write $v=-\nabla_\theta\ell$ and take a small step $\eta v$.
-At the current parameter the directional derivatives are
+The directional derivatives are
 \begin{align*}
  D_v m_{ij}&=\beta\sigma(-u)\norm{S_i-S_j}^2,\\
  D_v\log p_i&=\beta\sigma(-u)(\norm{S_i}^2-S_i^\top S_j).

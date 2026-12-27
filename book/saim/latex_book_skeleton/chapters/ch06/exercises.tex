@@ -13,7 +13,7 @@ Keep only the two $M/O$ rows. Erase the reader tags and put the
 plain reply on the left in both rows, moving votes with the text.
 What fraction now favors the plain reply? Explain why a single
 prediction fitted to this fraction can mislead for both readers.
-\hyperref[sol:dpo-pool]{Solution.}
+\solutionlink{dpo-pool}
 \end{exercise}
 
 \begin{exercise}[One comparison connects the menu]\label{ex:dpo-bridge}
@@ -21,7 +21,7 @@ Add a row with three wins for $M$ and one for $D$. Find the
 minimizer over positive policies. Compute $p_D$ from the saved
 reference. Why can all four rows attain their separate minima
 simultaneously?
-\hyperref[sol:dpo-bridge]{Solution.}
+\solutionlink{dpo-bridge}
 \end{exercise}
 
 \begin{exercise}[A majority cycle]\label{ex:dpo-cycle}
@@ -29,7 +29,7 @@ Replace the three rows by $M$ over $O$, $O$ over $I$ and $I$ over
 $M$, each by two votes to one. Show that all three fitted win
 probabilities equal $1/2$ at every optimum. Is $p=q$ the unique
 minimizer?
-\hyperref[sol:dpo-cycle]{Solution.}
+\solutionlink{dpo-cycle}
 \end{exercise}
 
 \begin{exercise}[A cache that forgets the prompt]\label{ex:dpo-key}
@@ -37,7 +37,7 @@ A cache keyed only by reply text stores the child's reference log
 probabilities first. At $p=q$ the student then uses those cached
 values. Predict the student's erroneous $m_{MO}$. Give a test
 that exposes the bug even if only one row per reader is available.
-\hyperref[sol:dpo-key]{Solution.}
+\solutionlink{dpo-key}
 \end{exercise}
 
 \begin{exercise}[Which reply should face the echo?]\label{ex:dpo-design}
@@ -46,7 +46,7 @@ per decisive vote about its score, holding the other scores fixed.
 Assume Bradley--Terry votes. Which opponent is best under the
 count head? Under the guard? Which maximizes the worse of the two
 information values?
-\hyperref[sol:dpo-design]{Solution.}
+\solutionlink{dpo-design}
 \end{exercise}
 
 \clearpage
@@ -57,7 +57,7 @@ Compare $M$ with $D$. Why does $m_{MD}$ give zero gradient to the
 independent root logits? Divide each reply's log ratio by its own
 number of predictions including the stop. What coefficient now
 multiplies $\log[p(H)/q(H)]$? Which way would an $M$ win push $p(H)$?
-\hyperref[sol:dpo-prefix]{Solution.}
+\solutionlink{dpo-prefix}
 \end{exercise}
 
 \begin{exercise}[A minority vote under IPO]\label{ex:dpo-ipo}
@@ -65,7 +65,7 @@ Use only the three $M$ wins and one $O$ win on their shared row.
 With $\beta=\tau=0.1$, find the minimizing $m_{MO}$ under DPO and
 under IPO with a target of $1/(2\tau)$ for each ordered win.
 Which method still pushes the margin up at $6.8$?
-\hyperref[sol:dpo-ipo]{Solution.}
+\solutionlink{dpo-ipo}
 \end{exercise}
 
 \begin{exercise}[An unseen reply after one vote]\label{ex:dpo-echo}
@@ -73,7 +73,7 @@ Start at $q$ in the five independent tree logits. Take one
 gradient descent step of size $\eta$ on a single $M$ win over $O$.
 At $\eta=0$, differentiate $\log p_D$ with respect to $\eta$.
 Does the chance of $D$ move in the same direction as $p(D\mid H)$?
-\hyperref[sol:dpo-echo]{Solution.}
+\solutionlink{dpo-echo}
 \end{exercise}
 
 \begin{exercise}[A missing stop on both sides]\label{ex:dpo-stop}
@@ -82,7 +82,7 @@ sums. Why can every test on the four stopped paths miss the
 error? Design a test on unrestricted token scores that changes
 only one stop probability among the scored events. Predict the
 change in the margin.
-\hyperref[sol:dpo-stop]{Solution.}
+\solutionlink{dpo-stop}
 \end{exercise}
 
 \begin{exercise}[Sampling rows instead of votes]\label{ex:dpo-rows}
@@ -91,7 +91,7 @@ row returns its mean gradient over decisive votes. Design an
 unbiased estimator of the full vote mean. How would you check
 the weighting exactly? Why is comparing losses at $p=q$ a weak
 test?
-\hyperref[sol:dpo-rows]{Solution.}
+\solutionlink{dpo-rows}
 \end{exercise}
 
 \clearpage
@@ -102,7 +102,7 @@ Two policies minimize the same empirical DPO loss. One also
 maximizes the Chapter 4 count objective. Can the other maximize
 the guarded objective instead? Decide whether a smaller gap to the
 count optimum proves a better fit to the recorded preferences.
-\hyperref[sol:dpo-target]{Solution.}
+\solutionlink{dpo-target}
 \end{exercise}
 
 \begin{exercise}[A bill for sixteen runs]\label{ex:dpo-cost}
@@ -111,7 +111,7 @@ replies, reply occurrences in optimizer minibatches and optimizer
 steps over 16 seeds. Bound the number of generated tokens including
 stops. Can the exact total be recovered from the saved mean
 lengths alone?
-\hyperref[sol:dpo-cost]{Solution.}
+\solutionlink{dpo-cost}
 \end{exercise}
 
 \begin{exercise}[A policy assembled after training]\label{ex:dpo-geometric}
@@ -120,7 +120,7 @@ $g_i\propto(\prod_{k=1}^K p_i^{(k)})^{1/K}$. Prove that the
 empirical DPO loss of $g$ cannot exceed the mean loss of the
 policies with the same $q$. Characterize equality. Must the
 policies then coincide?
-\hyperref[sol:dpo-geometric]{Solution.}
+\solutionlink{dpo-geometric}
 \end{exercise}
 
 \begin{exercise}[Two ways to average a conditional rate]\label{ex:dpo-clean}
@@ -128,7 +128,7 @@ Two runs give $(p(H),p(M\mid H))$ equal to $(0.4,0.1)$ and
 $(0.1,0.9)$. A report divides mean $p_M$ by mean $p(H)$.
 Reconcile its result with the Chapter 5 averaging rule. What
 condition on the two columns makes these rules agree in general?
-\hyperref[sol:dpo-clean]{Solution.}
+\solutionlink{dpo-clean}
 \end{exercise}
 
 \begin{exercise}[An apparent advantage for direct training]\label{ex:dpo-audit}
@@ -136,5 +136,5 @@ Suppose DPO yields more exact hits than count-based PPO. Design
 a comparison that separates the scorer's extrapolation to $D$
 from PPO's optimization error. Which inputs and costs would you
 hold fixed, and which two exact calculations would you use?
-\hyperref[sol:dpo-audit]{Solution.}
+\solutionlink{dpo-audit}
 \end{exercise}

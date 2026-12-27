@@ -20,7 +20,7 @@ Give each step a question and a runnable program. Open the chapter by recalling 
 
 Use \(x\) for the prompt and \(y\) for a response. Distinguish an individual token from a whole reply. Identify the policy that collected a sample, the frozen reference and the current trainable policy separately. Specify whether a loss averages tokens, sequences or groups. Explain every omitted term, boundary case and gradient stop.
 
-Close by naming what the next chapter can reuse. Include exercises in calculation, diagnosis and implementation. Follow each chapter’s exercises with its own unboxed worked answers in the same order. Use `\workedanswer{key}` to reuse the title and page of `ex:key` and keep links in both directions. Keep editorial decisions and future work in review notes.
+Close by naming what the next chapter can reuse. Include exercises in calculation, diagnosis and implementation. Follow each chapter’s exercises with its own unboxed worked answers in the same order. End each exercise with `\solutionlink{key}`. Use `\workedanswer{key}` to reuse the title and page of `ex:key` and keep links in both directions. Keep editorial decisions and future work in review notes.
 
 ## Keep the source consistent
 

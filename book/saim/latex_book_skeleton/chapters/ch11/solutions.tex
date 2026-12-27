@@ -18,7 +18,7 @@ predicts $z$ given $(x,h)$. Even masked tokens can affect
 later hidden states. Rebuild the input from $x$ alone,
 keep an independently checked rationale and answer as
 targets, and preserve the hint in the generation log.
-Evaluate without hints.
+Evaluate without~hints.
 
 \workedanswer{pipe-growth}
 Both process 64 accepted records during training and
@@ -44,9 +44,15 @@ $\sqrt2/(\sqrt2+2)\simeq0.4142$. The conditional split
 after \tok{Air} remains even. The two operations differ
 because \tok{Air} leads to two complete replies.
 Write $b$ for the second teacher's opening probability.
-The student gradient is $\omega_A-\mathbf1\{\text{opens with Air}\}$,
-with variance $b(1-b)$. The exact target gives its mean
-$\omega_A-b$ with variance zero.
+The two gradients and their variances are
+\[
+\begin{aligned}
+ g_{\mathrm{sample}}&=\omega_A-\mathbf1\{\text{opens with Air}\},
+ &\operatorname{Var}(g_{\mathrm{sample}})&=b(1-b),\\
+ g_{\mathrm{exact}}&=\E[g_{\mathrm{sample}}]=\omega_A-b,
+ &\operatorname{Var}(g_{\mathrm{exact}})&=0.
+\end{aligned}
+\]
 
 \clearpage
 \section*{What changes under training?}
@@ -87,7 +93,7 @@ $p_i\exp(u_i+v_i)$. The first normalizer is common to
 all entries. With a reset only the last reward survives.
 Take $u_M=\log 2$ with all other entries zero and
 $v=0$. Ending with $v$ leaves the original odds of $M$
-against $O$. Ending with $u$ doubles them.
+against $O$. Ending with $u$ doubles~them.
 
 \workedanswer{pipe-reset}
 Arrange a known nonzero velocity before the transition.

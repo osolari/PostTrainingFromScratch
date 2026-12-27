@@ -3,8 +3,8 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
 \foreach \a in {0,25,50,75,100}{
 \draw[RuleDark!30] (0,.49*\a)--(111,.49*\a);
-\node[left] at (0,.49*\a) {\a};}
-\foreach \x in {1.25,1.75,2.25,2.75,3.25,3.6}{\node[below] at ({46*(\x-1.2)},0) {$\x$};}
+\node[left=1.5mm] at (0,.49*\a) {\a};}
+\foreach \x in {1.25,1.75,2.25,2.75,3.25,3.6}{\node[below=1.5mm] at ({46*(\x-1.2)},0) {$\x$};}
 \begin{scope}[shift={(-55.2,0)},x=46mm,y=49mm]
 \draw[Primary,thick] plot[mark=*,mark size=1.35pt] coordinates {(1.26475,0.561614) (1.64669,0.787954) (1.80147,0.873419) (1.88051,0.899791) (1.93017,0.901471) (2.02903,0.865996) (2.23674,0.751648) (2.57122,0.564976) (3.01159,0.319198) (3.40096,0.101887) (3.56492,0.010381)};
 \draw[Secondary,thick,dashed] plot[mark=square*,mark size=1.45pt] coordinates {(1.26475,0.561614) (1.40530,0.629525) (1.54577,0.681340) (1.84970,0.715660) (2.23146,0.634473) (2.68314,0.455337) (3.34705,0.127856) (3.54023,0.023914) (3.58230,0.000680)};
@@ -14,6 +14,6 @@
 \node[Secondary] at (100,56) {Control};
 \node at (55,-11) {Mean count reward};
 \end{tikzpicture}
-\caption[Independent quality against proxy reward]{\MeasuredTag\quad Start at $s$. Circles use 1 to 256 proposals. Squares use exact control with $t$ from 0 to 6. The segments connect computed points. The reward eventually favors the echo on both paths.}
+\caption[Independent quality against proxy reward]{\MeasuredTag\quad Start at $s$. Circles use 1 to 256 proposals. Squares use exact control with $t$ from 0 to 6. The segments connect computed points. The reward eventually favors the echo on both~paths.}
 \label{fig:eval-frontier}
 \end{figure}

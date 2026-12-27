@@ -108,7 +108,7 @@ then tilt $\mathcal R(s)$ by those averages.
 
 Read down one KL column at a time. Each optimum wins in its
 own direction. The gap between them is small here because the
-two conditional laws agree on most of the probability mass.
+two conditional laws agree on most of the probability~mass.
 
 \clearpage
 \subsection*{At whose prefixes do we train?}
@@ -131,7 +131,7 @@ Draw complete replies from $T$ and record its next-token law
 at every visited prefix to estimate this sum. Add the losses along
 a reply, then average over replies. Dividing each path by its
 own length changes its weight. Omitting stop loses the decision
-to end an otherwise identical string.
+to end an otherwise identical~string.
 
 Suppose instead that the student writes the prefixes and the
 teacher grades the next word. The weight becomes $p[h]$.
@@ -153,14 +153,16 @@ $z$. A stopped gradient through the prefix probability gives
 \emph{zero} contribution from that node. Differentiating
 $\omega_A d(t\Vert e)$ instead gives
 $\omega_A(\mathbf e_A-\omega)d(t\Vert e)$. Logging the generator alone
-does not settle which update a trainer takes.
+does not settle which update a trainer~takes.
 
 \clearpage
 \subsection*{What exactly did we soften?}
 
 Here we have all four \emph{sequence} probabilities. Use a
 temperature $\tau>0$ to define
-$T_i^{(\tau)}=T_i^{1/\tau}/\sum_j T_j^{1/\tau}$.
+\[
+ T_i^{(\tau)}=\frac{T_i^{1/\tau}}{\sum_j T_j^{1/\tau}}.
+\]
 We change only the target and always evaluate the student at
 unit temperature. This differs from applying a temperature to
 each conditional distribution in a tree.

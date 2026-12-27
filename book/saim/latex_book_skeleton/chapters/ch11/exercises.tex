@@ -14,7 +14,7 @@ from $G$, using the same winners. Which checkpoint supplies
 the weights and which supplies the examples? With a positive
 prior weight, can the comparison isolate the effect of
 changing the frozen split?
-\hyperref[sol:pipe-arrows]{Solution.}
+\solutionlink{pipe-arrows}
 \end{exercise}
 
 \begin{exercise}[Can a loss mask hide a hint?]\label{ex:pipe-hints}
@@ -23,7 +23,7 @@ answer and produces a rationale. A trainer masks the hint
 tokens in the loss but leaves them in the prefix. Which
 conditional distribution does it train? How should the
 record change for unaided deployment?
-\hyperref[sol:pipe-hints]{Solution.}
+\solutionlink{pipe-hints}
 \end{exercise}
 
 \begin{exercise}[Counting examples in ReST]\label{ex:pipe-growth}
@@ -31,7 +31,7 @@ In a ReST loop one team draws 64 replies and makes four
 training passes on the same 16 accepted replies. Another
 draws 256, keeps 64 and makes one pass. Which budgets
 match? Does either team necessarily see more distinct texts?
-\hyperref[sol:pipe-growth]{Solution.}
+\solutionlink{pipe-growth}
 \end{exercise}
 
 \begin{exercise}[Can a filter create more echoes?]\label{ex:pipe-copies}
@@ -40,7 +40,7 @@ From two independent replies keep the better one under
 $M\succ D\succ O\succ I$. Find the winner probabilities
 of $M$ and $D$. Project the winners by maximum likelihood
 onto a student with $e=1/6$. What happens to the echo rate?
-\hyperref[sol:pipe-copies]{Solution.}
+\solutionlink{pipe-copies}
 \end{exercise}
 
 \begin{exercise}[Two ways to apply temperature]\label{ex:pipe-temperature}
@@ -52,7 +52,7 @@ distribution at each branching point. At a fixed
 student, what variance does one hard draw from this second
 teacher add to the loss gradient for the \tok{Air} logit
 compared with fitting the exact distribution? Use cross-entropy.
-\hyperref[sol:pipe-temperature]{Solution.}
+\solutionlink{pipe-temperature}
 \end{exercise}
 
 \clearpage
@@ -65,7 +65,7 @@ score. A student costs $1{,}000$ units to train and seven
 per request. Their respective success rates are $0.96$
 and $0.90$. Find the first positive integer request count
 at which the student costs less per expected success.
-\hyperref[sol:pipe-budget]{Solution.}
+\solutionlink{pipe-budget}
 \end{exercise}
 
 \begin{exercise}[Undo a filter]\label{ex:pipe-recover}
@@ -76,7 +76,7 @@ Give two different source laws with identical survivors
 when one acceptance probability is zero.
 If $a_D=0$ and every other $a_y>0$, would the overall
 survival rate repair the problem?
-\hyperref[sol:pipe-recover]{Solution.}
+\solutionlink{pipe-recover}
 \end{exercise}
 
 \begin{exercise}[A direction the student cannot learn]\label{ex:pipe-swap}
@@ -85,7 +85,7 @@ distribution $T$. Prove that the gradient of
 $\DKL(T\|p)$ in the student's root logits is unchanged.
 For which $e$ and teacher masses is the gradient of
 $\DKL(p\|T)$ also unchanged at an interior root?
-\hyperref[sol:pipe-swap]{Solution.}
+\solutionlink{pipe-swap}
 \end{exercise}
 
 \begin{exercise}[Which reward came last?]\label{ex:pipe-order}
@@ -94,7 +94,7 @@ $F_u(p)_i\propto p_i\exp(u_i)$ with normalization over
 replies. Prove that two such updates with fixed rewards
 commute. Give a counterexample if the second stage resets
 its reference to the original $p$ before applying its reward.
-\hyperref[sol:pipe-order]{Solution.}
+\solutionlink{pipe-order}
 \end{exercise}
 
 \begin{exercise}[A stale optimizer]\label{ex:pipe-reset}
@@ -103,7 +103,7 @@ $\theta^+=\theta-\eta v^+$. A new stage promises a fresh
 optimizer and restores $\theta$ from the intended checkpoint.
 Design a one-step test for accidental inheritance of
 optimizer state. Assume $\eta>0$.
-\hyperref[sol:pipe-reset]{Solution.}
+\solutionlink{pipe-reset}
 \end{exercise}
 
 \clearpage
@@ -115,7 +115,7 @@ keeping only the top two replies. The retained mass is $0.9$.
 An importer fills $I,D$ with zeros and verifies that the
 sum is one. Find sharp bounds on the teacher's \tok{Air}
 mass and give a test for the importer. Allow zero masses.
-\hyperref[sol:pipe-tail]{Solution.}
+\solutionlink{pipe-tail}
 \end{exercise}
 
 \begin{exercise}[A replay that passes the word test]\label{ex:pipe-trace}
@@ -124,7 +124,7 @@ ranks $M$ first and breaks ties by first occurrence. A replay
 joins each winning string to its last occurrence. Which
 reported rates could still agree? Give a minimal test that detects
 the faulty join.
-\hyperref[sol:pipe-trace]{Solution.}
+\solutionlink{pipe-trace}
 \end{exercise}
 
 \begin{exercise}[Who gets the extra attempts?]\label{ex:pipe-retry}
@@ -133,7 +133,7 @@ $0.9$ and $0.1$. A STaR-style retry with a hint succeeds
 on half the failures of each type. Pool the first successes
 and successful retries. Are the prompts now equally common?
 Propose a correction and a control for the hint.
-\hyperref[sol:pipe-retry]{Solution.}
+\solutionlink{pipe-retry}
 \end{exercise}
 
 \begin{exercise}[Whose uncertainty?]\label{ex:pipe-reuse}
@@ -141,8 +141,8 @@ Two pipelines share Chapter~10's AI ballots. Each is
 trained under 16 matched seeds with many candidate lists.
 Define a paired estimator of the difference in single-draw
 success on the menu. Which sources of uncertainty are
-missing even with infinitely many seeds?
-\hyperref[sol:pipe-reuse]{Solution.}
+missing even with infinitely many~seeds?
+\solutionlink{pipe-reuse}
 \end{exercise}
 
 \begin{exercise}[What survived the final stage?]\label{ex:pipe-cross}
@@ -151,5 +151,5 @@ the other on AI-selected replies. A final RL stage mixes
 verifier and AI rewards. Design a test of whether this
 stage erases the advantage of selection. What would you
 measure before and after the final stage?
-\hyperref[sol:pipe-cross]{Solution.}
+\solutionlink{pipe-cross}
 \end{exercise}

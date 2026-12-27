@@ -4,7 +4,7 @@
 
 Imagine pausing a rollout after \tok{Air}. If we resume from there
 many times, what score should we expect? Let $G_t=\sum_{j=t}^T r_j$
-be the remaining undiscounted return. Under a fixed policy $p$, define
+be the remaining undiscounted return. For fixed $p$, define
 \begin{align*}
  V(s)&=\E_p[G_t\mid s_t=s],\\
  Q(s,a)&=\E_p[G_t\mid s_t=s,a_t=a],\\
@@ -133,7 +133,7 @@ The squared norms at the fork are $2d^2$ on $M$ and $2(1-d)^2$
 on $D$. Cancel $2d(1-d)$ in \eqref{eq:rl-optimal} to obtain
 $b^*(H)=dR(M)+(1-d)R(D)$. The probabilities have traded places.
 Either continuation now gives the same fork gradient on a visit.
-Whether we visit the fork is still random.
+The visit itself remains random.
 
 \transcript[firstline=3]{03_values}
 

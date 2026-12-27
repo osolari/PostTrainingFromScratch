@@ -42,7 +42,7 @@ We use three boundaries. First, check the first word and
 the claim that four cards remain. Second, ask whether the
 next word is on the card list and differs from the first.
 Last, check the remaining words and the stop. An attempt
-to spend a missing card fails locally and consumes nothing.
+to spend a missing card fails locally and consumes~nothing.
 
 \sourcepart{01_traces}{22}{35}{Score moves locally and send only the submission to Chapter 8.}{search-steps}
 
@@ -69,7 +69,24 @@ for the rest. The reverse implication fails on $M_3$.
 \clearpage
 \subsection*{The information lost in a correct answer}
 
-\transcript{01_traces}
+% Aligned output from shared/code/ch09/step_01_traces.txt, lines 1--9.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccl@{}}
+\toprule
+ID & Moves & $V$ & All & Words\\
+\midrule
+\tok{M4} & \tok{111} & \tok{1} & \tok{1} & \tok{Air spreads blue light around}\\
+\tok{M3} & \tok{011} & \tok{1} & \tok{0} & \tok{Air spreads blue light around}\\
+\tok{O4} & \tok{000} & \tok{0} & \tok{0} & \tok{Rayleigh scattering favors shorter wavelengths}\\
+\tok{O3} & \tok{000} & \tok{0} & \tok{0} & \tok{Rayleigh scattering favors shorter wavelengths}\\
+\tok{I4} & \tok{000} & \tok{0} & \tok{0} & \tok{Ice melts in warm water}\\
+\tok{I3} & \tok{000} & \tok{0} & \tok{0} & \tok{Ice melts in warm water}\\
+\tok{D4} & \tok{101} & \tok{0} & \tok{0} & \tok{Air Air spreads blue light around}\\
+\tok{D3} & \tok{001} & \tok{0} & \tok{0} & \tok{Air Air spreads blue light around}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\transcript[firstline=10,lastline=11]{01_traces}
 
 The missing-stop check on the penultimate line keeps the
 entire printed sentence. That distinguishes an unfinished

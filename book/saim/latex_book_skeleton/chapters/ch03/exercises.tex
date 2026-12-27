@@ -11,7 +11,7 @@ For $M$ against $O$ we observe three wins, one loss and a tie.
 Suppose a forced choice would preserve each strict judgment.
 Bound the fraction choosing $M$ under that protocol. What assumption
 would justify assigning the tie half a win in expectation?
-\hyperref[sol:rm-force]{Solution.}
+\solutionlink{rm-force}
 \end{exercise}
 
 \begin{exercise}[A preference for the left column]\label{ex:rm-position}
@@ -19,14 +19,14 @@ Suppose the log odds of a decisive left win equal the left score
 minus the right score plus a position effect $\delta$. Design an
 experiment to identify $\delta$ and the $M/O$ gap. Would reversing
 the stored comparisons suffice?
-\hyperref[sol:rm-position]{Solution.}
+\solutionlink{rm-position}
 \end{exercise}
 
 \begin{exercise}[Two votes from one ranking]\label{ex:rm-dependent}
 Draw one Plackett--Luce ranking of $M,O,I$ with strengths $6,2,1$.
 Find the covariance of the indicators for $M$ beating $O$ and $M$
-beating $I$. Which event determines their product?
-\hyperref[sol:rm-dependent]{Solution.}
+beating $I$. Which event determines their~product?
+\solutionlink{rm-dependent}
 \end{exercise}
 
 \begin{exercise}[A coherent order with incompatible odds]\label{ex:rm-odds}
@@ -34,7 +34,7 @@ Suppose the population odds favor $M$ over $O$ by $3:1$, $O$ over
 $I$ by $2:1$, and $M$ over $I$ by $5:1$. Can a single score per
 answer reproduce all three preferences? Distinguish the ordering
 from the probabilities.
-\hyperref[sol:rm-odds]{Solution.}
+\solutionlink{rm-odds}
 \end{exercise}
 
 \begin{exercise}[A duplicate on the ballot]\label{ex:rm-ballot}
@@ -42,7 +42,7 @@ Give $M$ and $O$ strengths 6 and 2. Display two distinct slots
 containing $M$ and one containing $O$. Under Plackett--Luce on
 slots, find the chance that $M$ occupies first place and the chance
 that it fills both top places. What changes if we merge copies first?
-\hyperref[sol:rm-ballot]{Solution.}
+\solutionlink{rm-ballot}
 \end{exercise}
 
 \clearpage
@@ -53,7 +53,7 @@ Anchor $r(I)=0$. Fit only $M/I$ and $O/I$ with counts $6:1$ and
 $2:1$. Add a single $M$ win over $O$ with weight $\epsilon$ to the
 summed loss. Differentiate the fitted gap $r(M)-r(O)$ at
 $\epsilon=0$.
-\hyperref[sol:rm-influence]{Solution.}
+\solutionlink{rm-influence}
 \end{exercise}
 
 \begin{exercise}[A coefficient the votes cannot determine]\label{ex:rm-length}
@@ -61,7 +61,7 @@ Add $\lambda$ times the visible word count to the frozen head.
 Which values of $\lambda$ leave all training probabilities unchanged?
 For which values does $M$ beat $D$? Explain the effect of penalizing
 only $\lambda$ by a positive multiple of $\lambda^2$.
-\hyperref[sol:rm-length]{Solution.}
+\solutionlink{rm-length}
 \end{exercise}
 
 \begin{exercise}[A reversal bug that passes a curvature test]\label{ex:rm-reverse}
@@ -69,7 +69,7 @@ A loader interchanges the two texts in just the child $M/O$ row and
 leaves the counts untouched. For the mean over all 28 decisive votes,
 compute the gradient error in the two head coordinates. Can a test
 comparing only the Hessians catch the fault?
-\hyperref[sol:rm-reverse]{Solution.}
+\solutionlink{rm-reverse}
 \end{exercise}
 
 \begin{exercise}[A misleading calibration check]\label{ex:rm-brier}
@@ -78,7 +78,7 @@ fraction is $3/5$ and the prediction is $3/4$. Append a correctly
 reversed copy of each vote. Compare the overall predicted and
 observed left fractions. Compute the Brier score and its excess over
 using each group's observed frequency.
-\hyperref[sol:rm-brier]{Solution.}
+\solutionlink{rm-brier}
 \end{exercise}
 
 \begin{exercise}[Separating length from repetition]\label{ex:rm-controls}
@@ -86,7 +86,7 @@ Design four child replies crossing length (five or six words) with
 the number of occurrences of \tok{Air} (one or two). Use the tiny
 vocabulary. Predict the two main effects on the fitted reward and
 state what this experiment says about human preferences.
-\hyperref[sol:rm-controls]{Solution.}
+\solutionlink{rm-controls}
 \end{exercise}
 
 \clearpage
@@ -97,7 +97,7 @@ Draw twice independently from $(M,D,I)$ with probabilities
 $(0.2,0.3,0.5)$. Let $M$ and $D$ tie above $I$. Compare the probability
 of returning $M$ under first occurrence and under a routine that
 sorts $M$ ahead of $D$ before taking the maximum.
-\hyperref[sol:rm-order]{Solution.}
+\solutionlink{rm-order}
 \end{exercise}
 
 \begin{exercise}[How fast should the budget grow?]\label{ex:rm-rare}
@@ -105,7 +105,7 @@ Keep $b=q_O+q_I$ fixed in $(0,1)$ and let $q_D=\epsilon$ decrease
 to zero. The hit probability is $(1-\epsilon)^N-b^N$. Find the
 leading asymptotic orders, including constants, of the maximizing
 integer budget and its miss probability.
-\hyperref[sol:rm-rare]{Solution.}
+\solutionlink{rm-rare}
 \end{exercise}
 
 \begin{exercise}[The cost of restricting the menu]\label{ex:rm-menu-kl}
@@ -113,7 +113,7 @@ Let $\pi$ be the unrestricted child policy from Chapter 2 and $q$
 its conditional law on the menu of mass $c_{\mathcal C}$. For a selected law $s$
 on the menu, express $D_{\rm KL}(s\Vert\pi)$ using $D_{\rm KL}(s\Vert q)$.
 Evaluate it for the fitted head at $N=5$.
-\hyperref[sol:rm-menu-kl]{Solution.}
+\solutionlink{rm-menu-kl}
 \end{exercise}
 
 \begin{exercise}[A filter that drifts after centering]\label{ex:rm-filter}
@@ -121,7 +121,7 @@ Subtract one from every fitted score. Leave the acceptance threshold
 at $\log 6$. Try the pools $(M,O)$ and $(D,M)$. Which winners become
 ineligible? Give a filter with the original behavior that survives
 any prompt-dependent shift.
-\hyperref[sol:rm-filter]{Solution.}
+\solutionlink{rm-filter}
 \end{exercise}
 
 \begin{exercise}[Two selectors on the same draws]\label{ex:rm-paired}
@@ -129,5 +129,5 @@ Compare the guarded and fitted heads using $G$ independent pools
 of five menu draws each. Design a paired estimate of the gain in
 exact $M$ hits. Find its variance and explain when a pool contributes
 a nonzero difference.
-\hyperref[sol:rm-paired]{Solution.}
+\solutionlink{rm-paired}
 \end{exercise}

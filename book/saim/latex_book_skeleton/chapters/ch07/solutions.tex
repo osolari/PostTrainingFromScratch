@@ -96,14 +96,18 @@ Independence gives $(1-p_D)^{32}$, about $0.572$, $0.457$
 and $0.00922$ respectively. During training the chance of the
 next echo depends on the history. Compute survival from the
 conditional chances of avoiding $D$ given no earlier echo,
-averaging over the histories still possible at each step.
+averaging over the histories still possible at~each~step.
 
 \workedanswer{group-replay}
 Fix the other replies and hence their mean $B$. With $w=p/b$,
-$\E_b[w(F-B)s]=\E_p[Fs]$ since $\E_p s=0$.
+\[
+ \E_b[w(F-B)s]=\E_p[Fs]-B\E_p s=\E_p[Fs].
+\]
 This is the desired gradient, as differentiating $F$ adds
 $-\beta\E_p s=0$. Using $b$ inside $F$ adds
-$\beta\E_p[\log(p/b)s]=\beta\nabla\DKL(p\Vert b)$.
+\[
+ \beta\E_p[\log(p/b)s]=\beta\nabla\DKL(p\Vert b).
+\]
 This proof uses independent draws, unclipped weights and a fixed
 $p$. A $p$ fitted to this same group can depend on the focal draw.
 
@@ -112,7 +116,7 @@ The original differences are $0.25,-0.15$. Their mean is $0.05$
 and their sample standard deviation divided by $\sqrt2$ is
 $0.20$. Sorting gives $0.05,0.05$, preserving the mean but
 reporting zero standard error. Join on unique seed IDs, reject
-missing partners and test invariance to permuting input rows.
+missing partners and test invariance to permuting~input~rows.
 
 \workedanswer{group-budget}
 Start at $q$. Pair the online runs by seed and draw index with
@@ -122,4 +126,4 @@ in final $p_M$, report the paired mean and standard error
 Subtract the fixed DPO result within each seed for that contrast.
 Track count reward and $p_D$ together. Log votes, scorer fits,
 draws, tokens, passes and steps. DPO uses no fresh replies.
-New prompts and judgments are needed to assess transfer.
+New prompts and judgments are needed to assess~transfer.

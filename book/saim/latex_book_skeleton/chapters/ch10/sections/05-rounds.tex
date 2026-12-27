@@ -173,7 +173,10 @@ The derivative of those two terms with respect to $d$ is
  -A\sigma(-d)+B\sigma(d)=(A+B)\sigma(d)-A .
 \]
 The second derivative is positive. The minimizing difference
-is $\log(A/B)=\log(h_i/p_t(i))-\log(h_j/p_t(j))$.
+is
+\[
+ \log(A/B)=\log(h_i/p_t(i))-\log(h_j/p_t(j)).
+\]
 Every edge agrees with that same score vector. Matching all
 differences and normalizing recovers the exact update
 \begin{equation}\label{eq:feedback-geometric}
@@ -225,7 +228,7 @@ repeated retraining will approach it.
 \clearpage
 \subsection*{Run the three paths from the same checkpoint}
 
-\sourcepart{05_rounds}{22}{29}{Each update takes the previous policy as reference.}{feedback-rounds}
+\sourcepart[breakatwhitespace=true,breakindent=8em]{05_rounds}{22}{29}{Each update takes the previous policy as reference.}{feedback-rounds}
 
 \transcript[firstline=12,lastline=16]{05_rounds}
 

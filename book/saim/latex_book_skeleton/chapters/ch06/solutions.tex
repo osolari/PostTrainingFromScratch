@@ -114,4 +114,4 @@ and guard. Their hit difference isolates the effect of changing
 $R(D)$. Run PPO for each with the same votes, seeds, draws per
 round and update budget. Compare each run with its own optimum,
 reporting hit differences and KL gaps. Evaluate the same DPO
-policy against both. The existing votes cannot select a scorer.
+policy against both. The votes alone cannot tell us which scorer to use for $D$.

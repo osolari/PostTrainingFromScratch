@@ -117,8 +117,8 @@ For $j=M,O,I$ let $t_j>0$ be the probability of completing $j$,
 including the stop, given its first word. Set the three distinct
 opening logits to $\log(p_j/t_j)$, leaving other opening logits finite.
 The start row never recurs, so these changes preserve the $t_j$.
-The four raw probabilities now equal the desired masses divided by
-one common normalizer. Conditioning cancels it.
+The four raw probabilities are proportional to the desired masses.
+Conditioning on the menu cancels the common factor.
 \end{proof}
 
 \begin{notebox}[Two ways to catch a sign error]

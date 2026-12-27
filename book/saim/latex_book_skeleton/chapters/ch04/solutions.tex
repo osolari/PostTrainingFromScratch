@@ -64,15 +64,15 @@ $B$ and the variance changes from $\lambda^2v$ to $\lambda^4v$.
 The extra term averages to $-\E[\log p_z(Y)]\nabla b(z)$.
 For the exact mean baseline the expected gradient is scaled by
 $1-\E[\log p_z(Y)]>0$ without rotation.
-Set $R=0$ and $b=z_D$. The true mean gradient is zero. Averaging the
-faulty derivatives gives entropy in coordinate $D$. Detach $b$.
+Set $R=0$ and $b=z_D$. The true mean gradient vanishes.
+The faulty derivatives average to entropy in coordinate $D$. Detach~$b$.
 
 \workedanswer{rl-tune}
 Share batches of 16 across methods. Select by mean squared error
 against the exact gradient. On $n$ fresh independent batches report
 the mean paired loss difference versus $\lambda=1$ and its standard
-error $s_{\rm diff}/\sqrt n$. Use mean error for bias and sample
-covariance of batch gradients for noise.
+error $s_{\rm diff}/\sqrt n$. Estimate bias by mean error and noise by the
+sample covariance of batch gradients.
 
 \clearpage
 \section*{What a divergence budget buys}

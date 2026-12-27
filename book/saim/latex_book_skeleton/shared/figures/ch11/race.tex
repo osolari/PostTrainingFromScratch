@@ -3,8 +3,8 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
 \foreach \a in {55,65,75,85}{
 \draw[RuleDark!30] (0,{1.45*(\a-55)})--(91,{1.45*(\a-55)});
-\node[left] at (0,{1.45*(\a-55)}) {$\a$};}
-\foreach \i in {0,...,4}{\node[below] at (22.5*\i,0) {$\i$};}
+\node[left=1.5mm] at (0,{1.45*(\a-55)}) {$\a$};}
+\foreach \i in {0,...,4}{\node[below=1.5mm] at (22.5*\i,0) {$\i$};}
 \begin{scope}[shift={(0,-79.75)},x=22.5mm,y=1.45mm]
 \draw[Primary,very thick] plot coordinates {(0,56.161)(1,69.570)(2,76.848)(3,81.450)(4,84.373)};
 \draw[Secondary,thick] plot coordinates {(0,56.161)(1,69.195)(2,75.216)(3,78.122)(4,79.609)};

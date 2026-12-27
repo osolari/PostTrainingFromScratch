@@ -4,6 +4,7 @@
   \markboth{References}{References}%
   \addcontentsline{toc}{chapter}{\bibname}}
 \setlength{\bibsep}{0.75pt}
-\renewcommand{\bibfont}{\setstretch{1.00}\small}
+% Keep even the last line of a long title with its citation and URL.
+\renewcommand{\bibfont}{\setstretch{1.00}\small\interlinepenalty=10000\relax}
 \bibliographystyle{plainnat}
 \bibliography{shared/bibliography/references}

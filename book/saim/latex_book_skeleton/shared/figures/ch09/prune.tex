@@ -2,7 +2,7 @@
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
   bound/.style={draw=Primary,minimum width=33mm,minimum height=8mm},
-  cut/.style={bound,draw=Muted,dashed,text=Muted}]
+  cut/.style={bound,draw=Muted,semithick,dashed,text=Muted}]
 \foreach \x/\v in {17/{Note bound},67/{After move 2},118/{Final product}}
   \node[Muted] at (\x,32) {\v};
 \node[bound] (A) at (17,14) {Four\quad $7/8$};
@@ -16,9 +16,9 @@
 \draw[->,Primary] (A.east)--(O.west);
 \draw[->,Primary] (M.east)--(best.west) node[midway,above] {$\times 6/7$};
 \draw[->,Primary] (O.east)--(rest.west) node[midway,above] {$\times 1/5$};
-\draw[->,Muted] (A.east)--(D.west);
-\draw[Muted,dashed,->] (D.east)--(100,-1) node[right] {Skip one suffix};
-\draw[Muted,dashed,->] (B.east)--(100,-13) node[right] {Skip four replies};
+\draw[->,Muted,semithick] (A.east)--(D.west);
+\draw[Muted,semithick,dashed,->] (D.east)--(100,-1) node[right] {Skip one suffix};
+\draw[Muted,semithick,dashed,->] (B.east)--(100,-13) node[right] {Skip four replies};
 \end{tikzpicture}
 \caption[A partial product bounds all its descendants]{Read left to right. Each first word branches on the note. The solid paths reach a final score. Both dashed bounds fall below $3/7$, so five of the eight replies can be skipped.}
 \label{fig:search-prune}

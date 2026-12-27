@@ -1,10 +1,10 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \x in {0,...,4}{\node[below] at (24*\x,0) {\x};}
-\foreach \y in {0,0.5,1}{\draw[Rule](0,45*\y)--(96,45*\y);\node[left] at (0,45*\y){\y};}
+\foreach \x in {0,...,4}{\node[below=1.5mm] at (24*\x,0) {\x};}
+\foreach \y in {0,0.5,1}{\draw[Rule](0,45*\y)--(96,45*\y);\node[left=1.5mm] at (0,45*\y){\y};}
 \foreach \a/\b/\c/\d/\clr/\s in {.660417/.701516/.624579/.447601/Primary/Fixed,.660417/.678484/.300697/.020870/Negative/Self,.747231/.825779/.857179/.871028/Secondary/SPIN}{
-\draw[\clr,thick] (0,24.069)--(24,45*\a)--(48,45*\b)--(72,45*\c)--(96,45*\d) node[right]{\s};
+\draw[\clr,thick] (0,24.069)--(24,45*\a)--(48,45*\b)--(72,45*\c)--(96,45*\d) node[right=2mm]{\s};
 \foreach \i/\v in {0/.534866,1/\a,2/\b,3/\c,4/\d}{\fill[\clr] (24*\i,45*\v) circle(1.1mm);}}
 \node[Muted] at (48,-9){Update round};
 \end{tikzpicture}

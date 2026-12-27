@@ -1,10 +1,10 @@
 # C016 · Twelve live labs and chapter-end solutions
 
-Each chapter now closes with fifteen exercises followed by its own three pages of worked answers. Select **Solution** to open an answer. Its heading repeats the number and title of the question and gives a link back to its printed page. The question and answer are exactly three pages apart in this edition.
+Each chapter now closes with fifteen exercises followed by its own three pages of worked answers. Select the solution link to open an answer. Its heading repeats the number and title of the question and gives a link back to its printed page. The question and answer are exactly three pages apart in this edition.
 
 ## Reader checks
 
-The page ranges below use the printed numbers. Add 28 in a PDF viewer that counts the cover as page 1. Each lab uses the same inputs and budgets as the indicated example. Rates on the four-reply menu are conditional on those four stopped replies.
+The page ranges below use the printed numbers. In a PDF viewer that counts the cover as page 1, add 28 for the original C016 edition or 26 for the [C017 edition](../C017/README.md). Each lab uses the same inputs and budgets as the indicated example. Rates on the four-reply menu are conditional on those four stopped replies.
 
 | Lab | Exercises | Solutions | What to reproduce |
 | --- | --- | --- | --- |

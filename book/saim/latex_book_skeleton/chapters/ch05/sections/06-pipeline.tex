@@ -45,7 +45,7 @@ exact equality with $M$, the chance of continuing cleanly after
 the matched opening, and probability retained on the familiar ice
 sentence. The last entry measures KL to the guarded optimum for
 Guard and to Chapter~\ref{ch:control}'s count optimum for all other
-runs, including Mix.
+runs, including~Mix.
 
 \clearpage
 \subsection*{Follow the same run in six measurements}
@@ -77,16 +77,15 @@ separately from the distance to $q$.
 At equal generation budgets, four epochs give a mean final gap
 of $1.71\times10^{-5}$, versus $9.53\times10^{-3}$ for one and
 $2.44\times10^{-3}$ for sixteen. Four epochs cost four times as
-many updates as one. At four epochs, removing ratio clipping
-reduces the gap further to $6.38\times10^{-6}$ on this tree.
+many updates as one. Without ratio clipping, four epochs
+reduce the gap to $6.38\times10^{-6}$ on this tree.
 
 \transcript[firstline=16,lastline=18]{06_pipeline}
 
 Each line subtracts the four-epoch baseline at round 16. We pair
 by seed, using the same random numbers for sampling and a separate
 stream for shuffling. Identical uniforms can select different leaves
-once the policies diverge. For paired differences $D_i$ the reported
-standard error is
+once the policies diverge. For paired differences $D_i$, the standard error is
 \[
  \widehat{\mathrm{SE}}(\bar D)
  =\sqrt{\frac{1}{16\cdot15}\sum_{i=1}^{16}(D_i-\bar D)^2}.
@@ -101,10 +100,9 @@ variation over new questions.
 Before comparing entire training runs, change just the terminal
 payment. Use Chapter~\ref{ch:reward}'s guarded scorer. It keeps
 the original values on $M,O,I$ and lowers $R(D)$ from $2\log6$
-to zero. We want a batch containing $D$, so use a separate set of
-32 draws with integer seed zero. It contains one repeat. Both
-passes use exactly those records, their original predictions and
-$\lambda=1$.
+to zero. We want a batch containing $D$, so use a fresh batch of
+32 draws with seed zero. It contains one repeat. Both passes use
+the same records and predictions with $\lambda=1$.
 
 \sourcepart{06_pipeline}{37}{44}{Hold the paths, old probabilities and critic fixed while changing the terminal rule.}{ppo-swap}
 \transcript[firstline=1,lastline=2]{06_pipeline}
@@ -165,7 +163,7 @@ solution measures what we gave up on the original criterion.
 
 The same design choices recur when the reference is a pretrained
 language model. Which data should continue to exert a gradient?
-Which judgment determines the reward when objectives conflict?
+Who sets the reward when objectives conflict?
 
 \subsubsection*{InstructGPT and pretraining examples}
 
@@ -194,8 +192,7 @@ DROP F1 & 27.53 & 15.79 & 13.08 & 15.23\\
 Mixing improved both rows relative to PPO. On DROP the score
 remained well below that of the pretrained model. A single aggregate
 could hide that difference. The tiny ice check illustrates how to
-track a trade-off. These external tasks measure behavior beyond
-the training prompts.
+track a trade-off. The two tasks test behavior beyond the training prompts.
 
 \subsubsection*{Llama 2 and the choice of reward}
 

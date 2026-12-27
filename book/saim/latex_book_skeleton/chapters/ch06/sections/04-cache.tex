@@ -35,8 +35,8 @@ Every fitted reply has six predictions. Suppose we accidentally
 take means on both sides. At $p=q$ the loss still reads $\log2$.
 After training, a correct margin $\log3$ on $M/O$ would now give
 $\sigma(\log(3)/6)\simeq0.54565$ instead of $0.75$ at $\beta=1$.
-To fit the same votes with means, the model would have to multiply
-the reference odds by $3^6=729$ instead of three.
+Fitting the same votes with means requires a reference odds
+multiplier of $3^6=729$ instead of three.
 \end{notebox}
 
 \clearpage
@@ -45,7 +45,7 @@ the reference odds by $3^6=729$ instead of three.
 Use the serializer and shifted labels of Chapter~\ref{ch:sft}.
 This time the word probabilities come from the saved weights.
 Gather a target only after checking the mask.
-\sourcepart{04_cache}{25}{38}{One fixed tag, four stopped replies and a cache of both raw scores and conditioned probabilities.}{dpo-cache}
+\sourcepart{04_cache}{25}{38}{Cache raw and conditional log probabilities for four replies under one tag.}{dpo-cache}
 \transcript[firstline=1,lastline=2]{04_cache}
 
 All entries of the second row differ from those of the first by

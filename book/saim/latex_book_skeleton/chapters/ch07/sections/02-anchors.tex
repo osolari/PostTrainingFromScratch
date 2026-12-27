@@ -40,14 +40,14 @@ token at every prefix, breaking ties by position. Call the result
 $y^{\rm gr}$. The number $F_b(y^{\rm gr})$ is then fixed before
 the sampled reply is seen. The mean of the subtracted vector
 vanishes even though the greedy text can change abruptly when
-the policy moves.
+the policy~moves.
 
 \sourcepart{02_anchors}{8}{11}{Follow the opening first, then resolve any remaining fork.}{groups-greedy}
 
 At $q$ the largest opening probability is $0.55217$ and the
 greedy continuation is clean. We will subtract $a$.
 Would selecting the most probable \emph{sentence} produce the same
-baseline on every policy?
+baseline on every~policy?
 
 \input{shared/figures/ch07/greedy}
 
@@ -79,7 +79,7 @@ $\E\norm{X-\E X}^2$. Conditional independence yields
 \end{align*}
 Complete the square, assuming positive denominator. In our five
 logits a rare action can have a large score norm. Its residual gets
-more weight than it would in ordinary least squares on returns.
+more weight than it would in ordinary least squares on~returns.
 
 \input{shared/figures/ch07/parabola}
 

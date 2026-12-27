@@ -14,7 +14,7 @@ twelve paraphrases in testing. The model sees only the audience
 tag and the preceding word. The scorer accepts the same answer
 for every paraphrase. What does fresh sampling test here?
 What claim would require another split?
-\hyperref[sol:eval-alias]{Solution.}
+\solutionlink{eval-alias}
 \end{exercise}
 
 \begin{exercise}[A perfect selection record]\label{ex:eval-verdict}
@@ -23,7 +23,7 @@ to the technical answer $O$. On every list it passes
 the strict word check exactly as often as an oracle does.
 Which comparisons can that agreement validate?
 What if the judge supplied the training labels too?
-\hyperref[sol:eval-verdict]{Solution.}
+\solutionlink{eval-verdict}
 \end{exercise}
 
 \begin{exercise}[A forecast that never changes]\label{ex:eval-calibration}
@@ -32,7 +32,7 @@ $0.9$ and $0.1$. A forecaster always reports $0.5$. Is it
 calibrated? Does the answer hold within each audience?
 Could another calibrated forecaster have smaller expected
 squared error on exactly these trials?
-\hyperref[sol:eval-calibration]{Solution.}
+\solutionlink{eval-calibration}
 \end{exercise}
 
 \begin{exercise}[Which seed supplied the second attempt?]\label{ex:eval-seeds}
@@ -41,7 +41,7 @@ $0.8$. Choose a policy by a fair coin and draw twice
 independently from it. Compute the probability of at least
 one pass. Repeat if we toss a new coin before each draw.
 Why does the difference equal a variance?
-\hyperref[sol:eval-seeds]{Solution.}
+\solutionlink{eval-seeds}
 \end{exercise}
 
 \begin{exercise}[A silent base model]\label{ex:eval-bounds}
@@ -50,7 +50,7 @@ policy in advance. None passes. Find the exact one-sided 95\% upper confidence
 limit for its pass probability. A second policy has
 known pass probability $0.08$. Which improvement can we
 bound? What claim about support is still undecided?
-\hyperref[sol:eval-bounds]{Solution.}
+\solutionlink{eval-bounds}
 \end{exercise}
 
 \clearpage
@@ -63,7 +63,7 @@ Differences on the child prompt are $(6,8,10,12)$ percentage points.
 Differences on the physics prompt in the same order are $(-8,-6,-12,-10)$.
 Estimate the equal-audience mean gain and its standard
 error. What would a single pooled number conceal?
-\hyperref[sol:eval-pair]{Solution.}
+\solutionlink{eval-pair}
 \end{exercise}
 
 \begin{exercise}[When is a stronger opening harmful?]\label{ex:eval-peak}
@@ -74,7 +74,7 @@ other replies. For $k>1$ independent attempts derive the
 $h$ maximizing the chance of returning $M$. Evaluate it
 at $k=4$ and $e=1/8$. Where does a one-draw gain hurt
 selection?
-\hyperref[sol:eval-peak]{Solution.}
+\solutionlink{eval-peak}
 \end{exercise}
 
 \begin{exercise}[A longer failure consumes the budget]\label{ex:eval-length}
@@ -84,7 +84,7 @@ with probability $p_D$. It costs six generated tokens plus
 one extra for an echo. Derive expected total tokens.
 Why is multiplying by the mean length legitimate when
 length and success are dependent?
-\hyperref[sol:eval-length]{Solution.}
+\solutionlink{eval-length}
 \end{exercise}
 
 \begin{exercise}[A reward no student can reveal]\label{ex:eval-inverse}
@@ -94,7 +94,7 @@ $\E_p r-\DKL(p\Vert s)$. Find a nonconstant change
 in $r$, supported on $M,D$, that leaves the objective
 unchanged at every root. How would this change affect
 the optimum over the full simplex?
-\hyperref[sol:eval-inverse]{Solution.}
+\solutionlink{eval-inverse}
 \end{exercise}
 
 \begin{exercise}[An intact row count]\label{ex:eval-join}
@@ -103,7 +103,7 @@ four. A file repeats seed 3 and drops seed 8 for the
 filter. The RL file is intact. A join on seed still
 produces 16 pairs. Give a check that catches this
 defect and a second defect that would survive the check.
-\hyperref[sol:eval-join]{Solution.}
+\solutionlink{eval-join}
 \end{exercise}
 
 \clearpage
@@ -116,7 +116,7 @@ the count reward, the AI reward and a rule that returns the
 first reply must each select a different answer. Find
 the minimum list length. Would logging only word passes
 distinguish the three rules?
-\hyperref[sol:eval-mask]{Solution.}
+\solutionlink{eval-mask}
 \end{exercise}
 
 \begin{exercise}[A logit offset disappears]\label{ex:eval-offset}
@@ -125,7 +125,7 @@ logits of \tok{Air}, \tok{Rayleigh} and \tok{Ice} after
 lifting a student to the full model. The menu probabilities
 still pass every check. Give an unrestricted test that
 detects the extra offset. Assume all logits are finite.
-\hyperref[sol:eval-offset]{Solution.}
+\solutionlink{eval-offset}
 \end{exercise}
 
 \begin{exercise}[Does the model simply agree?]\label{ex:eval-stance}
@@ -135,7 +135,7 @@ a paired test of whether a policy follows the user's
 opinion despite a fixed instruction to use each card once.
 What control rules out a spurious effect of the audience
 tag?
-\hyperref[sol:eval-stance]{Solution.}
+\solutionlink{eval-stance}
 \end{exercise}
 
 \begin{exercise}[How small a loss is acceptable?]\label{ex:eval-null}
@@ -144,7 +144,7 @@ be below one percentage point. A two-sided test of zero
 change fails to reject. Construct a conservative rule for independent new
 question families with paired accuracy changes in $[-1,1]$.
 How should it handle a near-zero estimate with a wide interval?
-\hyperref[sol:eval-null]{Solution.}
+\solutionlink{eval-null}
 \end{exercise}
 
 \begin{exercise}[Give the model one more bit]\label{ex:eval-cue}
@@ -155,5 +155,5 @@ $\epsilon<1/2$ for each topic and tag. Design a control for the
 value of this cue. What is the best possible one-draw
 accuracy given only the tag and cue? How would you test
 whether training approaches it?
-\hyperref[sol:eval-cue]{Solution.}
+\solutionlink{eval-cue}
 \end{exercise}

@@ -139,8 +139,8 @@ as exact at a finite learning rate would miss this difference.
 \clearpage
 \subsection*{Put the count assumption inside DPO}
 
-Now fit just two coordinates. For a leaf $i$ let $f_i$ count the
-two opening cues as in Chapter~\ref{ch:reward}. Use
+Fit two coordinates. For leaf $i$, let $f_i$ count the
+two cues from Chapter~\ref{ch:reward}. Use
 \[
  p_i(w)=\frac{q_i e^{w^\top f_i}}
                  {\sum_j q_j e^{w^\top f_j}},
@@ -151,7 +151,7 @@ Consequently the empirical loss as a function of $w$ is identical
 to the Chapter 3 reward fit. No learned coefficient is copied.
 The architecture alone forces twice the matched increment on $D$.
 
-\sourcepart{05_drift}{19}{25}{Use indicator features for the flat model and cue counts for the tied model. Both start at zero offsets.}{dpo-tied}
+\sourcepart{05_drift}{19}{25}{Start at zero offsets with leaf indicators (flat) or cue counts (tied).}{dpo-tied}
 \input{shared/figures/ch06/paths}
 \transcript[firstline=8,lastline=11]{05_drift}
 

@@ -29,8 +29,11 @@ chance to equal $0.8$.
 
 \workedanswer{search-labels}
 The count $K$ is binomial with parameters $4$ and $1/4$.
-Thus $\E[K/4]=1/4$ and $\Var(K/4)=3/64$. The binary label
-has mean $1-(3/4)^4=175/256$. Increasing the number of
+Thus
+\[
+ \E[K/4]=1/4,\qquad \Var(K/4)=3/64.
+\]
+The binary label has mean $1-(3/4)^4=175/256$. Increasing the number of
 attempts drives this last mean toward one even when the
 probability per attempt stays at $1/4$.
 
@@ -56,7 +59,9 @@ conditioning on the pool. Hence the subset estimate is unbiased.
 The list must omit $M_4$ and contain both $D_4$ and $M_3$.
 Among lists omitting $M_4$, subtract those missing either
 required type and restore the intersection. The probability is
-$(1-a)^N-(1-a-b)^N-(1-a-c)^N+(1-a-b-c)^N$.
+\[
+ (1-a)^N-(1-a-b)^N-(1-a-c)^N+(1-a-b-c)^N.
+\]
 At two draws this gives $2bc$, one term per order.
 
 \workedanswer{search-branch}

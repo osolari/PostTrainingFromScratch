@@ -34,7 +34,8 @@ block 16 after 512 training attempts per seed. Score the same
 four draws per list. The \tok{first} control returns draw one.
 Coverage uses all four in every row.
 
-\sourcepart{06_audit}{30}{39}{Every output row retains its generator, seed, trial, rule, one-based index and original trace code.}{feedback-select}
+% Recover five points from the number gutter to keep the full yield on one line.
+\sourcepart[xleftmargin=7pt,framexleftmargin=2pt,numbersep=9pt]{06_audit}{30}{39}{Every output row retains its generator, seed, trial, rule, one-based index and original trace code.}{feedback-select}
 
 \transcript[firstline=1,lastline=13]{06_audit}
 
@@ -209,7 +210,8 @@ three supervised and preference results and all fifteen
 policy states in the round comparison.
 
 \begin{lstlisting}[style=console]
-python3 book/saim/ch10/01_main-chapter-code/step_06_audit.py --csv picks.csv --rounds runs.csv
+python3 book/saim/ch10/01_main-chapter-code/step_06_audit.py \
+    --csv picks.csv --rounds runs.csv
 \end{lstlisting}
 
 \begin{keyidea}

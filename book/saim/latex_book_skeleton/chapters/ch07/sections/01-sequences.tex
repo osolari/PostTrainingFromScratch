@@ -5,7 +5,7 @@
 Fix the child tag and sky prompt $x$. Take Chapter~2's four-step
 SFT checkpoint $\pi_4$, condition on the four stopped replies in
 $\mathcal C$ and call the result $q$. Their original probability
-is $c_{\mathcal C}\simeq0.04956256$. All our policy comparisons condition on this menu.
+is ${c_{\mathcal C}\simeq0.04956256}$. All our policy comparisons condition on this menu.
 In order $M,O,I,D$ we have the demonstration, the student's sky
 answer, the ice sentence and the doubled opening.
 
@@ -93,12 +93,11 @@ At the reference $F_q=R$. Only visits to $H$ reach the fork, so
 \[
  g_D=h\{d(1-d)2a+(1-d)(-d)a\}=hd(1-d)a>0 .
 \]
-At the Chapter~4 solution $u_y=q_y\exp(R_y/\beta)/Z$ every
-$F_u(y)$ equals $\beta\log Z$. Consequently $\nabla_z J(u)=0$.
+At the Chapter~4 solution $u_y=q_y\exp(R_y/\beta)/Z$, all returns
+equal $\beta\log Z$, so $\nabla_z J(u)=0$.
 
 \transcript[firstline=7]{01_sequences}
 
 \input{shared/figures/ch07/equal}
 
-Throughout the sky experiment $\beta=1$. We will compare every
-policy to $u$ even when it is trained with a different objective.
+At $\beta=1$ we compare all sky policies to $u$, regardless of their training objective.

@@ -59,11 +59,10 @@ $d^2\log6$. A draw of $D$ contributes $(1-d)^2\log6$, about
 contributes $d(1-d)\log6$.
 
 \begin{notebox}[A diagnostic for a long run]
-Resampling can reduce the noise around the target. It cannot fix a
+Resampling can reduce noise. It cannot fix a
 missing normalizer, a mistaken terminal flag or an action-dependent
 baseline. Test those by summing all four estimator vectors with
-their actual probabilities. Inspect the mean before tuning a batch
-size.
+their actual probabilities. Check the mean before tuning batch size.
 \end{notebox}
 
 \clearpage
@@ -94,8 +93,7 @@ evaluates all four leaves. The last column compares $J_1$ with
 $\log Z_1$ and the program independently computes the same gap
 as $\DKL(p_z\Vert p_1)$. After 200 steps the gap is about
 $2\cdot10^{-11}$ in reward units. This checks one run. A larger step
-can overshoot, and a shared parameterization need not reach the
-same optimum.
+can overshoot, and shared parameters may preclude this optimum.
 
 \clearpage
 \subsection*{The right first word and the wrong reply}

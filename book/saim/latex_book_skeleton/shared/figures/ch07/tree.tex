@@ -7,7 +7,7 @@
 \foreach \i/\y/\r/\name/\from/\col in {M/16/a/spreads/h/Primary,D/4/2a/Air/h/Negative,O/-9/c/Rayleigh/x/Secondary,I/-21/0/Ice/x/Muted}{
 \node[draw=\col,minimum width=11mm] (\i) at (77,\y) {$\i$};
 \draw[->,\col] (\from)--(\i) node[pos=.52,above,sloped] {\tok{\name}};
-\draw[->,Rule] (84,\y)--(106,\y);
+\draw[->,Muted,semithick] (84,\y)--(106,\y);
 \node at (114,\y) {$\r$};
 }
 \end{tikzpicture}

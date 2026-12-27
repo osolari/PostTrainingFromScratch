@@ -6,8 +6,8 @@ A rollout begins with a prompt and ends when the policy stops
 or the collector runs out of space. Use a buffer of seven predictions
 per reply, including the stop. Store a token, a validity bit, and the
 two log probabilities $\log b_t$ and $\log q_t$ for each position.
-Here $b_t$ abbreviates $b(a_t\mid s_t)$. A prediction of the value
-before every live action and one at the end complete the record.
+Here $b_t$ abbreviates $b(a_t\mid s_t)$. Store a value prediction
+before each live action and one at the end.
 
 \input{shared/figures/ch05/tape}
 

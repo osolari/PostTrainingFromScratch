@@ -13,8 +13,8 @@ To save one greedy decode, a worker takes the highest reward
 among the sampled replies as a common baseline.
 Why might this change the expected gradient? Give a group size
 for which it destroys the entire reward signal. Would a separate
-greedy reply have this problem?
-\hyperref[sol:group-greedy]{Solution.}
+greedy reply have this~problem?
+\solutionlink{group-greedy}
 \end{exercise}
 
 \begin{exercise}[A good answer in strong company]\label{ex:group-company}
@@ -22,7 +22,7 @@ The group is $M,M,O,D$. Compute the RLOO advantage of the first
 $M$. Compare its sign with that of $R(M)-\E_q R$. For a fresh
 group of four, what is the expected advantage conditional on
 the first reply being $M$?
-\hyperref[sol:group-company]{Solution.}
+\solutionlink{group-company}
 \end{exercise}
 
 \begin{exercise}[Can a baseline add noise?]\label{ex:group-variance}
@@ -31,15 +31,15 @@ at $z=0$. Use rewards $+1$ and $-1$ for success and failure.
 For the derivative in $z$, find the mean and variance of the
 two-sample REINFORCE average without a baseline. Repeat for
 RLOO. Explain the variance ordering.
-\hyperref[sol:group-variance]{Solution.}
+\solutionlink{group-variance}
 \end{exercise}
 
 \begin{exercise}[One line too early]\label{ex:group-moving}
 Before computing the gradient on a new reply, a worker replaces the
 running mean $m$ by $m'=(1-a)m+aR$, with $0<a<1$. It then
 uses $(R-m')s$. Determine the bias conditional on the history
-before the draw. Would detaching $m'$ suffice? Repair the update.
-\hyperref[sol:group-moving]{Solution.}
+before the draw. Would detaching $m'$ suffice? Repair the~update.
+\solutionlink{group-moving}
 \end{exercise}
 
 \begin{exercise}[A sampler that copies]\label{ex:group-copy}
@@ -47,7 +47,7 @@ Draw $Y_1$ from $q$. With probability $c$ copy it into $Y_2$.
 Otherwise draw $Y_2$ independently from $q$. Design an exact
 test for the resulting RLOO bias. Which check on the sampled
 replies would pass even at $c=1$?
-\hyperref[sol:group-copy]{Solution.}
+\solutionlink{group-copy}
 \end{exercise}
 
 \clearpage
@@ -59,7 +59,7 @@ $H=\tok{Air}$, and let the fork agree with $q$. GRPO assigns
 zero relative advantages. With $\beta>0$ and the sampled
 penalty $k_3$, which way does ascent move the root logit for $H$?
 Would discarding the group give the same update?
-\hyperref[sol:group-tie]{Solution.}
+\solutionlink{group-tie}
 \end{exercise}
 
 \begin{exercise}[One radius corrected]\label{ex:group-radius}
@@ -68,7 +68,7 @@ Seven of eight are now correct. Find the two RLOO advantages
 using binary rewards alone and the two GRPO advantages using
 the population standard deviation with no stabilizer. How does the
 sum of positive GRPO advantages change from the six-correct case?
-\hyperref[sol:group-radius]{Solution.}
+\solutionlink{group-radius}
 \end{exercise}
 
 \begin{exercise}[Differentiating a sampled penalty]\label{ex:group-frozen}
@@ -77,7 +77,7 @@ $q(1)=1/2$. Draw from $p$ and hold the sampled action fixed.
 For $u=q(Y)/p(Y)$ and $k_3=u-1-\log u$, compare
 $\E_p[\partial_z k_3]$ with $\partial_z\E_p[k_3]$.
 Where does the difference enter?
-\hyperref[sol:group-frozen]{Solution.}
+\solutionlink{group-frozen}
 \end{exercise}
 
 \begin{exercise}[A test that needs two decisions]\label{ex:group-product}
@@ -86,7 +86,7 @@ Test it on $D$ with both nontrivial ratios equal to $1.1$.
 Set the advantage to $+1$, clip width to $0.2$ and penalty to
 zero. Compare its gain and local slope in the root ratio with
 the GRPO mean over all seven predictions.
-\hyperref[sol:group-product]{Solution.}
+\solutionlink{group-product}
 \end{exercise}
 
 \begin{exercise}[Seven forced steps or seven pads?]\label{ex:group-length}
@@ -95,7 +95,7 @@ Design a change to $D$ that doubles its length without changing
 its probability, reward or score vector. Predict the effect on
 its contribution to the first GRPO gradient and to RLOO.
 How could you detect a padding error with a second intervention?
-\hyperref[sol:group-length]{Solution.}
+\solutionlink{group-length}
 \end{exercise}
 
 \clearpage
@@ -106,7 +106,7 @@ A rollout batch contains no $D$. The DPO training pairs also
 omit $D$. Why do these absences have different implications for
 learning the count head's preference for an echo? Can $p_D$
 move in either method before the learner sees a single echo?
-\hyperref[sol:group-absent]{Solution.}
+\solutionlink{group-absent}
 \end{exercise}
 
 \begin{exercise}[Looking for the first echo]\label{ex:group-first}
@@ -115,7 +115,7 @@ Use $p_D=0.01731$ for SFT, $0.02418$ for tree DPO
 and $0.13622$ for seed-zero four-pass PPO. Compute the probability
 of no echo in each batch. Can we substitute the final $p_D$
 into the same formula for a whole training run?
-\hyperref[sol:group-first]{Solution.}
+\solutionlink{group-first}
 \end{exercise}
 
 \begin{exercise}[How many ratios do we need?]\label{ex:group-replay}
@@ -125,7 +125,7 @@ $s_i=\nabla\log p(Y_i)$ and recompute $F_i=R_i-\beta\log[p(Y_i)/q(Y_i)]$.
 Weight each RLOO term by its own sequence ratio $p(Y_i)/b(Y_i)$.
 Prove that the mean estimates the regularized gradient at $p$
 without bias. Find the bias if $F_i$ still uses $b$.
-\hyperref[sol:group-replay]{Solution.}
+\solutionlink{group-replay}
 \end{exercise}
 
 \begin{exercise}[The seeds vanish in a sort]\label{ex:group-sort}
@@ -134,7 +134,7 @@ $(0.55,0.75)$ in the same seed order. A report sorts each
 column separately before computing paired differences. Which
 summary survives? Compute both standard errors and propose a
 check that prevents this failure.
-\hyperref[sol:group-sort]{Solution.}
+\solutionlink{group-sort}
 \end{exercise}
 
 \begin{exercise}[What can sixteen seeds tell us?]\label{ex:group-budget}
@@ -143,5 +143,5 @@ the saved tree DPO fit. Design a paired experiment for 16 seeds.
 Specify the estimand, a diagnostic for the reward model and a
 cost record. Which source of uncertainty would require genuinely
 new data?
-\hyperref[sol:group-budget]{Solution.}
+\solutionlink{group-budget}
 \end{exercise}

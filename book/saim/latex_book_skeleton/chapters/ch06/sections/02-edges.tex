@@ -68,7 +68,7 @@ A cycle with inconsistent odds need not have that property.
 \clearpage
 \subsection*{When does direct fitting recover the RL optimum?}
 
-For the moment fix one prompt. Draw an unordered pair $e$ with
+Fix one prompt. Draw an unordered pair $e$ with
 probability $\mu_e>0$ on each observed edge, then a decisive vote
 with true probability $a_e$ for the designated left reply. Assume
 the conditional probabilities are stable across draws. Let
@@ -94,8 +94,8 @@ divergence,
 Equality requires every $s_e(p)=a_e$. The sigmoid is injective.
 Subtracting the two logit equations on each edge gives
 $\log(p_i/p_i^*)=\log(p_j/p_j^*)$. Follow a path to obtain the
-claim on each component. Conversely these equalities recover every
-edge probability and hence the minimum.
+claim on each component. Conversely, these equalities recover every
+edge probability and thus attain the minimum possible risk.
 \end{proof}
 
 \input{shared/figures/ch06/connect}

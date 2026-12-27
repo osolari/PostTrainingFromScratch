@@ -96,9 +96,8 @@ play three distinct roles. Here the texts were written by hand, the
 reference comes from SFT and the policy begins as a copy of it.
 
 \begin{keyidea}
-Inversion is a statement about a policy whose entire distribution
-we know. Preference learning runs in the opposite direction. It must
-infer a distribution from a set of differences. That second problem
-can have many solutions even when the first has just one normalized
-answer.
+Given $q$ and $\beta$, a positive policy fixes the reward up to an
+additive constant. The normalization in \eqref{eq:dpo-implicit} fixes
+that constant. In the other direction, several policies can agree
+on every observed reward difference.
 \end{keyidea}

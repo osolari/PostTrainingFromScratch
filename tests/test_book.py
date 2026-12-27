@@ -80,16 +80,38 @@ class BookTests(unittest.TestCase):
             source = TEX / "chapters" / ("ch" + chapter) / "chapter.tex"
             self.assertEqual(source.read_text().count("/sections/"), plan["sections_per_chapter"])
 
+    def test_aligned_output_matches_transcripts(self):
+        """Compare reformatted output rows with the exact companion lines."""
+        marked = re.compile(
+            r"% Aligned output from (shared/code/ch\d+/step_\w+\.txt), lines (\d+)--(\d+)\."
+            r".*?\\midrule\s*(.*?)\\bottomrule", re.S)
+        tables = 0
+        for file in (TEX / "chapters").glob("ch*/sections/*.tex"):
+            for source, first, last, rows in marked.findall(file.read_text()):
+                tables += 1
+                # Skip the header, which uses the book's mathematical notation.
+                expected = (TEX / source).read_text().splitlines()[int(first):int(last)]
+                actual = []
+                for line in rows.strip().splitlines():
+                    plain = re.sub(r"\\tok\{([^}]+)\}", r"\1", line.rstrip("\\"))
+                    plain = plain.replace("$", "").replace("---", "").replace("&", " ")
+                    actual.append(plain.lower().split())
+                self.assertEqual(actual, [row.lower().split() for row in expected], source)
+        self.assertEqual(tables, 5)
+
     def test_linked_solutions(self):
         text = "\n".join(path.read_text() for path in (TEX / "chapters").rglob("*.tex"))
         problems = re.findall(r"\\label\{ex:([\w-]+)\}", text)
         plan = json.loads((TEX / "authoring/BOOK_PARAMETERS.json").read_text())
         self.assertEqual(len(problems), plan["exercises_per_chapter"] * len(plan["draft_chapters"]))
         self.assertEqual(len(set(problems)), len(problems))
-        self.assertCountEqual(problems, re.findall(r"\\hyperref\[sol:([\w-]+)\]", text))
+        self.assertCountEqual(problems, re.findall(r"\\solutionlink\{([\w-]+)\}", text))
         self.assertCountEqual(problems, re.findall(r"\\workedanswer\{([\w-]+)\}", text))
         main = (TEX / "main.tex").read_text()
         self.assertIn(r"\label{sol:#1}", main)
+        self.assertIn(r"\hyperref[sol:#1]", main)
+        for prefix in ("ex", "sol"):
+            self.assertIn(r"\pageref*{%s:#1}" % prefix, main)
         self.assertIn(r"\hyperref[ex:#1]", main)
         self.assertNotIn(r"\begin{solutionbox}", text)
         self.assertNotIn("90-solutions", main)
@@ -102,6 +124,8 @@ class BookTests(unittest.TestCase):
             solutions = (folder / "solutions.tex").read_text()
             titles = re.findall(r"\\begin\{exercise\}\[([^\]]+)\]\\label\{ex:([\w-]+)\}", exercises)
             self.assertEqual(len(titles), plan["exercises_per_chapter"])
+            self.assertEqual([key for _, key in titles],
+                             re.findall(r"\\solutionlink\{([\w-]+)\}", exercises))
             self.assertEqual([key for _, key in titles],
                              re.findall(r"\\workedanswer\{([\w-]+)\}", solutions))
             self.assertEqual(solutions.count(r"\addcontentsline{toc}{section}{Worked solutions}"), 1)

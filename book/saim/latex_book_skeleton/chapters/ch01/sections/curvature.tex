@@ -42,7 +42,7 @@ The gradient measures the first-order effect of a step. Can a direction
 with zero slope still change the loss? Fix a matrix $U$ of the
 same shape as $\Theta$ and consider $\Theta+\eta U$. At position $t$,
 write $p_t$ for the probability vector and $v_t$ for the corresponding
-row of $XU$, both viewed as columns.
+row of $XU$, both viewed as~columns.
 
 \begin{proposition}[Curvature of a teacher-forced batch]\label{prop:curvature}
 For finite logits, the Hessian of the summed negative log likelihood
@@ -66,7 +66,7 @@ Each variance is nonnegative. Since $p_{tj}>0$ for all $j$, the sum
 vanishes exactly when each $v_t$ is constant across tokens. Equivalently
 $XUC=0$. The Hessian and the map $U\mapsto XUC$ have the same kernel.
 The rank calculation in Section~\ref{sec:model} now applies with $X$ in
-place of the full design.
+place of the full~design.
 \end{proof}
 
 For instance, add $\eta$ to the shared opening logit for \tok{Rayleigh}

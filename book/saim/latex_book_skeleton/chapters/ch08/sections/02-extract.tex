@@ -43,7 +43,24 @@ compares fractions. A tolerance $\tau$ admits both endpoints
 of $[x^\star-\tau,x^\star+\tau]$ in the requested unit.
 
 \sourcepart{02_extract}{17}{31}{Check the whole field. A zero denominator fails the parse.}{rlvr-parse}
-\transcript[firstline=1,lastline=11]{02_extract}
+% Aligned output from shared/code/ch08/step_02_extract.txt, lines 1--9.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Response & Valid & Correct & Format\\
+\midrule
+\tok{Final = 2} & 1 & 1 & 1\\
+\tok{2.0} & 1 & 1 & 0\\
+\tok{Final = 6/3} & 1 & 1 & 1\\
+\tok{Final = 3} & 1 & 0 & 1\\
+\tok{Final = 2 m} & 1 & 0 & 1\\
+\tok{Final = 2/0} & 0 & 0 & 0\\
+\tok{2 then 3} & 0 & 0 & 0\\
+\tok{2.0001} & 1 & 0 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\transcript[firstline=10,lastline=11]{02_extract}
 
 The quadratic asks for a dimensionless value. A perfect number
 with a stray \tok{m} fails. For a length question whose target

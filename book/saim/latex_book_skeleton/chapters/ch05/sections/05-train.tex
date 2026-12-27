@@ -49,8 +49,7 @@ of logits.
 Two counters answer different questions. The first counts ratios
 outside $[1-\epsilon,1+\epsilon]$. The second counts nonzero
 advantages on the flat part of the objective. Every flat term lies
-outside the band with our boundary convention. A ratio outside the
-band may still have an active slope.
+outside the band with our boundary convention. The converse fails. Some ratios outside the band still have a nonzero slope.
 
 \begin{notebox}[The gradient at collection]
 At $p=b=q$ every ratio equals one. Weight one example per leaf by
@@ -78,8 +77,8 @@ $-1.224526$. With $h=q(H)$ the opening derivative is
  g_H=\frac{3(1-h)a-h[4(-0.531378)-1.224526]}{8}
      \simeq0.326956 .
 \]
-At the fork, each $M$ contributes its negative advantage times a
-negative score for the unchosen repeat,
+At the fork, each $M$ has negative advantage and a negative
+score in the $z_D$ coordinate,
 \[
  g_D=\frac38(-0.056165)(-0.031346)\simeq0.0006602,
  \qquad g_M=-g_D .

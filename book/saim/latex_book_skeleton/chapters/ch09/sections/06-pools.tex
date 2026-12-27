@@ -18,10 +18,10 @@ The same uniforms can yield different words under different
 policies. Within a policy and trial, every selector starts
 with the same list. The first four draws are also the first
 four of every longer comparison. The seed and trial number
-identify a row within a family.
+identify a row within a~family.
 
 \begin{lstlisting}[style=console]
-python3 book/saim/ch09/01_main-chapter-code/step_06_pools.py --csv my-pools.csv
+python3 book/saim/ch09/01_main-chapter-code/step_06_pools.py --csv run.csv
 \end{lstlisting}
 
 Compare the new file to \tok{reference/ch09/pools.csv}.
@@ -89,7 +89,7 @@ the nonlinear calculation.
 The exact ordering reverses the sampled comparison. This
 calculation conditions on the 16 trained policies. It removes
 evaluation sampling error while retaining variation in the
-training outcomes.
+training~outcomes.
 
 For a fixed selector $s$, let $S_N(p,s)$ denote its chance
 of returning a legal answer. One useful decomposition is
@@ -116,7 +116,7 @@ those sixteen quantities.
                                          {16\cdot15}} .
 \]
 
-\sourcepart{06_pools}{97}{107}{Reject missing or duplicated trials before comparing two selectors.}{search-contrast}
+\sourcepart[breakatwhitespace=true,breakindent=5em]{06_pools}{97}{107}{Reject missing or duplicated trials before comparing two selectors.}{search-contrast}
 \transcript[firstline=32,lastline=35]{06_pools}
 
 For SFT, minimum minus ORM gives $2.59$ percentage points
@@ -171,7 +171,9 @@ No model parameter moved while these accuracies changed.
 
 Compare the same SFT streams with a limit of 64 units.
 Every method starts at the first draw. A rule can spend
-only on an affordable prefix of that list.
+only on an affordable prefix of that list. The columns give
+coverage, final and full-process accuracy, then mean attempts,
+scoring calls and total units.
 
 \transcript[firstline=23,lastline=31]{06_pools}
 
@@ -224,7 +226,7 @@ not isolate the effect of replacing a single loss.
 With only the two marginal counts we cannot reconstruct a
 paired standard error. A gain of 29 could mean 29 new wins
 and no losses, or 49 new wins and 20 losses. Their paired
-variances differ.
+variances~differ.
 
 \clearpage
 \subsection*{Which scores are being combined?}

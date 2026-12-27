@@ -1,17 +1,17 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \x in {0,...,4}{\node[below] at (24*\x,0) {\x};}
-\foreach \y in {0,1,2,3,4}{\draw[Rule](0,9*\y)--(96,9*\y);\node[left] at (0,9*\y){\y};}
+\foreach \x in {0,...,4}{\node[below=1.5mm] at (24*\x,0) {\x};}
+\foreach \y in {0,1,2,3,4}{\draw[Rule](0,9*\y)--(96,9*\y);\node[left=1.5mm] at (0,9*\y){\y};}
 \draw[Negative,dashed,thick] (0,17.24)--(96,17.24);
 \node[Negative,above] at (25,17.24) {Crossover};
-\draw[thick,Primary] (0,0)--(96,18) node[right] {Fixed};
-\draw[thick,Secondary] (0,0)--(24,4.5)--(48,11.25)--(72,21.375)--(96,36.5625) node[right] {Self};
+\draw[thick,Primary] (0,0)--(96,18) node[right=2mm] {Fixed};
+\draw[thick,Secondary] (0,0)--(24,4.5)--(48,11.25)--(72,21.375)--(96,36.5625) node[right=2mm] {Self};
 \foreach \x/\v in {0/0,1/.5,2/1.25,3/2.375,4/4.0625}{
 \fill[Primary] (24*\x,4.5*\x) circle(1.3mm);
 \draw[Secondary,thick] (24*\x,9*\v) circle(1.5mm);}
 \node[Muted] at (48,-9){Round $t$};
-\node[left] at (0,41){$a_t$};
+\node[left=1.5mm] at (0,41){$a_t$};
 \end{tikzpicture}
 \caption[The round when the echo overtakes the answer]{\IllustrativeTag\quad Coefficients at integer rounds for $\beta=2$. The dashed line is $\log(q_M/q_D)/\log 6$. Above it the echo is more probable than the demonstration.}
 \label{fig:feedback-crossing}

@@ -5,11 +5,11 @@
  \node[font=\footnotesize,text=Muted] at (\x,10) {$t=\k$};
  \node[rounded corners=2pt,minimum height=8mm,fill=SAIMLavenderLight] (t\k) at (\x,0) {\tok{\w}};
 }
-\draw[arrSecondary] (t6.south)--++(0,-9) node[below,text=Secondary] {$+\log 6$};
-\foreach \k in {1,2}{
- \draw[arrPrimary] (109,-14) -| (t\k.south);
-}
-\node[fill=white,text=Primary,font=\footnotesize] at (68,-14) {Which choices helped?};
+\node[text=Secondary] (pay) at (120,-16) {$+\log 6$};
+\draw[arrSecondary] (t6.south)--(pay);
+\draw[arrPrimary] (pay.west) -| (t1.south);
+\draw[arrPrimary] (t2.south |- pay) -- (t2.south);
+\node[fill=white,text=Primary,font=\footnotesize] at (71,-16) {Which choices helped?};
 \end{tikzpicture}
 \caption[One reward for six actions]{The model receives its first
 payment on the stop action. The first two choices determine

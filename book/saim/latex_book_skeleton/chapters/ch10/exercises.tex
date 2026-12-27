@@ -13,7 +13,7 @@ an editor deleted an extra \tok{Air} from $D$. In the second,
 a judge picked $M$ over $D$. In the third, $M$ is a
 demonstration and $D$ a sample from yesterday's policy.
 Which learning signal does each file supply?
-\hyperref[sol:feedback-roles]{Solution.}
+\solutionlink{feedback-roles}
 \end{exercise}
 
 \begin{exercise}[An invisible correction]\label{ex:feedback-lost}
@@ -21,7 +21,7 @@ A critic changes $M_3$ to $M_4$, repairing the note alone.
 What changes in the fraction of fully valid records?
 Could supervised fitting on the repaired records teach the
 original word model to count? Specify the missing prediction.
-\hyperref[sol:feedback-lost]{Solution.}
+\solutionlink{feedback-lost}
 \end{exercise}
 
 \begin{exercise}[Two kinds of tie]\label{ex:feedback-tie}
@@ -29,7 +29,7 @@ A judge declares a tie on $M_3$ versus $M_4$ and another
 on $M_4$ versus $D_4$. A score sees only words.
 If a tie contributes half a vote to each side, which row
 can change the fit? What if both rows are dropped?
-\hyperref[sol:feedback-tie]{Solution.}
+\solutionlink{feedback-tie}
 \end{exercise}
 
 \begin{exercise}[Condition before or after pooling?]\label{ex:feedback-mass}
@@ -38,7 +38,7 @@ $(0.36,0.04)$ to A and B. For $(D,M)$ these are
 $(0.48,0.12)$. Compute support for $M$ with equally weighted
 orders after conditioning on A or B. Reverse the operations
 and explain the change of winner.
-\hyperref[sol:feedback-mass]{Solution.}
+\solutionlink{feedback-mass}
 \end{exercise}
 
 \begin{exercise}[Twenty uses of two votes]\label{ex:feedback-copies}
@@ -46,7 +46,7 @@ Two votes for $M$ over $D$ are reused on twenty lists.
 Add half a pseudovote to each side. Find the target and
 log odds if smoothing precedes reuse and if each copy is
 counted as fresh evidence before smoothing.
-\hyperref[sol:feedback-copies]{Solution.}
+\solutionlink{feedback-copies}
 \end{exercise}
 
 \clearpage
@@ -59,7 +59,7 @@ The odds of $M$ against $D$ start at sixteen times their
 target value. Cycle through $\lambda=2/5$ and $2$. Find the
 odds relative to target after each step of the first cycle.
 Does the sequence converge?
-\hyperref[sol:feedback-alternating]{Solution.}
+\solutionlink{feedback-alternating}
 \end{exercise}
 
 \begin{exercise}[A confident cycle]\label{ex:feedback-cycle}
@@ -68,7 +68,7 @@ $D$ over $O$ and $O$ over $M$, each with probability $5/6$.
 Fit free Bradley--Terry scores with equal edge weights.
 Prove which fitted probabilities minimize cross-entropy
 and explain why no exact match exists.
-\hyperref[sol:feedback-cycle]{Solution.}
+\solutionlink{feedback-cycle}
 \end{exercise}
 
 \begin{exercise}[Keep the first reference]\label{ex:feedback-anchor}
@@ -76,7 +76,7 @@ Start at $p_0=q>0$. Set $u_t=r+\log(p_t/q)$ componentwise,
 but anchor every update at $q$, so $p_{t+1}\propto q e^{u_t/2}$.
 Derive $p_t$ in closed form. Can $D$ overtake $M$ if
 $q_M/q_D>6$ and $r_D-r_M=\log 6$?
-\hyperref[sol:feedback-anchor]{Solution.}
+\solutionlink{feedback-anchor}
 \end{exercise}
 
 \begin{exercise}[Judges who miss the same cases]\label{ex:feedback-dependence}
@@ -85,7 +85,7 @@ correct answer. Each errs with probability $1/5$. Their error
 indicators have correlation $1/2$. Derive the fraction of
 pairs retained by requiring unanimity and the error rate
 on retained pairs. Compare independent errors.
-\hyperref[sol:feedback-dependence]{Solution.}
+\solutionlink{feedback-dependence}
 \end{exercise}
 
 \begin{exercise}[The missing second call]\label{ex:feedback-cache}
@@ -93,8 +93,8 @@ A cache sorts the two word strings before looking up a
 judge's output. On a miss it queries in sorted order. On a
 hit it maps the saved winner back to the requested positions.
 Give a two-call test that exposes the error in an order
-audit. What belongs in the cache key?
-\hyperref[sol:feedback-cache]{Solution.}
+audit. What belongs in the cache~key?
+\solutionlink{feedback-cache}
 \end{exercise}
 
 \clearpage
@@ -106,7 +106,7 @@ $a(z)=\sigma(z+\log 2)$, where $\sigma$ is the logistic
 function. For binary cross-entropy at $z=\log 2$, give
 the gradient with the target frozen and the gradient
 through both branches. Why would a test at zero miss the bug?
-\hyperref[sol:feedback-gradient]{Solution.}
+\solutionlink{feedback-gradient}
 \end{exercise}
 
 \begin{exercise}[Resampling until replies differ]\label{ex:feedback-collisions}
@@ -115,7 +115,7 @@ with full support. If $i=j$, the code keeps $i$ and redraws
 $j$ until they differ. How does this change the odds of
 seeing $(i,j)$ versus $(j,i)$? Would redrawing both
 positions have the same effect?
-\hyperref[sol:feedback-collisions]{Solution.}
+\solutionlink{feedback-collisions}
 \end{exercise}
 
 \begin{exercise}[Did the critique help?]\label{ex:feedback-critique}
@@ -123,7 +123,7 @@ A second draft scores better than the first. Design a
 control to isolate the contribution of a draft-specific
 critique beyond the extra generation pass. Distinguish an
 effect on revisions from an effect on a trained student.
-\hyperref[sol:feedback-critique]{Solution.}
+\solutionlink{feedback-critique}
 \end{exercise}
 
 \begin{exercise}[Which author got the credit?]\label{ex:feedback-authorship}
@@ -131,7 +131,7 @@ A judge favors answers from its own model family. Design
 a test for the effect of a displayed author label while
 controlling position and wording. What form of self-preference
 could survive a null result?
-\hyperref[sol:feedback-authorship]{Solution.}
+\solutionlink{feedback-authorship}
 \end{exercise}
 
 \begin{exercise}[A moving examiner]\label{ex:feedback-drift}
@@ -140,5 +140,5 @@ and four. The new judge awards higher scores to new answers
 than the old judge gave old answers. Design a crossed
 evaluation that separates the two changes. Give a contrast
 for an interaction and an independent check.
-\hyperref[sol:feedback-drift]{Solution.}
+\solutionlink{feedback-drift}
 \end{exercise}

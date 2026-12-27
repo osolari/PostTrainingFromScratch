@@ -1,7 +1,7 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \x/\s in {52/Retained,91/Dropped,119/Steps}{\node[Muted] at (\x,32) {\s};}
+\foreach \x/\s in {40/Retained,91/Dropped,119/Steps}{\node[Muted] at (\x,32) {\s};}
 \foreach \y/\s/\n/\r/\k/\v in {21/cut/{8,192}/0/{4,096}/64,10/skip/{6,664}/{1,528}/{3,332}/52.0625,-1/mixed/{7,080}/{1,112}/{3,540}/55.3125}{
 \node[anchor=east] at (10,\y) {\tok{\s}};
 \fill[Negative!65] (12,\y-4) rectangle ++(64,8);

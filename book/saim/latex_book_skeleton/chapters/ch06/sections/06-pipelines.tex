@@ -66,9 +66,9 @@ if two unmeasured replies could add the extra word.
 We compare the reconstructed seed-zero distribution with the
 saved logits and check count score, divergence and objective gap
 for all seeds to $10^{-10}$. The stored columns have twelve decimal
-places. For each $p$ we evaluate \eqref{eq:dpo-loss} on the child
-votes using its implicit reward, even for PPO.
-\sourcepart{06_pipelines}{31}{34}{Compute the pair loss, three leaf probabilities, divergence to the reference, count reward and gap.}{dpo-eval}
+places. For every policy, including PPO, we use its implicit reward
+to compute the pair loss~\eqref{eq:dpo-loss} on the child votes.
+\sourcepart{06_pipelines}{31}{34}{Compute pair loss, three leaf probabilities, KL to $q$, count reward and gap.}{dpo-eval}
 
 Averaging the resulting losses answers how well a randomly chosen
 trained policy fits the records. Computing the loss of the average
@@ -221,8 +221,8 @@ but lower average log probability.
 
 \input{shared/figures/ch06/length}
 
-SimPO~\citep[Sec.~2.3, Eq.~6]{simpo} removes the reference and uses
-$\mathrm{sp}(-u)$ with $u=\beta(a_w-a_l)-\gamma$. Here
+SimPO~\citep[Sec.~2.3, Eq.~6]{simpo} drops the reference and uses
+$\mathrm{sp}(-u)$ with $u=\beta(a_w-a_l)-\gamma$. For these two replies,
 \[
  u=2\left(\frac{-42.7}{60}-\frac{-56.3}{80}\right)-0.5
       =-0.515833\ldots

@@ -13,7 +13,7 @@ Write the three local verdicts for $M_3$ and $D_4$.
 Why does the final step of the echo receive credit? For each
 trace, decide whether the words pass $V$ and whether the entire
 process is valid.
-\hyperref[sol:search-suffix]{Solution.}
+\solutionlink{search-suffix}
 \end{exercise}
 
 \begin{exercise}[When does zero mean impossible?]\label{ex:search-zero}
@@ -21,7 +21,7 @@ An annotator tries eight continuations of the prefix
 \tok{Air} and sees no pass. Can the annotator conclude that
 the opening was illegal? What stronger statement can one
 make about \tok{Air Air} if words can only be appended?
-\hyperref[sol:search-zero]{Solution.}
+\solutionlink{search-zero}
 \end{exercise}
 
 \begin{exercise}[Two well-calibrated scores]\label{ex:search-joint}
@@ -29,7 +29,7 @@ Within one score group, each of two steps is valid
 with probability $0.8$. Give the sharp range of probabilities
 that both are valid. Which second probability would justify
 a product by the chain rule?
-\hyperref[sol:search-joint]{Solution.}
+\solutionlink{search-joint}
 \end{exercise}
 
 \begin{exercise}[Two labels from four attempts]\label{ex:search-labels}
@@ -37,7 +37,7 @@ A frozen policy passes with probability $1/4$ from a
 particular prefix. Draw four independent continuations.
 Find the mean and variance of the fraction that pass.
 How often does the binary label for any pass equal one?
-\hyperref[sol:search-labels]{Solution.}
+\solutionlink{search-labels}
 \end{exercise}
 
 \begin{exercise}[Which score should change?]\label{ex:search-cross}
@@ -45,7 +45,7 @@ Compare $M_3$ with scores $(1/4,4/7,6/7)$ and $D_4$ with
 $(7/8,1/5,6/7)$. Rank the traces by minimum and product.
 How high must the first score of $M_3$ rise for its product
 to tie the echo's?
-\hyperref[sol:search-cross]{Solution.}
+\solutionlink{search-cross}
 \end{exercise}
 
 \clearpage
@@ -57,7 +57,7 @@ Select three distinct indices uniformly. What is the chance
 of covering $M$? Compare with three independent draws from
 the empirical distribution. Which probability estimates coverage for three fresh
 draws without bias if the eight came from an iid sample?
-\hyperref[sol:search-subset]{Solution.}
+\solutionlink{search-subset}
 \end{exercise}
 
 \begin{exercise}[The exact cost of a ranking error]\label{ex:search-loss}
@@ -66,7 +66,7 @@ respectively. The product ranks these three in that order,
 ahead of all others. Derive the probability that $N$ draws
 contain a pass but the product returns a failure.
 Check your result at $N=2$.
-\hyperref[sol:search-loss]{Solution.}
+\solutionlink{search-loss}
 \end{exercise}
 
 \begin{exercise}[A shared first word]\label{ex:search-branch}
@@ -75,7 +75,7 @@ given it. Let $h$ be the probability of \tok{Air} and $u$
 the conditional probability of $M$ after it. Compare coverage
 with $k$ independent complete draws. Prove the ordering
 and state when it is strict.
-\hyperref[sol:search-branch]{Solution.}
+\solutionlink{search-branch}
 \end{exercise}
 
 \begin{exercise}[Prune on the first note]\label{ex:search-prune}
@@ -83,8 +83,8 @@ For each of $N$ iid attempts, discard a prefix with note
 3 and leave its budget unused. The note is independent of
 the words. With $m=\Pr(M)$, derive the lost probability
 of covering a pass. Does pruning change the probability of
-covering an entirely valid process?
-\hyperref[sol:search-prune]{Solution.}
+covering an entirely valid~process?
+\solutionlink{search-prune}
 \end{exercise}
 
 \begin{exercise}[Which object gets a vote?]\label{ex:search-vote}
@@ -94,7 +94,7 @@ word strings after retaining just the first instance of each.
 It uses the same tie rule. Give the
 outputs of both programs and specify a test for a correct
 plurality vote on answers.
-\hyperref[sol:search-vote]{Solution.}
+\solutionlink{search-vote}
 \end{exercise}
 
 \clearpage
@@ -105,8 +105,8 @@ A long-trace test scores $A$ with 1,076 factors of
 $1/2$ and $B$ with 1,075 such factors. In binary64 with
 round-to-nearest, ties to even, both products print as zero.
 How can a first-maximum selector fail on $(A,B)$?
-Give a numerical repair and a test for a genuine zero.
-\hyperref[sol:search-precision]{Solution.}
+Give a numerical repair and a test for a genuine~zero.
+\solutionlink{search-precision}
 \end{exercise}
 
 \begin{exercise}[A charge for a discarded reply]\label{ex:search-debit}
@@ -115,7 +115,7 @@ cost before each draw, then charge actual cost including
 all three scores. The stream starts $(D_4,M_3,M_4,O_4)$.
 A log shows three complete evaluations and two units left.
 Reconstruct the balance and identify a possible bug.
-\hyperref[sol:search-debit]{Solution.}
+\solutionlink{search-debit}
 \end{exercise}
 
 \begin{exercise}[A stopping rule under audit]\label{ex:search-stop}
@@ -124,7 +124,7 @@ pass against completing all $N$ attempts and returning the
 first strict pass. Require both methods to return the first
 candidate if none passes. What should agree on every list,
 and what should differ on some lists?
-\hyperref[sol:search-stop]{Solution.}
+\solutionlink{search-stop}
 \end{exercise}
 
 \begin{exercise}[A four-point gain]\label{ex:search-pair}
@@ -133,7 +133,7 @@ prompt. Only the first succeeds on 12 pools and only the
 second on eight. Design a paired estimate of the change
 in accuracy and its standard error. Which uncertainty
 remains outside the comparison?
-\hyperref[sol:search-pair]{Solution.}
+\solutionlink{search-pair}
 \end{exercise}
 
 \begin{exercise}[Change the reliability of the note]\label{ex:search-shift}
@@ -142,5 +142,5 @@ word generation after improving the notes. Design a controlled
 test using product selection and a fixed list length.
 Which records should stay paired? Show how a more accurate
 note could lower the selected answer accuracy on one pool.
-\hyperref[sol:search-shift]{Solution.}
+\solutionlink{search-shift}
 \end{exercise}

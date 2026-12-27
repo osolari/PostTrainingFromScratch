@@ -53,7 +53,7 @@ Use Chapter~5's seeds 0 through 15. A block uses the same stream
 of 32 uniform variates for each method. RLOO consumes it eight at
 a time. It updates immediately, then uses the new probabilities
 for the next eight draws. We run a one-use GRPO control
-(\tok{fresh}) on that same schedule.
+(\tok{fresh}) on that same~schedule.
 
 \sourcepart{06_groups}{71}{85}{Refresh after each group. A fresh token ratio is one.}{groups-online}
 
@@ -68,7 +68,7 @@ Shuffling the raw rewards first would change the comparison set.
 Recomputing the denominator $b_{it}$ at each minibatch would
 reset all ratios to one. We keep $b$ unchanged across all sixteen
 updates in the block. The last switch above lets us test how
-much the length reduction matters.
+much the length reduction~matters.
 
 \clearpage
 \subsection*{Compare the same stopping point}

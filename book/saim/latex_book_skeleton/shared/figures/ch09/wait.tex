@@ -3,10 +3,10 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
 \foreach \x/\y in {15/0,16/15,17/30}{
  \draw[Rule] (0,\y)--(51,\y);
- \node[left] at (0,\y) {$\x$};}
+ \node[left=2mm] at (0,\y) {$\x$};}
 \foreach \x/\y in {92.2/0,92.6/15,93.0/30}{
  \draw[Rule] (76,\y)--(127,\y);
- \node[left] at (76,\y) {$\x$};}
+ \node[left=2mm] at (76,\y) {$\x$};}
 \draw[Primary,thick] (0,0)--(12.75,15)--(25.5,15)--(51,30);
 \draw[Secondary,thick] (76,15)--(88.75,22.5)--(101.5,30)--(127,0);
 \foreach \k/\a/\m in {0/0/15,1/15/22.5,2/15/30,4/30/0}{

@@ -10,28 +10,28 @@ experiment starts from the original counts unless stated otherwise.
 Move the ice sentence to the front of the corpus and rebuild the vocabulary
 in order of first occurrence. What will the greedy decoder print? Which of
 the six likelihoods for $P,T,I$ under tags $c,s$ will change?
-\hyperref[sol:tie]{Solution.}
+\solutionlink{tie}
 \end{exercise}
 
 \begin{exercise}[A one-token response]\label{ex:empty}
 The model may stop before emitting a visible word. Compute the probability
 of that event and the probability of emitting exactly \tok{Air} followed by
 a stop. Which response is more likely at initialization?
-\hyperref[sol:empty]{Solution.}
+\solutionlink{empty}
 \end{exercise}
 
 \begin{exercise}[A missing target]\label{ex:prefix}
 An implementation pairs \texttt{[START] + words} with \texttt{words} using
 Python's \texttt{zip}. What transition disappears? Compute the resulting
 error in the plain sentence's log probability and propose a test.
-\hyperref[sol:prefix]{Solution.}
+\solutionlink{prefix}
 \end{exercise}
 
 \begin{exercise}[Removing redundant parameters]\label{ex:offset}
 Find a representation of any fitted model with $B_{s,:}=0$ and the
 end column of both blocks zero. Prove uniqueness from the conditional
-probabilities. How many free entries remain?
-\hyperref[sol:offset]{Solution.}
+probabilities. How many free entries~remain?
+\solutionlink{offset}
 \end{exercise}
 
 \begin{exercise}[A preference with no finite estimate]\label{ex:judge}
@@ -39,7 +39,7 @@ With independent unit-scale Bradley--Terry judgments, let $P$ win
 $k$ of $n>0$ comparisons with $T$. Derive the maximum likelihood
 estimate of the reward difference. What happens after one win in one
 trial? Would an additional demonstration of $P$ settle the issue?
-\hyperref[sol:judge]{Solution.}
+\solutionlink{judge}
 \end{exercise}
 \clearpage
 \section*{Gradients and probabilities}
@@ -48,7 +48,7 @@ trial? Would an additional demonstration of $P$ settle the issue?
 For the child's demonstration, compute the gradient for the stop column
 in the \tok{around} row, then in the child row. Account for the earlier
 positions where stopping would be premature.
-\hyperref[sol:stop]{Solution.}
+\solutionlink{stop}
 \end{exercise}
 
 \begin{exercise}[When identical policies learn differently]\label{ex:odds}
@@ -56,28 +56,28 @@ Replace $B$ by $\lambda H$, with $H=0$ initially. Apply ordinary
 gradient descent in $(W,H)$ on the child example. Find the first-word
 log odds changes for \tok{Air} against \tok{Rayleigh} for both tags.
 How does $\lambda$ affect the initial policy?
-\hyperref[sol:odds]{Solution.}
+\solutionlink{odds}
 \end{exercise}
 
 \begin{exercise}[A narrowed choice]\label{ex:mass}
 A system returns only $P$ or $T$ in proportion to their full likelihoods.
 After one child demonstration, calculate the student's probability of
 receiving $P$ with this restriction and under unrestricted sampling.
-\hyperref[sol:mass]{Solution.}
+\solutionlink{mass}
 \end{exercise}
 
 \begin{exercise}[A silent accumulation bug]\label{ex:overwrite}
 Replace \texttt{g[audience][w] += error} by assignment. Which value for
 the child row and \tok{Air} survives? Describe a test that detects the
 bug even though the entries of the resulting row sum to zero.
-\hyperref[sol:overwrite]{Solution.}
+\solutionlink{overwrite}
 \end{exercise}
 
 \begin{exercise}[A convex loss with no finite minimizer]\label{ex:mean}
 Can a finite $\Theta$ minimize the unregularized two-demonstration
 loss? Use the row rank of $X$ to construct a sequence of parameters
 approaching its infimum. Reconcile this with convexity.
-\hyperref[sol:mean]{Solution.}
+\solutionlink{mean}
 \end{exercise}
 \clearpage
 \section*{Controls and interpretation}
@@ -86,33 +86,33 @@ approaching its infimum. Reconcile this with convexity.
 Models A and B have margins $(3,1)$ and $(0.6,-0.4)$, respectively.
 Which has greater sensitivity by $\Delta_m$? Which meets both editorial
 judgments? Explain why these answers can differ.
-\hyperref[sol:gap]{Solution.}
+\solutionlink{gap}
 \end{exercise}
 
 \begin{exercise}[Freezing shared parameters]\label{ex:freeze}
 Modify the child-only experiment so that only the child's audience row
 can change. Predict the student margin before running the program.
 Check both margins at $\eta=1$.
-\hyperref[sol:freeze]{Solution.}
+\solutionlink{freeze}
 \end{exercise}
 
 \begin{exercise}[How much weight can the child receive?]\label{ex:weight}
 Let $U(w)=w g_{cP}+(1-w)g_{sT}$ for $0\le w\le1$. Find the interval
 where both margin derivatives have the desired strict signs at zero.
 What does this imply about small positive steps?
-\hyperref[sol:weight]{Solution.}
+\solutionlink{weight}
 \end{exercise}
 
 \begin{exercise}[Changing the labels]\label{ex:swap}
 Swap which audience receives each demonstration. Hold the texts,
 initialization and learning rate fixed. Predict the four scores of the
 two sky sentences. How does this check help diagnose an implementation?
-\hyperref[sol:swap]{Solution.}
+\solutionlink{swap}
 \end{exercise}
 
 \begin{exercise}[The independent unit of evidence]\label{ex:transfer}
 Design an evaluation on $n$ new topics, each with several paraphrases.
 Give a paired estimator and a standard error for the difference in
 joint ranking success between two policies. Why is ice insufficient?
-\hyperref[sol:transfer]{Solution.}
+\solutionlink{transfer}
 \end{exercise}

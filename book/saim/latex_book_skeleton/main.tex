@@ -23,9 +23,9 @@
 
 % Keep short excerpts tied to the line numbers in the companion.
 \newcommand{\codechapter}{ch01}
-\newcommand{\sourcepart}[5]{%
-  \lstinputlisting[style=python,firstline=#2,lastline=#3,firstnumber=#2,
-  caption={#4},label={lst:#5}]{shared/code/\codechapter/step_#1.py}}
+\newcommand{\sourcepart}[6][]{%
+  \lstinputlisting[style=python,numbersep=11pt,#1,firstline=#3,lastline=#4,firstnumber=#3,
+  caption={#5},label={lst:#6}]{shared/code/\codechapter/step_#2.py}}
 \newcommand{\transcript}[2][]{\lstinputlisting[style=console,keepspaces=true,#1]{shared/code/\codechapter/step_#2.txt}}
 \newcommand{\tok}[1]{\texttt{#1}}
 % Reuse the exercise title in the linked, unboxed answer heading.
@@ -33,8 +33,11 @@
 \NewCommandCopy\saimexercise\exercise
 \RenewDocumentCommand\exercise{O{}}{\saimexercise[#1]\def\@currentlabelname{#1}}
 \makeatother
+\newcommand{\solutionlink}[1]{%
+  \par\nobreak\vspace{-2pt}\noindent\hfill
+  \hyperref[sol:#1]{\small\color{Secondary}Solution on p.\,\pageref*{sol:#1}}}
 \newcommand{\workedanswer}[1]{%
-  \par\addvspace{11pt}\phantomsection\label{sol:#1}%
+  \par\addvspace{18pt}\phantomsection\label{sol:#1}%
   \noindent\hyperref[ex:#1]{\textbf{\ref*{ex:#1}\quad\nameref*{ex:#1}}%
     \hfill{\small\color{Secondary}Exercise on p.\,\pageref*{ex:#1}}}%
   \par\nobreak\vspace{-2pt}\noindent\ignorespaces}
@@ -48,7 +51,7 @@
 \frontmatter
 \hypersetup{pageanchor=true}
 \begingroup
-\setstretch{0.98}\small
+\small
 \setlength{\parskip}{0pt}
 \tableofcontents
 \endgroup
@@ -78,8 +81,8 @@
 \input{chapters/ch05/chapter.tex}
 \input{chapters/ch06/chapter.tex}
 \input{chapters/ch07/chapter.tex}
-\addtocontents{toc}{\protect\clearpage}
 \input{chapters/ch08/chapter.tex}
+\addtocontents{toc}{\protect\clearpage}
 \input{chapters/ch09/chapter.tex}
 \input{chapters/ch10/chapter.tex}
 \input{chapters/ch11/chapter.tex}

@@ -2,8 +2,8 @@
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
 \foreach \y/\v in {0/0,22/0.5,44/1}{
-\node[left] at (0,\y) {$\v$};\draw[RuleDark!30] (0,\y)--(110,\y);}
-\foreach \x in {0,.25,.5,.75,1}{\node[below] at (110*\x,0) {$\x$};}
+\node[left=1.5mm] at (0,\y) {$\v$};\draw[RuleDark!30] (0,\y)--(110,\y);}
+\foreach \x in {0,.25,.5,.75,1}{\node[below=1.5mm] at (110*\x,0) {$\x$};}
 \draw[Secondary,dashed,thick] (0,0)--(110,42.66);
 \draw[Primary,very thick] plot[domain=0:1,samples=75] ({110*\x},{44*(pow(1-.030528*\x,4)-pow(1-\x,4))});
 \draw[Muted,dotted,thick] (76.35,0)--(76.35,40);
@@ -19,6 +19,6 @@
 \node[Secondary] at (91,17) {One draw};
 \node at (55,-10) {Opening probability $h$};
 \end{tikzpicture}
-\caption[The same opening helps and hurts]{\MeasuredTag\quad The curves hold $e$ fixed. The short bars show the ranges of $h$ across the sixteen final checkpoints per method. Past the dot a higher $h$ helps one draw and hurts selection by count.}
+\caption[The same opening helps and hurts]{\MeasuredTag\quad The curves hold $e$ fixed. The short bars show the ranges of $h$ across the sixteen final checkpoints per method. Past the dot a higher $h$ helps one draw and hurts selection by~count.}
 \label{fig:eval-hump}
 \end{figure}

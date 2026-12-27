@@ -36,7 +36,7 @@ once. Three ways to combine the terms are
 Chapter~\ref{ch:audience} uses $L_{\rm sum}$, the mean of the
 summed losses per record. Its gradient is $N/B$ times that of $L_{\rm tok}$.
 For this batch we can absorb that factor into the learning rate of
-plain gradient descent.
+plain gradient~descent.
 
 $L_{\rm tok}$ draws a target uniformly from the $N$ targets.
 $L_{\rm rec}$ first draws a record uniformly and then a target from
@@ -138,5 +138,5 @@ same answer at both settings, inspect the two denominators.
 \begin{notebox}[Try the short reply]
 Open \texttt{book/saim/ch02/masks.html} in the companion. Find the
 label following \tok{light}, then change the averaging rule. Which
-quantity changes even though the label stays fixed?
+quantity changes even though the label stays~fixed?
 \end{notebox}

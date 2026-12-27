@@ -11,9 +11,10 @@
  \node[fill=SecondaryPale,minimum width=29mm,minimum height=8mm] at (112,\y) {$\b$};
 }
 \draw[arrPrimary] (79,8.5)--(112,4.5);
-\node[text=Muted] at (79,-11) {Weights for action 2};
-\node at (79,-19) {$1$};
-\node at (112,-19) {$\lambda$};
+\draw[RuleDark] (64.5,-7) -- (126.5,-7);
+\node[anchor=east,text=Muted] at (60.5,-13) {Weights for action 2};
+\node at (79,-13) {$1$};
+\node at (112,-13) {$\lambda$};
 \end{tikzpicture}
 \caption[A residual arrives one step late]{First three TD residuals
 on $D$ with $\gamma=1$. Confusing two prefixes shifts the surprise

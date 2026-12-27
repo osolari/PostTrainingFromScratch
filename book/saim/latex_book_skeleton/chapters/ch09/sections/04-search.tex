@@ -115,7 +115,7 @@ rises to $1-(1-p_M)^2$.
 
 \input{shared/figures/ch09/vote}
 
-\sourcepart{06_pools}{45}{58}{Sum over the four counts. The note never enters the vote.}{search-vote}
+\sourcepart[breakatwhitespace=true,breakindent=11em]{06_pools}{45}{58}{Sum over the four counts. The note never enters the vote.}{search-vote}
 
 A strict mode $p_M>\max_{y\ne M}p_y$ implies that the vote
 selects $M$ with probability tending to one, by the strong law
@@ -141,19 +141,26 @@ The strict inequality leaves tied candidates available.
 Our code breaks terminal ties by completion order.
 
 \sourcepart{04_search}{80}{89}{Stop only when the best unfinished bound loses to a completed play.}{search-tree}
-\transcript[firstline=10,lastline=13]{04_search}
+% Aligned output from shared/code/ch09/step_04_search.txt, lines 10--13.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Tree & Pick & Leaves & Generated & Calls\\
+\midrule
+\tok{all} & \tok{M4} & 8 & 51 & 22\\
+\tok{bound} & \tok{M4} & 3 & 25 & 13\\
+\tok{floor} & \tok{-} & 0 & 13 & 10\\
+\bottomrule
+\end{tabular*}
+\end{center}
 
-At the root charge three generated words, then six possible
-notes. The three note-four paths yield four second words.
-Only three two-word prefixes have product $1/2$. Completing those
-costs twelve further targets including stops. We spent
-$3+6+4+12=25$ generation units and $6+4+3=13$ score
-calls. The best completed product is $3/7$ on $M_4$.
-The largest remaining bound is $1/4$.
+Charge three opening words and six possible notes. The three
+note-four paths yield four second words. Only three prefixes
+reach $1/2$. Completing them costs twelve targets including stops.
+We spend $3+6+4+12=25$ generation units and $6+4+3=13$ score calls.
+The best product is $3/7$ on $M_4$. The largest remaining bound is $1/4$.
 
-A fixed floor of $0.6$ discards every branch before completion.
-This is the cost of pruning without a winning witness. Even
-exact branch and bound guarantees only an optimum of its
-chosen score. Here it also knows the complete finite support.
-Its deterministic winner is a different experiment from
-sampling four attempts.
+A floor of $0.6$ discards every branch before any reply finishes.
+Even exact branch and bound guarantees only an optimum of its
+chosen score. Here it knows the entire finite support. Finding
+this deterministic winner differs from sampling four attempts.

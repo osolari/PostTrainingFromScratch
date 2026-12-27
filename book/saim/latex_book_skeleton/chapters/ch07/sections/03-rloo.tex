@@ -62,14 +62,17 @@ The theorem applies before stochastic gradient clipping. A cap
 maps a random vector through a nonlinear function. A fresh sample
 at the current policy also matters. After the first step on a
 stored group, even a recomputed baseline cannot by itself change
-the sampling law of that group.
+the sampling law of that~group.
 
 \clearpage
 \subsection*{How much variance does estimating the mean cost?}
 
 The eight terms in $\widehat g_L$ share observations. For example,
 with two draws we obtain
-$\widehat g_L=(F_1-F_2)(s_1-s_2)/2$. In general,
+\[
+ \widehat g_L=(F_1-F_2)(s_1-s_2)/2.
+\]
+In general,
 \[
  \widehat g_L=\frac{1}{G(G-1)}
    \sum_{i<j}(F_i-F_j)(s_i-s_j).
@@ -101,7 +104,10 @@ $\E V=0$, we get the exact matrix identity
  \frac{\Var(F) C+gg^\top}{G(G-1)}.}
 \end{equation}
 The second term is positive semidefinite. At $q$ and $G=8$
-its trace is $0.0606361-0.0510005=0.0096356$.
+its trace is
+\[
+ 0.0606361-0.0510005=0.0096356.
+\]
 RLOO saves variance relative to zero here. Exercise~\ref{ex:group-variance}
 gives a counterexample to any universal ordering. Ordinary
 centering has smaller covariance by the factor $(7/8)^2$ but
@@ -128,11 +134,9 @@ probability would simulate a different experiment.
 \input{shared/figures/ch07/missing}
 
 The mean stays fixed as the trace falls. Why does the wrong-sign
-probability first \emph{increase}? At $G=2$ many groups offer no
-contrast. Two identical replies, or a pair containing only $O$
-and $I$, cannot move the repeat logit. Larger groups initially
-make a comparison involving $M$ much more likely. They still
-rarely include $D$.
+probability first \emph{increase}? At $G=2$ neither identical replies
+nor an $O,I$ pair can move the repeat logit. Larger groups initially
+offer more comparisons involving $M$ but still rarely include $D$.
 
 \clearpage
 \subsection*{A small set of groups carries the mean}
