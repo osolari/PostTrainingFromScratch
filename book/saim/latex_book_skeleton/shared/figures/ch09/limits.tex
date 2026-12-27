@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \i in {1,...,7}{
+ \node[Muted] at (16*\i,12) {$\i$};
+}
+\foreach \y/\l/\k/\c in {0/M/5/Primary,-12/D/6/Negative}{
+ \node at (0,\y) {$\l$};
+ \foreach \i in {1,...,\k}{
+  \fill[\c!14] (16*\i-7,\y-4.5) rectangle ++(14,9);
+  \node[\c] at (16*\i,\y) {$w_{\i}$};}
+ \node[fill=\c,text=white,minimum width=14mm,minimum height=9mm] at ({16*(1+\k)},\y) {stop};
+}
+\foreach \x/\v in {88/5,104/6,120/7}{
+ \draw[Muted,dashed] (\x,6)--(\x,-19);
+ \node[below,Muted] at (\x,-19) {$\v$};}
+\node[anchor=east,Muted] at (77,-23) {Cut after prediction};
+\end{tikzpicture}
+\caption[Five, six or seven predictions?]{At five the stop is missing. At six the original can pass. Finishing the echo at seven buys a stop and no additional success.}
+\label{fig:search-limits}
+\end{figure}

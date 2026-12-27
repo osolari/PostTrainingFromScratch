@@ -47,12 +47,12 @@ chapter,step,reader_task,status,program
 08,04,Predict and measure groups without a relative signal,draft,ch08/01_main-chapter-code/step_04_signal.py
 08,05,Connect a verifier to the trainer and vary rollout settings,draft,ch08/01_main-chapter-code/step_05_protocol.py
 08,06,Compare reward sources and trace DAPO interventions,draft,ch08/01_main-chapter-code/step_06_swap.py
-09,01,Separate correct outcomes from valid intermediate steps,planned,
-09,02,Estimate step labels with a frozen continuation policy,planned,
-09,03,Fit a process scorer and compare aggregation rules,planned,
-09,04,"Count calls in voting, reranking and bounded search",planned,
-09,05,Measure response length and the cost of budget forcing,planned,
-09,06,"Compare candidate coverage, selection and single-draw accuracy",planned,
+09,01,Separate correct outcomes from valid intermediate steps,draft,ch09/01_main-chapter-code/step_01_traces.py
+09,02,Estimate step labels with a frozen continuation policy,draft,ch09/01_main-chapter-code/step_02_futures.py
+09,03,Fit a process scorer and compare aggregation rules,draft,ch09/01_main-chapter-code/step_03_marks.py
+09,04,"Count calls in voting, reranking and bounded search",draft,ch09/01_main-chapter-code/step_04_search.py
+09,05,Measure response length and the cost of budget forcing,draft,ch09/01_main-chapter-code/step_05_limits.py
+09,06,"Compare candidate coverage, selection and single-draw accuracy",draft,ch09/01_main-chapter-code/step_06_pools.py
 10,01,"Trace the provenance of critiques, demonstrations and scores",planned,
 10,02,Run critique and revision and map the two Constitutional AI stages,planned,
 10,03,Normalize the coworker judgments and reverse candidate positions,planned,

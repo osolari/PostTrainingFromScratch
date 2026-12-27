@@ -1,0 +1,104 @@
+\clearpage
+\section{Where was the first mistake?}
+\label{sec:search-traces}
+
+Five distinct cards read \tok{Air}, \tok{spreads}, \tok{blue},
+\tok{light} and \tok{around}. Play each exactly once in any
+order and stop. Keep the child menu $\mathcal C$ of Chapter~4.
+The demonstration $M$ passes. The technical explanation $O$,
+the ice sentence $I$ and the echo $D$ fail. In this order the
+conditional SFT probabilities are
+\[
+ q=(0.534866,\ 0.294523,\ 0.153302,\ 0.017309).
+\]
+
+Add a separate inventory note $R$ just after the first word.
+A coin in the program reports four remaining cards with
+probability $3/4$ and three otherwise. Its draw is independent
+of the words. We write $M_3$ and $M_4$ for the two ways of
+recording $M$. The note is a constructed observation that the
+288-parameter model never sees.
+
+\input{shared/figures/ch09/fork}
+
+With $Y\sim p$ on $\mathcal C$, the trace law is
+$P(Y=y,R=r)=p_y\,\nu_r$, where $\nu_4=3/4$ and
+$\nu_3=1/4$. Summing out $R$ recovers every Chapter~8
+probability. The note appears on the worksheet alone.
+The answer checker still receives just the words and stop
+flag. No new vocabulary entry or policy update is needed.
+
+\begin{keyidea}
+An outcome label belongs to the submitted answer. A process
+label belongs to a specified move in a recorded solution.
+We can inspect a written move. Whether the model used that
+move internally to produce its answer is a different question.
+\end{keyidea}
+
+\clearpage
+\subsection*{Three decisions about one play}
+
+We use three boundaries. First, check the first word and
+the claim that four cards remain. Second, ask whether the
+next word is on the card list and differs from the first.
+Last, check the remaining words and the stop. An attempt
+to spend a missing card fails locally and consumes nothing.
+
+\sourcepart{01_traces}{22}{35}{Score moves locally and send only the submission to Chapter 8.}{search-steps}
+
+Counter subtraction removes only available copies and discards
+nonpositive counts. In $D_4$ the first \tok{Air} consumes one
+card. The second fails. The child still has four real cards,
+and the tail uses exactly those four. A local label can
+return to one after an error.
+
+\input{shared/figures/ch09/marks}
+
+Let $C_j\in\{0,1\}$ mark local validity and
+$A_j=\prod_{i=1}^j C_i$ mark an error-free prefix. Only the
+second sequence is necessarily nonincreasing. The first error
+is $\tau=\min\{j:C_j=0\}$, with $\tau=\infty$ for a clean play.
+An annotator who stops at $\tau$ leaves subsequent local
+labels \emph{missing}. Filling them with zeros silently changes
+the target from $C_j$ to $A_j$.
+
+On this task $A_3=1$ implies $V=1$. The first two moves
+consume distinct legal cards and the final move accounts
+for the rest. The reverse implication fails on $M_3$.
+
+\clearpage
+\subsection*{The information lost in a correct answer}
+
+\transcript{01_traces}
+
+The missing-stop check on the penultimate line keeps the
+entire printed sentence. That distinguishes an unfinished
+play from one with an incorrect inventory. In both cases
+some process label is zero, yet the two outcome marks differ.
+
+With the independent note, full validity on this support is
+the single event $M_4$. For any fixed menu policy,
+\[
+ P(V=1)=p_M,\qquad P(A_3=1)=\tfrac34 p_M,\qquad
+ P(V=1,A_3=0)=\tfrac14 p_M .
+\]
+For the SFT policy the last probability is $0.13372$.
+
+\input{shared/figures/ch09/mass}
+
+Suppose the only training records available are $(Y,V)$.
+Replace $3/4$ by an unknown note reliability $\eta$. For
+every $\eta\in[0,1]$ the likelihood of the observed records is
+\[
+ \prod_i p_{y_i}\,\mathbf 1\{v_i=V(y_i)\}
+                  \underbrace{\sum_r \nu_r(\eta)}_{1}.
+\]
+The score in $\eta$ is identically zero on the interior for
+consistent observations. Even infinitely many such labels
+cannot identify $P(A_3=1)=\eta p_M$ when $p_M>0$.
+
+We could record the actual notes and apply the rule ourselves.
+For a mathematical proof, deciding whether an intermediate
+inference follows may require an expert. A tempting shortcut
+is to finish the proof several times and grade each ending.
+What does that estimate?

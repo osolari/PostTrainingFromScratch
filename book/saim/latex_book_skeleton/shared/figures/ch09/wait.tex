@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\y in {15/0,16/15,17/30}{
+ \draw[Rule] (0,\y)--(51,\y);
+ \node[left] at (0,\y) {$\x$};}
+\foreach \x/\y in {92.2/0,92.6/15,93.0/30}{
+ \draw[Rule] (76,\y)--(127,\y);
+ \node[left] at (76,\y) {$\x$};}
+\draw[Primary,thick] (0,0)--(12.75,15)--(25.5,15)--(51,30);
+\draw[Secondary,thick] (76,15)--(88.75,22.5)--(101.5,30)--(127,0);
+\foreach \k/\a/\m in {0/0/15,1/15/22.5,2/15/30,4/30/0}{
+ \fill[Primary] (12.75*\k,\a) circle (1.2mm);
+ \fill[Secondary] (76+12.75*\k,\m) circle (1.2mm);
+ \foreach \base in {0,76}{\node[below] at (\base+12.75*\k,-2) {$\k$};}}
+\node[Primary] at (25.5,38) {AIME (out of 30)};
+\node[Secondary] at (101.5,38) {MATH500 (\%)};
+\node[Muted] at (61,-13) {Number of extensions};
+\end{tikzpicture}
+\caption[One checkpoint, four thinking budgets]{\ExternalTag\quad Greedy s1-32B results from \citet[Table~5]{s1}, rows for the original s1. Left, problems solved on AIME 2024. Right, accuracy on MATH500. Horizontal positions count forced extensions.}
+\label{fig:search-wait}
+\end{figure}

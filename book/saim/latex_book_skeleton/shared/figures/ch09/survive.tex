@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y in {0,.5,1}{\draw[Rule] (0,36*\y)--(121,36*\y);\node[left] at (0,36*\y) {$\y$};}
+\foreach \i in {1,...,8}{
+ \fill[Primary] ({15*\i-12},0) rectangle ({15*\i-2},{36*pow(.465133766,\i-1)});
+ \node[below] at (15*\i-7,0) {$\i$};}
+\node[Muted] at (61,-11) {Attempt $i$};
+\node[Primary] at (79,27) {$P(J\ge i)=(1-q_M)^{i-1}$};
+\end{tikzpicture}
+\caption[Which strict-check attempts do we reach?]{The $i$th bar is the probability that the SFT policy has failed every earlier attempt. Summing the bar heights gives the expected number of attempts used.}
+\label{fig:search-survive}
+\end{figure}

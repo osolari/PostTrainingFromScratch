@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\w/\z in {0/MMOO/OOMM,45/MOMO/OMOM,90/MOOM/OMMO}{
+ \foreach \y/\v/\c in {0/\w/Primary,-12/\z/Secondary}{
+ \fill[\c!10] (\x,\y-5) rectangle ++(37,10);
+ \node[\c] at (\x+18.5,\y) {\texttt{\v}};}}
+\node[Primary] at (64,10) {Top row selects $M$};
+\node[Secondary] at (64,-22) {Bottom row selects $O$};
+\end{tikzpicture}
+\caption[Who comes first in a tied plurality?]{Conditional on two $M$ and two $O$, every order is equally likely. Each answer wins three times.}
+\label{fig:search-vote}
+\end{figure}

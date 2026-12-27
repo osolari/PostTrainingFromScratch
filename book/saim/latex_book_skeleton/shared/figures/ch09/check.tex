@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \v in {75,76,77,78}{
+ \draw[Rule] (0,{12*(\v-75)})--(123,{12*(\v-75)});
+ \node[left] at (0,{12*(\v-75)}) {$\v$};
+}
+\foreach \x/\y/\v in {10/76.36719/75.34180,78/76.11283/77.3907}{
+ \draw[thick,Muted] (\x,{12*(\y-75)})--(\x+33,{12*(\v-75)});
+ \fill[Secondary] (\x,{12*(\y-75)}) circle(1.5mm);
+ \fill[Primary] (\x+33,{12*(\v-75)}) circle(1.5mm);
+ \node[Secondary,below] at (\x,-2) {One};
+ \node[Primary,below] at (\x+33,-2) {Best of 4};}
+\node at (26,43) {Sampled};
+\node at (95,43) {Exact};
+\end{tikzpicture}
+\caption[A finite sample can reverse the comparison]{\MeasuredTag\quad Count-trained policies. The left panel uses fresh samples and four-draw lists. The right panel sums the exact laws of the same 16 frozen policies. The shared vertical scale shows percent correct.}
+\label{fig:search-check}
+\end{figure}

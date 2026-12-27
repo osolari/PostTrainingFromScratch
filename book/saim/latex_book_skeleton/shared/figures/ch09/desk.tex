@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\s in {9/First,40/Note,90/Rest of answer,129/$V$}{\node[Muted] at (\x,10) {\s};}
+\foreach \y/\n/\c in {0/4/Primary,-13/3/Negative}{
+ \node[draw=Primary,minimum width=18mm,minimum height=9mm] at (9,\y) {Air};
+ \node[draw=\c,fill=\c!7,text=\c,minimum width=26mm,minimum height=9mm] at (40,\y) {\n\ left};
+ \node[draw=Primary,minimum height=9mm,minimum width=65mm] at (90,\y) {spreads blue light around};
+ \node[Primary] at (129,\y) {$1$};
+}
+\end{tikzpicture}
+\caption[One answer, two records of the work]{\IllustrativeTag\quad Cover the middle column. The two submissions now look identical to the verifier.}
+\label{fig:search-desk}
+\end{figure}

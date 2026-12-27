@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\s/\f/\l in {0/Note/{Says four}/1,41/Move 2/{Words differ}/2,82/Tail/{Ends in around}/3}{
+ \node[Muted] at (\x,14) {\s};
+ \node[draw=Primary,minimum width=35mm,minimum height=10mm,fill=PrimaryWash] (F\l) at (\x,4) {\f};
+ \draw[Primary,->] (\x,-1)--(\x,-9) node[below] {Fit $C_{\l}$};
+}
+\draw[Secondary,->,thick] (F3.east)--(110,4)--(110,-9) node[below] {Fit $V$};
+\end{tikzpicture}
+\caption[Learning from four labels on the same play]{\IllustrativeTag\quad Each local prediction uses one prefix feature. The outcome prediction uses the same last feature with a different training label.}
+\label{fig:search-heads}
+\end{figure}

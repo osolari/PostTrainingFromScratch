@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x in {0,16,32,48,64}{
+ \draw[Rule] (1.45*\x,-5)--++(0,45);
+ \node[below] at (1.45*\x,-5) {$\x$};}
+\foreach \y/\s/\a/\b in {35/Vote/62.21/62.21,23/Strict/49.13/56.13,11/Minimum/42.11/60.11,-1/Early/13.28/15.18}{
+ \node[anchor=east] at (-2,\y) {\s};
+ \fill[Secondary!40] (0,\y-4) rectangle (1.45*\b,\y+4);
+ \fill[Primary] (0,\y-4) rectangle (1.45*\a,\y+4);
+ \node[anchor=west] at (95,\y) {$\b$};}
+\end{tikzpicture}
+\caption[How many answers fit in the wallet?]{\MeasuredTag\quad Mean spending from a 64-unit limit. Dark bars charge for generation including notes. Light bars add scoring calls. With early exit both costs fall.}
+\label{fig:search-cost}
+\end{figure}

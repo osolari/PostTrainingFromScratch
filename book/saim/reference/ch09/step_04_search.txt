@@ -1,0 +1,13 @@
+pool D4 M3 O4 O3 generation 29
+rule    pick   V all calls  P(V@4)  P(all@4)
+vote    O4     0   0    0
+count   D4     0   0    4   0.89232   0.66924
+strict  M3     1   0    4   0.95319   0.71489
+orm     D4     0   0    4   0.92970   0.69727
+last    D4     0   0   12   0.92970   0.69727
+least   M3     1   0   12   0.95319   0.87139
+product D4     0   0   12   0.94741   0.87139
+tree      pick leaves generated calls
+all       M4 8 51 22
+bound     M4 3 25 13
+floor     - 0 13 10

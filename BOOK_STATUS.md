@@ -1,25 +1,25 @@
 # Book status
 
-**C010 · Reinforcement learning with verifiable rewards · Local draft**
+**C011 · Process supervision, search and inference-time compute · Local draft**
 
-The 278-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The introduction and first eight chapters assume familiarity with probability, statistical inference and linear algebra. The source archives are unchanged.
+The 317-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The introduction and first nine chapters assume familiarity with probability, statistical inference and linear algebra. The source archives are unchanged.
 
 | Area | Ready | Remaining |
 | --- | --- | --- |
-| Manuscript | Preface, introduction, Chapters 1–8, 158 figures, 15 tables, 120 linked solutions and 40 references | Chapters 9–12 and remaining appendices |
-| Companion | 48 standard-library programs and transcripts, eight offline labs, eight optional tensor checks, saved policies, reward model, exact values and paired studies | 24 section tasks |
+| Manuscript | Preface, introduction, Chapters 1–9, 186 figures, 16 tables, 135 linked solutions and 44 references | Chapters 10–12 and remaining appendices |
+| Companion | 54 standard-library programs and transcripts, nine offline labs, nine optional tensor checks, saved policies, reward model, exact values and paired studies | 18 section tasks |
 | Scientific source | 46 files mapped and 936 source locations indexed in the selected survey | Adapt remaining material and check figure provenance |
-| Evidence | Chapter 7 GRPO replay, strict and loose verifiers, attempted rollout budgets, transfer probes and counterexamples | Process supervision, search, broader transfer and human judgments |
+| Evidence | Verifier replay, step and continuation labels, exact search probabilities, matched attempts and cost limits | AI judgments, self-training, transfer and human judgments |
 | Review | Reading PDF, Overleaf archive, cumulative lab, method map and separate survey with revised Figure 1 | Author review and subsequent editions |
 
-## What changed in Chapter 8?
+## What changed in Chapter 9?
 
-[Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) opens on printed page 198, PDF page 219. We keep the child sky prompt and the original four stopped paths. A constructed card task requires the five words of the demonstration exactly once, in any order. The [lab](book/saim/ch08/verifier.html) lets readers change a reply, remove its stop and regrade the same group. The [chapter review](reports/C010/README.md) connects the rule to the initial gradient and the measured trajectories.
+[Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) opens on printed page 231, PDF page 253. A player puts down “Air”, reports three cards left, then uses the remaining four correctly. Chapter 8’s verifier accepts the words. The [offline lab](book/saim/ch09/search.html) lets readers change the count, compare the minimum and product of the step scores, then vary the number of attempts. The [chapter review](reports/C011/README.md) traces the labels, costs, numerical checks and external results.
 
-The [study](book/saim/reference/ch08/swap.csv) reproduces Chapter 7’s learned-reward GRPO policy in every block. With a strict checker, the mean chance of a legal play after 512 attempts rises from 76.11% to 81.75% over 16 paired seeds. Mean repeats fall from 6.20% to 1.46%. Figures 8.19–8.23 show training progress, differences by seed, false positives and rollout costs. Correctness equals an ordered hit only on the menu, which accounts for 4.96% of the original SFT mass. All 120 permutations are legal outside the restriction. The rule cannot certify an explanation.
+The [study](book/saim/reference/ch09/pools.csv) reuses the frozen SFT menu and two sets of Chapter 8 policies. On 2,048 SFT lists of four attempts, the strict verifier and the minimum step score each found all 1,949 available legal answers. Requiring every step to be correct gives 1,484 and 1,796 successes respectively. The strict verifier can inspect more candidates at the same cost limit. Figures 9.23–9.26 compare those decisions, a sampling reversal and the exact effect of additional attempts. All trials concern the same prompt and four replies. The added inventory note is a constructed observation independent of the words.
 
-## The starting point for Chapter 9
+## The starting point for Chapter 10
 
-Use the checked outcomes, logged reply costs and prefix tree to separate one-draw accuracy, selection among multiple draws and step-level credit. Keep the continuation policy explicit when estimating a prefix value. Charge every attempted completion to the budget, including rejected candidates.
+Keep the candidates, independent checks and trial identities. Ask a model to judge a pair, switch the presentation order and map both choices back to the original replies. Separate the judge’s rubric and training labels from the independent audit. Track which checkpoint generated each reply and which supplied feedback.
 
-See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [C010 review](reports/C010/README.md).
+See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [C011 review](reports/C011/README.md).

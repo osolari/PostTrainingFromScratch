@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\s/\c/\w in {0/{D_4}/Negative/9,9/{M_3}/Primary/8,17/{O_4}/Secondary/8,25/{\text{Unused}}/Muted/7}{
+ \fill[\c!15] (4*\x,0) rectangle ++(4*\w,11);
+ \node[\c] at ({4*\x+2*\w},5.5) {$\s$};}
+\foreach \x in {0,9,17,25,32}{\draw[Muted] (4*\x,0)--(4*\x,-2);\node[below] at (4*\x,-2) {$\x$};}
+\draw[Primary,thick,->] (68,20)--(68,11);
+\node[Primary,above] at (68,20) {First pass};
+\end{tikzpicture}
+\caption[What is inside a 32-unit allowance?]{\IllustrativeTag\quad A strict check after every attempt costs one extra unit. The echo spends nine. The first correct answer arrives after seventeen.}
+\label{fig:search-wallet}
+\end{figure}

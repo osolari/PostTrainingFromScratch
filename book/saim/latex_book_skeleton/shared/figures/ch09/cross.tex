@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y in {0,.25,.5,.75,1}{
+ \draw[Rule] (0,40*\y)--(100,40*\y);
+ \node[left] at (0,40*\y) {$\y$};}
+\foreach \x/\s in {6/Note,50/Move 2,94/Tail}{\node[below] at (\x,-1) {\s};}
+\draw[Primary,very thick] (6,10)--(50,{40*4/7})--(94,{40*6/7});
+\draw[Negative,dashed,very thick] (6,35)--(50,8)--(94,{40*6/7});
+\foreach \x/\y in {6/10,50/22.85714,94/34.28571}{\fill[Primary] (\x,\y) circle(1.45mm);}
+\foreach \x/\y in {6/35,50/8,94/34.28571}{\draw[Negative,thick] (\x-1.8,\y-1.8) rectangle ++(3.6,3.6);}
+\draw[Primary,very thick] (105,27)--(115,27) node[right] {$M_3$};
+\draw[Negative,very thick,dashed] (105,15)--(115,15) node[right] {$D_4$};
+\end{tikzpicture}
+\caption[A correct note can hide an illegal move]{\IllustrativeTag\quad Each point is a fitted local probability. Lines join checkpoints of the same trace. The product and the minimum reverse the order of these plays.}
+\label{fig:search-cross}
+\end{figure}

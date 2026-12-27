@@ -1,0 +1,159 @@
+\clearpage
+\section{Which attempts should we keep exploring?}
+\label{sec:search-tree}
+
+Choose \emph{Chapter 9 pool} in the lab. We have generated
+four complete records in order. Rank them seven ways. The
+winner must be one of the records on the desk.
+
+\input{shared/figures/ch09/pool}
+
+\sourcepart{04_search}{26}{32}{Vote on words or take the first maximum of the specified score.}{search-pick}
+
+Vote by the most frequent answer, also called plurality voting.
+A strict majority would require more than half the votes.
+Keep every occurrence. $O_4$ and $O_3$ cast two votes for $O$.
+Among tied winning answers take the earliest occurrence.
+Return that record with its note intact.
+
+The count head from Chapter~3 still likes the echo best.
+The ORM and the final step of the PRM give $D_4$ and $M_3$
+equal scores within each model. Reverse the list and both
+switch their choice. The minimum keeps $M_3$ in either order.
+
+\transcript[firstline=1,lastline=9]{04_search}
+
+Read the last two columns separately. They average over
+\emph{all} ordered SFT lists of length four under the specified
+score. They do not describe the four examples above. We need a
+different calculation for voting because a vote total depends
+on the other candidates in the list.
+
+\clearpage
+\subsection*{How often does a selector miss an available answer?}
+
+For a fixed prompt $x$ let $Y_1,\ldots,Y_N$ be iid attempts,
+each with final success probability $m$. Denote candidate
+coverage by $C_N$, returned-answer accuracy by $S_N$ and
+the probability of selecting a correct answer conditional
+on availability by $E_N$. For a selector restricted to the
+list, when $C_N>0$,
+\[
+ C_N=1-(1-m)^N,\qquad S_N=C_N E_N,\qquad
+ 1-S_N=\underbrace{1-C_N}_{\text{no solution drawn}}
+          +\underbrace{C_N-S_N}_{\text{solution missed}} .
+\]
+The factorization and decomposition need no independence.
+The power formula does. An editor that writes a new answer
+after reading the list may even solve an uncovered problem.
+
+\input{shared/figures/ch09/loss}
+
+For the card game, let $a=P(M_4)$, $b=P(D_4)$ and
+$c=P(M_3)$. The product misses an available $M$ exactly
+when there is no $M_4$, at least one $D_4$ and at least one
+$M_3$. Inclusion--exclusion gives the miss probability
+\[
+ (1-a)^N-(1-a-b)^N-(1-a-c)^N+(1-a-b-c)^N .
+\]
+At $N=4$ under SFT it is $0.005784$. The minimum always
+picks an $M$ if present. Both scores rank $M_4$ highest,
+so both have full-process success $1-(1-a)^N$.
+
+The strict verifier also attains $C_N$ but keeps the first
+passing answer without reading its note. Its full-process
+success is $(3/4)C_N$. This gap survives even with infinitely
+many tries.
+
+\clearpage
+\subsection*{The law of a returned record}
+
+Sort the distinct score levels of a pointwise selector.
+For a level $s$, let $F_s$ be the mass at or below it,
+$F_{s^-}$ the mass strictly below, and $w_s=F_s-F_{s^-}$.
+For a trace $t$ of positive mass $\pi_t$ at that level,
+\begin{equation}\label{eq:search-law}
+ P(\widehat T=t)=
+      \big(F_s^N-F_{s^-}^N\big)\frac{\pi_t}{w_s}.
+\end{equation}
+Indeed, the difference is the probability that the maximum
+equals $s$. Conditional on all sampled levels, the first
+index attaining the maximum is fixed. Its trace has the
+original law conditional on that level. This recovers the
+selection formula of Chapter~3 with the note included.
+
+\sourcepart{04_search}{42}{53}{Restore the original proportions inside each tied level.}{search-law}
+
+\input{shared/figures/ch09/levels}
+
+Put $h=p_M+p_D$. The last-step model and the ORM accept the
+same tied top class. Their chance of returning $M$ is
+$[1-(1-h)^N]p_M/h$ for $h>0$. Even a very large list leaves
+the conditional error $p_D/h$ when $p_D>0$.
+
+The learned count head puts $D$ strictly above $M$. Now a
+success requires no $D$ and at least one $M$. Its probability
+is $(1-p_D)^N-(1-p_D-p_M)^N$. With positive echo mass
+this tends to zero, even as coverage tends to one.
+
+\clearpage
+\subsection*{Voting requires a different sample space}
+
+Let $K=(K_M,K_O,K_I,K_D)$ be the counts of the four answers.
+Conditional on $K=k$, the ordering is uniform among all lists
+with those counts. If $t(k)$ answers tie for the maximum
+then their counts agree. Each is equally likely to occur
+first among the tied answers. Thus
+\[
+ S_N^{\rm vote}=\sum_{\sum k_y=N}
+ \frac{N!}{\prod_y k_y!}\prod_y p_y^{k_y}
+ \frac{\mathbf 1\{k_M=\max_y k_y\}}{t(k)} .
+\]
+For two draws, the first candidate wins whether or not the
+answers differ. So $S_2^{\rm vote}=p_M$. Coverage, meanwhile,
+rises to $1-(1-p_M)^2$.
+
+\input{shared/figures/ch09/vote}
+
+\sourcepart{06_pools}{45}{58}{Sum over the four counts. The note never enters the vote.}{search-vote}
+
+A strict mode $p_M>\max_{y\ne M}p_y$ implies that the vote
+selects $M$ with probability tending to one, by the strong law
+applied to all four fractions. Even $p_M<1/2$ would suffice
+under that condition. If the mode is a wrong answer,
+more votes make that error increasingly reliable.
+
+\clearpage
+\subsection*{Search before a reply is complete}
+
+Our menu is small enough to expand every supported choice.
+Branch on the opening word, the note, the second word and
+then the forced suffix. Suppose we seek the highest
+\emph{product} score. With scores in $[0,1]$ the partial
+product $U(h)$ upper-bounds every completion below $h$.
+
+\input{shared/figures/ch09/prune}
+
+Keep a frontier of unexplored prefixes. Expand one with
+largest $U$. Save the best completed score $s^\star$. When
+$\max_h U(h)<s^\star$ every unvisited candidate is worse.
+The strict inequality leaves tied candidates available.
+Our code breaks terminal ties by completion order.
+
+\sourcepart{04_search}{80}{89}{Stop only when the best unfinished bound loses to a completed play.}{search-tree}
+\transcript[firstline=10,lastline=13]{04_search}
+
+At the root charge three generated words, then six possible
+notes. The three note-four paths yield four second words.
+Only three two-word prefixes have product $1/2$. Completing those
+costs twelve further targets including stops. We spent
+$3+6+4+12=25$ generation units and $6+4+3=13$ score
+calls. The best completed product is $3/7$ on $M_4$.
+The largest remaining bound is $1/4$.
+
+A fixed floor of $0.6$ discards every branch before completion.
+This is the cost of pruning without a winning witness. Even
+exact branch and bound guarantees only an optimum of its
+chosen score. Here it also knows the complete finite support.
+Its deterministic winner is a different experiment from
+sampling four attempts.

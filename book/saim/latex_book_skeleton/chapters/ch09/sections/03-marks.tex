@@ -1,0 +1,164 @@
+\clearpage
+\section{How do three local scores become one ranking?}
+\label{sec:search-marks}
+
+On an actual worksheet we could just apply all three rules.
+Instead, let a small model learn from eight labeled examples.
+We deliberately give it incomplete features. This makes it
+possible to inspect both how it learns and how it fails.
+
+An \emph{outcome reward model} (ORM) sees a complete answer
+and predicts $V$. Our \emph{process reward model} (PRM)
+predicts $C_j$ from a feature available at checkpoint $j$.
+We will score all three checkpoints, including those after
+a mistake. The local labels here come from rules. Other
+experiments may use human judgments or continuation values.
+
+\input{shared/figures/ch09/heads}
+
+\sourcepart{03_marks}{7}{16}{Eight constructed calibration plays, each with a stop. The integer records the note.}{search-plays}
+
+These eight strings differ from all four menu replies.
+Three valid orders finish in \tok{around}. Two other plays
+end just as neatly after an illegal duplicate. This is why
+we can fit two different predictions about the same suffix.
+
+There is only one card set. Holding back strings checks how
+the fitted features behave under a particular change of word
+order. It provides no sample of new tasks. We will keep the
+training records and the later candidate lists separate.
+
+\clearpage
+\subsection*{Fit four pairs of Bernoulli parameters}
+
+Let $X_1$ indicate that the note says four, $X_2$ that
+the first two words differ and $X_3$ that the reply ends
+in \tok{around} before the stop. The outcome head also uses
+$X_3$. None of these features reads a verdict.
+
+\sourcepart{03_marks}{19}{32}{Count positives and totals in two cells per head, initialized to one of each class.}{search-fit}
+
+For one cell, collect $s$ positives among $n$ labels.
+An intercept $z$ predicts $u=\sigma(z)$. Add one positive
+and one negative pseudo-observation. The summed negative
+log likelihood and its first two derivatives are
+\begin{align*}
+ \ell(z)&=(n+2)\log(1+e^z)-(s+1)z,\\
+ \ell'(z)&=(n+2)u-(s+1),\\
+ \ell''(z)&=(n+2)u(1-u)>0.
+\end{align*}
+The unique solution is $\hat u=(s+1)/(n+2)$. Without
+smoothing, all-positive cells have no finite maximizing logit.
+The same fraction is the posterior predictive probability
+under an independent uniform prior per Bernoulli cell.
+
+\transcript[firstline=1,lastline=5]{03_marks}
+
+Five tails ending in \tok{around} pass their local test.
+Only three whole answers among them pass $V$. This gives
+$6/7$ and $4/7$ in the two cells with a true cue. Both heads order
+the candidates identically on this menu. The values have
+different meanings.
+
+\clearpage
+\subsection*{One matrix makes the supervision explicit}
+
+Write one row per observed step and one column per
+step--feature pair. Each row has a single one. For the
+process fit $X\in\R^{24\times6}$ and $c\in\{0,1\}^{24}$.
+The separate outcome fit has eight rows and two columns.
+In both cases add two pseudo-rows per column to obtain
+$\widetilde X,\tilde c$.
+
+\input{shared/figures/ch09/matrix}
+
+Put $u=\sigma(\widetilde X z)$ componentwise, and let
+$W=\operatorname{diag}(u_i(1-u_i))$. Differentiating the
+summed loss yields
+\[
+ \nabla\ell=\widetilde X^\top(u-\tilde c),\qquad
+ \nabla^2\ell=\widetilde X^\top W\widetilde X .
+\]
+The columns have disjoint support. Their weighted Gram
+matrix is diagonal with strictly positive entries at finite
+$z$. That proves the cellwise solution solves the joint
+optimization problem. A shared encoder would lose this
+diagonal structure.
+
+If $m_{ij}$ marks an observed label, a more general empirical
+loss sums $m_{ij}\ell_{ij}$ over plays $i$ and steps $j$.
+Averaging over observed steps weights plays in proportion to
+their number of annotations. Averaging within a play first
+gives every nonempty play equal weight. Our three labels per
+play make those reductions equivalent up to normalization.
+Stopping annotation at the first error changes both the
+weighting and the population of later labeled steps.
+
+\clearpage
+\subsection*{Which of these two solutions would you keep?}
+
+Open \tok{ch09/search.html} at \emph{M3 against D4}.
+For a trace with score vector $r=(r_1,r_2,r_3)$, compare
+$r_3$, $\min_j r_j$ and $\prod_j r_j$. Break ties by the
+earliest draw. Try reversing the order before changing any
+score.
+
+\input{shared/figures/ch09/cross}
+
+For $M_3$ the minimum is $1/4$. For $D_4$ it is $1/5$.
+The minimum prefers $M_3$. Both tails receive $6/7$, so
+the last-step score cannot decide. Multiplication gives
+\[
+ S(M_3)=\tfrac14\cdot\tfrac47\cdot\tfrac67=\tfrac6{49},
+ \qquad
+ S(D_4)=\tfrac78\cdot\tfrac15\cdot\tfrac67=\tfrac3{20}.
+\]
+The product prefers $D_4$. Its advantage on the note more
+than compensates for the weak second move. Neither trace
+deserves a perfect process label. Only the former passes $V$.
+
+\transcript[firstline=6,lastline=14]{03_marks}
+
+Look at $O_4$. A number can be right in isolation while
+the associated move is illegal. A feature that sees only
+the number gives this step $7/8$. More examples can refine
+a cell's average. They cannot split the examples that its
+feature map has merged.
+
+\clearpage
+\subsection*{When does multiplication have a probabilistic meaning?}
+
+Suppose $E$ is all the evidence available to a judge.
+For each step the chain rule uses a particular conditional
+probability. Whenever the conditioning events have positive
+probability,
+\begin{equation}\label{eq:search-chain}
+ P(A_J=1\mid E)=\prod_{j=1}^J
+ P(C_j=1\mid A_{j-1}=1,E),\qquad A_0=1 .
+\end{equation}
+A zero factor makes the joint event impossible. Even perfect
+estimates of $P(C_j=1\mid X_j)$ need not be these factors.
+We would need the checkpoint feature to retain all relevant
+evidence and the training target to use the appropriate
+survival condition.
+
+\input{shared/figures/ch09/depend}
+
+If we knew only the marginals $r_j=P(C_j=1\mid E)$ for
+common evidence $E$, a union bound on failures and set
+inclusion would give
+\[
+ \max\{0,1-\textstyle\sum_j(1-r_j)\}
+ \le P(A_J=1\mid E)\le \min_j r_j.
+\]
+Thus even the upper bound requires a common conditioning
+set. The product equals the joint probability under
+conditional independence. Our ranking uses neither that
+assumption nor a claim of calibration.
+
+A final score can be appropriate for another target.
+For $U_j=\E[V\mid\mathcal F_j]$ on nested observations
+under one fixed policy, $\E[U_{j+1}\mid\mathcal F_j]=U_j$.
+At the end $U_J=V$ if the verdict is observable. Multiplying
+all these forecasts would repeatedly count evidence about
+the same eventual outcome.

@@ -82,6 +82,12 @@ Chapter 8 draws on survey §9 (`sections/09_prm_reasoning.tex`), E.8 and Appendi
 
 The [sky study](../book/saim/reference/ch08/swap.csv) uses the same supervised parent and the original Chapter 7 GRPO implementation. The card game is constructed for the four stopped answers. An exact sum over all 120 valid orders shows why testing the unrestricted model is a separate calculation. The historical PTFS sorting grader stays unchanged. The [paired grader tests](../tests/test_rlvr_checkers.py) exercise it alongside the stricter parser on identical strings.
 
+## Which steps and attempts count
+
+Chapter 9 adapts survey §§9.1, 9.4, 11.7 and 14.3 with Appendices F–G. The [source review](../reports/C011/README.md) traces the published experiments to the original figures and tables. The book redraws the counts, intervention curves and decoding diagrams. It separates the number of test problems from the number of completions per problem, Math-Shepherd’s reranking from its weighted vote, and the R1-Zero training axis from the number of attempts used for evaluation. No missing source panel is treated as evidence.
+
+The [candidate lists](../book/saim/reference/ch09/pools.csv) come from the frozen four-reply SFT menu and the final Chapter 8 policies. An independent count note creates eight possible records. Chapter 8’s strict checker still receives only the words and the stop. The [label checks](../tests/test_search_marks.py) and [study replay](../tests/test_search_study.py) distinguish local validity, success under a continuation policy and selection among attempts. The [lab](../book/saim/ch09/search.html) reproduces the exact finite-menu probabilities.
+
 ## Review before moving material
 
 - **Chapter 12.** Keep the two panels of `fig:dpo_ppo_pareto` separate as in Chapter 6. The left image shows IMDb sentiment. The right shows Reddit summarization. Check reuse rights before publishing any supplied panels. Check the two different horizontal scales in the reward overoptimization panels independently.

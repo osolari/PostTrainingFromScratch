@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\v in {15/Note,69/After move 2,119/Complete}{\node[Muted] at (\x,33) {\v};}
+\node[draw=Primary,minimum width=31mm,minimum height=10mm] (A) at (15,16) {Four\quad $7/8$};
+\node[draw=Muted,dashed,minimum width=31mm,minimum height=10mm] (B) at (15,-8) {Three\quad $1/4$};
+\foreach \y/\id/\v/\s in {22/M/{M\quad1/2}/{3/7},9/O/{O,I\quad1/2}/{1/10}}{
+ \node[draw=Primary,minimum width=33mm,minimum height=9mm] (\id) at (69,\y) {$\v$};
+ \draw[->,Primary] (A.east)--(\id.west);
+ \draw[->,Primary] (\id.east)--(108,\y) node[right] {$\s$};}
+\node[draw=Muted,dashed,minimum width=33mm,minimum height=9mm] (D) at (69,-6) {$D\quad7/40$};
+\draw[->,Muted] (A.east)--(D.west);
+\node[Muted] at (116,-6) {Pruned};
+\node[Muted] at (43,-19) {Both dashed bounds are below $3/7$};
+\end{tikzpicture}
+\caption[A partial product bounds all its descendants]{The note-four branch is expanded first. Numbers are upper bounds until the last column, which gives completed products. $O$ and $I$ share a row only in this drawing.}
+\label{fig:search-prune}
+\end{figure}

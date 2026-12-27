@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07", "08"],
+  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -95,5 +95,18 @@
     "controls": ["small", "large", "warm", "cut", "skip", "mixed", "stages"],
     "seeds": 16,
     "study": "book/saim/reference/ch08/swap.csv"
+  },
+  "search": {
+    "policies": ["SFT child menu", "Chapter 8 count block 16", "Chapter 8 strict block 16"],
+    "note": "Independent constructed remaining count, four with probability 0.75 and three otherwise",
+    "outcome": "Chapter 8 strict word count and stop",
+    "process": "Three local rules. Bernoulli cells with one pseudo-observation of each class, eight authored calibration traces",
+    "ranking": ["vote", "count", "strict", "orm", "last", "least", "product"],
+    "seeds": 16,
+    "lists_per_seed": 128,
+    "draws_per_list": 16,
+    "fresh_per_list": 1,
+    "cost_caps": [32, 64],
+    "study": "book/saim/reference/ch09/pools.csv"
   }
 }

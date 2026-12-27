@@ -6,11 +6,11 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
-## Run the eight chapters in Python
+## Run the nine chapters in Python
 
-Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all eight chapter folders and `reference/` together.
+Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all nine chapter folders and `reference/` together.
 
-Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. Chapter 8 replays Chapter 7’s GRPO run with the learned score before changing the reward.
+Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. Chapter 8 replays Chapter 7’s GRPO run with the learned score before changing the reward. Chapter 9 holds the SFT and Chapter 8 policies fixed, adds an inventory note and compares ways of choosing among their replies.
 
 ```bash
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
@@ -22,9 +22,10 @@ python3 book/saim/tools/run_chapter.py 5 --check
 python3 book/saim/tools/run_chapter.py 6 --check
 python3 book/saim/tools/run_chapter.py 7 --check
 python3 book/saim/tools/run_chapter.py 8 --check
+python3 book/saim/tools/run_chapter.py 9 --check
 ```
 
-The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06), [Chapter 7](reference/ch07) and [Chapter 8](reference/ch08). New transcripts go under `book/saim/runs/`.
+The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06), [Chapter 7](reference/ch07), [Chapter 8](reference/ch08) and [Chapter 9](reference/ch09). New transcripts go under `book/saim/runs/`.
 
 ### Chapter 1 · Changing the audience
 
@@ -205,9 +206,34 @@ Compare with [swap.csv](reference/ch08/swap.csv). Each run starts from the same 
 
 The [summary](reference/ch08/step_06_swap.txt) reports the mean of the 16 paired differences and its standard error (0.42 percentage points for the 5.63-point gain). Its last test replaces the sky words with the ice words. Both requests reach the policy as the same child tag. Only the evaluator sees the new card.
 
+## Chapter 9 · Which reply survives search?
+
+Open [search.html](ch09/search.html) locally. Choose **M3 against D4**. The letter names a reply. The digit records how many cards the player says remain after the first word. M3 passes the final word check with a wrong note. D4 gives the right count and repeats “Air”. Compare the minimum and product of the three step scores, then choose **Correct the note**. In the last panel, change the number of attempts. The curves there average over fresh draws from the SFT menu, independently of the examples you just edited.
+
+| Step | Operation | Check |
+| --- | --- | --- |
+| [1. Mark the moves](ch09/01_main-chapter-code/step_01_traces.py) | Add an inventory note to each of the four replies. Test the first word and note, second word and remaining cards separately. | Chapter 8’s verifier sees just the words and stop. Both M3 and M4 pass. Only M4 passes all three local checks. |
+| [2. Sample continuations](ch09/01_main-chapter-code/step_02_futures.py) | Estimate the success fraction and the chance of any success in eight draws. Compare SFT with the learned-reward and strict policies at seed zero. | After “Air”, SFT still has a 96.87% chance of a legal reply even if the note is wrong. |
+| [3. Fit the scorers](ch09/01_main-chapter-code/step_03_marks.py) | Use eight constructed calibration plays. Add one positive and one negative example to each binary feature cell. | On M3 and D4 the outcome model ties. The minimum step score favors M3 while the product favors D4. |
+| [4. Search the tree](ch09/01_main-chapter-code/step_04_search.py) | Compare seven selectors on a fixed list. Use the partial product to bound the score of every descendant. | The bound finds the same M4 as exhaustive search after completing three leaves. A cutoff of 0.6 prunes every path. |
+| [5. Limit the budget](ch09/01_main-chapter-code/step_05_limits.py) | Cap the answer length, request extra notes or stop on the first verified success. | Five predictions cannot include both the five words and the stop. Recounting can improve the note while leaving the words unchanged. |
+| [6. Replay the pools](ch09/01_main-chapter-code/step_06_pools.py) | Compare selection at four draws and at limits of 32 and 64 units. | In four SFT draws the exact probability of at least one legal reply is 95.32%. The minimum step score selects a legal reply whenever one is present on this menu. |
+
+### Rebuild the candidate pools
+
+Run this command from the repository root or the root of the extracted lab.
+
+```sh
+python3 book/saim/ch09/01_main-chapter-code/step_06_pools.py --csv my-pools.csv
+```
+
+Compare with [pools.csv](reference/ch09/pools.csv). The 6,144 rows cover three policies, 16 seeds and 128 trials per seed. The SFT policy is the same across seeds. The two trained policies come from the final blocks of [swap.csv](reference/ch08/swap.csv). Each row has a separate `fresh` draw and 16 ordered candidates. A note reports four with probability ¾ independently of the reply. All selectors see the same first four candidates for the fixed-count comparison. Repeated draws count separately and ties go to the first occurrence.
+
+In the [summary](reference/ch09/step_06_pools.txt), `any` measures whether the pool contains a legal reply. `V` checks the selected reply. `all` requires every local check to pass on the selected trace. A generated word, stop, note or scoring call costs one unit. Before another draw, the program reserves enough units for the longest reply and its scoring calls. Different selectors can therefore inspect different numbers of draws under the same cap. These units describe a classroom cost model. The last table gives exact probabilities for fixed counts, separate from the sampled trials.
+
 ## Optional tensor comparison
 
-All eight offline exercises and 48 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.
+All nine offline exercises and 54 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.
 
 | Command | What the check covers |
 | --- | --- |
@@ -219,3 +245,4 @@ All eight offline exercises and 48 reader programs work without PyTorch. If PyTo
 | `python3 book/saim/ch06/check_with_torch.py` | The expanded vote likelihood and all three fits in double precision. |
 | `python3 book/saim/ch07/check_with_torch.py` | The ordered groups, both baseline formulas, clipping and the token penalty. |
 | `python3 book/saim/ch08/check_with_torch.py` | Tie probabilities and initial gradients over 65,536 ordered groups, the small-bonus example and every update in the first block at seeds 0 and 4 for all five rewards. |
+| `python3 book/saim/ch09/check_with_torch.py` | Newton fitting and curvature for eight smoothed probabilities, then the exact winner law over all 4,096 ordered four-trace pools for the outcome and three process scores. |

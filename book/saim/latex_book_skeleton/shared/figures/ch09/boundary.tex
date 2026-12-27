@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\v in {37/Start,67/Note,97/Move 2,127/Tail}{
+ \node[Muted] at (\x,12) {\v};
+}
+\foreach \y/\s in {0/$M_3$,-15/$D_4$}{
+ \node[anchor=east] at (19,\y) {\s};
+ \draw[Rule,line width=1.5pt] (37,\y)--(127,\y);}
+\foreach \x/\y in {37/0,67/0,97/0,127/0,37/-15,67/-15}{
+ \fill[Primary] (\x,\y) circle (3.5mm);
+ \node[white] at (\x,\y) {$1$};}
+\foreach \x in {97,127}{
+ \fill[Negative] (\x,-15) circle (3.5mm);
+ \node[white] at (\x,-15) {$0$};}
+\node[Negative] at (67,-7) {Bad note};
+\draw[Negative,dashed,thick] (82,-10)--(82,-21);
+\node[Muted] at (80,-26) {Can any continuation pass?};
+\end{tikzpicture}
+\caption[The boundary a search can find]{\IllustrativeTag\quad The echo loses all chance of passing after its second word. The incorrect note on the original leaves a completion available at every checkpoint.}
+\label{fig:search-boundary}
+\end{figure}

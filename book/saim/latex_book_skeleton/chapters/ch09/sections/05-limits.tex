@@ -1,0 +1,164 @@
+\clearpage
+\section{What can we buy with another prediction?}
+\label{sec:search-limits}
+
+The generation limit, the number of attempts and the number
+of times we ask for a revision all allocate compute. They act
+on different random objects. Begin with one draw and vary
+only the number of word predictions allowed, including the stop.
+
+\input{shared/figures/ch09/limits}
+
+\sourcepart{05_limits}{6}{17}{Submit the observed prefix and its actual terminal flag. Count the note separately.}{search-cap}
+\transcript[firstline=1,lastline=4]{05_limits}
+
+At five, the correct words are available but the record lacks
+a stop. At six, $M$, $O$ and $I$ finish. At seven, the
+remaining $D$ paths finish too. They already failed on the
+second word. The last unit of capacity increases the chance
+of a complete submission without changing success.
+
+Let $T$ include the stop and let the note cost one additional
+unit. With a limit $L\ge1$, expected generation cost is
+\[
+ 1+\E[\min(T,L)]=1+\sum_{j=1}^L P(T\ge j).
+\]
+The increment from six to seven is only $q_D$ because no
+other path reaches the seventh prediction. A limit is an
+upper bound on spending. The distribution of lengths
+determines the mean bill.
+
+\clearpage
+\subsection*{Stop as soon as we see a pass}
+
+Now permit up to $N$ independent plays under a fixed policy.
+Pay one unit per prediction, one for the note and one per
+strict check. Let $J$ be the first passing index, truncated
+at $N$ if all fail. Return the first pass or, failing that,
+the first reply. On each possible list this gives exactly
+the strict best-of-$N$ result.
+
+\input{shared/figures/ch09/survive}
+
+Attempt $i$ is reached with probability $(1-m)^{i-1}$ for
+$m=p_M$. Write $D_i$ for the event of an echo on attempt $i$
+and $B_i=8+\mathbf1_{D_i}$ for its cost. Success and cost
+on that attempt are dependent. But the decision to start it
+uses only earlier attempts. Consequently
+\begin{align*}
+ \E[J]&=\sum_{i=1}^N(1-m)^{i-1}
+       =\frac{1-(1-m)^N}{m},\\
+ \E\!\left[\sum_{i=1}^J B_i\right]
+      &=\sum_{i=1}^N \E[\mathbf1\{J\ge i\}B_i]
+       =(8+p_D)\E[J].
+\end{align*}
+For $m=0$ the sum is $N$. For $m=1$ it is one.
+
+\transcript[firstline=9,lastline=13]{05_limits}
+
+For SFT and eight attempts the expected expense falls from
+$64.14$ units to $14.96$. This assumes sequential generation.
+Launching all eight jobs at once can reduce latency and
+eliminate the opportunity to save work. A stopping rule
+also needs a dependable test. The loose checker can stop
+on the very first echo.
+
+\clearpage
+\subsection*{Force a second look at the count}
+
+A forced continuation needs a place where the generator can
+continue. On our four paths the last stop has probability one.
+Masking it would leave no distribution to sample. Instead,
+before taking the second word, instruct the child to recount
+the cards. Require $k$ independent reports in total.
+
+\input{shared/figures/ch09/recount}
+
+We compare two controllers. One forwards the last report.
+The other keeps a four if any report says four. The
+submission contains a single final note. We judge the
+corrected worksheet, so rejected drafts spend compute but
+do not count as submitted mistakes.
+
+\sourcepart{05_limits}{20}{26}{Separate the cost of extra reports from the information used to select one.}{search-recount}
+\transcript[firstline=5,lastline=8]{05_limits}
+
+Neither controller changes a word. Full validity for the
+first remains $3m/4$. For the second it rises to
+$m(1-4^{-k})$. The second controller already knows the
+desired number. Its gain comes from the chance of drawing
+a note that agrees with that knowledge. If we required
+every draft note to be correct, the corresponding probability
+would instead be $m(3/4)^k$.
+
+The generation column includes all $k$ reports. Reading
+a discrete note for equality is treated as bookkeeping,
+like counting votes. Charging one extra check per report
+would add $k$ units for the second controller. This toy
+intervention makes the assumptions behind additional
+deliberation visible.
+
+\clearpage
+\subsection*{What did the extra thinking tokens change?}
+
+In the s1 experiment, the model can produce a thinking
+segment and then an answer. The controller can end the
+thinking segment early. To lengthen it, the controller
+suppresses the proposed end of thinking, appends
+\tok{Wait} and lets the same model continue. The words
+generated afterward may now depend on the extra tokens
+\citep[Secs.~3--4]{s1}.
+
+\input{shared/figures/ch09/wait}
+
+One more solved problem out of 30 moves AIME by about
+$3.33$ percentage points. The difference between the two
+endpoints is two problems. These are aggregate counts.
+They do not tell us which problems changed from right to
+wrong as the limit increased. A paired analysis would need
+the per-problem outputs.
+
+This comparison holds the s1-32B checkpoint fixed. Its
+supervised fit used 1,000 examples. The horizontal coordinate
+counts interventions. It does not give the number of tokens
+or FLOPs. The two benchmarks even reach their largest
+reported values in these rows at different settings. Taking
+the best value from each column creates a pair that no
+one setting here attained.
+
+\begin{notebox}[A log worth saving]
+Record the prompt, proposed stop, inserted tokens, subsequent
+generated tokens, answer budget, verdict and actual number
+of interventions. An instruction to allow four extensions is
+insufficient to recover the cost of generating a reply.
+\end{notebox}
+
+\clearpage
+\subsection*{A common spending limit}
+
+For a candidate $i$ assign generation cost
+$g_i=7+\mathbf1\{Y_i=D\}$. A vote needs no model score.
+The count head, ORM and strict checker each cost one
+logical evaluation. We charge three for a full process
+vector, even if the final reduction keeps only its last
+entry. The comparison asks how to use a recorded vector.
+An implementation specialized to the last feature could
+skip the first two evaluations.
+
+\input{shared/figures/ch09/wallet}
+
+\sourcepart{05_limits}{29}{41}{Reserve the longest possible attempt. Debit the actual length and all paid scores.}{search-budget}
+\transcript[firstline=14,lastline=16]{05_limits}
+
+With 32 units, a strict run after $D_4,M_3,O_4$ has seven
+units left. It needs nine to guarantee a complete next try.
+It must stop before looking at $M_4$. Stopping on the first
+pass spends only seventeen units and returns the same $M_3$.
+
+Our reserve rule is conservative. We could start a reply
+and risk truncation, but then we would need a new rule
+for scoring incomplete candidates. This experiment charges
+all generated attempts. Final independent audits are
+reported separately. The unit prices define a transparent
+model of work. They carry no claim of equal wall time,
+memory traffic or accelerator cost.

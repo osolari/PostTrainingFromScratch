@@ -1,0 +1,121 @@
+\clearpage
+\section{Can a good ending certify an earlier step?}
+\label{sec:search-futures}
+
+Stop immediately after \tok{Air}. The note reads three.
+The first step is definitely wrong. Now draw the rest of
+the words from the SFT tree. Nearly $97\%$ of completions
+will pass. Both statements are exact consequences of the
+rules we chose.
+
+Let $h$ denote a prefix and $p$ a fixed continuation policy.
+For $p(h)>0$ write $h\preceq y$ when $y$ extends its words.
+Since the note is ignored by $p$ and $V$,
+\begin{equation}\label{eq:search-value}
+ v_p(h)=\E_p[V(Y)\mid h]
+   =\frac{\sum_{y:\,h\preceq y}p_y V(y)}
+          {\sum_{y:\,h\preceq y}p_y}.
+\end{equation}
+For a prefix outside the support this quotient is undefined.
+A program returning zero would confuse a missing conditional
+law with a known failure.
+
+\input{shared/figures/ch09/value}
+
+\sourcepart{02_futures}{26}{35}{Keep every compatible stopped path and renormalize its probability.}{search-prefix}
+The code uses the same placeholder note for every completion
+because the grader never reads it. At \tok{Air} the quotient
+is $q_M/(q_M+q_D)=0.968654$. After the second \tok{Air} the
+only remaining reply is $D$. Appending words cannot remove a
+duplicate. This zero follows from the support and the rule,
+even before we draw a continuation.
+
+\clearpage
+\subsection*{A fraction and an existence test}
+
+Freeze $h$ and the decoder, including its temperature, stop
+rule and length cap. Finish $h$ independently $K$ times.
+For the resulting binary verdicts $X_i$ define
+\[
+ \widehat v_K=\frac1K\sum_i X_i,\qquad
+ B_K=\mathbf 1\Big\{\sum_i X_i>0\Big\}.
+\]
+With $v=v_p(h)$ the sum is binomial. Hence
+\begin{align*}
+ \E\widehat v_K &=v, & \Var(\widehat v_K)&=v(1-v)/K,\\
+ \E B_K &=1-(1-v)^K, & \Var(B_K)&=(1-v)^K[1-(1-v)^K].
+\end{align*}
+
+\input{shared/figures/ch09/any}
+
+At $v=0.1$, eight attempts give an expected fraction of
+$0.1$ and a probability $0.56953$ of seeing at least one
+pass. For any fixed $v>0$, $B_K$ converges almost surely
+to one along a growing iid sequence. The empirical fraction
+converges to $v$. Taking more samples makes the two targets
+easier to distinguish.
+
+If we observe no success in eight attempts, then solving
+$(1-v)^8=0.05$ gives a one-sided exact $95\%$ upper
+confidence limit of $0.3123$ under the fixed-sample model.
+There is considerable room for success. Retrying promising
+prefixes until the first pass and then applying the same
+fixed-sample interval would require a new coverage argument.
+
+\clearpage
+\subsection*{Change the policy that finishes the work}
+
+We have three usable policies. Load the SFT parent, then
+the last block from the count and strict runs of Chapter~8.
+Here we use training seed zero. Each row starts 1,024 groups
+of eight fresh continuations from a specified prefix.
+
+\sourcepart{02_futures}{38}{52}{Use the same completions to estimate two different targets.}{search-probe}
+\transcript{02_futures}
+
+\tok{value} and \tok{P(any)} are exact up to display precision.
+\tok{mean8} and \tok{any8} are the two sample averages.
+The simulation resets its stream for each row. Each row costs
+8,192 checks. The final column counts generated suffix targets
+through the stop, excluding the already supplied prefix and
+any inventory notation.
+
+At the root the count policy beats SFT. Conditional on
+\tok{Air} the ordering reverses. The root probability is a
+product of the chance of opening with \tok{Air} and the chance
+of continuing cleanly. A new policy can raise the first
+factor while lowering the second. An automatic label stored
+without its continuation policy loses that distinction.
+
+\clearpage
+\subsection*{What can binary search locate?}
+
+Consider the prefix before and after each move. For
+append-only answers, the set of completions of a longer
+prefix is contained in the set for its parent. With a fixed
+full-support policy on the tree,
+$\mathbf 1\{v_p(h)>0\}$ therefore cannot rise along a path.
+The value $v_p(h)$ itself can rise. So can a noisy indicator
+that a finite number of samples found a pass.
+
+\input{shared/figures/ch09/boundary}
+
+For a known feasible start and infeasible end, an exact
+feasibility oracle can locate the transition in at most
+$\lceil\log_2 J\rceil$ midpoint queries for $J$ moves.
+At a feasible midpoint with value $v$, $K$ completions can
+report a false zero with probability $(1-v)^K$. Suppose every
+queried feasible point has $v\ge v_{\min}>0$ and each query
+gets fresh iid draws conditional on its history. A union
+bound over at most $L$ queries gives error at most
+$L(1-v_{\min})^K$, capped at one. Without the lower bound
+a small fixed budget offers no uniform guarantee.
+
+\citet[Sec.~3.3]{mathshepherd} use a MetaMATH-tuned Llemma-7B
+completer with eight draws. Their hard label asks if any
+succeed. Their soft label uses the fraction. OmegaPRM
+\citep[Sec.~3]{omegaprm} uses a search tree, reuses rollouts
+and probes intermediate prefixes to localize errors. Our
+bound describes the simplified fresh-query experiment.
+Neither procedure can expose the false note on $M_3$ from
+final word checks alone.

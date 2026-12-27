@@ -1,0 +1,11 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\v in {18/Count,68/Outcome,117/Minimum}{\node[Muted] at (\x,34) {\v};}
+\foreach \x/\y/\s/\c in {18/25/D/Negative,18/15/M/Primary,18/5/O/Muted,18/-5/I/Muted,68/25/{M,\ D}/Secondary,68/-5/{O,\ I}/Muted,117/25/{M_4}/Primary,117/15/{M_3}/Primary,117/-5/{O,\ I,\ D}/Muted}{
+ \fill[\c!12] (\x-18,\y-4) rectangle ++(36,8);
+ \node[\c] at (\x,\y) {$\s$};}
+\end{tikzpicture}
+\caption[Two distinct ways to reward the echo]{\IllustrativeTag\quad Read upward toward better scores. Keeping every occurrence matters even if the best two answers tie.}
+\label{fig:search-levels}
+\end{figure}

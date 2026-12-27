@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[draw=Primary,fill=PrimaryWash,align=center,minimum height=14mm] (P) at (7,0) {Frozen\\policy};
+\node[draw=Secondary,minimum height=10mm] (F) at (52,11) {One fresh draw};
+\node[draw=Secondary,minimum height=10mm] (L) at (52,-11) {Ordered list of 16};
+\draw[Primary,->,thick] (P)--(F.west);
+\draw[Primary,->,thick] (P)--(L.west);
+\draw[Secondary,->,thick] (F.east)--(86,11) node[right] {Single-draw audit};
+\draw[Secondary,->,thick] (L.east)--(86,-6) node[right] {All four attempts};
+\draw[Secondary,->,thick] (L.east)--(86,-16) node[right] {Affordable prefix};
+\end{tikzpicture}
+\caption[A separate fresh draw and a shared list]{\IllustrativeTag\quad One policy, one seed, one trial. A selector sees only its allowed prefix of the list. The independent draw cannot be selected.}
+\label{fig:search-replay}
+\end{figure}

@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\fill[Primary] (0,0) rectangle (116.002,10);
+\fill[Negative] (116.002,0) rectangle (123.915,10);
+\fill[Muted!45] (123.915,0) rectangle (130,10);
+\node[white] at (47,5) {Correct selection $89.23\%$};
+\draw[Negative,thick] (120,11)--(120,17)--(96,17) node[left] {Available, missed $6.09\%$};
+\draw[Muted,thick] (127,11)--(127,26)--(96,26) node[left] {Absent $4.68\%$};
+\draw[Primary] (0,-2)--(0,-5)--(123.915,-5)--(123.915,-2);
+\node[below,Primary] at (62,-5) {Coverage $95.32\%$};
+\end{tikzpicture}
+\caption[Separate misses from absent solutions]{Exact SFT probabilities for four tries with the count head. The final two segments are disjoint errors.}
+\label{fig:search-loss}
+\end{figure}

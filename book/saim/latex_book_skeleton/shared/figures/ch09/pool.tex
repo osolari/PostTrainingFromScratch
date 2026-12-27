@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\s/\l/\c in {0/{D_4}/D/Negative,35/{M_3}/M/Primary,70/{O_4}/O/Secondary,105/{O_3}/O/Secondary}{
+\node[draw=\c,minimum width=28mm,minimum height=10mm,fill=\c!7] (\l\x) at (\x,0) {$\s$};}
+\foreach \x/\s/\c in {0/D/Negative,35/M/Primary,87.5/O/Secondary}{
+ \node[\c] at (\x,-18) {$\s$};}
+\draw[->,Negative] (D0)--(0,-13);
+\draw[->,Primary] (M35)--(35,-13);
+\draw[->,Secondary] (O70)--(85,-14);
+\draw[->,Secondary] (O105)--(90,-14);
+\node[Muted] at (50,11) {Ordered traces};
+\end{tikzpicture}
+\caption[Voting and ranking read the same records]{\IllustrativeTag\quad Two votes for the other sky answer defeat a single correct answer. Grouping by note as well as words would erase that plurality.}
+\label{fig:search-pool}
+\end{figure}

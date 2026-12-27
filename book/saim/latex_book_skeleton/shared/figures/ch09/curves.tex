@@ -1,0 +1,23 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\begin{scope}[x=6mm,y=102mm]
+\foreach \y in {.5,.6,.7,.8,.9,1}{
+ \draw[Rule] (1,\y)--(16,\y);
+ \node[left] at (1,\y) {$\y$};}
+\foreach \n in {1,2,4,6,8,10,12,14,16}{\node[below] at (\n,.5) {$\n$};}
+\draw[Primary,very thick] plot coordinates {(1,0.5348662) (2,0.7836506) (3,0.8993686) (4,0.9531929) (5,0.9782285) (6,0.9898733) (7,0.9952897) (8,0.9978091) (9,0.9989809) (10,0.9995260) (11,0.9997795) (12,0.9998975) (13,0.9999523) (14,0.9999778) (15,0.9999897) (16,0.9999952)};
+\draw[Secondary,dashed,very thick] plot coordinates {(1,0.5348662) (2,0.7743927) (3,0.8816587) (4,0.9296951) (5,0.9512070) (6,0.9608406) (7,0.9651547) (8,0.9670867) (9,0.9679519) (10,0.9683394) (11,0.9685129) (12,0.9685906) (13,0.9686254) (14,0.9686410) (15,0.9686480) (16,0.9686511)};
+\draw[Muted,very thick] plot coordinates {(1,0.5348662) (2,0.5348662) (3,0.6088058) (4,0.6455288) (5,0.6741088) (6,0.7016700) (7,0.7270593) (8,0.7444965) (9,0.7638140) (10,0.7803138) (11,0.7938873) (12,0.8073780) (13,0.8197027) (14,0.8300971) (15,0.8403330) (16,0.8497399)};
+\draw[Negative,thick] plot coordinates {(1,0.5348662) (2,0.7651349) (3,0.8591574) (4,0.8923229) (5,0.8983899) (6,0.8924735) (7,0.8813401) (8,0.8680173) (9,0.8538582) (10,0.8394665) (11,0.8251100) (12,0.8109061) (13,0.7969052) (14,0.7831274) (15,0.7695794) (16,0.7562621)};
+\fill[Negative] (5,.89839) circle(1.2mm);
+\draw[Primary] (16,1)--(16.8,1.045) node[right] {Coverage};
+\draw[Secondary] (16,.96865)--(16.8,.94) node[right] {ORM};
+\node[right,Muted] at (16.8,.84974) {Vote};
+\node[right,Negative] at (16.8,.75626) {Count};
+\node[Muted] at (8.5,.385) {Attempts $N$};
+\end{scope}
+\end{tikzpicture}
+\caption[More attempts, different winners]{Exact SFT probability of returning the right words. Strict and minimum attain coverage. The final step and ORM coincide. The count head peaks at five draws.}
+\label{fig:search-curves}
+\end{figure}

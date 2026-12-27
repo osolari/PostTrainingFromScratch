@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\s in {6/Note,36/Move 2,66/Tail}{\node[Muted] at (\x,16) {\s};}
+\foreach \x in {0,30,60}{\node at (\x,8) {$0$};\node at (\x+12,8) {$1$};}
+\foreach \y/\x/\c in {0/12/Primary,-1/42/Secondary,-2/72/Primary,-3/12/Primary,-4/42/Secondary,-5/72/Primary,-6/0/Negative,-7/42/Secondary,-8/72/Primary}{
+ \foreach \i in {0,12,30,42,60,72}{\fill[Muted!12] (\i-5,4.6*\y-2) rectangle ++(10,4);}
+ \fill[\c] (\x-5,4.6*\y-2) rectangle ++(10,4);}
+\foreach \y/\s in {-1/1,-4/2,-7/3}{\node[anchor=east] at (-9,4.6*\y) {Play \s};}
+\foreach \y in {-11.5,-25.3}{\draw[Muted] (-6,\y)--(78,\y);}
+\node[Muted,align=left] at (97,-16) {One row\\per step};
+\end{tikzpicture}
+\caption[Which parameter receives a gradient?]{\IllustrativeTag\quad Rows for the first two calibration plays and the third. The note changes its active column. The two word cues remain the same.}
+\label{fig:search-matrix}
+\end{figure}

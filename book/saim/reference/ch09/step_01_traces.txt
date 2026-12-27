@@ -1,0 +1,11 @@
+id   steps   V  all   words
+M4   111   1   1   Air spreads blue light around
+M3   011   1   0   Air spreads blue light around
+O4   000   0   0   Rayleigh scattering favors shorter wavelengths
+O3   000   0   0   Rayleigh scattering favors shorter wavelengths
+I4   000   0   0   Ice melts in warm water
+I3   000   0   0   Ice melts in warm water
+D4   101   0   0   Air Air spreads blue light around
+D3   001   0   0   Air Air spreads blue light around
+cut (1, 1, 0) 0
+P(V)=0.534866 P(all)=0.401150

@@ -1,0 +1,174 @@
+\clearpage
+\markboth{Worked solutions for Chapter 9}{}
+\section*{Chapter 9 \quad Which step made the difference?}
+
+\phantomsection\label{sol:search-suffix}
+\begin{solutionbox}[to Exercise \ref{ex:search-suffix}]
+The verdicts are $(0,1,1)$ for $M_3$ and $(1,0,1)$ for $D_4$.
+The second \tok{Air} consumes no further card. The echo's
+suffix uses exactly the four remaining cards and stops.
+Only $M_3$ passes $V$. Neither process is valid. The original
+has a false count and the echo uses a card twice.
+\hyperref[ex:search-suffix]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-zero}
+\begin{solutionbox}[to Exercise \ref{ex:search-zero}]
+After \tok{Air}, $M$ is a legal completion. A continuation
+policy might give it no mass or miss it eight times with
+probability $(1-v)^8$ under independent draws of pass rate
+$v$. After \tok{Air Air} every extension contains two copies
+of a card available once. This obstruction holds for any
+append-only policy.
+\hyperref[ex:search-zero]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-joint}
+\begin{solutionbox}[to Exercise \ref{ex:search-joint}]
+By the union bound on the two failure events the lower
+limit is $0.6$, attained with disjoint failures. Coincident
+failures give the upper limit $0.8$. The chain rule multiplies
+$0.8$ by the chance of a valid second step given a valid first
+one in this group. The product $0.64$ requires that conditional
+chance to equal $0.8$.
+\hyperref[ex:search-joint]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-labels}
+\begin{solutionbox}[to Exercise \ref{ex:search-labels}]
+The count $K$ is binomial with parameters $4$ and $1/4$.
+Thus $\E[K/4]=1/4$ and $\Var(K/4)=3/64$. The binary label
+has mean $1-(3/4)^4=175/256$. Increasing the number of
+attempts drives this last mean toward one even when the
+probability per attempt stays at $1/4$.
+\hyperref[ex:search-labels]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-cross}
+\begin{solutionbox}[to Exercise \ref{ex:search-cross}]
+The minima are $1/4$ and $1/5$, so $M_3$ wins. The products
+are $6/49$ and $3/20$, so $D_4$ wins. Cancel the common last
+factor and solve $u(4/7)=(7/8)(1/5)$ for $u=49/160$.
+An increase of $9/160$ produces the tie. The minimum still
+prefers $M_3$.
+\hyperref[ex:search-cross]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{What can search recover?}
+
+\phantomsection\label{sol:search-subset}
+\begin{solutionbox}[to Exercise \ref{ex:search-subset}]
+There are $\binom83=56$ subsets of three indices, of which
+$\binom63=20$ miss $M$. Coverage is $9/14$. Independent
+resampling gives $1-(6/8)^3=37/64$ because it allows the
+same index to recur. A uniformly chosen triple of distinct
+indices from an iid sample has the fresh triple's law before
+conditioning on the pool. Hence the subset estimate is unbiased.
+\hyperref[ex:search-subset]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-loss}
+\begin{solutionbox}[to Exercise \ref{ex:search-loss}]
+The list must omit $M_4$ and contain both $D_4$ and $M_3$.
+Among lists omitting $M_4$, subtract those missing either
+required type and restore the intersection. The probability is
+$(1-a)^N-(1-a-b)^N-(1-a-c)^N+(1-a-b-c)^N$.
+At two draws this gives $2bc$, one term per order.
+\hyperref[ex:search-loss]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-branch}
+\begin{solutionbox}[to Exercise \ref{ex:search-branch}]
+Shared coverage is $h[1-(1-u)^k]$, since other openings
+cannot pass. Independent coverage is $1-(1-hu)^k$.
+Apply Jensen's inequality to the concave function
+$f(z)=1-(1-z)^k$ at a random success probability equal to
+$u$ with probability $h$ and zero otherwise. For $k>1$,
+$0<h<1$ and $u>0$ the shared coverage is strictly lower.
+\hyperref[ex:search-branch]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-prune}
+\begin{solutionbox}[to Exercise \ref{ex:search-prune}]
+Couple the runs by imagining all ungenerated suffixes.
+The original covers $M$ with probability $1-(1-m)^N$,
+the pruned run with $1-(1-3m/4)^N$. The loss is
+$(1-3m/4)^N-(1-m)^N$. Both runs cover the only fully
+valid trace $M_4$ equally often. Reinvesting the saved
+budget would change the comparison.
+\hyperref[ex:search-prune]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-vote}
+\begin{solutionbox}[to Exercise \ref{ex:search-vote}]
+The three traces each get one vote, so the first program
+returns $I$. Keeping only the first occurrence of each answer
+leaves $(I,M)$ and again returns $I$. Accumulate one vote
+per occurrence under its word string. Assert counts
+$(1,2)$ for $(I,M)$, winner $M$ and three charged attempts.
+Reverse the list to check that a unique winner stays fixed.
+\hyperref[ex:search-vote]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{What did the extra compute buy?}
+
+\phantomsection\label{sol:search-precision}
+\begin{solutionbox}[to Exercise \ref{ex:search-precision}]
+The smallest positive subnormal is $2^{-1074}$. Half of
+that rounds to zero, so both products tie and the selector
+returns $A$. Compare sums of log scores to recover $B$.
+Handle a zero factor explicitly as a log score of $-\infty$.
+Insert a zero in $B$ and require $A$ to win. Replacing zero
+by a fixed positive floor changes the ranking problem.
+\hyperref[ex:search-precision]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-debit}
+\begin{solutionbox}[to Exercise \ref{ex:search-debit}]
+Each draw needs a reservation of $7+1+3=11$ units.
+The charges are $11,10,10$, including one note per draw.
+Balances are $21,11,1$. The third reservation just fits.
+The fourth is impossible. Charging six predictions including
+the stop for every path misses the extra \tok{Air}
+in the discarded echo. Assert each debit before selection.
+\hyperref[ex:search-debit]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-stop}
+\begin{solutionbox}[to Exercise \ref{ex:search-stop}]
+Use the same ordered iid stream for both rules and the same
+deterministic $V$. Test a pass in position one, a pass only
+at $N$ and no pass. Require identical returned indices,
+coverage and correctness. Charge each rule only for the
+prefix it generates and checks. With an early pass the
+stopping rule spends less. Separate audit work on the saved
+list from deployment cost.
+\hyperref[ex:search-stop]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-pair}
+\begin{solutionbox}[to Exercise \ref{ex:search-pair}]
+Use one difference per pool, first success indicator minus
+second. The sum is $4$ and the sum of squares is $20$.
+The mean is $0.04$ with estimated standard error
+$\sqrt{(20-100(0.04)^2)/(99\cdot100)}\simeq0.0448$.
+This covers randomness in candidate pools for this fixed
+prompt and these fixed models. A claim about other prompts
+requires replication across prompts.
+\hyperref[ex:search-pair]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:search-shift}
+\begin{solutionbox}[to Exercise \ref{ex:search-shift}]
+Freeze the generator and ranker. Save ordered word paths
+and one independent uniform per path. Use two thresholds
+on each uniform for the probability of a correct note.
+Recompute all scores, keeping the same tie rule. First-draw
+word accuracy and word coverage must agree exactly.
+On $(M_3,D_3)$ the product chooses $M_3$. If only $D_3$
+becomes $D_4$, the product switches to the echo. Report
+the mean paired change over pools as well.
+\hyperref[ex:search-shift]{Return to the exercise.}
+\end{solutionbox}

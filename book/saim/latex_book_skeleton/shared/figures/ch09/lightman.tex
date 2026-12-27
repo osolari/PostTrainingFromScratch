@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x in {0,100,200,300,400,500}{
+ \draw[Rule] (.19*\x,-6)--++(0,38);
+ \node[below] at (.19*\x,-6) {$\x$};}
+\foreach \y/\s/\v/\c in {26/Vote/348/Muted,13/Outcome/362/Secondary,0/Process/391/Primary}{
+ \node[anchor=east] at (-2,\y) {\s};
+ \fill[\c] (0,\y-4.4) rectangle (.19*\v,\y+4.4);
+ \node[anchor=west,\c] at (.19*\v,\y) {$\v$};}
+\end{tikzpicture}
+\caption[How many of the 500 MATH problems were solved?]{\ExternalTag\quad Large-model results from \citet[Fig.~3]{prm} at the full budget of 1,860 candidates per problem. Length represents solved count out of 500.}
+\label{fig:search-lightman}
+\end{figure}

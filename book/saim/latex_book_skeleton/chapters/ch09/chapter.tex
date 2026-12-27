@@ -1,0 +1,41 @@
+\chapter[Process supervision, search and inference-time compute]{Process supervision, search\\and inference-time compute}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 9}}
+\label{ch:search}
+\chaptermark{Process supervision and search}
+\renewcommand{\codechapter}{ch09}
+
+\chapterpromise[Would you accept the work?]{Two children hand in
+the same five words in the same order. One made a counting
+mistake on the way. How could a perfect answer checker tell
+them apart?}
+
+\input{shared/figures/ch09/desk}
+
+Read the lower line. The child put down \tok{Air}, counted
+three cards left, then used all four. Chapter~\ref{ch:rlvr}'s
+verifier accepts the words. If we kept only that final bit,
+the mistake would disappear from the record.
+
+Now give the model four chances. Do we want the right answer
+somewhere on the desk, the right answer handed in, or a
+solution we can use to teach the next child? These events
+have different probabilities even when every attempt comes
+from the same frozen policy.
+
+\begin{objectives}
+Fit a process reward model to eight plays. Derive when its
+scores can be multiplied. Search the card tree, account for
+each discarded branch and compare selectors on identical
+draws and at a common spending limit.
+\end{objectives}
+
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 9 --check
+\end{lstlisting}
+\input{chapters/ch09/sections/01-traces}
+\input{chapters/ch09/sections/02-futures}
+\input{chapters/ch09/sections/03-marks}
+\input{chapters/ch09/sections/04-search}
+\input{chapters/ch09/sections/05-limits}
+\input{chapters/ch09/sections/06-pools}
+\input{chapters/ch09/exercises}

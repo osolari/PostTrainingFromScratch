@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–7 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–9 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -163,7 +163,7 @@ Survey §§9 and 11, Appendices F–G. Is an improvement due to better solutions
 5. **Inference budgets.** Vary response length, early stopping and budget forcing. Revisit the reasoning curves in the survey with the decoding rule attached to each series.
 6. **Matched selection.** Evaluate voting, outcome scoring and process scoring on the same candidates, then compare under a fixed total compute allowance.
 
-**Experiment.** Report the fraction of prompts with any correct candidate, the fraction with a correct selection and accuracy from a fresh single draw. Separate policy changes from search gains. Verify the published process-versus-outcome sampling budgets before using the figure.
+**Experiment.** The [Chapter 9 study](book/saim/reference/ch09/pools.csv) freezes the SFT menu and both families of Chapter 8 policies. Every trial supplies one separate draw and a list of 16 attempts on the same prompt. Given the first four SFT attempts, the strict verifier and the minimum step score both found all 1,949 available right answers on 2,048 lists. The minimum returned 312 more plays with every step correct. The [offline lab](book/saim/ch09/search.html) lets readers change the list and the decision rule. The [review](reports/C011/README.md) gives exact expectations, fixed-cost comparisons and corrections to the survey’s sampling budgets.
 
 ## Part V · Learning from models
 
@@ -223,7 +223,7 @@ Survey §§11–15 and Appendix H. How much of the apparent progress survives an
 
 Preserve the seven survey walkthroughs as transparent arithmetic examples. The small reader programs produce a separate record of measured behavior. A published figure carries the original citation, task, metric, budget and limitations. Keep those three forms of evidence visually distinct in the book.
 
-Assign split membership by underlying content before sampling variants. Join predictions by stable task identity and seed. Reject accidental overlap, missing rows, incompatible manifests and duplicated candidates. Use held-out prompts as the sampling units for prompt-level uncertainty. Keep offline candidate caches separate from fresh online rollouts. Measure variance empirically, especially when two algorithms use different reward normalizations.
+Assign split membership by underlying content before sampling variants. Join predictions by stable task identity and seed. Reject accidental overlap, missing rows, incompatible manifests and duplicated records. Keep repeated replies from distinct draws when the sampling law allows them. Use held-out prompts as the sampling units for prompt-level uncertainty. Keep offline candidate caches separate from fresh online rollouts. Measure variance empirically, especially when two algorithms use different reward normalizations.
 
 ## Migration and writing order
 

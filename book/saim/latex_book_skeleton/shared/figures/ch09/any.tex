@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \v in {0,.5,1}{
+ \draw[Rule] (0,\v*46)--(98,\v*46);
+ \node[left] at (0,\v*46) {$\v$};
+}
+\foreach \v in {0,.25,.5,.75,1}{\node[below] at (\v*98,0) {$\v$};}
+\draw[Muted,dashed,thick] (0,0)--(98,46);
+\foreach \k/\c/\y in {2/Secondary/27,8/Primary/40}{
+ \draw[very thick,\c] plot[domain=0:1,samples=55] ({98*\x},{46*(1-pow(1-\x,\k))});
+ \draw[very thick,\c] (101,\y)--(108,\y) node[right] {$K=\k$};}
+\draw[Muted,thick,dashed] (101,14)--(108,14) node[right] {Mean};
+\node[Muted] at (47,-11) {One continuation's success probability $v$};
+\node[Muted,above] at (17,47) {Expected label};
+\end{tikzpicture}
+\caption[An average and an any-pass label]{The dashed diagonal gives the expected fraction for every $K$. The upper curves show how a binary label saturates as the annotation budget grows.}
+\label{fig:search-any}
+\end{figure}

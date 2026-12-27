@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\s/\a/\b in {46/First/1/1,82/Second/0/0,118/Tail/1/0}{
+ \node[Muted] at (\x,11) {\s};
+ \foreach \y/\v in {0/\a,-11/\b}{
+ \ifnum\v=1\def\col{Primary}\else\def\col{Negative}\fi
+ \fill[\col] (\x-16,\y-4.5) rectangle ++(32,9);
+ \node[white] at (\x,\y) {$\v$};}}
+\node[anchor=east] at (29,0) {Move $C_j$};
+\node[anchor=east] at (29,-11) {Prefix $A_j$};
+\end{tikzpicture}
+\caption[Local validity can recover after a mistake]{\IllustrativeTag\quad On the echo $D_4$ the tail is locally correct. The earlier error remains in the prefix.}
+\label{fig:search-marks}
+\end{figure}
