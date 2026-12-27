@@ -52,9 +52,15 @@ Chapter 3 uses survey §§2.3, 3, 5.2 and 8.4, the supplied E.3 scores and the I
 
 For best-of-N, the book distinguishes the original policy, its restriction to a menu and the law after selection. It derives the exact discrete law with a first-maximum tie rule. The expression log N − (N−1)/N bounds the divergence relative to the proposal. It need not equal that divergence. The final supervised updates run on copies, leaving both saved models available for later chapters. The original survey, its illustrations and the historical verifier are preserved.
 
+## Assigning terminal credit
+
+Chapter 4 follows §§2.1–2.2 and 2.4 for the MDP, divergence and GAE, §§5.3 and 8.1 for the token and sequence formulations, and §13 for the distinction between a distributional solution and an optimizer. The [source review](../reports/C006/README.md) follows Appendices B, C.1, C.3–C.4 and E.3. This chapter derives the policy gradient before introducing a surrogate. It uses the trained Chapter 3 coefficients throughout. E.3’s illustrative PPO rollout stays separate.
+
+The chapter includes the terminal KL term, spells out the effect of tied maximizers and treats the sample mean as dependent on the action it centers. The variance-minimizing scalar baseline weights returns by squared score norms in the chosen coordinates. A last-word critic that confuses the two prefixes offers a concrete way to check which GAE errors cancel.
+
 ## Review before moving material
 
-- **Chapters 4–6.** State the support and normalization conditions of the KL optimum and the comparison graph assumptions in DPO. Work both signs of the PPO advantage. Distinguish clipping the surrogate from bounding every policy change.
+- **Chapters 5–6.** Carry forward the support and normalization conditions of the KL optimum and state the comparison graph assumptions in DPO. Work both signs of the PPO advantage. Distinguish clipping the surrogate from bounding every policy change.
 - **Chapters 6 and 12.** The two panels of `fig:dpo_ppo_pareto` require separate task descriptions. The supplied left image shows IMDb sentiment. The right panel shows TLDR summarization. Confirm model, metric and paper version before reuse. Check the two different horizontal scales in the reward overoptimization panels independently.
 - **Chapters 7–9.** Specify the standard deviation convention in the group estimator. A tied group can zero the relative advantage while a separate KL contribution remains. In [Lightman et al., Figures 3 and 4a and Appendix C](https://arxiv.org/pdf/2305.20050), distinguish 500 held-out problems from the 1,860 solutions per problem used for the large comparison. Best-of-500 belongs to the separate small-model comparison. [DeepSeek-R1 v1, Figure 2 and Table 2](https://arxiv.org/pdf/2501.12948v1) uses 16 draws per question to estimate the training curve's average accuracy. Table 2 reports R1-Zero at 71.0% pass@1 and 86.7% consensus with 64 draws. Preserve the decoding rule with every number.
 - **Chapters 10–12.** Keep training labels, selection scores and independent evaluation separate. In the production recipes, identify which checkpoint supplies each candidate, judgment and target.

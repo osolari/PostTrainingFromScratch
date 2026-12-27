@@ -1,0 +1,188 @@
+\clearpage
+\section{The price of changing a policy}
+\label{sec:rl-gibbs}
+
+Maximizing the fitted score alone sends all probability to $D$.
+Chapter~\ref{ch:reward} found no training comparison involving that
+reply. How far should we let an extrapolation move the policy?
+
+Freeze $q$ and choose a price $\beta>0$ in reward units per nat.
+Write $p$ for a candidate distribution. We will maximize
+\begin{equation}\label{eq:rl-cost}
+ J_\beta(p)=\E_p R-\beta\DKL(p\Vert q),\qquad
+ \DKL(p\Vert q)=\sum_{y:p_y>0}p_y\log\frac{p_y}{q_y}.
+\end{equation}
+Finite cost requires $p\ll q$, meaning $p_y=0$ wherever $q_y=0$.
+The direction matters. For example, $p$ may discard a reply
+available to $q$.
+
+\input{shared/figures/ch04/support}
+
+Recall the menu mass $c\simeq0.04956256$. For any policy supported on
+the menu, $\pi_4(y\mid x)=c q_y$ on every path that it takes, so
+\[
+ \DKL(p\Vert\pi_4)=\DKL(p\Vert q)-\log c
+                   \simeq \DKL(p\Vert q)+3.00452 .
+\]
+We would pay over three nats just to restrict the vocabulary paths
+in this way. The constant leaves the maximizer on the menu unchanged.
+It matters immediately under a hard budget of, say, one nat. That
+budget is feasible relative to $q$ and impossible relative to $\pi_4$
+for any law confined to the menu.
+
+\begin{keyidea}
+Always name both laws. The reference for every reported divergence
+in the experiment is the four-reply conditional law $q$.
+\end{keyidea}
+
+\clearpage
+\subsection*{Charge the policy at the moment it acts}
+
+The log ratio on any complete path is a sum of log ratios by the
+chain rule. Take the expectation under $p$, collect visits to the
+same prefix $s$ and condition on the next action. With $\rho_p(s)$
+the probability of reaching $s$,
+\begin{align}
+ \DKL(p\Vert q)
+ &=\E_{Y\sim p}\sum_{t=1}^T
+      \log\frac{p(a_t\mid s_t)}{q(a_t\mid s_t)}\nonumber\\
+ &=\sum_{s:\rho_p(s)>0}\rho_p(s)
+        \DKL\big(p(\cdot\mid s)\Vert q(\cdot\mid s)\big).
+ \label{eq:rl-chain}
+\end{align}
+A forced action in both laws costs zero. A single realized log
+ratio can be negative, even though every conditional divergence
+in the second line is nonnegative.
+
+\input{shared/figures/ch04/charges}
+
+If $p$ initially equals $q$, every term is zero. Once they differ,
+a token-level payment for the same objective is
+\[
+ \widetilde r_t=\mathbf1_{\{t=T\}}R(y)
+             -\beta\log\frac{p(a_t\mid s_t)}{q(a_t\mid s_t)} .
+\]
+Include the stop even when the last word has already fixed the
+text. In our restricted tree it is forced. In the original generator
+the probability of stopping can change. Skipping that term changes
+the objective whenever its expected contribution is nonzero.
+
+\begin{notebox}[Which policy supplies the prefixes?]
+Equation~\eqref{eq:rl-chain} uses the candidate policy's reach
+probabilities. Reusing an old batch leaves the prefixes distributed
+under the old policy. Recomputing both policies' logits on those prefixes
+alone does not change the distribution of visits.
+\end{notebox}
+
+\clearpage
+\subsection*{Solve for the distribution before training it}
+
+The introduction gave a formula for the optimum. We now derive it
+on the simplex of supported replies. Keep the support finite and
+the rewards finite. For interior $p$ introduce a multiplier $\nu$
+for $\sum_y p_y=1$. Differentiating
+$J_\beta(p)+\nu(1-\sum_y p_y)$ gives
+\[
+ R(y)-\beta\left(\log\frac{p_y}{q_y}+1\right)-\nu=0 .
+\]
+The common factor $\exp(-1-\nu/\beta)$ normalizes the solution.
+For each supported reply the Gibbs law is
+\begin{equation}\label{eq:rl-gibbs}
+ p_\beta(y)=\frac{q_y e^{R(y)/\beta}}{Z_\beta},
+ \qquad Z_\beta=\sum_{y:q_y>0} q_y e^{R(y)/\beta}.
+\end{equation}
+Set $p_\beta(y)=0$ off support. The Hessian on the interior is
+$-\beta\operatorname{diag}(1/p_y)$, negative definite even before
+restriction to the tangent space $\sum_y v_y=0$.
+
+\begin{proposition}[A certificate for every candidate]\label{prop:rl-gap}
+For every $p\ll q$ on this finite menu, including points on its
+boundary,
+\[
+ J_\beta(p_\beta)-J_\beta(p)=\beta\DKL(p\Vert p_\beta).
+\]
+Thus $p_\beta$ uniquely maximizes the objective over distributions.
+\end{proposition}
+\begin{proof}
+On the support of $p$, substitute
+$\log p_\beta(y)=\log q_y+R(y)/\beta-\log Z_\beta$
+into the divergence. This gives
+$\beta\DKL(p\Vert p_\beta)=\beta\log Z_\beta-J_\beta(p)$.
+Set $p=p_\beta$ to evaluate the maximum, then use nonnegativity
+and the equality condition for KL divergence.
+\end{proof}
+
+For a countable set, sufficient extra conditions are $0<Z_\beta<\infty$
+and $\E_{p_\beta}|R|<\infty$, with the comparison restricted to laws
+with finite absolute reward moment and finite KL cost. These make
+the substitution legitimate. Normalizing an infinite series alone
+does not rule out subtracting two infinities.
+
+On our tree both rows can realize the solution at any finite
+$\beta>0$. The certificate also measures the shortfall of a
+restricted model that cannot realize it. It makes no claim about
+how quickly a particular optimizer can close the gap.
+
+\clearpage
+\subsection*{How the optimum chooses the first word}
+
+At $\beta=1$ we can multiply by integers. The factors in menu order
+are $6,2,1,36$. The repeated word earns a second factor of six.
+Their average under $q$ is $Z_1\simeq4.574658$. For the child,
+\[
+ p_1 \simeq (0.70152,\ 0.12876,\ 0.03351,\ 0.13621).
+\]
+The chance of starting with \tok{Air} rises to $0.83773$. But the
+first payment is still zero. How could we compute that choice
+without assigning an immediate reward to the word?
+
+For each prefix $s$ define
+$Z(s)=\E_q[\exp(R(Y)/\beta)\mid s]$. At a terminal leaf use its
+known exponential reward. Averaging over descendants gives
+\begin{equation}\label{eq:rl-backup}
+ Z(s)=\sum_a q(a\mid s) Z(sa),\qquad
+ p_\beta(a\mid s)=q(a\mid s)\frac{Z(sa)}{Z(s)} .
+\end{equation}
+The second identity follows by dividing the tilted mass of a child
+by that of its parent, just as in \eqref{eq:rl-conditional}.
+
+\input{shared/figures/ch04/backup}
+
+At $H$ we get $Z(H)=6(1-d)+36d$. Hence
+$p_1(D\mid H)=36d/Z(H)\simeq0.16259$. Multiplying by the new
+opening probability recovers $p_1(D)$.
+
+Compare this recursion with Figure~\ref{fig:rl-values}.
+There we averaged future rewards under the current policy.
+Here we average their exponentials under the reference. Jensen's
+inequality gives $\beta\log Z(s)\ge\E_q[R\mid s]$, strictly when
+the supported continuations have different payoffs. Using the mean
+reward as the exponent would undervalue the branch with a rare,
+high-scoring continuation.
+
+\clearpage
+\subsection*{At what price does the echo win?}
+
+Take the ratio of two entries of \eqref{eq:rl-gibbs}. A prompt-wide
+shift in $R$ disappears. Multiplying all rewards by a positive factor
+has the same effect as dividing $\beta$ by that factor. In particular,
+\[
+ \log\frac{p_\beta(D)}{p_\beta(M)}
+ =\log\frac{q_D}{q_M}+\frac{\log6}{\beta} .
+\]
+The initial odds favor $M$ by about $30.90$ to one. The two replies
+trade places at $\beta=\log6/\log(q_M/q_D)\simeq0.52226$.
+
+\input{shared/figures/ch04/crossing}
+
+\sourcepart{05_gibbs}{31}{37}{Subtract the highest supported reward. The common factor cancels.}{rl-gibbs}
+\transcript[firstline=1,lastline=7]{05_gibbs}
+
+Each price defines a different objective in the last column.
+Compare mean reward and exact hits separately.
+
+As $\beta\to\infty$, all factors approach one. As $\beta\downarrow0$,
+subtract the largest supported reward as in the code. Only maximizers
+retain positive factors. Ties preserve their relative reference odds.
+At $\beta=0$ itself every law on the supported maximizers is optimal
+if we retain the same domain.

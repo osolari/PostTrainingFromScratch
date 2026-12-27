@@ -1,0 +1,135 @@
+\clearpage
+\section{Two tests against exact answers}
+\label{sec:rl-control}
+
+First hold the policy fixed. How noisy would training be if we had
+to sample? Next remove sampling noise and train the five logits.
+Does the resulting policy attain the value we derived? Keeping the
+experiments separate makes it possible to diagnose either failure.
+
+\subsection*{Predict an error before sampling}
+
+Fix the child tag and sample from $q$ with replacement. For one
+reply draw let $X$ be the five-dimensional estimate from
+\eqref{eq:rl-reinforce} with one fixed baseline per decision as in
+Section~\ref{sec:rl-values}. For the mean $\bar X_B$ of $B$
+independent copies, independence and unbiasedness give
+\[
+ \E\norm{\bar X_B-g}^2
+ =\frac{1}{B}\sum_{y\in\mathcal C} q_y\norm{X(y)-g}^2,\qquad
+ g=\nabla_z F\big|_{p_z=q}.
+\]
+Indeed, after expanding the squared norm, every product of centered
+vectors from distinct draws has expectation zero. We can therefore
+predict root mean squared error (RMSE) for any batch size using only
+the four vectors. For $B=32$ and the value baseline, the prediction
+is $\sqrt{0.324759/32}\simeq0.10074$.
+
+\sourcepart{06_control}{14}{25}{Compress each batch to four frequencies. Use the same draws for each baseline.}{rl-draws}
+
+We generate 4,096 batches per size, restarting the random stream at
+seed 42 for each size. Within a size all baselines see identical
+draws. Across sizes the streams overlap. The calculation averages
+squared Euclidean errors over batches and takes one square root at
+the end. Each coordinate uses the same logit units. Changing
+parameterization would change the metric.
+
+\clearpage
+\subsection*{What the random draws missed}
+
+\transcript[firstline=1,lastline=7]{06_control}
+\input{shared/figures/ch04/errors}
+
+The observed error with the value baseline and 32 replies is
+$0.101369$. Predicting the return gives a useful baseline.
+The weighted baseline cuts the error further. Both were computed
+ahead of sampling, using the full distribution. A learned critic
+would need data to estimate its values, and could accidentally
+reuse the action it is supposed to center.
+
+The fork helps explain the variation between batches. A batch of
+32 has probability
+\[
+ (1-q_D)^{32}\simeq0.572
+\]
+of containing no repeated answer. With the value baseline, the
+contribution from a draw of $M$ to the repeat coordinate is
+$d^2\log6$. A draw of $D$ contributes $(1-d)^2\log6$, about
+955 times as much. With the weighted baseline, either draw
+contributes $d(1-d)\log6$.
+
+\begin{notebox}[A diagnostic for a long run]
+Resampling can reduce the noise around the target. It cannot fix a
+missing normalizer, a mistaken terminal flag or an action-dependent
+baseline. Test those by summing all four estimator vectors with
+their actual probabilities. Inspect the mean before tuning a batch
+size.
+\end{notebox}
+
+\clearpage
+\subsection*{Train the two rows}
+
+Now freeze $q$ as the reference and let $p=p_z$ move. Use $\beta=1$
+and restart from $z=\tok{logits}(q)$. The adjusted reward for a
+given leaf is $L_z(y)=R(y)-\beta\log(p_z(y)/q_y)$. Differentiating
+both occurrences of $p_z$ gives
+\begin{align*}
+ \nabla_z J_\beta(p_z)
+ &=\E_{p_z}\!\left[L_z(Y) S_z(Y)\right]
+    +\E_{p_z}\!\left[\nabla_z L_z(Y)\right]\\
+ &=\E_{p_z}\!\left[L_z(Y) S_z(Y)\right]-\beta\E_{p_z} S_z(Y)\\
+ &=\E_{p_z}\!\left[L_z(Y) S_z(Y)\right].
+\end{align*}
+This cancellation justifies using the adjusted rewards as fixed
+weights in the score estimator at the current policy. It depends
+on the law of the draw. The first step uses $L_z=R$. At the Gibbs
+solution every $L_z(y)$ equals $\beta\log Z_\beta$, so the expected
+gradient vanishes.
+
+\sourcepart{06_control}{28}{37}{One exact gradient per step. The reference stays at its original value.}{rl-ascent}
+\transcript[firstline=8]{06_control}
+
+The update adds the gradient with learning rate one. Every step
+evaluates all four leaves. The last column compares $J_1$ with
+$\log Z_1$ and the program independently computes the same gap
+as $\DKL(p_z\Vert p_1)$. After 200 steps the gap is about
+$2\cdot10^{-11}$ in reward units. This checks one run. A larger step
+can overshoot, and a shared parameterization need not reach the
+same optimum.
+
+\clearpage
+\subsection*{The right first word and the wrong reply}
+
+\input{shared/figures/ch04/path}
+
+At step 10 the child sees \tok{Air} first with probability $0.8214$.
+By step 50 this rises to $0.8372$. Yet the probability of the
+demonstration falls from $0.7606$ to $0.7011$. The difference between
+the two curves is exactly $p_z(D)$. Learning to start well and
+learning to continue well are different objectives here.
+
+Open \tok{book/saim/ch04/control.html}. Lower $\beta$ from one to
+one half. Follow the split after \tok{Air}, then switch the reward
+to the indicator of $M$. With the reference and price held fixed, this rule now favors
+completing the demonstration. Both the ranking and the reward scale
+have changed. Exact agreement with the training text is a narrow
+test of behavior on one familiar question.
+
+\begin{keyidea}
+The fitted scorer rewards a repeat that no comparison evaluated.
+Solving the optimization problem more accurately makes the policy
+better at exploiting that assumption. A certificate for the
+objective cannot certify the scorer.
+\end{keyidea}
+
+Keep \tok{book/saim/reference/ch04/control.json} in the companion. It stores
+the reference, token payments, exact prefix values and advantages
+at that reference for both readers, plus the $\beta=1$ optimum.
+Once the policy moves, recompute its values. For DPO, retain the
+identity~\citep{rafailov2023direct}
+\[
+ R(y)-R(y')=\beta\log\frac{p_\beta(y)\,q(y')}{p_\beta(y')\,q(y)} .
+\]
+For PPO we face a more immediate question. If a batch came from
+yesterday's policy, how many updates can we take on it before its
+choices cease to represent today's policy?

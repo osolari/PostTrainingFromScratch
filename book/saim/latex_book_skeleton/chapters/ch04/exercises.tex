@@ -1,0 +1,137 @@
+\clearpage
+\section*{Exercises}
+\phantomsection
+\addcontentsline{toc}{section}{Exercises}
+\markboth{Chapter 4 exercises}{}
+Use the child menu $(M,O,I,D)$, the fitted count reward and $\gamma=1$.
+At the reference $q$, write $H$ for the opening \tok{Air},
+$h=q_M+q_D$ and $d=q_D/h$.
+
+\begin{exercise}[One word of memory]\label{ex:rl-memory}
+Could a policy reading only the tag and the previous word generate
+exactly $q$ on the four replies, with no other output possible?
+Compare its predictions after \tok{Air} and \tok{Air Air}. Why can
+the Chapter 2 model still supply the reference?
+\hyperref[sol:rl-memory]{Solution.}
+\end{exercise}
+
+\begin{exercise}[The price of another cue]\label{ex:rl-price}
+Increase only the fork logit $z_D$ for repeating \tok{Air}. At $q$,
+compute the derivatives of expected reward and of the probability
+of an exact $M$ hit. How much reward does the change buy per unit
+of lost hit probability?
+\hyperref[sol:rl-price]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Information in the five logits]\label{ex:rl-fisher}
+Let $S=\nabla_z\log p_z(Y)$, with $Y$ drawn at $p_z=q$.
+Derive the two diagonal blocks of the Fisher matrix $\E[SS^\top]$.
+Prove that the off-diagonal blocks vanish even though the first
+decision determines whether the second occurs. Find the rank.
+\hyperref[sol:rl-fisher]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Drawing a word that never appears]\label{ex:rl-mask}
+For convenience a sampler independently draws both decisions every
+time. It uses the second only after $H$, yet multiplies both scores
+by $R(Y)$ on every path. Does this bias the gradient? Calculate
+the increase in the trace of its covariance. Give a test for the bug.
+\hyperref[sol:rl-mask]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A sampler that might suppress repeats]\label{ex:rl-power}
+Suspect a decoder of banning $D$. Reject the claim that it samples
+from $q$ if no repeat appears in $n$ independent replies. Choose
+the smallest fixed $n$ with false alarm probability at most $5\%$.
+Would 32 replies suffice? Which alternatives escape this test?
+\hyperref[sol:rl-power]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{Credit across time}
+
+\begin{exercise}[A critic with perfect training error]\label{ex:rl-fit}
+Draw one reply. Before the policy update, fit a separate scalar
+at every visited prefix to its realized return. Freeze this critic.
+What happens to the Monte Carlo policy gradient on that reply?
+What changes if the update uses a fresh draw and a fixed default
+at unvisited prefixes?
+\hyperref[sol:rl-fit]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A cut after the first word]\label{ex:rl-cut}
+A buffer fills just after the child policy emits \tok{Air}. The
+episode continues elsewhere. Using exact values under $q$, compute
+the first TD residual with a bootstrap at the cut. Compute it again
+if the buffer marks the cut as terminal with zero reward. What
+happens to the sign of the update to the opening logit?
+\hyperref[sol:rl-cut]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A forced step that changes the estimate]\label{ex:rl-delay}
+On paths through $H$, insert a forced, zero-reward transition
+immediately before the fork. Give its two endpoints the same exact
+value. Prove how this changes the conditional mean and variance
+of the root GAE estimate given $H$. Use exact values throughout
+and keep the terminal scores fixed.
+\hyperref[sol:rl-delay]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A derivative through the baseline]\label{ex:rl-stop}
+For a sampled reply $Y$ held fixed, a program differentiates
+$(R(Y)-b(z))\log p_z(Y)$ for ascent. Derive the error in the
+expected gradient. If $b(z)=\E_{p_z}R$, does this error rotate the
+mean direction? Suggest a test using a constant reward.
+\hyperref[sol:rl-stop]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Selecting a trace parameter]\label{ex:rl-tune}
+With one fixed approximate critic, compare $\lambda=0,1/2,1$
+for estimating the gradient at $q$ from 16 replies. Design a
+paired experiment to select $\lambda$ and report its performance
+against Monte Carlo. How would you distinguish bias from noise?
+\hyperref[sol:rl-tune]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{What a divergence budget buys}
+
+\begin{exercise}[Which policy sets the support?]\label{ex:rl-support}
+Delete $D$ from the reference and renormalize to obtain $q'$.
+A new policy assigns mass $\epsilon\in(0,1)$ to $D$ and divides
+the remainder in proportion to $q'$. Compare the two directions
+of KL divergence. Which one forbids a new reply at finite cost?
+\hyperref[sol:rl-support]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Paying for the first cue only]\label{ex:rl-cap}
+Return to the original $q$. At $\beta=1$, cap the reward for $D$
+at $\log 6$. Starting with the original optimum, compute the new
+probabilities of $M$ and $D$ by rescaling a single weight. Does
+this restore the reference probability of a repeat given $H$?
+\hyperref[sol:rl-cap]{Solution.}
+\end{exercise}
+
+\begin{exercise}[When does the hit probability peak?]\label{ex:rl-peak}
+Write $u_t=p_{1/t}$ for the optimum at inverse temperature $t>0$,
+with $u_0=q$. Differentiate its mean reward $\mu(t)$, its divergence
+$K(t)=\DKL(u_t\Vert q)$ and $\log u_t(M)$. Show that the exact
+hit probability has a unique interior maximum. Locate it numerically.
+\hyperref[sol:rl-peak]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Subtracting the wrong maximum]\label{ex:rl-underflow}
+Use the reference $q'$ with $D$ deleted, represented by a zero in
+the fourth slot. A program subtracts the largest of all four rewards
+before dividing by $\beta=10^{-3}$ and exponentiating in binary64.
+Predict the failure and give an implementation that respects support.
+\hyperref[sol:rl-underflow]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Five draws or a change of policy?]\label{ex:rl-budget}
+Match the KL divergence from $q$ of Chapter 3's best of five to
+that of a Gibbs optimum. Design the comparison and compute the
+mean reward and exact hit probability of each. Which winner can
+you predict before calculating the numbers? What cost differs?
+\hyperref[sol:rl-budget]{Solution.}
+\end{exercise}

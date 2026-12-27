@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\k/\w in {46/1/Air,79/2/Air,112/3/spreads}{
+ \node at (\x,24) {$\k$.\ \tok{\w}};
+}
+\foreach \y/\name/\a/\b in {13/Exact/1.7356/0,0/{Aliased}/0/1.7356}{
+ \node[anchor=east] at (28,\y) {\name};
+ \node[fill=SAIMLavenderLight,minimum width=29mm,minimum height=8mm] at (46,\y) {$0.6234$};
+ \node[fill=SecondaryPale,minimum width=29mm,minimum height=8mm] at (79,\y) {$\a$};
+ \node[fill=SecondaryPale,minimum width=29mm,minimum height=8mm] at (112,\y) {$\b$};
+}
+\draw[arrPrimary] (79,8.5)--(112,4.5);
+\node[text=Muted] at (79,-11) {Weights for action 2};
+\node at (79,-19) {$1$};
+\node at (112,-19) {$\lambda$};
+\end{tikzpicture}
+\caption[A residual arrives one step late]{First three TD residuals
+on $D$ with $\gamma=1$. Confusing two prefixes shifts the surprise
+onto a forced word. A shorter trace passes less of it back.}
+\label{fig:rl-alias}
+\end{figure}

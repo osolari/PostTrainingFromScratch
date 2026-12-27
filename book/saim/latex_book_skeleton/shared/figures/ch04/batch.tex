@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\j in {6/1,24/2,42/3,60/4}{
+ \node[minimum size=10mm,draw=Secondary,fill=SecondaryPale,rounded corners=1pt] (b\j) at (\x,0) {$R_\j$};
+}
+\node[draw=Negative,fill=NegativePale,minimum size=10mm,rounded corners=1pt] at (6,0) {$R_1$};
+\draw[Secondary,thick] (19,-7)--(19,-10)--(65,-10)--(65,-7);
+\draw[arrSecondary] (42,-10)--(42,-15)--(87,-15);
+\node[anchor=west,text=Secondary] at (87,-15) {$\bar R_{-1}\,S_1$};
+\draw[Negative,thick] (1,7)--(1,10)--(65,10)--(65,7);
+\draw[arrPrimary] (33,10)--(33,15)--(87,15);
+\node[anchor=west,text=Negative] at (87,15) {$\bar R\,S_1$};
+\node[anchor=west,text=Muted,font=\footnotesize] at (75,0) {Score of draw 1};
+\end{tikzpicture}
+\caption[The cost of including your own reply]{Only the upper average
+contains a reward paired with its own score vector. With four draws
+the expected subtraction is one quarter of the gradient.}
+\label{fig:rl-batch}
+\end{figure}

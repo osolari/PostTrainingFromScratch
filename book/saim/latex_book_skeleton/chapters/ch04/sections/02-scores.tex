@@ -1,0 +1,113 @@
+\clearpage
+\section{Differentiating an expectation over words}
+\label{sec:rl-scores}
+
+Consider two payoffs on the same four strings. One counts cues.
+The other returns $\mathbf 1_{\{y=M\}}$. An equality test has no useful
+derivative with respect to a word. Yet we can differentiate the
+probability of passing it.
+
+Fix $x$ and let $p_\theta$ have positive differentiable probabilities
+on a fixed finite set. Hold the function $R$ fixed. The
+\emph{score} in statistics is $S_\theta(y)=\nabla_\theta\log p_\theta(y)$,
+a vector. The reward model's score $R(y)$ is a scalar. Taking
+the gradient of the expected payment $F(\theta)$ gives
+\begin{align}
+ F(\theta)&=\sum_y p_\theta(y)R(y),\nonumber\\
+ \nabla_\theta F
+ &=\sum_y p_\theta(y)\,R(y)\,
+                 \frac{\nabla_\theta p_\theta(y)}{p_\theta(y)}
+   =\E_{p_\theta}[R(Y)S_\theta(Y)] .\label{eq:rl-reinforce}
+\end{align}
+This is the score-function identity behind
+REINFORCE~\citep{williams}. Sampling $Y$ once from the current
+policy and returning the vector inside the expectation gives an
+unbiased estimator. We can check it by summing four terms.
+
+\input{shared/figures/ch04/flow}
+
+For a fixed draw,
+minimize $-\operatorname{stopgrad}(R(Y))\log p_\theta(Y)$. Its
+\emph{negative} gradient is the ascent vector above. The derivative
+acts on the log probability of the observed path. If the payoff
+itself depends on $\theta$, the product rule also gives
+$\E_{p_\theta}[\nabla_\theta R_\theta(Y)]$. We will evaluate this
+extra term for the KL cost in Section~\ref{sec:rl-control}.
+
+\subsection*{What if only the demonstration pays?}
+
+Put $R(y)=\mathbf1_{\{y=M\}}$. Exactly one term survives,
+\[
+ \nabla_\theta\Pr_\theta(Y=M)
+ =p_\theta(M)\,\nabla_\theta\log p_\theta(M).
+\]
+For the same policy and prompt, this is the ascent direction for
+the summed log likelihood of $M$ scaled by the chance of drawing it.
+A supervised teacher supplies $M$ on every visit. An uncentered
+one-draw policy gradient gives zero until the policy finds $M$
+by itself. For a rare answer these two ways of estimating a useful
+direction have very different sampling costs.
+
+\clearpage
+\subsection*{Do the arithmetic for the first word}
+
+For a softmax row $v$, $\nabla_z\log v_a=e_a-v$. The chain rule
+for a path gives $S_z(y)=\sum_{t=1}^T\nabla_z\log p_z(a_t\mid s_t)$.
+The three root entries of $S_z(M)$ and $S_z(D)$ coincide.
+The last two entries distinguish them. A forced action contributes
+$\nabla_z\log 1=0$.
+
+\sourcepart{02_scores}{17}{30}{One row per reply. A path that misses the fork contributes two zeros.}{rl-scores}
+
+Pick coordinate $z_H$. The derivative of the log probability is
+$1-h$ on $M,D$ and $-h$ on $O,I$. With $p=q$ we get
+\[
+ \partial_{z_H}F
+ = (1-h)\big[q_M\log6+2q_D\log6\big]-h q_O\log2 .
+\]
+The omitted term is $-h q_I\cdot 0$. Even an answer that begins
+with \tok{Rayleigh} tells us something about the logit of \tok{Air}.
+
+\input{shared/figures/ch04/sum}
+
+Now differentiate the hit probability $h(1-d)$. In coordinate $z_D$
+its derivative is $-hd(1-d)<0$. For the learned reward the derivative
+is $hd(1-d)[R(D)-R(M)]>0$. The two objectives disagree even at the
+starting policy.
+
+\clearpage
+\subsection*{Back to the 288 original entries}
+
+What if we changed the SFT weights themselves? Denote the full table
+by $W$ and let $\ell_W(y)=\log\pi_W(y\mid x)$. On the fixed menu
+$q_W(y)=e^{\ell_W(y)}/c_W$, where $c_W=\sum_{u\in\mathcal C}e^{\ell_W(u)}$.
+Thus
+\begin{align*}
+ \nabla_W\log q_W(y)
+ &=\nabla_W\ell_W(y)-\sum_{u\in\mathcal C}q_W(u)\nabla_W\ell_W(u),\\
+ \nabla_W\E_{q_W}R
+ &=\sum_y q_W(y)\big(R(y)-\E_{q_W}R\big)\nabla_W\ell_W(y).
+\end{align*}
+The centering here differentiates the normalizer. Dropping it would
+give a nonzero derivative even for $R\equiv 1$ whenever
+$\nabla_W c_W\ne0$. Chapter~1's function \tok{gradient} computes
+$-\nabla_W\ell_W$, which reverses the sign of the multiplier below.
+
+\sourcepart{02_scores}{33}{38}{Reuse the complete negative log likelihood gradient, including the stop.}{rl-table}
+\transcript[firstline=1,lastline=3]{02_scores}
+
+The first number on the gradient line agrees with the start row.
+In fact $\partial_{W_{\rm start,Air}}\ell_W=\mathbf1_H-
+\pi_W(\text{Air}\mid x,\text{start})$. The second term cancels
+after centering. The child row acts again at every subsequent
+prediction, including the one after a repeated word. Its derivative
+is larger. No information about these shared effects is present in
+the five free logits.
+
+\begin{notebox}[Two ways to catch a sign error]
+Step 2 perturbs each free logit by $\pm10^{-5}$ and compares central
+differences to the expectation. The optional
+\tok{ch04/check\_with\_torch.py} also differentiates the normalized
+four complete likelihoods with respect to the original table. Both
+checks use ascent on the expected reward.
+\end{notebox}

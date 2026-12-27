@@ -1,0 +1,131 @@
+\clearpage
+\section{How far should credit travel?}
+\label{sec:rl-gae}
+
+Suppose we have a prediction $\widehat V(s)$ of the remaining
+return. We can wait for the reply to end or take one step and
+predict the rest. This second operation is called \emph{bootstrapping}.
+With a discount $\gamma\in[0,1]$, define
+$G_t^\gamma=\sum_{j=t}^T\gamma^{j-t}r_j$. Let $V^\gamma,Q^\gamma$
+refer to this return. Our calculations keep $\gamma=1$ so that
+a longer answer incurs no extra discount.
+
+The one-step target is $r_t+\gamma\widehat V(s_{t+1})$. Subtract
+the prediction we made before acting to form the temporal-difference
+(TD) residual
+\begin{equation}\label{eq:rl-td}
+ \delta_t=r_t+\gamma\widehat V(s_{t+1})-\widehat V(s_t),
+ \qquad \widehat V(s_{T+1})=0 .
+\end{equation}
+For the exact critic, conditioning on $(s_t,a_t)$ gives
+$Q^\gamma(s_t,a_t)-V^\gamma(s_t)$ by iterated expectation.
+Here the reward and next state are determined by the action. Thus
+the equality holds on the individual transition.
+
+\input{shared/figures/ch04/td}
+
+On the final step of $M$, $\delta_T=\log6+0-\log6=0$. Receiving a
+positive reward can be entirely unsurprising. If we instead stop
+recording after \tok{Air} and generation continues, $V(H)$ still
+belongs in the target. Setting it to zero would turn a favorable
+opening into an apparent mistake.
+
+\begin{keyidea}
+A stop belongs to the response. A cut can belong to the way we
+collect it. Only a true terminal state has no future by definition.
+If a task itself ends at a time limit, specify the payoff there.
+\end{keyidea}
+
+\clearpage
+\subsection*{From one step to every horizon}
+
+Keep $n=T-t+1$ actual transitions from the current position.
+For $1\le k\le n$, predict the tail only after observing $k$ payments,
+\begin{align*}
+ \widehat A_t^{(k)}
+ &=\sum_{j=0}^{k-1}\gamma^j r_{t+j}
+   +\gamma^k\widehat V(s_{t+k})-\widehat V(s_t)\\
+ &=\sum_{j=0}^{k-1}\gamma^j\delta_{t+j}.
+\end{align*}
+In the second line each interior value appears once with each sign.
+At $k=n$ the terminal prediction vanishes.
+
+Choose $\lambda\in[0,1]$. Give horizon $k<n$ weight
+$(1-\lambda)\lambda^{k-1}$ and put the entire remaining weight
+$\lambda^{n-1}$ on the last horizon. This is a convex combination
+even for a short reply. Summing the weights of the horizons that
+include $\delta_{t+j}$ gives $\lambda^j$.
+
+\input{shared/figures/ch04/horizons}
+
+We have derived the finite-episode form of generalized advantage
+estimation (GAE)~\citep[Sec.~3]{gae},
+\begin{equation}\label{eq:rl-gae}
+ \widehat A_t^\lambda
+  =\sum_{j=0}^{n-1}(\gamma\lambda)^j\delta_{t+j}
+  =\delta_t+\gamma\lambda\widehat A_{t+1}^\lambda,
+ \qquad \widehat A_{T+1}^\lambda=0 .
+\end{equation}
+The endpoint $\lambda=0$ uses one residual. At $\lambda=1$ we
+recover $G_t^\gamma-\widehat V(s_t)$. In the first case, an error
+at the next state can depend on today's action. In the second,
+only the starting prediction survives.
+
+\clearpage
+\subsection*{Where does an error go?}
+
+Write $e_t=\widehat V(s_t)-V^\gamma(s_t)$, with $e_{T+1}=0$.
+Subtract the trace computed with exact values from the one using
+$\widehat V$. Each difference of residuals is $\gamma e_{t+1}-e_t$.
+Collect equal errors to obtain
+\begin{equation}\label{eq:rl-gae-error}
+ \widehat A_t^\lambda-A_{t,\mathrm{exact}}^\lambda
+ =-e_t+\gamma(1-\lambda)
+       \sum_{j=1}^{n-1}(\gamma\lambda)^{j-1}e_{t+j}.
+\end{equation}
+For a fixed critic the first term is a baseline. Later errors can
+correlate with $U_t$. With exact values, each future residual has
+conditional mean zero given its own prefix, hence also given today's
+state and action when extended by zero after termination. So every
+$\lambda$ targets the same conditional advantage with an exact critic.
+
+\input{shared/figures/ch04/alias}
+
+Make just one mistake. At \tok{Air Air}, predict $V(H)$ as if the
+critic remembered only the last word. The true value is $2\log6$.
+Write $a=2\log6-V(H)\simeq1.735594$. On $D$ the error $e_3=-a$ wipes
+out the second residual. The next, forced action now carries $+a$.
+The estimate for the repeat falls from $a$ to $\lambda a$.
+
+At the root on this same path, the estimate changes by
+$-\lambda(1-\lambda)a$. The error misses the root at both endpoints
+yet reaches it at intermediate $\lambda$. The number of actual
+transitions matters even when several have zero policy gradient.
+
+\clearpage
+\subsection*{A backward pass and an exact bias measurement}
+
+Each path supplies $T$ payments and $T+1$ predictions including
+the terminal zero. Iterate backward separately on each reply.
+The residual on the stop uses that last zero exactly once.
+
+\sourcepart{04_gae}{8}{19}{The backward recursion keeps a single tail sum.}{rl-gae}
+
+For each leaf form $X_\lambda=\sum_t U_t\widehat A_t^\lambda$.
+Average the four vectors with their exact probabilities under $q$.
+Against $g=\nabla_z F$ report the Euclidean bias norm
+$\norm{\E_q X_\lambda-g}$ and $\operatorname{tr}\Cov_q(X_\lambda)$.
+The column for $D$ refers to the repeat logit.
+
+\transcript{04_gae}
+
+One check requires no code. With the mistaken critic, at $\lambda=0$
+only $M$ contributes to the repeat coordinate. Its score there is
+$-d$ and its residual is $-d\log6$, so
+\[
+ \E_q[X_{0,D}]=q_M d^2\log6\simeq0.000942.
+\]
+The mistaken critic produces the smallest trace and loses nearly
+all of the gradient in that coordinate. For $B$ independent draws
+the mean squared error of the average equals squared bias plus
+trace divided by $B$. Larger batches reduce only the second term.

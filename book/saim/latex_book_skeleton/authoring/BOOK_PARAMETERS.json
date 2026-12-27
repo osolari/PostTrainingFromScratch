@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03"],
+  "draft_chapters": ["01", "02", "03", "04"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -43,5 +43,15 @@
     "selection": "iid with replacement on four complete strings, first maximum",
     "raw_check": "128 seed groups per tag, at most seven predictions per draw",
     "filtered_sft": "one token-mean step, rate one, four pools of five per tag, seed zero"
+  },
+  "control": {
+    "reference": "Chapter 2 four-step SFT conditioned on M,O,I,D",
+    "reward": "Chapter 3 frozen count head",
+    "snapshot": "book/saim/reference/ch04/control.json",
+    "logits": [3, 2],
+    "gamma": 1,
+    "beta": 1,
+    "sampling": "4096 iid batches per size, child, sizes 1 and 32, seed 42 per size",
+    "ascent": "200 exact steps, rate 1, child"
   }
 }

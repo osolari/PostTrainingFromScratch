@@ -1,0 +1,156 @@
+\clearpage
+\markboth{Worked solutions for Chapter 4}{}
+\section*{Chapter 4 \quad Decisions and gradients}
+
+\phantomsection\label{sol:rl-memory}
+\begin{solutionbox}[to Exercise \ref{ex:rl-memory}]
+After \tok{Air}, another \tok{Air} has probability $d>0$. After
+\tok{Air Air} it has probability zero. One row cannot do both. Chapter 2 allows
+other replies. Conditioning its complete draws on the menu introduces
+dependence on the full prefix even for a bigram source.
+\hyperref[ex:rl-memory]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-price}
+\begin{solutionbox}[to Exercise \ref{ex:rl-price}]
+Since $h$ stays fixed and $d'=d(1-d)$, the hit derivative is
+$-hd(1-d)\simeq-0.01677$. Each unit transferred from $M$ to $D$
+gains $R(D)-R(M)=\log6$, giving reward derivative $+0.03004$.
+\hyperref[ex:rl-price]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-fisher}
+\begin{solutionbox}[to Exercise \ref{ex:rl-fisher}]
+Under $v$ the score is one-hot minus $v$, with covariance
+$C(v)=\operatorname{diag}(v)-vv^\top$.
+The blocks are $C((h,q_O,q_I)^\top)$ and $hC((1-d,d)^\top)$.
+The fork score has mean zero given each root choice, so the
+cross term vanishes. Since $a^\top C(v)a$
+is the variance of the entries of $a$ under $v$, only constant
+vectors are null in each block. The rank is $2+1=3$.
+\hyperref[ex:rl-fisher]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-mask}
+\begin{solutionbox}[to Exercise \ref{ex:rl-mask}]
+Off the branch, the extra score has conditional mean zero and
+mean squared norm $2d(1-d)$. The gradient stays unbiased. Only
+$O$ adds noise since $R(I)=0$ and the correct fork block vanishes
+on both paths. The trace increases by
+$2q_O(\log2)^2d(1-d)\simeq0.00859$. Assert a zero fork block on $O$.
+\hyperref[ex:rl-mask]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-power}
+\begin{solutionbox}[to Exercise \ref{ex:rl-power}]
+The false alarm rate $(1-q_D)^n$ is about $0.572$ at 32.
+Take $n=\lceil\log(0.05)/\log(1-q_D)\rceil=172$.
+A ban always triggers rejection. Redistributing mass among
+$M,O,I$ alone leaves the rejection probability unchanged.
+\hyperref[ex:rl-power]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Credit across time}
+
+\phantomsection\label{sol:rl-fit}
+\begin{solutionbox}[to Exercise \ref{ex:rl-fit}]
+Every estimated advantage vanishes. Freezing the fit preserves
+its dependence on the sampled action. On a fresh draw, condition
+on the fitted table. Each baseline is fixed before the action,
+so its product with the score has mean zero. Unbiasedness returns.
+\hyperref[ex:rl-fit]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-cut}
+\begin{solutionbox}[to Exercise \ref{ex:rl-cut}]
+The continuation is
+$(1+d)\log6\simeq1.84792$, against a root value of $1.22453$.
+The residual is about $+0.62340$, or $-1.22453$ if we discard
+the continuation. Since $1-h>0$, the faulty update suppresses
+\tok{Air}.
+\hyperref[ex:rl-cut]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-delay}
+\begin{solutionbox}[to Exercise \ref{ex:rl-delay}]
+Write $B=V(H)-V(\text{root})$ and $X=R(Y)-V(H)$. On this branch
+the only possible nonzero residuals are $B$ and $X$. Inserting a
+zero changes $B+\lambda X$ to $B+\lambda^2 X$. Given $H$, $X$
+has mean zero and variance $v=d(1-d)(\log6)^2$. The mean stays
+$B$ and the variance changes from $\lambda^2v$ to $\lambda^4v$.
+\hyperref[ex:rl-delay]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-stop}
+\begin{solutionbox}[to Exercise \ref{ex:rl-stop}]
+The extra term averages to $-\E[\log p_z(Y)]\nabla b(z)$.
+For the exact mean baseline the expected gradient is scaled by
+$1-\E[\log p_z(Y)]>0$ without rotation.
+Set $R=0$ and $b=z_D$. The true mean gradient is zero. Averaging the
+faulty derivatives gives entropy in coordinate $D$. Detach $b$.
+\hyperref[ex:rl-stop]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-tune}
+\begin{solutionbox}[to Exercise \ref{ex:rl-tune}]
+Share batches of 16 across methods. Select by mean squared error
+against the exact gradient. On $n$ fresh independent batches report
+the mean paired loss difference versus $\lambda=1$ and its standard
+error $s_{\rm diff}/\sqrt n$. Use mean error for bias and sample
+covariance of batch gradients for noise.
+\hyperref[ex:rl-tune]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{What a divergence budget buys}
+
+\phantomsection\label{sol:rl-support}
+\begin{solutionbox}[to Exercise \ref{ex:rl-support}]
+For the new law $p$, $\DKL(p\Vert q')=\infty$ because $q'_D=0$
+while $p_D>0$. In the other direction all sampled ratios equal
+$1/(1-\epsilon)$, giving $\DKL(q'\Vert p)=-\log(1-\epsilon)$.
+Only the first penalty forbids new replies.
+\hyperref[ex:rl-support]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-cap}
+\begin{solutionbox}[to Exercise \ref{ex:rl-cap}]
+The tilt of $D$ falls from 36 to 6. Divide $p_1(D)$ by six and
+renormalize all entries by $1-5p_1(D)/6$. The new masses are
+$0.79134$ for $M$ and $0.02561$ for $D$. Equal tilts restore $d$ even as
+opening with \tok{Air} becomes more likely.
+\hyperref[ex:rl-cap]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-peak}
+\begin{solutionbox}[to Exercise \ref{ex:rl-peak}]
+For $Z(t)=\sum_y q_y e^{tR(y)}$, $(\log Z)'=\mu$. Hence
+$(\log u_t(y))'=R(y)-\mu$, $\mu'=\Var_{u_t}(R)>0$ and
+$K'= (t\mu-\log Z)'=t\mu'$. The mean climbs from $1.22453$
+toward $2\log6$. The derivative for $\log u_t(M)$ changes sign
+once, at $\mu=\log6$. Bisection on $[0,2]$ gives
+$t\simeq0.93820$ and hit probability $0.70243$.
+\hyperref[ex:rl-peak]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-underflow}
+\begin{solutionbox}[to Exercise \ref{ex:rl-underflow}]
+Even $\exp(-1000\log6)$, the largest supported factor, rounds
+to zero. The maximum has zero mass. Restrict to $q'_y>0$ and form
+$a_y=\log q'_y+R(y)/\beta$. Then normalize $\exp(a_y-\max a)$ on this set. At least one
+weight is one. Assign zero elsewhere.
+\hyperref[ex:rl-underflow]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rl-budget}
+\begin{solutionbox}[to Exercise \ref{ex:rl-budget}]
+Use the same menu and fitted head. In ascending score order, let $F_j$ be the cumulative mass under $q$
+and $F_0=0$. The winner law $w_j=F_j^5-F_{j-1}^5$ has divergence $0.54673$ nats, reward $1.92170$ and hit rate
+$0.89839$. Solving $K(t)=0.54673438$ by bisection gives
+$t\simeq1.27336$, reward $2.03870$ and hit rate $0.67473$.
+At matched KL, $J_{1/t}(u_t)\ge J_{1/t}(w)$ guarantees at least as much reward.
+Hits have no such guarantee. Selection scores five draws per
+answer. The prepared optimum needs one draw.
+\hyperref[ex:rl-budget]{Return to the exercise.}
+\end{solutionbox}

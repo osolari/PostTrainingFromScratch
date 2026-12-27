@@ -6,18 +6,19 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
-## Run the three chapters in Python
+## Run the four chapters in Python
 
-Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. Keep all three chapter folders and `reference/` together. Chapter 3 loads the four-step policy saved by Chapter 2. The Python standard library is sufficient.
+Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. Keep all four chapter folders and `reference/` together. Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. The Python standard library is sufficient.
 
 ```bash
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
 python3 book/saim/tools/run_chapter.py 1 --check
 python3 book/saim/tools/run_chapter.py 2 --check
 python3 book/saim/tools/run_chapter.py 3 --check
+python3 book/saim/tools/run_chapter.py 4 --check
 ```
 
-The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02) and [Chapter 3](reference/ch03). New transcripts go under `book/saim/runs/`.
+The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03) and [Chapter 4](reference/ch04). New transcripts go under `book/saim/runs/`.
 
 ### Chapter 1 · Changing the audience
 
@@ -80,6 +81,27 @@ python3 book/saim/ch03/01_main-chapter-code/step_03_head.py --save my-reward.jso
 
 Compare the file with [reward.json](reference/ch03/reward.json). The votes are constructed for this exercise. The file stores the two learned coefficients, feature order, pair counts, tie rule and fit settings. The later steps check the frozen file before running. The original [SFT policy](reference/ch02/sft_parent.json) remains unchanged.
 
+## Chapter 4 · Which word earned the reward?
+
+Open [control.html](ch04/control.html). Hold the child tag fixed. Read the chance of starting with “Air” and the conditional chance of repeating it. Multiply the two to predict the probability of D. Lower β to 0.50 and check again. Switch from the fitted count reward to exact match. The scale changes as well as the ranking.
+
+| Step | What the program adds | Check |
+| --- | --- | --- |
+| [1. Condition on complete paths](ch04/01_main-chapter-code/step_01_tree.py) | Load both frozen checkpoints and recover the two decisions. | Local masking misses the correct opening probability by over 11 percentage points. |
+| [2. Compute the gradient](ch04/01_main-chapter-code/step_02_scores.py) | Differentiate the five logits and the original conditional table. | The start-row derivative for Air agrees with the root derivative. The child-row derivative differs. |
+| [3. Compare baselines](ch04/01_main-chapter-code/step_03_values.py) | Sum exact values and advantages. Minimize the trace of the gradient covariance. | At the fork the two weights in the optimal baseline are reversed. |
+| [4. Compute GAE](ch04/01_main-chapter-code/step_04_gae.py) | Predict the same value after Air Air as after Air. | At λ = 0 the mean repeat gradient falls to 0.000942. At λ = 1 it recovers. |
+| [5. Solve the distribution](ch04/01_main-chapter-code/step_05_gibbs.py) | Tilt the reference and compute the divergence. | D overtakes M below β ≈ 0.52226. |
+| [6. Check training](ch04/01_main-chapter-code/step_06_control.py) | Compare 4,096 paired batches per size, then train on exact expectations. | After 200 steps with β = 1 the gap is below 2 × 10⁻¹¹. |
+
+### Save the exact paths
+
+```bash
+python3 book/saim/ch04/01_main-chapter-code/step_06_control.py --save my-control.json
+```
+
+Compare with [control.json](reference/ch04/control.json). Each tag has four complete paths in M, O, I, D order. Entry `values[t]` is the value before emitting `tokens[t]` and `values[t+1]` is its successor. The final value is zero. Each advantage uses the initial conditioned policy, γ = 1 and exact one-step values. At initialization the KL payment vanishes. For each tag, `optimum` is a separate analytical target for β = 1. Recompute values under a new policy before using them for fresh rollouts.
+
 ## Optional tensor comparison
 
-If PyTorch is installed, run `python3 book/saim/ch01/check_with_torch.py`. The script builds the two-dimensional parameter table and uses automatic differentiation to check the losses, all 288 derivatives and the resulting update at a tolerance of 1e−12. This is an independent check of the Python calculation. For the second chapter, run `python3 book/saim/ch02/check_with_torch.py`. It checks the two masks and reductions, the full training path and three adapter runs in double precision. For Chapter 3, `python3 book/saim/ch03/check_with_torch.py` expands the votes and checks the Hessian and every Newton iterate. The three offline exercises and eighteen reader files work without PyTorch.
+If PyTorch is installed, run `python3 book/saim/ch01/check_with_torch.py`. The script builds the two-dimensional parameter table and uses automatic differentiation to check the losses, all 288 derivatives and the resulting update at a tolerance of 1e−12. This is an independent check of the Python calculation. For the second chapter, run `python3 book/saim/ch02/check_with_torch.py`. It checks the two masks and reductions, the full training path and three adapter runs in double precision. For Chapter 3, `python3 book/saim/ch03/check_with_torch.py` expands the votes and checks the Hessian and every Newton iterate. For Chapter 4, `python3 book/saim/ch04/check_with_torch.py` checks all 288 shared derivatives, the five free logits and the KL gradient at and away from the optimum. The four offline exercises and 24 reader files work without PyTorch.

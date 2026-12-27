@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\labeltext/\v/\col in {13/Local mask/0.439889/Secondary,1/Complete replies/0.552175/Primary}{
+ \node[anchor=east] at (31,\y) {\labeltext};
+ \fill[SAIMLavenderLight] (34,\y-3) rectangle (124,\y+3);
+ \fill[\col] (34,\y-3) rectangle ({34+90*\v},\y+3);
+ \node[anchor=west] at ({34+90*\v},\y) {$\v$};
+}
+\foreach \x/\v in {34/0,79/{1/2},124/1}{
+ \node[text=Muted] at (\x,-8) {$\v$};
+}
+\end{tikzpicture}
+\caption[Two ways to restrict the first word]{The filled part is the
+probability of opening with \tok{Air}. Both rules permit the same
+strings. Only the lower one reproduces the menu from Chapter~\ref{ch:reward}.}
+\label{fig:rl-condition}
+\end{figure}

@@ -2,11 +2,11 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Read the chapter plan](BOOK_PLAN.md) · [Run the eighteen programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
+[Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Follow an early decision](book/saim/ch04/control.html) · [Read the chapter plan](BOOK_PLAN.md) · [Run the 24 programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
 
 A model reads two explanations of the blue sky. One uses everyday language. The other introduces Rayleigh scattering. We show the model how to answer a child. How does this change the odds of each explanation for a physics student?
 
-The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex), [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex), [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) and [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [method map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) connects feedback sources, data, objectives and sampling. The [twelve-chapter plan](BOOK_PLAN.md) covers the remaining development.
+The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex), [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex), [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex), [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) and [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [method map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) connects feedback sources, data, objectives and sampling. The [twelve-chapter plan](BOOK_PLAN.md) covers the remaining development.
 
 ## Try the experiment
 
@@ -42,14 +42,20 @@ Open [the selection experiment](book/saim/ch03/selection.html). The two scorers 
 
 Run `python3 book/saim/tools/run_chapter.py 3 --check`. The six programs load the saved supervised policy and fit a [two-parameter reward function](book/saim/reference/ch03/reward.json) on 28 constructed decisive votes. Two ties are stored separately. With four possible replies, the fitted scorer returns the exact demonstration 89.84% of the time at five draws and 32.71% at 64. With the full vocabulary and seven predictions per draw the peak is 9.13% at ten draws. These are exact calculations for this policy, scorer and success rule. The [last transcript](book/saim/reference/ch03/step_06_select.txt) also includes fresh samples and a supervised update on selected answers.
 
+## Which word earned the reward?
+
+Open the [four-reply tree](book/saim/ch04/control.html). At β = 1 the optimal policy opens with “Air” about 84% of the time and gives the exact demonstration about 70% of the time. Lower β to 0.5. The first probability rises and the second falls. Switch the terminal reward to exact match and trace the change to the second word.
+
+Run `python3 book/saim/tools/run_chapter.py 4 --check`. The lab reads both earlier checkpoints and conditions on the same four complete replies as Chapter 3. It checks the original table gradient, compares sampled gradients and trains two softmax rows with five free logits. The [saved paths](book/saim/reference/ch04/control.json) include the forced words and stops for both audiences. The [final transcript](book/saim/reference/ch04/step_06_control.txt) compares the child run with the analytical optimum.
+
 ## Reproduce the edition
 
 | Command | Result |
 | --- | --- |
-| `make chapter` | Run each of the eighteen steps and compare its transcript. |
+| `make chapter` | Run each of the 24 steps and compare its transcript. |
 | `make sources` | Verify the three preserved archives. Expand the selected survey and the prior PTFS project separately. |
 | `make check` | Check transcripts, source files, import coverage, mathematical results, listing copies, exercise links and template identity. |
-| `make companion` | Build and test a standalone `Chapters-1-3-Tiny-Lab.zip` under `output/sources/`. |
+| `make companion` | Build and test a standalone `Chapters-1-4-Tiny-Lab.zip` under `output/sources/`. |
 | `make book` | Compile `output/pdf/Post-Training-from-Scratch.pdf`. |
 | `make overleaf` | Build `output/sources/Post-Training-from-Scratch-Overleaf.zip` and compile a fresh local extraction. |
 | `make map` | Compile the standalone one-page method map from its own editable source ZIP. |
@@ -58,11 +64,12 @@ Run `python3 book/saim/tools/run_chapter.py 3 --check`. The six programs load th
 
 The PDF and Overleaf commands use TeX Live with pdfLaTeX, BibTeX and latexmk. Select pdfLaTeX and the root `main.tex` in Overleaf. An untracked `.local.mk` can set a local TeX path. Use `make PYTHON=python3.12 verify` to select another Python interpreter.
 
-For independent checks, run `node tests/test_sky.js`, `node tests/test_masks.js` and `node tests/test_selection.js` to compare all three offline exercises with Python. With PyTorch installed, run `python3 book/saim/ch01/check_with_torch.py`, `python3 book/saim/ch02/check_with_torch.py` and `python3 book/saim/ch03/check_with_torch.py` to compare the updates with automatic differentiation.
+For independent checks, run `node tests/test_sky.js`, `node tests/test_masks.js`, `node tests/test_selection.js` and `node tests/test_control.js` to compare all four offline exercises with Python. With PyTorch installed, run `python3 book/saim/ch01/check_with_torch.py`, `python3 book/saim/ch02/check_with_torch.py`, `python3 book/saim/ch03/check_with_torch.py` and `python3 book/saim/ch04/check_with_torch.py` to compare the updates with automatic differentiation.
 
 ## Editorial sources
 
 - The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
 - The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
 - The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
+- The [Chapter 4 review](reports/C006/README.md) records the policy gradient, critic error, KL optimum and checks against both saved models.
 - The [Chapter 3 review](reports/C005/README.md) covers the fitted reward, selection and filtered updates. The [Chapter 2 report](reports/C004/README.md) records the derivations, numerical checks and evidence limits. The [previous report](reports/C003/README.md) covers Chapter 1 and the corrections to the survey map.

@@ -1,0 +1,43 @@
+\chapter[Reinforcement learning for language models]{The mathematics of reinforcement learning for language models}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 4}}
+\label{ch:control}
+\chaptermark{Reinforcement learning}
+\renewcommand{\codechapter}{ch04}
+
+\chapterpromise[Credit for the first word]{The child gets exactly the
+answer we demonstrated. Should we make every word of that answer more
+likely next time?}
+
+\input{shared/figures/ch04/opening}
+
+Read the sentence twice. Cover everything after \tok{Air}. What
+other answers could we have given before choosing that word? Now
+uncover \tok{spreads}. Which alternative did we just forgo?
+
+We will ask the reward model from Chapter~\ref{ch:reward} both
+questions. It gives the completed reply a score of $\log 6$. We will
+find that the first two choices deserve credit of \emph{opposite
+signs}. Then we will train a policy and see whether the child gets
+this answer more often.
+
+\begin{objectives}
+Derive a policy gradient in two sets of coordinates. Compute the
+value of a prefix, measure the effect of one mistaken prediction,
+and solve the regularized problem exactly. Use that solution to
+check a numerical optimizer.
+\end{objectives}
+
+Keep the original four-step policy from Chapter~\ref{ch:sft} and
+both fitted reward weights. The following experiment runs on a CPU
+with the Python standard library.
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 4 --check
+\end{lstlisting}
+
+\input{chapters/ch04/sections/01-tree}
+\input{chapters/ch04/sections/02-scores}
+\input{chapters/ch04/sections/03-values}
+\input{chapters/ch04/sections/04-gae}
+\input{chapters/ch04/sections/05-gibbs}
+\input{chapters/ch04/sections/06-control}
+\input{chapters/ch04/exercises}

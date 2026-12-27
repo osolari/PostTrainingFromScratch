@@ -1,0 +1,106 @@
+\clearpage
+\section{Two decisions inside one reply}
+\label{sec:rl-tree}
+
+Fix the sky question and the child tag. Write $x$ for this context.
+Recover the menu $\mathcal C$ from Chapter~\ref{ch:reward}. The four
+strings end with the stop token. We keep the same letters in the
+same order in every vector of leaf quantities.
+
+\begin{table}[!ht]
+\centering
+\caption[Four terminal rewards]{\MeasuredTag\quad The frozen count
+head reads each complete reply. Only $M$ passes our separate test
+of equality to the demonstration.}
+\label{tab:rl-leaves}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Leaf & Words before the stop & $R(y)$\\
+\midrule
+$M$ & Air spreads blue light around & $\log 6$\\
+$O$ & Rayleigh scattering favors shorter wavelengths & $\log 2$\\
+$I$ & Ice melts in warm water & $0$\\
+$D$ & Air Air spreads blue light around & $2\log 6$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The policy on this tree sees a state $s_t=(x,y_{<t})$ and draws the next word
+$a_t=y_t$. Appending it determines $s_{t+1}$ exactly. Emit the stop at
+time $T$, pay $r_T=R(y)$ and enter a terminal state. Earlier payments
+$r_t$ are zero. We count the stop among the $T$ actions. Thus $T=7$
+on $D$ and $6$ otherwise.
+
+\input{shared/figures/ch04/tree}
+
+This is a finite Markov decision process. The prefix tells us both
+which words are allowed and which reward a completed path earns.
+A previous word alone would confuse \tok{Air} with \tok{Air Air}.
+One prefix permits a repetition and the other requires
+\tok{spreads}. We will see the cost of losing that distinction.
+
+\clearpage
+\subsection*{Which distribution lives on this tree?}
+
+Return to $\pi_4$, the SFT checkpoint. The two policies trained on
+filtered examples in Chapter~\ref{ch:reward} stay on the shelf.
+Let $m(u)$ be the mass under $\pi_4$ of all menu replies beginning
+with prefix $u$. For the empty prefix $\varnothing$, write
+$c=m(\varnothing)=\pi_4(\mathcal C\mid x)$. For every live prefix,
+\begin{equation}\label{eq:rl-conditional}
+ m(u)=\sum_{y\in\mathcal C:\,u\preceq y}\pi_4(y\mid x),
+ \qquad q(a\mid u)=\frac{m(ua)}{m(u)} .
+\end{equation}
+Multiply these ratios along any path. All intermediate masses cancel,
+leaving $q(y)=\pi_4(y\mid x)/c$. The last numerator includes the
+probability of stopping. The context $x$ stays fixed throughout.
+
+\input{shared/figures/ch04/condition}
+
+\sourcepart{01_tree}{23}{34}{Normalize the complete likelihoods, then recover the two rows.}{rl-tree}
+\transcript[firstline=1,lastline=5]{01_tree}
+
+Here $H$ denotes the matched opening. Masking the root to three
+words and the fork to two gives the last line. This ignores the
+chance of \emph{finishing} an allowed reply after each word. In general, if $L(u)$ is the
+probability of a permitted finish given $u$ under $\pi_4$, the correct
+weight of $a$ is $\pi_4(a\mid u)L(ua)$. Local masking replaces each
+positive $L(ua)$ by one.
+
+\clearpage
+\subsection*{From four leaves to five logits}
+
+We can draw one entire reply as an action in a contextual bandit
+\citep{rloo}. We can also sample one word at a time. For a terminal
+score, no intermediate observations from the outside world and
+discount $\gamma=1$, the two descriptions give the same objective
+whenever they induce the same distribution over complete replies.
+
+To change that distribution, give the root three logits and the
+prefix $H$ two. With $z\in\R^5$, set
+\[
+ (h,o,i)=\operatorname{softmax}(z_H,z_O,z_I),\qquad
+ (1-d,d)=\operatorname{softmax}(z_M,z_D).
+\]
+The symbols $M,D$ on logits name the branches leading to those
+leaves. We use $h,d$ for the probabilities under the policy in use,
+initially $h=q_M+q_D$ and $d=q_D/h$. The leaf law is
+\begin{equation}\label{eq:rl-factor}
+ p_z=\big(h(1-d),\ o,\ i,\ hd\big).
+\end{equation}
+
+\input{shared/figures/ch04/blocks}
+
+\sourcepart{01_tree}{44}{52}{The two parameterizations agree on the leaf probabilities.}{rl-logits}
+
+Adding a constant within either row preserves all probabilities.
+Conversely, every strictly positive leaf law gives a unique pair
+of probability rows by division, and softmax logits for a row are
+unique up to a constant. Five coordinates therefore describe three
+degrees of freedom.
+
+The program repeats the calculation for the student, swapping the
+roles of the two sky answers. In that context $H$ is \tok{Rayleigh}.
+By symmetry the numbers agree in role order. We train only the
+child's five logits in this chapter. The original table remains
+available for a separate derivative check.

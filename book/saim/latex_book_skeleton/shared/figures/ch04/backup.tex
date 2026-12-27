@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[draw=Primary,fill=SAIMLavenderLight,minimum height=9mm] (x) at (16,0) {$Z(x)=4.575$};
+\node[draw=Secondary,fill=SecondaryPale,minimum height=9mm] (h) at (71,13) {$Z(H)=6.940$};
+\foreach \y/\lab/\val/\parentnode/\fac in {23/M/6/h/{1-d},4/D/36/h/d,-9/O/2/x/{q_O},-22/I/1/x/{q_I}}{
+ \node[draw=RuleDark,minimum width=19mm,minimum height=7mm] (\lab) at (121,\y) {$\lab:\ \val$};
+ \draw[arrSecondary] (\lab)--node[fill=white,inner sep=1pt] {$\fac$} (\parentnode);
+}
+\draw[arrPrimary] (h)--node[fill=white,inner sep=1pt] {$h$} (x);
+\end{tikzpicture}
+\caption[The same tree with exponential payoffs]{At $\beta=1$ work
+backward to find the normalizers. Work forward to choose \tok{Air}
+with probability $hZ(H)/Z(x)$.}
+\label{fig:rl-backup}
+\end{figure}

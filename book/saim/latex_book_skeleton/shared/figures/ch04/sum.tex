@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\draw[RuleDark] (40,-4)--(40,36);
+\foreach \y/\name/\v/\col in {32/M/0.42917/Primary,24/O/-0.11273/Negative,16/I/0/Secondary,8/D/0.02778/Primary,0/{\rm sum}/0.34423/Secondary}{
+ \node[anchor=east] at (11,\y) {$\name$};
+ \fill[\col] (40,\y-2.4) rectangle ({40+145*\v},\y+2.4);
+ \node[anchor=east,text=\col] at (127,\y) {$\v$};
+}
+\draw[RuleDark,dotted] (4,4)--(127,4);
+\end{tikzpicture}
+\caption[Contributions to one derivative]{Each signed bar measures
+$q_yR(y)\,\partial_{z_H}\log p_z(y)$ at the reference, on a common
+linear scale. The last bar sums the unrounded contributions.}
+\label{fig:rl-sum}
+\end{figure}

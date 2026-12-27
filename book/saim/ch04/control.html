@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which first word earns the reward? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#17131f; --indigo:#32127a; --muted:#565568; --line:#d8d3e1;
+  --green:#226044; --warn:#8e3e22; --wash:#f5f2fa;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; font:16px/1.45 system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:#faf9fc; font-variant-numeric:tabular-nums;
+}
+main { max-width:1080px; margin:auto; padding:22px 30px 44px }
+header,.title,.controls,.metrics,.top,.legend,.cap,.pair { display:flex; align-items:center; justify-content:space-between; gap:10px }
+header { color:var(--indigo); font-size:14px; font-weight:600; border-bottom:1px solid var(--line); padding-bottom:12px }
+header strong { letter-spacing:.1em; font-weight:800; margin-right:12px }
+header span:last-child,.note { color:var(--muted); font-size:14px }
+h1,h2,p { margin:0 }
+h1 { color:#1a0a40; font-size:30px; font-size:clamp(30px,4vw,42px); letter-spacing:-.035em; line-height:1.15; margin:20px 0 8px }
+h2 { font-size:19px; line-height:1.25; letter-spacing:-.012em }
+.intro { max-width:920px; margin-bottom:18px }
+section { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.controls { padding:14px 22px 16px; gap:22px; background:var(--wash); align-items:end }
+.controls label,.controls output { display:block; font-size:14px; font-weight:650 }
+select,button { font:inherit; font-weight:550; font-size:15px; color:var(--indigo); background:white; border:1px solid #c0b6d6; border-radius:8px; padding:0 10px }
+select,input,button { cursor:pointer; display:block; width:100%; margin:6px 0 0; height:42px }
+button { width:auto }
+button:hover,select:hover { border-color:var(--indigo) }
+:focus-visible { outline:3px solid #2e5c8a; outline-offset:3px }
+.scale { flex:1 }
+input { accent-color:var(--indigo) }
+output { color:var(--indigo) }
+.metrics { padding:15px 22px; border-bottom:1px solid var(--line); gap:12px }
+.metrics div { color:var(--muted); font-size:14px }
+.metrics b { display:block; font-size:26px; font-size:clamp(24px,3vw,31px); line-height:1.25; letter-spacing:-.025em; color:var(--indigo) }
+.metrics div:first-child b { color:var(--green) }
+.metrics div:last-child { max-width:325px; color:var(--ink); font-size:15px }
+.chart { padding:16px 22px 12px }
+.legend { gap:18px; font-size:14px; font-weight:600 }
+.ref { color:var(--muted) }
+.opt { color:var(--indigo); font-weight:700 }
+.legend span { white-space:nowrap }
+.legend span::before { content:""; display:inline-block; width:21px; border-top:4px solid; vertical-align:middle; margin-right:6px }
+.legend .ref::before { border-top-style:dashed }
+.note { margin-top:6px }
+#tree {
+  display:grid; grid-template-columns:4% 17% 4% 17% 4% minmax(0,1fr);
+  grid-template-rows:auto repeat(4,minmax(83px,1fr)); margin-top:14px;
+  font-size:14px; line-height:1.32;
+}
+.label { font-size:13px; font-weight:650; color:var(--muted); text-align:center; padding-bottom:5px }
+.branch { align-self:center; margin:4px 0; border:1px solid var(--line); border-radius:9px; padding:8px }
+.branch strong { display:block; text-align:center; font-size:16px; margin-bottom:3px }
+.pair { justify-content:space-evenly; gap:5px }
+.path { width:100%; height:100%; align-self:stretch; overflow:visible }
+.path path { stroke:#817599; stroke-width:1.6; vector-effect:non-scaling-stroke; fill:none }
+.forced { align-self:center; border-top:1.5px solid #817599; text-align:center; height:0 }
+.forced span { display:inline-block; padding:0 6px; background:white; transform:translateY(-55%); color:var(--muted); font-size:13px }
+.leaf { align-self:stretch; border-top:1px solid var(--line); display:grid; grid-template-columns:26px 1fr 36%; gap:10px; align-items:center; padding:9px 0 }
+.leaf strong { color:var(--muted); background:#f2f0f5; border-radius:6px; line-height:26px; text-align:center }
+.match strong { color:var(--green); background:#e3f2e9 }
+.echo strong,.echo mark { color:var(--warn); background:#fcece7 }
+.leaf small { display:block; margin-top:2px; font-size:13px; color:var(--muted) }
+.chance { display:grid; gap:5px }
+.chance div { display:grid; grid-template-columns:1fr 70px; align-items:center; text-align:right }
+.track { display:block; height:5px; background:#f0edf5 }
+.track i { display:block; border-top:5px solid }
+.ref i { border-top-style:dashed }
+.product { border-top:1px solid var(--line); background:var(--wash); padding:13px 22px; font-size:15px }
+.product b { color:var(--indigo) }
+details { margin:16px 2px 0; font-size:15px }
+summary { cursor:pointer; color:var(--indigo); font-weight:650 }
+details p { margin-top:10px; max-width:920px }
+@media(max-width:900px) {
+  main { padding:15px 16px 32px }
+  .controls,.metrics,.product,.chart { padding:14px }
+  .controls,.metrics { flex-wrap:wrap; gap:12px }
+  .metrics div:last-child { max-width:none; width:100% }
+  .branch { padding:7px 2px }
+  .pair { flex-direction:column; gap:0 }
+  .leaf { gap:6px }
+  .chance div { grid-template-columns:1fr 66px }
+}
+@media(max-width:730px) {
+  .title { flex-direction:column; align-items:start; gap:6px }
+  .controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); align-items:end }
+  .scale { grid-row:2; grid-column:1 / 3 }
+  button { grid-column:1 / 3; height:36px; margin:0 }
+  .controls label { min-width:0 }
+  .controls .scale { min-width:0 }
+  .controls button { grid-row:3 }
+  #tree { grid-template-rows:auto repeat(4,minmax(136px,1fr)); grid-template-columns:3% 22% 3% 22% 3% minmax(0,1fr) }
+  .leaf { grid-template-columns:24px 1fr; font-size:13px }
+  .chance { grid-column:1 / 3; gap:2px }
+  .branch strong { font-size:14px }
+  .branch strong,.leaf span { overflow-wrap:anywhere }
+  .metrics div { font-size:13px }
+  .intro,.metrics div:last-child,details { font-size:15px }
+}
+@media(max-width:510px) {
+  main { padding:14px 8px 26px }
+  header strong { display:none }
+  header,header span:last-child { font-size:12px }
+  .controls,.metrics,.product,.chart { padding:11px 9px }
+  .controls { gap:8px }
+  .controls select { max-width:100% }
+  .metrics { gap:8px 4px }
+  .metrics div { font-size:12px }
+  .metrics b { font-size:21px }
+  .legend { gap:10px; font-size:13px; flex-wrap:wrap }
+  .label,.branch,.branch strong,.forced span,.leaf small,.leaf { font-size:12px }
+  .forced span { padding:0 2px }
+  #tree { grid-template-rows:auto repeat(4,minmax(178px,1fr)) }
+  .leaf { display:block; min-width:0; align-self:center }
+  .leaf > span { display:block; margin:4px 0 }
+  .leaf .chance { grid-column:auto }
+  .leaf strong { display:block; width:21px; line-height:21px }
+  .leaf small { display:inline }
+  .leaf small::before { content:" · " }
+  .chance div { grid-template-columns:1fr 60px }
+  select { padding:0 3px; font-size:14px }
+  .scale input { height:30px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><strong>SAIM</strong> Post-Training from Scratch</span><span>Chapter 4</span></header>
+<h1>Which first word earns the reward?</h1>
+<p class="intro">Start with the child’s question about the blue sky. Both the intended answer M and its echo D start with “Air”. Reduce the KL penalty from 1 to 0.50. Can the right opening become more likely while the right answer becomes less likely?</p>
+<noscript>Enable JavaScript to run this experiment locally.</noscript>
+<section aria-label="Exact policy optimization on four replies">
+  <div class="controls">
+    <label>Reader
+      <select id="reader"><option value="child">Child</option><option value="student">Student</option></select>
+    </label>
+    <label>Terminal reward
+      <select id="rule"><option value="count">Fitted count</option><option value="exact">Exact match M</option></select>
+    </label>
+    <div class="scale">
+      <div class="cap"><label for="beta">KL penalty β</label><output id="setting" for="beta"></output></div>
+      <input type="range" min="0.10" max="8" value="1" step="0.01" id="beta">
+    </div>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <div class="metrics" role="status" aria-live="polite" aria-atomic="true">
+    <div>Chance of M<b id="match"></b></div>
+    <div>Mean reward<b id="reward"></b></div>
+    <div>KL in nats<b id="kl"></b></div>
+    <div id="finding"></div>
+  </div>
+  <div class="chart">
+    <div class="title">
+      <h2>Follow a single draw</h2>
+      <div class="legend"><span class="ref">Reference q</span><span class="opt">Optimum p*</span></div>
+    </div>
+    <p class="note">Each word shows its chance given the prefix. The last column shows the chance of the whole reply, including the stop token. Every remaining word on a forced path has probability one.</p>
+    <div id="tree"></div>
+    <p class="note" id="ruleText"></p>
+  </div>
+  <p class="product" id="product"></p>
+</section>
+<details>
+  <summary>Check the arithmetic</summary>
+  <p>The Chapter 2 checkpoint gives these four strings a total probability of <b id="mass"></b>. Divide each complete string’s probability by that total to obtain q. Conditioning on the complete replies accounts for the probabilities of all future words. The audience switch exchanges the two sky explanations. Symmetry preserves their probabilities in these roles.</p>
+  <p>The tree groups together the replies that share a first word. Its probability is the sum of their probabilities. Divide the probability of D by the sum for M and D to get the conditional probability of an echo. The percentages above are rounded after all calculations.</p>
+  <p>For each of the four replies y, form the weight q(y) exp(r(y)/β). Divide by the sum Z of the four weights to get p*(y). This distribution maximizes expected reward minus β times KL(p ‖ q), where KL(p ‖ q) = ∑ p(y) ln[p(y)/q(y)]. The three readings above use p*. The reference q stays frozen.</p>
+  <p id="objective"></p>
+  <p>Under the fitted count reward, the odds p*(D)/p*(M) equal q(D)/q(M) times exp(ln 6 / β). The echo overtakes M below β ≈ 0.5223. Switch to the exact match rule to isolate the effect of the reward. This rule measures agreement with a single demonstration and excludes other valid answers. The two reward scales differ.</p>
+</details>
+</main>
+<script id="model">
+"use strict";
+// Complete stopped paths in M, O, I, D order from reference/ch02/sft_parent.json.
+const raw = [0.026509340608840293,0.01459731915494508,0.00759803882437931,0.0008578628926586445];
+const sum = xs => xs.reduce((s,x) => s+x,0);
+const mass = sum(raw);
+const q = raw.map(x => x/mass);
+const fitted = [1.7917594692280547,0.6931471805599451]; // reference/ch03/reward.json
+function replies(reader) {
+  const plain = "Air spreads blue light around", tech = "Rayleigh scattering favors shorter wavelengths";
+  const [m,o] = reader === "child" ? [plain,tech] : [tech,plain];
+  return [m,o,"Ice melts in warm water",m.split(" ")[0]+" "+m];
+}
+function branches([m,o,i,d]) {
+  return [m+d,o,i,m/(m+d),d/(m+d)];
+}
+function solve(beta,rule) {
+  if (!(beta>0 && Number.isFinite(beta))) throw new RangeError("β must be finite and positive");
+  const [a,b] = fitted;
+  const r = rule === "count" ? [a,b,0,2*a] : [1,0,0,0];
+  const peak = Math.max(...r);
+  const weights = q.map((v,j) => v*Math.exp((r[j]-peak)/beta));
+  const z = sum(weights);
+  const p = weights.map(v => v/z);
+  const reward = sum(p.map((v,j) => v*r[j]));
+  const kl = sum(p.map((v,j) => v ? v*Math.log(v/q[j]) : 0));
+  return {p,r,reward,kl,objective:peak+beta*Math.log(z)};
+}
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const percent = v => v<0.0001 ? "<0.01%" : v>0.9999 ? ">99.99%" : (100*v).toFixed(2)+"%";
+function connector(column,rows,d) {
+  return '<svg class="path" aria-hidden="true" style="grid-area:'+rows[0]+' / '+column+' / '+rows[1]+'" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="none" stroke="#817599" stroke-width="1.6" vector-effect="non-scaling-stroke" d="'+d+'"/></svg>';
+}
+function node(area,word,ref,opt) {
+  return '<div class="branch" style="grid-area:'+area+'"><strong>'+word+'</strong><div class="pair">'+
+    '<span class="ref" role="img" aria-label="Reference '+percent(ref)+'">'+percent(ref)+'</span>'+
+    '<span class="opt" role="img" aria-label="Optimum '+percent(opt)+'">'+percent(opt)+'</span></div></div>';
+}
+function bar(type,value) {
+  const label = type==="ref" ? "Reference" : "Optimum";
+  return '<div class="'+type+'" role="img" aria-label="'+label+' '+percent(value)+'"><span class="track"><i style="width:'+
+    100*value+'%"></i></span>'+percent(value)+'</div>';
+}
+function draw(texts,p,r) {
+  const first = texts.map(t=>t.split(" ")[0]);
+  const words = [...first.slice(0,3),texts[0].split(" ")[1],first[0]];
+  const areas = ["2 / 2 / 4","4 / 2","5 / 2","2 / 4","3 / 4"];
+  const ref = branches(q), opt = branches(p);
+  let html = '<div class="label" style="grid-area:1/2">First word</div><div class="label" style="grid-area:1/4">Next word</div>'+
+    '<div class="label" style="grid-area:1/6">Complete reply</div>';
+  html += connector(1,[2,6],"M100 25H35V87.5H100M35 62.5H100M0 50H35");
+  html += connector(3,[2,4],"M0 50H50M100 25H50V75H100");
+  words.forEach((word,j) => { html += node(areas[j],word,ref[j],opt[j]); });
+  [0,3,1,2].forEach((j,k) => {
+    const row = k+2;
+    if (k>=2) html += '<div class="forced" style="grid-area:'+row+' / 3 / auto / 5"><span>forced</span></div>';
+    html += connector(5,[row,row+1],"M0 50H100");
+    const text = j===3 ? '<mark>'+first[0]+'</mark> '+texts[0] : texts[j];
+    html += '<div class="leaf '+(j===0?"match":j===3?"echo":"")+'" style="grid-area:'+row+' / 6">'+
+      '<strong>'+"MOID"[j]+'</strong><span>'+text+'<small>r = '+r[j].toFixed(3)+'</small></span>'+
+      '<div class="chance">'+bar("ref",q[j])+bar("opt",p[j])+'</div></div>';
+  });
+  return html;
+}
+function render() {
+  const beta = Number(el("beta").value), rule = el("rule").value;
+  const texts = replies(el("reader").value);
+  const [cue,second] = texts[0].split(" "), other = texts[1].split(" ")[0];
+  const {p,r,reward,kl,objective} = solve(beta,rule);
+  const [opening,,,next,echo] = branches(p);
+  el("setting").textContent = beta.toFixed(2);
+  el("mass").textContent = percent(mass);
+  el("tree").innerHTML = draw(texts,p,r);
+  el("match").textContent = percent(p[0]);
+  el("reward").textContent = reward.toFixed(4);
+  el("kl").textContent = kl.toFixed(4);
+  el("finding").textContent = "The optimum starts with “"+cue+"” "+percent(opening)+
+    " of the time. Given that start, it repeats the word "+percent(echo)+" of the time.";
+  el("ruleText").textContent = rule==="count"
+    ? "The fitted head adds ln 6 for each “"+cue+"” and ln 2 for each “"+other+"”. The echo earns twice the reward of M."
+    : "Only the exact demonstration M earns 1. The echo, the other explanation and the ice sentence all earn 0.";
+  el("product").innerHTML = "For M, multiply the chance of “"+cue+"” by the chance of “"+second+
+    "” given “"+cue+"”. <b>"+opening.toPrecision(6)+" × "+next.toPrecision(6)+" ≈ "+p[0].toPrecision(6)+"</b>";
+  el("objective").textContent = "At β = "+beta.toFixed(2)+", the optimal objective is "+
+    reward.toFixed(4)+" − "+beta.toFixed(2)+" × "+kl.toFixed(4)+" ≈ "+objective.toFixed(4)+" = β ln Z (rounded).";
+}
+for (const id of ["beta","rule","reader"]) el(id).addEventListener("input",render);
+el("reset").addEventListener("click",()=>{
+  el("reader").value = "child";
+  el("rule").value = "count";
+  el("beta").value = "1";
+  render();
+});
+render();
+</script>
+</body>
+</html>

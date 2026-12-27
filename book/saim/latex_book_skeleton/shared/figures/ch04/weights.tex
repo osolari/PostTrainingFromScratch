@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\labeltext/\p in {10/{Predict $G$}/0.968654,0/{Estimate $\nabla F$}/0.031346}{
+ \node[anchor=east] at (31,\y) {\labeltext};
+ \fill[Primary] (33,\y-3.3) rectangle ({33+94*\p},\y+3.3);
+ \fill[Negative] ({33+94*\p},\y-3.3) rectangle (127,\y+3.3);
+}
+\node[text=white] at (80,10) {$96.87\%$ on $M$};
+\node[text=white] at (80,0) {$96.87\%$ on $D$};
+\end{tikzpicture}
+\caption[Why the rare action dominates]{Weights in the two averages
+at $H$. The rare action produces a much larger score vector, reversing
+the weights for the minimum-variance baseline.}
+\label{fig:rl-weights}
+\end{figure}

@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–3 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–4 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -94,7 +94,7 @@ Survey §§2, 5, 8 and 13, Appendices B–C. How can a reward at the end of a re
 5. **Reference regularization.** Maximize expected reward minus β times KL divergence to a frozen reference. Derive the Gibbs solution proportional to the reference times exp(reward/β). State support, normalization, tie and temperature conditions.
 6. **Exact experiment.** Sum over every leaf of the generation tree. Compare exact gradients, sampled estimates with different baselines and the analytical regularized optimum.
 
-**Experiment.** Check probability conservation and compare empirical gradient error across repeated draws. Hand the tested values and advantages to PPO and the optimal policy formula to DPO.
+**Experiment.** Start from the [four-step SFT policy](book/saim/reference/ch02/sft_parent.json) conditioned on Chapter 3’s four replies. Its [count head](book/saim/reference/ch03/reward.json) gives positive advantage to “Air” and negative advantage to “spreads” immediately afterward. Compute the exact gradient in five tree logits and in the 288 shared weights. Compare fixed baselines using 4,096 batches at each of two sizes. Measure the effect of confusing two prefixes on GAE. On the child tree, 200 exact steps at β = 1 bring the regularized objective within 2 × 10⁻¹¹ of its maximum. See the [trajectory and optimum](book/saim/reference/ch04/control.json), [interactive tree](book/saim/ch04/control.html) and [review](reports/C006/README.md). Recompute values after the policy changes. Keep the optimum for DPO and use the reference advantages as an initial check for PPO.
 
 ### 5. Reinforcement Learning from Human Feedback with PPO
 

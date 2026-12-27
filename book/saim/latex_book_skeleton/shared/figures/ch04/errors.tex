@@ -1,0 +1,27 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \off/\scale/\lab in {0/1/{One reply},73/0.2/{32 replies}}{
+ \begin{scope}[shift={(\off,0)}]
+ \node[font=\small\bfseries] at (31,37) {\lab};
+ \foreach \x in {0,0.5,1}{
+  \draw[Rule] (14+46*\x,0)--(14+46*\x,29);
+  \pgfmathsetmacro{\tick}{\scale*\x}
+  \node[below] at (14+46*\x,0) {\pgfmathprintnumber[fixed]{\tick}};
+ }
+ \foreach \y/\name/\a/\b/\c/\d in {25/Zero/.979850/.996541/.173215/.174844,15/Value/.569876/.573399/.100741/.101369,5/Optimal/.373386/.374715/.066006/.066345}{
+  \pgfmathsetmacro{\u}{\off==0 ? \a : \c}
+  \pgfmathsetmacro{\v}{\off==0 ? \b : \d}
+  \node[anchor=east] at (13,\y) {\name};
+  \fill[SAIMLavenderLight] (14,\y-2.4) rectangle (14+46*\u/\scale,\y+2.4);
+  \draw[Primary,very thick] (14+46*\u/\scale,\y-3)--(14+46*\u/\scale,\y+3);
+  \fill[Negative] (14+46*\v/\scale,\y) circle (1.7pt);
+ }
+ \end{scope}
+}
+\end{tikzpicture}
+\caption[Predicted and observed gradient error]{\MeasuredTag\quad
+Bars end at exact RMSE. Dots show the estimates from 4,096 batches.
+The right axis spans one fifth of the left axis.}
+\label{fig:rl-errors}
+\end{figure}

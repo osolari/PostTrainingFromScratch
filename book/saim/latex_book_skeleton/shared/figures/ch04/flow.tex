@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+ block/.style={draw=Primary,fill=SAIMLavenderLight,rounded corners=2pt,minimum height=9mm,minimum width=24mm}]
+\node[block] (p) at (13,0) {$p_\theta$};
+\node[block,draw=Secondary,fill=SecondaryPale] (y) at (60,12) {Reply $Y$};
+\node[block,draw=Secondary,fill=SecondaryPale] (r) at (107,12) {$R(Y)$};
+\node[block] (s) at (60,-10) {$\log p_\theta(Y)$};
+\node[block] (g) at (107,-10) {$R(Y)S_\theta(Y)$};
+\draw[arrSecondary,dashed] (p) -- node[above,sloped] {draw} (y);
+\draw[arrSecondary] (y)-- node[above] {evaluate} (r);
+\draw[arrSecondary] (y)-- node[right] {fix $Y$} (s);
+\draw[arrSecondary] (r)-- node[right] {weight} (g);
+\draw[arrPrimary] (p)-- node[below,sloped] {score} (s);
+\draw[arrPrimary] (s)-- node[below] {$\nabla_\theta$} (g);
+\end{tikzpicture}
+\caption[Where the derivative goes]{One draw supplies both inputs.
+The lower path differentiates a likelihood. The upper path can run
+an arbitrary test of the text.}
+\label{fig:rl-flow}
+\end{figure}

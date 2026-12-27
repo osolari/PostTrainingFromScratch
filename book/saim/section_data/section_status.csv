@@ -17,12 +17,12 @@ chapter,step,reader_task,status,program
 03,04,Differentiate the sky ranking and reverse the pair,draft,ch03/01_main-chapter-code/step_04_reverse.py
 03,05,"Audit calibration, length sensitivity and held-out ranking",draft,ch03/01_main-chapter-code/step_05_audit.py
 03,06,Compare best-of-N selection and filtered fine-tuning,draft,ch03/01_main-chapter-code/step_06_select.py
-04,01,Enumerate a token decision tree and its sequence actions,planned,
-04,02,Compute the exact score-function gradient,planned,
-04,03,"Calculate values, advantages and baseline invariance",planned,
-04,04,Derive temporal differences and generalized advantages,planned,
-04,05,Solve the KL-regularized optimum and check its support,planned,
-04,06,Compare sampled gradients and the enumerated optimum,planned,
+04,01,Enumerate a token decision tree and its sequence actions,draft,ch04/01_main-chapter-code/step_01_tree.py
+04,02,Compute the exact score-function gradient,draft,ch04/01_main-chapter-code/step_02_scores.py
+04,03,"Calculate values, advantages and baseline invariance",draft,ch04/01_main-chapter-code/step_03_values.py
+04,04,Derive temporal differences and generalized advantages,draft,ch04/01_main-chapter-code/step_04_gae.py
+04,05,Solve the KL-regularized optimum and check its support,draft,ch04/01_main-chapter-code/step_05_gibbs.py
+04,06,Compare sampled gradients and the enumerated optimum,draft,ch04/01_main-chapter-code/step_06_control.py
 05,01,"Trace current, sampling and reference policies, scorer and critic",planned,
 05,02,Collect rollouts and verify initial policy ratios,planned,
 05,03,Add terminal reward to the token penalties and compute returns,planned,

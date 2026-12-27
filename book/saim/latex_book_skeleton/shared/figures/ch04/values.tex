@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \y/\lab/\v in {29/M/1.7918,9/D/3.5835,-11/O/0.6931,-28/I/0}{
+ \node[rounded corners,draw=RuleDark,minimum width=26mm,minimum height=8mm] (\lab) at (116,\y) {$\lab:\ \v$};
+}
+\node[rounded corners,fill=SecondaryPale,draw=Secondary,minimum height=10mm] (h) at (64,19) {$H:\ 1.8479$};
+\node[rounded corners,fill=SAIMLavenderLight,draw=Primary,minimum height=10mm] (v) at (15,0) {$x:\ 1.2245$};
+\foreach \a/\b/\lab in {M/h/.9687,D/h/.0313,h/v/.5522,O/v/.2945,I/v/.1533}{
+ \draw[arrPrimary] (\a) -- node[midway,fill=white,inner sep=1pt,font=\footnotesize] {$\lab$} (\b);
+}
+\end{tikzpicture}
+\caption[Work backward to value a prefix]{Read from right to left.
+Multiply each continuation value by its branch probability under $q$
+and add at the receiving node. The right column shows payoffs before
+collection.}
+\label{fig:rl-values}
+\end{figure}

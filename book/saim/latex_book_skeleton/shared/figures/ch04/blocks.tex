@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\w/\v/\col in {9/H/.5522/Primary,30/O/.2945/Primary,51/I/.1533/Primary,89/M/.9687/Secondary,110/D/.0313/Secondary}{
+ \node[draw=\col,text=\col,minimum width=19mm,minimum height=8mm] at (\x,0) {$\v$};
+ \node[above] at (\x,4) {$\w$};
+}
+\node[below,text=Primary] at (30,-5) {Root};
+\node[below,text=Secondary] at (99.5,-5) {Given $H$};
+\draw[arrSecondary] (9,10)--(9,14)--(99.5,14)--(99.5,6);
+\node[above] at (54,14) {Enter with probability $h$};
+\end{tikzpicture}
+\caption[Two independent normalizers]{Each row sums to one before
+rounding. The probability of reaching $D$ is $hd$, so $0.0313$ of the
+visits to $H$ give about $0.0173$ of all replies.}
+\label{fig:rl-blocks}
+\end{figure}

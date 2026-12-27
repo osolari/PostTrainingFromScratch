@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=east] at (24,22) {$\pi_4$};
+\fill[SAIMLavenderLight] (27,18) rectangle (127,26);
+\fill[Primary] (27,18) rectangle (31.956,26);
+\node at (80,22) {Other replies \quad $95.04\%$};
+\draw[RuleDark,dashed] (27,18)--(27,4) (31.956,18)--(127,4);
+\node[fill=white] at (49,12) {$4.96\%$};
+\node[anchor=east] at (24,0) {$q$};
+\foreach \l/\r/\c in {27/80.487/Primary,80.487/109.939/Secondary,109.939/125.269/Muted,125.269/127/Negative}{
+ \fill[\c] (\l,-4) rectangle (\r,4);
+}
+\foreach \x/\name in {53/M,95/O,117/I,126/D}{
+ \node at (\x,-9) {$\name$};
+}
+\end{tikzpicture}
+\caption[The cost of entering the menu]{The lower strip magnifies
+all the mass we keep. Each strip has total probability one under
+the law named at its left.}
+\label{fig:rl-support}
+\end{figure}

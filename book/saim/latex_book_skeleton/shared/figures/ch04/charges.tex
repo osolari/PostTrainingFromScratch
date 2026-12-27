@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[minimum height=9mm,minimum width=28mm,draw=Primary,fill=SAIMLavenderLight] (x) at (16,0) {Root cost};
+\node[minimum height=9mm,minimum width=28mm,draw=Secondary,fill=SecondaryPale] (h) at (80,11) {Fork cost};
+\node[minimum width=28mm] (oi) at (80,-10) {No further cost};
+\draw[arrPrimary] (x)--node[above,sloped] {$p(H)$} (h);
+\draw[arrSecondary] (x)--node[below,sloped] {$1-p(H)$} (oi);
+\node[anchor=west] at (100,11) {$M$ or $D$};
+\node[anchor=west] at (100,-10) {$O$ or $I$};
+\end{tikzpicture}
+\caption[The chain rule as a bill for two decisions]{Every path pays
+the root divergence in expectation. Only a fraction $p(H)$ visits the
+second row, so the second conditional divergence enters with that weight.}
+\label{fig:rl-charges}
+\end{figure}

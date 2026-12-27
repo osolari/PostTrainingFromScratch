@@ -1,0 +1,144 @@
+\clearpage
+\section{Credit relative to the alternatives}
+\label{sec:rl-values}
+
+Imagine pausing a rollout after \tok{Air}. If we resume from there
+many times, what score should we expect? Let $G_t=\sum_{j=t}^T r_j$
+be the remaining undiscounted return. Under a fixed policy $p$, define
+\begin{align*}
+ V(s)&=\E_p[G_t\mid s_t=s],\\
+ Q(s,a)&=\E_p[G_t\mid s_t=s,a_t=a],\\
+ A(s,a)&=Q(s,a)-V(s).
+\end{align*}
+The first expectation averages over the next action. The second fixes
+it and averages over what comes later. The \emph{advantage} compares
+them. Consequently $\sum_a p(a\mid s) A(s,a)=0$ at every live state.
+
+\input{shared/figures/ch04/values}
+
+Start at the leaves of the reference tree. After an action determines
+the reply, every remaining live state has value $R(y)$. The terminal
+state itself has value zero, since we have collected the payment.
+At the two forks the backward calculation gives
+\begin{align*}
+ V(H)&=(1-d)\log6+d(2\log6)\simeq 1.847925,\\
+ V(x)&=hV(H)+q_O\log2+q_I\cdot0\simeq 1.224526 .
+\end{align*}
+
+Now answer the opening question. Choosing \tok{Air} buys
+$1.847925-1.224526\simeq+0.623399$. Following it with \tok{spreads}
+gives up about $0.056165$. Both statements concern the same $M$.
+The local alternatives have changed. So has the appropriate standard
+for comparison.
+
+\clearpage
+\subsection*{How often can an action earn credit?}
+
+Let $U_t=\nabla_\theta\log p_\theta(a_t\mid s_t)$ for a visited state.
+Conditioning on the prefix gives
+\[
+ \E[U_t\mid s_t]=\sum_a\nabla_\theta p_\theta(a\mid s_t)=0 .
+\]
+Hence all payments before $t$ disappear in expectation when multiplied
+by $U_t$. For a finite tree we can sum over visits, condition again
+on the action, and subtract $V$ using the same cancellation. This
+gives the episodic policy gradient~\citep{policygradient}
+\begin{equation}\label{eq:rl-pg}
+ \nabla_\theta F
+ =\E\sum_{t=1}^T U_tG_t
+ =\E\sum_{t=1}^T U_tQ(s_t,a_t)
+ =\E\sum_{t=1}^T U_t A(s_t,a_t).
+\end{equation}
+Here the policy controls the action law. Transitions and payments
+have no separate dependence on $\theta$. Each sample contributes
+a sum over actions. Dividing by that reply's length would give
+different weights to $M$ and $D$.
+
+For a free logit $z_{s,a}$ used at only one prefix $s$, write
+$\rho(s)$ for its reach probability. In its row,
+$\sum_b p(b\mid s)(\mathbf1_{\{b=a\}}-p(a\mid s))A(s,b)
+=p(a\mid s)A(s,a)$. Therefore
+\begin{equation}\label{eq:rl-reach}
+ \partial_{z_{s,a}} F=\rho(s)\,p(a\mid s)\,A(s,a).
+\end{equation}
+
+\sourcepart{03_values}{14}{23}{Each component multiplies a conditional advantage by a joint probability.}{rl-reach}
+\transcript[firstline=1,lastline=2]{03_values}
+
+For the repeat, $0.552175\cdot0.031346\cdot1.735594\simeq0.030041$.
+Its advantage is almost three times the opening advantage, yet its
+gradient is about a twelfth as large. Ignoring $\rho(H)$ gives the
+derivative conditional on starting at $H$.
+
+\clearpage
+\subsection*{When is a baseline harmless?}
+
+The cancellation behind \eqref{eq:rl-pg} works for any fixed number
+$b(s_t)$ in place of $V(s_t)$. More generally, if $B_t$ is random,
+we need $\E[B_t U_t\mid s_t]=0$ for this conditional cancellation.
+A sufficient condition is that $\E[B_t\mid s_t,a_t]$ be the same for
+every available action. A critic fitted on earlier data and fixed
+before fresh on-policy sampling meets this condition. Its predictions
+can be inaccurate.
+
+\input{shared/figures/ch04/batch}
+
+Try estimating a scalar baseline from the very batch that it
+centers. For $K$ independent replies at one prompt, write
+$R_i=R(Y_i)$, $S_i=\nabla\log p(Y_i)$ and
+$\bar R=K^{-1}\sum_jR_j$. Independence kills the terms with
+$i\ne j$, leaving
+\[
+ \E[(R_i-\bar R) S_i]
+ =\nabla F-\frac1K\sum_{j=1}^K\E[R_j S_i]
+ =\left(1-\frac1K\right)\nabla F .
+\]
+The entire estimate vanishes for $K=1$. Stopping the derivative
+through the sample mean leaves this statistical dependence intact.
+
+For $K>1$, omit $i$ from its own average~\citep{rloo}. Then
+\[
+ R_i-\bar R_{-i}=\frac{K}{K-1}(R_i-\bar R).
+\]
+The corrected estimator is unbiased. Its covariance is
+$[K/(K-1)]^2$ times that of the uncorrected estimator on identical
+draws. Comparing variances alone would reward the shrinkage
+toward zero. We will compare errors against a known target.
+
+\clearpage
+\subsection*{A baseline that almost equals the highest reward}
+
+Which baseline should we use at $H$? To minimize squared prediction
+error for the return, use $V(H)$. To minimize the trace of the
+gradient covariance, solve a different least-squares problem
+\citep{greensmith}. For one visited block with score $U$ and return
+$G$, the mean of $(G-b)U$ is independent of $b$. Differentiate its
+second moment conditional on the state,
+\[
+ \frac{d}{db}\E[(G-b)^2\norm{U}^2\mid s]
+ =2\,\E[(b-G)\norm{U}^2\mid s].
+\]
+When the conditional mean weight is positive the unique minimizer is
+\begin{equation}\label{eq:rl-optimal}
+ b^*(s)=\frac{\E[G\norm{U}^2\mid s]}{\E[\norm{U}^2\mid s]} .
+\end{equation}
+Our two blocks are orthogonal in the Euclidean norm and each occurs
+at most once. Minimizing both second moments separately therefore
+minimizes their sum. With shared parameters, cross terms between
+times can matter.
+
+\input{shared/figures/ch04/weights}
+
+The squared norms at the fork are $2d^2$ on $M$ and $2(1-d)^2$
+on $D$. Cancel $2d(1-d)$ in \eqref{eq:rl-optimal} to obtain
+$b^*(H)=dR(M)+(1-d)R(D)$. The probabilities have traded places.
+Either continuation now gives the same fork gradient on a visit.
+Whether we visit the fork is still random.
+
+\transcript[firstline=3]{03_values}
+
+The last column sums the five coordinate variances for one draw.
+A fixed baseline of four preserves the gradient and increases that
+sum more than sixfold relative to zero. The two optimal numbers
+require information we usually have to estimate. They serve here
+as a benchmark.

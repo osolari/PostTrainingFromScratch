@@ -1,0 +1,26 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\j in {34/0,52/1,70/2,88/3}{
+ \node at (\x,35) {$j=\j$};
+}
+\foreach \y/\n/\weight in {26/1/{1/2},18/2/{1/4},10/3/{1/8},2/4/{1/8}}{
+ \node at (9,\y) {$k=\n$};
+ \node at (116,\y) {$\weight$};
+ \foreach \j in {1,...,\n}{
+  \fill[Primary!75] (16+18*\j-8,\y-3) rectangle ++(16,6);
+ }
+}
+\draw[RuleDark] (0,-3)--(128,-3);
+\node at (116,35) {Weight};
+\node at (9,-9) {Total};
+\foreach \x/\v in {34/1,52/{1/2},70/{1/4},88/{1/8},116/1}{
+ \node[text=Secondary] at (\x,-9) {$\v$};
+}
+\end{tikzpicture}
+\caption[Which horizons include each residual?]{\IllustrativeTag\quad
+Four transitions remain and $\lambda=1/2$. Each shaded cell includes
+$\gamma^j\delta_{t+j}$. Sum the weights of the shaded rows in a column
+to get its coefficient.}
+\label{fig:rl-horizons}
+\end{figure}
