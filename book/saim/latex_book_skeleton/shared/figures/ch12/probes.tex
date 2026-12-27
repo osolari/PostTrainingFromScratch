@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b/\c/\v in {16/{Original $M$}/5/1/1,6/{Repeat around}/6/1/0,-4/{Replace spreads by Air}/5/2/0}{
+\node[anchor=west] at (0,\y) {\a};
+\node at (64,\y) {$\b$};\node[draw=Secondary,minimum width=13mm] at (94,\y) {$\c$};
+\node at (121,\y) {$\v$};}
+\node[Muted] at (64,26) {Words};\node[Muted] at (94,26) {Air count};
+\node[Muted] at (121,26) {$V$};
+\end{tikzpicture}
+\caption[Separate length from a counted word]{\IllustrativeTag\quad Two constructed interventions. The first changes length alone among the two candidate features. The second changes the counted feature while preserving length.}
+\label{fig:eval-probes}
+\end{figure}

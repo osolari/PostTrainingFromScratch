@@ -1,0 +1,253 @@
+\clearpage
+\section{Which change would we keep?}
+\label{sec:eval-decide}
+
+Go back to the four primary requests in Section~\ref{sec:eval-protocol}.
+Make one draw per request. We can change the training recipe,
+route the resulting first-word update by audience or supply
+one new piece of information. Which investment can raise our
+average above one half?
+
+\input{shared/figures/ch12/ceiling}
+
+Fix an audience $a$. The model receives identical inputs for
+sky and ice. If $y_a$ is the requested sky reply, then
+\[
+ \tfrac12 p_a(y_a)+\tfrac12p_a(I)\le\tfrac12
+\]
+because the two answers are distinct and both probabilities
+come from the same distribution. Averaging over readers
+preserves the bound. Any search procedure receiving only the
+tag and its own random draws also induces a single answer
+law per audience. It obeys the same bound. Giving the selector
+the question would change the experiment.
+
+Here is the general principle. Let $X$ denote the request,
+$Z$ the features the system can use, and $Y^\star$ the desired
+reply. If the system samples from $p(\cdot\mid Z)$ independently
+of $Y^\star$ given $Z$, its success cannot exceed
+\[
+ \E_Z\max_y P(Y^\star=y\mid Z).
+\]
+For each $Z$ the success probability is a convex combination
+of the target probabilities. Choosing a most likely label
+attains the bound when the policy class permits it.
+
+A larger model with the same missing input would face the
+same bound. We can resolve this particular ambiguity with
+one bit.
+
+\clearpage
+\subsection*{Teach one number from one example}
+
+Supply $b=1$ for the ice question and $b=0$ for the sky
+question. The task designer knows this flag. No text classifier
+has been trained. For a leading question that mentions ice
+while asking about the sky the flag stays zero.
+
+Add $bz$ to the initial logit of \tok{Ice}, with $z=0$ at
+the start. The same coefficient applies to every audience.
+For a pre-intervention menu law $q$, the new ice probability
+is
+\[
+ q'_I=\frac{q_I\exp(bz)}{1-q_I+q_I\exp(bz)}.
+\]
+Train on just the child ice case. The derivative of
+$\log q'_I$ with respect to $z$ is $b(1-q'_I)$. One step of
+size four gives $z=4(1-q_I)$. We choose that rate for a
+visible finite change. No search over the other reader's
+answers is needed.
+
+\input{shared/figures/ch12/bit}
+
+\sourcepart{06_decide}{14}{21}{Compute the coefficient once from the child law. Reuse it for the other reader and both visitor probes.}{eval-bit}
+
+For seed zero of the parent, $q_I=0.139233$ gives
+$z=3.443066$. Substitute to obtain $0.834987$ for the child.
+For the student start from $0.149022$ and use the same $z$.
+The result is $0.845635$. The ice sentence was in the
+pretraining corpus. Transfer here means using a fitted
+coefficient with a different audience tag on the same topic.
+
+\clearpage
+\subsection*{Read the crossed experiment one comparison at a time}
+
+\transcript[firstline=1,lastline=7]{06_decide}
+
+Each row averages sixteen runs. The four central columns give
+the probabilities of drawing the requested reply. The last
+two average the hit probabilities and the Brier losses over
+the four cells. The parent has no Chapter~11 update to route,
+so its two implementations coincide.
+
+\input{shared/figures/ch12/grid}
+
+First compare the two filter rows without the bit. Gating
+moves the mean from $0.29793$ to $0.39373$. It changes only
+the second reader's law. Compare this last row with the
+unmodified parent. The mean rises, yet Brier loss gets worse.
+A policy that concentrates on the child sky answer forecasts
+the ice case poorly.
+
+Next turn on the bit with the same gated filter. The mean
+rises to $0.74165$. How much should we attribute to filtering?
+The parent given the same bit and the same one-step learning
+rule already attains $0.69334$. The incremental difference is
+$0.04831$, including the effect of starting the final fit
+with a different ice probability.
+
+This is a diagnostic table. The child ice cell supplies the
+last training example and the sky strings are familiar. Only
+the physics student's ice cell tests transfer of the new
+coefficient across the two original readers. The four-cell mean
+must not be presented as held-out accuracy.
+
+\clearpage
+\subsection*{A visitor and a missing denominator}
+
+The extra audience is a museum visitor who asks for a plain
+explanation. There is no visitor row in the original model.
+Construct one by averaging the two audience \emph{logit}
+rows. For each previous word this gives a normalized geometric
+mean of the original next-token laws before any routing changes.
+It supplies an explicit assumption we can vary. We have no
+judgments from actual visitors.
+
+\transcript[firstline=8,lastline=12]{06_decide}
+
+A child-only gate leaves the visitor's sky answer at the
+parent value, $43.57\%$. The shared update gives $77.90\%$.
+The child gate protected the physics student and withheld
+a useful change from a reader who also wanted the plain
+answer. Even a correct gate on the tested population needs
+an explicit rule for an unfamiliar reader.
+
+\input{shared/figures/ch12/raw}
+
+For an exact target $y^\star\in\mathcal C$ we always have
+\[
+ P(y^\star\mid x)=P(\mathcal C\mid x)
+                       P(y^\star\mid x,\mathcal C).
+\]
+Multiply within each cell and seed before averaging. The
+\tok{raw avg} column records this product. For the gated
+filter with the bit it is $0.037246$. A common offset on the
+three menu openings can change this column while leaving all
+four conditional reply probabilities untouched.
+
+The remaining probability includes strings we never graded
+for semantic correctness. A $3.72\%$ exact-string rate does
+not imply that $96.28\%$ of the answers are factually wrong.
+
+\clearpage
+\subsection*{Rebuild the decision from the records}
+
+\begin{lstlisting}[style=console]
+cd book/saim/ch12/01_main-chapter-code
+python3 step_06_decide.py --out review
+\end{lstlisting}
+
+Start with \tok{suite.json}. In \tok{outcomes.csv}, inspect
+seed zero, trial seven for the filtered arm. Its list reads
+$D,O,M,O$. Check that the AI selector returns position three
+and the count selector returns position one. For the population
+comparison, use the laws reconstructed from the Chapter~11
+checkpoint. The grid in \tok{pressure.csv} varies the
+optimization pressure on the revised parent alone.
+
+\input{shared/figures/ch12/saved}
+
+\sourcepart{06_decide}{39}{50}{Validate the full Cartesian product before averaging. A duplicate and an omission can cancel in a simple row count.}{eval-product}
+
+\transcript[firstline=13,lastline=16]{06_decide}
+
+The difference between the two sky estimates dwarfs either
+standard error. More precise arithmetic on one implementation
+cannot determine which implementation will be deployed.
+
+Open \tok{book/saim/ch12/evidence.html}. Keep the child
+policy fixed and vary the fraction of its update applied to the
+second reader. Then vary the share of requests from children.
+The first control changes a mechanism. The second changes only
+the population being scored.
+
+\clearpage
+\subsection*{A decision with conditions attached}
+
+Suppose the service can deliver just one sampled reply from
+the four strings. It receives an audience tag and a trusted
+topic flag. We want the highest average target probability
+over the four equally weighted cases. We have already trained
+the four students. Which would we use?
+
+\begin{table}[!ht]
+\centering\small
+\caption[Choosing among the four saved students]{\MeasuredTag\quad
+Gated start, one new coefficient fitted per seed with the same
+child example and step size. The two right columns use the
+same forecasts. Lower Brier loss is better.}
+\label{tab:eval-choice}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Starting policy & Student ice & Mean hit & Brier loss\\\midrule
+Revised parent & 0.84564 & 0.69334 & 0.17716\\
+Direct RL & 0.88518 & 0.73137 & 0.14078\\
+Filtered & 0.88629 & 0.74165 & 0.13730\\
+Hard imitation & 0.87854 & 0.73442 & 0.13515\\
+Soft imitation & 0.87883 & 0.73433 & 0.13495\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Under these conditions I would use the gated filtered model.
+For probability forecasts the lowest observed loss belongs to
+soft imitation. The small difference from hard imitation is
+insufficient evidence for a general ranking. For an independent
+performance estimate, freeze this choice and evaluate fresh
+tasks before changing it again.
+
+\input{shared/figures/ch12/choice}
+
+If the trusted bit is unavailable, first decide how to represent
+the question. If the only supervision is a comparison, audit
+coverage before extrapolating a reward. With reliable verification
+and low request volume, try early stopping and charge every
+attempt. With high volume, compare training on winners against
+direct optimization at matched collection cost. Measure what
+survives when the verifier is taken away.
+
+\clearpage
+\subsection*{Return to the first question}
+
+The child asks why the sky is blue. The physics student asks
+the same question. In Chapter~1 we changed one row and watched
+a word become more likely. By now we can follow that word
+through a demonstration, a preference, a reward, a search,
+a correction and a second model.
+
+\input{shared/figures/ch12/close}
+
+What actually improved? On the child menu, training on
+AI-selected replies raised the probability of the requested
+sentence. Applying that change to both readers made the
+technical reply less likely. Giving the old reward more
+attempts eventually made it almost certain to return an echo.
+None of these operations supplied the missing question.
+
+The most informative request in the last experiment was
+the one about ice. We had put the answer into the corpus
+on the very first page of code. The model could write it.
+It had no way to know when we wanted it.
+
+\begin{keyidea}
+State the behavior you want, identify the input that should
+change it and preserve a second case where the answer should
+stay fixed. Check both after training, at the cost and under
+the decision rule the reader will actually experience.
+\end{keyidea}
+
+For a harder problem, find the analogue of the second reader.
+Choose a case on which two explanations of the improvement
+make different predictions. Keep that case out of the next
+training decision. When the answers come back, you will
+know which explanation survived.

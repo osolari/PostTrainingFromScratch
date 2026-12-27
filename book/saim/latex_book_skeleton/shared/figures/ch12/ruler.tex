@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\l/\q in {10/{RL}/70,0/{Filter}/90}{
+\node[anchor=east] at (-2,\y) {\l};
+\draw[RuleDark] (0,\y)--(110,\y);
+\draw[Primary,line width=2mm] (0,\y)--(\q,\y);}
+\fill[Secondary!20] (70,-4) rectangle (90,14);
+\draw[Secondary,line width=2mm] (70,0)--(90,0);
+\foreach \x/\v in {0/0,70/b,90/a,110/1}{\node at (\x,-9) {$\v$};}
+\node at (35,20) {Both pass};\node[Secondary] at (80,20) {Differ};
+\node at (112,20) {Both fail};
+\end{tikzpicture}
+\caption[A coupling that makes passes nested]{\IllustrativeTag\quad The shared uniform runs from zero to one. Only the shaded interval contributes a nonzero difference. The widths illustrate the construction.}
+\label{fig:eval-ruler}
+\end{figure}

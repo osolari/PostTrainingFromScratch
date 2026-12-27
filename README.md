@@ -2,13 +2,13 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Follow an early decision](book/saim/ch04/control.html) · [Explore clipping](book/saim/ch05/clipping.html) · [Vary the missing comparison](book/saim/ch06/coverage.html) · [Change one reply in a group](book/saim/ch07/groups.html) · [Test a verifier](book/saim/ch08/verifier.html) · [Compare search rules](book/saim/ch09/search.html) · [Swap two replies](book/saim/ch10/judge.html) · [Distill a search](book/saim/ch11/pipeline.html)
+[Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Follow an early decision](book/saim/ch04/control.html) · [Explore clipping](book/saim/ch05/clipping.html) · [Vary the missing comparison](book/saim/ch06/coverage.html) · [Change one reply in a group](book/saim/ch07/groups.html) · [Test a verifier](book/saim/ch08/verifier.html) · [Compare search rules](book/saim/ch09/search.html) · [Swap two replies](book/saim/ch10/judge.html) · [Distill a search](book/saim/ch11/pipeline.html) · [Test the evidence](book/saim/ch12/evidence.html)
 
-[Read the chapter plan](BOOK_PLAN.md) · [Run the 66 programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
+[Read the chapter plan](BOOK_PLAN.md) · [Run the 72 programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
 
 A model reads two explanations of the blue sky. One uses everyday language. The other introduces Rayleigh scattering. We show the model how to answer a child. How does this change the odds of each explanation for a physics student?
 
-The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex), [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex), [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex), [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex), [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex), [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex), [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex), [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex), [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex), [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex), [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex) and [Chapter 11](book/saim/latex_book_skeleton/chapters/ch11/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [method map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) connects feedback sources, data, objectives and sampling. The [twelve-chapter plan](BOOK_PLAN.md) covers the remaining development.
+The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex), [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex), [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex), [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex), [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex), [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex), [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex), [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex), [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex), [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex), [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex), [Chapter 11](book/saim/latex_book_skeleton/chapters/ch11/chapter.tex) and [Chapter 12](book/saim/latex_book_skeleton/chapters/ch12/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [method map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) connects feedback sources, data, objectives and sampling. The [twelve-chapter plan](BOOK_PLAN.md) traces each experiment to the survey.
 
 ## Try the experiment
 
@@ -94,14 +94,20 @@ Run `python3 book/saim/tools/run_chapter.py 11 --check` to rebuild the teacher f
 
 The [restart exercise](book/saim/README_COMPANION_CODE.md#resume-the-pipeline) stops after round two and checks that resuming reproduces the uninterrupted run. The [training records](book/saim/reference/ch11/students.csv) also show two ways to distill the teacher, using sampled replies or all four probabilities.
 
+## What actually improved?
+
+In the [evidence lab](book/saim/ch12/evidence.html), let the filtered student try four times. The right answer appears in 99.94% of the lists. Chapter 3’s count reward returns it only 89.76% of the time. Increase the budget to 128. That chance falls to 3.19%. Switch to the AI selector and check which part of the system changed.
+
+Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11 students, compare [5,120 fresh lists](book/saim/reference/ch12/outcomes.csv) and return to the two audiences from Chapter 1. Two ways of applying the same learned change give the child the same 84.37% chance of receiving the simple explanation. The physics student gets the technical explanation 53.11% of the time when the change stays with the child, and 21.70% when both tags share it. The [audit](book/saim/reference/ch12/summary.csv) also tests the ice question, a new audience and the effect of explicitly telling the model which topic it faces.
+
 ## Reproduce the edition
 
 | Command | Result |
 | --- | --- |
-| `make chapter` | Run each of the 66 steps and compare its transcript. |
+| `make chapter` | Run each of the 72 steps and compare its transcript. |
 | `make sources` | Verify the three preserved archives. Expand the selected survey and the prior PTFS project separately. |
 | `make check` | Check transcripts, source files, import coverage, mathematical results, listing copies, exercise links and template identity. |
-| `make companion` | Build and test a standalone `Chapters-1-11-Tiny-Lab.zip` under `output/sources/`. |
+| `make companion` | Build and test a standalone `Chapters-1-12-Tiny-Lab.zip` under `output/sources/`. |
 | `make book` | Compile `output/pdf/Post-Training-from-Scratch.pdf`. |
 | `make overleaf` | Build `output/sources/Post-Training-from-Scratch-Overleaf.zip` and compile a fresh local extraction. |
 | `make map` | Compile the standalone one-page method map from its own editable source ZIP. |
@@ -110,15 +116,16 @@ The [restart exercise](book/saim/README_COMPANION_CODE.md#resume-the-pipeline) s
 
 The PDF and Overleaf commands use TeX Live with pdfLaTeX, BibTeX and latexmk. Select pdfLaTeX and the root `main.tex` in Overleaf. An untracked `.local.mk` can set a local TeX path. Use `make PYTHON=python3.12 verify` to select another Python interpreter.
 
-For independent checks, run `node tests/test_sky.js`, `node tests/test_masks.js`, `node tests/test_selection.js`, `node tests/test_control.js`, `node tests/test_clipping.js`, `node tests/test_coverage.js`, `node tests/test_groups.js`, `node tests/test_verifier_lab.js`, `node tests/test_search_lab.js`, `node tests/test_judge_lab.js` and `node tests/test_pipeline_lab.js` to compare all eleven offline exercises with the Python results.
+For independent checks, run `node tests/test_sky.js`, `node tests/test_masks.js`, `node tests/test_selection.js`, `node tests/test_control.js`, `node tests/test_clipping.js`, `node tests/test_coverage.js`, `node tests/test_groups.js`, `node tests/test_verifier_lab.js`, `node tests/test_search_lab.js`, `node tests/test_judge_lab.js`, `node tests/test_pipeline_lab.js` and `node tests/test_evidence_lab.js` to compare all twelve offline exercises with the Python results.
 
-With PyTorch installed, run `python3 book/saim/ch08/check_with_torch.py` to check the initial gradients over all 65,536 ordered groups of eight and replay the first training block under five rewards. Run `python3 book/saim/ch09/check_with_torch.py` to check the fitted step scores and enumerate all 4,096 ordered pools of four traces. Run `python3 book/saim/ch10/check_with_torch.py` to check gradients and solutions for Bradley–Terry fitting and DPO. Run `python3 book/saim/ch11/check_with_torch.py` to check both KL projections, the expected policy gradient and all 256 student updates. The [companion guide](book/saim/README_COMPANION_CODE.md#optional-tensor-comparison) lists the checks for all eleven chapters.
+With PyTorch installed, run `python3 book/saim/ch08/check_with_torch.py` to check the initial gradients over all 65,536 ordered groups of eight and replay the first training block under five rewards. Run `python3 book/saim/ch09/check_with_torch.py` to check the fitted step scores and enumerate all 4,096 ordered pools of four traces. Run `python3 book/saim/ch10/check_with_torch.py` to check gradients and solutions for Bradley–Terry fitting and DPO. Run `python3 book/saim/ch11/check_with_torch.py` to check both KL projections, the expected policy gradient and all 256 student updates. Run `python3 book/saim/ch12/check_with_torch.py` to check gradients, audience transfer and the effect of a supplied topic bit. The [companion guide](book/saim/README_COMPANION_CODE.md#optional-tensor-comparison) lists the checks for all twelve chapters.
 
 ## Editorial sources
 
 - The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
 - The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
 - The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
+- The [Chapter 12 review](reports/C014/README.md) covers the frozen tests, paired differences, selector failures, serving costs and audience transfer.
 - The [Chapter 11 review](reports/C013/README.md) covers the AI teacher, filtered replies, distillation, checkpoint recovery and four training methods across 16 seeds.
 - The [Chapter 10 review](reports/C012/README.md) covers the recorded judgments, supervised revision, paired fits, self-reward and the independent audit.
 - The [Chapter 9 review](reports/C011/README.md) covers continuation labels, process scoring, search costs and the matched candidate comparison.

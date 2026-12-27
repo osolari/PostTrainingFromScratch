@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\l/\a/\b in {0/{Sky, child}/84.37/84.37,33/{Sky, student}/53.11/53.11,66/{Ice, child}/5.11/70.55,99/{Ice, student}/14.90/88.63}{
+\node at (\x,29) {\l};
+\fill[Primary!15] (\x-14,12) rectangle +(28,10);
+\fill[Secondary!22] (\x-14,0) rectangle +(28,10);
+\node at (\x,17) {\a};\node at (\x,5) {\b};}
+\draw[thick,Secondary] (51,-1) rectangle (114,23);
+\node[Muted] at (16,-7) {Unchanged};
+\node[Secondary] at (82,-7) {One fit, two readers};
+\end{tikzpicture}
+\caption[The four cells before and after the extra bit]{\MeasuredTag\quad Gated filter without the flag above and with it below. Entries are target percentages. The final column was excluded from the one-example fit.}
+\label{fig:eval-grid}
+\end{figure}

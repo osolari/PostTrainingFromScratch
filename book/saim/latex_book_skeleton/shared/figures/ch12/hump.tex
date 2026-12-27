@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\v in {0/0,22/0.5,44/1}{
+\node[left] at (0,\y) {$\v$};\draw[RuleDark!30] (0,\y)--(110,\y);}
+\foreach \x in {0,.25,.5,.75,1}{\node[below] at (110*\x,0) {$\x$};}
+\draw[Secondary,dashed,thick] (0,0)--(110,42.66);
+\draw[Primary,very thick] plot[domain=0:1,samples=75] ({110*\x},{44*(pow(1-.030528*\x,4)-pow(1-\x,4))});
+\draw[Muted,dotted,thick] (76.3,0)--(76.3,40);
+\node[anchor=west] at (0,51) {Pass probability};
+\node[Primary] at (70,51) {Best of four};
+\node[Secondary] at (91,17) {One draw};
+\node at (55,-10) {Opening probability $x$};
+\end{tikzpicture}
+\caption[The same opening helps and hurts]{\IllustrativeTag\quad Hold the echo split fixed. Moving right always helps a single draw. To the right of the dotted line it hurts a four-way count contest.}
+\label{fig:eval-hump}
+\end{figure}

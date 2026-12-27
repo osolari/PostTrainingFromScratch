@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\l/\a/\b in {0/{Length}/5/6,34/{Count}/1.79/3.58,68/{AI}/1.10/0.28,102/{Strict}/1/0}{
+\node[Muted] at (\x,20) {\l};
+\node[draw=Primary,minimum width=23mm] at (\x,10) {\a};
+\node[draw=Secondary,minimum width=23mm] at (\x,0) {\b};}
+\node at (-20,10) {$M$};\node at (-20,0) {$D$};
+\end{tikzpicture}
+\caption[Which signal rewards the repeated word?]{\MeasuredTag\quad Repeat one word. The score that counts copies of \tok{Air} rises. The other two scores fall. Length here counts words before stop.}
+\label{fig:eval-graders}
+\end{figure}

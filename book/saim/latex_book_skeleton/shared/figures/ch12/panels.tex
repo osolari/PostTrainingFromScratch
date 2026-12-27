@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\l/\a/\b/\c in {0/IMDb/{GPT-2-large}/{KL to SFT}/{Classifier sentiment},72/{Reddit summaries}/{GPT-J}/{Temperature}/{Wins vs.\ reference}}{
+\node[Primary] at (\x,36) {\l};
+\node[draw=Primary,fill=Primary!7,minimum width=54mm,minimum height=8mm] at (\x,26) {\a};
+\node[draw=Secondary,minimum width=54mm,minimum height=8mm] at (\x,11) {\b};
+\node[draw=Primary,minimum width=54mm,minimum height=8mm] at (\x,-4) {\c};
+\draw[->] (\x,22)--(\x,15);
+\draw[->] (\x,7)--(\x,0);}
+\node[Muted] at (36,26) {Model};
+\node[Muted] at (36,11) {$x$};
+\node[Muted] at (36,-4) {$y$};
+\end{tikzpicture}
+\caption[Two panels with different questions]{\ExternalTag\quad Read Figure~2 of \cite{rafailov2023direct} from the model to the horizontal and vertical coordinates. Best-of-128 belongs to the summarization panel. Only the sentiment panel uses a KL axis.}
+\label{fig:eval-panels}
+\end{figure}

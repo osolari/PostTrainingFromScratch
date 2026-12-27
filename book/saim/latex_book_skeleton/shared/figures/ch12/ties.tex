@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\l/\a/\v/\m in {12/S1/100/1343/66,0/S2/63.96/859/85}{
+\node at (0,\y) {\l};\fill[Primary!25] (8,\y-3) rectangle +(\a,6);
+\node at (37,\y) {\v\ votes};
+\node[anchor=east] at (131,\y) {$\m\%$};}
+\node at (47,23) {Votes entering the comparison};
+\node at (120,23) {Agreement};
+\end{tikzpicture}
+\caption[Agreement depends on the retained votes]{\ExternalTag\quad First-turn GPT-4 versus human agreement \cite{mtbench}. Width shows the denominator. The second percentage uses a smaller set and a different tie convention.}
+\label{fig:eval-ties}
+\end{figure}

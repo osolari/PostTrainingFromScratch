@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[Muted] at (65,22) {Before};
+\node[Muted] at (110,22) {After};
+\foreach \y/\l/\a/\b in {12/{Child wants $M$}/56.16\%/84.37\%,0/{Student wants $O$}/53.11\%/{\textbf{?}}}{
+\node[anchor=west] at (0,\y) {\l};
+\node[minimum width=36mm,minimum height=9mm,draw=Primary] at (65,\y) {\a};
+\node[minimum width=36mm,minimum height=9mm,draw=Secondary,fill=PrimaryWash] at (110,\y) {\b};}
+\end{tikzpicture}
+\caption[The missing audience]{\MeasuredTag\quad Before training we can score both readers with the revised word model. The filtered checkpoint stores a distribution for the child alone. Each cell concerns one draw on the same four strings.}
+\label{fig:eval-seat}
+\end{figure}

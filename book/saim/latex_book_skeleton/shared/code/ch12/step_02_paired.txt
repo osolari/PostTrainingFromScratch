@@ -1,0 +1,11 @@
+training rows 256 test lists 5120
+policy     exact M  test hits / 1024   greedy hits / 16
+parent     0.561614        567                  16
+rl         0.796089        811                  16
+filter     0.843725        853                  16
+hard       0.773052        787                  16
+soft       0.772873        787                  16
+contrast         exact      SE      sampled    SE
+filter-parent  +0.282111 +0.001264 +0.279297 +0.015019
+filter-rl      +0.047636 +0.002421 +0.041016 +0.006197
+hard-soft      +0.000180 +0.005564 +0.000000 +0.007812

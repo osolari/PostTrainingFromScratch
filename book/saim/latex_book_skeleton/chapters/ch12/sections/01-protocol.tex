@@ -1,0 +1,154 @@
+\clearpage
+\section{What exactly should improve?}
+\label{sec:eval-protocol}
+
+Ask why the sky is blue. For a child use \tok{Air spreads blue
+light around} as the reference. For the physics student use
+\tok{Rayleigh scattering favors shorter wavelengths}. The other
+two possible replies are \tok{Ice melts in warm water} and
+\tok{Air Air spreads blue light around}. Write $M,O,I,D$ in
+that order. Include the stop in every reply.
+
+Keep these letters attached to the same strings even when the
+audience changes. Earlier chapters used $M$ for the
+\emph{matched} answer to either audience. Here the physics
+student wants $O$. Changing the menu along with the audience
+would make the comparison harder to interpret.
+
+\input{shared/figures/ch12/records}
+
+A useful observation is a record
+$(x,i,Y_{1:k},J,v,c)$. The request $x$ includes the audience
+and question. Seed $i$ identifies a trained policy $p_i$.
+We store the ordered proposals, the index $J$ returned by a
+specified decision rule, an evaluator $v$ and a cost $c$.
+For request weights $\mu$ our target is
+\begin{equation}\label{eq:eval-risk}
+ F=\sum_x\mu(x)\,\E_i\,\E_{Y_{1:k}\sim p_i(\cdot\mid x)^{\otimes k}}
+             [v(x,Y_J)] .
+\end{equation}
+Here the proposals are independent conditional on the request
+and checkpoint. The inner expectation also includes any
+randomness in selection or grading.
+
+The first estimand in Chapter~11 set $\mu$ to a point mass at
+the child sky prompt, $k=J=1$ and $v$ to the strict card rule.
+We know exactly what improved on that test. To fill the empty
+cell we need a policy for another input. To judge the two cells
+together we also need the relative frequency of the two readers.
+
+\clearpage
+\subsection*{A new sentence can be an old input}
+
+Give each reader a second question. What happens to ice in
+warm water? Both should now receive $I$. Our primary table
+gives each of the four combinations weight $1/4$. Keep the
+other four requests below as separate probes. The visitor has
+no trained tag. We will specify the visitor's representation
+before evaluating it.
+
+\transcript[firstline=1,lastline=9]{01_protocol}
+
+\input{shared/figures/ch12/collapse}
+
+The word model in Chapter~1 receives a tag and a previous word.
+Neither the spelling nor the meaning of a question enters
+that interface. A new question can therefore have exactly the
+same input representation as an old one. Cases 4 and 5 ask
+about the daytime sky and add a false suggestion about ice,
+respectively. Cases 6 and 7 ask the visitor about sky and ice.
+
+\sourcepart{01_protocol}{43}{48}{Check overlap twice. One key uses normalized text. The other records what reaches the model. The optional question flag is off initially.}{eval-keys}
+
+\transcript[firstline=10,lastline=12]{01_protocol}
+
+On the two original sky requests versus the four probes the
+strings are distinct. The visible keys overlap. Within the four
+primary cases each tag has two incompatible targets. Counting
+different spellings as independent new tasks would conceal
+both facts.
+
+\clearpage
+\subsection*{Keep the grader outside the training loop}
+
+Take the inventory game from Chapters~8 and 9. The strict
+verifier $V$ checks the five required words with multiplicity
+and a stop. A format check counts words. A separate note says
+how many cards remain after the first word. Its probability of
+being correct is $3/4$, independent of the words.
+
+\transcript[firstline=13,lastline=17]{01_protocol}
+
+\input{shared/figures/ch12/graders}
+
+The count reward $r$ in the penultimate column is Chapter~3's
+fitted head. The final column $u$ is Chapter~10's fit to the
+two recorded AI ballots. Neither scorer saw the inventory note.
+Both are useful diagnostics. The AI score supplied the training
+signal in Chapter~11, so reporting that score again would
+measure progress toward the same objective.
+
+\begin{table}[!ht]
+\centering\small
+\caption[What the seven checks establish]{Keep a unit and a
+failure case with each check. The request targets are authored
+for this experiment. They are not new preference judgments.}
+\label{tab:eval-checks}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Question & Statistic & Blind spot\\\midrule
+Follow the instruction? & Strict word pass & Word order\\
+Suit the reader? & Mass on target reply & Real reader tastes\\
+Valid intermediate step? & All marks correct & Hidden reasoning\\
+Reliable probabilities? & Brier loss and frequencies & Unseen requests\\
+Retain a familiar fact? & Probability of $I$ & New facts\\
+Robust to wording? & Paired prompt changes & Ignored inputs\\
+Affordable? & Work per served reply & Device time\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+These checks can be redundant. On this menu $V=1$ exactly
+when $Y=M$. With the independent note, the probability of
+passing every step is $0.75p_M$. Three columns can therefore
+contain just one independent piece of information about the
+word policy.
+
+\clearpage
+\subsection*{A calibration check with only two questions}
+
+Suppose the evaluator draws a request and we predict which
+of the four reference strings it calls for. Write $Y^\star$
+for the reference and $q$ for our forecast. In this diagnostic
+we use the model's sampling probabilities as forecasts.
+A sampling policy need not have been trained to express
+confidence.
+
+\sourcepart{01_protocol}{68}{69}{Use the sum over classes. There is no additional division by four.}{eval-brier}
+
+Let $h$ be the conditional distribution of $Y^\star$ among
+requests with the same forecast. Expanding the square gives
+\[
+ \E[\|q-\mathbf e_{Y^\star}\|^2\mid q]
+ =1-\|h\|^2+\|q-h\|^2 .
+\]
+Calibration asks for $q=h$ almost surely. Averaging the left
+side measures both the uncertainty inside the groups and
+their calibration error. Retain the groups when diagnosing a
+change in the score.
+
+\input{shared/figures/ch12/calibration}
+
+For the child the two equally likely questions give
+$h=(1/2,0,1/2,0)$ before any question cue. The minimum Brier
+loss in that group is $1/2$. A policy always returning $M$
+also has a one-draw hit rate of $1/2$, but its Brier loss is
+$1$. The same pass rate hides very different predictions.
+
+\begin{keyidea}
+Before comparing scores, freeze the list of requests, their
+weights, the version of each evaluator and what the model may
+see. The companion saves these choices in \tok{suite.json}.
+The sky outcomes motivated this retrospective audit. New
+simulation draws cannot turn it into a prospective trial.
+\end{keyidea}

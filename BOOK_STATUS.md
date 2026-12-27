@@ -1,25 +1,26 @@
 # Book status
 
-**C013 · Building a complete post-training pipeline · Local draft**
+**C014 · What actually improves a language model? · Full twelve-chapter draft**
 
-The 395-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The introduction and first eleven chapters assume familiarity with probability, statistical inference and linear algebra. The original source archives are unchanged.
+The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and all twelve chapters assume familiarity with probability, statistical inference and linear algebra. The original survey and template archives are unchanged.
 
-| Area | Ready | Remaining |
+| Area | Ready | Further review |
 | --- | --- | --- |
-| Manuscript | Preface, introduction, Chapters 1–11, 249 figures, 20 tables, 165 linked solutions and 52 references | Chapter 12 and remaining appendices |
-| Companion | 66 standard-library programs and transcripts, eleven offline labs, eleven optional tensor checks, saved inputs, student traces and a resumable checkpoint | Six section tasks |
-| Scientific source | 46 files mapped and 936 source locations indexed in the selected survey | Remaining adaptation and figure provenance |
-| Evidence | Replayed AI feedback, filtered self-training, two distillation objectives, mixed training, paired student comparisons | Independent evaluation, transfer and new human judgments |
-| Review | Reading PDF, Overleaf archive, cumulative lab, methods map and separate survey with revised Figure 1 | Author review and subsequent editions |
+| Manuscript | Preface, introduction, Chapters 1–12, 284 figures, 22 tables, 180 exercises with linked answers and 56 references | Author review, cross-chapter terminology and remaining appendix decisions |
+| Companion | All 72 section programs, reviewed transcripts, twelve offline experiments and twelve optional tensor checks | Platform and browser checks beyond the local environment |
+| Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Bibliographic and rights review before publication |
+| Evidence | Replayed pipeline, independent word check, paired estimates, controlled transfer and explicit serving budgets | New tasks, human evaluation and measured production costs |
 
-## What changed in Chapter 11?
+## What changed in Chapter 12?
 
-[Chapter 11](book/saim/latex_book_skeleton/chapters/ch11/chapter.tex) opens on printed page 301, PDF page 326. It starts with eight correct answers from Chapter 10’s revised policy after selection. The first update on those answers makes the student more likely to repeat “Air”. It can learn the first word while the conditional distribution of the second stays fixed. The [lab](book/saim/ch11/pipeline.html) lets readers release that restriction, change the teacher’s temperature, keep fewer probabilities and compare one student draw with a search.
+[Chapter 12](book/saim/latex_book_skeleton/chapters/ch12/chapter.tex) starts on printed page 335, PDF page 361. One draw favors Chapter 11’s filtered student over direct RL by 4.76 percentage points. Four tries and the Chapter 3 count selector put it 0.48 points behind. The [fresh lists](book/saim/reference/ch12/outcomes.csv) distinguish missed opportunities from missing answers. The [offline experiment](book/saim/ch12/evidence.html) lets readers change the selector, budget and sharing of the first-word update.
 
-The [four-student study](book/saim/reference/ch11/students.csv) starts every run at the same revised parent. Over 16 paired seeds and four updates the filter yields a mean pass rate of 84.37% versus 79.61% for direct RL. Hard and soft imitation give 77.31% and 77.29%. The scope is one question and four stopped replies. A [second experiment](book/saim/reference/ch11/mixed.csv) asks which improvements survive when supervised learning starts over from earlier weights. The [review](reports/C013/README.md) gives the independent checks, costs and limitations. The [paper audit](reports/C013/SOURCES.md) traces the production recipes.
+The child’s sky score alone cannot say what the physics student will receive. Two implementations that agree on every child probability change the equally weighted two-reader result by −1.60 and +14.11 percentage points. The [final comparison](book/saim/reference/ch12/summary.csv) adds a second question. Without a topic cue the model sees the same inputs for sky and ice. A supplied cue and one learned coefficient let the same student respond differently. The four-cell average includes the fitting example.
 
-## The starting point for Chapter 12
+The [review](reports/C014/README.md) documents numerical and production checks. The [paper notes](reports/C014/SOURCES.md) preserve the versions, judges, denominators and axes of the external comparisons.
 
-Keep the round-two checkpoint, ordered draws and winner positions alongside the unrounded inputs. Use the older verifier and recorded ballots to distinguish what was optimized from what can be measured independently. Compare the cost of repeated sampling to a single deployment draw. Investigate what evidence would justify transfer to new questions.
+## Scope of this edition
 
-See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [companion guide](book/saim/README_COMPANION_CODE.md).
+All six tasks for each of the twelve chapters are drafted. The tiny experiment traces changes on known material. It supplies no new human preference sample or broad transfer benchmark. The next editorial pass can focus on the full reading sequence, the companion on additional platforms and the selection of supplementary material from the survey.
+
+[Book plan](BOOK_PLAN.md) · [Section register](book/saim/section_data/section_status.csv) · [Source audit](docs/IMPORT.md) · [Reader guide](book/saim/README_COMPANION_CODE.md)

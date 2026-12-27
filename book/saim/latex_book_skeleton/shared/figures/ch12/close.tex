@@ -1,0 +1,11 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b in {18/{Who asked?}/{Child or physics student},4/{What changed?}/{Sky or ice},-10/{Who chooses?}/{One draw or a selector}}{
+\node[anchor=west,Primary] at (0,\y) {\a};
+\draw[->,Muted] (41,\y)--(57,\y);
+\node[anchor=west] at (59,\y) {\b};}
+\end{tikzpicture}
+\caption[Three questions to take to another model]{\IllustrativeTag\quad Change one input, preserve a control and inspect the returned answer. Each row in this diagram changed a conclusion in the sky experiment.}
+\label{fig:eval-close}
+\end{figure}

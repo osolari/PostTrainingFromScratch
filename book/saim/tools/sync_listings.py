@@ -14,7 +14,8 @@ def sync(write=False):
                BOOK / "reference/ch05/study.csv", BOOK / "reference/ch06/dpo.json",
                BOOK / "reference/ch07/groups.csv", BOOK / "reference/ch08/swap.csv",
                BOOK / "reference/ch09/pools.csv", BOOK / "reference/ch10/judges.json",
-               BOOK / "reference/ch10/rounds.csv"]
+               BOOK / "reference/ch10/rounds.csv", BOOK / "reference/ch11/checkpoint.json",
+               BOOK / "reference/ch11/students.csv"]
     expected = set()
     for source in sources:
         chapter = source.parents[1] if source.suffix == ".py" else source.parent

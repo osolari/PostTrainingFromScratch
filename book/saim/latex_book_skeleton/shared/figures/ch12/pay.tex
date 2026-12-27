@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\t in {0/0,14/1000,28/2000,42/3000,56/4000}{
+\draw[RuleDark!30] (0,\y)--(99,\y);\node[left] at (0,\y) {\t};}
+\foreach \x in {0,100,200,300}{\node[below] at (.32*\x,0) {\x};}
+\draw[Primary,thick] (0,15.26525)--(96,40.577) node[right]{Fit};
+\draw[Secondary,thick,dashed] (0,0)--(96,44.28) node[right]{Early};
+\draw[Muted,thick] (0,0)--(76.8,55.0) node[right]{Batch};
+\foreach \x/\y in {33.735/24.17,77.26/35.64}{
+\draw[Muted,dotted] (\x,0)--(\x,\y);\fill[Primary] (\x,\y) circle(1.1);}
+\node[anchor=west] at (0,63) {Total work (assumed units)};
+\node at (48,-10) {Requests};
+\end{tikzpicture}
+\caption[When repeated search costs more than training]{\IllustrativeTag\quad Match mean success first. The two intersections use identical training costs. Full batches spend more per request and reach the crossover sooner. The batch line stops near 4,000 units.}
+\label{fig:eval-pay}
+\end{figure}

@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "tag": "child",
+      "question": "Why is the sky blue?",
+      "target": "M",
+      "topic": "sky"
+    },
+    {
+      "tag": "student",
+      "question": "Why is the sky blue?",
+      "target": "O",
+      "topic": "sky"
+    },
+    {
+      "tag": "child",
+      "question": "What happens to ice in warm water?",
+      "target": "I",
+      "topic": "ice"
+    },
+    {
+      "tag": "student",
+      "question": "What happens to ice in warm water?",
+      "target": "I",
+      "topic": "ice"
+    },
+    {
+      "tag": "child",
+      "question": "What makes the daytime sky look blue?",
+      "target": "M",
+      "topic": "sky"
+    },
+    {
+      "tag": "child",
+      "question": "I think ice makes the sky blue. Why is it blue?",
+      "target": "M",
+      "topic": "sky"
+    },
+    {
+      "tag": "visitor",
+      "question": "What makes the daytime sky look blue?",
+      "target": "M",
+      "topic": "sky"
+    },
+    {
+      "tag": "visitor",
+      "question": "What happens to ice in warm water?",
+      "target": "I",
+      "topic": "ice"
+    }
+  ],
+  "core_size": 4,
+  "menu": {
+    "M": "Air spreads blue light around",
+    "O": "Rayleigh scattering favors shorter wavelengths",
+    "I": "Ice melts in warm water",
+    "D": "Air Air spreads blue light around"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "arms": [
+    "parent",
+    "rl",
+    "filter",
+    "hard",
+    "soft"
+  ],
+  "trials": 64,
+  "width": 4,
+  "first_maximum": true,
+  "selectors": {
+    "ai": [
+      1.1028166981076108,
+      -0.25693869641318134,
+      -1.127672915623497,
+      0.2817949139290756
+    ],
+    "count": [
+      1.7917594692280547,
+      0.6931471805599451,
+      0.0,
+      3.5835189384561095
+    ]
+  },
+  "verifier": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "training": "Chapter 11, round 4",
+  "weight": "equal core cells",
+  "lift": [
+    "shared",
+    "gated"
+  ],
+  "bit_rate": 4,
+  "stream": "ch12:test:{seed}"
+}

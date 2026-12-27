@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[draw=Primary,minimum width=30mm] (t) at (9,0) {Child tag};
+\node[draw=Primary,minimum width=36mm] (p) at (62,0) {One law $p$};
+\draw[->] (t)--(p);
+\foreach \y/\l in {11/{Sky needs $M$},-11/{Ice needs $I$}}{
+\node[draw=Secondary,minimum width=30mm] (q) at (117,\y) {\l};
+\draw[->] (p)--node[sloped,above] {$1/2$} (q);}
+\end{tikzpicture}
+\caption[One input cannot request two different answers]{\IllustrativeTag\quad The evaluator knows which question was asked. The generator receives the same tag in both cases. An equal mixture puts a sharp upper bound on success.}
+\label{fig:eval-ceiling}
+\end{figure}

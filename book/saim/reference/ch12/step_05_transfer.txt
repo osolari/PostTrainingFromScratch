@@ -1,0 +1,17 @@
+policy      child margin   student margin   gap
+base          0.000000        0.000000   0.000000
+SFT           0.596659       -0.596659   1.193319
+revised       0.690799       -0.531856   1.222654
+policy   lift     child M   student O   avg     gap
+parent  shared   0.561614  0.531108  0.546361  1.222654
+parent  gated    0.561614  0.531108  0.546361  1.222654
+rl      shared   0.796089  0.315830  0.555960  1.222654
+rl      gated    0.796089  0.531108  0.663598  2.383554
+filter  shared   0.843725  0.216966  0.530346  1.222654
+filter  gated    0.843725  0.531108  0.687417  2.906282
+hard    shared   0.773052  0.326382  0.549717  1.222654
+hard    gated    0.773052  0.531108  0.652080  2.301492
+soft    shared   0.772873  0.329176  0.551024  1.222654
+soft    gated    0.772873  0.531108  0.651990  2.286343
+base     rare 2.2877939e-06 detect@1024 0.0023399616
+revised  rare 3.4626517e-06 detect@1024 0.0035394827

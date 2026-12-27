@@ -1,0 +1,38 @@
+\chapter[What actually improves a language model?]{What actually improves\\a language model?}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 12}}
+\label{ch:evidence}
+\chaptermark{What actually improves a language model?}
+\renewcommand{\codechapter}{ch12}
+
+\chapterpromise[The second reader]{Across sixteen training runs, the filtered model gives the simple
+sky explanation on $84.37\%$ of single draws from the child menu.
+A physics student takes the child's seat. What will the model say?}
+
+\input{shared/figures/ch12/seat}
+
+Chapter~\ref{ch:pipeline} saved every example, every update and
+the final probabilities. We could replay that experiment a
+million times and still leave the lower right cell empty.
+
+Here is a way to see the problem. Write two programs that
+agree on \emph{every} Chapter~11 prediction. Give them the
+same questions at test time. One program will raise the average
+score across the two readers. The other will lower it.
+
+\begin{objectives}
+Separate the effect of training from the effect of choosing a
+reply. Price a gain at a fixed success rate. Recover the missing
+cell under two explicit assumptions. Then change the question
+and find the smallest piece of information the model needs.
+\end{objectives}
+
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 12 --check
+\end{lstlisting}
+\input{chapters/ch12/sections/01-protocol}
+\input{chapters/ch12/sections/02-paired}
+\input{chapters/ch12/sections/03-pressure}
+\input{chapters/ch12/sections/04-costs}
+\input{chapters/ch12/sections/05-transfer}
+\input{chapters/ch12/sections/06-decide}
+\input{chapters/ch12/exercises}

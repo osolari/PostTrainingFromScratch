@@ -65,9 +65,9 @@ chapter,step,reader_task,status,program
 11,04,Measure each stage of a mixed reasoning and supervision recipe,draft,ch11/01_main-chapter-code/step_04_mixed.py
 11,05,Map public training recipes and flag unknown details,draft,ch11/01_main-chapter-code/step_05_recipes.py
 11,06,Replay the pipeline and evaluate students without search,draft,ch11/01_main-chapter-code/step_06_train.py
-12,01,Freeze an evaluation suite and test for leakage,planned,
-12,02,Pair outcomes by prompt and seed and estimate uncertainty,planned,
-12,03,Trace proxy reward and independent quality under optimization,planned,
-12,04,"Account for training, teacher and inference costs",planned,
-12,05,Design a test of capability elicitation and acquisition,planned,
-12,06,Return to the two audiences and choose a method under budget,planned,
+12,01,Freeze an evaluation suite and test for leakage,draft,ch12/01_main-chapter-code/step_01_protocol.py
+12,02,Pair outcomes by prompt and seed and estimate uncertainty,draft,ch12/01_main-chapter-code/step_02_paired.py
+12,03,Trace proxy reward and independent quality under optimization,draft,ch12/01_main-chapter-code/step_03_pressure.py
+12,04,"Account for training, teacher and inference costs",draft,ch12/01_main-chapter-code/step_04_costs.py
+12,05,Design a test of capability elicitation and acquisition,draft,ch12/01_main-chapter-code/step_05_transfer.py
+12,06,Return to the two audiences and choose a method under budget,draft,ch12/01_main-chapter-code/step_06_decide.py

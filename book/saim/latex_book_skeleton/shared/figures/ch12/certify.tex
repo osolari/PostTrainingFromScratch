@@ -1,0 +1,11 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\a in {0/{M_3},25/{D_4},50/{O_3},75/{M_4}}{
+\node[draw=Primary,minimum width=19mm,minimum height=8mm] at (\x,0) {$\a$};}
+\draw[<-,Secondary] (0,5)--(0,13)--(17,13) node[right]{First correct words};
+\draw[<-,Primary] (75,-5)--(75,-13)--(60,-13) node[left]{First complete success};
+\end{tikzpicture}
+\caption[Does the selector see the intermediate step?]{\IllustrativeTag\quad A correct word string can accompany a bad count. Looking only at the final answer selects the first occurrence in this constructed list.}
+\label{fig:eval-certify}
+\end{figure}

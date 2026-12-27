@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\l/\w in {0/1/D,20/2/O,40/3/M,60/4/O}{
+\node[draw=Primary,minimum width=16mm,minimum height=9mm] at (\x,0) {$\w$};
+\node[Muted] at (\x,9) {\l};}
+\draw[->,Primary,thick] (40,12)--(40,17)--(87,17);
+\node[anchor=west,Primary] at (87,17) {AI returns $M$};
+\draw[->,Secondary,thick] (0,-5)--(0,-12)--(87,-12);
+\node[anchor=west,Secondary] at (87,-12) {Count returns $D$};
+\node[anchor=west] at (87,1) {25 tokens};
+\end{tikzpicture}
+\caption[One logged decision]{\MeasuredTag\quad New test list from the filtered policy at seed zero, trial seven. Two selectors receive the same four attempts, including the same correct reply. Their returned indices differ.}
+\label{fig:eval-records}
+\end{figure}

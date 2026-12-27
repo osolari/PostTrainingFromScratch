@@ -1,0 +1,135 @@
+\clearpage
+\section{When is it worth training?}
+\label{sec:eval-costs}
+
+Suppose we already have the revised parent $s$ and the two
+AI responses. We can pay once to train a filtered student.
+Or we can keep the parent and pay for additional attempts at
+every request. The question is how often the child will ask.
+
+\transcript[firstline=1,lastline=6]{04_costs}
+
+\input{shared/figures/ch12/charges}
+
+The first three columns count training work per run, averaged
+over seeds. The last gives expected generated tokens per
+request with one attempt. Each reply costs six tokens including
+stop, except $D$, which costs seven. For a law $p$ the mean
+length is therefore $6+p_D$.
+
+\sourcepart{04_costs}{8}{15}{Sum costs over all rounds before averaging over trained models. Use the complete stopped text to price a new draw.}{eval-charges}
+
+The hard student's generated tokens come from the teacher.
+The soft student reads one cached distribution four times.
+Direct RL has no supervised text targets but still differentiates
+a likelihood on its rollouts. The two recorded calls that
+produced the AI judgments are common upstream work. The 128
+score lookups on a fitted table are much cheaper operations
+than 128 calls to a language model.
+
+These units keep the experiment auditable. We will assign
+illustrative prices only to the filtered student and a parent
+search service, keeping the upstream inputs fixed.
+
+\clearpage
+\subsection*{Buy the same probability of success}
+
+The filter gives one-draw success $f=0.843725$ on average.
+Take $p=s_M=0.561614$ and let $h_k=1-(1-p)^k$. The AI
+selector always returns $M$ if present. Two independent
+attempts give $h_2=0.807818$ and three give $h_3\simeq0.91575$.
+To match the student's mean, flip a coin \emph{before} drawing
+a list. Use three proposals with probability
+\[
+ \rho=\frac{f-h_2}{h_3-h_2}=0.33268
+\]
+and two otherwise. This matches the mean success over trained
+students. Individual checkpoints need not match it.
+
+\input{shared/figures/ch12/stop}
+
+\sourcepart{04_costs}{18}{24}{Reject an unattainable target before computing a mixing probability.}{eval-match}
+
+Now launch attempts sequentially and stop at the first $M$ or
+the chosen cap $K$. Keeping the same coin leaves the success
+event unchanged. The expected number of attempts drops from
+$2+\rho$ to
+\[
+ \E L=\sum_{j\ge1}P(K\ge j)(1-p)^{j-1}
+ =\frac{\E h_K}{p}=\frac{f}{p}\simeq1.5023 .
+\]
+We may still use the unconditional cost per proposal. Reaching
+draw $j$ depends on earlier outcomes and the cap, independently
+of the length of draw $j$. A stopping rule that looked ahead
+at that length would invalidate this argument.
+
+\clearpage
+\subsection*{How many requests pay for the fit?}
+
+Charge one unit for each generated token, each supervised
+target token and each score lookup. With no additional overhead
+the filtered fit costs $C=770.3125+192.0625+128=1090.375$.
+Its one-reply cost is $c_f=6.026568$. A parent proposal costs
+$6.017685+1$, including a check.
+
+\input{shared/figures/ch12/pay}
+
+For $N$ requests a fit is strictly cheaper when
+$C+Nc_f<Nc_s$, where $c_s$ is the expected search cost per
+request. If $c_s>c_f$, the first such integer is
+$\lfloor C/(c_s-c_f)\rfloor+1$. Otherwise there is no finite
+crossover for nonnegative $C$.
+
+\transcript[firstline=7,lastline=10]{04_costs}
+
+The middle row prices every lookup at one unit. The last two
+columns give 106 requests against the full batch and 242
+against early stopping. In the first and last rows the price
+changes for both training and serving. The number of proposals
+stays fixed in distribution.
+
+\begin{keyidea}
+The cheaper choice at 150 requests depends on when we can
+verify the answer. A selector that only ranks a finished list
+cannot stop just because its current favorite looks good.
+The early rule uses information that certifies a success.
+\end{keyidea}
+
+\clearpage
+\subsection*{How should we estimate runtime?}
+
+Imagine two machines. One decodes three replies concurrently.
+The other can hold one generation at a time. The same early
+stopping rule saves entire attempts on the second machine.
+On the first it can save only unfinished work that the system
+can cancel. The two schedules can also differ in latency.
+
+\input{shared/figures/ch12/memory}
+
+For $P$ trainable parameters let $b_w,b_g,b_o$ denote bytes
+per parameter for weights, gradients and optimizer state.
+Add $F$ bytes for resident frozen weights, $A$ for activations
+and $K$ for the decoding cache. Within a stage, a first memory
+estimate is
+\[
+ M=P(b_w+b_g+b_o)+F+A+K .
+\]
+Only add allocations resident at the same time. For example,
+70 billion elements at two bytes each take 140 decimal GB.
+With two gradient bytes and two four-byte moment buffers the
+three trainable terms together take 840 GB before sharding,
+extra master weights, activations or caches. A frozen reference
+can be cached as log probabilities for a fixed batch. Its scores
+on new rollouts still need to be computed.
+
+For nonoverlapping stages divide generated tokens by measured
+decode throughput, target tokens by training throughput and
+score calls by scoring throughput, then add the times. For
+overlapping stages time the schedule and record peak memory.
+Fix prompt lengths, devices, precision and concurrency before
+comparing rates.
+
+The small experiment logs tokens and calls. Its timings would
+mainly describe a Python program enumerating four leaves.
+Neither the unit prices nor the memory arithmetic measure a
+production training run.

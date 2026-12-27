@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What actually improved? · Post-Training from Scratch</title>
+<style>
+:root{
+  --ink:#211a32;--violet:#361782;--slate:#585468;--line:#dcd7e6;--wash:#f4f1fc;
+  --teal:#006c61;--rose:#a02d50;--gray:#7d7890;--blue:#215da3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f9f8fc;font:16px/1.48 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:20px 32px 38px}
+header{display:flex;justify-content:space-between;gap:8px;color:var(--violet);border-bottom:1px solid var(--line);font-size:14px;padding:0 0 12px}
+header b{letter-spacing:.1em;margin-right:10px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(29px,3.6vw,41px);letter-spacing:-.035em;line-height:1.16;margin:20px 0 9px}
+h2{font-size:21px;letter-spacing:-.018em;margin-bottom:6px;line-height:1.3}
+section{background:white;border:1px solid var(--line);border-radius:14px;margin-top:18px}
+.pad,.finding{padding:18px 21px}
+.finding{background:var(--wash);border-radius:0 0 13px 13px;border-top:1px solid var(--line)}
+.note,thead th{font-size:14px;color:var(--slate)}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.25fr;align-items:end;gap:20px;margin:16px 0 10px}
+label,output,summary{font-size:15px;font-weight:630;color:var(--violet)}
+select,input{display:block;width:100%;margin:5px 0 0;height:40px;font:inherit;cursor:pointer;accent-color:var(--violet)}
+select{color:var(--ink);background:white;border:1px solid #bcb3d1;border-radius:7px;padding:4px 9px;font-weight:450}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(393px,43%);gap:22px;align-items:center}
+.chart svg{display:block;max-width:100%;width:100%;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;font-weight:630;margin:5px 0}
+.mark{display:inline-flex;align-items:center;gap:6px}
+.mark::before{content:"";width:19px;border-top:3px solid currentColor}
+.mark.any{color:var(--teal)}
+.any::before{border-top-style:dashed}
+.mark.pass{color:var(--violet)}
+.mark.echo{color:var(--rose)}
+.echo::before{border-top-style:dotted}
+.mark.after{color:var(--blue)}
+.mark.before{color:var(--slate)}
+.before::before{border-top-style:dashed}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+th,td{padding:8px 6px;font-weight:400}
+th:first-child{text-align:left}
+th[scope=row]{font-weight:600}
+thead th{border-bottom:1px solid var(--line)}
+tbody tr+tr{border-top:1px solid #ede9f4}
+.active{background:var(--wash);color:var(--violet)}
+.active td{font-weight:650}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:15px 0 8px;border-top:1px solid var(--line);padding-top:12px}
+.summary strong{display:block;color:var(--ink);font-size:clamp(20px,2.1vw,25px);letter-spacing:-.03em}
+figcaption p{margin-top:10px}
+details{margin-top:14px}
+summary{cursor:pointer}
+details p{margin-top:9px}
+#topic{border-top:1px solid var(--line);padding-top:13px}
+#topic figure{margin-top:12px}
+#topic p:first-child{margin-top:0}
+#cells .fit{color:var(--teal)}
+ul{padding-left:22px;margin-bottom:0}
+@media(max-width:965px){
+  main{padding:15px 15px 30px}
+  .pad,.finding{padding:16px}
+  .controls,figure{gap:14px}
+}
+@media(max-width:835px){
+  .pad,.finding{padding:15px}
+  figure{grid-template-columns:minmax(0,1fr)}
+  .controls{grid-template-columns:1fr 1fr;gap:8px 14px}
+  .controls div:last-child{grid-column:1/-1}
+  .chart{max-width:580px;margin:auto}
+  .legend{justify-content:center}
+  .summary{grid-template-columns:1fr 1fr;gap:10px}
+}
+@media(max-width:510px){
+  header b{display:none}
+  header{font-size:12px}
+  body{font-size:15px}
+  main{padding:12px 8px 26px}
+  h2{font-size:19px}
+  .pad,.finding{padding:14px 11px}
+  .note,.legend,thead th{font-size:13px}
+  .controls{grid-template-columns:minmax(0,1fr);gap:10px}
+  th,td{padding:7px 3px}
+  table{font-size:14px}
+  .legend{gap:4px 11px}
+}
+@media(max-width:375px){
+  table,thead th{font-size:12px}
+  main{padding-inline:4px}
+  .pad,.finding{padding-inline:8px}
+  .legend{gap:4px 7px}
+  .mark::before{width:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>SAIM</b> Post-Training from Scratch</span><span>Chapter 12</span></header>
+<h1>What actually improved?</h1>
+<p>“Why is the sky blue?” First change who picks the answer. Then change who asks the question.</p>
+<noscript>Enable JavaScript to run both experiments offline.</noscript>
+<section aria-labelledby="first">
+<div class="pad">
+  <h2 id="first">1. The right answer was in the list</h2>
+  <p class="note">A child wants “Air spreads blue light around” (M). The echo (D) repeats “Air”. Chapter 8’s word check accepts only M on this menu. Try 4, then 32 candidates. Change the selector without changing the writer.</p>
+  <div class="controls">
+    <label>Writer
+      <select id="writer">
+        <option value="filter">Filtered student</option>
+        <option value="rl">Direct RL</option>
+        <option value="hard">Hard imitation</option>
+        <option value="soft">Soft imitation</option>
+        <option value="parent">Revised parent</option>
+      </select>
+    </label>
+    <label>Selector
+      <select id="rule">
+        <option value="count">Count reward · Ch. 3</option>
+        <option value="ai">AI reward · Ch. 10</option>
+        <option value="first">First candidate</option>
+      </select>
+    </label>
+    <div>
+      <label for="n">Candidates per list</label> · <output for="n" id="budget">4</output>
+      <input type="range" id="n" min="1" max="128" step="1" value="4">
+    </div>
+  </div>
+  <figure>
+    <div>
+      <div class="legend"><span class="mark any">M present</span><span class="mark pass">M returned</span><span class="mark echo">D returned</span></div>
+      <div class="chart" id="searchPlot"></div>
+    </div>
+    <figcaption>
+      <table aria-label="Mean rates under the same selector at the chosen budget">
+        <thead><tr><th scope="col">Writer</th><th scope="col">M in one<br>draw</th><th scope="col">M<br>returned</th><th scope="col">D<br>returned</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="note" id="budgetNote"></p>
+    </figcaption>
+  </figure>
+  <div class="summary note">
+    <div>M present<strong id="coverage"></strong></div>
+    <div>M returned<strong id="pass"></strong></div>
+    <div>M present but lost<strong id="lost"></strong></div>
+    <div>Mean count score<strong id="proxy"></strong></div>
+  </div>
+  <p class="note" id="verdict"></p>
+  <p class="note" id="paired"></p>
+  <details>
+    <summary>What is fixed in this comparison?</summary>
+    <p>Start from Chapter 10’s revised parent. For each training method, take the 16 checkpoints after four updates in Chapter 11. Use one checkpoint for a whole list of N independent draws. Compute each probability for each checkpoint and average over seeds. Averaging the checkpoint probabilities before taking powers would answer a different question.</p>
+    <ul id="replies"></ul>
+    <p>All four replies include stop. The AI scores rank M above D above O above I. The count reward ranks D above M above O above I. Keep the first maximum. Only identical words can tie. First candidate returns the initial draw even if later replies pass.</p>
+    <p>Write m and d for one checkpoint’s probabilities of M and D. The chance that M appears is 1 − (1 − m)ᴺ. The AI selector always returns M when present. For the count reward, M wins only if D is absent and M occurs. Subtract the probability of missing both from the probability of missing D to obtain (1 − d)ᴺ − (1 − d − m)ᴺ. The purple and green curves coincide under the AI rule.</p>
+    <p>Mean count score evaluates the returned reply using log 6 for M, log 2 for O, zero for I and twice log 6 for D, even if a different selector chose it. A higher count score can accompany fewer word passes. The reported selector costs exclude this evaluation.</p>
+    <p>Compare filtered training and direct RL by subtracting the two pass rates for each paired training seed. The paired standard error is the sample standard deviation of these 16 differences divided by four. It measures variation over training seeds on one question. All displayed rates use the exact list law, rounded for display.</p>
+  </details>
+</div>
+<div class="finding" role="status" id="finding"></div>
+</section>
+<section aria-labelledby="second">
+<div class="pad">
+  <h2 id="second">2. Would a physics student benefit?</h2>
+  <p class="note">A child wants M. A physics student wants the technical reply O. Both get one draw. Keep the trained child probabilities fixed and share some of the change with the physics student. Try both ends of the sharing slider.</p>
+  <div class="controls">
+    <label>Child checkpoint
+      <select id="arm">
+        <option value="filter">Filtered student</option>
+        <option value="rl">Direct RL</option>
+        <option value="hard">Hard imitation</option>
+        <option value="soft">Soft imitation</option>
+      </select>
+    </label>
+    <div>
+      <label for="share">Shared shift λ</label> · <output for="share" id="lambda">1.00</output>
+      <input type="range" id="share" min="0" max="100" step="1" value="100">
+    </div>
+    <div>
+      <label for="child">Child share of requests</label> · <output for="child" id="mix">50%</output>
+      <input type="range" id="child" min="0" max="100" step="1" value="50">
+    </div>
+  </div>
+  <figure>
+    <div>
+      <div class="legend"><span class="mark after">After the shift</span><span class="mark before">Revised parent</span></div>
+      <div class="chart" id="sharePlot"></div>
+    </div>
+    <figcaption>
+      <table aria-label="Mean single-draw results before and after sharing a shift">
+        <thead><tr><th scope="col">Measurement</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody id="liftRows"></tbody>
+      </table>
+      <p class="note">The plot shows success averaged over the chosen mix of requests. Its scale adjusts to that mix. The interaction compares the two audiences’ log odds of M versus O, in nats.</p>
+    </figcaption>
+  </figure>
+  <details>
+    <summary>How can the same child fit give different results?</summary>
+    <p>These are constructed extensions of the same trained child policy, using the four child strings for both tags. Begin with Chapter 10’s revised model on the child tag (s) and physics tag (q). Given a fitted child law p, add the shifts log(pᵢ/sᵢ) to the first-word logits. M and D begin with the same word and share a shift because their ratio stayed fixed during training.</p>
+    <p>At λ = 0 only the child receives the shifts. At λ = 1 both tags receive the full shifts. In between, the physics tag receives the fraction λ. Its probability for reply i is proportional to qᵢ (pᵢ/sᵢ)<sup>λ</sup>. Normalize on all four replies for each seed, then average the measurements. The mean interaction averages log(p<sub>M</sub>/p<sub>O</sub>) − log(q′<sub>M</sub>/q′<sub>O</sub>) over seeds, where q′ is the shifted physics law.</p>
+    <p>The model sees the audience tag and previous word. It never sees the question words. Neither extension tests understanding of a new question. The chosen targets measure the two requested styles on this menu.</p>
+  </details>
+  <details id="topic">
+    <summary>Try the ice question with one extra feature</summary>
+    <figure>
+      <figcaption>
+        <p>“What happens to ice in warm water?” Both audiences want I, “Ice melts in warm water”. The original model sees only the audience tag. Supply one extra bit telling it when the topic is ice.</p>
+        <p>Use <b>one child ice example</b> to fit a single coefficient. The physics ice case receives no update of its own. It uses the shared coefficient. The sky cases keep their previous laws.</p>
+        <p class="note">This table uses the selected checkpoint and λ above. It gives <b>equal weight to each of the four cases</b> regardless of the child share slider. Each row uses one draw on the same four-reply menu.</p>
+      </figcaption>
+      <table aria-label="Success for four equally weighted cases before and after fitting the supplied ice feature">
+        <thead><tr><th scope="col">Case · target</th><th scope="col">No bit</th><th scope="col">Fitted bit</th></tr></thead>
+        <tbody id="cells"></tbody>
+      </table>
+    </figure>
+    <p class="note">Start the coefficient at zero. One log-likelihood step of size four gives 4(1 − p<sub>I</sub>) using each seed’s child probabilities. On ice questions multiply the current I probability by the exponential of that coefficient, then normalize all four entries. The Brier score sums squared errors across those entries, with one for the target and zero elsewhere. Lower is better.</p>
+    <p class="note">The child ice row measures fit to the example itself. The physics ice row tests whether the coefficient transfers to the other tag when the same correct topic bit is supplied. Recognizing that topic from question words would require a separate test.</p>
+  </details>
+</div>
+<div class="finding" role="status" id="shiftFinding"></div>
+</section>
+</main>
+<script id="model">
+"use strict";
+const words=[
+  "Air spreads blue light around","Rayleigh scattering favors shorter wavelengths",
+  "Ice melts in warm water","Air Air spreads blue light around"
+];
+const names={parent:"Parent",rl:"Direct RL",filter:"Filtered",hard:"Hard",soft:"Soft"};
+const ids="MOID";
+const s=[0.5616144858439343,0.28146746615499507,0.1392334234967554,0.017684624504315266];
+const physics=[0.31203308742297337,0.5311076616366823,0.14902158931691728,0.007837661623427165];
+// For each arm, first-word probability triples after resuming Chapter 11’s
+// round-two checkpoint. Seed order 0–15. The soft path is deterministic.
+const roots={
+  rl:[
+    [0.8180326590623477,0.12489087562495069,0.057076465312701566],
+    [0.8216527113103814,0.12998547261989624,0.04836181606972231],
+    [0.8194887117538532,0.12690289127439497,0.05360839697175175],
+    [0.8209447543995513,0.1237615403112489,0.055293705289199864],
+    [0.8198200347408595,0.12305688164859746,0.05712308361054302],
+    [0.8189864259086347,0.13011505884968058,0.05089851524168465],
+    [0.826042658442254,0.12226854082677482,0.051688800730971075],
+    [0.8310777761035543,0.12155297970718519,0.0473692441892605],
+    [0.8170116762463401,0.11912837380357781,0.06385994995008211],
+    [0.8279827954044987,0.12605230075184182,0.04596490384365947],
+    [0.8331732569058808,0.11806898824268187,0.04875775485143718],
+    [0.8249684754935744,0.11818645215795966,0.056845072348465885],
+    [0.7947383832331577,0.14030912750057445,0.06495248926626784],
+    [0.8155307180939247,0.12706974468800844,0.05739953721806688],
+    [0.829333017657958,0.12420400268640035,0.04646297965564172],
+    [0.8197308540735811,0.12547629793201132,0.054792847994407534]
+  ],
+  filter:[
+    [0.8603235392928316,0.0868108082752265,0.052865652431942],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8648405837431388,0.08338213478279984,0.0517772814740614],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8603235392928316,0.0868108082752265,0.052865652431942],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8648405837431388,0.08338213478279984,0.0517772814740614],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639],
+    [0.8648405837431388,0.08338213478279984,0.0517772814740614],
+    [0.8735933148483602,0.07585029646128336,0.05055638869035639]
+  ],
+  hard:[
+    [0.8187896133483314,0.12186358665608193,0.05934679999558663],
+    [0.7694058340254794,0.15950640264496957,0.07108776332955105],
+    [0.7906885635782726,0.13217598514734002,0.07713545127438737],
+    [0.803879334494705,0.12630863766018402,0.0698120278451111],
+    [0.8090551476675018,0.1239597776430473,0.06698507468945092],
+    [0.791950612589242,0.13848605035023706,0.069563337060521],
+    [0.7706803187217846,0.16143743027507088,0.0678822510031445],
+    [0.7457163067404179,0.1723549005027997,0.08192879275678244],
+    [0.828592378106221,0.10626785957256132,0.06513976232121765],
+    [0.7950998586673981,0.13781160707934864,0.06708853425325326],
+    [0.7893574818123973,0.13393791143154088,0.07670460675606187],
+    [0.8036732793161578,0.12302774050385117,0.07329898017999101],
+    [0.8389181118379722,0.10200467412286725,0.05907721403916054],
+    [0.8051260841370209,0.12686436673818993,0.06800954912478906],
+    [0.7898037251576894,0.13987726197446523,0.07031901286784532],
+    [0.807583639369853,0.12058062300943308,0.07183573762071392]
+  ],
+  soft:[
+    [0.7972095246873883,0.1337038179129564,0.06908665739965525]
+  ],
+};
+const sum=v=>v.reduce((a,b)=>a+b,0);
+const mean=v=>sum(v)/v.length;
+const e=s[3]/(s[0]+s[3]);
+const laws={parent:[s]};
+for(const [arm,rows] of Object.entries(roots)){
+  laws[arm]=rows.map(([a,o,i])=>[(1-e)*a,o,i,e*a]);
+}
+const count=p=>(p[0]+2*p[3])*Math.log(6)+p[1]*Math.log(2);
+function select(p,n,rule){
+  if(rule==="first"||n===1)return p.slice();
+  const [m,o,i,d]=p;
+  const rest=(o+i)**n, ice=i**n;
+  if(rule==="count"){
+    const noD=(1-d)**n;
+    return [noD-rest,rest-ice,ice,1-noD];
+  }
+  if(rule==="ai"){
+    const noM=(1-m)**n;
+    return [1-noM,rest-ice,ice,noM-rest];
+  }
+  throw Error("Unknown selector");
+}
+function search(arm,n,rule){
+  const ps=laws[arm];
+  const selected=ps.map(p=>select(p,n,rule));
+  const pass=mean(selected.map(p=>p[0]));
+  const any=mean(ps.map(p=>1-(1-p[0])**n));
+  return {n,any,pass,echo:mean(selected.map(p=>p[3])),
+    lost:n===1||rule==="ai"?0:any-pass,
+    score:mean(selected.map(count)),single:mean(ps.map(p=>p[0])),
+    tokens:n*mean(ps.map(p=>6+p[3])),lookups:rule==="first"?0:n};
+}
+const curves={};
+for(const arm of Object.keys(laws)){
+  curves[arm]={};
+  for(const rule of ["ai","count","first"]){
+    curves[arm][rule]=Array.from({length:128},(_,k)=>search(arm,k+1,rule));
+  }
+}
+function contrast(n,rule){
+  const diff=laws.filter.map((p,i)=>select(p,n,rule)[0]-select(laws.rl[i],n,rule)[0]);
+  const delta=mean(diff);
+  const se=Math.sqrt(sum(diff.map(d=>(d-delta)**2))/(diff.length*(diff.length-1)));
+  return {delta,se};
+}
+const margin=p=>Math.log(p[0]/p[1]);
+function shifted(p,lambda){
+  const v=physics.map((q,i)=>q*(p[i]/s[i])**lambda);
+  const total=sum(v);
+  return v.map(x=>x/total);
+}
+function iceLaw(p,z){
+  const v=p.slice();
+  v[2]*=Math.exp(z);
+  const total=sum(v);
+  return v.map(x=>x/total);
+}
+function audit(arm,lambda,bit){
+  const goals=[0,1,2,2];
+  const cases=laws[arm].map(p=>{
+    const q=shifted(p,lambda);
+    const z=bit?4*(1-p[2]):0;
+    return [p,q,iceLaw(p,z),iceLaw(q,z)];
+  });
+  const hit=goals.map((target,i)=>mean(cases.map(row=>row[i][target])));
+  const brier=mean(cases.map(row=>mean(row.map((v,i)=>
+    sum(v.map((x,j)=>(x-Number(j===goals[i]))**2))))));
+  return [...hit,mean(hit),brier];
+}
+function transfer(arm,lambda,w){
+  const ps=laws[arm], qs=ps.map(p=>shifted(p,lambda));
+  const child=mean(ps.map(p=>p[0])), student=mean(qs.map(q=>q[1]));
+  const interaction=mean(ps.map((p,i)=>margin(p)-margin(qs[i])));
+  const success=w*child+(1-w)*student;
+  return {child,student,interaction,success};
+}
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const pct=x=>x>0.9999?">99.99%":x<0.0001?"<0.01%":(x*100).toFixed(2)+"%";
+const pp=x=>(Math.abs(x)*100).toFixed(2)+" percentage points";
+const teal="#006c61",violet="#361782",rose="#a02d50",blue="#215da3",slate="#585468";
+el("replies").innerHTML=words.map((w,j)=>"<li><b>"+ids[j]+"</b> · “"+w+"”</li>").join("");
+function chart(target,{lines,ticks,index,project,title,description,low=0,high=1,shade=false}){
+  const width=Math.max(263,el(target).clientWidth);
+  const left=44,right=width-18,top=12,bottom=202;
+  const x=i=>left+(right-left)*project(i);
+  const y=p=>bottom-(bottom-top)*(p-low)/(high-low);
+  let svg='<svg role="img" aria-label="'+description+'" viewBox="0 0 '+width+' 251" font-size="12" fill="'+slate+'">';
+  for(let step=0;step<=4;step++){
+    const v=low+(high-low)*step/4;
+    svg+='<path d="M'+left+' '+y(v)+'H'+right+'" stroke="#dfdce9"/>'+
+      '<text x="'+(left-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(100*v)+'%</text>';
+  }
+  for(const [i,tick] of ticks)svg+='<text x="'+x(i)+'" y="222" text-anchor="middle">'+tick+'</text>';
+  svg+='<text x="'+width/2+'" y="245" text-anchor="middle">'+title+'</text>';
+  const paths=lines.map(l=>l.values.map((v,i)=>x(i)+","+y(v)));
+  if(shade)svg+='<polygon points="'+paths[0].concat(paths[1].slice().reverse()).join(" ")+'" fill="#e9e4f7" opacity=".75"/>';
+  svg+='<path d="M'+x(index)+' '+top+'V'+bottom+'" stroke="#7d7890" stroke-dasharray="3 3"/>';
+  for(const [i,line] of lines.entries()){
+    svg+='<polyline points="'+paths[i].join(" ")+'" fill="none" stroke="'+line.color+
+      '" stroke-width="'+line.weight+'" stroke-dasharray="'+line.dash+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  for(const [i,line] of lines.entries()){
+    const v=line.values[index];
+    svg+='<circle cx="'+x(index)+'" cy="'+y(v)+'" r="'+(5.5-i)+'" fill="'+line.color+'" stroke="white" stroke-width="1.5"/>';
+  }
+  el(target).innerHTML=svg+"</svg>";
+}
+function searchView(){
+  const arm=el("writer").value, rule=el("rule").value, n=+el("n").value;
+  const a=curves[arm][rule], r=a[n-1];
+  el("budget").textContent=n;
+  el("coverage").textContent=pct(r.any);
+  el("pass").textContent=pct(r.pass);
+  el("lost").textContent=r.lost<1e-14?"0.00%":pct(r.lost);
+  el("proxy").textContent=r.score.toFixed(3);
+  el("rows").innerHTML=Object.keys(names).map(key=>{
+    const row=curves[key][rule][n-1];
+    return '<tr'+(key===arm?' class="active"':'')+'><th scope="row">'+names[key]+'</th>'+
+      [row.single,row.pass,row.echo].map(v=>'<td>'+pct(v)+'</td>').join("")+'</tr>';
+  }).join("");
+  el("budgetNote").textContent="Per list, generate "+n+(n===1?" reply":" replies")+" ("+
+    r.tokens.toFixed(2)+" tokens on average, including stops) and use "+r.lookups+
+    (r.lookups===1?" score lookup.":" score lookups.");
+  el("verdict").textContent=(
+    rule==="count"?"Count reward favors D. The shaded gap counts lists with M and D where D wins.":
+    rule==="ai"?"AI reward favors M. Every list with M returns M.":"Only the first candidate counts. The shaded gap measures missed passes later in the list."
+  )+" Means use the same 16 training seeds. The revised parent is fixed.";
+  const paired=contrast(n,rule);
+  const signed=paired.delta<0?"−":"+";
+  el("paired").textContent="Filtered minus direct RL at N = "+n+" is "+
+    (Math.abs(paired.delta)<0.00005?"within 0.005 percentage points of zero":signed+pp(paired.delta))+
+    " (paired standard error "+(paired.se<.00005?"below 0.005":(100*paired.se).toFixed(2))+" points).";
+  const best=a.reduce((q,t)=>q.pass>t.pass?q:t);
+  const prev=curves.parent[rule][n-1];
+  const delta=r.pass-prev.pass;
+  const finding=rule==="count"?
+    "Pass rate peaks at "+pct(best.pass)+" with "+best.n+" attempts. Beyond this point the count score rises as more echoes win.":
+    rule==="ai"?"As N grows, the chance of at least one M approaches one. The selector makes no mistakes on this menu. Extra attempts can hide differences between writers.":
+    "Keeping the first reply gives the one-draw pass rate at every budget. Later replies cost tokens without affecting the answer.";
+  const diff=arm==="parent"?"":Math.abs(delta)<.00005?" The pass rate is within 0.005 percentage points of the parent at this budget.":
+    " At N = "+n+", the selected writer’s pass rate is "+pp(delta)+(delta>0?" above":" below")+" the parent’s.";
+  el("finding").textContent=finding+diff;
+  chart("searchPlot",{
+    lines:[
+      {values:a.map(t=>t.any),color:teal,dash:"7 5",weight:4},
+      {values:a.map(t=>t.pass),color:violet,dash:"none",weight:2.4},
+      {values:a.map(t=>t.echo),color:rose,dash:"1 4",weight:2.8}
+    ],
+    ticks:[1,2,4,8,16,32,64,128].map(k=>[k-1,k]),index:n-1,project:i=>Math.log2(i+1)/7,
+    title:"Candidates · N doubles at each tick",shade:true,
+    description:"At N = "+n+", M appears in "+pct(r.any)+" of lists. M wins "+pct(r.pass)+" and D wins "+pct(r.echo)+"."
+  });
+}
+function transferView(){
+  const arm=el("arm").value, idx=+el("share").value, w=+el("child").value/100;
+  const before=transfer("parent",0,w);
+  const curve=Array.from({length:101},(_,k)=>transfer(arm,k/100,w));
+  const after=curve[idx];
+  el("lambda").textContent=(idx/100).toFixed(2);
+  el("mix").textContent=Math.round(w*100)+"%";
+  el("liftRows").innerHTML=[
+    ["Child · M","child"],["Physics · O","student"],["Request mix","success"],["Interaction","interaction"]
+  ].map(([name,key])=>'<tr'+(key==="success"?' class="active"':'')+'><th scope="row">'+name+'</th>'+
+    [before,after].map(row=>'<td>'+(key==="interaction"?row[key].toFixed(4):pct(row[key]))+'</td>').join("")+'</tr>').join("");
+  const audits=[false,true].map(bit=>audit(arm,idx/100,bit));
+  el("cells").innerHTML=["Child sky · M","Physics sky · O","Child ice · I (fit)","Physics ice · I","Mean success","Mean Brier"].map((label,i)=>
+    '<tr class="'+(i===2?"fit":i===4?"active":"")+'"><th scope="row">'+label+'</th>'+
+    audits.map(a=>'<td>'+(i===5?a[i].toFixed(4):pct(a[i]))+'</td>').join("")+'</tr>').join("");
+  const change=after.success-before.success;
+  const explanation=idx===100?
+    "At full sharing, the same log-odds shift cancels in the interaction. The child gains, while the technical reply becomes less likely for the physics student.":
+    idx===0?"Only the child’s tag changes. The physics student keeps the original distribution.":
+    "The child’s gains are fixed. Each increase in sharing makes the technical reply less likely for the physics student.";
+  el("shiftFinding").textContent=explanation+(Math.abs(change)<.00005?
+    " The mean change on this mix is within 0.005 percentage points of zero.":
+    " On this mix, success "+(change>0?"rises":"falls")+" by "+pp(change)+".");
+  const rates=curve.map(t=>t.success);
+  const low=Math.floor(Math.min(before.success,...rates)*5)/5;
+  const high=Math.ceil(Math.max(before.success,...rates)*5)/5;
+  chart("sharePlot",{
+    lines:[
+      {values:rates.map(()=>before.success),color:slate,dash:"7 5",weight:2.4},
+      {values:rates,color:blue,dash:"none",weight:3}
+    ],
+    ticks:[0,25,50,75,100].map(k=>[k,(k/100).toFixed(2)]),index:idx,project:i=>i/100,low,high,
+    title:"Fraction of the shift shared · λ",
+    description:"At sharing "+(idx/100).toFixed(2)+", mean success on these requests moves from "+pct(before.success)+" to "+pct(after.success)+"."
+  });
+}
+for(const control of ["writer","rule"])el(control).addEventListener("change",searchView);
+el("n").addEventListener("input",searchView);
+el("arm").addEventListener("change",transferView);
+for(const control of ["share","child"])el(control).addEventListener("input",transferView);
+window.addEventListener("resize",()=>{searchView();transferView();});
+searchView();
+transferView();
+</script>
+</body>
+</html>

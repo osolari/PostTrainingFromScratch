@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b/\c in {12/{Match frequencies}/0.5/0.5,0/{Always say $M$}/1/1}{
+\node[anchor=east] at (1,\y) {\a};
+\fill[Secondary!40] (5,\y-3) rectangle +(60,6);
+\fill[Primary] (5,\y-3) rectangle +({60*\b},6);
+\node at (85,\y) {$0.5$};
+\node at (112,\y) {$\c$};}
+\node[Primary] at (17,22) {$M$};
+\node[Secondary] at (51,22) {$I$};
+\node at (85,22) {Hit};
+\node at (112,22) {Loss};
+\end{tikzpicture}
+\caption[Two forecasts with equal accuracy]{\IllustrativeTag\quad Sample one answer for a child equally likely to ask about sky or ice. The dark bar gives the probability of $M$, the remainder that of $I$. Only the first forecast is calibrated.}
+\label{fig:eval-calibration}
+\end{figure}

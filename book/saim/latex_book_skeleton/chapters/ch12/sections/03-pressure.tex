@@ -1,0 +1,186 @@
+\clearpage
+\section{When does a better policy give a worse answer?}
+\label{sec:eval-pressure}
+
+The filtered student gives us $M$ more often than direct RL.
+We offer it four tries. To be fair, give direct RL four tries
+too. Then let the old count reward choose the reply. Predict
+the winner before reading the last two columns.
+
+\transcript[firstline=1,lastline=7]{03_pressure}
+
+\input{shared/figures/ch12/cross}
+
+For $k$ independent draws write $H_k$ for the event that the
+list contains $M$. Write $B_k$ for the event that the selected
+reply is $M$. Since $B_k\subseteq H_k$,
+\[
+ P(B_k)=P(H_k)-P(H_k\cap B_k^c).
+\]
+The first term measures opportunity and the second the
+opportunity lost to selection. The AI reward ranks $M$ highest,
+so it loses none on this task. The count reward ranks $D$ first.
+
+In the 1,024 new filtered lists, 1,023 contain $M$. The count
+rule returns it 927 times. One failure came from generation,
+96 from selection. The realized frequencies fluctuate. For the
+table we calculate the exact probabilities for each seed and
+then average. At four attempts the filtered policy trails RL
+by $0.48$ percentage points. At one attempt it led by $4.76$.
+
+\clearpage
+\subsection*{Find the best stopping budget without running a sweep}
+
+Let $d=p_D$, $m=p_M$ and suppose $0<d<d+m<1$. Under
+the count rule any echo beats every demonstration. The only
+way to win is to draw no echoes and at least one demonstration.
+\begin{equation}\label{eq:eval-pass}
+ P(B_k)=(1-d)^k-(1-d-m)^k .
+\end{equation}
+For $a=\log(1-d)$ and $b=\log(1-d-m)$, extend the right
+side to real $k>0$. Its derivative is $a\exp(ak)-b\exp(bk)$.
+Since $b<a<0$, this changes sign from positive to negative
+exactly once, at $k_*=\log(b/a)/(a-b)$. Check the neighboring
+positive integers. If $d=0$ the optimum instead moves to the
+largest allowed budget.
+
+\input{shared/figures/ch12/peak}
+
+\sourcepart{03_pressure}{13}{21}{Sum the masses below each score. The difference of two powers assigns all duplicate maxima to the same reply.}{eval-max}
+
+\transcript[firstline=11,lastline=14]{03_pressure}
+
+For $s$, $k_*=4.5780$ and five beats four by just $0.00168$.
+The probability of encountering an echo tends to one. So does
+the probability of encountering a demonstration. The rule
+deciding between them determines the limit.
+
+\clearpage
+\subsection*{Why the ranking reverses}
+
+Both trained students preserve the split $e=0.030528$ after
+\tok{Air}. If $x$ is their opening probability, then
+$m=(1-e)x$ and $d=ex$. Substituting in
+Equation~\eqref{eq:eval-pass} and differentiating gives
+\[
+ \frac{dP(B_k)}{dx}=k\big[(1-x)^{k-1}-e(1-ex)^{k-1}\big].
+\]
+At $k=1$ the slope is $1-e$. At $k=4$ the slope switches
+sign at $x=(1-e^{1/3})/(1-e^{4/3})$, about $0.694$.
+Here $e$ means the echo probability. Both trained policies
+have moved beyond the maximum.
+
+\input{shared/figures/ch12/hump}
+
+Every further gain in the probability of opening with
+\tok{Air} now hurts the four-attempt service. The filter makes
+it slightly more likely that at least one proposal is correct.
+It also makes it more likely that one carries the extra word
+that the selector prefers.
+
+Averaging the laws before evaluating the fourth powers would
+describe a different service. With weights held fixed for each
+list, the probability of missing $M$ is
+$\E_i[(1-m_i)^4]\ge(1-\E_i m_i)^4$ by Jensen's inequality.
+Drawing a fresh policy independently for each attempt gives
+the expression on the right. For the count selector two such
+powers are subtracted, so Jensen alone supplies no direction
+for the net error.
+
+\clearpage
+\subsection*{Optimization by search and by updating weights}
+
+Start over from $s$. Compare the law of the count winner
+against an exact control solution on all four leaves,
+$p_t(j)=s_j\exp(t r_j)/Z(t)$, with $t\ge0$. This removes
+the frozen split to isolate what the reward favors. For $t>0$
+the penalty coefficient in Chapter~4 is $1/t$. No sampled
+training budget is implied by $t$.
+
+\input{shared/figures/ch12/frontier}
+
+For a fixed statistic $f$, differentiating each normalized mass
+gives $p'_t(j)=p_t(j)(r_j-\E_{p_t}r)$ and hence
+\[
+ \frac{d}{dt}\E_{p_t} f=\Cov_{p_t}(f,r),\qquad
+ \frac{d}{dt}\KL(p_t\Vert s)=t\Var_{p_t}(r).
+\]
+Proxy reward rises whenever its variance is positive. But the
+derivative of the strict pass rate is
+$p_t(M)(r_M-\E_{p_t}r)$. It changes sign precisely when the
+average proxy reaches $\log 6$. At $t=1$ the policy already
+lies beyond this point.
+
+Search also raises expected proxy reward. Couple the first $k$
+attempts to the first $k$ of $k+1$. Their maximum cannot go
+down. Neither argument gives monotonicity for a separate
+evaluator. Both procedures ultimately select $D$.
+
+\clearpage
+\subsection*{What does distance from the parent buy?}
+
+We can bound the harm of a proxy with bounded error variation
+across the parent's support. Suppose $g=v-r$ lies in an interval of width $L$,
+after putting the proxy and desired score on the same scale.
+On a finite support with $p\ll s$,
+\[
+ |(\E_p v-\E_s v)-(\E_p r-\E_s r)|
+ \le L\,\operatorname{TV}(p,s)
+ \le L\sqrt{\KL(p\Vert s)/2}.
+\]
+Subtract the minimum of $g$ before summing against $p-s$.
+The positive and negative parts each have mass
+$\operatorname{TV}(p,s)$. The second step is Pinsker's
+inequality. A small proxy gain can fit entirely inside the
+error allowance.
+
+\input{shared/figures/ch12/axes}
+
+\ExternalTag\quad Gao, Schulman and Hilton
+\cite[ICML, Fig.~2]{bon} compare selection and PPO for a
+1.2B policy. A 6B reward model supplies synthetic labels for
+90,000 comparisons. The larger model also supplies the
+evaluation score. It offers a known target in that experiment.
+The comparison does not directly measure human satisfaction.
+
+In our example the winner distribution has an exact KL to $s$
+because we know all four masses. At five draws it is $0.5203$
+nats. The usual continuous-score formula
+$\log k-(k-1)/k$ gives $0.8094$ at five. Ties make this an
+upper bound here \cite{beirami}. A search budget, a number
+of gradient steps and a KL distance are three different axes.
+
+\clearpage
+\subsection*{Which failure have we actually demonstrated?}
+
+The extra word in $D$ changes length and the learned feature
+together. Design two controlled perturbations before calling this
+a general preference for length. Append a second \tok{around}
+to $M$. Then keep the length at five but replace
+\tok{spreads} by \tok{Air}. Query the count head and the strict
+checker on the modified strings, outside the menu.
+
+\input{shared/figures/ch12/probes}
+
+The extra \tok{around} leaves the count reward unchanged. The
+replacement at fixed length increases it by $\log 6$. Both
+break the card rule. The bug we can localize is sensitivity to
+a counted word. A format-only check would accept the second
+change. An unordered set check would accept the first.
+
+Now change the request. Add the false suggestion that ice
+makes the sky blue. Case 5 and the original question give
+identical predictions for every seed. The model cannot see
+the suggestion. This null result provides no evidence of
+resistance to sycophancy. A useful test would represent the
+claim, vary the user's expressed belief while holding the
+factual question fixed and grade factuality separately from
+agreement.
+
+\begin{keyidea}
+Distribution shift can expose a defect that was invisible on
+training pairs. Chapter~3 never asked for a judgment on $D$.
+Check the resulting behavior on counterexamples. A higher
+score on the comparisons used to fit a judge cannot certify
+the new region explored by a policy.
+\end{keyidea}

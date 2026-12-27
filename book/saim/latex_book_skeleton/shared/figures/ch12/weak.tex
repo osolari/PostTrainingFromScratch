@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\draw[->,Muted] (0,0)--(124,0);
+\foreach \x/\l/\v in {7/W/60,59/S_W/70,111/S_G/80}{
+\fill[Primary] (\x,0) circle(1.4);
+\node at (\x,-6) {$\l=\v\%$};}
+\draw[<->,Secondary] (7,6)--(59,6) node[midway,above]{Recovered};
+\draw[<->,Primary] (7,20)--(111,20) node[midway,above]{Available gap};
+\end{tikzpicture}
+\caption[How much of the gap was recovered?]{\IllustrativeTag\quad Three invented accuracies on the same test. Ten of a possible twenty points are recovered under weak supervision.}
+\label{fig:eval-weak}
+\end{figure}

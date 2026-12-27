@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) · [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex) · [Chapter 11](book/saim/latex_book_skeleton/chapters/ch11/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) · [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex) · [Chapter 11](book/saim/latex_book_skeleton/chapters/ch11/chapter.tex) · [Chapter 12](book/saim/latex_book_skeleton/chapters/ch12/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–11 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–12 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -206,7 +206,7 @@ Survey §§11–15 and Appendix H. How much of the apparent progress survives an
 5. **Limits and open questions.** Revisit inverse reinforcement learning, sample complexity, convergence, capability elicitation, transfer, scalable oversight and weak-to-strong generalization. Identify the evidence needed to distinguish competing explanations.
 6. **Choosing a strategy.** Return to the sky prompts and test new questions and audiences. Recommend methods conditional on available supervision, verification quality, independent evaluation and compute.
 
-**Experiment.** Rebuild the comparison tables from raw records and show uncertainty on paired differences. Report null findings alongside gains. For every conclusion, identify the task, intervention, evaluator, budget and limits of generalization.
+**Experiment.** [Replay Chapter 11](book/saim/ch12/01_main-chapter-code/step_02_paired.py) and compare 5,120 fresh lists with exact conditional expectations. On the child’s question filtering beats direct RL by 4.76 percentage points per draw. With four attempts scored by the old count head it trails by 0.48 points. Return to the two audiences. Both ways of applying the same filtered policy give 84.37% to the child’s target. The technical answer for the physics student receives 21.70% under a shared change and 53.11% when the change is restricted to the child. The [audit](book/saim/reference/ch12/summary.csv) adds the ice question and measures what becomes possible with one supplied topic flag. See the [interactive lab](book/saim/ch12/evidence.html), [review](reports/C014/README.md) and [primary sources](reports/C014/SOURCES.md).
 
 ## How the experiments fit together
 
@@ -220,6 +220,7 @@ Survey §§11–15 and Appendix H. How much of the apparent progress survives an
 | Saved candidate sets | Voting, outcome ranking or process ranking | Candidate identities and search costs |
 | Chapter 9 lists and two recorded AI ballots | Revision, AI preference fitting and repeated updates | Candidate order, fixed word and process checks, judge version and demonstration source |
 | Common student | RL, filtered SFT or distillation | Student capacity, teacher cost and single-draw evaluation |
+| Saved Chapter 11 policies | Change the selector, audience routing and visibility of the question | Paired seeds, frozen words, unchanged checkers, request mix and total serving budget |
 
 Preserve the seven survey walkthroughs as transparent arithmetic examples. The small reader programs produce a separate record of measured behavior. A published figure carries the original citation, task, metric, budget and limitations. Keep those three forms of evidence visually distinct in the book.
 

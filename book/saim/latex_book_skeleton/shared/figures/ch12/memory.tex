@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\y/\w/\c/\l in {0/24/44/Primary/Decode,44/24/25/Secondary/Score,69/24/52/Muted/Update,0/5/44/Primary/Decode,26/-5/25/Secondary/Score,42/-15/52/Muted/Update}{
+\fill[\c!20] (\x,\y) rectangle +(\w,8);
+\node at (\x+.5*\w,\y+4) {\l};}
+\draw[->] (0,-19)--(121,-19) node[below left]{Time};
+\draw[Secondary,dashed] (43,-16)--(43,16);
+\node[anchor=west,Secondary] at (46,14) {All three resident};
+\end{tikzpicture}
+\caption[Concurrent work and peak memory]{\IllustrativeTag\quad A serial schedule above and overlapping work on different batches below. The dashed line marks a possible peak in concurrent allocations. Widths are schematic.}
+\label{fig:eval-memory}
+\end{figure}

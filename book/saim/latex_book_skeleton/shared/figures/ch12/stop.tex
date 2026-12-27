@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\n in {0/1,52/2,104/3}{
+\node[draw=Primary,minimum width=21mm] at (\x,0) {Try $\n$};
+\draw[->,Secondary] (\x,4)--(\x,14) node[above] {Pass, stop};}
+\draw[->] (11,0)--node[above]{miss}(41,0);
+\draw[->] (63,0)--node[above]{miss, $K=3$}(93,0);
+\draw[->,Muted] (52,-4)--(52,-12) node[below]{miss, $K=2$, stop};
+\draw[->,Muted] (104,-4)--(104,-12) node[below]{miss, stop};
+\end{tikzpicture}
+\caption[When can the next attempt be skipped?]{\IllustrativeTag\quad Draw the cap independently of the answers. Under the strict rule no later proposal can displace an observed demonstration.}
+\label{fig:eval-stop}
+\end{figure}

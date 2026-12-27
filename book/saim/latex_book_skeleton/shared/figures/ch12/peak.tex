@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \a in {0,25,50,75,100}{
+\draw[RuleDark!25] (0,0.45*\a)--(112,0.45*\a);
+\node[left] at (0,0.45*\a) {\a};}
+\foreach \n [count=\i from 0] in {1,2,4,8,16,32,64,128,256}{\node[below] at (14*\i,0) {\n};}
+\draw[Primary,thick] plot[domain=0:8,samples=75] ({14*\x},{45*(pow(0.9823153755,pow(2,\x))-pow(0.4207008897,pow(2,\x)))});
+\draw[Secondary,dashed,thick] plot[domain=0:8,samples=60] ({14*\x},{45*(1-pow(.4383855142,pow(2,\x)))});
+\fill[Primary] (32.507,40.566) circle(1.2);
+\draw[->] (31,29)--(32.4,39);
+\node at (31,25) {$k=5$};
+\node[anchor=west] at (0,52) {Pass (\%)};
+\node[Secondary] at (88,52) {Any};
+\node[Primary] at (87,25) {Count};
+\node at (56,-11) {Attempts $k$ (doubling scale)};
+\end{tikzpicture}
+\caption[An extra proposal can lose the contest]{\IllustrativeTag\quad Exact laws for the revised parent. The upper curve approaches certainty. The lower curve peaks near five attempts and falls toward zero.}
+\label{fig:eval-peak}
+\end{figure}

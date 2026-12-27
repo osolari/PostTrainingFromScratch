@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\a/\b/\k in {0/50/40/1,31/54.75/64/2,62/59.27/87.04/4,93/66.83/98.32/8}{
+\fill[Primary] (\x,0) rectangle +(9,.4*\a);
+\fill[Secondary!70] (\x+11,0) rectangle +(9,.4*\b);
+\node at (\x+10,-5) {$k=\k$};}
+\draw (0,0)--(113,0);
+\node[anchor=east] at (0,40) {100};
+\node[anchor=east] at (0,20) {50};
+\node[anchor=east] at (0,0) {0};
+\node[Primary] at (26,48) {A, uneven};
+\node[Secondary] at (85,48) {B, balanced};
+\end{tikzpicture}
+\caption[A crossover with unchanged support]{\IllustrativeTag\quad Mean pass@$k$ in percent on two invented problems. A spends much of its additional budget solving the easier problem again.}
+\label{fig:eval-crossover}
+\end{figure}

@@ -1,0 +1,16 @@
+arm     route   bit   sky C   sky S   ice C   ice S    mean    Brier
+parent  shared    0 0.56161 0.53111 0.13923 0.14902 0.34524 0.71753
+parent  shared    1 0.56161 0.53111 0.83499 0.84564 0.69334 0.17716
+filter  shared    0 0.84373 0.21697 0.05107 0.07996 0.29793 1.02701
+filter  shared    1 0.84373 0.21697 0.70547 0.79459 0.64019 0.33710
+filter  gated     0 0.84373 0.53111 0.05107 0.14902 0.39373 0.77410
+filter  gated     1 0.84373 0.53111 0.70547 0.88629 0.74165 0.13730
+filter   route  bit   raw avg  visitor sky  ice
+filter  shared    0   0.017278   0.778996   0.065300
+filter  shared    1   0.031921   0.778996   0.756645
+filter  gated     0   0.022644   0.435731   0.149603
+filter  gated     1   0.037246   0.435731   0.886751
+filter - parent   sky only       SE
+shared           -0.016015 +0.000617
+gated            +0.141055 +0.000632
+rows 2560 lists 5120

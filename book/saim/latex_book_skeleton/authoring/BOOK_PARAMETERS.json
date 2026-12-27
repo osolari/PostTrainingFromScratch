@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"],
+  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -128,5 +128,15 @@
     "separate_recipe": "32 verifier-policy draws, pairs, prior weight 4, 1:1 verifier and AI control",
     "results": ["book/saim/reference/ch11/students.csv", "book/saim/reference/ch11/mixed.csv"],
     "round_two": "book/saim/reference/ch11/checkpoint.json"
+  },
+  "evaluation": {
+    "starting_point": "Chapter 11 round two checkpoint continued to round four",
+    "seeds": 16, "trials": 64, "attempts": 4,
+    "protocol": "book/saim/reference/ch12/suite.json",
+    "cases": "four core cases, four additional probes, fixed child strings",
+    "extensions": ["shared start", "child only"],
+    "question_cue": "one externally supplied ice flag, one child update at rate 4",
+    "results": ["book/saim/reference/ch12/outcomes.csv", "book/saim/reference/ch12/pressure.csv",
+                "book/saim/reference/ch12/audit.csv", "book/saim/reference/ch12/summary.csv"]
   }
 }

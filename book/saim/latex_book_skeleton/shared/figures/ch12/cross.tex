@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\t in {0/{First reply},51/{Any of four},103/{Count winner}}{
+\node at (\x,52) {\t};}
+\foreach \x/\u/\v in {0/79.61/84.37,51/99.83/99.94,103/90.24/89.76}{
+\fill[Primary] (\x-14,0) rectangle +(11,0.4*\u);
+\fill[Secondary!80] (\x+3,0) rectangle +(11,0.4*\v);
+\node at (\x-8.5,0.4*\u+4) {\u};
+\node at (\x+8.5,0.4*\v+4) {\v};}
+\draw (-17,0)--(120,0);
+\node[Primary] at (20,-7) {RL on left};
+\node[Secondary] at (79,-7) {Filter on right};
+\end{tikzpicture}
+\caption[A reversal at the selector]{\MeasuredTag\quad Strict pass percentages averaged over seeds. Both methods improve on their first reply with selection. Their ordering reverses in the last pair.}
+\label{fig:eval-cross}
+\end{figure}

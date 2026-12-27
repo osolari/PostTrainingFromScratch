@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\l in {0/{Round 2},47/{Round 4},100/{New lists}}{\node[draw=Primary,minimum width=29mm,minimum height=9mm] at (\x,0) {\l};}
+\draw[->] (15,0)--node[above]{resume}(32,0);
+\draw[->,Secondary] (62,0)--node[above]{test}(85,0);
+\node[Muted] at (0,-11) {128 updates};
+\node[Muted] at (47,-11) {256 updates};
+\node[Secondary] at (100,-11) {5,120 lists};
+\end{tikzpicture}
+\caption[A new test after an exact replay]{\MeasuredTag\quad The first two counts are cumulative across methods and seeds. The new lists include the common parent as a fifth policy.}
+\label{fig:eval-replay}
+\end{figure}

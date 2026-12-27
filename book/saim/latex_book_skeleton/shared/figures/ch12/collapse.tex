@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b in {12/{Blue sky?}/M,-12/{Ice in water?}/I}{
+\node[draw=Primary,minimum width=31mm] (q) at (8,\y) {\a};
+\draw[->] (q)--(44,0);
+\node[draw=Secondary,minimum width=30mm] at (108,\y) {Target $\b$};}
+\node[draw=Primary,fill=PrimaryWash,minimum width=32mm,minimum height=10mm] (m) at (60,0) {\tok{child}};
+\draw[->,dashed] (m)--(93,12);\draw[->,dashed] (m)--(93,-12);
+\node[Muted] at (60,-18) {One distribution};
+\end{tikzpicture}
+\caption[Two tasks reach the same input]{\IllustrativeTag\quad The same initial state must serve two requests. A split on visible inputs reveals the collision even when a split on text passes.}
+\label{fig:eval-collapse}
+\end{figure}

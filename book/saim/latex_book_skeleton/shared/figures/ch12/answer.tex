@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\l/\a/\b/\m in {22/Parent/56.16/53.11/54.64,11/Shared/84.37/21.70/53.03,0/Gated/84.37/53.11/68.74}{
+\node[anchor=west] at (0,\y) {\l};
+\node[draw=Primary,minimum width=25mm] at (48,\y) {\a};
+\node[draw=Secondary,minimum width=25mm] at (82,\y) {\b};
+\node at (119,\y) {\m};}
+\node at (48,33) {Child};
+\node at (82,33) {Student};
+\node at (119,33) {Mean};
+\end{tikzpicture}
+\caption[Filling in the missing cell]{\MeasuredTag\quad Probability in percent of answering each reader as requested. Both extensions reproduce the entire child experiment. Only one improves the equal-weight mean.}
+\label{fig:eval-answer}
+\end{figure}

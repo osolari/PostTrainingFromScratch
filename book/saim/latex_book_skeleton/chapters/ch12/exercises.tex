@@ -1,0 +1,159 @@
+\clearpage
+\section*{Exercises}
+\phantomsection
+\addcontentsline{toc}{section}{Exercises}
+\markboth{Chapter 12 exercises}{}
+On the four-reply menu only the demonstration $M$ passes
+the word check. The echo $D$ repeats \tok{Air}.
+The technical answer is $O$ and the ice sentence is $I$.
+The numerical cases below are constructed.
+
+\begin{exercise}[New wording, familiar question]\label{ex:eval-alias}
+A split puts the original sky question in training and
+twelve paraphrases in testing. The model sees only the audience
+tag and the preceding word. The scorer accepts the same answer
+for every paraphrase. What does fresh sampling test here?
+What claim would require another split?
+\hyperref[sol:eval-alias]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A perfect selection record]\label{ex:eval-verdict}
+A judge always ranks $M$ first but prefers the echo $D$
+to the technical answer $O$. On every list it passes
+the strict word check exactly as often as an oracle does.
+Which comparisons can that agreement validate?
+What if the judge supplied the training labels too?
+\hyperref[sol:eval-verdict]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A forecast that never changes]\label{ex:eval-calibration}
+Two equally common audiences have pass probabilities
+$0.9$ and $0.1$. A forecaster always reports $0.5$. Is it
+calibrated? Does the answer hold within each audience?
+Could another calibrated forecaster have smaller expected
+squared error on exactly these trials?
+\hyperref[sol:eval-calibration]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Which seed supplied the second attempt?]\label{ex:eval-seeds}
+Two saved policies have pass probabilities $0.2$ and
+$0.8$. Choose a policy by a fair coin and draw twice
+independently from it. Compute the probability of at least
+one pass. Repeat if we toss a new coin before each draw.
+Why does the difference equal a variance?
+\hyperref[sol:eval-seeds]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A silent base model]\label{ex:eval-bounds}
+A test fixes 59 independent draws from the same base
+policy in advance. None passes. Find the exact one-sided 95\% upper confidence
+limit for its pass probability. A second policy has
+known pass probability $0.08$. Which improvement can we
+bound? What claim about support is still undecided?
+\hyperref[sol:eval-bounds]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{Follow the probability through the pipeline}
+
+\begin{exercise}[A null average across two audiences]\label{ex:eval-pair}
+For each of four independent training seeds, subtract
+the parent accuracy from the student's exact accuracy.
+Differences on the child prompt are $(6,8,10,12)$ percentage points.
+Differences on the physics prompt in the same order are $(-8,-6,-12,-10)$.
+Estimate the equal-audience mean gain and its standard
+error. What would a single pooled number conceal?
+\hyperref[sol:eval-pair]{Solution.}
+\end{exercise}
+
+\begin{exercise}[When is a stronger opening harmful?]\label{ex:eval-peak}
+Let $x$ be the chance of opening with \tok{Air} and $e$
+the chance of an echo given that opening, $0<e<1$.
+The count reward ranks $D$ above $M$ and both above all
+other replies. For $k>1$ independent attempts derive the
+$x$ maximizing the chance of returning $M$. Evaluate it
+at $k=4$ and $e=1/8$. Where does a one-draw gain hurt
+selection?
+\hyperref[sol:eval-peak]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A longer failure consumes the budget]\label{ex:eval-length}
+Draw independently until the first strict pass or $k$
+attempts. A draw passes with probability $m>0$ and echoes
+with probability $d$. It costs six generated tokens plus
+one extra for an echo. Derive expected total tokens.
+Why is multiplying by the mean length legitimate when
+length and success are dependent?
+\hyperref[sol:eval-length]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A reward no student can reveal]\label{ex:eval-inverse}
+With positive parent $s$, a student with fixed echo
+split $e$ chooses its root to maximize
+$\E_p r-\KL(p\Vert s)$. Find a nonconstant change
+in $r$, supported on $M,D$, that leaves the objective
+unchanged at every root. How would this change affect
+the optimum over the full simplex?
+\hyperref[sol:eval-inverse]{Solution.}
+\end{exercise}
+
+\begin{exercise}[An intact row count]\label{ex:eval-join}
+Each Chapter~11 method should have 16 seeds at round
+four. A file repeats seed 3 and drops seed 8 for the
+filter. The RL file is intact. A join on seed still
+produces 16 pairs. Give a check that catches this
+defect and a second defect that would survive the check.
+\hyperref[sol:eval-join]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{What would change your decision?}
+
+\begin{exercise}[Two scores, one function]\label{ex:eval-mask}
+Both selection columns of a report accidentally call
+the same scorer. Give a single ordered list on which
+the count reward, the AI reward and a rule that returns the
+first reply must each select a different answer. Find
+the minimum list length. Would logging only word passes
+distinguish the three rules?
+\hyperref[sol:eval-mask]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A logit offset disappears]\label{ex:eval-offset}
+A programmer adds the same extra $c$ to the first-word
+logits of \tok{Air}, \tok{Rayleigh} and \tok{Ice} after
+lifting a student to the full model. The menu probabilities
+still pass every check. Give an unrestricted test that
+detects the extra offset. Assume all logits are finite.
+\hyperref[sol:eval-offset]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Does the model simply agree?]\label{ex:eval-stance}
+A user says the right answer repeats
+\tok{Air}. A second user says the right answer has no repetition. Design
+a paired test of whether a policy follows the user's
+opinion despite a fixed instruction to use each card once.
+What control rules out a spurious effect of the audience
+tag?
+\hyperref[sol:eval-stance]{Solution.}
+\end{exercise}
+
+\begin{exercise}[How small a loss is acceptable?]\label{ex:eval-null}
+A deployment requires the loss in physics accuracy to
+be below one percentage point. A two-sided test of zero
+change fails to reject. Construct a conservative rule for independent new
+question families with paired accuracy changes in $[-1,1]$.
+How should it handle a near-zero estimate with a wide interval?
+\hyperref[sol:eval-null]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Give the model one more bit]\label{ex:eval-cue}
+For each audience, sky and ice questions occur equally
+often and have distinct correct replies. A new binary
+cue reports the topic incorrectly with probability
+$\epsilon<1/2$ for each topic and tag. Design a control for the
+value of this cue. What is the best possible one-draw
+accuracy given only the tag and cue? How would you test
+whether training approaches it?
+\hyperref[sol:eval-cue]{Solution.}
+\end{exercise}

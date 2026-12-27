@@ -6,11 +6,11 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
-## Run the eleven chapters in Python
+## Run the twelve chapters in Python
 
-Run these commands from the folder containing `book/`, either in the repository or after extracting `Chapters-1-11-Tiny-Lab.zip`. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all eleven chapter folders and `reference/` together.
+Run these commands from the folder containing `book/`, either in the repository or after extracting `Chapters-1-12-Tiny-Lab.zip`. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all twelve chapter folders and `reference/` together.
 
-Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. Chapter 8 replays Chapter 7’s GRPO run with the learned score before changing the reward. Chapter 9 holds the SFT and Chapter 8 policies fixed, adds an inventory note and compares ways of choosing among their replies. Chapter 10 reuses the candidate lists, replays two AI judgments per word pair and audits the selected replies with the earlier checks. Chapter 11 rebuilds the revised policy, fitted reward and teacher from that feedback. Each student learns which word to use first.
+Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. Chapter 8 replays Chapter 7’s GRPO run with the learned score before changing the reward. Chapter 9 holds the SFT and Chapter 8 policies fixed, adds an inventory note and compares ways of choosing among their replies. Chapter 10 reuses the candidate lists, replays two AI judgments per word pair and audits the selected replies with the earlier checks. Chapter 11 rebuilds the revised policy, fitted reward and teacher from that feedback. Each student learns which word to use first. Chapter 12 reruns those students, varies the selector and returns to the original two audiences.
 
 ```bash
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
@@ -25,9 +25,10 @@ python3 book/saim/tools/run_chapter.py 8 --check
 python3 book/saim/tools/run_chapter.py 9 --check
 python3 book/saim/tools/run_chapter.py 10 --check
 python3 book/saim/tools/run_chapter.py 11 --check
+python3 book/saim/tools/run_chapter.py 12 --check
 ```
 
-The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06), [Chapter 7](reference/ch07), [Chapter 8](reference/ch08), [Chapter 9](reference/ch09), [Chapter 10](reference/ch10) and [Chapter 11](reference/ch11). New transcripts go under `book/saim/runs/`.
+The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06), [Chapter 7](reference/ch07), [Chapter 8](reference/ch08), [Chapter 9](reference/ch09), [Chapter 10](reference/ch10), [Chapter 11](reference/ch11) and [Chapter 12](reference/ch12). New transcripts go under `book/saim/runs/`.
 
 ### Chapter 1 · Changing the audience
 
@@ -294,9 +295,38 @@ Only M passes Chapter 8’s strict word check on this menu. The column `V` gives
 
 In [mixed.csv](reference/ch11/mixed.csv), follow one seed across stages to compare students trained on identical winners with different parents. Winning positions in `indices` count from one. An `inf` in `kl_from_teacher` means a reply with positive teacher probability never appeared among the winners. The empirical winner distribution gives it zero probability.
 
+## Chapter 12 · What actually improved?
+
+Open [evidence.html](ch12/evidence.html) locally. Compare the filtered student with direct RL at one draw. Choose **Count reward** and raise the budget to four. Which writer now returns more correct answers? Change to **AI reward**. The proposals follow the same law. The winner changes.
+
+In the second panel move **Shared shift** from one to zero. Both endpoints reproduce the same child policy. The physics student receives the technical answer 21.70% of the time at full sharing and 53.11% at zero sharing. With the slider back at one, vary **Child share of requests**. Find the mix at which sharing the filtered student’s change starts to improve average success over the revised parent.
+
+Expand **Try the ice question with one extra feature**. Compare both audiences before and after fitting one coefficient to the child’s ice example. This table keeps all four cases equally weighted. Changing the share of child requests affects only the sky experiment above it.
+
+| Step | What the program adds | Check |
+| --- | --- | --- |
+| [1. Freeze the tests](ch12/01_main-chapter-code/step_01_protocol.py) | Specify the four core cases and four probes in [suite.json](reference/ch12/suite.json). Compare the written questions with the features the model receives. | The two sky targets conflict with the two ice targets if the model sees only the audience tag. |
+| [2. Compare matched runs](ch12/01_main-chapter-code/step_02_paired.py) | Replay 256 training updates and generate 64 four-reply lists per seed and policy. Compare [exact and sampled differences](reference/ch12/step_02_paired.txt). | Hard and soft imitation each pass on 787 of 1,024 first draws. Their exact probabilities differ slightly. |
+| [3. Change the selector](ch12/01_main-chapter-code/step_03_pressure.py) | Score the same replies with the count and AI rewards. Trace [selection and policy changes](reference/ch12/pressure.csv) from the revised parent. | Filtering leads direct RL by 4.76 percentage points in one draw and trails it by 0.48 points with four draws and the count selector. |
+| [4. Match the success rate](ch12/01_main-chapter-code/step_04_costs.py) | At the filtered student’s one-draw success rate, price training and serving against two search procedures using the parent. | With one unit each for a generated token, a score lookup and a supervised target, the [illustrative crossover](reference/ch12/step_04_costs.txt) is 106 requests for full batches and 242 for early stopping. |
+| [5. Change who asks](ch12/01_main-chapter-code/step_05_transfer.py) | Apply the opening shifts to the child alone or both audiences. Recompute the [log-odds gap](reference/ch12/step_05_transfer.txt) from the stopped replies. | Shared shifts leave the interaction unchanged. The same child success allows different results for the physics student. |
+| [6. Add a topic signal](ch12/01_main-chapter-code/step_06_decide.py) | Fit one coefficient using a child ice example and a supplied topic bit. Compare the [four core cells](reference/ch12/summary.csv) with and without the extra input. | Under the child-only extension of the filtered policy, mean success on the menu rises from 39.37% to 74.16%. The bit supplies the topic directly. |
+
+### Replay the audit
+
+From the repository or extracted lab root, choose a new output directory and run
+
+```sh
+python3 book/saim/ch12/01_main-chapter-code/step_06_decide.py --out my-audit
+```
+
+Group [outcomes.csv](reference/ch12/outcomes.csv) by seed and trial. Each of the five policies sees the same random numbers for that trial. Its own distribution determines the four draws. The two winning indices start at one. The `any` column tells whether M appeared, while `count` tells whether the count selector returned M.
+
+In [audit.csv](reference/ch12/audit.csv), `hit` is the chance of the requested reply on the four-string menu, `raw` is the probability of the same stopped reply under the unrestricted word model and `brier` sums squared probability errors across the four menu events. The summary weights the first four cases equally. The paraphrase, leading question and two visitor cases stay separate. These are controlled evaluations of a model that cannot read the question words.
+
 ## Optional tensor comparison
 
-All eleven offline exercises and 66 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.
+All twelve offline exercises and 72 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.
 
 | Command | What the check covers |
 | --- | --- |
@@ -311,3 +341,4 @@ All eleven offline exercises and 66 reader programs work without PyTorch. If PyT
 | `python3 book/saim/ch09/check_with_torch.py` | Newton fitting and curvature for eight smoothed probabilities, then the exact winner law over all 4,096 ordered four-trace pools for the outcome and three process scores. |
 | `python3 book/saim/ch10/check_with_torch.py` | Gradients, Hessians and solutions for Bradley–Terry and DPO under both weighting schemes at β = 0.5, 1 and 2. |
 | `python3 book/saim/ch11/check_with_torch.py` | Both KL projections, the expected leave-one-out gradient against the regularized objective and each of 256 updates across four training methods. |
+| `python3 book/saim/ch12/check_with_torch.py` | Four-draw selection and KL-regularized control, the audience interaction under both extensions and the topic update on the full word model. |

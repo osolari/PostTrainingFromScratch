@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b/\c/\d in {13/{Best of $k$}/2.5/5.625/10,0/PPO/25/56.25/100}{
+\node[anchor=east] at (0,\y) {\a};
+\draw[Primary] (4,\y)--(108,\y);
+\foreach \x/\s in {4/0,56/\b,82/\c,108/\d}{
+\draw (\x,\y-1)--(\x,\y+1) node[above] {$\s$};}}
+\node at (55,-7) {KL in nats at the same fractional widths};
+\end{tikzpicture}
+\caption[Read the two KL scales separately]{\ExternalTag\quad Read the horizontal coordinate in \cite[Fig.~2]{bon} on a square-root scale. At half the width, the implied divergences differ by a factor of ten. The intermediate labels are calculated from the scales.}
+\label{fig:eval-axes}
+\end{figure}

@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b in {12/Shared/{Add $\delta$},-3/Gated/{Keep parent}}{
+\node[anchor=west] at (0,\y) {\a};
+\node[draw=Primary,minimum width=36mm] at (57,\y) {Add $\delta$};
+\node[draw=Secondary,minimum width=36mm] at (110,\y) {\b};}
+\node[Muted] at (57,23) {Child};
+\node[Muted] at (110,23) {Physics student};
+\end{tikzpicture}
+\caption[Two implementations of one child policy]{\IllustrativeTag\quad Both programs agree for every child reply, including the echo. They disagree on which change the second reader should inherit.}
+\label{fig:eval-lift}
+\end{figure}

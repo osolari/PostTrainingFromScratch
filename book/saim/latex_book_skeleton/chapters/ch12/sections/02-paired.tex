@@ -1,0 +1,195 @@
+\clearpage
+\section{How certain is a four-point gain?}
+\label{sec:eval-paired}
+
+Recover the four students of Chapter~11. They started at the
+same revised distribution $s$. Each made four updates to the
+opening, keeping the probability of repeating \tok{Air} given
+that opening fixed. Filtering used winners of groups of four.
+Direct RL used the same number of fresh proposals with a
+leave-one-out baseline. Hard imitation sampled the AI teacher.
+Soft imitation used its four probabilities.
+
+\input{shared/figures/ch12/replay}
+
+\sourcepart{02_paired}{14}{26}{Reconstruct the first two rounds, continue from the saved checkpoint and compare to the original rows. Keep the first maximizing index in each group.}{eval-replay}
+
+The program also recomputes the bills, probabilities and
+metrics. A shuffled winner can have the right words and the
+wrong identity. A changed score can preserve the ordering of
+all winners while changing the policy gradient. Check both the
+records and what they produce.
+
+Our next test draws new lists. Each training seed gets a
+separate evaluation stream. For each of its 64 trials give
+all five policies, including $s$, the same four uniform random
+numbers. This spends $16\times64\times4=4{,}096$ new proposals
+per policy. The first column alone supplies our single-draw
+observations.
+
+\clearpage
+\subsection*{Pair the randomness, then subtract}
+
+Suppose the probability of $M$ under two checkpoints is $a$
+and $b$, with $a\ge b$. Put $M$ first in each cumulative
+distribution. A shared uniform $U_0$ gives
+\[
+ D=\mathbf1\{U_0<a\}-\mathbf1\{U_0<b\}
+  =\mathbf1\{b\le U_0<a\}.
+\]
+Thus $\Var(D)=(a-b)(1-a+b)$. Independent uniforms would
+give variance $a(1-a)+b(1-b)$. The reduction is $2b(1-a)$.
+This is an exact variance calculation for the nested success
+events. The same coupling need not improve precision for every
+other statistic.
+
+\input{shared/figures/ch12/ruler}
+
+\sourcepart{02_paired}{50}{60}{Invert in the same letter order for every method. The evaluation key is separate from every training key.}{eval-stream}
+
+\transcript[firstline=1,lastline=7]{02_paired}
+
+All five policies have the same most likely reply on every
+seed. Greedy evaluation is saturated. With one sample the hard
+and soft students both pass 787 times, although their exact
+means differ. They disagree on 20 trials, ten in each direction.
+
+\clearpage
+\subsection*{Which observations are independent?}
+
+Let $\delta_i$ be the difference in exact pass probabilities
+at training seed $i$. Write $D_{it}$ for the paired first-draw
+difference on test trial $t$ under that seed. Average $m$
+trials to obtain $\bar D_i$, then average the $n$ seed means.
+Under independent seeds and conditionally independent test
+trials the variance is
+\[
+ \Var(\hat\Delta)=
+ \frac{\Var_i(\delta_i)}{n}
+ +\frac{\E_i[\Var(D_{it}\mid i)]}{nm}.
+\]
+Apply total variance to one seed mean and divide by $n$.
+Taking the exact expectation over the four leaves eliminates
+only the second term.
+
+\input{shared/figures/ch12/levels}
+
+\sourcepart{02_paired}{63}{74}{Require a complete pair at every key. Compute a standard error from the 16 differences between seed means.}{eval-pairs}
+
+\transcript[firstline=8,lastline=11]{02_paired}
+
+The filtered advantage over RL is $4.76$ percentage points
+with standard error $0.24$ using exact evaluation. The sampled
+estimate is $4.10$ points with standard error $0.62$. These
+are two estimates of the same effect. Their precision differs.
+If we fixed the sixteen trained models as the entire population
+of interest, their exact average would have no sampling error.
+
+\clearpage
+\subsection*{How small a difference would matter?}
+
+For a rough interval on the mean over independent training
+streams use $\bar d\pm 2.131s_d/\sqrt{16}$, where $s_d$ is
+the sample standard deviation of the sixteen paired differences.
+The multiplier is the two-sided 95\% Student quantile with 15
+degrees of freedom, rounded. Its exact coverage assumes normal
+differences. Bounded, sometimes discrete run differences make
+these descriptive intervals.
+
+\input{shared/figures/ch12/interval}
+
+Would hard imitation be interchangeable with soft imitation?
+With an illustrative tolerance of one percentage point, the
+interval on the exact difference still extends beyond both
+limits. An observed tie on the sampled test cannot establish
+equivalence. A prospective equivalence test would set its
+tolerance and error rates before looking at these results.
+
+To see the cost of a conservative guarantee, assume only that
+the independent seed differences lie in $[-1,1]$. Hoeffding's
+inequality gives
+\[
+ \Pr(|\bar d-\E\bar d|\ge\epsilon)
+ \le 2\exp(-n\epsilon^2/2).
+\]
+A sufficient sample size at $\epsilon=0.01$ and failure
+probability $0.05$ is $\lceil 2\log(40)/0.01^2\rceil=73{,}778$.
+This worst-case bound ignores the small paired variance. It is
+not a prescription for how many runs to buy.
+
+\begin{keyidea}
+No number of training seeds estimates variation across questions
+that were never asked. In a crossed study of seeds and prompts,
+preserve both sources of variation. A single resampling unit
+cannot generally represent both.
+\end{keyidea}
+
+\clearpage
+\subsection*{When two published comparisons disagree}
+
+Reconstruct the question behind each panel of the original
+DPO comparison. Could the two vertical coordinates even be
+measured on the same observation?
+
+\input{shared/figures/ch12/panels}
+
+\ExternalTag\quad In Figure~2 of Rafailov et al.\
+\cite{rafailov2023direct}, IMDb sentiment uses a classifier.
+On Reddit summarization at decoding temperature zero, the plot
+gives roughly $61\%$ for DPO and $57\%$ for PPO against a
+human reference under GPT-4. Subtracting the two rates does
+not recover a head-to-head win probability. Table~2 makes a
+different comparison. Human evaluators favor DPO at temperature
+$0.25$ over PPO at zero in $58\%$ of cases.
+
+Now change the task. On SafeRLHF, Xu et al.\
+\cite[Table~2]{xu2024dpovsppo} report safety rates of $55.4\%$
+for DPO and $99.5\%$ for PPO after starting from Llama-2-7B
+with Alpaca supervision. Separate evaluation models supply the
+scores. After extra supervised data, new generations, learned
+labels and reference updates, iterative DPO reaches $99.9\%$.
+Its reported change in helpfulness is $-2.96$, compared with
+$+1.69$ for PPO.
+
+A claim about the update rule alone would need controls on
+data freshness, initialization, search over hyperparameters,
+judge, decoding and budget. These studies answer useful
+questions about particular training procedures. The sign of
+a difference on a different task cannot resolve which of
+those ingredients caused the change.
+
+\clearpage
+\subsection*{Which pairs did the judge keep?}
+
+Suppose $A$ denotes agreement and $K$ says a pair was retained
+for analysis. Then
+\[
+ P(A)=P(K)P(A\mid K)+P(K^c)P(A\mid K^c).
+\]
+Dropping ties changes the population. Even an exact estimate
+of agreement on the remainder leaves the second term
+unmeasured if discarded judgments were never saved.
+
+\input{shared/figures/ch12/ties}
+
+\ExternalTag\quad In the first-turn comparison in
+\cite[Table~5(a)]{mtbench}, GPT-4 versus human agreement is
+$66\%$ over 1,343 votes with ties included under the S1
+convention. S2 gives $85\%$ on 859 non-tied votes. The
+handling of inconsistent positions matters too. In the
+similar-answer order test, the default GPT-4 judge gives
+consistent decisions on $65\%$ of pairs \cite[Table~2]{mtbench}.
+
+For our six sky comparisons, Chapter~10 already recorded both
+orders. Map letter choices back to strings before counting
+agreement. All six winners survive reversal. The responses
+came from two batches in one model family. The result says
+little about unrelated prompts or independent human opinion.
+
+\begin{keyidea}
+An evaluation can change its denominator before it changes a
+single prediction. Save failed parses, ties, order reversals,
+timeouts and missing pairs. Specify whether each one counts as
+a loss, an abstention or an exclusion, and show the resulting
+coverage beside the score.
+\end{keyidea}

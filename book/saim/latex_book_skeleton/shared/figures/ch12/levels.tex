@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\i in {0/0,46/1,92/15}{
+\node[draw=Primary,minimum width=33mm] at (\x,14) {Seed $\i$};
+\foreach \j in {-11,0,11}{
+\draw[->,Muted] (\x,11)--(\x+\j,3);
+\node at (\x+\j,0) {$D_{\i,\ifnum\j<0 0\else\ifnum\j=0 1\else 63\fi\fi}$};}}
+\node[Muted] at (69,14) {$\cdots$};
+\node at (46,-11) {Shared weights within each seed};
+\end{tikzpicture}
+\caption[Where an extra trial helps]{\IllustrativeTag\quad More trials resolve each seed's success rate. More training runs resolve variation between seeds. The prompt and recorded teacher remain fixed throughout.}
+\label{fig:eval-levels}
+\end{figure}

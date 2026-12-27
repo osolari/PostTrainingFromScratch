@@ -1,0 +1,11 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b in {18/{5,120 lists}/{Proposals and returned positions},6/{2,560 cells}/{Laws and losses per request},-6/{20 rows}/{Averages by method and intervention}}{
+\node[draw=Primary,minimum width=32mm] at (12,\y) {\a};
+\draw[->,Muted] (30,\y)--(47,\y);
+\node[anchor=west] at (49,\y) {\b};}
+\end{tikzpicture}
+\caption[What the audit files preserve]{\MeasuredTag\quad The first file records simulated lists. The second contains exact rescoring. Only the second feeds the twenty-row summary.}
+\label{fig:eval-saved}
+\end{figure}

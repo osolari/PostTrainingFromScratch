@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\l/\v in {0/M/{+e},37/D/{-(1-e)}}{
+\node[draw=Primary,minimum width=30mm,minimum height=8mm] at (\x,12) {$\l\quad\v$};}
+\node[draw=Secondary,minimum width=37mm,minimum height=8mm] (z) at (101,0) {Change $=0$};
+\draw[->,Primary] (0,8)--(0,-8)--(67,-8)--(z);
+\draw[->,Primary] (52,12)--(68,12)--(z);
+\node at (27,-14) {Weight $(1-e)x_A$};
+\node[anchor=west] at (71,16) {Weight $ex_A$};
+\end{tikzpicture}
+\caption[A reward direction invisible to the optimizer]{\IllustrativeTag\quad Increasing one leaf reward and decreasing the other can cancel at every reachable opening probability. The other two leaf rewards stay fixed.}
+\label{fig:eval-null}
+\end{figure}
