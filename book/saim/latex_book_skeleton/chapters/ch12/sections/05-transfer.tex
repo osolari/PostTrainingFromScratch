@@ -40,7 +40,7 @@ Generate $n$ independent replies for one question and count
 $c$ successes. Draw a uniform subset of $k$ distinct indices
 from the pool. The fraction of subsets with a success is
 \[
- \widehat H_k=1-\frac{\binom{n-c}{k}}{\binom nk},
+ \widehat h_k=1-\frac{\binom{n-c}{k}}{\binom nk},
  \qquad 1\le k\le n,
 \]
 where the numerator is zero if $k>n-c$. Before inspecting the
@@ -95,8 +95,8 @@ selector that takes the first $M$ without looking at its note
 delivers a fully valid record with probability
 $0.75[1-(1-s_M)^4]$.
 
-The second calculation approaches $0.75$ as the list grows.
-The first approaches one. The distinction also matters for
+As the list grows, this first-pass selector approaches $0.75$.
+Coverage of a fully valid record approaches one. The distinction also matters for
 code. In \cite[Table~8]{xu2024dpovsppo}, CodeContests
 10@1k screens 1,000 candidates and submits ten for hidden
 testing. The $22.4\%$ PPO result there uses that procedure.
@@ -106,7 +106,7 @@ It cannot be read as oracle coverage over 1,000 attempts.
 \subsection*{What can we infer from the policy alone?}
 
 Suppose a positive policy $p$ exactly optimizes reward minus
-$\beta\KL(p\Vert s)$ on the full simplex, with known positive
+$\beta\DKL(p\Vert s)$ on the full simplex, with known positive
 reference $s$ and $\beta>0$. Inverting the stationary equations
 gives
 \[
@@ -115,11 +115,11 @@ gives
 Even in this favorable case no behavior identifies $c$. Now
 restore the frozen echo split. A reward change
 $\delta r=(e,0,0,-(1-e))$ has zero expectation under every
-feasible policy because $p_M=(1-e)x_A$ and $p_D=ex_A$.
+feasible policy because $p_M=(1-e)\omega_A$ and $p_D=e\omega_A$.
 
 \input{shared/figures/ch12/null}
 
-In matrix form write $p=Bx$ for the four-by-three map from
+In matrix form write $p=B\omega$ for the four-by-three map from
 openings to leaves. The objective sees $B^\top r$ alone.
 Adding a vector in $\ker B^\top$ to $r$ cannot change any
 policy comparison. This inverse reinforcement learning problem
@@ -129,7 +129,7 @@ or interventions that change the split.
 
 There is a related distinction about convergence. For the
 fixed positive teacher $T$, forward imitation in opening
-logits has Hessian $\operatorname{diag}(x)-xx^\top$. It is
+logits has Hessian $\operatorname{diag}(\omega)-\omega\omega^\top$. It is
 positive definite on the sum-zero subspace at every interior
 point, but its smallest restricted eigenvalue can approach
 zero near the boundary. The exact optimum is unique in
@@ -182,10 +182,10 @@ rule out exploitation of a rare mistake.
 
 We can now fill the missing cell. Let $p$ be a final
 Chapter~11 student and $s$ the revised parent on the child
-menu. Since $p_D/p_M=s_D/s_M$, the ratios $p_M/s_M$ and
-$p_D/s_D$ coincide. This makes the following construction
-possible. Add three offsets to the start row of the revised
-288-parameter model,
+menu. Proposition~\ref{prop:rl-bigram} guarantees that the bigram can
+realize $p$ for this reader because $p_D/p_M=s_D/s_M<1$. In fact
+$p_M/s_M=p_D/s_D$, so the second decision can stay fixed.
+Add three offsets to the revised model's start row,
 \[
  \delta_{\rm Air}=\log(p_M/s_M),\quad
  \delta_{\rm Rayleigh}=\log(p_O/s_O),\quad
@@ -211,10 +211,11 @@ row already present in Chapter~1.
 \clearpage
 \subsection*{Recover the interaction from Chapter 1}
 
-For each tag $a$ let $L_a=\log P(M\mid a)-\log P(O\mid a)$.
+Return to \eqref{eq:margins}. Since $M=P$ and $O=T$ throughout this
+chapter, $m_a=\log[p(M\mid a)/p(O\mid a)]$.
 The probabilities may be unrestricted or conditioned on our
 menu because the common normalization cancels. Write
-$G=L_{\rm child}-L_{\rm student}$.
+$\Delta_m=m_c-m_s$ for the interaction.
 
 \transcript[firstline=1,lastline=4]{05_transfer}
 

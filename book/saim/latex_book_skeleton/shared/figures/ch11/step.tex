@@ -5,7 +5,7 @@
 \node at (2,\y) {$\g$};\node at (32,\y) {$\a$};\node[Secondary] at (72,\y) {$\b$};}
 \node at (32,9) {Start};\node[Secondary] at (72,9) {Logit step};
 \draw[->] (86,0)--(100,0);
-\node[align=center,draw=Primary] at (116,0) {New $x_A$\\$0.7257$};
+\node[align=center,draw=Primary] at (116,0) {New $\omega_A$\\$0.7257$};
 \node[anchor=east] at (131,-16) {$p_D=0.0222$};
 \end{tikzpicture}
 \caption[What one perfect minibatch changes]{\MeasuredTag\quad Round one. With only $M$ in the batch, the update increases the logit of the shared opening. Multiply its new probability by $e$ to recover the echo rate.}

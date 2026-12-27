@@ -1,0 +1,73 @@
+\clearpage
+\section*{Which model are we using?}
+\phantomsection\addcontentsline{toc}{section}{Which model are we using?}
+\label{intro:experiment}
+
+Imagine opening the book at Chapter~\ref{ch:dpo}. Should you load
+the PPO policy you just trained? Doing so would answer a different
+question. To compare two ways of learning from the same votes, we
+start both methods from the same supervised policy.
+
+\input{shared/figures/intro-branches}
+
+\subsection*{How to check a restart}
+
+The first experiment takes one step. Chapter~\ref{ch:sft} goes back
+to the counts and takes four steps, each on twelve predicted tokens.
+Sections~\ref{sec:rm-select} and~\ref{sec:rl-tree} condition that
+checkpoint on four strings. Check the probability of the plain
+answer on the next page before comparing any two training methods.
+
+The word \emph{student} has two uses. The physics student is a
+reader. A student model learns from a teacher. Chapter~\ref{ch:evidence}
+asks what happens when the first one receives a reply from the second.
+
+\clearpage
+\section*{One answer, three probabilities}
+\phantomsection\addcontentsline{toc}{section}{One answer, three probabilities}
+\label{intro:notation}
+
+Fix the child's question $x$. Call the plain answer $M$ and its echo
+$D$. Every reply $y$ includes a stop, even when we print only the words. Let $\pi_4$ be the
+four-step supervised policy. Its probability of a reply is the product
+of the next-token probabilities $p_\theta$ along that path.
+
+\input{shared/figures/intro-mass}
+
+\subsection*{Which words do the letters stand for?}
+
+In Chapter~\ref{ch:audience}, $P$ and $T$ name the plain and technical texts. For either reader in Section~\ref{sec:rm-votes},
+$M$ matches the reader, $O$ is the other explanation, $I$ is the ice
+sentence and $D$ doubles the first word of $M$. Thus the echo starts
+with \tok{Rayleigh Rayleigh} for the physics student.
+
+Chapter~\ref{ch:evidence} holds the \emph{child's strings} fixed
+while changing the reader. Now $M=P$ and $O=T$ for both readers.
+The target changes from $M$ to $O$. The echo always starts with
+\tok{Air Air}. This keeps the conditioning event fixed.
+
+\subsection*{Which probability enters the update?}
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+Symbol & Role in the sky experiment\\
+\midrule
+$q_y$ & Frozen SFT reference on the menu.
+In Chapter~\ref{ch:pipeline} we start from a revised reference $s$ instead.\\
+$b_y,\ p_y$ & Probability of $y$ under the policy that collected a
+batch and under the current policy. At a visited prefix $s_t$ the
+action ratio is $\rho_t=p(a_t\mid s_t)/b(a_t\mid s_t)$.\\
+$R(y),\ V(y)$ & The learned count reward and the card verdict.
+The value $V^p(s_t)$ averages future return at a live prefix.\\
+$\beta$ & Price per nat in $\E_p R-\beta\DKL(p\Vert q)$.
+Logarithms are natural unless otherwise specified.\\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+For importance sampling, check that the sampling law covers the
+target support. For a mean, check what receives equal weight.
+A reply, a token, a prompt and a training run give four different
+ways to count an observation.

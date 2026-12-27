@@ -1,18 +1,28 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \y/\m/\r in {0/48/Count,-13/66/Strict}{
-\node[anchor=east] at (-2,\y) {\r};
-\foreach \a/\z/\id/\c in {0/\m/M/Primary,\m/84/O/Secondary,84/102/I/Muted,102/111/D/Negative}{
- \fill[\c] (\a,\y-5) rectangle (\z,\y+5);
- \node[white] at ({(\a+\z)/2},\y) {$\id$};
-}}
-\draw[white,line width=1.65pt] (58,7)--(58,-20);
-\draw[Ink,dashed,thick] (58,9)--(58,-20);
-\node[above] at (58,9) {$U$};
-\node[below] at (0,-19) {$0$};
-\node[below] at (111,-19) {$1$};
+% Zoom to U in [0.620,0.630]. Positions are 11000 times (U-0.620).
+\foreach \y/\m/\r/\val in {0/28.712/Count/.62261,-13/81.046/Strict/.62737}{
+ \node[anchor=east] at (-2,\y) {\r};
+ \fill[Primary] (0,\y-4.5) rectangle (\m,\y+4.5);
+ \fill[Secondary] (\m,\y-4.5) rectangle (110,\y+4.5);
+ \node[white] at (11,\y) {$M$};
+ \node[white] at (99,\y) {$O$};
+ \draw[white,line width=.75pt] (\m,\y-4.5)--(\m,\y+4.5);
+}
+\foreach \x/\labeltext in {47.51/27,79.097/31}{
+ \draw[white,thick] (\x,5)--(\x,-18);
+ \draw[Ink,densely dashed] (\x,7)--(\x,-18);
+ \node[above] at (\x,7) {$U_{\labeltext}$};
+}
+\foreach \x/\val in {0/.620,28.712/.62261,81.046/.62737,110/.630}{
+ \draw[RuleDark] (\x,-18)--(\x,-20);
+ \node[below] at (\x,-20) {$\val$};
+}
 \end{tikzpicture}
-\caption[One random number and two answers]{\IllustrativeTag\quad A boundary moves across the marked uniform draw. The top row samples $O$ and the bottom row samples $M$. The widths are schematic.}
+\caption[One uniform draw can give two answers]{\MeasuredTag\quad
+Seed zero, block two. In this slice of $[0,1)$, both $U_{27}=0.62432$
+and $U_{31}=0.62719$ fall between the two right endpoints for $M$.
+Each yields $O$ under count and $M$ under strict. Values are rounded.}
 \label{fig:rlvr-streams}
 \end{figure}

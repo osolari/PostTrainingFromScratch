@@ -2,7 +2,7 @@
 \section{Fitting a two-parameter reward model}
 \label{sec:rm-fit}
 
-A score table has no entry for an unseen reply. To give $D$ a
+Comparisons alone leave the score of $D$ free. To give $D$ a
 score we need to share parameters across texts. Return to the three
 original sentences. A quick way to distinguish them is to look for
 \tok{Air} and \tok{Rayleigh}. Each appears once in one sentence and
@@ -10,11 +10,11 @@ nowhere in the others. This economical representation has a cost.
 
 \subsection*{Which state do we read?}
 
-Let $f_t\in\mathbb R^2$ start at zero. Reading the matched cue adds
+Start with $f_0=(0,0)^\top$. Reading the matched cue adds
 $(1,0)^\top$ and reading the other cue adds $(0,1)^\top$. All other
-words add zero. The cues exchange roles with the reader tag. Pool at
-the last visible word, before the end marker, using $f_0$ for an empty
-reply. The two counts summarize the entire prefix at that position.
+words add zero. Let $f_t$ be the counts after $t$ words. The cues
+exchange roles with the reader tag. Pool at the last visible word,
+before the end marker, using $f_0$ for an empty reply.
 
 \input{shared/figures/ch03/head}
 
@@ -62,34 +62,34 @@ Stack $v_e^\top$ to form $X$. Since $A'=\sigma$ and
 $A''(d)=\sigma(d)\sigma(-d)$,
 \begin{equation}\label{eq:rm-curvature}
  \nabla L=\frac1m X^\top(n\odot p-k),\qquad
- H=\nabla^2 L=\frac1m X^\top W X,
- \quad W_{ee}=n_e p_e(1-p_e),
+ H=\nabla^2 L=\frac1m X^\top \Omega X,
+ \quad \Omega_{ee}=n_e p_e(1-p_e),
 \end{equation}
-where $W$ is diagonal. Each residual is predicted minus observed
+where $\Omega$ is diagonal. Each residual is predicted minus observed
 left wins. The contrast determines which weights see that error.
 
 \clearpage
 \subsection*{Why the solution is unique}
 
 \begin{proposition}[Curvature of a comparison fit]\label{prop:rm-hess}
-At finite weights, dropping rows with no decisive votes, the null
-space of the Hessian is exactly $\ker X$. In this lab $L$ has the
+Keep only rows with $n_e>0$ in $X$ and assume $m>0$. At finite
+weights the Hessian has null space $\ker X$. In this lab $L$ has the
 unique finite minimizer $w_*=(\log6,\log2)^\top$.
 \end{proposition}
 \begin{proof}
-For any $z$, $m z^\top H z=\sum_e W_{ee}(v_e^\top z)^2$.
-Each $W_{ee}$ is positive, so the sum vanishes exactly when $Xz=0$.
+For any $z$, $m z^\top H z=\sum_e \Omega_{ee}(v_e^\top z)^2$.
+Each $\Omega_{ee}$ is positive, so the sum vanishes exactly when $Xz=0$.
 The comparisons against ice supply both coordinate directions.
 Thus $L$ is strictly convex. At $w_*$ the predicted fractions
 are $3/4$, $6/7$ and $2/3$ for each tag. Every residual vanishes,
 so $w_*$ is stationary and hence the unique minimizer.
 \end{proof}
 
-For unrestricted scores the design is the incidence matrix $B$.
-The Hessian is then the weighted graph Laplacian $B^\top W B/m$.
+For free scores, use a separate graph for each prompt and stack
+the incidence blocks in $E$. The weighted graph Laplacian is $E^\top \Omega E/m$.
 The proof recovers the missing directions in
 Proposition~\ref{prop:rm-graph}. For a feature matrix $F$ with one
-row per candidate, the design becomes $BF$. Restricting the score
+row per candidate, the design becomes $EF$. Restricting the score
 class removes the freedom to choose $r_D$ independently.
 The count model imposes $r_D=2r_M$ for \emph{every} $w$.
 
@@ -122,7 +122,7 @@ the two updates because $M$ and $O$ compete directly.
 Six undamped steps suffice here. We know the optimum independently,
 and the stored coordinates agree with it to $10^{-12}$. A printed
 zero in the gradient column means only that the norm rounds to zero.
-On nearly separated data, the weights in $W$ can become tiny.
+On nearly separated data, the weights in $\Omega$ can become tiny.
 For a larger fit we would use a numerical linear solver and control
 the step length. Strict convexity alone does not guarantee that an
 undamped Newton iteration decreases the loss.

@@ -70,8 +70,8 @@ $\widehat g=G^{-1}\sum_i Z_i X_i$ with $X_i=s(Y_i)/T_i$.
 All verdicts and sampled words are held fixed in differentiation.
 
 \begin{theorem}[Conditional contrast]\label{thm:rlvr-mean}
-Let $Y_i$ be iid, with binary reward $W_i$ and $v=\Pr(W_i=1)$
-strictly between zero and one. Write
+Let $(X_i,W_i)$ be iid, with integrable $X_i$, binary verdict
+$W_i$ and $0<v=\Pr(W_i=1)<1$. Write
 $\mu_j=\E[X_i\mid W_i=j]$. With population standardization,
 zero weights on ties and no stabilizer,
 \begin{equation}\label{eq:rlvr-mean}
@@ -95,8 +95,8 @@ law of $k$.
 
 If $v=0$ or $1$ we set the mean gradient to zero directly.
 For interior $v$, $\mu_1-\mu_0=\Cov(X,W)/[v(1-v)]$.
-With a common divisor $T$, the covariance is $\nabla_z v/T$
-at the sampling policy. The mean uncapped gradient is then a
+For a fixed verifier and a common divisor $T$,
+$\E X=0$ and $\E[XW]=\nabla_z v/T$ by \eqref{eq:rl-reinforce}. The mean uncapped gradient is then a
 positive rescaling of the success gradient. A variable divisor
 can rotate it.
 
@@ -146,7 +146,7 @@ leaf $j$.
 
 \input{shared/figures/ch08/signs}
 
-The length test already accepts $1-q_D=0.98269$ of the
+The length test $F$ already accepts $1-q_D=0.98269$ of the
 menu. Its rare mixed groups sharply penalize the repeat.
 They also push against the shared opening. A grader can
 suppress the defect by steering the model toward ice.

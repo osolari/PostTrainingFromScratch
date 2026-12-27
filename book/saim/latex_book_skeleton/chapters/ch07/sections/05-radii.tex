@@ -49,7 +49,7 @@ A zero relative weight leaves the second term of
 \eqref{eq:group-grpo} intact. To see it, set $b=p=u$ on the sky
 tree and deliberately give the program eight copies of $M$.
 The root derivative from that penalty is
-$\beta(q_H/u_H-1)(1-u_H)/6$.
+$\beta[q(H)/u(H)-1][1-u(H)]/6$.
 
 \transcript[firstline=15]{05_radii}
 
@@ -89,6 +89,6 @@ regime a prompt occupies.
 
 For a 200-token correct solution the same $1/\sqrt3$ would enter
 all 200 gains, each weighted by $1/(8\cdot200)$. A mean penalty
-of $1.5$ with price $0.04$ would cost $0.06$ per token in the
-same averaging convention. These illustrative numbers alone
-determine neither a gradient nor the next answer.
+of $1.5$ with price $0.04$ subtracts $0.06$ from this reply's
+token mean, hence $0.06/8=0.0075$ from the group objective.
+A gradient also requires the token probabilities and their scores.

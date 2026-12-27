@@ -3,7 +3,7 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\small,
   smallhead/.style={font=\footnotesize\bfseries,text=PrimaryDark}]
 \node[smallhead] at (34,28) {Sampled answers};
-\node[smallhead] at (84,28) {Single draw};
+\node[smallhead] at (84,28) {Estimate $\hat p$};
 \node[smallhead] at (111,28) {Any correct};
 \node[smallhead] at (135,28) {Vote};
 \foreach \y/\vals/\p/\winner/\col in {
@@ -20,7 +20,7 @@
 }
 \end{tikzpicture}
 \caption[Single-draw accuracy, coverage and voting]{\IllustrativeTag\quad
-Green marks the correct answer. The vote chooses the most frequent
+Each shaded $3$ is correct. The fraction estimates single-draw accuracy. The vote chooses the most frequent
 value, with ties broken by first occurrence. In the last row a plurality
 of three votes suffices.}
 \label{fig:votes}

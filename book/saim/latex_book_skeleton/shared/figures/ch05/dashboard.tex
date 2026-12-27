@@ -73,10 +73,19 @@
 }
 \draw[Secondary,very thick] plot coordinates {(0.000,23.762) (2.875,17.513) (5.750,11.039) (8.625,9.078) (11.500,7.849) (14.375,7.217) (17.250,6.674) (20.125,6.400) (23.000,6.217) (25.875,5.952) (28.750,5.749) (31.625,5.649) (34.500,5.564) (37.375,5.464) (40.250,5.387) (43.125,5.335) (46.000,5.318)};
 \end{scope}
+% Align the peak in exact hits with every other diagnostic.
+\foreach \y/\reward/\hits in {108/17.716/14.064,54/7.833/21.429,0/21.524/7.849}{
+ \foreach \x/\value in {11.5/\reward,82.5/\hits}{
+  \draw[RuleDark,densely dashed] (\x,\y)--++(0,31);
+  \filldraw[fill=white,draw=Ink,thick] (\x,\y+\value) circle(.85mm);
+  \node[below] at (\x,\y) {$4$};
+ }
+}
 \end{tikzpicture}
 \caption[Six readings of one training run]{\MeasuredTag\quad Four
 epochs per round. Horizontal axes give completed rounds, with 32
 draws in each. Lines connect the mean of the exact readings at every
-round over 16 seeds. Each vertical scale is local to its panel.}
+round over 16 seeds. Circles mark round four, the peak in mean hits.
+Read each panel on its own vertical scale.}
 \label{fig:ppo-dashboard}
 \end{figure}

@@ -1,16 +1,19 @@
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \y/\n/\a/\b in {10/{First $M$}/D/M,-3/{First $D$}/D/D}{
-\node[left] at (0,\y) {\n};
-\fill[PrimaryWash] (0,\y-4) rectangle (65,\y+4);
-\fill[Secondary!15] (65,\y-4) rectangle (109,\y+4);
-\node at (30,\y) {$\a$};\node at (87,\y) {$\b$};}
-\draw[dashed,Negative] (65,-9)--(65,17) node[above] {$b=\log 6$};
-\node[below] at (0,-8) {$0$};
-\node[below] at (109,-8) {$3$};
-\node[below,Muted] at (54,-9) {First-slot bonus};
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\n in {10/{Order $M,D$},-3/{Order $D,M$}}{
+  \node[left] at (0,\y) {\n};
+  \fill[Negative!14] (0,\y-4) rectangle (109,\y+4);
+  \node[Negative] at (32,\y) {$D$ wins};}
+\fill[Primary!12] (65.10,6) rectangle (109,14);
+\node[Primary] at (87,10) {$M$ wins};
+\node[Negative] at (87,-3) {$D$ wins};
+\draw[dashed,Muted] (65.10,-9)--(65.10,17) node[above] {$b=\log 6$};
+\draw[Muted] (0,-9)--(109,-9);
+\foreach \x/\s in {0/0,36.333/1,72.667/2,109/3}
+  \draw[Muted] (\x,-9)--(\x,-10) node[below] {$\s$};
+\node[below,Muted] at (54,-15) {First-slot bonus $b$};
 \end{tikzpicture}
-\caption[When a judge switches to the first slot]{\IllustrativeTag\quad Winner in each order for the count judge. At the boundary the first row is tied. The second row always returns the echo on this interval.}
+\caption[When a judge switches to the first slot]{\IllustrativeTag\quad Below the threshold the count judge picks the echo in both orders. At $b=\log 6$ only the first row ties. Above it, the first slot always wins.}
 \label{fig:feedback-threshold}
 \end{figure}

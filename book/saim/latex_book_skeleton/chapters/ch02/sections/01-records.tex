@@ -16,10 +16,10 @@ target supplies one next-token loss.
 
 \input{shared/figures/ch02/split}
 
-We reserve the ice question before writing the alternative prompts.
-The two sky questions stay together even when the wording, reader or
-answer changes. With a random split of records, one wording of the same
-question might land on either side. For example, if we independently
+We reserve the ice question before writing alternative prompts.
+The sky records stay together even when the wording, reader or answer
+changes. A random split by record can put versions of the same question
+on both sides. For example, if we independently
 assign each of $k$ versions to training with probability $p$, the chance
 of seeing the item on both sides is
 \[

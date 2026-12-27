@@ -25,11 +25,11 @@ $D$ & Air Air spreads blue light around & $2\log 6$\\
 \end{tabular*}
 \end{table}
 
-The policy on this tree sees a state $s_t=(x,y_{<t})$ and draws the next word
-$a_t=y_t$. Appending it determines $s_{t+1}$ exactly. Emit the stop at
-time $T$, pay $r_T=R(y)$ and enter a terminal state. Earlier payments
-$r_t$ are zero. We count the stop among the $T$ actions. Thus $T=7$
-on $D$ and $6$ otherwise.
+At state $s_t=(x,y_{<t})$ the policy draws action $a_t=y_t$. The reader
+tag is part of $x$. Appending the token determines $s_{t+1}$. For $L$
+visible words we count $T=L+1$ actions including the stop. Thus $T=7$
+on $D$ and $6$ otherwise. The final action pays $r_T=R(y)$ and ends the
+episode. Earlier payments are zero.
 
 \input{shared/figures/ch04/tree}
 
@@ -46,26 +46,25 @@ Return to $\pi_4$, the SFT checkpoint. The two policies trained on
 filtered examples in Chapter~\ref{ch:reward} stay on the shelf.
 Let $m(u)$ be the mass under $\pi_4$ of all menu replies beginning
 with prefix $u$. For the empty prefix $\varnothing$, write
-$c=m(\varnothing)=\pi_4(\mathcal C\mid x)$. For every live prefix,
+$c_{\mathcal C}=m(\varnothing)=\pi_4(\mathcal C\mid x)$. For $m(u)>0$ at a live prefix,
 \begin{equation}\label{eq:rl-conditional}
  m(u)=\sum_{y\in\mathcal C:\,u\preceq y}\pi_4(y\mid x),
  \qquad q(a\mid u)=\frac{m(ua)}{m(u)} .
 \end{equation}
-Multiply these ratios along any path. All intermediate masses cancel,
-leaving $q(y)=\pi_4(y\mid x)/c$. The last numerator includes the
-probability of stopping. The context $x$ stays fixed throughout.
+Multiplying along a path cancels the intermediate masses. With $x$
+fixed we get $q(y)=\pi_4(y\mid x)/c_{\mathcal C}$. The numerator
+includes the probability of stopping.
 
 \input{shared/figures/ch04/condition}
 
 \sourcepart{01_tree}{23}{34}{Normalize the complete likelihoods, then recover the two rows.}{rl-tree}
 \transcript[firstline=1,lastline=5]{01_tree}
 
-Here $H$ denotes the matched opening. Masking the root to three
-words and the fork to two gives the last line. This ignores the
-chance of \emph{finishing} an allowed reply after each word. In general, if $L(u)$ is the
-probability of a permitted finish given $u$ under $\pi_4$, the correct
-weight of $a$ is $\pi_4(a\mid u)L(ua)$. Local masking replaces each
-positive $L(ua)$ by one.
+Here $H$ denotes the matched opening. The last line masks the root
+to three words and the fork to two. Let $L(u)$ be the probability of
+finishing on the menu given $u$ under $\pi_4$. By Bayes' rule,
+$q(a\mid u)=p_4(a\mid u,x)L(ua)/L(u)$. Local masking treats all positive
+$L(ua)$ as equal, so even the opening probabilities can change.
 
 \clearpage
 \subsection*{From four leaves to five logits}

@@ -129,7 +129,8 @@ echo mass. At the tree endpoint
 \[
  \mathrm{kl}(0.024180\Vert0.136210)\simeq0.07720.
 \]
-The conditional term is negligible at the displayed precision.
+The exact minimizer has zero conditional cost. At this finite
+iterate the conditional term vanishes only to display precision.
 Likewise the loss in exact hits on moving from tree DPO to the
 count optimum is $(t^*-t)c^*_M\simeq0.09098$.
 
@@ -213,7 +214,7 @@ undesirable. Converting our votes this way would add labels.
 \clearpage
 \subsection*{What should a long reply pay for?}
 
-For the two current replies let $a_i=\log p_i/T_i$, where $T_i$
+For the two current replies let $a_i=(\log p_i)/T_i$, where $T_i$
 is the number of scored targets. In the survey these lengths are
 60 and 80. The preferred text has higher total log probability
 but lower average log probability.

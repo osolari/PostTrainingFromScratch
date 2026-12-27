@@ -3,8 +3,8 @@
 \phantomsection
 \addcontentsline{toc}{section}{Exercises}
 \markboth{Chapter 11 exercises}{}
-The root assigns probability $x_A$ to opening with \tok{Air}.
-The student has $p_M=(1-e)x_A$ and $p_D=e x_A$ with
+The root assigns probability $\omega_A$ to opening with \tok{Air}.
+The student has $p_M=(1-e)\omega_A$ and $p_D=e \omega_A$ with
 $0<e<1$ fixed. Only $M$ passes the word check $V$.
 
 \begin{exercise}[Two ways to use a checkpoint]\label{ex:pipe-arrows}
@@ -82,9 +82,9 @@ survival rate repair the problem?
 \begin{exercise}[A direction the student cannot learn]\label{ex:pipe-swap}
 Let $T'$ swap $T_M$ and $T_D$ in a positive teacher
 distribution $T$. Prove that the gradient of
-$\KL(T\|p)$ in the student's root logits is unchanged.
+$\DKL(T\|p)$ in the student's root logits is unchanged.
 For which $e$ and teacher masses is the gradient of
-$\KL(p\|T)$ also unchanged at an interior root?
+$\DKL(p\|T)$ also unchanged at an interior root?
 \hyperref[sol:pipe-swap]{Solution.}
 \end{exercise}
 

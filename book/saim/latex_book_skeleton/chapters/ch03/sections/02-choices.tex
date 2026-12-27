@@ -13,8 +13,8 @@ gives the Bradley--Terry model~\citep{bt}
        =\sigma(r_i-r_j).
 \end{equation}
 Here $\sigma(d)=1/(1+e^{-d})$. Subtracting scores gives log odds
-because we chose a model for the odds. Having a ranking alone would
-only give their signs.
+because we chose a model for the odds. A single observed ordering
+supplies no population odds.
 
 \input{shared/figures/ch03/triangle}
 
@@ -46,8 +46,8 @@ We use $\tau=1$ throughout.
 For the moment give each candidate its own free score. Draw an edge
 for each distinct pair with at least one decisive vote. Orient it
 from left to right and put $b_e=e_i-e_j$ for its signed incidence
-vector. The matrix $B$ stacks $b_e^\top$ as rows. The entire vector
-of pair logits is $Br$.
+vector. The incidence matrix $E$ stacks $b_e^\top$ as rows. The vector
+of pair logits is $Er$.
 
 \input{shared/figures/ch03/graph}
 
@@ -58,10 +58,10 @@ differ by a constant on each connected component of the undirected
 comparison graph.
 \end{proposition}
 \begin{proof}
-The sigmoid is injective. Equality requires $B(r-r')=0$, so the
+The sigmoid is injective. Equality requires $E(r-r')=0$, so the
 difference agrees at the two ends of each edge. Follow a path to
 obtain equality at any two vertices of the same component. Conversely,
-a componentwise constant vector vanishes under $B$.
+a componentwise constant vector vanishes under $E$.
 \end{proof}
 
 For $K$ vertices and $C$ components the identifiable space has
@@ -108,9 +108,19 @@ a permutation $\rho$ of $K$ distinct items,
 The final factor is one. With two clocks the first factor is
 \eqref{eq:rm-bt}. With many clocks we can still compare $T_i$ and
 $T_j$ directly. Other clocks may intervene but cannot change their
-relative order. That invariance is a restriction on how alternatives
-interact. A new answer that changes a reader's interpretation of two
-earlier ones could violate it.
+relative order. A new answer that changes a reader's interpretation of two
+earlier ones could violate this assumption.
+
+For instance, $M$ beats $O$ with probability $6/8$ when only those
+two compete. With all three on the ballot $M$ wins outright with
+probability $6/9$. To count all the ways $M$ can still beat $O$,
+include the case in which $I$ wins first,
+\[
+ \Pr(M\succ O)=\Pr(M\text{ first})+\Pr(I\text{ first},M\text{ second})
+ =\frac69+\frac19\cdot\frac68=\frac68 .
+\]
+The chance of winning the whole contest changed. The pairwise
+probability stayed fixed.
 
 \clearpage
 \subsection*{Six permutations, three correlated pairs}

@@ -34,14 +34,14 @@ on the other candidates in the list.
 
 For a fixed prompt $x$ let $Y_1,\ldots,Y_N$ be iid attempts,
 each with final success probability $m$. Denote candidate
-coverage by $C_N$, returned-answer accuracy by $S_N$ and
+coverage by $h_N$, returned-answer accuracy by $S_N$ and
 the probability of selecting a correct answer conditional
 on availability by $E_N$. For a selector restricted to the
-list, when $C_N>0$,
+list, when $h_N>0$,
 \[
- C_N=1-(1-m)^N,\qquad S_N=C_N E_N,\qquad
- 1-S_N=\underbrace{1-C_N}_{\text{no solution drawn}}
-          +\underbrace{C_N-S_N}_{\text{solution missed}} .
+ h_N=1-(1-m)^N,\qquad S_N=h_N E_N,\qquad
+ 1-S_N=\underbrace{1-h_N}_{\text{no solution drawn}}
+          +\underbrace{h_N-S_N}_{\text{solution missed}} .
 \]
 The factorization and decomposition need no independence.
 The power formula does. An editor that writes a new answer
@@ -60,10 +60,10 @@ At $N=4$ under SFT it is $0.005784$. The minimum always
 picks an $M$ if present. Both scores rank $M_4$ highest,
 so both have full-process success $1-(1-a)^N$.
 
-The strict verifier also attains $C_N$ but keeps the first
+The strict verifier also attains $h_N$ but keeps the first
 passing answer without reading its note. Its full-process
-success is $(3/4)C_N$. This gap survives even with infinitely
-many tries.
+success is $(3/4)h_N$. For $p_M>0$ the gap approaches
+$1/4$ as $N$ grows.
 
 \clearpage
 \subsection*{The law of a returned record}
@@ -86,7 +86,7 @@ selection formula of Chapter~3 with the note included.
 
 \input{shared/figures/ch09/levels}
 
-Put $h=p_M+p_D$. The last-step model and the ORM accept the
+Put $h=p_M+p_D$, the chance of opening with \tok{Air}. The last-step model and the ORM accept the
 same tied top class. Their chance of returning $M$ is
 $[1-(1-h)^N]p_M/h$ for $h>0$. Even a very large list leaves
 the conditional error $p_D/h$ when $p_D>0$.
@@ -94,7 +94,7 @@ the conditional error $p_D/h$ when $p_D>0$.
 The learned count head puts $D$ strictly above $M$. Now a
 success requires no $D$ and at least one $M$. Its probability
 is $(1-p_D)^N-(1-p_D-p_M)^N$. With positive echo mass
-this tends to zero, even as coverage tends to one.
+this tends to zero, while coverage tends to one if $p_M>0$.
 
 \clearpage
 \subsection*{Voting requires a different sample space}

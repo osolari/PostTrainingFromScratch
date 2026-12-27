@@ -1,7 +1,7 @@
 \clearpage
 \subsection*{A competing logit goes up}
 
-Take a unit step on the six-token loss. At the start, the shared logit
+Take a unit step on the six-token loss. At the start, the shared weight
 for \tok{spreads} falls by $1/64$. But the child row counts this word
 once as a target. Its expected count along the recorded prefixes is
 \[
@@ -79,7 +79,7 @@ Figure~\ref{fig:design} contains a six-column identity block, so the
 rank of the Hessian is $90$. Add the student's technical demonstration.
 Ten rows now have their own distinct previous word. The two remaining
 rows both use the start marker, but have different audience columns.
-These twelve rows are independent, giving rank $180$. Even this larger
+These twelve rows are independent, giving Hessian rank $180$. Even this larger
 batch leaves $255-180=75$ directions that can change the model somewhere
 while leaving all the observed conditionals fixed.
 

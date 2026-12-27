@@ -119,28 +119,28 @@ word policy.
 
 Suppose the evaluator draws a request and we predict which
 of the four reference strings it calls for. Write $Y^\star$
-for the reference and $q$ for our forecast. In this diagnostic
+for the reference and $\hat p$ for our forecast. In this diagnostic
 we use the model's sampling probabilities as forecasts.
 A sampling policy need not have been trained to express
 confidence.
 
 \sourcepart{01_protocol}{68}{69}{Use the sum over classes. There is no additional division by four.}{eval-brier}
 
-Let $h$ be the conditional distribution of $Y^\star$ among
+Let $p^\star$ be the conditional distribution of $Y^\star$ among
 requests with the same forecast. Expanding the square gives
 \[
- \E[\|q-\mathbf e_{Y^\star}\|^2\mid q]
- =1-\|h\|^2+\|q-h\|^2 .
+ \E[\|\hat p-\mathbf e_{Y^\star}\|^2\mid\hat p]
+ =1-\|p^\star\|^2+\|\hat p-p^\star\|^2 .
 \]
-Calibration asks for $q=h$ almost surely. Averaging the left
+Calibration asks for $\hat p=p^\star$ almost surely. Averaging the left
 side measures both the uncertainty inside the groups and
 their calibration error. Retain the groups when diagnosing a
 change in the score.
 
 \input{shared/figures/ch12/calibration}
 
-For the child the two equally likely questions give
-$h=(1/2,0,1/2,0)$ before any question cue. The minimum Brier
+Restrict this calculation to the child. The equally likely topics give
+$p^\star=(1/2,0,1/2,0)$ before any question cue. The minimum Brier
 loss in that group is $1/2$. A policy always returning $M$
 also has a one-draw hit rate of $1/2$, but its Brier loss is
 $1$. The same pass rate hides very different predictions.

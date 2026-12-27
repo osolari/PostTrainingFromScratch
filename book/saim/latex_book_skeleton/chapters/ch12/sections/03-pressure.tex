@@ -31,17 +31,18 @@ by $0.48$ percentage points. At one attempt it led by $4.76$.
 \clearpage
 \subsection*{Find the best stopping budget without running a sweep}
 
-Let $d=p_D$, $m=p_M$ and suppose $0<d<d+m<1$. Under
+Write $m=p_M$ and assume $0<p_D<p_D+m<1$. The
+unconditional echo probability is $p_D$. Under
 the count rule any echo beats every demonstration. The only
 way to win is to draw no echoes and at least one demonstration.
 \begin{equation}\label{eq:eval-pass}
- P(B_k)=(1-d)^k-(1-d-m)^k .
+ P(B_k)=(1-p_D)^k-(1-p_D-m)^k .
 \end{equation}
-For $a=\log(1-d)$ and $b=\log(1-d-m)$, extend the right
+For $a=\log(1-p_D)$ and $b=\log(1-p_D-m)$, extend the right
 side to real $k>0$. Its derivative is $a\exp(ak)-b\exp(bk)$.
 Since $b<a<0$, this changes sign from positive to negative
 exactly once, at $k_*=\log(b/a)/(a-b)$. Check the neighboring
-positive integers. If $d=0$ the optimum instead moves to the
+positive integers. If $p_D=0$ the optimum instead moves to the
 largest allowed budget.
 
 \input{shared/figures/ch12/peak}
@@ -58,21 +59,23 @@ deciding between them determines the limit.
 \clearpage
 \subsection*{Why the ranking reverses}
 
-Both trained students preserve the split $e=0.030528$ after
-\tok{Air}. If $x$ is their opening probability, then
-$m=(1-e)x$ and $d=ex$. Substituting in
+Both students preserve the conditional echo probability
+$e\simeq0.030528$. Write $h=\omega_A$ for the probability of
+opening with \tok{Air}. Then $m=(1-e)h$ and $p_D=eh$.
+Substituting in
 Equation~\eqref{eq:eval-pass} and differentiating gives
 \[
- \frac{dP(B_k)}{dx}=k\big[(1-x)^{k-1}-e(1-ex)^{k-1}\big].
+ \frac{dP(B_k)}{dh}=k\big[(1-h)^{k-1}-e(1-eh)^{k-1}\big].
 \]
 At $k=1$ the slope is $1-e$. At $k=4$ the slope switches
-sign at $x=(1-e^{1/3})/(1-e^{4/3})$, about $0.694$.
-Here $e$ means the echo probability. Both trained policies
-have moved beyond the maximum.
+sign at $h=(1-e^{1/3})/(1-e^{4/3})$, about $0.694$.
+Over sixteen seeds $h$ ranges from $0.7947$ to $0.8332$ for
+direct RL and from $0.8603$ to $0.8736$ for filtering.
+Both ranges lie entirely to the right of the peak.
 
 \input{shared/figures/ch12/hump}
 
-Every further gain in the probability of opening with
+Increasing the probability of opening with
 \tok{Air} now hurts the four-attempt service. The filter makes
 it slightly more likely that at least one proposal is correct.
 It also makes it more likely that one carries the extra word
@@ -103,7 +106,7 @@ For a fixed statistic $f$, differentiating each normalized mass
 gives $p'_t(j)=p_t(j)(r_j-\E_{p_t}r)$ and hence
 \[
  \frac{d}{dt}\E_{p_t} f=\Cov_{p_t}(f,r),\qquad
- \frac{d}{dt}\KL(p_t\Vert s)=t\Var_{p_t}(r).
+ \frac{d}{dt}\DKL(p_t\Vert s)=t\Var_{p_t}(r).
 \]
 Proxy reward rises whenever its variance is positive. But the
 derivative of the strict pass rate is
@@ -126,7 +129,7 @@ On a finite support with $p\ll s$,
 \[
  |(\E_p v-\E_s v)-(\E_p r-\E_s r)|
  \le L\,\operatorname{TV}(p,s)
- \le L\sqrt{\KL(p\Vert s)/2}.
+ \le L\sqrt{\DKL(p\Vert s)/2}.
 \]
 Subtract the minimum of $g$ before summing against $p-s$.
 The positive and negative parts each have mass

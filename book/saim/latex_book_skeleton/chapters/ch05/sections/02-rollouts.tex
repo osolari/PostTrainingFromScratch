@@ -86,8 +86,14 @@ For a complete trajectory the product telescopes to
 A fixed terminal statistic $f(Y)$ therefore satisfies
 $\E_b[W(Y)f(Y)]=\E_p f(Y)$.
 
-How noisy can this be? For a fixed $p$ we have $\E_b W=1$ and
-$\Var_b W=\sum_y p_y^2/b_y-1$. A single leaf with small $b_y$ and
-appreciable $p_y$ can dominate the second moment. PPO works with
-local ratios. To understand the price of this approximation, we
-first need to decide which advantage to assign each action.
+For $p$ fixed independently of the batch, $\E_b W=1$ and
+$\Var_b W=\sum_y p_y^2/b_y-1$. A rare leaf with small $b_y$ and
+appreciable $p_y$ can dominate this second moment.
+
+Why require a fixed target? Draw one leaf $Y$ from uniform $b$
+on our four replies. After seeing it, give that leaf probability
+$1/2$ in $p$ and each other leaf $1/6$. The observed ratio is
+always two, even though the mean ratio on fresh draws is one.
+Reusing a sample to choose $p$ and to evaluate it breaks the
+fixed-policy argument. We will quantify another source of error
+when PPO uses local ratios.

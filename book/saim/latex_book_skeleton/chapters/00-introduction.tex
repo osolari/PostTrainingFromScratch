@@ -11,15 +11,15 @@ $f(u)=u^2-4u+7$ on $\mathbb R$. The model completes the square,
 \[
                  f(u)=(u-2)^2+3,
 \]
-and returns $\boxed{2}$. The student asked for $3$. Had the question
+and returns $\boxed{2}$. That is the minimizer. The minimum is $3$. Had the question
 asked \emph{where} the minimum occurs, the same response would have
 earned full credit. The calculation already contains both answers.
 
 Suppose we train on quadratics of the form $(u-b)^2+3$ and always ask
 for the minimum value. On a test set with new values of $b$, a policy
 that always answers $3$ is observationally indistinguishable under exact
-answer scoring from a policy that solves each problem. Even an infinite
-test set drawn this way would leave the ambiguity intact.
+answer scoring from a policy that solves each problem. The two policies agree on every possible test item of this form.
+More items cannot distinguish them.
 
 We can expose the shortcut with a small factorial design. Draw $b$ uniformly
 from $\{2,4\}$ and $c$ independently from $\{3,5\}$. Present
@@ -52,11 +52,11 @@ the information available to the learning algorithm.
 \section*{A map of post-training methods}
 \phantomsection\addcontentsline{toc}{section}{A map of post-training methods}
 Let $x$ be a prompt, $y^\star$ a demonstration, and $y_w\succ y_l$
-a preference between two responses to the same prompt. Follow one
-pair down Figure~\ref{fig:intro-families}. At the first fork we can
-fit the policy directly or train a second model to score new responses.
-In reinforcement learning (RL), rewards on sampled responses guide the
-policy update.
+a preference between two replies to that prompt. Start at
+\emph{Preference records} in Figure~\ref{fig:intro-families}.
+Route 3 updates the policy from the pair. Route 2 first fits a
+scorer. Follow the scores down to see where they can guide a
+reinforcement learning (RL) update.
 
 \input{shared/figures/intro-families}
 
@@ -299,8 +299,8 @@ Thus the objective gap $J(\pi^\star)-J(\pi)$ is exactly $\beta$
 times a nonnegative divergence that vanishes only at $\pi^\star$.
 As $\beta$ decreases, the odds of any maximizer against any suboptimal response increase.
 For tied maxima the limiting distribution as $\beta\downarrow0$ is
-$q$ conditioned on the maximizing set. With a countable space we also
-need a finite partition function and suitable integrability.
+$q$ conditioned on the maximizing set. For a countable space,
+Section~\ref{sec:rl-gibbs} gives sufficient integrability conditions.
 
 \subsection*{Why a pair can dispense with the partition function}
 
@@ -346,6 +346,15 @@ by $1/(1+b)$, including the correct answer $3$. An exact optimizer
 decreases true accuracy whenever both events have positive reference
 mass and correctness requires a single unambiguous boxed answer.
 
+\begin{notebox}[Return to the quadratics]
+Suppose a checker consistently swaps the two keys, rewarding the
+minimizer when asked for the minimum and vice versa. Varying the constants
+exposes a policy that always says $3$. To expose a swapped key, we
+also need to verify which quantity the checker rewards. We will
+make the same distinction with a five-word answer in
+Chapter~\ref{ch:rlvr}.
+\end{notebox}
+
 \clearpage
 \section*{Which model supplies the next training set?}
 \phantomsection\addcontentsline{toc}{section}{Which model supplies the next training set?}
@@ -382,4 +391,5 @@ Three sentences suffice to study what happens when we add a single
 demonstration. Two describe why the sky is blue. We will hold both texts fixed, change the intended
 reader, and measure how one gradient step affects the probability of each
 sentence for each reader.
+\input{chapters/00-experiment}
 \endgroup

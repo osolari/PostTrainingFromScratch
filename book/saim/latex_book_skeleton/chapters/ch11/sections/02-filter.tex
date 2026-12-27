@@ -16,8 +16,8 @@ could have a different inventory note.
 The kept set contains $992/1024=96.875\%$ demonstrations.
 It also contains four repetitions. To explain both numbers,
 let $Y_1,\ldots,Y_k$ be independent draws from a common law
-$p$. Write $B_i=\sum_{j:u_j<u_i}p_j$. Since the scores of
-different words are distinct, the winning reply has law
+$p$. Write $B_i=\sum_{j:u_j<u_i}p_j$. Since different replies
+have distinct scores, the winning reply has law
 \begin{equation}\label{eq:pipe-max}
  W_k(p)_i=(B_i+p_i)^k-B_i^k.
 \end{equation}
@@ -33,7 +33,7 @@ lists. In the next experiment we change the generator to $s$.
 Suppose we could collect infinitely many winners from $s$ and
 fit by maximum likelihood. For a target law $w$ the only part
 of the negative log likelihood that depends on the root is
-$-\sum_g R(w)_g\log x_g$. Its minimizer is $x=R(w)$.
+$-\sum_g \mathcal R(w)_g\log \omega_g$. Its minimizer is $\omega=\mathcal R(w)$.
 Plug in $w=W_k(s)$ and evaluate the resulting student once.
 
 \input{shared/figures/ch11/ceiling}
@@ -44,7 +44,7 @@ Plug in $w=W_k(s)$ and evaluate the resulting student once.
 
 At $k=4$ the student loses 2.40 percentage points relative to
 search. Yet it has room to match the search \emph{pass rate}.
-Setting $x_A=0.963066/(1-e)$ would suffice. That would change
+Setting $\omega_A=0.963066/(1-e)$ would suffice. That would change
 the balance between the openings relative to the training set.
 
 At $k=5$ the gap becomes unavoidable even with a different loss.
@@ -149,13 +149,13 @@ the stop. Keep the current weights for the next step. Our loop
 uses neither a hint nor a restart.
 
 For a histogram $\hat w$ of winners and logits $z$,
-$\nabla_z\log x_g=\mathbf e_g-x$, where $\mathbf e_g$ is a
+$\nabla_z\log \omega_g=\mathbf e_g-\omega$, where $\mathbf e_g$ is a
 coordinate vector. The frozen split contributes zero derivative.
 One ascent step of size one therefore gives
 \[
- x^+=\operatorname{softmax}\big(\log x+R(\hat w)-x\big).
+ \omega^+=\operatorname{softmax}\big(\log \omega+\mathcal R(\hat w)-\omega\big).
 \]
-We can use $\log x$ in place of $z$ because the two differ by a
+We can use $\log \omega$ in place of $z$ because the two differ by a
 constant vector. Treat the selection as fixed during the update.
 Differentiating through the law of future winners would define
 a different objective.

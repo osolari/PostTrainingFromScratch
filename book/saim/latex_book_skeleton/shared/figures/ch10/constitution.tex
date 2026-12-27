@@ -9,16 +9,16 @@
 \node[b] (h) at (0,-43) {Human help\\comparisons};
 \node[b] (r) at (44,-34) {Preference\\model};
 \node[b,fill=PrimaryWash] (a) at (92,-34) {RL policy};
-\draw[->,Primary] (d)--(e);
-\draw[->,Primary] (e)--node[above]{SFT}(s);
-\draw[->,Primary] (s.south)--(92,-14) -| (p.north);
+\draw[->,Secondary,dashed] (d)--(e);
+\draw[->,Secondary,dashed] (e)--node[above]{SFT}(s);
+\draw[->,Secondary,dashed] (s.south)--(92,-14) -| (p.north);
 \node[above,fill=white,inner sep=1pt] at (44,-14) {New pairs};
-\draw[->,Primary] (p.east)--(r.west);
-\draw[->,Primary] (h.east)--(r.west);
-\draw[->,Primary] (r)--node[above]{Reward}(a);
-\draw[->,thick,dashed,Secondary] (s.east)--++(6,0) |- (a.east);
-\node[rotate=90,Secondary] at (117,-17) {Initialize};
+\draw[->,Secondary,dashed] (p.east)--(r.west);
+\draw[->,Secondary,dashed] (h.east)--(r.west);
+\draw[->,Secondary,dashed] (r)--node[above]{Reward}(a);
+\draw[->,thick,Primary] (s.east)--++(6,0) |- (a.east);
+\node[rotate=90,Primary] at (117,-17) {Initialize};
 \end{tikzpicture}
-\caption[The two stages of Constitutional AI]{\ExternalTag\quad Simplified from \citet[Secs.~3--4]{bai2022constitutional}. Solid arrows carry examples or scores. The dashed arrow carries weights. The supervised mixture also includes helpfulness data.}
+\caption[The two stages of Constitutional AI]{\ExternalTag\quad Simplified from \citet[Secs.~3--4]{bai2022constitutional}. Dashed arrows carry examples or scores. The solid arrow carries weights. The supervised mixture also includes helpfulness data.}
 \label{fig:feedback-constitution}
 \end{figure}

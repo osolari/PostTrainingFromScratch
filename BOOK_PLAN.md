@@ -210,6 +210,8 @@ Survey §§11–15 and Appendix H. How much of the apparent progress survives an
 
 ## How the experiments fit together
 
+The [whole-book review](reports/C015/README.md) follows all 72 section tasks. Figures I.6 and I.7 show the training branches and the change of denominator. Chapters 4 and 6 distinguish policies that fit the observations from those that a given model can represent. Chapter 12 keeps the child’s strings fixed under both audience tags and records which earlier stages used the ice sentence.
+
 | Starting point | Change | Hold fixed or account for |
 | --- | --- | --- |
 | Tiny pretrained model | One supervised demonstration | Answer strings, audience cues, scoring convention and unrelated control |
@@ -236,7 +238,7 @@ Assign split membership by underlying content before sampling variants. Join pre
 6. **Develop Chapters 9–12.** Integrate search, AI judgments, filtered trajectories and teacher records. Run the final evaluation from frozen manifests. Check every published plot against its original source, including the IMDb and TL;DR panels, AIME decoding rules and matching axes for proxy-reward plots.
 7. **Review the full edition.** Complete the 180 solutions, notation, cross-references, diagrams, source permissions and bibliography. Replay all 72 programs, compare transcripts and build the PDF and a fresh Overleaf extraction. Inspect every rendered page and publish the limits of each experiment.
 
-The working length estimate is 450–565 pages, including front matter and appendices. Let the derivations, readable listings and evidence determine the final pagination.
+The reviewed draft has 439 PDF pages including the worked solutions and references. The 450–565 page estimate includes possible supplementary appendices. Appendix A is in the reading edition. The other appendices below remain proposals. The [C015 report](reports/C015/README.md) records the editorial and reproduction checks. Source permissions and final bibliographic review remain open.
 
 ## Back matter
 

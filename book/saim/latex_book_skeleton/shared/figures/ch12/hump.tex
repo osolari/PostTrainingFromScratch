@@ -6,12 +6,19 @@
 \foreach \x in {0,.25,.5,.75,1}{\node[below] at (110*\x,0) {$\x$};}
 \draw[Secondary,dashed,thick] (0,0)--(110,42.66);
 \draw[Primary,very thick] plot[domain=0:1,samples=75] ({110*\x},{44*(pow(1-.030528*\x,4)-pow(1-\x,4))});
-\draw[Muted,dotted,thick] (76.3,0)--(76.3,40);
+\draw[Muted,dotted,thick] (76.35,0)--(76.35,40);
+\fill[Primary] (76.35,40) circle (1.05);
+\node[anchor=east,inner sep=.5pt] at (73.5,34.5) {$h=0.694$};
+\draw[Primary,thin] (73,36.5)--(75.7,39);
+\draw[Secondary,line width=1.2mm] (87.42,6)--(91.65,6);
+\draw[Primary,line width=1.2mm] (94.64,6)--(96.10,6);
+\node[anchor=east,Secondary] at (87,6) {RL};
+\node[anchor=west,Primary] at (96.4,6) {Filter};
 \node[anchor=west] at (0,51) {Pass probability};
-\node[Primary] at (70,51) {Best of four};
+\node[Primary] at (70,51) {Count winner of four};
 \node[Secondary] at (91,17) {One draw};
-\node at (55,-10) {Opening probability $x$};
+\node at (55,-10) {Opening probability $h$};
 \end{tikzpicture}
-\caption[The same opening helps and hurts]{\IllustrativeTag\quad Hold the echo split fixed. Moving right always helps a single draw. To the right of the dotted line it hurts a four-way count contest.}
+\caption[The same opening helps and hurts]{\MeasuredTag\quad The curves hold $e$ fixed. The short bars show the ranges of $h$ across the sixteen final checkpoints per method. Past the dot a higher $h$ helps one draw and hurts selection by count.}
 \label{fig:eval-hump}
 \end{figure}

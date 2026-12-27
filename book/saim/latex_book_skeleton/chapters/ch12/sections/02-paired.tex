@@ -61,8 +61,8 @@ Let $\delta_i$ be the difference in exact pass probabilities
 at training seed $i$. Write $D_{it}$ for the paired first-draw
 difference on test trial $t$ under that seed. Average $m$
 trials to obtain $\bar D_i$, then average the $n$ seed means.
-Under independent seeds and conditionally independent test
-trials the variance is
+Under iid training runs with fresh, conditionally iid test
+trials within each run, the variance is
 \[
  \Var(\hat\Delta)=
  \frac{\Var_i(\delta_i)}{n}
@@ -91,9 +91,9 @@ of interest, their exact average would have no sampling error.
 For a rough interval on the mean over independent training
 streams use $\bar d\pm 2.131s_d/\sqrt{16}$, where $s_d$ is
 the sample standard deviation of the sixteen paired differences.
-The multiplier is the two-sided 95\% Student quantile with 15
-degrees of freedom, rounded. Its exact coverage assumes normal
-differences. Bounded, sometimes discrete run differences make
+The multiplier is the rounded $0.975$ quantile of the Student
+$t$ law with 15 degrees of freedom. Exact 95\% coverage assumes
+iid normal differences. Bounded, sometimes discrete run differences make
 these descriptive intervals.
 
 \input{shared/figures/ch12/interval}

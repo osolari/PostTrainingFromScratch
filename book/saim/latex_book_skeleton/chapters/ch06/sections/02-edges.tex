@@ -20,9 +20,9 @@ We now put a trainable $p$ in place of the unknown optimum,
 
 \input{shared/figures/ch06/cancel}
 
-At initialization $p=q$. Each answer has probability $1/2$ of
-winning a decisive comparison. Yet the model
-\emph{generates} $M$ more often than $O$. The initial generation
+At initialization $p=q$. The implicit judge predicts $1/2$ for
+either side of every decisive comparison, even on a $6:1$ row.
+Yet the policy \emph{generates} $M$ more often than $O$. The initial generation
 odds are $0.534866/0.294523\simeq1.816$. To predict three wins
 for every loss at $\beta=1$, it must triple those odds.
 
@@ -117,7 +117,7 @@ edge. Fix $I$ as the origin and set $\beta=1$. Equations
 \[
  \frac{p_M}{q_M}:\frac{p_O}{q_O}:\frac{p_I}{q_I}=6:2:1 .
 \]
-There is no fourth ratio. Let $t=p_D$ and
+No observed edge fixes $p_D/q_D$. Let $t=p_D$ and
 $A=6q_M+2q_O+q_I$. All positive minimizers on one menu have the form
 \begin{equation}\label{eq:dpo-family}
  p(t)=\big((1-t)c_M,(1-t)c_O,(1-t)c_I,t\big),\quad
@@ -128,12 +128,12 @@ $A=6q_M+2q_O+q_I$. All positive minimizers on one menu have the form
 \sourcepart{02_edges}{43}{47}{Select any interior echo probability and normalize the observed component.}{dpo-family}
 \transcript[firstline=8]{02_edges}
 
-There are the two models from our opening question. Changing $t$
-from $0.02$ to $0.60$ multiplies the frequency of the doubled word
-by thirty. The exact demonstration loses over 47 percentage points.
-Every observed win probability stays fixed.
+Both policies fit every observed win rate, yet the second echoes
+thirty times as often. Could we realize both with the original
+bigram? Proposition~\ref{prop:rl-bigram} requires $t<(1-t)c_M$,
+or $t<c_M/(1+c_M)\simeq0.4482$. This excludes $0.60$.
+The free tree can realize both. The votes alone exclude neither.
 
-Open \tok{book/saim/ch06/coverage.html}. Change $t$ and then
-$\beta$. To preserve the three win odds at a different price,
-replace $6,2,1$ by $6^{1/\beta},2^{1/\beta},1$. The data still
-leave $t$ free.
+In \tok{book/saim/ch06/coverage.html}, vary $t$ and then $\beta$.
+At a new price replace $6,2,1$ by $6^{1/\beta},2^{1/\beta},1$
+to preserve the observed odds.

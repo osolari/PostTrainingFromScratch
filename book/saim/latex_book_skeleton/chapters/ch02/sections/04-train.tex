@@ -85,9 +85,10 @@ random states for exact replay.
 The program resets a separate sampling generator to seed zero for
 each reader. At each step it samples from the current categorical
 distribution, stopping on the end marker or after twelve predictions.
-The two draws share a stream of random numbers. They can start with
-the same word despite different probabilities of \tok{Air}.
-Their odd continuations also expose how little context a bigram keeps.
+Sum the opening probabilities in ID order. For both tags the interval
+for \tok{Ice} runs from $0.73452$ to $0.92712$. Swapping the sky words
+changes their order of probabilities but preserves their total mass.
+The shared seed puts the same first draw, $0.84442$, inside both intervals.
 
 For the child the probability of the exact desired six-target path
 after training is still only $\exp(-6\cdot0.60504)\simeq2.65\%$.

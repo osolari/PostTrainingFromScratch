@@ -27,17 +27,17 @@ $I$ \quad Unrelated & \texttt{Ice melts in warm water}\\
 
 These are compressed statements. A full explanation needs more than
 five words. Their equal lengths and distinct vocabularies give us
-experimental control. Both sky sentences occur once. The ice sentence
-also occurs once, but we will never use it as an instruction target.
-It will tell us whether the intervention changes the probability of
-unrelated text already seen during pretraining.
+experimental control. Each sentence occurs once. We exclude the ice
+sentence from supervised updates in Chapters 1 and 2 to test whether
+training on sky explanations changes the probability of familiar
+text on another topic.
 
 \subsection*{How much of the past does the model retain?}
 
 Let $u$ denote the last word and $v$ the word we might emit next.
 A \emph{bigram} model uses only the last word of the generated prefix.
 For example, once the last word is \tok{blue}, this model has exactly
-the same information about the preceding words whether the prefix was
+the same next-word law for a fixed reader whether the prefix was
 \tok{Air spreads blue} or \tok{Ice melts blue}. We also supply $a$ at
 every step. Define the score, or \emph{logit}, for word $v$ by
 \begin{equation}
@@ -59,9 +59,8 @@ $\theta=(W,B)$ has only $256+32=288$ scalar entries.
 \subsection*{Fitting the starting model by counting}
 
 We can fit $W$ in one pass. Let $n_{uv}$ count occurrences of $u$ followed
-by $v$, and let $n_u=\sum_v n_{uv}$. Assigning zero probability to every
-unobserved transition would make many strings impossible to score with
-finite log likelihood. Add $1/16$ of a count to each possible next token.
+by $v$, and let $n_u=\sum_v n_{uv}$. Zero probabilities for unseen transitions would give
+many strings a log likelihood of $-\infty$. Add $1/16$ of a count to each possible next token.
 This adds one count in total to each row.
 
 Initialize $B$ to zero. We want the following distribution before the

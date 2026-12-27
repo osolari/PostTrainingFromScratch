@@ -10,6 +10,8 @@ A model reads two explanations of the blue sky. One uses everyday language. The 
 
 The [technical introduction](book/saim/latex_book_skeleton/chapters/00-introduction.tex), [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex), [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex), [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex), [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex), [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex), [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex), [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex), [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex), [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex), [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex), [Chapter 11](book/saim/latex_book_skeleton/chapters/ch11/chapter.tex) and [Chapter 12](book/saim/latex_book_skeleton/chapters/ch12/chapter.tex) develop this question from the supplied survey. The edition uses SAIM Technical Book v1.2 and follows the cumulative structure of *MoE Models from Scratch*. The [method map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) connects feedback sources, data, objectives and sampling. The [twelve-chapter plan](BOOK_PLAN.md) traces each experiment to the survey.
 
+In the [reviewed edition](reports/C015/README.md), pages xiv–xv show [which checkpoint to load](book/saim/latex_book_skeleton/chapters/00-experiment.tex). The supervised model assigns the plain answer 2.65% probability across all stopped replies and 53.49% on the four-reply menu. These are two views of the same weights.
+
 ## Try the experiment
 
 Open `book/saim/ch01/sky.html` in a browser. At learning rate 1, switch from **Child** to **Both**. Look for the sign change in the student's column. Each setting starts from the same three sentences.
@@ -58,7 +60,7 @@ Run `python3 book/saim/tools/run_chapter.py 5 --check`. The trainer checks every
 
 ## Which probabilities can a comparison determine?
 
-In the [DPO lab](book/saim/ch06/coverage.html), change the probability of the repeated opening from 2% to 60%. The probability of the exact demonstration falls from 79.59% to 32.49%, yet the predicted vote fractions stay fixed. No fitted pair contains the echo.
+In the [DPO lab](book/saim/ch06/coverage.html), change the probability of the repeated opening from 2% to 60%. The probability of the exact demonstration falls from 79.59% to 32.49%, yet the predicted vote fractions stay fixed. No fitted pair contains the echo. With β = 1 the dashed line at 44.82% shows the upper limit for the original bigram on this family of policies. The five-logit tree can cross it.
 
 Run `python3 book/saim/tools/run_chapter.py 6 --check` to train from the original six rows and the same four-step supervised checkpoint. The [three fits](book/saim/reference/ch06/trace.csv) agree on the observed votes but assign very different probabilities to the missing reply. Compare the [saved tree policy](book/saim/reference/ch06/dpo.json) with the [sixteen PPO runs](book/saim/reference/ch06/step_06_pipelines.txt). Building the scorer’s word-count assumption into DPO nearly reproduces the Chapter 4 optimum without drawing a fresh reply.
 
@@ -98,7 +100,7 @@ The [restart exercise](book/saim/README_COMPANION_CODE.md#resume-the-pipeline) s
 
 In the [evidence lab](book/saim/ch12/evidence.html), let the filtered student try four times. The right answer appears in 99.94% of the lists. Chapter 3’s count reward returns it only 89.76% of the time. Increase the budget to 128. That chance falls to 3.19%. Switch to the AI selector and check which part of the system changed.
 
-Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11 students, compare [5,120 fresh lists](book/saim/reference/ch12/outcomes.csv) and return to the two audiences from Chapter 1. Two ways of applying the same learned change give the child the same 84.37% chance of receiving the simple explanation. The physics student gets the technical explanation 53.11% of the time when the change stays with the child, and 21.70% when both tags share it. The [audit](book/saim/reference/ch12/summary.csv) also tests the ice question, a new audience and the effect of explicitly telling the model which topic it faces.
+Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11 students, compare [5,120 fresh lists](book/saim/reference/ch12/outcomes.csv) and return to the two audiences from Chapter 1. Two ways of applying the same learned change give the child the same 84.37% chance of receiving the simple explanation. The physics student gets the technical explanation 53.11% of the time when the change stays with the child, and 21.70% when both tags share it. The [audit](book/saim/reference/ch12/summary.csv) also tests the ice question, a new audience and the effect of explicitly telling the model which topic it faces. Ice appeared in the original counts and 343 Chapter 10 targets. One of the four requests also fits the new topic coefficient.
 
 ## Reproduce the edition
 
@@ -125,6 +127,7 @@ With PyTorch installed, run `python3 book/saim/ch08/check_with_torch.py` to chec
 - The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
 - The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
 - The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
+- The [whole-book review](reports/C015/README.md) traces the notation, figures, derivations and training records across the twelve chapters.
 - The [Chapter 12 review](reports/C014/README.md) covers the frozen tests, paired differences, selector failures, serving costs and audience transfer.
 - The [Chapter 11 review](reports/C013/README.md) covers the AI teacher, filtered replies, distillation, checkpoint recovery and four training methods across 16 seeds.
 - The [Chapter 10 review](reports/C012/README.md) covers the recorded judgments, supervised revision, paired fits, self-reward and the independent audit.

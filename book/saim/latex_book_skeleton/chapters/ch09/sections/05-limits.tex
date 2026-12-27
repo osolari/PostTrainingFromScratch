@@ -41,8 +41,8 @@ the strict best-of-$N$ result.
 \input{shared/figures/ch09/survive}
 
 Attempt $i$ is reached with probability $(1-m)^{i-1}$ for
-$m=p_M$. Write $D_i$ for the event of an echo on attempt $i$
-and $B_i=8+\mathbf1_{D_i}$ for its cost. Success and cost
+$m=p_M$. Attempt $i$ costs
+$B_i=8+\mathbf1\{Y_i=D\}$. Success and cost
 on that attempt are dependent. But the decision to start it
 uses only earlier attempts. Consequently
 \begin{align*}

@@ -10,9 +10,9 @@ encoder?
 
 \subsection*{Counting examples at three levels}
 
-Each run begins with the same count model. The reference schedule
-presents $(c,P)$ and $(s,T)$ at every update. The sixth program changes
-one feature of this schedule at a time.
+Each run begins with the same count model. The balanced schedule
+presents $(c,P)$ and $(s,T)$ at every update. The sixth program varies
+the coverage of readers, their assigned replies or the wording.
 
 \sourcepart{06_compare}{13}{30}{Two responses at every update, with four choices of data.}{schedule}
 
@@ -115,10 +115,10 @@ runs to measure variability from sampling and optimization separately.
 \clearpage
 \subsection*{Which checkpoint should the next experiment inherit?}
 
-We designate the four-step full update on the balanced records as the
-common parent. It is the direct continuation of Chapter~\ref{ch:audience}
-and makes no choice of adapter direction. This is a design choice.
-The contrast run achieved a lower training loss.
+Our common parent $\pi_4$ starts from Chapter~\ref{ch:audience}'s counts.
+We discard both one-step experiments and take four new steps on the
+balanced pair, updating all 288 weights. This avoids choosing an
+adapter direction. The contrast run achieved a lower training loss.
 
 \input{shared/figures/ch02/parent}
 
@@ -133,7 +133,7 @@ python3 step_06_compare.py --save my-sft.json
 The file contains the effective weights and their indexing convention.
 The four updates are specified by \tok{schedule("balanced")}, the
 token reduction, the initial count model and the unit learning rate.
-Matching the saved table fixes all 512 logits. A later experiment must
+The saved table determines all 512 logits. A later experiment must
 also specify the sampling rule and the records it scores.
 
 \begin{keyidea}

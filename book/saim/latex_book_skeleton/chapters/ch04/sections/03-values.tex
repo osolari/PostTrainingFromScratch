@@ -49,17 +49,17 @@ gives the episodic policy gradient~\citep{policygradient}
  =\E\sum_{t=1}^T U_tQ(s_t,a_t)
  =\E\sum_{t=1}^T U_t A(s_t,a_t).
 \end{equation}
-Here the policy controls the action law. Transitions and payments
-have no separate dependence on $\theta$. Each sample contributes
-a sum over actions. Dividing by that reply's length would give
+Here $F=\E_{p_\theta}\sum_t r_t$ for fixed transition and reward laws.
+Earlier payments are known at the current prefix. Each sample
+contributes a sum over actions. Dividing by that reply's length would give
 different weights to $M$ and $D$.
 
 For a free logit $z_{s,a}$ used at only one prefix $s$, write
-$\rho(s)$ for its reach probability. In its row,
+$w_p(s)$ for its reach probability. In its row,
 $\sum_b p(b\mid s)(\mathbf1_{\{b=a\}}-p(a\mid s))A(s,b)
 =p(a\mid s)A(s,a)$. Therefore
 \begin{equation}\label{eq:rl-reach}
- \partial_{z_{s,a}} F=\rho(s)\,p(a\mid s)\,A(s,a).
+ \partial_{z_{s,a}} F=w_p(s)\,p(a\mid s)\,A(s,a).
 \end{equation}
 
 \sourcepart{03_values}{14}{23}{Each component multiplies a conditional advantage by a joint probability.}{rl-reach}
@@ -67,7 +67,7 @@ $\sum_b p(b\mid s)(\mathbf1_{\{b=a\}}-p(a\mid s))A(s,b)
 
 For the repeat, $0.552175\cdot0.031346\cdot1.735594\simeq0.030041$.
 Its advantage is almost three times the opening advantage, yet its
-gradient is about a twelfth as large. Ignoring $\rho(H)$ gives the
+gradient is about a twelfth as large. Ignoring $w_q(H)$ gives the
 derivative conditional on starting at $H$.
 
 \clearpage

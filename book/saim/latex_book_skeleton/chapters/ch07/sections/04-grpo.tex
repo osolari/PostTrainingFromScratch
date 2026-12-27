@@ -80,16 +80,18 @@ denominators and serve different purposes.
 
 For clipping radius $\epsilon=0.2$ write
 \[
- C(\rho,v)=\min\{\rho v,\,
-       \operatorname{clip}(\rho,1-\epsilon,1+\epsilon)v\},
- \qquad k(\ell)=e^\ell-\ell-1.
+ C(\rho,v)=C_\epsilon(\rho,v)
+    \quad\text{from \eqref{eq:ppo-clip}},\qquad
+ k_3(\ell)=e^\ell-\ell-1.
 \]
+Thus $k_3$ uses $q/p$, while the stored charge in
+\eqref{eq:ppo-charge} used $\log(b/q)$.
 Following the token calculation in DeepSeekMath
 \citep[Eqs.~3--4]{shao2024deepseekmath}, we maximize
 \begin{equation}\label{eq:group-grpo}
  L(z)=\frac1G\sum_{i=1}^G\frac1{T_i}
     \sum_{t=1}^{T_i}\left[
-      C(\rho_{it},Z_i)-\beta\,k(\ell_{it})\right].
+      C(\rho_{it},Z_i)-\beta\,k_3(\ell_{it})\right].
 \end{equation}
 Every target through the stop counts. Padding and prompt tokens
 have zero weight. When we later mix groups into minibatches the
@@ -108,15 +110,15 @@ product would couple the positions instead.
 
 Fix one prefix and temporarily sum over every allowed next action
 $j$. Use $p_j,q_j>0$ on the same support. Convexity gives
-$k(\ell)\ge0$. At this prefix,
+$k_3(\ell)\ge0$. At this prefix,
 \[
- \E_{j\sim p} k\!\left(\log\frac{q_j}{p_j}\right)
+ \E_{j\sim p} k_3\!\left(\log\frac{q_j}{p_j}\right)
  =\sum_j(q_j-p_j)+\sum_jp_j\log(p_j/q_j)
  =\DKL(p\Vert q).
 \]
-During
-optimization we hold the sampled action fixed. Its derivative is
-$(1-q_j/p_j)s_j$. Averaging \emph{that derivative} over fresh
+Hold the sampled action $j$ fixed. The derivative of the
+penalty is $(1-q_j/p_j)s_j$, where $s_j=\nabla_z\log p_j$ at
+this prefix. Averaging \emph{that derivative} over fresh
 actions gives
 \begin{equation}\label{eq:group-reverse}
  \sum_j(p_j-q_j)s_j=-\sum_j q_j s_j
@@ -125,7 +127,7 @@ actions gives
 
 \input{shared/figures/ch07/kl}
 
-The missing product-rule term is $\E_p[k s]$. Adding it back
+The missing product-rule term is $\E_p[k_3 s]$. Adding it back
 differentiates the sampling law too. Equation~\eqref{eq:group-reverse}
 describes a single fixed prefix before any length weighting.
 In the actual objective, old draws have law $b$, prefix frequencies
@@ -167,7 +169,7 @@ clipped side. Forced actions never increment it.
 Both evaluations keep the original six $M$ and two $I$ draws
 at $b=q$. First set $p=q$. The mean weight and objective vanish,
 yet the opening gradient is $6/(8\cdot6\sqrt3)>0$. Next insert
-Chapter~4's optimum as a \emph{probe}. Now $p_H/b_H\simeq1.52$
+Chapter~4's optimum as a \emph{probe}. Now $p(H)/b(H)\simeq1.52$
 and $p_I/b_I\simeq0.22$. All eight opening gains are flat.
 The penalty still moves the opening logit.
 

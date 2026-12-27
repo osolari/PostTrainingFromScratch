@@ -4,7 +4,7 @@
 \node[draw=Primary,fill=PrimaryWash] (r) at (8,0) {Start};
 \foreach \y/\a/\b in {13/A/Air,0/O/Rayleigh,-13/I/Ice}{
 \node[draw=Primary,minimum width=22mm] (\a) at (60,\y) {\tok{\b}};
-\draw[->,Primary] (r)--node[above,sloped] {$x_{\a}$} (\a);}
+\draw[->,Primary] (r)--node[above,sloped] {$\omega_{\a}$} (\a);}
 \foreach \y/\a/\b in {21/M/1-e,5/D/e}{
 \node[draw=Secondary,minimum width=24mm] (t) at (119,\y) {$\a$};
 \draw[->,Secondary,thick] (A)--node[above,sloped] {$\b$} (t);}

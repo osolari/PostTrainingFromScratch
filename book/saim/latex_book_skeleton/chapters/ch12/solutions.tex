@@ -78,10 +78,10 @@ would discard that pairing.
 \phantomsection\label{sol:eval-peak}
 \begin{solutionbox}[to Exercise \ref{ex:eval-peak}]
 A pass requires no $D$ and at least one $M$, giving
-$F(x)=(1-ex)^k-(1-x)^k$. Its derivative has the sign of
-$[(1-x)/(1-ex)]^{k-1}-e$. The ratio falls strictly from
+$F(h)=(1-eh)^k-(1-h)^k$. Its derivative has the sign of
+$[(1-h)/(1-eh)]^{k-1}-e$. The ratio falls strictly from
 one to zero. With $a=e^{1/(k-1)}$ the unique maximum
-is $x=(1-a)/(1-ea)$. At $a=1/2$ this gives $8/15$.
+is $h=(1-a)/(1-ea)$. At $a=1/2$ this gives $8/15$.
 Above this opening probability the one-draw pass rate
 still rises while selection gets worse.
 \hyperref[ex:eval-peak]{Return to the exercise.}
@@ -92,8 +92,8 @@ still rises while selection gets worse.
 Draw $j$ is reached with probability $(1-m)^{j-1}$.
 Whether we reach it depends only on earlier draws, so
 the expected cost contributed at $j$ is
-$(1-m)^{j-1}(6+d)$. Summing gives
-$(6+d)[1-(1-m)^k]/m$. Independence between reaching a
+$(1-m)^{j-1}(6+p_D)$. Summing gives
+$(6+p_D)[1-(1-m)^k]/m$. Independence between reaching a
 draw and its cost suffices. The last draw conditional
 on a successful search always costs six.
 \hyperref[ex:eval-length]{Return to the exercise.}
@@ -103,7 +103,7 @@ on a successful search always costs six.
 \begin{solutionbox}[to Exercise \ref{ex:eval-inverse}]
 Add $ce$ to the reward of $M$ and subtract $c(1-e)$
 from that of $D$, for $c\ne0$. At every root the change
-is $x[(1-e)ce-ec(1-e)]=0$. The penalty is untouched.
+is $\omega_A[(1-e)ce-ec(1-e)]=0$. The penalty is untouched.
 Even exact knowledge of the constrained optimizer cannot
 recover the reward contrast. With a free split and unit
 KL coefficient the optimal odds of $M$ against $D$

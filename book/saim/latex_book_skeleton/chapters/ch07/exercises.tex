@@ -120,7 +120,8 @@ into the same formula for a whole training run?
 
 \begin{exercise}[How many ratios do we need?]\label{ex:group-replay}
 Draw a group of size $G\ge2$ from a fixed positive $b$.
-For positive $p$, recompute $F_i=R_i-\beta\log[p(Y_i)/q(Y_i)]$.
+For a fixed positive $p$ chosen before seeing the group, use
+$s_i=\nabla\log p(Y_i)$ and recompute $F_i=R_i-\beta\log[p(Y_i)/q(Y_i)]$.
 Weight each RLOO term by its own sequence ratio $p(Y_i)/b(Y_i)$.
 Prove that the mean estimates the regularized gradient at $p$
 without bias. Find the bias if $F_i$ still uses $b$.

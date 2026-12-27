@@ -6,6 +6,12 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
+## Which probabilities should agree?
+
+Figures I.6 and I.7 on pages xiv–xv trace the checkpoints. Check the child’s plain answer, including its stop. Chapter 2 assigns it probability 0.026509. All four selected replies together have probability 0.049563. Dividing the first number by the second gives the Chapter 4 reference share of 0.534866 up to rounding. Among menu replies starting with “Air”, the plain answer has probability 0.968654. The remaining replies in that branch repeat “Air”.
+
+In Chapter 3 the letter M names the explanation matched to the reader. Chapter 12 keeps the child’s four strings fixed under both tags. M still starts with “Air” and O starts with “Rayleigh”. The correct sky answer for the physics student is now O. The ice sentence was absent from the Chapter 2 supervised updates. It was present in the original counts and in 343 Chapter 10 training targets.
+
 ## Run the twelve chapters in Python
 
 Run these commands from the folder containing `book/`, either in the repository or after extracting `Chapters-1-12-Tiny-Lab.zip`. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all twelve chapter folders and `reference/` together.
@@ -141,7 +147,7 @@ Compare both final files with [ppo.json](reference/ch05/ppo.json). The checkpoin
 
 ## Chapter 6 · Which replies did we compare?
 
-Open [coverage.html](ch06/coverage.html) locally. For the child with β = 1, increase the echo probability from 2% to 60%. Which voting probabilities change? Which generation probabilities change? Now try β = 0.5. The reference stays fixed. Each slider position constructs a policy that fits the three observed win fractions. The saved PPO run is a separate comparison at β = 1.
+Open [coverage.html](ch06/coverage.html) locally. For the child with β = 1, increase the echo probability from 2% to 60%. Which voting probabilities change? Which generation probabilities change? At β = 1 the dashed line is at about 44.82%. The original bigram can realize the chosen menu probabilities for this reader only below the line. The tree can realize both settings. Now try β = 0.5. The reference stays fixed. Each slider position constructs a policy that fits the three observed win fractions. The saved PPO run is a separate comparison at β = 1.
 
 | Step | What the program adds | Check |
 | --- | --- | --- |

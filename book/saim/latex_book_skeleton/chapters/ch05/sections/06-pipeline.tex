@@ -137,9 +137,9 @@ probability of the ice sentence drops from $0.15330$ to $0.03431$.
 This is a shift of mass on a fixed menu. It cannot tell us whether
 a model would still explain melting on a new question about ice.
 
-We can nevertheless study the cost of preserving that mass. Add
-a likelihood term for the original three sentences, each with
-weight $1/3$, to every minibatch objective,
+To price that retention, let $\mathcal L_{\rm PPO}$ denote the
+objective we maximize in \eqref{eq:ppo-full}. Add a log likelihood
+for each original sentence with weight $1/3$,
 \[
  \mathcal L_{\rm mix}
  =\mathcal L_{\rm PPO}+

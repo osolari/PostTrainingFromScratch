@@ -17,8 +17,8 @@ Low-rank adaptation (LoRA) writes~\citep[Sec.~4.1]{lora}
  A\in\mathbb R^{r\times18},\quad B\in\mathbb R^{16\times r},
  \quad\gamma=\alpha/r .
 \end{equation}
-Here $B$ is an adapter factor. The audience rows of the original
-model are already inside $M_0$.
+In this section $A,B$ are the adapter factors. The original
+audience rows are already inside $M_0$.
 
 \input{shared/figures/ch02/lora}
 
@@ -96,7 +96,7 @@ Call them \emph{contrast} and \emph{common}. Both give the same
 predictions at initialization. Let $u$ be the derivative of $S_c(P)$
 with respect to the child column of $M$ at the starting model, and
 $v$ the analogous derivative of $S_s(T)$ in the student column.
-The corresponding columns of $G_0$ are $-u/12$ and $-v/12$.
+The token mean gives columns $-u/12$ and $-v/12$ in $G_0$.
 Equation~\eqref{eq:project} now gives
 \begin{equation}\label{eq:tagfilter}
  M_1-M_0=\frac{\eta\gamma^2}{24}
@@ -138,8 +138,7 @@ no progress on either ranking. Is the printed zero just rounding?
 For the balanced batch there is an exact reason. Interchange the
 readers and exchange each word in $P$ with its counterpart in $T$.
 The loss sees the same two demonstrations in the opposite order.
-The common adapter preserves a further symmetry that the contrast
-adapter breaks.
+Only the common initialization forces identical predictions throughout training.
 
 \clearpage
 \subsection*{A symmetry that training cannot break}
@@ -206,7 +205,7 @@ same factors we must preserve their individual values.
 
 \subsection*{Counting the bytes}
 
-A rank-$r$ update to a $d\times k$ matrix trains $r(d+k)$ scalars.
+An adapter of width $r$ on a $d\times k$ matrix trains $r(d+k)$ scalars.
 Multiplying by the number of adapted projections matters. For 96
 layers of square width 12,288 at rank eight, one projection per layer
 uses $18{,}874{,}368$ entries. All four attention projections would

@@ -50,7 +50,7 @@ The corresponding one-vote loss tends to zero for every fixed
 $\beta>0$. This example concerns just the one-vote objective.
 
 \begin{keyidea}
-Connectivity and a finite estimate are distinct questions.
+Work in free leaf logits. Connectivity and a finite estimate are distinct questions.
 Even a connected two-vertex graph with a single unanimous
 edge exhibits separation. Conversely, if every observed edge
 has both outcomes, sending any edge difference to infinity makes
@@ -155,8 +155,8 @@ The architecture alone forces twice the matched increment on $D$.
 \input{shared/figures/ch06/paths}
 \transcript[firstline=8,lastline=11]{05_drift}
 
-These are the final probabilities after 256 updates, rounded
-for display. The tied fit recovers the count optimum to within
+After 256 updates all three losses round to $0.5021212$.
+The tied fit recovers the count optimum to within
 $7\times10^{-8}$ in every probability. The other two fits
 approach different members of \eqref{eq:dpo-family}. Even the
 direction of movement of $p_D$ differs between the flat and tree

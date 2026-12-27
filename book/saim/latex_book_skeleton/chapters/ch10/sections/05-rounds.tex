@@ -34,7 +34,7 @@ case, the reward for repeating \tok{Air}.
 \subsection*{A judge whose scores move with the policy}
 
 For the next four rounds, work directly with the four entries
-of a positive policy $p_t$. Define the judge's score by
+of a positive policy $p_t$. For $\rho\ge0$ define the judge's score by
 \begin{equation}\label{eq:feedback-judge}
  u_t(i)=r_i+\rho\log\frac{p_t(i)}{q_i},\qquad
  P_t(i\succ j)=\sigma(u_t(i)-u_t(j)).
@@ -205,7 +205,7 @@ in Equation~\eqref{eq:feedback-geometric} gives
 \[
  E_{t+1}(i,j)=(1-1/\lambda)E_t(i,j).
 \]
-For a constant positive scale, every error contracts in
+For a constant positive scale, each nonzero error contracts in
 magnitude precisely when $\lambda>1/2$. Then convergence of
 all ratios and normalization imply $p_t\to h$. At $\lambda=1$
 one step suffices. At $1/2$ any nonzero error alternates in

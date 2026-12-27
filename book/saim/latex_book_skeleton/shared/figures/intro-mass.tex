@@ -1,0 +1,33 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,inner sep=0pt]
+\node[anchor=west,text=PrimaryDark] at (0,54) {\textbf{All stopped replies} under $\pi_4$};
+\node[anchor=east] at (144,54) {$\pi_4(M\mid x)\simeq0.026509$};
+\fill[SAIMCoolGray] (0,39) rectangle (144,49);
+\fill[Primary] (0,39) rectangle (3.81734,49);
+\fill[Secondary] (3.81734,39) rectangle (7.13701,49);
+\draw[Primary,thin] (0,39) rectangle (7.13701,49);
+\node at (78,44) {Outside the menu\quad $95.04\%$};
+\fill[SAIMLavenderLight] (0,39)--(7.13701,39)--(144,18)--(0,18)--cycle;
+\draw[Primary,densely dashed] (0,39)--(0,18) (7.13701,39)--(144,18);
+\draw[Secondary] (3.81734,39)--(77.0207,18);
+\node[anchor=east,text=PrimaryDark] at (144,34) {Keep $\mathcal C=\{M,O,I,D\}$};
+\node[anchor=east] at (144,28) {$c_{\mathcal C}=\pi_4(\mathcal C\mid x)\simeq0.049563$};
+\foreach \a/\b/\col in {0/77.0207/Primary,77.0207/119.432/Secondary,
+119.432/141.508/Positive,141.508/144/Negative}
+    \fill[\col] (\a,7) rectangle (\b,18);
+\node[white] at (38.5,12.5) {$M$\quad $53.49\%$};
+\node[white] at (98.2,12.5) {$O$\quad $29.45\%$};
+\node[white] at (130.5,12.5) {$I$};
+\node[anchor=west] at (0,0) {$q_M=\pi_4(M\mid x)/c_{\mathcal C}\simeq0.534866$};
+\node[anchor=east] at (120,0) {$I\ \ 15.33\%$};
+\node[anchor=east] at (144,0) {$D\ \ 1.73\%$};
+\draw[Negative,thin] (142.75,7)--(142.75,3);
+\end{tikzpicture}
+\caption[The denominator changes before the model does]{\MeasuredTag\quad
+The first bar covers all replies. The second expands just the four
+selected strings. A third probability, $q_M/(q_M+q_D)\simeq0.968654$,
+asks how often the reply is $M$ given that it starts with \tok{Air}
+\emph{on the menu}. Every number uses the same weights.}
+\label{fig:intro-mass}
+\end{figure}

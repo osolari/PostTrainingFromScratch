@@ -33,14 +33,14 @@ tokens and fresh attempts are three different quantities.
 Use the same uniform variates for corresponding draws, the
 same order of leaves in the sampler and a separate stream for
 shuffles. At seed zero the first 32 replies agree exactly.
-Compare the first and third lines of data below. At the next
-collection the policies already disagree.
+The first and third data lines show each policy's new $p_M$.
+In block two, look at draws 27 and 31.
 
 \transcript[firstline=1,lastline=5]{05_protocol}
 
 \input{shared/figures/ch08/streams}
 
-For one uniform $U$ the draw is
+For $U$ uniform on $[0,1)$ the draw is
 $\min\{j:\sum_{i\le j}b_i>U\}$. Change a boundary and the
 same $U$ can produce a different reply. Each policy still
 gets its own correct sampling law. Recycling the count run's
@@ -89,7 +89,7 @@ comparing the result with a 256-step run.
 \clearpage
 \subsection*{Group size and sampling temperature}
 
-Keep the 32 draws. For $G=4,8,16$ form eight, four or two
+Keep the budget at 32 draws per block. For $G=4,8,16$ form eight, four or two
 groups in generation order, respectively. Standardize within
 each group, then shuffle. The update minibatch always has eight
 replies. Changing group size changes who sets the baseline

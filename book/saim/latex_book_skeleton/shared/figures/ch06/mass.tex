@@ -7,14 +7,20 @@
   \fill[\col] (\a,\y-4) rectangle (\b,\y+4);
  }
 }
+\foreach \a/\b in {95.507/38.983,113.038/46.138,117.6/48}{
+ \draw[RuleDark,densely dashed] (\a,18)--(\b,13);
+}
+\node[white] at (47.75,22) {$M\quad 79.59\%$};
+\node[white] at (19.49,9) {$M\quad 32.49\%$};
+\node[white] at (84,9) {$D\quad 60\%$};
 \foreach \x/\lab/\col in {15/M/Primary,44/O/Secondary,73/I/Muted,102/D/Negative}{
  \fill[\col] (\x,0) rectangle ++(4,-4);
  \node[right] at (\x+5,-2) {$\lab$};
 }
 \end{tikzpicture}
 \caption[Changing the mass of an isolated reply]{\IllustrativeTag\quad
-Each bar sums to one. The first three segments shrink by a common
-factor. Their relative widths contain all the information in the
-fitted comparisons.}
+Each bar sums to one. Follow the dashed boundaries.
+All three compared replies keep only $0.40/0.98$ of their
+former mass. Their pairwise odds stay fixed.}
 \label{fig:dpo-mass}
 \end{figure}

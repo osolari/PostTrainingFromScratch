@@ -3,9 +3,9 @@
 \label{sec:group-sequences}
 
 Fix the child tag and sky prompt $x$. Take Chapter~2's four-step
-SFT checkpoint, condition on four complete replies and call the
-result $q$. These strings carry only $0.04956256$ of the original
-probability. All our policy comparisons condition on this menu.
+SFT checkpoint $\pi_4$, condition on the four stopped replies in
+$\mathcal C$ and call the result $q$. Their original probability
+is $c_{\mathcal C}\simeq0.04956256$. All our policy comparisons condition on this menu.
 In order $M,O,I,D$ we have the demonstration, the student's sky
 answer, the ice sentence and the doubled opening.
 
@@ -36,8 +36,10 @@ and their sampling law must also be accounted for.
 \subsection*{Add scores along the path}
 
 A draw $Y_i$ includes its stop. Let $T_i$ count predictions through
-that stop. For a prefix $h_{it}=(x,Y_{i,<t})$ put
-$s_{it}=\nabla_z\log p(Y_{it}\mid h_{it})$. On our fixed support
+that stop. Write $s_i=S_z(Y_i)$ for Chapter~4's statistical score,
+and $s_{it}=\nabla_z\log p(Y_{it}\mid x,Y_{i,<t})$ for its token
+contribution. Here $s_i$ is a vector, distinct from the prefix state.
+On our fixed support
 every allowed transition has positive probability. The product
 rule for probabilities gives
 \begin{equation}\label{eq:group-score}

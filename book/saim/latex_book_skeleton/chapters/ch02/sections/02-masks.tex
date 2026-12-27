@@ -53,10 +53,10 @@ user marker as though it were an answer.
 \clearpage
 \subsection*{Reading the first six predictions}
 
-Find 20 in the input row of Figure~\ref{fig:mask}. This is the
+Find 20 in the ID row of Figure~\ref{fig:mask}. This is the
 assistant marker. It supplies the start context used to predict
 \tok{Air}. The prediction immediately \emph{before} 20 has no loss.
-This distinction is easy to miss when the two arrays have the same shape.
+The raw row has eleven IDs. The program below needs ten prediction slots.
 
 \input{shared/figures/ch02/mask}
 
@@ -109,9 +109,8 @@ with respect to $h_i$, the contribution is
  =\sum_{j\ge i:\,m_{j+1}=1} J_{ji}^{\top}
        (p_j-e_{t_{j+1}}).
 \]
-Here $j$ indexes predictions before padding, $p_j$ is the softmax
+Here $0\le j<K-1$ indexes predictions, $p_j$ is the softmax
 of $z_j$ and the loss is a sum. A loss mask selects terms. An attention
-mask selects which earlier states a prediction can use. Packing
-independent conversations into one stream requires enforcing that
-separation if the packed result is to equal separate runs. Our bigram
-resets explicitly at each reply.
+mask controls access to context. To reproduce separate runs in a packed
+stream, preserve each record's context, position encoding and target
+alignment. Our bigram resets explicitly at each reply.

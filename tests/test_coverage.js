@@ -63,6 +63,9 @@ for (const [tag,record] of Object.entries(control.tags)) {
       const t=j/100, s=lab.fit(t,beta);
       const p=[...normalize(r).map(x=>(1-t)*x),t];
       compare(s.p,p);
+      const c=normalize(r)[0];
+      close(s.limit,c/(1+c));
+      assert.equal(t<s.limit,p[3]<p[0]);
       close(s.p.reduce((a,b)=>a+b),1);
       compare(s.votes,rates);
       close(s.loss,best/n);
@@ -96,6 +99,8 @@ nodes.mid.click();
 assert.equal(nodes.mass.value,"60");
 assert.equal(nodes.hit.textContent,"32.49%");
 assert.match(nodes.finding.textContent,/below/);
+assert.match(nodes.finding.textContent,/bigram cannot/);
+assert.match(nodes.possible.textContent,/44\.82%/);
 nodes.high.click();
 assert.equal(nodes.pD.textContent,"95.00%");
 nodes.low.click();
@@ -115,6 +120,8 @@ for (const tag of ["child","student"]) {
       assert.equal(nodes.vote.textContent,"75.00%");
       assert.doesNotMatch(nodes.results.innerHTML,/NaN|Infinity|undefined/);
       const s=lab.fit(n/100,beta);
+      close(parseFloat(nodes.limit.style.left),100*s.limit);
+      assert.equal(nodes.finding.textContent.includes("bigram cannot"),s.p[3]>=s.p[0]);
       Array.from("MOID").forEach((letter,i)=>{
         close(parseFloat(nodes["bar"+letter].style.width),100*s.p[i]);
         close(parseFloat(nodes["ref"+letter].style.left),100*lab.q[i]);

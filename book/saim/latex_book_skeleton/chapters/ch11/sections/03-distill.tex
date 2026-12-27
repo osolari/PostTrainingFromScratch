@@ -9,14 +9,14 @@ expected gradient.
 
 \input{shared/figures/ch11/packet}
 
-Let $b=R(T)$, and observe $B$ independent teacher draws. Let
+Let the teacher supply opening probabilities $b=\mathcal R(T)$, and observe $B$ independent teacher draws. Let
 $\hat b$ be the fraction of their openings in each class. For
 mean negative log likelihood the hard and soft loss gradients
 with respect to $z$ are
 \[
- g_{\rm hard}=x-\hat b,\qquad g_{\rm soft}=x-b.
+ g_{\rm hard}=\omega-\hat b,\qquad g_{\rm soft}=\omega-b.
 \]
-For fixed $x$, the multinomial covariance gives
+For fixed $\omega$, the multinomial covariance gives
 \[
  \E[g_{\rm hard}]=g_{\rm soft},\qquad
  \Cov(g_{\rm hard})=\frac{\operatorname{diag}(b)-bb^\top}{B}.
@@ -49,8 +49,8 @@ Write $t=T_D/b_A$. Factor each leaf probability as the
 probability of its opening times a conditional continuation.
 Expanding the log ratio and summing within each opening gives
 \begin{equation}\label{eq:pipe-chain}
- \KL(T\Vert P_e(x))=
- \KL(b\Vert x)+b_A\,d(t\Vert e),
+ \DKL(T\Vert P_e(\omega))=
+ \DKL(b\Vert \omega)+b_A\,d(t\Vert e),
 \end{equation}
 where $d(v\Vert w)=v\log(v/w)+(1-v)\log((1-v)/(1-w))$.
 The other two continuations have identical point masses.
@@ -63,7 +63,8 @@ choice of root can remove.
 
 \transcript[firstline=14,lastline=14]{03_distill}
 
-The check uses $p=T$ and $q=s$. After an optimal fit, $x=b$,
+The listing evaluates $\DKL(T\Vert s)$ before training.
+After an optimal fit, $\omega=b$,
 the second term still costs $0.0052241$ nats per reply.
 It moves $b_A(e-t)=0.014622$ of the total probability from
 $M$ to $D$. If we unfreeze the second logit difference and
@@ -82,24 +83,24 @@ after \tok{Air}. Adding a single degree of freedom can.
 The teacher optimized a KL-regularized reward. Restrict the
 \emph{same} objective to our student. The identity on page
 \pageref{fig:pipe-tilt} turns maximization into minimization of
-$\KL(P_e(x)\Vert T)$. Reversing the chain rule gives
+$\DKL(P_e(\omega)\Vert T)$. Reversing the chain rule gives
 \[
- \KL(x\Vert b)+x_A\,d(e\Vert t).
+ \DKL(\omega\Vert b)+\omega_A\,d(e\Vert t).
 \]
 This time the student controls the multiplier of the conditional
-error. Differentiating with a multiplier for $\sum_g x_g=1$
+error. Differentiating with a multiplier for $\sum_g \omega_g=1$
 and normalizing yields
 \[
- x^{\rm rev}_g\ \propto\ b_g
+ \omega^{\rm rev}_g\ \propto\ b_g
  \exp\!\left(-\mathbf 1_{\{g=A\}}\,d(e\Vert t)\right).
 \]
 Strict convexity on the simplex gives a unique optimum.
 
 \input{shared/figures/ch11/jensen}
 
-An equivalent derivation starts from $s=P_e(R(s))$. The
+An equivalent derivation starts from $s=P_e(\mathcal R(s))$. The
 conditional KL to $s$ vanishes. Average $u$ within each branch,
-then tilt $R(s)$ by those averages.
+then tilt $\mathcal R(s)$ by those averages.
 
 \sourcepart{03_distill}{27}{35}{Solve the restricted control problem at any positive penalty using the parent split.}{pipe-reverse}
 
@@ -121,20 +122,20 @@ Expand a complete log likelihood ratio into a sum along the
 path, then exchange the two finite sums. Every term at $h$
 receives its reach probability, giving
 \[
- \KL(T\Vert p)=\sum_{h}T[h]\,\KL(T_h\Vert p_h).
+ \DKL(T\Vert p)=\sum_{h}T[h]\,\DKL(T_h\Vert p_h).
 \]
 
 \input{shared/figures/ch11/prefix}
 
-A sample of teacher prefixes with a full teacher distribution
-at each visited prefix estimates this sum. Add the losses along
+Draw complete replies from $T$ and record its next-token law
+at every visited prefix to estimate this sum. Add the losses along
 a reply, then average over replies. Dividing each path by its
 own length changes its weight. Omitting stop loses the decision
 to end an otherwise identical string.
 
 Suppose instead that the student writes the prefixes and the
 teacher grades the next word. The weight becomes $p[h]$.
-Keeping the local loss $\KL(T_h\Vert p_h)$ generally gives
+Keeping the local loss $\DKL(T_h\Vert p_h)$ generally gives
 neither sequence KL direction. Reverse sequence KL would also
 reverse the local divergences. Further, treating sampled
 prefixes as fixed omits the derivative of $p[h]$ in a
@@ -150,8 +151,8 @@ the estimate.
 On our tree the conditional cost after \tok{Air} is constant in
 $z$. A stopped gradient through the prefix probability gives
 \emph{zero} contribution from that node. Differentiating
-$x_A d(t\Vert e)$ instead gives
-$x_A(\mathbf e_A-x)d(t\Vert e)$. Logging the generator alone
+$\omega_A d(t\Vert e)$ instead gives
+$\omega_A(\mathbf e_A-\omega)d(t\Vert e)$. Logging the generator alone
 does not settle which update a trainer takes.
 
 \clearpage
@@ -189,8 +190,8 @@ Our student logits are unscaled. We have no such multiplier.
 
 Let $K$ index the largest $k$ entries of a law $v$, with total
 mass $m$. The renormalized export $v^K_i=v_i\mathbf1_{\{i\in K\}}/m$
-has $\KL(v^K\Vert v)=-\log m$ and total variation $1-m$.
-If $m<1$, then $\KL(v\Vert v^K)=\infty$. A tiny missing
+has $\DKL(v^K\Vert v)=-\log m$ and total variation $1-m$.
+If $m<1$, then $\DKL(v\Vert v^K)=\infty$. A tiny missing
 mass can matter greatly in the second direction.
 
 \transcript[firstline=5,lastline=7]{03_distill}
@@ -201,8 +202,8 @@ If storage permits, preserve $m$ and combine omitted events in
 one bucket. With $\bar v,\bar p$ the coarsened laws and $H=K^c$,
 the chain rule gives, for positive laws and nonempty $H$,
 \[
- \KL(v\Vert p)=\KL(\bar v\Vert\bar p)
- +(1-m)\KL(v(\cdot\mid H)\Vert p(\cdot\mid H)).
+ \DKL(v\Vert p)=\DKL(\bar v\Vert\bar p)
+ +(1-m)\DKL(v(\cdot\mid H)\Vert p(\cdot\mid H)).
 \]
 Bucket matching gives a lower bound and removes the pressure
 to drive all omitted events to zero. It cannot tell the student

@@ -1,16 +1,18 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \x/\lab/\a/\b in {0/{$p_D/p_M$}/0.031726/0.031489,71/{$p_M$}/0.561801/0.561614}{
-\node at (\x+26,32) {\lab};
-\draw[thick,Muted,->] (\x+1,18)--(\x+51,6);
-\fill[Secondary] (\x+1,18) circle(1.4mm);
-\fill[Primary] (\x+51,6) circle(1.4mm);
-\node[above,Secondary] at (\x+1,20) {\a};
-\node[above,Primary] at (\x+51,8) {\b};
-\node at (\x+1,-2) {Draft};
-\node at (\x+51,-2) {Revised};}
+\foreach \x/\s in {32/{Menu mass},73/{Share $p_M$},115/{Whole model}}
+  \node[Muted] at (\x,29) {\s};
+\foreach \y/\name/\a/\b/\c in {20/Draft/0.054350/0.561801/0.030534,0/Revised/0.054380/0.561614/0.030540}{
+  \node[left] at (15,\y) {\name};
+  \node[draw=Secondary,minimum height=8mm,minimum width=27mm] at (32,\y) {$\a$};
+  \node at (52,\y) {$\times$};
+  \node[draw=Primary,minimum height=8mm,minimum width=27mm] at (73,\y) {$\b$};
+  \node at (94,\y) {$=$};
+  \node[draw=Primary,fill=Primary!9,minimum height=8mm,minimum width=27mm] at (115,\y) {$\c$};}
+\foreach \x/\c/\s in {32/Secondary/{rises},73/Negative/{falls},115/Primary/{rises}}{
+  \draw[->,\c,thick] (\x,15)--(\x,5) node[midway,right] {\s};}
 \end{tikzpicture}
-\caption[The echo odds and the answer probability both fall]{\MeasuredTag\quad Read each pair of numbers separately. Arrows show direction only. Both copies start from the same saved parent.}
+\caption[The same edit moves two probabilities in opposite directions]{\MeasuredTag\quad Both copies start from the SFT parent. After one step the edited copy gives $M$ a smaller share of a larger menu. Its unrestricted probability rises slightly. Values rounded after multiplication.}
 \label{fig:feedback-odds}
 \end{figure}

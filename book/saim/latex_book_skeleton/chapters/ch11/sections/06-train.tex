@@ -3,7 +3,7 @@
 \label{sec:pipe-train}
 
 Return to the revised parent $s$. Put the same student at four
-desks. Give each the same initial logits $\log R(s)$ and the
+desks. Give each the same initial logits $\log \mathcal R(s)$ and the
 same frozen $e$. Allow four steps at rate one. The four desks
 receive different messages from Chapter~10.
 
@@ -33,9 +33,9 @@ test-sampling noise.
 \clearpage
 \subsection*{A policy gradient with no learned critic}
 
-Write $p=P_e(x)$ and $r_i=u_i-\log(p_i/s_i)$.
+Write $p=P_e(\omega)$ and $r_i=u_i-\log(p_i/s_i)$.
 For an opening $g(i)$, the score function is
-$f_i=\nabla_z\log p_i=\mathbf e_{g(i)}-x$. Differentiating the
+$f_i=\nabla_z\log p_i=\mathbf e_{g(i)}-\omega$. Differentiating the
 regularized objective gives
 \[
  \nabla_z\sum_i p_i r_i
@@ -54,7 +54,7 @@ contribution. Writing $\bar r$ for the ordinary average,
  =\frac{1}{B-1}\sum_j(r_{Y_j}-\bar r)\,\mathbf e_{g(Y_j)} .
 \]
 The centered weights sum to zero. This cancels the common
-$-x$ vector exactly. Using $B$ in the last denominator would
+$-\omega$ vector exactly. Using $B$ in the last denominator would
 shrink the gradient in expectation.
 
 \sourcepart{06_train}{19}{29}{Chapter~7's leave-one-out estimator with a fixed reference, no clipping and no standardization.}{pipe-loo}
@@ -109,10 +109,10 @@ updates from the recorded inputs and compare the entire history.
 
 These are means over 16 seeds. The first three numeric columns
 use the final policies. The remaining columns accumulate work
-over the four rounds. Divergence is $\KL(T\Vert p)$ in nats.
+over the four rounds. Divergence is $\DKL(T\Vert p)$ in nats.
 We average \emph{after} evaluating each student. Convexity in
 the second argument implies
-$\KL(T\Vert\bar p)\leq\overline{\KL(T\Vert p)}$.
+$\DKL(T\Vert\bar p)\leq\overline{\DKL(T\Vert p)}$.
 Averaging the policies first would evaluate a mixture.
 
 \input{shared/figures/ch11/race}
@@ -180,8 +180,8 @@ requirements on the same axis.
 
 \input{shared/figures/ch11/gate}
 
-The pass requirement asks for $x_A\geq0.80/(1-e)=0.8252$.
-The echo requirement asks for $x_A\leq0.02/e=0.6551$.
+The pass requirement asks for $\omega_A\geq0.80/(1-e)=0.8252$.
+The echo requirement asks for $\omega_A\leq0.02/e=0.6551$.
 The intervals are disjoint. Equivalently, a feasible split
 needs $e\leq0.02/(0.80+0.02)$ together with enough attainable
 opening mass. Our starting split fails this test. Chapter~10's

@@ -1,27 +1,47 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \y/\num in {0/0,15/.05,30/.10}{
+\foreach \y/\num in {0/0,15/0.05,30/0.10}{
  \draw[Rule] (0,\y)--(95,\y);
  \node[anchor=east] at (-1,\y) {$\num$};
 }
-\foreach \x/\n/\hit/\est in {0/1/.026509/7,36.764/5/.079588/27,52.597/10/.091273/30,63.333/16/.082918/26,95/64/.019257/9}{
- \draw[Rule] (\x,0)--(\x,37);
+\foreach \x/\n/\hits in {0/1/7,36.764/5/27,52.597/10/30,63.333/16/26,95/64/9}{
+ \draw[Rule] (\x,0)--(\x,38);
  \node[anchor=north] at (\x,-1) {$\n$};
- \fill[Primary] (\x,300*\hit) circle (2.3pt);
- \draw[Secondary,very thick,fill=white] (\x-1,300*\est/256-1) rectangle ++(2,2);
+ \draw[Secondary,very thick] (\x-1.12,300*\hits/256-1.12) rectangle ++(2.24,2.24);
 }
-\draw[Primary,thick] (0,7.953)--(36.764,23.876)--(52.597,27.382)--(63.333,24.875)--(95,5.777);
-\node[anchor=west,font=\small\bfseries] at (-2,43) {Chance of returning the matched answer};
-\fill[Primary] (101,26) circle (2.3pt);
-\node[anchor=west] at (104,26) {Exact};
-\draw[Secondary,very thick] (100,15) rectangle ++(2,2);
-\node[anchor=west] at (104,16) {Sample};
+% x = 95 log_64 N, y = 300 raw_hit(parent(), 'child', N).
+\draw[Primary,thick] plot coordinates {
+(0.000,7.953) (15.833,13.921) (25.095,18.348) (31.667,21.576)
+(36.764,23.876) (40.929,25.458) (44.450,26.485) (47.500,27.085)
+(50.190,27.358) (52.597,27.382) (54.774,27.216) (56.762,26.909)
+(58.590,26.495) (60.283,26.005) (61.859,25.459) (63.333,24.875)
+(64.718,24.267) (66.024,23.643) (67.259,23.013) (68.431,22.381)
+(69.545,21.753) (70.608,21.132) (71.623,20.520) (72.595,19.919)
+(73.528,19.330) (74.424,18.755) (75.286,18.194) (76.116,17.647)
+(76.918,17.115) (77.692,16.597) (78.441,16.094) (79.167,15.605)
+(79.870,15.131) (80.551,14.670) (81.214,14.223) (81.857,13.789)
+(82.483,13.368) (83.092,12.960) (83.686,12.564) (84.264,12.180)
+(84.828,11.807) (85.378,11.446) (85.916,11.096) (86.441,10.757)
+(86.954,10.428) (87.456,10.109) (87.948,9.799) (88.429,9.499)
+(88.900,9.209) (89.361,8.927) (89.813,8.654) (90.257,8.389)
+(90.692,8.132) (91.119,7.883) (91.538,7.642) (91.950,7.408)
+(92.354,7.181) (92.751,6.962) (93.142,6.749) (93.526,6.542)
+(93.903,6.342) (94.275,6.148) (94.640,5.960) (95.000,5.777)
+};
+\fill[Primary] (52.597,27.382) circle (2.3pt);
+\draw[arrPrimary] (44,8)--(51.6,25.8);
+\node[anchor=east,text=Primary,fill=white] at (44,8) {Peak $9.13\%$};
+\node[anchor=west,font=\small\bfseries] at (-2,44) {Chance of returning the matched answer};
+\draw[Primary,thick] (100,26)--(106,26);
+\node[anchor=west] at (108,26) {Exact};
+\draw[Secondary,very thick] (101.88,14.88) rectangle ++(2.24,2.24);
+\node[anchor=west] at (108,16) {Sample};
 \node at (47,-11) {Draws $N$ (log scale)};
 \end{tikzpicture}
 \caption[Selection with the full vocabulary]{\MeasuredTag\quad
-Circles give the calculation at five budgets. Squares give the
-fraction of successful pools. In both cases the seven-prediction
-limit applies to each draw.}
+The curve joins exact calculations at all integer budgets from 1 to
+64. Squares show the hit fraction over 256 pools per test budget.
+The seven-prediction limit includes the stop.}
 \label{fig:rm-raw}
 \end{figure}

@@ -1,9 +1,9 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \y/\a/\b/\c in {11/Sky/0/{Keep $q$},-7/Ice/1/{Raise $I$}}{
+\foreach \y/\a/\b/\c in {11/Sky/0/{Keep $p$},-7/Ice/1/{Raise $I$}}{
 \node[anchor=east] at (11,\y) {\a};
-\node[draw=Primary,minimum width=25mm] (x) at (38,\y) {$b=\b$};
+\node[draw=Primary,minimum width=25mm] (x) at (38,\y) {$f=\b$};
 \node[draw=Secondary,minimum width=29mm] (v) at (110,\y) {\c};
 \draw[->] (x)--node[above] {add $\b\cdot z$} (v);}
 \node[Muted] at (71,22) {Initial logit of \tok{Ice}};

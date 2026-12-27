@@ -104,8 +104,8 @@ hits? Give a probability transfer that settles the question.
 \begin{exercise}[A floor on the ice reply]\label{ex:ppo-floor}
 Require $p_I\ge q_I$ on this menu. Use the saved Gibbs optimum
 $u=p_{\beta=1}$ and Chapter 4's objective gap to compute the
-best feasible $p_M$ and the cost of the constraint in reward units.
-Minimize over all distributions on the four replies.
+distribution minimizing $\DKL(p\Vert u)$ subject to the floor.
+Report its $p_M$ and the cost of the constraint in reward units.
 \hyperref[sol:ppo-floor]{Solution.}
 \end{exercise}
 

@@ -7,12 +7,12 @@ eight reference scores, four texts for each tag. Only three
 texts per reader occur in the pairs. We need the fourth to
 normalize our four-reply reference and initialize the tree.
 
-For a single reply write $a_s$ for its next-token label at slot
-$s$ and $b_s$ for its target mask. At a live slot use the original
-model's log probability. The complete score in nats is
+Use the shifted labels of \eqref{eq:mask}. A slot $s$ contributes
+when $m_{s+1}=1$. Write $y_{it}$ for the $t$th live label in reply
+$i$ after gathering those slots. Its complete score in nats is
 \[
- L_i=\sum_{s:\,b_s=1}\log\pi_4(a_s\mid x,a_{<s}),\qquad
- \log q_i=L_i-\log\sum_{j\in\{M,O,I,D\}}e^{L_j}.
+ L_i=\sum_{t=1}^{T_i}\log\pi_4(y_{it}\mid x,y_{i,<t}),\qquad
+ \log q_i=L_i-\log\sum_{j\in\mathcal C}e^{L_j}.
 \]
 Here $\pi_4$ still uses only the previous word and the tag.
 The masked sum includes the stop. The prompt and padding supply
@@ -83,7 +83,8 @@ to roles.
 \sourcepart{04_cache}{46}{49}{Reuse the Chapter 4 leaf probabilities and the four rows of the log probability Jacobian.}{dpo-tree}
 
 With $h=p(H)$ and $d=p(D\mid H)$ the four leaf probabilities
-are $(h(1-d),p_O,p_I,hd)$. The score matrix has shape $4\times5$.
+are $(h(1-d),p_O,p_I,hd)$. The matrix of score rows $S_i^\top$ has shape $4\times5$.
+Here $z$ denotes the tree logits, and $\partial z/\partial\delta=I_5$.
 Every visited softmax contributes a one-hot vector minus its row
 probabilities. A skipped fork contributes two zeros.
 

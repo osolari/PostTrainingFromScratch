@@ -8,7 +8,15 @@ predict the rest. This second operation is called \emph{bootstrapping}.
 With a discount $\gamma\in[0,1]$, define
 $G_t^\gamma=\sum_{j=t}^T\gamma^{j-t}r_j$. Let $V^\gamma,Q^\gamma$
 refer to this return. Our calculations keep $\gamma=1$ so that
-a longer answer incurs no extra discount.
+a longer answer incurs no extra discount. If $\gamma<1$, the
+discounted objective has gradient
+\[
+ \nabla_\theta\E G_1^\gamma
+  =\E\sum_{t=1}^T U_t\sum_{j=t}^T \gamma^{j-1}r_j
+  =\E\sum_{t=1}^T\gamma^{t-1}U_t G_t^\gamma .
+\]
+Past payments vanish by the same argument as in \eqref{eq:rl-pg}.
+Discounting only the tail would miss the factor $\gamma^{t-1}$.
 
 The one-step target is $r_t+\gamma\widehat V(s_{t+1})$. Subtract
 the prediction we made before acting to form the temporal-difference

@@ -1,0 +1,66 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\small,outer sep=0pt,
+  stage/.style={draw=Primary!65,fill=SAIMLavenderLight,
+     rounded corners=1.8pt,minimum height=15mm,align=center,
+     inner sep=1.5mm,text=PrimaryDark},
+  record/.style={stage,draw=Secondary,fill=SecondaryPale},
+  start/.style={arrPrimary,rounded corners=1.5pt},
+  use/.style={arrSecondary,densely dashed,rounded corners=1.5pt},
+  key/.style={anchor=west,font=\footnotesize,inner sep=0pt}]
+\draw[start] (1,0)--(12,0);
+\node[key] at (14,0) {Starting policy};
+\draw[use] (65,0)--(76,0);
+\node[key] at (78,0) {Data or scores};
+
+\node[stage,minimum width=39mm] (raw) at (20,17)
+  {\textbf{1\quad Counts}\\Three sentences};
+\node[stage,fill=Primary,text=white,minimum width=49mm] (sft) at (72,17)
+  {\textbf{2\quad SFT}\\Both readers, four steps};
+\node[record,minimum width=39mm] (votes) at (125,17)
+  {\textbf{3\quad Votes}\\28 decisive, 2 ties};
+\draw[start] (raw)--(sft);
+\draw[start] (sft.south)--(72,33);
+\draw[Primary,line width=.85pt] (24,33)--(120,33);
+\foreach \x/\name/\head/\line in {
+  24/ppo/{4, 5\quad Values, PPO}/{Count reward},
+  72/dpo/{6\quad DPO}/{Votes directly},
+  120/grpo/{7, 8\quad RLOO, GRPO}/{Count or rule}}{
+  \node[stage,minimum width=42mm] (\name) at (\x,47)
+      {\textbf{\head}\\\line};
+  \draw[start] (\x,33)--(\name.north);
+}
+% All three comparisons share q. Keep the evidence labels on the nodes.
+\node[font=\footnotesize,text=Primary,anchor=west,inner sep=0pt]
+   at (75,29) {Condition on four replies};
+\draw[use] (votes.east)--(147,17)--(147,61)--(24,61)--(ppo.south);
+\foreach \x/\nodeid in {72/dpo,120/grpo}
+  \draw[use] (\x,61)--(\nodeid.south);
+\node[record,minimum width=47mm] (lists) at (120,82)
+  {\textbf{9\quad Candidate lists}\\SFT and two GRPO fits};
+\node[record,minimum width=50mm] (edits) at (62,82)
+  {\textbf{10\quad AI feedback}\\Revisions and judgments};
+\draw[use] (lists)--(edits);
+\draw[use,preaction={draw=white,line width=3pt,solid,-}] ([xshift=13mm]grpo.south)--(133,74.5);
+\node[key,anchor=east,text=Secondary] at (131,68) {Fixed generators};
+\node[stage,minimum width=50mm] (revised) at (62,109)
+  {\textbf{10\quad Revised SFT}\\One step on edited drafts};
+\draw[start] (sft.south west) -- (42,28) -- (0,28) -- (0,109) -- (revised.west);
+\node[anchor=west,text=Primary,font=\footnotesize,align=left] at (1,82)
+  {Reload all\\288 entries\\from Ch.~2};
+\draw[use] (edits)--(revised);
+\node[stage,minimum width=47mm] (learn) at (120,109)
+  {\textbf{11\quad Four students}\\Train the first word};
+\draw[start] (revised)--(learn);
+\draw[use] (edits.south east)--(105,101.5);
+\node[stage,minimum width=105mm,fill=white] (compare) at (91,135)
+  {\textbf{12\quad Evaluate the four students}\\Change the selector, the audience or the question};
+\draw[start] (learn.south)--(120,127.5);
+\end{tikzpicture}
+\caption[Which experiments start from the same checkpoint?]{The
+main comparisons in the tiny lab. Read the three middle branches
+in parallel. The count reward comes from the votes. Chapter~8 also
+runs with a rule. Chapter~9 samples each of its three policies
+separately. Only the original SFT lists supply the drafts for revision.}
+\label{fig:intro-branches}
+\end{figure}

@@ -139,7 +139,8 @@ $\E_b[w(F-B)s]=\E_p[Fs]$ since $\E_p s=0$.
 This is the desired gradient, as differentiating $F$ adds
 $-\beta\E_p s=0$. Using $b$ inside $F$ adds
 $\beta\E_p[\log(p/b)s]=\beta\nabla\DKL(p\Vert b)$.
-The argument requires independent draws and unclipped weights.
+This proof uses independent draws, unclipped weights and a fixed
+$p$. A $p$ fitted to this same group can depend on the focal draw.
 \hyperref[ex:group-replay]{Return to the exercise.}
 \end{solutionbox}
 

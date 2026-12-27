@@ -56,9 +56,9 @@ $6/8$ for first place and precludes a second copy.
 \begin{solutionbox}[to Exercise \ref{ex:rm-influence}]
 At $w=(\log6,\log2)$ the original Hessian is
 $H=\operatorname{diag}(6/7,2/3)$, using $np(1-p)$ on each edge.
-Write $x=(1,-1)^\top$. The new vote has gradient $-x/4$.
-Differentiating stationarity gives $Hw'(0)=x/4$, so the gap
-derivative is $x^\top H^{-1}x/4=(7/6+3/2)/4=2/3$.
+Write $v=(1,-1)^\top$. The new vote has gradient $-v/4$.
+Differentiating stationarity gives $Hw'(0)=v/4$, so the gap
+derivative is $v^\top H^{-1}v/4=(7/6+3/2)/4=2/3$.
 \hyperref[ex:rm-influence]{Return to the exercise.}
 \end{solutionbox}
 
@@ -73,9 +73,9 @@ leaves $D$ ahead without any vote about the extra word.
 
 \phantomsection\label{sol:rm-reverse}
 \begin{solutionbox}[to Exercise \ref{ex:rm-reverse}]
-Put $x=(1,-1)^\top$. The faulty numerator is
-$[4(1-p)-3](-x)$ in place of $(4p-3)x$. Subtracting and dividing
-by 28 gives $x/14$ at every $w$. Both $p(1-p)$ and $xx^\top$
+Put $v=(1,-1)^\top$. The faulty numerator is
+$[4(1-p)-3](-v)$ in place of $(4p-3)v$. Subtracting and dividing
+by 28 gives $v/14$ at every $w$. Both $p(1-p)$ and $vv^\top$
 survive reversal. The Hessians coincide. Test the gradient at zero.
 \hyperref[ex:rm-reverse]{Return to the exercise.}
 \end{solutionbox}
@@ -123,8 +123,8 @@ $1-a^{N_*}+b^{N_*}\sim\epsilon N_*$.
 
 \phantomsection\label{sol:rm-menu-kl}
 \begin{solutionbox}[to Exercise \ref{ex:rm-menu-kl}]
-On the menu $\pi(y)=Zq(y)$, hence averaging the log ratio under
-$s$ gives $D_{\rm KL}(s\Vert q)-\log Z$. Here $Z\simeq0.04956256$,
+On the menu $\pi(y)=c_{\mathcal C} q(y)$, hence averaging the log ratio under
+$s$ gives $D_{\rm KL}(s\Vert q)-\log c_{\mathcal C}$. Here $c_{\mathcal C}\simeq0.04956256$,
 so the total is about $0.54673+3.00452=3.55125$ nats. Even one draw
 from the menu incurs the conditioning cost.
 \hyperref[ex:rm-menu-kl]{Return to the exercise.}

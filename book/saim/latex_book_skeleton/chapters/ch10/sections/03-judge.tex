@@ -81,7 +81,8 @@ fitted position bonus removed? Respectively these are
 \]
 For the coworker example they are $0.6836$ and $0.6900$.
 The first marginalizes a random intervention. The second
-sets one fitted coefficient to zero.
+sets one fitted coefficient to zero. In the transcript
+\tok{pooled} averages aligned log odds before applying $\sigma$.
 
 \input{shared/figures/ch10/shrink}
 
@@ -91,7 +92,7 @@ a common denominator gives
  m-a=\frac{z(1-z)(k-1)^2}{2(1+z)(z+k)(1+zk)}.
 \]
 For $\delta>0$ the difference is negative whenever $b\ne0$.
-For $\delta<0$ it is positive. Both rules put $u$ above
+For $\delta<0$ and $b\ne0$ it is positive. Both rules put $u$ above
 one half exactly when $\delta>0$, since
 $\sigma(\delta+b)>\sigma(-\delta+b)$ then. Thus they agree
 on the hard decision while producing different gradients for

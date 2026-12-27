@@ -40,21 +40,21 @@ one bit.
 \clearpage
 \subsection*{Teach one number from one example}
 
-Supply $b=1$ for the ice question and $b=0$ for the sky
+Supply $f=1$ for the ice question and $f=0$ for the sky
 question. The task designer knows this flag. No text classifier
 has been trained. For a leading question that mentions ice
 while asking about the sky the flag stays zero.
 
-Add $bz$ to the initial logit of \tok{Ice}, with $z=0$ at
+Add $fz$ to the initial logit of \tok{Ice}, with $z=0$ at
 the start. The same coefficient applies to every audience.
-For a pre-intervention menu law $q$, the new ice probability
+For a pre-intervention menu law $p$, the new ice probability
 is
 \[
- q'_I=\frac{q_I\exp(bz)}{1-q_I+q_I\exp(bz)}.
+ p'_I=\frac{p_I\exp(fz)}{1-p_I+p_I\exp(fz)}.
 \]
 Train on just the child ice case. The derivative of
-$\log q'_I$ with respect to $z$ is $b(1-q'_I)$. One step of
-size four gives $z=4(1-q_I)$. We choose that rate for a
+$\log p'_I$ with respect to $z$ is $f(1-p'_I)$. One step of
+size four gives $z=4(1-p_I)$. We choose that rate for a
 visible finite change. No search over the other reader's
 answers is needed.
 
@@ -62,12 +62,13 @@ answers is needed.
 
 \sourcepart{06_decide}{14}{21}{Compute the coefficient once from the child law. Reuse it for the other reader and both visitor probes.}{eval-bit}
 
-For seed zero of the parent, $q_I=0.139233$ gives
-$z=3.443066$. Substitute to obtain $0.834987$ for the child.
-For the student start from $0.149022$ and use the same $z$.
-The result is $0.845635$. The ice sentence was in the
-pretraining corpus. Transfer here means using a fitted
-coefficient with a different audience tag on the same topic.
+For the revised parent, $p_I\simeq0.139233$ gives
+$z\simeq3.443066$ and a new child probability of $0.834987$.
+The physics student's probability rises from $0.149022$ to
+$0.845635$ with the same $z$. The ice sentence appeared in
+pretraining and survived unedited in 343 child-tagged targets
+in Chapter~10. What transfers here is the fitted coefficient
+across audience tags. The sentence was already familiar.
 
 \clearpage
 \subsection*{Read the crossed experiment one comparison at a time}
@@ -189,7 +190,7 @@ same forecasts. Lower Brier loss is better.}
 \label{tab:eval-choice}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Starting policy & Student ice & Mean hit & Brier loss\\\midrule
+Starting policy & Ice (physics) & Mean hit & Brier loss\\\midrule
 Revised parent & 0.84564 & 0.69334 & 0.17716\\
 Direct RL & 0.88518 & 0.73137 & 0.14078\\
 Filtered & 0.88629 & 0.74165 & 0.13730\\
@@ -249,5 +250,6 @@ the decision rule the reader will actually experience.
 For a harder problem, find the analogue of the second reader.
 Choose a case on which two explanations of the improvement
 make different predictions. Keep that case out of the next
-training decision. When the answers come back, you will
-know which explanation survived.
+training decision. Measure the difference on fresh cases. If
+the uncertainty still covers both predictions, the experiment
+has yet to distinguish them.

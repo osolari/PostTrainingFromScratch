@@ -10,8 +10,8 @@ probability of passing it.
 Fix $x$ and let $p_\theta$ have positive differentiable probabilities
 on a fixed finite set. Hold the function $R$ fixed. The
 \emph{score} in statistics is $S_\theta(y)=\nabla_\theta\log p_\theta(y)$,
-a vector. The reward model's score $R(y)$ is a scalar. Taking
-the gradient of the expected payment $F(\theta)$ gives
+a vector. Chapter~\ref{ch:audience}'s $S_a(y)$ was the scalar log probability.
+The reward $R(y)$ is another scalar. Differentiating its mean gives
 \begin{align}
  F(\theta)&=\sum_y p_\theta(y)R(y),\nonumber\\
  \nabla_\theta F
@@ -78,31 +78,48 @@ starting policy.
 \clearpage
 \subsection*{Back to the 288 original entries}
 
-What if we changed the SFT weights themselves? Denote the full table
-by $W$ and let $\ell_W(y)=\log\pi_W(y\mid x)$. On the fixed menu
-$q_W(y)=e^{\ell_W(y)}/c_W$, where $c_W=\sum_{u\in\mathcal C}e^{\ell_W(u)}$.
-Thus
+What if we changed the SFT weights $\theta=(W,B)$ themselves?
+Write $\ell_\theta(y)=\log\pi_\theta(y\mid x)$ and
+$c_{\mathcal C}(\theta)=\sum_{u\in\mathcal C}e^{\ell_\theta(u)}$.
+The menu law $q_\theta(y)=e^{\ell_\theta(y)}/c_{\mathcal C}(\theta)$ now varies. Thus
 \begin{align*}
- \nabla_W\log q_W(y)
- &=\nabla_W\ell_W(y)-\sum_{u\in\mathcal C}q_W(u)\nabla_W\ell_W(u),\\
- \nabla_W\E_{q_W}R
- &=\sum_y q_W(y)\big(R(y)-\E_{q_W}R\big)\nabla_W\ell_W(y).
+ \nabla_\theta\log q_\theta(y)
+ &=\nabla_\theta\ell_\theta(y)-\sum_{u\in\mathcal C}q_\theta(u)\nabla_\theta\ell_\theta(u),\\
+ \nabla_\theta\E_{q_\theta}R
+ &=\sum_y q_\theta(y)\big(R(y)-\E_{q_\theta}R\big)\nabla_\theta\ell_\theta(y).
 \end{align*}
 The centering here differentiates the normalizer. Dropping it would
 give a nonzero derivative even for $R\equiv 1$ whenever
-$\nabla_W c_W\ne0$. Chapter~1's function \tok{gradient} computes
-$-\nabla_W\ell_W$, which reverses the sign of the multiplier below.
+$\nabla_\theta c_{\mathcal C}(\theta)\ne0$. Chapter~1's function \tok{gradient} computes
+$-\nabla_\theta\ell_\theta$, which reverses the sign of the multiplier below.
 
 \sourcepart{02_scores}{33}{38}{Reuse the complete negative log likelihood gradient, including the stop.}{rl-table}
 \transcript[firstline=1,lastline=3]{02_scores}
 
 The first number on the gradient line agrees with the start row.
-In fact $\partial_{W_{\rm start,Air}}\ell_W=\mathbf1_H-
-\pi_W(\text{Air}\mid x,\text{start})$. The second term cancels
+In fact $\partial_{W_{\rm start,Air}}\ell_\theta=\mathbf1_H-
+p_\theta(\text{Air}\mid\text{start},c)$. The second term cancels
 after centering. The child row acts again at every subsequent
 prediction, including the one after a repeated word. Its derivative
 is larger. No information about these shared effects is present in
 the five free logits.
+
+\begin{proposition}[Menu distributions attainable by a bigram]\label{prop:rl-bigram}
+Fix one reader. Conditioning the bigram with arbitrary finite weights
+on $\mathcal C$ gives exactly the positive laws $p$ with $p_D<p_M$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:rm-echo}, $p_D/p_M$ is the raw probability of repeating
+the opening word. It lies strictly between zero and one.
+Conversely, set that probability to $p_D/p_M$ by adjusting the
+self-transition in $W$ while fixing $B$.
+For $j=M,O,I$ let $t_j>0$ be the probability of completing $j$,
+including the stop, given its first word. Set the three distinct
+opening logits to $\log(p_j/t_j)$, leaving other opening logits finite.
+The start row never recurs, so these changes preserve the $t_j$.
+The four raw probabilities now equal the desired masses divided by
+one common normalizer. Conditioning cancels it.
+\end{proof}
 
 \begin{notebox}[Two ways to catch a sign error]
 Step 2 perturbs each free logit by $\pm10^{-5}$ and compares central

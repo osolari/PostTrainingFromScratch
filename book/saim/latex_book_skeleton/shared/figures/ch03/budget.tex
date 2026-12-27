@@ -1,21 +1,22 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \y/\n in {35/1,23/5,11/16,-1/64}{
+\foreach \y/\n/\pct in {35/1/53.49,23/5/89.84,11/16/75.63,-1/64/32.71}{
  \node[anchor=east] at (17,\y) {$N=\n$};
  \pgfmathsetmacro{\leftend}{20+108*(0.447825)^(\n)}
  \pgfmathsetmacro{\rightend}{20+108*(0.9826913)^(\n)}
  \fill[Secondary] (20,\y-3.7) rectangle (\leftend,\y+3.7);
  \fill[Primary] (\leftend,\y-3.7) rectangle (\rightend,\y+3.7);
  \fill[Negative] (\rightend,\y-3.7) rectangle (128,\y+3.7);
+ \node[text=white] at ({(\leftend+\rightend)/2},\y) {$\pct\%$};
 }
 \foreach \x/\col/\lab in {7/Secondary/{Only $O$ or $I$},49/Primary/{$M$ wins},87/Negative/{$D$ wins}}{
  \fill[\col] (\x,-15) rectangle ++(4,3);
  \node[anchor=west] at (\x+5,-13.5) {\lab};
 }
 \end{tikzpicture}
-\caption[Two ways to miss the target]{Each bar has unit mass. The
-chance of missing both $M$ and $D$ shrinks quickly. The chance of
-drawing $D$ at least once continues to grow.}
+\caption[Two ways to miss the target]{Each bar has unit mass.
+Percentages give the chance that $M$ wins. Larger pools quickly
+remove the first kind of miss but make the echo harder to avoid.}
 \label{fig:rm-budget}
 \end{figure}

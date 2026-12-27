@@ -97,7 +97,7 @@ $A(H,D)(1-d)>0$. Test that term alone.
 \begin{solutionbox}[to Exercise \ref{ex:ppo-width}]
 At $p=b$ both slopes agree. The second update can differ.
 Use one $D$ with fixed positive fork advantage and no entropy bonus.
-Update only $z_D$. Divide the log odds change from $d_0$ to
+Disable the norm cap and update only $z_D$. Divide the log odds change from $d_0$ to
 $1.2d_0$ by the common positive first gradient to set the step
 size. Only the narrower clip zeros the next gradient.
 \hyperref[ex:ppo-width]{Return to the exercise.}

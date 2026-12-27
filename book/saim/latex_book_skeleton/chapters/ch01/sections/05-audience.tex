@@ -10,13 +10,14 @@ Score both sentences under both tags. For a fixed audience, define
 \begin{equation}
  m_a=S_a(P)-S_a(T)=
  \log\frac{\pi_\theta(P\mid a)}{\pi_\theta(T\mid a)},\qquad
- D=m_c-m_s .
+ \Delta_m=m_c-m_s .
  \label{eq:margins}
 \end{equation}
 A positive margin favors $P$. A negative margin favors $T$.
-Our two judgments call for $m_c>0$ and $m_s<0$. The log odds ratio $D$ measures how much the relative score changes with the reader. It is
-possible to have $D>0$ while both margins are positive. We will report
-both signs as well as the difference.
+Our two judgments call for $m_c>0$ and $m_s<0$. The gap $\Delta_m$
+compares the log odds of the same two texts across tags. Both margins
+can be positive even when $\Delta_m>0$. We need the signs as well as
+the gap, printed as \tok{gap} below.
 
 \subsection*{A control with a known answer}
 
@@ -32,12 +33,12 @@ normalizer. For either tag the ratio of opening probabilities becomes
 \]
 All later predictions use other rows. Each whole-sentence margin
 therefore increases by exactly one, and the two increments cancel
-in $D$. This control works even if the two audience rows differ.
+in $\Delta_m$. This control works even if the two audience rows differ.
 
 \sourcepart{05_audience}{6}{13}{The same score function for both tags in \texttt{step\_05\_audience.py}.}{measure}
 \transcript{05_audience}
 
-A change in $D$ is evidence of a differential response to the tag in
+A change in $\Delta_m$ is evidence of a differential response to the tag in
 this comparison. The stricter test is a change of ranking in the intended
 direction. Keep both tests in mind as we replace this manual intervention
 with the gradient from Section~\ref{sec:gradient}.

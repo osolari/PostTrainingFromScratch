@@ -2,7 +2,8 @@
 \section{The price of changing a policy}
 \label{sec:rl-gibbs}
 
-Maximizing the fitted score alone sends all probability to $D$.
+Among all leaf laws, only a point mass on $D$ maximizes mean
+count reward. Finite softmax logits can approach this limit.
 Chapter~\ref{ch:reward} found no training comparison involving that
 reply. How far should we let an extrapolation move the policy?
 
@@ -14,14 +15,15 @@ Write $p$ for a candidate distribution. We will maximize
 \end{equation}
 Finite cost requires $p\ll q$, meaning $p_y=0$ wherever $q_y=0$.
 The direction matters. For example, $p$ may discard a reply
-available to $q$.
+available to $q$. Take Chapter~\ref{ch:reward}'s winner law $q_5$ for the count
+head. What does it cost relative to the unrestricted policy $\pi_4$?
 
 \input{shared/figures/ch04/support}
 
-Recall the menu mass $c\simeq0.04956256$. For any policy supported on
-the menu, $\pi_4(y\mid x)=c q_y$ on every path that it takes, so
+Recall the menu mass $c_{\mathcal C}\simeq0.04956256$. For any policy supported on
+the menu, $\pi_4(y\mid x)=c_{\mathcal C} q_y$ on every path that it takes, so
 \[
- \DKL(p\Vert\pi_4)=\DKL(p\Vert q)-\log c
+ \DKL(p\Vert\pi_4)=\DKL(p\Vert q)-\log c_{\mathcal C}
                    \simeq \DKL(p\Vert q)+3.00452 .
 \]
 We would pay over three nats just to restrict the vocabulary paths
@@ -31,8 +33,8 @@ budget is feasible relative to $q$ and impossible relative to $\pi_4$
 for any law confined to the menu.
 
 \begin{keyidea}
-Always name both laws. The reference for every reported divergence
-in the experiment is the four-reply conditional law $q$.
+Always name both laws. In the optimization experiment that follows,
+we take the four-reply conditional law $q$ as the reference.
 \end{keyidea}
 
 \clearpage
@@ -40,13 +42,13 @@ in the experiment is the four-reply conditional law $q$.
 
 The log ratio on any complete path is a sum of log ratios by the
 chain rule. Take the expectation under $p$, collect visits to the
-same prefix $s$ and condition on the next action. With $\rho_p(s)$
+same prefix $s$ and condition on the next action. With $w_p(s)$
 the probability of reaching $s$,
 \begin{align}
  \DKL(p\Vert q)
  &=\E_{Y\sim p}\sum_{t=1}^T
       \log\frac{p(a_t\mid s_t)}{q(a_t\mid s_t)}\nonumber\\
- &=\sum_{s:\rho_p(s)>0}\rho_p(s)
+ &=\sum_{s:w_p(s)>0}w_p(s)
         \DKL\big(p(\cdot\mid s)\Vert q(\cdot\mid s)\big).
  \label{eq:rl-chain}
 \end{align}
@@ -118,10 +120,24 @@ with finite absolute reward moment and finite KL cost. These make
 the substitution legitimate. Normalizing an infinite series alone
 does not rule out subtracting two infinities.
 
-On our tree both rows can realize the solution at any finite
-$\beta>0$. The certificate also measures the shortfall of a
-restricted model that cannot realize it. It makes no claim about
-how quickly a particular optimizer can close the gap.
+The five free logits can realize $p_\beta$ for every $\beta>0$.
+Proposition~\ref{prop:rl-bigram} gives a different answer for the
+conditioned bigram. How large can its unavoidable shortfall be?
+
+\subsection*{A cost no amount of training can remove}
+
+Suppose $u=p_\beta$ favors $D$ over $M$. Replace $u_D,u_M$ by their
+geometric mean $\sqrt{u_Du_M}$ and divide the resulting vector by
+its sum $K=1-(\sqrt{u_D}-\sqrt{u_M})^2<1$. Call this tied law $v$.
+For any positive law $p$ with $p_D<p_M$, expanding the log ratio gives
+\[
+ \DKL(p\Vert u)=\DKL(p\Vert v)-\log K
+       +\frac{p_M-p_D}{2}\log\frac{u_D}{u_M}.
+\]
+Both variable terms are nonnegative. Move an arbitrarily small mass
+from $D$ to $M$ in $v$ and the bigram can realize the result.
+Thus the infimum objective gap is $-\beta\log K>0$. It is approached
+as the two probabilities meet, but finite bigram logits never tie them.
 
 \clearpage
 \subsection*{How the optimum chooses the first word}
@@ -178,8 +194,9 @@ trade places at $\beta=\log6/\log(q_M/q_D)\simeq0.52226$.
 \sourcepart{05_gibbs}{31}{37}{Subtract the highest supported reward. The common factor cancels.}{rl-gibbs}
 \transcript[firstline=1,lastline=7]{05_gibbs}
 
-Each price defines a different objective in the last column.
-Compare mean reward and exact hits separately.
+Each price changes the objective. At $\beta=0.5$, the optimum needs
+$p_D/p_M\simeq1.165$. The infimum gap in $J_\beta$ for the
+bigram is about $0.001411$ reward units.
 
 As $\beta\to\infty$, all factors approach one. As $\beta\downarrow0$,
 subtract the largest supported reward as in the code. Only maximizers

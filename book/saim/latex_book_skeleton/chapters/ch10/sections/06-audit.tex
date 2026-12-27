@@ -22,9 +22,9 @@ The child has yet to tell us whether the explanation helped.
 
 The ballot gives three wins to $M$, two to $D$, one to $O$
 and none to $I$. We did not ask a model to read a four-way
-list. We used pairwise wins to construct a ranking. A cycle
-or an exact tie in the win count would leave us dependent on
-the tie rule, first occurrence in the list.
+list. We ranked replies by total wins. If several candidates
+share the highest available count, we take the earliest draw.
+A cycle among lower-ranked replies need not affect this choice.
 
 \clearpage
 \subsection*{Replay the untouched half of the lists}
@@ -55,13 +55,13 @@ accurate judge of the words fix that?
 
 Let $J$ select an index using the entire vector of words
 $Y_{1:N}$ and optional randomness independent of the notes.
-If each $R_i$ is independent of those inputs and has the
+If each $N_{{\rm left},i}$ is independent of those inputs and has the
 Chapter~9 distribution, then
 \begin{align*}
  P(A_3(T_J)=1)
  &=\sum_i \E\!\left[
    \mathbf 1\{J=i,Y_i=M\}\,
-   P(R_i=4\mid J,Y_{1:N})\right]\\
+   P(N_{{\rm left},i}=4\mid J,Y_{1:N})\right]\\
  &=\tfrac34 P(Y_J=M).
 \end{align*}
 The conditional probability in each summand is evaluated
@@ -195,7 +195,7 @@ word draws agree. The latter ignores notes.
 
 \input{shared/figures/ch10/drift}
 
-At round four, $95.89\%$ of pairs have identical words.
+On the self path in round four, $95.89\%$ of pairs have identical words.
 The self judge's confidence on $D$ against $M$ increased
 while the chance of drawing a legal reply fell to $2.09\%$.
 A fresh pair from that policy has little chance of containing

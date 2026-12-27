@@ -1,10 +1,10 @@
 \begin{figure}[!ht]
 \centering
 \input{shared/figures/post-training-map}
-\caption[How post-training methods share data and rewards]{Follow the
-solid arrows from a record to an operation. Dashed arrows indicate
-optional model contributions. People can also supply text or preferences. Routes 2 and 4 denote reinforcement
-learning when the scores drive a policy update. Either scorer can
-also rank a fixed pool. The numbers refer to the five families on the next page.}
+\caption[How post-training methods share data and rewards]{Solid arrows follow records to their uses. Dashed arrows show
+where models can supply examples or judgments. People can supply both.
+The same score can select a reply, create a training example or weight
+a policy gradient. Only the last use implements RL. Numbers identify
+the families on the next page.}
 \label{fig:intro-families}
 \end{figure}

@@ -47,9 +47,9 @@ respect to $h$ at zero. Explain the effect of blocking that dependency.
 \section*{Losses and training}
 
 \begin{exercise}[Which mean does a random batch estimate?]\label{ex:sft-estimand}
-Suppose the population contains equal numbers of $P$ and $H$ records.
-Draw one record per step. Which mean gradient is unbiasedly estimated
-by dividing by the observed length? Give an unbiased one-record
+Suppose the population contains equal numbers of $P$ and $P^-$ records.
+Draw one record per step. Which gradient do we estimate without bias
+by dividing the record gradient by the observed length? Give an unbiased one-record
 estimator for the population token gradient.
 \hyperref[sol:sft-estimand]{Solution.}
 \end{exercise}

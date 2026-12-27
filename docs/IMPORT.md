@@ -2,6 +2,8 @@
 
 The scientific source is Omid Shams Solari’s *Post-Training Techniques for Large Language Models: A Comprehensive Survey*, in the [supplied archive](../history/README.md). Its introduction and Appendix E identify the `CLAUDE_BASED_FINAL` version used here. The [book plan](../BOOK_PLAN.md) determines the new chapter order. The [register](../book/saim/section_data/section_status.csv) records which sections readers can run.
 
+The [editorial review](../reports/C015/README.md) follows the new experiments across chapter boundaries. The proof of the attainable four-reply distributions, its DPO application and the two-page checkpoint guide are new book material. They use the tiny model and its saved records. The survey snapshots and original figures remain unchanged.
+
 ## Finding the source of a calculation
 
 Run `make sources` to verify the archives and unpack the reading copies. Read `build/sources/survey/main.tex` in input order. The file prefixed `09` is survey Section 9 on verifiable rewards. The file prefixed `08` follows it as Section 10 on AI feedback. Preserve this distinction when citing section numbers.

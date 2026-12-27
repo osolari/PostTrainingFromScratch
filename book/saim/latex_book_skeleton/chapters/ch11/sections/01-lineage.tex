@@ -37,11 +37,11 @@ Of the first 2,048 drafts, 35 begin with two copies of
 \tok{Air}. Chapter~10 replayed one recorded deletion on all 35.
 One masked, token-mean step at rate one gave a new checkpoint.
 Condition \emph{that} checkpoint on $\mathcal C$ to get $s$.
-The original model assigned the menu just 4.96\% of its mass.
+The SFT model assigned the menu just 4.96\% of its mass.
 The revision raises this to 5.44\%. From here on our students
 live entirely inside the menu.
 
-A quick denominator check is worth doing. Before revision, an
+Check the denominator. Before revision, an
 unrestricted draw produces $M$ with probability about
 $0.04956\times0.53487=0.02651$. Reporting $53.49\%$ for that
 experiment would silently condition away most possible answers.
@@ -65,9 +65,9 @@ independent opinions. We make no new calls to a judge.
 
 \input{shared/figures/ch11/tilt}
 
-The optimizer of $\E_p u-\KL(p\Vert s)$ on the full simplex is
+The optimizer of $\E_p u-\DKL(p\Vert s)$ on the full simplex is
 $T_i=s_i\exp(u_i)/Z$, with $Z=\sum_i s_i\exp(u_i)$.
-Substitution gives $\log Z-\KL(p\Vert T)$, proving uniqueness.
+Substitution gives $\log Z-\DKL(p\Vert T)$, proving uniqueness.
 This is the teacher we will try to compress.
 
 \sourcepart{01_lineage}{26}{37}{Rebuild the parent, score and teacher. Require agreement with both Chapter~10 routes to the teacher.}{pipe-recover}
@@ -83,13 +83,15 @@ alone would silently replace $s$ by a uniform reference.
 In Chapter~4 the only ambiguous continuation after \tok{Air}
 was whether to write it again. Keep the conditional probability
 $e=s_D/(s_M+s_D)$. Give the student three trainable first-word
-logits $z$, and write $x=\operatorname{softmax}(z)$, indexed by
-$A,O,I$. Only two logit differences matter.
+logits $z$, and write $\omega=\operatorname{softmax}(z)$, indexed by
+$A,O,I$. As in Chapter~7, $h=\omega_A$ is the probability of
+opening with \tok{Air}. Here we fix $d=p(D\mid H)$ at $e$.
+The map $\mathcal R$ pools by opening and $P_e$ splits the first branch.
 \[
- R(p)=(p_M+p_D,p_O,p_I),\qquad
- P_e(x)=((1-e)x_A,x_O,x_I,e x_A).
+ \mathcal R(p)=(p_M+p_D,p_O,p_I),\qquad
+ P_e(\omega)=((1-e)\omega_A,\omega_O,\omega_I,e \omega_A).
 \]
-We start at $x=R(s)$. The identity $P_e(R(s))=s$ ensures
+Only two logit differences matter. We start at $\omega=\mathcal R(s)$. The identity $P_e(\mathcal R(s))=s$ ensures
 the restriction costs us nothing at initialization. For exact
 fits we include the boundary of the simplex. Finite logits
 reach only its interior. Zero masses describe limits.
@@ -102,7 +104,7 @@ reach only its interior. Zero masses describe limits.
 
 Use Chapter~8's strict rule $V$. Play each of the five word
 cards exactly once and stop. On $\mathcal C$ only $M$ passes.
-Thus $P(V=1)=(1-e)x_A$ and $p_D=e x_A$. For every update,
+Thus $P(V=1)=(1-e)\omega_A$ and $p_D=e \omega_A$. For every update,
 \[
  \Delta p_D=\frac{e}{1-e}\Delta P(V=1).
 \]

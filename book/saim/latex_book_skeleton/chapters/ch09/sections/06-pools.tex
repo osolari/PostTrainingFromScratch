@@ -67,7 +67,7 @@ about answers would hide the 312.
 Each row below fixes a generator. Read \tok{fresh} for
 the single-draw measurement, \tok{any@4} for coverage and
 the remaining columns for the returned answer. Read
-\tok{count} on the left as a training payment and at the
+\tok{count} on the left as a training reward and at the
 top as a selection rule.
 
 \transcript[firstline=1,lastline=4]{06_pools}
@@ -158,8 +158,8 @@ losing ground to voting. Increasing $N$ changes both the
 chance of seeing the desired answer and the chance of seeing
 a mistake that the selector likes even more.
 
-A useful diagnostic takes two limits. As $N$ grows, the
-vote settles on the mode of $p$. A pointwise selector
+A useful diagnostic takes two limits. If $p$ has a unique mode,
+the vote converges to it as $N$ grows. A pointwise selector
 with a finite score range settles on its highest occupied
 level, retaining the relative masses within that level.
 On this menu the vote converges to $M$, the count head

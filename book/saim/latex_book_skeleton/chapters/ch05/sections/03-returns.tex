@@ -9,7 +9,7 @@ Record one payment per action under the behavior policy,
 \end{equation}
 For a complete reply the sum is $R(Y)-\beta\log(b_Y/q_Y)$.
 Averaging over $Y\sim b$ yields $J(b)$ by the KL chain rule.
-Adding this cost changes expected raw reward into the regularized
+Subtracting the signed charge turns raw expected reward into the regularized
 criterion. Distributing the same total cost across time preserves
 its undiscounted sum on each path.
 
@@ -74,13 +74,13 @@ $(1-\lambda)e$.
 \subsection*{A diagnostic that uses the exact solution}
 
 A critic can be checked here without drawing another sample. For
-any behavior policy $b$, let $b_H$ denote its two-entry row after
-$H$ and use $q_H$ analogously. The true values are
+any behavior policy $b$, let $b(\cdot\mid H)$ be the distribution
+over $M,D$ given the opening $H$. The true values are
 \[
  V^b(x)=J(b),\qquad
- V^b(H)=b_H^\top (R(M),R(D))^\top-\beta\DKL(b_H\Vert q_H),
+ V^b(H)=\sum_{y\in\{M,D\}}b(y\mid H)
+       \left[R(y)-\beta\log\frac{b(y\mid H)}{q(y\mid H)}\right].
 \]
-where the dot product uses column probability vectors.
 The root charge has already been paid on arrival at $H$.
 Subtracting it again would undervalue that continuation whenever
 the charge was positive.
@@ -96,8 +96,10 @@ are different.
 \transcript[firstline=5,lastline=9]{03_returns}
 \input{shared/figures/ch05/balance}
 
-Condition on any prefix and subtract the charges already paid.
-Every remaining completion has the same total future payment.
+At $b=p_\beta$, subtract the \emph{signed payments} already
+received. On reaching $H$, for example, the remaining return
+is $1.520532-(-0.416826)=1.937358$ to six places, on either path.
+The same cancellation holds at every prefix.
 With exact values all the TD residuals vanish, including the two
 at the forks. In this particular problem even a single sampled
 gradient then vanishes with an exact critic. A nonzero gradient at

@@ -1,23 +1,24 @@
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
- stage/.style={minimum height=13mm,minimum width=33mm,rounded corners=2pt,align=center,inner sep=1.8mm},
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+ stage/.style={minimum height=13mm,minimum width=32mm,rounded corners=2pt,align=center,inner sep=1.4mm},
  lab/.style={font=\footnotesize,text=Muted}]
-\node[stage,draw=Rule,fill=LightPanel] (base) at (18,14) {Count model\\$\Theta_0$};
-\node[stage,fill=Primary,text=white] (sft) at (70,14) {Saved policy\\$\Theta_4$};
-\node[stage,draw=Secondary,fill=SecondaryPale] (fixed) at (125,32) {Reference\\keep fixed};
-\node[stage,draw=Primary,fill=SAIMLavenderLight] (train) at (125,14) {Policy copy\\can change};
-\node[stage,draw=Positive,fill=PositivePale] (pool) at (125,-4) {Candidate\\replies};
-\node[stage,draw=Rule] (data) at (70,40) {$(c,P),\ (s,T)$};
-\draw[arrPrimary] (base)--node[above,lab] {4 steps} (sft);
-\draw[arrSecondary,dashed] (data)--(sft);
-\draw[arrPrimary,rounded corners=2pt] (sft.east)--(97,14)|-(fixed);
+\node[stage,draw=Rule,fill=LightPanel] (base) at (16,12) {Counts\\$\Theta_0$};
+\node[stage,fill=Primary,text=white] (sft) at (71,12) {Saved SFT\\$\Theta_4,\ \pi_4$};
+\node[stage,draw=Secondary,fill=SecondaryPale] (fixed) at (125,34) {Reference\\keep fixed};
+\node[stage,draw=Primary,fill=SAIMLavenderLight] (train) at (125,12) {Policy copy\\can change};
+\node[stage,draw=Positive,fill=PositivePale] (pool) at (125,-10) {Candidate\\replies};
+\node[stage,draw=Rule] (data) at (71,38) {$(c,P),\ (s,T)$\\12 targets per step};
+\draw[arrPrimary] (base)--node[above,lab] {4 steps} node[below,lab] {$\eta=1$} (sft);
+\draw[arrSecondary,dashed] (data)--node[left,lab] {token mean} (sft);
+\draw[arrPrimary,rounded corners=2pt] (sft.east)--(97,12)|-(fixed);
 \draw[arrPrimary] (sft.east)--(train);
-\draw[arrSecondary,dashed,rounded corners=2pt] (sft.south)--(70,-4)--node[below,lab] {sample} (pool);
+\fill[Primary] (97,12) circle (.6mm);
+\draw[arrSecondary,dashed,rounded corners=2pt] (sft.south)--(71,-10)--node[below,lab] {sample} (pool);
 \end{tikzpicture}
 \caption[What passes to the next stage?]{Solid arrows carry parameters.
-Dashed arrows carry examples. A reference can remain fixed as a
-separate policy changes. The replies still need labels before we can
-fit a preference model.}
+Dashed arrows carry data. All four steps reuse the same two replies.
+The saved policy can supply both a frozen reference and the starting
+weights of a new learner.}
 \label{fig:sftparent}
 \end{figure}

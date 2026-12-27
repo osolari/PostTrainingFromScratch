@@ -53,11 +53,10 @@ Differentiating in the four scores gives
 For a direction $h$, the curvature sums
 $w_e v_e(1-v_e)(h_i-h_j)^2$. The comparison graph is
 connected, so only a common shift has zero curvature. Fix
-$\sum_i u_i=0$. Escape to infinity on that subspace forces
-at least one edge difference to grow in magnitude without
-bound along a subsequence. Since the graph is finite and
-all targets are interior, the loss grows at least linearly
-in the largest absolute gap. The centered minimizer exists
+$\sum_i u_i=0$. All six edges occur. Put $d=\max_i u_i-\min_i u_i$.
+Then $d\ge\|u\|_\infty$ on this subspace. The edge joining the
+extremes alone contributes at least $(\min_e w_e)d/6$, since
+both label shares are at least $1/6$. Thus $L$ is coercive. The centered minimizer exists
 and is unique.
 
 \sourcepart{04_fit}{22}{28}{The two increments sum to zero on each edge, preserving the mean score.}{feedback-gradient}
@@ -89,7 +88,7 @@ gradient rounds to zero after 4,096 steps.
 With this reward fixed, use the distributional optimum from
 Chapter~4. For $\beta>0$ and a reference $s_i>0$,
 \[
- \argmax_{p\in\Delta_4}\{p^\top u-\beta\KL(p\|s)\}
+ \argmax_{p\in\Delta_4}\{p^\top u-\beta\DKL(p\|s)\}
    =p(u),\qquad
  p_i(u)=\frac{s_i e^{u_i/\beta}}{\sum_j s_j e^{u_j/\beta}} .
 \]

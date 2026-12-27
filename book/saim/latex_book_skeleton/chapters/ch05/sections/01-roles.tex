@@ -13,8 +13,9 @@ choose \tok{spreads} or another \tok{Air}.
 \input{shared/figures/ch05/roles}
 
 The reference $q$ comes from the four balanced supervised steps of
-Chapter~\ref{ch:sft}, conditioned on the four complete replies. They
-hold $4.96\%$ of the original mass. We train the five free logits of
+Chapter~\ref{ch:sft}, conditioned on the menu $\mathcal C$.
+Its mass is $c_{\mathcal C}=\pi_4(\mathcal C\mid x)\simeq0.04956$.
+Thus $q_y=\pi_4(y\mid x)/c_{\mathcal C}$ for $y\in\mathcal C$. We train the five free logits of
 Chapter~\ref{ch:control} on this support. Our target remains
 \begin{equation}\label{eq:ppo-goal}
  J(p)=\sum_y p_y R(y)-\beta\DKL(p\Vert q),\qquad \beta=1 .
@@ -81,7 +82,7 @@ a critic with just two trainable numbers.
 The two columns below the values are exact advantages for the
 first two actions at the reference. After $O$ or $I$ the second
 action is forced. After $H$ the two possible second actions have
-opposite signs. Recall that $V_q(H)$ averages over both possible
+opposite signs. Recall that $V^q(H)$ averages over both possible
 continuations, including the one missing from our batch.
 
 \begin{keyidea}

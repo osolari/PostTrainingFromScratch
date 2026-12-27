@@ -1,26 +1,24 @@
 # Book status
 
-**C014 · What actually improves a language model? · Full twelve-chapter draft**
+**C015 · Editorial review of Chapters 1–12**
 
-The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and all twelve chapters assume familiarity with probability, statistical inference and linear algebra. The original survey and template archives are unchanged.
+The reading edition contains 439 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [editorial report](reports/C015/README.md) links the changes to the calculations and figures.
 
-| Area | Ready | Further review |
+| Area | Reviewed in this edition | Further work |
 | --- | --- | --- |
-| Manuscript | Preface, introduction, Chapters 1–12, 284 figures, 22 tables, 180 exercises with linked answers and 56 references | Author review, cross-chapter terminology and remaining appendix decisions |
-| Companion | All 72 section programs, reviewed transcripts, twelve offline experiments and twelve optional tensor checks | Platform and browser checks beyond the local environment |
+| Manuscript | Preface, introduction, 72 sections, 286 figures, 22 tables, 180 exercises with linked solutions and 56 references | Author approval and selection of supplementary appendices |
+| Companion | All 72 section programs and transcripts, twelve offline experiments and twelve tensor checks | Live browser and additional platform checks |
 | Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Bibliographic and rights review before publication |
-| Evidence | Replayed pipeline, independent word check, paired estimates, controlled transfer and explicit serving budgets | New tasks, human evaluation and measured production costs |
+| Evidence | Reconstructed probabilities, optimizer comparisons, revision targets and paired evaluation | New tasks, human evaluation and measured production costs |
 
-## What changed in Chapter 12?
+## How to follow the experiment
 
-[Chapter 12](book/saim/latex_book_skeleton/chapters/ch12/chapter.tex) starts on printed page 335, PDF page 361. One draw favors Chapter 11’s filtered student over direct RL by 4.76 percentage points. Four tries and the Chapter 3 count selector put it 0.48 points behind. The [fresh lists](book/saim/reference/ch12/outcomes.csv) distinguish missed opportunities from missing answers. The [offline experiment](book/saim/ch12/evidence.html) lets readers change the selector, budget and sharing of the first-word update.
+Start with [the methods map](book/saim/latex_book_skeleton/shared/figures/post-training-map.tex) on page vi. The [two-page guide](book/saim/latex_book_skeleton/chapters/00-experiment.tex) on pages xiv–xv shows when to restore the supervised policy and how to recover the four-reply reference. The four strings account for 4.96% of the child’s unrestricted probability. Conditioning on them changes the denominator throughout the middle chapters.
 
-The child’s sky score alone cannot say what the physics student will receive. Two implementations that agree on every child probability change the equally weighted two-reader result by −1.60 and +14.11 percentage points. The [final comparison](book/saim/reference/ch12/summary.csv) adds a second question. Without a topic cue the model sees the same inputs for sky and ice. A supplied cue and one learned coefficient let the same student respond differently. The four-cell average includes the fitting example.
+[Proposition 4.1](book/saim/latex_book_skeleton/chapters/ch04/sections/02-scores.tex) characterizes the reply distributions a finite bigram can represent for one reader. The [Chapter 6 lab](book/saim/ch06/coverage.html) marks the boundary while keeping every fitted vote probability fixed. The new [continuity tests](tests/test_chapter_continuity.py) reconstruct both sides of that boundary and trace the records between chapters.
 
-The [review](reports/C014/README.md) documents numerical and production checks. The [paper notes](reports/C014/SOURCES.md) preserve the versions, judges, denominators and axes of the external comparisons.
+Chapter 12 starts on printed page 335, PDF page 363. For the child, filtering beats direct RL by 4.76 percentage points on one draw and trails by 0.48 points when the original count scorer chooses from four. Figure 12.14 marks the opening probabilities of both methods across sixteen seeds. The [paired results](reports/C014/README.md) and [paper notes](reports/C014/SOURCES.md) give the underlying evidence.
 
-## Scope of this edition
-
-All six tasks for each of the twelve chapters are drafted. The tiny experiment traces changes on known material. It supplies no new human preference sample or broad transfer benchmark. The next editorial pass can focus on the full reading sequence, the companion on additional platforms and the selection of supplementary material from the survey.
+The ice sentence occurs in the original counts and later in 343 Chapter 10 revision targets. Chapter 12 includes the example used to fit the topic coefficient in its four-request average. The experiment measures behavior on known material. It supplies no new human preference sample or broad transfer benchmark.
 
 [Book plan](BOOK_PLAN.md) · [Section register](book/saim/section_data/section_status.csv) · [Source audit](docs/IMPORT.md) · [Reader guide](book/saim/README_COMPANION_CODE.md)

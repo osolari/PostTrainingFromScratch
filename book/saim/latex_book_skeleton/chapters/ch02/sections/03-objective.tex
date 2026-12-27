@@ -24,7 +24,7 @@ the overlap of their gradients, as in \eqref{eq:alignment}.
 
 \subsection*{Three denominators in common use}
 
-Let $i$ index the $B$ records in a fixed batch. Write $A_i$ for its
+Let $i$ index the $B$ records in a fixed batch. Write $A_i$ for record $i$'s
 active prediction positions, $n_i=|A_i|>0$, $N=\sum_i n_i$ and
 $L_i=-\sum_{j\in A_i}\log p_{ij}(\lambda_{ij})$. Each end marker counts
 once. Three ways to combine the terms are
@@ -34,7 +34,7 @@ once. Three ways to combine the terms are
  L_{\rm rec}=\frac{1}{B}\sum_i\frac{L_i}{n_i}.\label{eq:twoavg}
 \end{align}
 Chapter~\ref{ch:audience} uses $L_{\rm sum}$, the mean of the
-sequence losses. Its gradient is $N/B$ times that of $L_{\rm tok}$.
+summed losses per record. Its gradient is $N/B$ times that of $L_{\rm tok}$.
 For this batch we can absorb that factor into the learning rate of
 plain gradient descent.
 
@@ -47,18 +47,18 @@ equal weight. Equal weight per reply would require another grouping.
 \subsection*{Why five predictions can cost more than six}
 
 Return to the two complete replies in Figure~\ref{fig:branch}. The
-long one is $P$. Call the shorter one $H$. They share four predictions
+long one is $P$. Call the shorter one $P^-$. They share four predictions
 with total loss
 \[
  K=-\log(17/64)-3\log(17/32)\simeq 3.223237 .
 \]
 The remaining two transitions in $P$ each have probability $17/32$.
-For $H$ the teacher stops after \tok{light}. During pretraining that
+For $P^-$ the teacher stops after \tok{light}. During pretraining that
 word was always followed by \tok{around}. Only the pseudocount
 makes a stop possible. Consequently
 \[
  L_P=K-2\log(17/32)\simeq 4.488283,\qquad
- L_H=K-\log(1/32)\simeq 6.688973.
+ L_{P^-}=K-\log(1/32)\simeq 6.688973.
 \]
 
 \input{shared/figures/ch02/weights}

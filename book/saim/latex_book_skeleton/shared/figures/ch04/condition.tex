@@ -1,18 +1,24 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \y/\labeltext/\v/\col in {13/Local mask/0.439889/Secondary,1/Complete replies/0.552175/Primary}{
- \node[anchor=east] at (31,\y) {\labeltext};
- \fill[SAIMLavenderLight] (34,\y-3) rectangle (124,\y+3);
- \fill[\col] (34,\y-3) rectangle ({34+90*\v},\y+3);
- \node[anchor=west] at ({34+90*\v},\y) {$\v$};
+\foreach \x/\title in {59/{Start with \tok{Air}},117/{Repeat given \tok{Air}}}{
+ \node[font=\footnotesize\bfseries] at (\x,24) {\title};
 }
-\foreach \x/\v in {34/0,79/{1/2},124/1}{
- \node[text=Muted] at (\x,-8) {$\v$};
+\foreach \y/\labeltext/\firstp/\againp/\col in {13/Local mask/0.4399/0.0515/Secondary,1/Complete replies/0.5522/0.0313/Primary}{
+ \node[anchor=east] at (33,\y) {\labeltext};
+ \foreach \x/\v/\scale in {35/\firstp/60,93/\againp/600}{
+  \fill[LightPanel] (\x,\y-3) rectangle (\x+48,\y+3);
+  \fill[\col] (\x,\y-3) rectangle ({\x+\scale*\v},\y+3);
+  \node[anchor=west,inner sep=1.7pt] at ({\x+\scale*\v},\y) {$\v$};
+ }
+}
+\foreach \x/\v in {35/0,59/0.4,83/0.8,93/0,117/0.04,141/0.08}{
+ \draw[RuleDark] (\x,-3)--(\x,-4);
+ \node[text=Muted,inner sep=.4pt] at (\x,-8) {$\v$};
 }
 \end{tikzpicture}
-\caption[Two ways to restrict the first word]{The filled part is the
-probability of opening with \tok{Air}. Both rules permit the same
-strings. Only the lower one reproduces the menu from Chapter~\ref{ch:reward}.}
+\caption[Two ways to restrict the next word]{Conditioning on
+complete replies makes \tok{Air} more likely at the start and less
+likely after \tok{Air}. Each panel has its own probability scale.}
 \label{fig:rl-condition}
 \end{figure}

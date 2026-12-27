@@ -42,7 +42,7 @@ Hold the other $G-1$ replies fixed. Then $B_{-i}$ is a number
 and $Y_i$ still has law $b$. Hence
 \[
  \E[B_{-i}s_i\mid Y_{-i},\mathcal H]
- = B_{-i}\sum_y b(y)\nabla_z\log b(y)=0 .
+ = B_{-i}\sum_y b(y)\left.\nabla_z\log p_z(y)\right|_{p_z=b}=0 .
 \]
 Take expectations, average over $i$ and apply
 \eqref{eq:group-true}. The second assertion follows from the
@@ -145,9 +145,13 @@ part of its probability is
 \[
  (1-q_D)^8-(q_O+q_I)^8-q_M^8=0.861319\ldots
 \]
-Enumeration finds no further negative cases for this group size.
-The code treats magnitudes below $10^{-13}$ as numerical zero
-in the sign test.
+Could a group containing $D$ push downward too? In the
+pairwise sum, each $D$ paired with a different reply contributes
+at least $a(1-d)$. For one to seven echoes, there are at least
+seven such pairs. Only $M$ against $O$ or $I$ can subtract,
+at most $ad$ per pair and at most $\lfloor7^2/4\rfloor=12$ pairs.
+Since $7(1-d)>12d$, the sum is positive. Eight echoes give zero.
+This proves the sign count without a numerical tolerance.
 
 \transcript[firstline=8]{03_rloo}
 Here \tok{D=1} means at least one occurrence. Multiply each
@@ -155,10 +159,8 @@ conditional mean by its probability to see the balance.
 
 \input{shared/figures/ch07/rare}
 
-The positive contribution is more than four times the magnitude
-of the negative one. Their sum is $+0.030041$, exactly the
-coordinate we computed from the two branches. The median of the sampling distribution is negative even
-though its mean is positive.
+The contributions sum to $+0.030041$ to six places, as predicted
+by the two branches. The sampling median is negative.
 
 \begin{notebox}[Which probability moves?]
 For our first group the repeat logit falls and the clean logit

@@ -1,14 +1,20 @@
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \x/\a/\b/\c in {0/Reset/r/83.94,50/Root only/w/87.95,100/Warm/w/89.68}{
-\node at (\x,20) {\a};
-\node[draw=Primary,minimum width=27mm,minimum height=9mm] at (\x,8) {$\c\%$};
-\node at (\x,-2) {Root $x^{\b}$};}
-\draw[->,thick] (14,8)--(36,8);
-\draw[->,thick,Secondary] (64,8)--(86,8);
-\node at (0,-11) {Split $e$};\node at (50,-11) {Split $e$};\node[Secondary] at (100,-11) {Split $e_G$};
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth,
+ val/.style={minimum width=27mm,minimum height=9mm,draw=Primary}]
+\node[Muted] at (44,21) {Reset root};
+\node[Muted] at (111,21) {Warm root};
+\node[left,Muted] at (28,12) {Split $e$};
+\node[left,Muted] at (28,-11) {Split $e_G$};
+\node[val,fill=Primary!9] (r) at (44,12) {$83.94\%$};
+\node[val] (h) at (111,12) {$87.95\%$};
+\node[val,draw=Secondary,dashed] (z) at (44,-11) {$85.59\%$};
+\node[val,fill=Primary,text=white] (w) at (111,-11) {$89.68\%$};
+\draw[Primary,thick,->] (r)--node[above] {$+4.006$} (h);
+\draw[Primary,thick,->] (h)--node[right] {$+1.731$} (w);
+\draw[Secondary,dashed,->] (r)--node[left] {$+1.652$} (z);
+\draw[Secondary,dashed,->] (z)--node[above] {$+4.085$} (w);
 \end{tikzpicture}
-\caption[A controlled path from reset to warm]{\MeasuredTag\quad Single-draw word pass on seed zero before mixed refinement. Only one component changes along each arrow.}
+\caption[A controlled path from reset to warm]{\MeasuredTag\quad Seed zero, one draw before refinement. Arrows give gains in percentage points. The dashed path uses the other hybrid, calculated as $(1-e_G)\omega_A^r$. Both paths end at the same warm fit.}
 \label{fig:pipe-bridge}
 \end{figure}

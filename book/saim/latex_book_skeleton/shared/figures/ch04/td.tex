@@ -1,22 +1,24 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \x/\lab/\val in {8/Start/1.2245,47/Air/1.8479,86/spreads/1.7918,123/around/1.7918}{
- \node[draw=Primary,minimum height=8mm,minimum width=20mm,rounded corners] at (\x,0) {$\val$};
+\foreach \x/\lab/\val in {10/Start/1.2245,41/Air/1.8479,72/spreads/1.7918,103/around/1.7918,134/Stop/0}{
+ \node[draw=Primary,minimum height=8mm,minimum width=17mm,rounded corners=1.5pt] at (\x,0) {$\val$};
  \node[above] at (\x,5) {\lab};
 }
-\draw[arrPrimary] (18,0)--(37,0);
-\draw[arrSecondary] (57,0)--(76,0);
-\draw[dashed,RuleDark,thick] (96,0)--(113,0);
-\node[below,text=Primary] at (27.5,-4) {$+0.6234$};
-\node[below,text=Negative] at (66.5,-4) {$-0.0562$};
-\node[below] at (104,-4) {$0$};
-\node[anchor=west,text=Muted] at (-2,-17) {Values above, residuals below};
-\draw[arrSecondary] (123,-4)--(123,-12);
-\node at (112,-17) {Stop and collect};
+\draw[arrPrimary] (18.5,0)--(32.5,0);
+\draw[arrSecondary] (49.5,0)--(63.5,0);
+\draw[dashed,RuleDark,thick] (80.5,0)--(94.5,0);
+\draw[arrSecondary] (111.5,0)--(125.5,0);
+\foreach \x/\val/\col in {25.5/+0.6234/Primary,56.5/-0.0562/Negative,87.5/0/Muted,118.5/0/Muted}{
+ \node[text=\col] at (\x,-10) {$\val$};
+}
+\node[anchor=west,text=Muted] at (0,-21) {Values in boxes, residuals below};
+\node[fill=PositivePale,rounded corners=1.5pt,text=Positive!70!black] (pay) at (104,-21)
+ {$\delta_T=\log 6 + 0 -\log 6 = 0$};
+\draw[Positive,thick] (118.5,-13)--(118.5,-17);
 \end{tikzpicture}
-\caption[What changed after each word?]{On $M$ the change in
-predicted value gives the residual until the stop. The dashed
-interval covers three forced words.}
+\caption[What changed after each word?]{On $M$ the dashed segment
+covers three forced words. At the stop, the reward exactly offsets the
+drop in value. The final residual is zero despite a positive reward.}
 \label{fig:rl-td}
 \end{figure}

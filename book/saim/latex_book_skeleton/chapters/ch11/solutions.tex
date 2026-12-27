@@ -39,7 +39,7 @@ texts. Count both draws and distinct strings.
 \begin{solutionbox}[to Exercise \ref{ex:pipe-copies}]
 A winner is $M$ with probability $1-0.5^2=0.75$.
 It is $D$ with probability $0.5^2-0.4^2=0.09$. Fitting
-the first word gives $x_A=0.84$. The student returns $M$
+the first word gives $\omega_A=0.84$. The student returns $M$
 with probability $0.70$ and $D$ with probability $0.14$.
 Filtering reduced the rate of echoes in the retained texts
 but increased it in the student relative to the source.
@@ -49,15 +49,15 @@ but increased it in the student relative to the source.
 \phantomsection\label{sol:pipe-temperature}
 \begin{solutionbox}[to Exercise \ref{ex:pipe-temperature}]
 All four transformed leaves remain equally likely,
-giving $x_A=1/2$. The root masses before heating are
-$(1/2,1/4,1/4)$. Locally, $x_A$ becomes
+giving $\omega_A=1/2$. The root masses before heating are
+$(1/2,1/4,1/4)$. Locally, $\omega_A$ becomes
 $\sqrt2/(\sqrt2+2)\simeq0.4142$. The conditional split
 after \tok{Air} remains even. The two operations differ
 because \tok{Air} leads to two complete replies.
 Write $b$ for the second teacher's opening probability.
-The student gradient is $x_A-\mathbf1\{\text{opens with Air}\}$,
+The student gradient is $\omega_A-\mathbf1\{\text{opens with Air}\}$,
 with variance $b(1-b)$. The exact target gives its mean
-$x_A-b$ with variance zero.
+$\omega_A-b$ with variance zero.
 \hyperref[ex:pipe-temperature]{Return to the exercise.}
 \end{solutionbox}
 
@@ -97,7 +97,7 @@ original forward loss from the new one gives
 $(T_M-T_D)\log(p_M/p_D)
 =(T_M-T_D)\log((1-e)/e)$, constant in the root.
 The reverse loss changes by
-$x_A(1-2e)\log(T_M/T_D)$. The gradient of $x_A$ in the
+$\omega_A(1-2e)\log(T_M/T_D)$. The gradient of $\omega_A$ in the
 root logits is nonzero in the interior, so the reverse
 gradients agree exactly when $e=1/2$ or $T_M=T_D$.
 \hyperref[ex:pipe-swap]{Return to the exercise.}
@@ -133,7 +133,7 @@ could skip the update and conceal the defect.
 The teacher has masses $0.72$ and $0.18$ on $M,O$.
 The omitted $0.10$ can be split arbitrarily since neither
 entry can overtake $O$. Putting it all on $I$ gives
-$x_A=0.72$ and all on $D$ gives $x_A=0.82$. Both yield the
+$\omega_A=0.72$ and all on $D$ gives $\omega_A=0.82$. Both yield the
 same export. Test both examples and require the importer
 to reject conditional data in full-distribution mode.
 \hyperref[ex:pipe-tail]{Return to the exercise.}

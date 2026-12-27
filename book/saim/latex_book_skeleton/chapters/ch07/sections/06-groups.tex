@@ -93,8 +93,8 @@ The highest exact hit rate in this table belongs to the earlier
 offline tree. Chapter~6 showed that changing the DPO features alone
 can erase much of that lead.
 
-The column \tok{clean} checks a narrower question raised by the
-four held-out votes for a clean answer over a repeat. Given an
+The column \tok{clean} asks about the four child votes
+withheld from the reward fit. Given an
 \tok{Air} opening, how often will the model continue cleanly?
 We average $p_M/(p_M+p_D)$ over trained policies. This is neither a
 fitted win probability nor evidence of transfer. The SFT policy
@@ -154,8 +154,8 @@ independent test questions would vastly overstate the evidence.
 \clearpage
 \subsection*{A length effect or a larger step?}
 
-Dropping the factor $1/T_i$ changes two things. It raises the scale
-of every update and gives the seven-position echo more weight
+Dropping the factor $1/T_i$ changes two things. It increases the
+per-token weights and gives the seven-position echo more weight
 relative to the six-position replies. Insert a middle control.
 Divide every sequence sum by six, including the echo.
 

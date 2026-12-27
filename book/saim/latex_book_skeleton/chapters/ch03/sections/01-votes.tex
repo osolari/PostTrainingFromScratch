@@ -5,10 +5,10 @@
 Write $\pi_4$ for the four-step supervised checkpoint. For a child,
 the \emph{matched} answer $M$ is the plain sentence $P$ and the
 \emph{other} answer $O$ is the technical sentence $T$. For a student
-these roles reverse. Keep $I$ for the sentence about ice. Form $D$ by
-duplicating the opening word of $M$. The letters describe roles in a
-comparison. In particular $M$ is an editorial choice for the sky
-question, before we fit a scorer.
+these roles reverse. Keep $I$ for ice. To form $D$, repeat the first word
+of $M$. Thus $D$ starts with \tok{Air Air} for the child and with
+\tok{Rayleigh Rayleigh} for the student. We assign these roles before
+fitting a scorer.
 
 \sourcepart{01_votes}{22}{33}{Restore the policy and construct the four possible replies for our first experiment.}{rm-parent}
 
@@ -51,11 +51,10 @@ different fields in the data.
 
 The counts are constructed to make the fit solvable by hand. There
 was no panel of human annotators. Each tag has three comparisons
-and fifteen judgments. We store the majority choice on the left in
-this training table. The scorer receives one reply at a time and
-cannot see a display position. In a collection study we would vary
-display order, keep the original order and record the annotator
-and rubric for each judgment.
+and fifteen judgments. We wrote the pairs in the order $M/O$, $M/I$, $O/I$ and constructed
+left majorities throughout. These columns name texts. The scorer
+sees one reply at a time. In a study we would randomize display order
+and record the order, annotator and rubric for each judgment.
 
 We retain the two ties and fit the other 28 votes. The fitted target
 is therefore the probability of a left win \emph{given a decisive

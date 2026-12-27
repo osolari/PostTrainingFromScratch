@@ -88,14 +88,13 @@ of a second rule that we will now construct.
 \transcript[firstline=6]{05_audit}
 
 An extra word can leave the score unchanged. Changing one word
-without increasing length can double it. The feature responsible
-here is the number of occurrences of the cue. This test isolates
+without increasing length can double it. Here the score responds to the count of the matched cue. This test isolates
 the effect on the program. It says little about a person's taste
 for longer answers.
 
 \subsection*{Two scorers that agree on every training vote}
 
-Let $j=f_1(x,y)$ be the matched count. Consider a family of scores
+Let $j=[f(x,y)]_1$ be the final matched count. Consider a family of scores
 \[
  r_\lambda(x,y)=r_w(x,y)-\lambda(j-1)_+,\qquad (t)_+=\max(t,0).
 \]

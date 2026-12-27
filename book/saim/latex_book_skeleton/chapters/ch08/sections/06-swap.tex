@@ -39,7 +39,8 @@ over the same interval.
 
 \input{shared/figures/ch08/paths}
 
-The echo accounts for the reversal. Under the learned head
+Resolve the change in hit probability into two terms.
+Under the learned head
 the mean opening probability $\bar h=\bar p_M+\bar p_D$
 rises from $0.80956$ to $0.82314$. The echo rises by $0.02630$,
 more than absorbing the gain. Subtract the second change from
@@ -74,13 +75,13 @@ uses group standardization and a sampled token penalty.
 \clearpage
 \subsection*{How much does the seed matter?}
 
-Let $d_i=p^{V}_{M,i}-p^{\rm count}_{M,i}$ at the fixed budget
+Let $\Delta_i=p^{V}_{M,i}-p^{\rm count}_{M,i}$ at the fixed budget
 for seed $i$. Treat seed streams as independent replicates.
 Estimate the mean contrast and its Monte Carlo standard error by
 \[
- \bar d=\frac1n\sum_i d_i,\qquad
- \widehat{\mathrm{se}}(\bar d)
-   =\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}},\qquad n=16 .
+ \bar\Delta=\frac1n\sum_i\Delta_i,\qquad
+ \widehat{\mathrm{SE}}(\bar\Delta)
+   =\sqrt{\frac{\sum_i(\Delta_i-\bar\Delta)^2}{n(n-1)}},\qquad n=16 .
 \]
 
 \input{shared/figures/ch08/paired}
@@ -89,7 +90,8 @@ Estimate the mean contrast and its Monte Carlo standard error by
 \transcript[firstline=8,lastline=11]{06_swap}
 
 The gain over the count model is $5.63$ percentage points
-with estimated standard error $0.42$ points. The corresponding
+with estimated standard error $0.42$ points. Subtract the
+unrounded rates before rounding the difference. The corresponding
 echo change is $-4.74$ points with standard error $0.33$.
 The variance of a paired difference includes minus twice the
 covariance. Matching streams helps when that covariance is
@@ -213,8 +215,8 @@ with this information could attain at most
  \tfrac12 p_M+\tfrac12 p_I\le\tfrac12 .
 \]
 Even a perfect optimizer cannot recover an instruction absent
-from its input. Adding a text encoder or a card index would
-change the experiment.
+from its input. Chapter~\ref{ch:evidence} adds one topic bit and tests this
+bound again.
 
 There are three distinct tests of transfer in this chapter.
 The reverse order tests a legal answer outside the menu.

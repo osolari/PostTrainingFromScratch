@@ -5,6 +5,7 @@
 \fill[Secondary] (104.356,31) rectangle (120,40);
 \node[white] at (52,35.5) {No $D$ in 86.96\% of groups};
 \node[above,Secondary] at (108,41) {At least one $D$};
+\node[text=white,inner sep=0pt] at (112.178,35.5) {$13.04\%$};
 \draw[Rule] (28,-5)--(28,28);
 \draw[->,Primary,very thick] (28,21)--(9.934,21);
 \node[right,Primary] at (30,21) {$-0.009033$ without $D$};
@@ -14,8 +15,8 @@
 \node[right] at (89,0) {$+0.030041$};
 \node[left] at (26,0) {Mean};
 \end{tikzpicture}
-\caption[How an unbiased update can usually have the wrong sign]{Areas give group probabilities in the first
-row. Signed lengths below give contributions to the mean gradient
-on a common scale.}
+\caption[How an unbiased update can usually have the wrong sign]{Bar widths give probabilities for groups of eight at $q$.
+Each colored arrow shows the group probability times its conditional
+mean gradient. The bottom arrow sums these contributions.}
 \label{fig:group-rare}
 \end{figure}

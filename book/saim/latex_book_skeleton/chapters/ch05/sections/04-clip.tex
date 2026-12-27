@@ -164,15 +164,15 @@ from \eqref{eq:ppo-gap} is
 \[
  J(p)-J(q)=h\big[(d-d_0)\Delta-\beta\,\mathrm{kl}(d\Vert d_0)\big],
 \]
-where $\mathrm{kl}$ denotes Bernoulli divergence. Its derivative
-vanishes at $\operatorname{logit}(d)=\operatorname{logit}(d_0)
-+\Delta/\beta$, or $d\simeq0.16259$.
+where $\mathrm{kl}$ denotes Bernoulli divergence. The slope is
+$h[\Delta-\beta(\operatorname{logit}(d)-\operatorname{logit}(d_0))]$.
+It decreases strictly on $(0,1)$ and vanishes at $d\simeq0.16259$.
 
 \input{shared/figures/ch05/plateau}
 \transcript[firstline=1,lastline=6]{04_clip}
 
 At $d=0.23$ and $0.60$ the clipped derivative in $d$ is zero.
-The root would still move if we released it. The surrogate assigns
-both policies the same positive gain, yet the exact changes have
-opposite signs. We constructed these two policies and used every
-leaf. Even an infinite batch would leave this discrepancy.
+The root could still move. With the root fixed, the true gain
+crosses zero again at $d\simeq0.33560$ (bisect between $0.23$
+and $0.60$). The clipped gain stays at $0.012016$ on both sides
+of that crossing. Even an infinite batch would leave this discrepancy.

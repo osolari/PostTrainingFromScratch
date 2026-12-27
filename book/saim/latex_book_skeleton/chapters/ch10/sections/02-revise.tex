@@ -47,8 +47,8 @@ The echo has one extra transition with previous word and target
 both equal to \tok{Air}. Every other conditional factor is
 identical to the corresponding one in $M$. Define
 $\ell_e=-\log p_\theta(\tok{Air}\mid\tok{Air},\text{child})$.
-If $L_c$ denotes the mean loss per corrected target and $L_d$
-the mean over the drafts, then at any common weights
+Let $L_c$ and $L_d$ average over predicted tokens in the
+corrected batch and the drafts. At any common weights
 \[
  L_d=\frac{12288L_c+35\ell_e}{12323},\qquad
  \nabla L_c-\nabla L_d
@@ -72,9 +72,8 @@ require a different sampling or weighting decision.
 
 Here \tok{echoes} counts drafts before editing. The parent row
 denotes zero training steps. The column \tok{mass} adds the
-four unrestricted probabilities. Divide by it to obtain the
-next two columns. The unconstrained generator may still produce
-many other replies.
+four unrestricted probabilities. Divide each reply's probability
+by that mass to get its conditional probability on the menu.
 
 \input{shared/figures/ch10/odds}
 
@@ -88,8 +87,12 @@ Training on the corrections lowers this probability from
 $0.031726$ to $0.031489$ relative to training on the drafts.
 It also lowers the conditional probability of $M$, from
 $0.561801$ to $0.561614$. The probabilities of $O$ and $I$
-together absorb the difference. Both statements follow from
-the finite update, without extrapolating a local derivative.
+together absorb the difference.
+
+Was $M$ itself less likely? Multiply the menu mass by $p_M$.
+The unrestricted probability of the stopped sentence rises
+from $0.030534$ to $0.030540$. More mass moves onto the menu
+than the fall in $M$'s share can offset.
 
 Two controls matter here. The change from the parent includes
 the effects of training again on a restricted set of answers.

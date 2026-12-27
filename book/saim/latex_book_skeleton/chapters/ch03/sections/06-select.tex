@@ -10,14 +10,14 @@ generator puts $D$ in front of the scorer.
 
 \subsection*{A proposal we can enumerate}
 
-For a fixed tag let $\mathcal Y=\{M,O,I,D\}$. Define the proposal
-$q$ by conditioning $\pi_4$ on membership in $\mathcal Y$,
+For a fixed tag let $\mathcal C=\{M,O,I,D\}$. Define the proposal
+$q$ by conditioning $\pi_4$ on membership in $\mathcal C$,
 \[
- Z=\sum_{y\in\mathcal Y}\pi_4(y\mid a)\simeq0.049563,\qquad
- q_y=\frac{\pi_4(y\mid a)}{Z}\quad (y\in\mathcal Y).
+ c_{\mathcal C}=\sum_{y\in\mathcal C}\pi_4(y\mid a)\simeq0.049563,\qquad
+ q_y=\frac{\pi_4(y\mid a)}{c_{\mathcal C}}\quad (y\in\mathcal C).
 \]
 We sample directly from these four probabilities. Drawing freely
-until we saw a menu item would take $1/Z\simeq20.18$ attempts on
+until we saw a menu item would take $1/c_{\mathcal C}\simeq20.18$ attempts on
 average. In this calculation $N$ counts draws from $q$.
 
 \sourcepart{06_select}{14}{16}{Condition on four complete paths, including their end markers.}{rm-q}
@@ -78,16 +78,16 @@ The finite sum in the proof provides a separate numerical check.
 \subsection*{A maximum at five draws}
 
 The count head chooses $M$ precisely when no $D$ appears and at
-least one $M$ appears. Put $a=1-q_D$ and $b=q_O+q_I$, suppressing the
-reader tag. The two terms are easy to visualize.
+least one $M$ appears. Write $a=1-q_D$ and $b=q_O+q_I$ for the probabilities of two
+nested events at a single draw, holding the reader fixed.
 
 \input{shared/figures/ch03/budget}
 
 The chance of no $D$ is $a^N$. Subtract the chance $b^N$ that every
-draw is $O$ or $I$. The resulting hit probability $h_N$ satisfies
+draw is $O$ or $I$. The probability $S_N=q_N(M)$ of returning $M$ satisfies
 \begin{align}
- h_N&=a^N-b^N,\label{eq:rm-hit}\\
- h_{N+1}-h_N&=(1-b)b^N-(1-a)a^N.\notag
+ S_N&=a^N-b^N,\label{eq:rm-hit}\\
+ S_{N+1}-S_N&=(1-b)b^N-(1-a)a^N.\notag
 \end{align}
 Here $0<b<a<1$. The gain is positive exactly when
 \[
@@ -95,9 +95,11 @@ Here $0<b<a<1$. The gain is positive exactly when
     \simeq4.406 .
 \]
 Thus the fifth draw helps and the sixth hurts. The optimum is unique.
-For the guarded score, $M$ beats every other item, so its hit
-probability is $1-(1-q_M)^N$. Both rules give the same fitted
-probabilities on the training data.
+The chance that $M$ appears anywhere in the pool is its
+\emph{coverage}, $h_N=1-(1-q_M)^N$. The guarded score ranks $M$
+first, so it achieves this bound. The count head loses $h_N-S_N$,
+the chance that both $M$ and $D$ occur in the pool. Both rules fit
+the training votes equally well.
 
 \begin{workedbox}
 At $N=5$ the chance of no $D$ is $0.91640$ and the chance of only
@@ -114,7 +116,8 @@ Couple the budgets by using the first $N$ draws of a common sequence.
 The maximum score cannot decrease when another candidate is added.
 The evaluator can disagree. In the next output, \tok{hit} and
 \tok{guard} are exact-match probabilities for the two rules.
-The expected score and KL columns refer to the count head alone.
+For the count head we also report $\E_{q_N}R$ and the divergence
+$\DKL(q_N\Vert q)$ in nats.
 
 \transcript[lastline=10]{06_select}
 
@@ -181,8 +184,8 @@ $-\log q_D\simeq4.057$. The upper bound keeps growing.
 \subsection*{What if the generator can use all its words?}
 
 Return to $\pi_4$ and draw one token at a time. Stop at the first end
-marker or after seven predictions. This allows six visible words and
-a stop. A cut path cannot win. An immediate stop produces a complete
+marker or after seven predictions. A complete reply has at most six
+visible words and a stop. A cut path cannot win. An immediate stop produces a complete
 empty reply with score zero. A pool with no completion counts as a
 miss. We can now select nonsense strings that never fit on the menu.
 
@@ -203,8 +206,8 @@ would change the winner.
 There are $15^6$ possible six-word replies before the stop, over
 eleven million strings. To find the chance of returning $M$, we
 need only the score distribution relative to $\log6$. A prefix containing $j$ matched and $k$ other
-cues has strength $6^j2^k$ at the exact fit. The only attainable
-strengths through six are $1,2,4,6$. Every larger one is at least
+cues has strength $6^j2^k$ at the exact fit. The attainable strengths at or below the
+target are $1,2,4,6$. Every larger one is at least
 eight. Future words can never reduce a strength, so we can put all
 larger values into a single state, 8.
 
@@ -232,7 +235,7 @@ therefore gives exactly the same result as following them separately.
 
 \sourcepart{06_select}{60}{76}{Propagate prefix probability, merging paths that share a state at the same time.}{rm-dp}
 
-A live state needs the previous word for the next-token law and the
+Each live state needs the previous word for the next-token law and the
 capped strength for scoring. Its time is the loop index. At most
 $16\cdot5=80$ states suffice per layer. A stop transfers mass out
 of the live states. Remaining mass after seven steps is the cut
@@ -250,19 +253,18 @@ of an unfinished path cannot make it a winning reply.
 \clearpage
 \subsection*{The new optimum and a sampling check}
 
-Assign cuts a formal score of $-\infty$ just for computing the chance
-that $M$ wins. At the level of $M$, let $l$ denote all lower mass,
-including cuts, and let $e$ denote all mass at exactly this level.
+For the event that $M$ wins, give cuts the score $-\infty$. Write
+$\ell$ for lower mass including cuts, and $p_{\rm tie}$ for mass tied at $\log6$.
 The function \tok{raw\_levels} gives
-$l\simeq0.781108$, $e\simeq0.188286$ for either tag. The score of $M$
+$\ell\simeq0.781108$, $p_{\rm tie}\simeq0.188286$ for either tag. The score of $M$
 is shared by many strings. Among the strings at that level only
-$\pi_4(M)/e\simeq14.08\%$ of the probability belongs to $M$.
+$\pi_4(M)/p_{\rm tie}\simeq14.08\%$ of the probability belongs to $M$.
 
 Substitute into \eqref{eq:rm-select} to obtain
 \[
- h_N^{\rm raw}=\frac{\pi_4(M)}{e}\big[(l+e)^N-l^N\big].
+ S_N^{\rm raw}=\frac{\pi_4(M)}{p_{\rm tie}}\big[(\ell+p_{\rm tie})^N-\ell^N\big].
 \]
-The previous gain calculation now uses $a=l+e$, $b=l$. The threshold
+The previous gain calculation now uses $a=\ell+p_{\rm tie}$, $b=\ell$. The threshold
 is $9.110$, so the tenth candidate is the last one with a positive
 increment. The peak hit probability is about $9.13\%$.
 

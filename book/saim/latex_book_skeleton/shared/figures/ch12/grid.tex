@@ -1,15 +1,21 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \x/\l/\a/\b in {0/{Sky, child}/84.37/84.37,33/{Sky, student}/53.11/53.11,66/{Ice, child}/5.11/70.55,99/{Ice, student}/14.90/88.63}{
+\foreach \x/\l/\a/\b in {30/{Sky, child}/84.37/84.37,58/{Sky, student}/53.11/53.11,86/{Ice, child}/5.11/70.55,114/{Ice, student}/14.90/88.63}{
 \node at (\x,29) {\l};
-\fill[Primary!15] (\x-14,12) rectangle +(28,10);
-\fill[Secondary!22] (\x-14,0) rectangle +(28,10);
+\fill[Muted!9] (\x-13,12) rectangle +(26,10);
+\fill[Muted!9] (\x-13,0) rectangle +(26,10);
 \node at (\x,17) {\a};\node at (\x,5) {\b};}
-\draw[thick,Secondary] (51,-1) rectangle (114,23);
-\node[Muted] at (16,-7) {Unchanged};
-\node[Secondary] at (82,-7) {One fit, two readers};
+\node[left] at (16,17) {No flag};
+\node[left] at (16,5) {Flag};
+\draw[Primary,thick] (73,0) rectangle +(26,10);
+\draw[Secondary,thick] (101,0) rectangle +(26,10);
+\draw[Muted] (17,-1)--(17,-3)--(71,-3)--(71,-1);
+\node[Muted] at (44,-7) {Unchanged controls};
+\node[Primary] at (86,-6) {Fit};
+\node[Secondary] at (114,-6) {Transfer};
+\draw[->,Secondary] (91,-6)--(102,-6);
 \end{tikzpicture}
-\caption[The four cells before and after the extra bit]{\MeasuredTag\quad Gated filter without the flag above and with it below. Entries are target percentages. The final column was excluded from the one-example fit.}
+\caption[The four cells before and after the extra bit]{\MeasuredTag\quad Gated filter, target percentages. A single coefficient fitted on the child's ice example applies to both readers. The two sky requests have $f=0$ and cannot change.}
 \label{fig:eval-grid}
 \end{figure}

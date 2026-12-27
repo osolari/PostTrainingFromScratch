@@ -15,8 +15,9 @@ on each full path before it scores any words.
 
 \sourcepart{01_contract}{29}{36}{Return four verdicts on the same record.}{rlvr-contract}
 
-The other three bits are equality of word sets $L$, the length
-test $F$ and equality of the ordered word tuples (the hit).
+All four bits require a stop. The other tests check equality
+of word sets ($L$), length of five words ($F$) and exact order
+(the hit). Here $V$ is a verdict, distinct from a critic value.
 A repeated space costs nothing. An extra word changes the
 counts. In the companion, open \tok{ch08/verifier.html}. Try
 \emph{Echo}, \emph{Reordered} and \emph{Missing stop}. Predict
@@ -40,7 +41,7 @@ reply $I$ answers a different question. Both contain five words.
 
 \transcript[firstline=1,lastline=7]{01_contract}
 
-On this menu, a strict pass is exactly a hit. Reverse the
+On $\mathcal C$ the strict verdict $V$ equals the hit indicator. Reverse the
 five cards and we have a perfectly legal play that reads
 \tok{around light blue spreads Air}. How often could that
 distinction matter before we restricted the model?

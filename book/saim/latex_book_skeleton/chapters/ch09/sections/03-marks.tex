@@ -136,7 +136,8 @@ probability,
  P(A_J=1\mid E)=\prod_{j=1}^J
  P(C_j=1\mid A_{j-1}=1,E),\qquad A_0=1 .
 \end{equation}
-A zero factor makes the joint event impossible. Even perfect
+At a zero factor, stop. The joint probability is zero and later
+survival conditionals are undefined. Even perfect
 estimates of $P(C_j=1\mid X_j)$ need not be these factors.
 We would need the checkpoint feature to retain all relevant
 evidence and the training target to use the appropriate
