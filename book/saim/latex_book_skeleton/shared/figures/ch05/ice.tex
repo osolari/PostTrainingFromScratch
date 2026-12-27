@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\v in {0/0,55/.08,110/.16}{
+ \draw[Rule] (\x,0)--(\x,32);
+ \node[below] at (\x,0) {$\v$};
+}
+\foreach \y/\v/\col/\lab in {27/.15330/Muted/Reference,17/.03431/Primary/PPO,7/.08598/Secondary/Mix}{
+ \node[anchor=east] at (-1,\y) {\lab};
+ \fill[\col] (0,\y-3) rectangle (687.5*\v,\y+3);
+}
+\end{tikzpicture}
+\caption[Probability retained on the ice sentence]{\MeasuredTag\quad
+The lower two bars give seed means after 512 child replies and 256
+updates. The mixed run also uses the original three sentences in
+every update.}
+\label{fig:ppo-ice}
+\end{figure}

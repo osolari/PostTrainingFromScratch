@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\col/\formula/\name in {14/Primary/{L_b(p)}/{Local ratios},65/Secondary/{[p(H)-b(H)]m_H(p)}/{Change of reach},116/Negative/{\beta\DKL(p\Vert b)}/{New log cost}}{
+ \node[fill=\col!9,text=\col,minimum height=11mm,rounded corners=2pt,inner xsep=3mm] at (\x,4) {$\formula$};
+ \node[below,font=\footnotesize] at (\x,-3) {\name};
+}
+\node at (33,4) {$+$};
+\node at (97,4) {$-$};
+\draw[RuleDark,thick] (40,12)--(40,15)--(133,15)--(133,12);
+\node[above,font=\footnotesize] at (86,15) {Both corrections start at second order};
+\end{tikzpicture}
+\caption[Three pieces of the actual gain]{Only the first term enters
+the unclipped local objective. The middle term may have either sign.
+The last term can only subtract.}
+\label{fig:ppo-gap}
+\end{figure}

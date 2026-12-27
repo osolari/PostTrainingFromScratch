@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\i/\lab in {9/1/Air,31/2/Air,53/3/spreads,73/4/blue,91/5/light,109/6/around,128/7/stop}{
+ \node at (\x,19) {\lab};
+ \draw[arrSecondary] (\x,15)--(\x,10);
+}
+\foreach \x/\txt in {9/{$-\beta k_1$},31/{$-\beta k_2$},53/{$0$},73/{$0$},91/{$0$},109/{$0$},128/{$R(D)$}}{
+ \node[fill=SAIMLavenderLight,minimum height=8mm,minimum width=16mm] at (\x,5) {\txt};
+}
+\draw[thick,Primary] (1,-1)--(1,-4)--(39,-4)--(39,-1);
+\node[below] at (20,-4) {Two choices};
+\draw[thick,Secondary] (45,-1)--(45,-4)--(136,-4)--(136,-1);
+\node[below] at (90,-4) {Both policies force the suffix};
+\end{tikzpicture}
+\caption[Payments on the repeated reply]{The stop also carries a
+log ratio. It happens to be zero here because both policies stop
+with probability one at this prefix.}
+\label{fig:ppo-pay}
+\end{figure}

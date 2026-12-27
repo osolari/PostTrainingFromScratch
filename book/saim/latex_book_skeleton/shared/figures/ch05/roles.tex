@@ -1,0 +1,27 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+ box/.style={rounded corners=2pt,minimum height=10mm,minimum width=36mm,align=center,draw=RuleDark},
+ train/.style={box,fill=SAIMLavenderLight,draw=Primary},
+ saved/.style={box,fill=SecondaryPale,draw=Secondary}]
+\node[saved] (s) at (20,30) {SFT table $\pi_4$};
+\node[saved] (r) at (70,30) {Count head $R$};
+\node[saved] (v) at (120,30) {Exact values};
+\node[saved] (q) at (20,10) {Reference $q$};
+\node[train] (p) at (20,-11) {Policy $p_z$};
+\node[train] (c) at (120,-11) {Critic $v$};
+\node[box] (b) at (70,-11) {Rollout batch};
+\draw[arrSecondary] (s)--node[right] {condition} (q);
+\draw[arrSecondary] (q)--node[right] {initialize} (p);
+\draw[arrSecondary] (v)--node[right] {initialize} (c);
+\draw[arrSecondary] (r)--node[right] {score} (b);
+\draw[arrPrimary] (p)--node[above] {$b$} (b);
+\draw[arrPrimary] (c)--node[above] {predict} (b);
+\draw[arrSecondary] (q.east)-|([xshift=-12mm]b.north);
+\end{tikzpicture}
+\caption[The models behind one batch]{Blue boxes are fixed inputs.
+Purple boxes are trainable. The actor supplies a snapshot $b$ for
+sampling. The reference supplies the log probabilities used to price
+each sampled action.}
+\label{fig:ppo-roles}
+\end{figure}

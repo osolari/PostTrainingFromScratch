@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03", "04"],
+  "draft_chapters": ["01", "02", "03", "04", "05"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -53,5 +53,16 @@
     "beta": 1,
     "sampling": "4096 iid batches per size, child, sizes 1 and 32, seed 42 per size",
     "ascent": "200 exact steps, rate 1, child"
+  },
+  "ppo": {
+    "control": "book/saim/reference/ch04/control.json",
+    "checkpoint": "book/saim/reference/ch05/ppo.json",
+    "runs": "book/saim/reference/ch05/study.csv",
+    "policy": "5 tree logits, child, 4 complete replies",
+    "critic": "2 trainable prefix values, exact forced tails",
+    "size": 32, "mini": 8, "rounds": 16, "epochs": 4,
+    "gamma": 1, "beta": 1, "lambda": 0.95, "epsilon": 0.2,
+    "learning_rate": 0.25, "joint_gradient_norm_cap": 0.5,
+    "seeds": "0 through 15, checkpoint uses 0"
   }
 }

@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\draw[RuleDark] (64,-4)--(64,20);
+\fill[Primary] (64,10) rectangle (106.646,16);
+\fill[Negative] (19.866,0) rectangle (64,6);
+\node[anchor=east] at (63,13) {Count};
+\node[anchor=west] at (65,3) {Guard};
+\node[anchor=west,text=Primary] at (107,13) {$+0.0533$};
+\node[anchor=east,text=Negative] at (19,3) {$-0.0552$};
+\node at (64,-9) {Derivative in $z_D$};
+\end{tikzpicture}
+\caption[Reverse one gradient without resampling]{\MeasuredTag\quad
+Both gradients use the same 32 draws before any parameter update.
+Changing the payment on a single path reverses the sign.}
+\label{fig:ppo-swap}
+\end{figure}

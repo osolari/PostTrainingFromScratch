@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\w in {5/M,22/O,39/M,56/I,73/O,90/M,107/O,124/O}{
+ \node[fill=SecondaryPale,minimum size=10mm,rounded corners] at (\x,18) {$\w$};
+}
+\node[draw=Primary,rounded corners=2pt,minimum width=39mm,minimum height=9mm] (m) at (47,0) {Choose \tok{spreads}};
+\foreach \x/\w in {5/M,39/M,90/M}{
+ \node[fill=SAIMLavenderLight,draw=Primary,minimum size=10mm,rounded corners] at (\x,18) {$\w$};
+ \draw[arrPrimary] (\x,13)--(m);
+}
+\node[fill=NegativePale,rounded corners,minimum height=9mm] (d) at (111,0) {$g_D>0$};
+\draw[arrPrimary] (m)--node[above,font=\footnotesize] {shared row} (d);
+\end{tikzpicture}
+\caption[The gradient of an unobserved action]{All eight draws
+update the opening row. Three reach the fork. A negative advantage
+for the observed continuation increases the repeat logit.}
+\label{fig:ppo-mini}
+\end{figure}

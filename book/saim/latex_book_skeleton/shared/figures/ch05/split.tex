@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\cut/\name in {15/15.798/D,3/94.532/M}{
+ \node at (-6,\y) {$\name$};
+ \fill[Primary] (0,\y-3) rectangle (\cut,\y+3);
+ \fill[SAIMLavenderLight] (\cut,\y-3) rectangle (126,\y+3);
+ \node at (111,\y) {flat};
+}
+\foreach \x/\v in {0/0,15.798/.0376,94.532/.2251,126/.30}{
+ \draw[RuleDark] (\x,0)--(\x,-2);
+ \node[below] at (\x,-2) {$\v$};
+}
+\node[above] at (63,20) {Repeat probability $d$};
+\end{tikzpicture}
+\caption[Two gradients on a shared logit]{Dark bars mark active
+regions for the exact advantages at $q$. The two terms stop
+contributing at very different repeat probabilities.}
+\label{fig:ppo-split}
+\end{figure}

@@ -1,0 +1,105 @@
+\clearpage
+\section{What should the critic predict?}
+\label{sec:ppo-returns}
+
+Record one payment per action under the behavior policy,
+\begin{equation}\label{eq:ppo-frozen}
+ r^b_t=\mathbf1_{\{t=T,\ \mathrm{stop}\}}R(Y)
+       -\beta\log\frac{b(a_t\mid s_t)}{q(a_t\mid s_t)} .
+\end{equation}
+For a complete reply the sum is $R(Y)-\beta\log(b_Y/q_Y)$.
+Averaging over $Y\sim b$ yields $J(b)$ by the KL chain rule.
+Adding this cost changes expected raw reward into the regularized
+criterion. Distributing the same total cost across time preserves
+its undiscounted sum on each path.
+
+\input{shared/figures/ch05/return}
+
+\begin{notebox}[The survey's fifty-token example]
+\IllustrativeTag\quad Consider a different reply of length 50, a
+terminal score of $0.5$ and a mean sampled log ratio of $0.1$ nats
+over \emph{all} 50 actions. At $\beta=0.01$ the total charge is
+$0.01\times50\times0.1=0.05$ reward units. The return is $0.45$.
+A mean over only the first 49 positions would leave the final
+charge unknown. Neither the total nor the mean specifies an
+advantage at position 25.
+\end{notebox}
+
+During reuse we leave the payments unchanged. In particular,
+$\log p_t$ does not replace $\log b_t$ in the stored targets.
+The behavior policy determines both the data and the meaning of the
+advantages we compute from them. In Section~\ref{sec:ppo-clip} we
+will recover the exact cost of freezing those payments.
+
+\clearpage
+\subsection*{Freeze the prediction before fitting it}
+
+Write $v^-$ for the critic at collection, with the known forced
+suffix values included. The superscript distinguishes it from the
+parameters $v$ we will fit. At $\gamma=1$ we run the backward
+recursion from Chapter~\ref{ch:control},
+\begin{align}
+ \delta_t &= r^b_t+v^-(s_{t+1})-v^-(s_t),\nonumber\\
+ \widehat A_t&=\delta_t+\lambda\widehat A_{t+1},\qquad
+ u_t=v^-(s_t)+\widehat A_t .\label{eq:ppo-target}
+\end{align}
+Stop the trace at the end of the stored segment. Use zero as the
+successor value on a true stop. At a cut, keep the prediction for
+the successor. The program adds it to the last payment in a
+temporary copy so the original terminal-zero routine still applies.
+
+\sourcepart{03_returns}{18}{28}{Compute both targets once. The actor receives an advantage and the critic a return estimate.}{ppo-gae}
+\transcript[firstline=1,lastline=4]{03_returns}
+
+At initialization on $M$, the first two residuals are $+0.623399$
+and $-0.056165$. The rest vanish. For our choice $\lambda=0.95$,
+\[
+ \widehat A_1(M)=0.623399-0.95(0.056165)\simeq0.570042 .
+\]
+On $D$ the second residual becomes $+1.735594$. The same first
+action now receives $2.272214$. Why do the two estimates still
+average to $0.623399$ given $H$? Write $d_0=q(D\mid H)$. The
+expected second residual is
+\[
+ (1-d_0)A^q(H,M)+d_0 A^q(H,D)=0.
+\]
+So the opening has the same expected gradient for every $\lambda$
+at initialization, though any one batch may give different answers.
+If the critic overestimates $V^q(H)$ by $e$ with all other values
+exact, the first residual rises by $e$ and the second falls by $e$.
+The error left in the opening estimate on either path is
+$(1-\lambda)e$.
+
+\clearpage
+\subsection*{A diagnostic that uses the exact solution}
+
+A critic can be checked here without drawing another sample. For
+any behavior policy $b$, let $b_H$ denote its two-entry row after
+$H$ and use $q_H$ analogously. The true values are
+\[
+ V^b(x)=J(b),\qquad
+ V^b(H)=b_H^\top (R(M),R(D))^\top-\beta\DKL(b_H\Vert q_H),
+\]
+where the dot product uses column probability vectors.
+The root charge has already been paid on arrival at $H$.
+Subtracting it again would undervalue that continuation whenever
+the charge was positive.
+
+At the exact optimum $p_\beta$ in \eqref{eq:rl-gibbs}, take logs
+of the Gibbs law and rearrange. Every supported reply satisfies
+\[
+ R(y)-\beta\log\frac{p_\beta(y)}{q_y}=\beta\log Z_\beta .
+\]
+The regularized return is constant even though the four raw rewards
+are different.
+
+\transcript[firstline=5,lastline=9]{03_returns}
+\input{shared/figures/ch05/balance}
+
+Condition on any prefix and subtract the charges already paid.
+Every remaining completion has the same total future payment.
+With exact values all the TD residuals vanish, including the two
+at the forks. In this particular problem even a single sampled
+gradient then vanishes with an exact critic. A nonzero gradient at
+that test point warrants checking the critic, the stopping rule,
+the sign of the charge and which policy appears in each ratio.

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Can a clipped action keep gaining probability? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#1a1428; --purple:#34147e; --teal:#006b62; --slate:#595464;
+  --line:#dcd6e8; --wash:#f3f0fb; --amber:#864015;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#faf9fc; color:var(--ink); font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { width:100%; max-width:1100px; margin:auto; padding:20px 30px 44px }
+header,.row,.setting,.presets,.legend { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px }
+header { color:var(--purple); font-size:14px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+header b { letter-spacing:.1em; margin-right:12px }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1 { font-size:36px; font-size:clamp(29px,3.5vw,40px); line-height:1.15; letter-spacing:-.035em; margin:20px 0 9px }
+h2 { font-size:20px; line-height:1.3; letter-spacing:-.015em }
+#intro { max-width:930px; margin-bottom:18px }
+.lab { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.controls { display:grid; grid-template-columns:auto auto auto minmax(210px,1fr); align-items:end; gap:20px; background:var(--wash); padding:16px 20px }
+label,output { display:block; font-size:14px; font-weight:600 }
+select,input,button { display:block; cursor:pointer; font:inherit; color:var(--purple); min-height:38px }
+select,input { width:100%; margin:5px 0 0; min-width:0 }
+select,button { border:1px solid #bcb3d1; background:white; border-radius:7px; padding:4px 10px; font-size:14px; font-weight:600 }
+input { accent-color:var(--purple) }
+button:hover { border-color:var(--purple) }
+button[aria-pressed="true"] { color:white; background:var(--purple); border-color:var(--purple) }
+:focus-visible { outline:3px solid #006b94; outline-offset:3px }
+.presets { background:var(--wash); justify-content:flex-start; padding:0 20px 15px }
+.presets button { min-width:62px }
+.presets #reset { margin-left:auto }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); padding:14px 20px; gap:12px; border-bottom:1px solid var(--line) }
+dt,.legend,.tip { color:var(--slate); font-size:14px }
+dd { color:var(--purple); font-size:25px; font-weight:650; letter-spacing:-.025em }
+.metrics div:nth-child(3) dd { color:var(--teal) }
+#summary { padding:14px 20px 0 }
+#finding { margin-top:5px }
+.charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:14px 20px }
+article { border:1px solid var(--line); border-radius:10px; padding:13px; min-width:0; --color:var(--purple) }
+article:first-child { --color:var(--teal) }
+h3 { font-size:18px; line-height:1.3; color:var(--color); overflow-wrap:anywhere }
+.state { display:inline-block; color:var(--color); font-size:13px; font-weight:700 }
+.state.flat { color:var(--amber) }
+.formula { margin-top:6px; font-size:15px }
+svg { display:block; width:100%; margin:7px 0 0; height:auto }
+svg text { fill:var(--slate); font-size:13px }
+article dl { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:7px }
+article dd { font-size:18px; color:var(--color) }
+.legend { padding:0 20px 14px; justify-content:center; gap:8px 22px }
+.legend span::before { content:""; display:inline-block; width:21px; border-top:3px solid; margin:0 6px 3px 0 }
+.legend .dash::before { border-top:2px dashed }
+.legend .mark::before { width:10px; border-top:10px solid var(--ink); border-radius:50%; margin-bottom:0 }
+.legend .area::before { border-top:12px solid #f8e3cc; margin-bottom:0 }
+.note { background:var(--wash); padding:14px 20px; border-top:1px solid var(--line) }
+details { margin:18px 2px 0 }
+summary { cursor:pointer; font-weight:650; color:var(--purple) }
+details p { margin-top:10px; max-width:930px }
+.math { color:var(--purple); overflow-wrap:anywhere }
+@media(max-width:930px) {
+  main { padding:14px 16px 30px }
+  .controls { grid-template-columns:1fr 1.4fr 1fr; gap:10px }
+  .settingWrap { grid-column:1 / 4 }
+  input { margin:0 }
+  .charts { gap:10px; padding:12px }
+  article { padding:10px }
+  article dt { font-size:13px }
+  article dd { font-size:16px }
+}
+@media(max-width:740px) {
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .charts { grid-template-columns:minmax(0,1fr) }
+  .legend { justify-content:flex-start }
+  header b { display:none }
+  .controls { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .controls label { min-width:0 }
+  .policy,.settingWrap { grid-column:1 / 3 }
+  .policy { grid-row:2 }
+  .settingWrap { grid-row:3 }
+  .presets #reset { margin-left:0 }
+}
+@media(max-width:470px) {
+  main { padding:12px 8px 26px }
+  header { font-size:12px }
+  .controls,.metrics,.note { padding:12px }
+  .presets { padding:0 12px 12px; gap:6px }
+  #summary { padding:12px 12px 0 }
+  .presets button { min-width:40px; padding:3px 7px }
+  .charts { padding:12px 6px }
+  .legend { padding:0 12px 12px; gap:5px 16px }
+  .metrics dt { font-size:13px }
+  .metrics dd { font-size:22px }
+  article { padding:10px 7px }
+  article dd { font-size:15px }
+  select { padding:3px }
+  h3 { font-size:16px }
+  .formula { font-size:14px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>SAIM</b> Post-Training from Scratch</span><span>Chapter 5</span></header>
+<h1>Can a clipped action keep gaining probability?</h1>
+<p id="intro">The sky explanation has begun. Change only the logit for repeating the first word. Start at zero, then try +1 and +3. Which action still gives the actor a reason to increase the repeat logit?</p>
+<noscript>Enable JavaScript to run this exercise offline.</noscript>
+<section class="lab" aria-label="PPO at the second word">
+  <div class="controls">
+    <label>Reader
+      <select id="reader"><option value="child">Child</option><option value="student">Student</option></select>
+    </label>
+    <label class="policy">Rollout policy
+      <select id="old"><option value="initial">Initial · same as q</option><option value="later">Example · 10% repeats</option></select>
+    </label>
+    <label>Clip width ε
+      <select id="eps"><option>0.10</option><option selected>0.20</option><option>0.30</option></select>
+    </label>
+    <div class="settingWrap">
+      <div class="setting"><label for="shift">Repeat logit change Δz</label><output id="value" for="shift"></output></div>
+      <input type="range" id="shift" min="-1" max="3" step="0.01" value="1">
+    </div>
+  </div>
+  <div class="presets" role="group" aria-label="Choose a logit change">
+    <button type="button" id="back">−1</button><button type="button" id="zero">0</button>
+    <button type="button" id="one">+1</button><button type="button" id="three">+3</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <dl class="metrics" aria-label="Conditional repeat probabilities and ascent derivative">
+    <div><dt>Reference q</dt><dd id="ref"></dd></div>
+    <div><dt>Old probability</dt><dd id="before"></dd></div>
+    <div><dt>Current probability</dt><dd id="after"></dd></div>
+    <div><dt>Expected slope</dt><dd id="slope"></dd></div>
+  </dl>
+  <div id="summary" role="status" aria-live="polite" aria-atomic="true">
+    <h2 id="context"></h2>
+    <p id="finding"></p>
+  </div>
+  <div class="charts">
+    <article aria-labelledby="repeat">
+      <div class="row"><h3 id="repeat"></h3><span id="statusD" class="state"></span></div>
+      <p class="formula" id="formulaD"></p>
+      <div id="chartD"></div>
+      <dl>
+        <div><dt>Ratio ρ</dt><dd id="ratioD"></dd></div>
+        <div><dt>Term</dt><dd id="termD"></dd></div>
+        <div><dt>Slope</dt><dd id="slopeD"></dd></div>
+      </dl>
+    </article>
+    <article aria-labelledby="continue">
+      <div class="row"><h3 id="continue"></h3><span id="statusM" class="state"></span></div>
+      <p class="formula" id="formulaM"></p>
+      <div id="chartM"></div>
+      <dl>
+        <div><dt>Ratio ρ</dt><dd id="ratioM"></dd></div>
+        <div><dt>Term</dt><dd id="termM"></dd></div>
+        <div><dt>Slope</dt><dd id="slopeM"></dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="legend">
+    <span>PPO term</span><span class="dash">Unclipped extension</span>
+    <span class="area">Flat region</span><span class="mark">Current setting</span>
+  </div>
+  <p class="note" id="weight"></p>
+</section>
+<details>
+  <summary>Check the arithmetic and the two denominators</summary>
+  <p>Chapter 4 conditions the four saved replies on the matched opening H. At this fork only the demonstration M and the echo D remain. The fixed reference repeat probability is <span class="math">q = q(D) / [q(M) + q(D)]</span>. The two audiences exchange words but preserve the probabilities. All expectations on this page condition on reaching H.</p>
+  <p>The rollout policy repeats with probability <i>b</i>. Move its repeat logit by Δz and hold the continuation logit fixed. The current policy then repeats with probability <span class="math">p = b exp(Δz) / [1 − b + b exp(Δz)]</span>. The PPO ratios are <span class="math">ρ<sub>D</sub> = p/b</span> and <span class="math">ρ<sub>M</sub> = (1−p)/(1−b)</span>. Select the 10% example and set Δz to zero. Both ratios are one even though the old policy differs from q.</p>
+  <p>The frozen count head pays log 6 more for D than M. With KL price β = 1 and all later actions forced, the shaped return gap under the old policy is <span class="math">g = log 6 − log[b(1−q) / (q(1−b))]</span>. Subtract the old conditional mean to obtain <span class="math">A<sub>D</sub> = (1−b)g</span> and <span class="math">A<sub>M</sub> = −bg</span>. At initialization these are the exact Chapter 4 advantages. The 10% example is a constructed second snapshot. Both advantages stay fixed as the current logit moves.</p>
+  <p>For either action, maximize <span class="math">min(ρA, clip(ρ, 1−ε, 1+ε) A)</span>. Each plot has its own vertical scale in reward units. The two curves flatten at opposite ratio boundaries because ρ<sub>D</sub> rises while ρ<sub>M</sub> falls. On an active segment the slopes with respect to Δz are <span class="math">A<sub>D</sub> p(1−p)/b</span> and <span class="math">−A<sub>M</sub> p(1−p)/(1−b)</span>. At a corner the two one-sided slopes differ.</p>
+  <p>This experiment averages the actor terms exactly under the old policy. It omits the critic loss and entropy bonus. The slider changes a candidate policy by hand. A flat segment gives zero local slope for that term, while another action sharing the logit can still move its probability.</p>
+</details>
+</main>
+<script id="model">
+"use strict";
+// From reference/ch04/control.json. Both reader tags agree in role order.
+const qM = 0.5348662340443653, qD = 0.01730868758650756;
+const ref = qD/(qM+qD);
+const words = {child:["Air","spreads"], student:["Rayleigh","scattering"]};
+const logit = p => Math.log(p/(1-p));
+
+function point(b,shift,eps) {
+  const p = b*Math.exp(shift)/(1-b+b*Math.exp(shift));
+  const gap = Math.log(6)-(logit(b)-logit(ref));
+  function term(repeat) {
+    const a = repeat ? (1-b)*gap : -b*gap;
+    const ratio = repeat ? p/b : (1-p)/(1-b);
+    const edge = repeat ? 1+eps : 1-eps;
+    const knee = logit(repeat ? b*edge : 1-(1-b)*edge)-logit(b);
+    const state = Math.abs(ratio-edge)<1e-12 ? "corner" : shift>knee ? "flat" : "active";
+    const raw = a*ratio, value = Math.min(raw,a*edge);
+    const derivative = a*p*(1-p)*(repeat ? 1/b : -1/(1-b));
+    const slope = state==="corner" ? null : state==="flat" ? 0 : derivative;
+    return {a,ratio,edge,knee,state,raw,value,slope};
+  }
+  const D=term(true), M=term(false);
+  const slope = D.slope===null || M.slope===null ? null : b*D.slope+(1-b)*M.slope;
+  return {b,p,eps,shift,D,M,slope,value:b*D.value+(1-b)*M.value};
+}
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const signed = (v,n) => (v>0?"+":"")+v.toFixed(n).replace("-","−");
+const percent = p => (100*p).toFixed(2)+"%";
+const slopeText = x => x===null ? "Corner" : signed(x,6);
+const presets = {back:-1,zero:0,one:1,three:3};
+
+function chart(s,key) {
+  const {a,knee,value,state} = s[key];
+  const low = key==="D" ? 0 : a*1.10;
+  const high = key==="D" ? a*(1+s.eps)*1.22 : a*(.90-s.eps);
+  const x = z => 65+(z+1)*81;
+  const y = v => 151-136*(v-low)/(high-low);
+  const decimal = v => v.toFixed(key==="D" ? 2 : 3).replace("-","−");
+  const title = (key==="D"?"Repeat":"Continue")+" term versus logit change. "+
+    "Increasing to Δz = "+knee.toFixed(3)+", then flat. Current term "+value.toFixed(6)+", "+state+".";
+  const axes = [low,(low+high)/2,high].map(v=>
+    '<line x1="65" x2="389" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e6e0ec"/>'+
+    '<text text-anchor="end" x="60" y="'+(y(v)+4)+'">'+decimal(v)+'</text>').join("");
+  const ticks = [-1,0,1,2,3].map(z=>
+    '<text text-anchor="middle" x="'+x(z)+'" y="170">'+signed(z,0)+'</text>').join("");
+  const active = Array.from({length:81},(_,i)=>{
+    const z=-1+(1+knee)*i/80;
+    return x(z)+","+y(point(s.b,z,s.eps)[key].raw);
+  });
+  // Draw the unclipped continuation only as far as the top of the plot.
+  const pEnd = key==="D" ? s.b*high/a : 1-(1-s.b)*high/a;
+  const last = Math.min(3,logit(pEnd)-logit(s.b));
+  const tail = Array.from({length:41},(_,i)=>{
+    const z=knee+(last-knee)*i/40;
+    return x(z)+","+y(point(s.b,z,s.eps)[key].raw);
+  });
+  const liveX = x(s.shift), liveY = y(value);
+  return '<svg viewBox="0 0 405 197" role="img" aria-label="'+title+'">'+
+    '<rect x="'+x(knee)+'" y="15" width="'+(389-x(knee))+'" height="136" fill="#fbeedd"/>'+
+    axes+ticks+'<line x1="'+x(knee)+'" x2="'+x(knee)+'" y1="15" y2="151" stroke="#ad7845" stroke-dasharray="3 3"/>'+
+    '<polyline fill="none" stroke="#726980" stroke-width="2" stroke-dasharray="5 4" points="'+tail.join(" ")+'"/>'+
+    '<polyline fill="none" stroke="currentColor" style="color:var(--color)" stroke-width="3.5" points="'+active.join(" ")+" 389,"+y(a*s[key].edge)+'"/>'+
+    '<line x1="'+liveX+'" x2="'+liveX+'" y1="'+liveY+'" y2="151" stroke="#1a1428"/>'+
+    '<circle cx="'+liveX+'" cy="'+liveY+'" r="5.5" fill="#1a1428" stroke="white" stroke-width="1.5"/>'+
+    '<text x="227" y="191" text-anchor="middle">Repeat logit change Δz</text></svg>';
+}
+
+function render() {
+  const [first,second] = words[el("reader").value];
+  const b = el("old").value==="initial" ? ref : .10;
+  const s = point(b,Number(el("shift").value),Number(el("eps").value));
+  el("value").textContent = signed(s.shift,2);
+  for(const [id,n] of Object.entries(presets)) {
+    el(id).setAttribute("aria-pressed",String(n===s.shift));
+  }
+  el("ref").textContent = percent(ref);
+  el("before").textContent = percent(s.b);
+  el("after").textContent = percent(s.p);
+  el("slope").textContent = slopeText(s.slope);
+  el("context").textContent = "After “"+first+"”, repeat or continue?";
+  el("repeat").textContent = "D · Repeat “"+first+"”";
+  el("continue").textContent = "M · Continue with “"+second+"”";
+  for(const key of ["D","M"]) {
+    const row = s[key];
+    el("formula"+key).textContent = signed(row.a,6)+" × "+(key==="D"?"min":"max")+"(ρ, "+row.edge.toFixed(2)+")";
+    el("formula"+key).setAttribute("aria-label","Advantage "+row.a.toFixed(6)+" times the "+
+      (key==="D"?"minimum":"maximum")+" of the ratio and "+row.edge.toFixed(2));
+    el("chart"+key).innerHTML = chart(s,key);
+    el("ratio"+key).textContent = row.ratio.toFixed(4);
+    el("term"+key).textContent = signed(row.value,5);
+    el("slope"+key).textContent = slopeText(row.slope);
+    const status = el("status"+key);
+    status.textContent = {flat:"Flat",active:"Active",corner:"Corner"}[row.state];
+    status.className = "state "+row.state;
+  }
+  let message;
+  if (s.slope===null) {
+    message = "A term is exactly at the corner. Its left and right slopes differ.";
+  } else if (s.M.state==="flat") {
+    message = "Both terms are flat. Keep increasing Δz to see the repeat probability rise while the surrogate stays constant.";
+  } else if (s.D.state==="flat") {
+    message = "The repeat term is flat, but the negative advantage on “"+second+"” still favors making that word less likely. This increases the chance of a repeat.";
+  } else if (s.D.ratio<1-s.eps) {
+    message = "The repeat ratio fell below the lower edge. Its advantage is positive, so the term still rewards an increase.";
+  } else {
+    message = "Both terms favor an increase in the repeat logit. The count head gives extra credit for repeating the first word.";
+  }
+  el("finding").textContent = message;
+  el("weight").textContent = "The repeat term flattens at Δz ≈ "+s.D.knee.toFixed(3)+
+    " and the continuation term at Δz ≈ "+s.M.knee.toFixed(3)+". Weight the terms and slopes by the old probabilities "+
+    percent(s.b)+" for D and "+percent(1-s.b)+" for M. The expected PPO term at this fork is "+signed(Math.abs(s.value)<1e-12?0:s.value,6)+".";
+}
+for (const id of ["reader","old","eps","shift"]) el(id).addEventListener("input",render);
+for (const [id,n] of Object.entries(presets)) {
+  el(id).addEventListener("click",()=>{ el("shift").value=String(n); render(); });
+}
+el("reset").addEventListener("click",()=>{
+  el("reader").value="child";
+  el("old").value="initial";
+  el("shift").value="1";
+  el("eps").value="0.20";
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -14,8 +14,10 @@ def pack():
     OUT.mkdir(parents=True, exist_ok=True)
     files = [BOOK / "README_COMPANION_CODE.md", BOOK / "tools/run_chapter.py",
              BOOK / "reference/ch02/sft_parent.json", BOOK / "reference/ch03/reward.json",
-             BOOK / "reference/ch04/control.json"]
-    chapters = {1: "sky.html", 2: "masks.html", 3: "selection.html", 4: "control.html"}
+             BOOK / "reference/ch04/control.json", BOOK / "reference/ch05/ppo.json",
+             BOOK / "reference/ch05/study.csv"]
+    chapters = {1: "sky.html", 2: "masks.html", 3: "selection.html", 4: "control.html",
+                5: "clipping.html"}
     for number, exercise in chapters.items():
         chapter = f"ch{number:02}"
         folder = BOOK / chapter
@@ -26,7 +28,7 @@ def pack():
         files.extend(sorted((BOOK / "reference" / chapter).glob("step_*.txt")))
         files.extend([folder / exercise, folder / "check_with_torch.py"])
     with TemporaryDirectory(dir=OUT) as temp:
-        archive = Path(temp) / "Chapters-1-4-Tiny-Lab.zip"
+        archive = Path(temp) / "Chapters-1-5-Tiny-Lab.zip"
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
             for file in files:
                 bundle.write(file, file.relative_to(ROOT))
@@ -36,7 +38,7 @@ def pack():
             subprocess.run([sys.executable, "-B", "book/saim/tools/run_chapter.py",
                             str(number), "--check"], check=True, cwd=temp, stdout=subprocess.DEVNULL)
         archive.replace(OUT / archive.name)
-        print("Checked all four chapters from", OUT / archive.name)
+        print("Checked all five chapters from", OUT / archive.name)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,190 @@
+\clearpage
+\section{Training on a batch more than once}
+\label{sec:ppo-train}
+
+We now have everything needed for a PPO update. Our actor has five
+logits. Our critic has two scalar predictions. Both receive a
+gradient on each minibatch. Let $\mathcal D_i$ be the decision
+positions of reply $i$. Every reply contributes the opening. Only
+$M,D$ add the fork. For $B$ replies maximize
+\begin{equation}\label{eq:ppo-full}
+ \frac1B\sum_{i=1}^B\sum_{t\in\mathcal D_i}
+ \left[C_\epsilon(\rho_{it},\widehat A_{it})
+  -\tfrac12(v(s_{it})-u_{it})^2
+  +c\,\mathcal H(p_{s_{it}})\right].
+\end{equation}
+Here $\mathcal H(w)=-\sum_j w_j\log w_j$ is entropy in nats.
+This is a choice of coefficients and reduction for the combined
+objective in \citet[Eq.~9]{ppo}. We set $c=0$ in the main comparison
+to preserve Chapter~\ref{ch:control}'s objective as our benchmark.
+
+\input{shared/figures/ch05/grad}
+
+The critic's contribution to the ascent direction is $u_{it}-v(s_{it})$.
+All three stored numbers $\widehat A_{it},u_{it},\log b_{it}$ remain
+fixed when we differentiate. The entropy term evaluates the current
+row at the sampled prefix. By the softmax Jacobian,
+\[
+ \partial_{z_j}\mathcal H(w)
+ =-\sum_i (1+\log w_i)w_i(\mathbf1_{\{i=j\}}-w_j)
+ =-w_j(\log w_j+\mathcal H(w)).
+\]
+Both the entropy and the value error are summed over visits. A
+minibatch with more visits to $H$ trains its value more often.
+An implementation sharing actor and critic weights would also have
+to sum their gradients on the shared entries.
+
+\clearpage
+\subsection*{Read one update in the code}
+
+The inner loop skips a missing fork and ignores padding. It uses
+the current row to differentiate the sampled log probability.
+In the code, \tok{r} denotes $\rho$, \tok{slope} denotes
+$\partial C_\epsilon/\partial\rho$, and \tok{x} denotes the current
+probability of word $j$. The offset selects the appropriate block
+of logits.
+
+\sourcepart{04_clip}{37}{55}{Accumulate gradients before dividing by the number of replies.}{ppo-joint}
+
+Two counters answer different questions. The first counts ratios
+outside $[1-\epsilon,1+\epsilon]$. The second counts nonzero
+advantages on the flat part of the objective. Every flat term lies
+outside the band with our boundary convention. A ratio outside the
+band may still have an active slope.
+
+\begin{notebox}[The gradient at collection]
+At $p=b=q$ every ratio equals one. Weight one example per leaf by
+$q_y$, use the exact Chapter~\ref{ch:control} advantages and set
+$c=0$. The actor must recover \eqref{eq:rl-reach}. Step 4 gives
+\transcript[firstline=7]{04_clip}
+The last two entries sum to zero, as do the first three. A common
+shift within either row leaves the policy unchanged.
+\end{notebox}
+
+\clearpage
+\subsection*{The first eight replies}
+
+Each round collects 32 fresh replies. Each epoch shuffles those
+same records into four minibatches of eight. For the main run we use
+four epochs, $\epsilon=0.2$, $\lambda=0.95$ and a learning rate
+of $0.25$. Start with seed zero. The first minibatch in shuffled
+order is \tok{MOMIOMOO}. There are three visits to $H$ and all
+continue with \tok{spreads}.
+
+At the opening, $M$ has estimated advantage $a=0.570042$. The
+corresponding advantages for $O$ and $I$ are $-0.531378$ and
+$-1.224526$. With $h=q(H)$ the opening derivative is
+\[
+ g_H=\frac{3(1-h)a-h[4(-0.531378)-1.224526]}{8}
+     \simeq0.326956 .
+\]
+At the fork, each $M$ contributes its negative advantage times a
+negative score for the unchosen repeat,
+\[
+ g_D=\frac38(-0.056165)(-0.031346)\simeq0.0006602,
+ \qquad g_M=-g_D .
+\]
+
+\input{shared/figures/ch05/minibatch}
+
+The first joint gradient norm is $0.45422$, below our cap of $0.5$.
+The repeat log odds therefore change by
+$0.25(g_D-g_M)\simeq0.0003301$. Its probability rises by a factor
+of about $1.00032$. The change is small but unambiguous.
+
+This is how the absent reply receives an update. We saw what
+happened when we continued with \tok{spreads}, and the critic
+expected slightly more. The initial critic had access to the exact
+average over both continuations. A critic fitted only on these three
+visits would have very different information.
+
+\clearpage
+\subsection*{Which quantity does the optimizer limit?}
+
+Stack the five actor and two critic gradients as $g\in\R^7$.
+If its norm exceeds $C=0.5$, rescale the whole vector by
+$C/\norm{g}$. The norm of one parameter step is then at most
+$\eta C=0.125$. The shared scale couples the two updates even
+though the actor and critic have disjoint parameters.
+
+\sourcepart{05_train}{38}{45}{Clip the Euclidean norm before taking a joint ascent step.}{ppo-norm}
+\transcript[firstline=1,lastline=4]{05_train}
+
+Each line reports the norm before rescaling and the three root
+ratios \emph{after} the step. Their denominator stays fixed for
+the entire round.
+
+\input{shared/figures/ch05/ratios}
+
+The fourth minibatch has no $O$. Its probability still moves
+because all three logits enter the root softmax. In four steps all
+three ratios have crossed their respective thresholds, even though
+none of those steps required norm clipping.
+
+For a single logit row $\norm{\nabla\log p(a)}=\norm{e_a-p}\le
+\sqrt2$. Integrating along a step gives
+$|\Delta\log p(a)|\le\sqrt2\,\eta C$.
+After four steps this bound on cumulative log movement is four
+times as large. No fixed per-step norm cap enforces the same
+probability band through arbitrarily many updates.
+
+\clearpage
+\subsection*{What stays frozen through four epochs?}
+
+The outer loop builds one immutable tuple of examples. The inner
+loop shuffles indices, then updates only the seven parameters.
+The call to \tok{loss} recomputes $p$ each time. Its baseline,
+advantages and log-probability denominators come from the stored
+examples.
+
+\sourcepart{05_train}{63}{76}{Keep the call to the collector outside the epoch loop.}{ppo-epochs}
+\transcript[firstline=5,lastline=12]{05_train}
+
+The counters \tok{out} and \tok{flat} are recomputed on all 52
+decisions after each epoch, including 32 openings and twenty
+visits to $H$. The entry \tok{cap} counts rescaled minibatches
+within the epoch. The divergences use all four leaves. The value
+loss still measures fit to the old targets.
+
+At the end of the first epoch all 32 root terms are flat. With
+disjoint rows and no entropy bonus, the opening probabilities stay
+fixed for the rest of this round. The fork can still move.
+The conditional repeat probability ends at approximately $0.03161$,
+up from $0.03135$. The full probability of $D$ rises from $0.01731$
+to $0.02099$, largely because we open with \tok{Air} more often.
+
+The final two lines compare the learned critic with \eqref{eq:ppo-goal}
+at the new policy and its exact continuation value. A small loss on
+yesterday's targets would give no guarantee of matching those values.
+
+\clearpage
+\subsection*{Refresh the batch and resume a run}
+
+At the round boundary replace $b$ by the updated policy, retain
+$q$, generate new replies and compute their targets with the new
+critic. Starting a new pass over the old examples with a refreshed
+denominator would silently attribute them to the wrong policy.
+
+\input{shared/figures/ch05/restart}
+
+We checkpoint only at this boundary. The file holds the actor,
+critic, completed round count, reader, reward rule, reference,
+reward vector and training settings. We use plain gradient ascent
+without optimizer memory. A separate deterministic random stream
+for each round and purpose lets us reconstruct the next draws and
+shuffles from the seed and round number.
+
+\sourcepart{05_train}{48}{57}{Separate the sampling stream from the order in which we train on the batch.}{ppo-stream}
+
+From \tok{book/saim/ch05/01\_main-chapter-code}, compare these runs.
+\begin{lstlisting}[style=console]
+python3 step_05_train.py --rounds 8 --save half.json
+python3 step_05_train.py --resume half.json --rounds 8 --save end.json
+python3 step_05_train.py --rounds 16 --save whole.json
+\end{lstlisting}
+The two final files agree byte for byte on the tested interpreter.
+The saved run has $p_M\simeq0.701375$ and $p_D\simeq0.136221$.
+To resume in the middle of an epoch we would also need the batch
+with its old predictions, the order, the cursor and the state of
+the shuffle stream. An optimizer with momentum would require its
+accumulated state as well.

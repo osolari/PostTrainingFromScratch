@@ -34,7 +34,7 @@
 \frontmatter
 \hypersetup{pageanchor=true}
 \begingroup
-\setstretch{0.93}\small
+\normalsize
 \setlength{\parskip}{0pt}
 \tableofcontents
 \endgroup
@@ -53,14 +53,17 @@
 \mainmatter
 \input{chapters/ch01/chapter.tex}
 \input{chapters/ch02/chapter.tex}
+\addtocontents{toc}{\protect\clearpage}
 \input{chapters/ch03/chapter.tex}
 \input{chapters/ch04/chapter.tex}
+\input{chapters/ch05/chapter.tex}
 
 \appendix
 \input{chapters/90-solutions.tex}
 \input{chapters/ch02/solutions}
 \input{chapters/ch03/solutions}
 \input{chapters/ch04/solutions}
+\input{chapters/ch05/solutions}
 
 \backmatter
 \input{chapters/99-references.tex}

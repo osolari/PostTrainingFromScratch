@@ -1,0 +1,31 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \i in {1,...,7}{\node[text=Muted] at (13+16*\i,34) {$\i$};}
+\foreach \y/\name in {23/{$M$},10/{$D$},-3/{Cut $D$}}{
+ \node[anchor=east] at (18,\y) {\name};
+ \foreach \i in {1,...,7}{
+  \fill[SAIMLavenderLight] (5.5+16*\i,\y-5) rectangle ++(15,10);
+ }
+}
+\foreach \i/\w in {1/Air,2/spreads,3/blue,4/light,5/around}{
+ \node at (13+16*\i,23) {\w};
+}
+\foreach \i/\w in {1/Air,2/Air,3/spreads,4/blue,5/light,6/around}{
+ \node at (13+16*\i,10) {\w};
+ \node at (13+16*\i,-3) {\w};
+}
+\foreach \x/\y in {109/23,125/10}{
+ \node[fill=Secondary,minimum width=15mm,minimum height=10mm,text=white] at (\x,\y) {stop};
+}
+\foreach \y in {23,-3}{
+ \node[fill=white,draw=RuleDark,dashed,minimum width=15mm,minimum height=10mm] at (125,\y) {pad};
+}
+\draw[arrPrimary] (109,-9)--(109,-14)--(75,-14);
+\node[anchor=east,text=Primary] at (75,-14) {Predict what remains};
+\end{tikzpicture}
+\caption[Two identical masks, two different endings]{The top and
+bottom records both end in padding. Only the top one has already
+received a terminal score.}
+\label{fig:ppo-tape}
+\end{figure}

@@ -1,0 +1,136 @@
+\clearpage
+\section*{Exercises}
+\phantomsection
+\addcontentsline{toc}{section}{Exercises}
+\markboth{Chapter 5 exercises}{}
+Use the child tree, the count reward, $\epsilon=0.2$ and
+$\beta=\gamma=1$. Unless stated otherwise, the behavior policy $b$
+equals the reference $q$. Write $p$ for the current policy and $H$ for \tok{Air}.
+
+\begin{exercise}[An invisible selection step]\label{ex:ppo-selection}
+A worker draws twice from $q$, keeps the higher score and logs the
+winner's token probabilities under $q$. All initial ratios are one.
+Does this certify on-policy sampling? Use the frequency of $D$
+to explain your answer.
+\hyperref[sol:ppo-selection]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Two comparisons on one path]\label{ex:ppo-two}
+Suppose $b(H)=0.60$, $b(D\mid H)=0.04$, $p(H)=0.66$ and
+$p(D\mid H)=0.036$. On a stored $D$, compute both nontrivial
+PPO ratios, their product and the full shaped return recorded at
+collection. Why can the product be below one while $b_D/q_D>1$?
+\hyperref[sol:ppo-two]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A nonnegative divergence estimate]\label{ex:ppo-nats}
+For positive policies on the same tree, put
+$f(u)=u-1-\log u$ and $\rho_t=p(a_t\mid s_t)/b(a_t\mid s_t)$.
+Prove that $\sum_t f(\rho_t)$ is nonnegative on every path and
+identify its expectation under $b$. Which way does the KL run?
+\hyperref[sol:ppo-nats]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A mask applied too late]\label{ex:ppo-pad}
+A padded rollout uses $-\infty$ for both log probabilities at
+inactive positions. A program exponentiates their difference,
+multiplies by a binary mask and reports a nonfinite loss.
+Give a repair and a regression test that also checks the gradient.
+\hyperref[sol:ppo-pad]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Paying twice]\label{ex:ppo-double}
+Suspect that a collector subtracts the same KL charge twice.
+Design a test using all four leaves and two prices. Distinguish
+the bug from accidentally replacing the reference by the behavior
+policy. Why would the initial checkpoint hide both errors?
+\hyperref[sol:ppo-double]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{What survives clipping?}
+
+\begin{exercise}[Combining identical actions]\label{ex:ppo-group}
+Two visits to the same state and action have estimated advantages
+$+1$ and $-1$. Can we average the advantages before applying
+PPO clipping? Check $\rho=1.4$. Which two sums would let us
+compress many such visits exactly for the actor objective?
+\hyperref[sol:ppo-group]{Solution.}
+\end{exercise}
+
+\begin{exercise}[When both branches go flat]\label{ex:ppo-bends}
+Use the exact Chapter 4 advantages at $H$. Increase
+$d=p(D\mid H)$ from $d_0=q(D\mid H)$. At which two values
+do the $D$ and $M$ terms respectively become flat? How far can
+the repeat ratio rise before the last slope vanishes?
+\hyperref[sol:ppo-bends]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Does the baseline still cancel?]\label{ex:ppo-baseline}
+At $d=2d_0$, subtract a constant $c$ with $0<c<A(H,D)$
+from both exact fork advantages. For a visit to $H$, derive the
+change in the derivative with respect to $d$ of the expected
+clipped objective. Compare with the unclipped answer.
+\hyperref[sol:ppo-baseline]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A denominator with no memory]\label{ex:ppo-alias}
+At every pass a program sets the denominator to a detached copy
+of the current probability. Why can it pass a first-gradient
+check? On a stored $D$, double $d$ from $d_0$ and give a test
+that distinguishes its repeat gradient from the correct one.
+\hyperref[sol:ppo-alias]{Solution.}
+\end{exercise}
+
+\begin{exercise}[The first effect of the clip width]\label{ex:ppo-width}
+Compare $\epsilon=0.1$ and $0.3$ on a fixed rollout batch.
+When can the two training runs first diverge solely because of
+the width? Design a controlled experiment that guarantees
+a difference in the actor gradients.
+\hyperref[sol:ppo-width]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{What should we preserve?}
+
+\begin{exercise}[Counting the same failure twice]\label{ex:ppo-length}
+Mean reply length and echo frequency both rise during training.
+Are they independent evidence of two failures? Count the stop.
+Can two policies match both statistics and disagree on exact
+hits? Give a probability transfer that settles the question.
+\hyperref[sol:ppo-length]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A floor on the ice reply]\label{ex:ppo-floor}
+Require $p_I\ge q_I$ on this menu. Use the saved Gibbs optimum
+$u=p_{\beta=1}$ and Chapter 4's objective gap to compute the
+best feasible $p_M$ and the cost of the constraint in reward units.
+Minimize over all distributions on the four replies.
+\hyperref[sol:ppo-floor]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Entropy of a whole reply]\label{ex:ppo-entropy}
+An entropy bonus sums current row entropies along paths sampled
+from $b$. Compare its population derivative in the root logit
+$z_H$ with that of the entropy of $p$ over replies. Derive the
+missing term at $p=b=q$ for independent root and fork logits.
+\hyperref[sol:ppo-entropy]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A restart that changes the critic]\label{ex:ppo-target}
+The intended critic target is the stored advantage plus the value
+at collection. After a restart a program adds the stored advantage
+to the current prediction and detaches that sum. Construct a
+single-state example in which this reverses the critic update.
+What data would prevent the error?
+\hyperref[sol:ppo-target]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Fresh draws or another pass?]\label{ex:ppo-fresh}
+Compare four passes over $B$ replies with four successive fresh
+batches of $B$, one pass each. Use identical minibatch sizes.
+Which costs match? Add a comparison at fixed rollout count.
+How would you quantify uncertainty in the resulting hit rates
+when you can enumerate the tree?
+\hyperref[sol:ppo-fresh]{Solution.}
+\end{exercise}

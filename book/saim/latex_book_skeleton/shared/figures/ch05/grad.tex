@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+ box/.style={rounded corners=2pt,minimum width=31mm,minimum height=9mm,draw=RuleDark}]
+\foreach \y/\stored/\op/\var in {18/{$\log b_t,\ \widehat A_t$}/{Clipped term}/{$z$},0/{$u_t$}/{Squared error}/{$v$}}{
+ \node[box,fill=SecondaryPale] (a\y) at (15,\y) {\stored};
+ \node[box] (b\y) at (66,\y) {\op};
+ \node[box,fill=SAIMLavenderLight] (c\y) at (117,\y) {\var};
+ \draw[arrSecondary,dashed] (a\y)--(b\y);
+ \draw[arrPrimary] (b\y)--(c\y);
+}
+\node[text=Secondary] at (15,30) {Stored targets};
+\node at (66,30) {Differentiate};
+\node[text=Primary] at (117,30) {Update};
+\end{tikzpicture}
+\caption[Two gradients from the same visit]{Dashed arrows supply
+constants. The two parameter blocks learn from different targets.
+An optional entropy bonus contributes to the actor alone.}
+\label{fig:ppo-grad}
+\end{figure}

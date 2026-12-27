@@ -1,0 +1,44 @@
+\chapter[Reinforcement learning from human feedback with PPO]{Reinforcement learning from human feedback with PPO}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 5}}
+\label{ch:ppo}
+\chaptermark{Learning from feedback with PPO}
+\renewcommand{\codechapter}{ch05}
+
+\chapterpromise[The answer nobody sampled]{We draw 32 replies to the
+child's question. None begins with \tok{Air Air}. After training on
+those replies, will the policy be more or less likely to repeat
+\tok{Air} the next time it has the chance?}
+
+\input{shared/figures/ch05/empty}
+
+In Chapter~\ref{ch:control} we could inspect every reply before each
+gradient step. Now we have to spend a sample to learn what happened.
+Once we have paid to generate a batch, it is tempting to use it again.
+But the first update changes the policy. What does the second update
+estimate?
+
+We will implement proximal policy optimization (PPO) and test its
+answer against a problem we can still solve exactly. Follow the
+probability of a repeat \emph{given} the first word. That isolates
+the decision to say it again.
+
+\begin{objectives}
+Collect a batch, compute token rewards and train a policy and critic.
+Derive what the clipped objective measures. Find two policies that it
+rates equally even though one improves our objective and the other
+makes it worse.
+\end{objectives}
+
+Run all six steps from the repository root with Python 3.10 or later.
+The required lab uses the standard library.
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 5 --check
+\end{lstlisting}
+
+\input{chapters/ch05/sections/01-roles}
+\input{chapters/ch05/sections/02-rollouts}
+\input{chapters/ch05/sections/03-returns}
+\input{chapters/ch05/sections/04-clip}
+\input{chapters/ch05/sections/05-train}
+\input{chapters/ch05/sections/06-pipeline}
+\input{chapters/ch05/exercises}

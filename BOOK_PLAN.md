@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–4 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–5 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -107,7 +107,7 @@ Survey §5, Appendices B, E.3, F and H. What prevents repeated use of the same s
 5. **PPO trainer.** Implement minibatch reuse, advantage calculation, gradient clipping, stability diagnostics and restart from a saved checkpoint.
 6. **RLHF pipeline.** Connect the SFT checkpoint, scorer and trainer. Use InstructGPT and Llama 2 to examine pretraining-data mixing, multiple reward objectives and retention.
 
-**Experiment.** Plot reward, reference divergence, response length, independent preference quality and retained capabilities together. Swap the scorer and verify that rewards and gradients respond.
+**Experiment.** On the four-reply child tree, an entire interval of policies shares the same clipped gain. Some improve the regularized objective and others lower it. In the [16-seed study](book/saim/reference/ch05/study.csv) four passes beat one and sixteen on mean distance to Chapter 4’s optimum at equal generation budgets. Dropping ratio clipping at four passes reduced that gap further. The score rises while exact hits fall late in training. Changing the reward on identical draws reverses the repeat gradient. A pretraining term retains more ice mass at a cost in hits. See the [interactive slopes](book/saim/ch05/clipping.html), [saved run](book/saim/reference/ch05/ppo.json) and [limits of the evidence](reports/C007/README.md).
 
 ## Part III · Direct preferences and alternative policy optimization
 

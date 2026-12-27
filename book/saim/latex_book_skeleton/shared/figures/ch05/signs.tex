@@ -1,0 +1,32 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\sign in {0/{+1},72/{-1}}{
+ \begin{scope}[shift={(\x,0)}]
+ \node at (27,54) {Advantage $\sign$};
+ \fill[SecondaryPale] (18,0) rectangle (36,45);
+ \draw[RuleDark] (27,0)--(27,45);
+ \foreach \u/\v in {0/0.4,18/0.8,27/1,36/1.2,54/1.6}{
+  \draw[RuleDark] (\u,0)--(\u,-1);
+  \node[below] at (\u,-1) {$\v$};
+ }
+ \node at (27,-12) {Ratio $\rho$};
+ \draw[Ink] (0,45)--(0,0)--(54,0);
+ \end{scope}
+}
+\foreach \y/\a/\b in {7.5/0.6/{-1.4},22.5/1/{-1},37.5/1.4/{-0.6}}{
+ \node[anchor=east] at (0,\y) {$\a$};
+ \node[anchor=east] at (72,\y) {$\b$};
+}
+\draw[Primary,very thick] (0,0)--(36,30)--(54,30);
+\draw[Negative,very thick] (72,30)--(90,30)--(126,0);
+\draw[RuleDark,dashed,thick] (36,30)--(54,45) (72,45)--(90,30);
+\node[text=Primary] at (45,24) {flat};
+\node[text=Negative] at (81,24) {flat};
+\end{tikzpicture}
+\caption[Two signs, two different plateaus]{Vertical axes show the
+contribution to the maximized objective. Dashed extensions give the
+unclipped lines. The shaded band is $[0.8,1.2]$. The vertical origins
+differ between panels.}
+\label{fig:ppo-signs}
+\end{figure}

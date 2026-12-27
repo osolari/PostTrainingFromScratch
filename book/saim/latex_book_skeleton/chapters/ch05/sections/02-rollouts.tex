@@ -1,0 +1,93 @@
+\clearpage
+\section{What must a rollout remember?}
+\label{sec:ppo-rollouts}
+
+A rollout begins with a prompt and ends when the policy stops
+or the collector runs out of space. Use a buffer of seven predictions
+per reply, including the stop. Store a token, a validity bit, and the
+two log probabilities $\log b_t$ and $\log q_t$ for each position.
+Here $b_t$ abbreviates $b(a_t\mid s_t)$. A prediction of the value
+before every live action and one at the end complete the record.
+
+\input{shared/figures/ch05/tape}
+
+\sourcepart{02_rollouts}{11}{19}{An immutable record. The last two flags distinguish stopping from running out of space.}{ppo-record}
+
+For a batch of $B$ replies we can stack the token arrays into
+$B\times7$ matrices. The value arrays have $T_i+1$ live entries in
+record $i$. A rectangular implementation can pad them to eight.
+The row for $M$ has six active predictions and seven values.
+
+There are two reasons a gradient contribution can vanish. A
+padding slot was never sampled and has no likelihood. A forced action
+was sampled with probability one. It contributes zero to the actor
+gradient but takes time in the advantage recursion. We retain all
+seven actions of $D$, even though only two require a choice.
+
+\clearpage
+\subsection*{Sampling exactly the policy we record}
+
+All three probabilities at the root and both at $H$ are positive.
+Index the leaves by $j=0,1,2,3$ in menu order. A single categorical
+draw from $(b_M,b_O,b_I,b_D)$ has the same law as sampling the tree
+token by token, by \eqref{eq:rl-factor}. It also tells us the unique
+sequence of visited states.
+
+\sourcepart{02_rollouts}{22}{26}{Look up the log probabilities of the actual decisions. Forced actions contribute zero.}{ppo-logs}
+\sourcepart{02_rollouts}{46}{54}{Draw with replacement. Recompute ratios only for active predictions.}{ppo-draw}
+
+\transcript{02_rollouts}
+
+Read the first line as a sequence of 32 independent draws before
+shuffling. Duplicates count separately. We see twenty $M$, seven
+$O$, five $I$ and no $D$. The next three lines are explicit test
+records, including two versions of the missing reply.
+
+In the third test the collector stopped just before $D$ could emit
+its stop. The six words identify which reply it would finish.
+The environment has paid nothing yet. We use this deliberately
+short buffer only to test the bootstrap. All training draws finish.
+
+\begin{notebox}[The first invariant]
+Recompute every sampled log probability with the policy we just
+copied. Each $\rho_t$ should equal one. A mismatch can reveal a
+shifted target, different temperature or stale checkpoint. The check
+cannot detect a collector that selected winners and then logged
+the likelihoods of the unfiltered proposal.
+\end{notebox}
+
+\clearpage
+\subsection*{Which distribution does a ratio change?}
+
+For one prefix and any fixed function $f$, changing the measure of
+the next action is exact whenever $p(\cdot\mid s)\ll b(\cdot\mid s)$,
+\[
+ \E_{a\sim b(\cdot\mid s)}[\rho(s,a)f(s,a)]
+ =\sum_a p(a\mid s) f(s,a).
+\]
+In expectation, summing over the old batch still weights each
+prefix by its probability under $b$. The local ratio changes what
+we do there. It leaves the chance of getting there untouched.
+
+\input{shared/figures/ch05/reach}
+
+For the indicator of a repeated word at the fork, multiplying by
+the local ratio alone gives
+\[
+ \E_b[\mathbf1_{\{Y=D\}}\rho(H,D)]
+   =b(H)\,p(D\mid H).
+\]
+We wanted $p(H)p(D\mid H)$. On this tree, multiplying also by
+$\rho(x,H)$ supplies exactly the missing change of measure.
+For a complete trajectory the product telescopes to
+\[
+ W(Y)=\prod_{t=1}^T\rho(s_t,a_t)=\frac{p(Y)}{b(Y)} .
+\]
+A fixed terminal statistic $f(Y)$ therefore satisfies
+$\E_b[W(Y)f(Y)]=\E_p f(Y)$.
+
+How noisy can this be? For a fixed $p$ we have $\E_b W=1$ and
+$\Var_b W=\sum_y p_y^2/b_y-1$. A single leaf with small $b_y$ and
+appreciable $p_y$ can dominate the second moment. PPO works with
+local ratios. To understand the price of this approximation, we
+first need to decide which advantage to assign each action.

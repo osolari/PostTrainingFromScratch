@@ -6,9 +6,9 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
-## Run the four chapters in Python
+## Run the five chapters in Python
 
-Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. Keep all four chapter folders and `reference/` together. Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. The Python standard library is sufficient.
+Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. Keep all five chapter folders and `reference/` together. Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. The Python standard library is sufficient.
 
 ```bash
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
@@ -16,9 +16,10 @@ python3 book/saim/tools/run_chapter.py 1 --check
 python3 book/saim/tools/run_chapter.py 2 --check
 python3 book/saim/tools/run_chapter.py 3 --check
 python3 book/saim/tools/run_chapter.py 4 --check
+python3 book/saim/tools/run_chapter.py 5 --check
 ```
 
-The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03) and [Chapter 4](reference/ch04). New transcripts go under `book/saim/runs/`.
+The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04) and [Chapter 5](reference/ch05). New transcripts go under `book/saim/runs/`.
 
 ### Chapter 1 · Changing the audience
 
@@ -102,6 +103,33 @@ python3 book/saim/ch04/01_main-chapter-code/step_06_control.py --save my-control
 
 Compare with [control.json](reference/ch04/control.json). Each tag has four complete paths in M, O, I, D order. Entry `values[t]` is the value before emitting `tokens[t]` and `values[t+1]` is its successor. The final value is zero. Each advantage uses the initial conditioned policy, γ = 1 and exact one-step values. At initialization the KL payment vanishes. For each tag, `optimum` is a separate analytical target for β = 1. Recompute values under a new policy before using them for fresh rollouts.
 
+## Chapter 5 · Which update does clipping stop?
+
+Open [clipping.html](ch05/clipping.html) locally. After “Air”, choose a repeat logit change of zero. Both ratios equal one. At +1 the repeat term is flat, yet the expected slope is positive. The negative advantage of “spreads” explains why. Try +3, then reset. Change the rollout policy to 10% repeats and return to zero shift. Which probabilities agree now?
+
+| Step | What the program adds | Check |
+| --- | --- | --- |
+| [1. Recover the two decisions](ch05/01_main-chapter-code/step_01_roles.py) | Rebuild both readers’ paths from the frozen SFT policy and reward model. | The child’s initial values are 1.224526 and 1.847925. |
+| [2. Collect a batch](ch05/01_main-chapter-code/step_02_rollouts.py) | Store the tokens, old and reference log probabilities, mask, predictions and end flags. | The 32 draws contain no D. Every live ratio starts at one. |
+| [3. Compute targets](ch05/01_main-chapter-code/step_03_returns.py) | Charge each sampled log ratio, bootstrap a cut and run GAE. | At λ = 0.95 the opening estimate on M is +0.570042. |
+| [4. Differentiate](ch05/01_main-chapter-code/step_04_clip.py) | Follow both signs of the advantage through the minimum and softmax. | Repeat probabilities of 23% and 60% at the fork give equal surrogate values and opposite true changes. |
+| [5. Reuse the batch](ch05/01_main-chapter-code/step_05_train.py) | Shuffle four times and fit the actor and critic on groups of eight. | All 32 opening terms go flat after the first pass. The fork can still change. |
+| [6. Compare runs](ch05/01_main-chapter-code/step_06_pipeline.py) | Vary reuse, clipping, scoring and the pretraining term. Evaluate every leaf after each round. | Changing the score of D reverses the repeat gradient on the same 32 test draws. |
+
+### Resume training and rebuild the measurements
+
+From the repository root or the extracted lab, use new filenames for each run.
+
+```bash
+cd book/saim/ch05/01_main-chapter-code
+python3 step_05_train.py --rounds 8 --save half.json
+python3 step_05_train.py --resume half.json --rounds 8 --save resumed.json
+python3 step_05_train.py --rounds 16 --save whole.json
+python3 step_06_pipeline.py --csv measurements.csv
+```
+
+Compare both final files with [ppo.json](reference/ch05/ppo.json). The checkpoint holds the actor, critic and settings at a round boundary. The sampling stream is distinct from the shuffle stream. Round 0 in [study.csv](reference/ch05/study.csv) gives the starting policy. Figures 5.17 and 5.18 average the 16 seed-level measurements at each round. The column `gap` uses the guarded optimum for Guard and the original count optimum for every other setting. The column `count` always uses the original head.
+
 ## Optional tensor comparison
 
-If PyTorch is installed, run `python3 book/saim/ch01/check_with_torch.py`. The script builds the two-dimensional parameter table and uses automatic differentiation to check the losses, all 288 derivatives and the resulting update at a tolerance of 1e−12. This is an independent check of the Python calculation. For the second chapter, run `python3 book/saim/ch02/check_with_torch.py`. It checks the two masks and reductions, the full training path and three adapter runs in double precision. For Chapter 3, `python3 book/saim/ch03/check_with_torch.py` expands the votes and checks the Hessian and every Newton iterate. For Chapter 4, `python3 book/saim/ch04/check_with_torch.py` checks all 288 shared derivatives, the five free logits and the KL gradient at and away from the optimum. The four offline exercises and 24 reader files work without PyTorch.
+If PyTorch is installed, run `python3 book/saim/ch01/check_with_torch.py`. The script builds the two-dimensional parameter table and uses automatic differentiation to check the losses, all 288 derivatives and the resulting update at a tolerance of 1e−12. This is an independent check of the Python calculation. For the second chapter, run `python3 book/saim/ch02/check_with_torch.py`. It checks the two masks and reductions, the full training path and three adapter runs in double precision. For Chapter 3, `python3 book/saim/ch03/check_with_torch.py` expands the votes and checks the Hessian and every Newton iterate. For Chapter 4, `python3 book/saim/ch04/check_with_torch.py` checks all 288 shared derivatives, the five free logits and the KL gradient at and away from the optimum. For Chapter 5, `python3 book/saim/ch05/check_with_torch.py` checks the first gradient and both parameter blocks after the policy changes, for each audience and both scores. All five offline exercises and 30 reader programs work without PyTorch.

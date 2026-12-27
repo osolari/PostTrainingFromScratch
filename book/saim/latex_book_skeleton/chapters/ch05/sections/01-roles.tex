@@ -1,0 +1,99 @@
+\clearpage
+\section{Which policy generated the data?}
+\label{sec:ppo-roles}
+
+Take the child's sky question $x$ and the same four stopped replies.
+$M$ is the matching demonstration, $O$ the explanation for the other
+reader, $I$ the sentence about ice and $D$ the demonstration with
+its first word doubled. As before, $H$ denotes the matched opening.
+There are only two prefixes with a choice. At the root we can start
+with \tok{Air}, \tok{Rayleigh} or \tok{Ice}. After \tok{Air} we can
+choose \tok{spreads} or another \tok{Air}.
+
+\input{shared/figures/ch05/roles}
+
+The reference $q$ comes from the four balanced supervised steps of
+Chapter~\ref{ch:sft}, conditioned on the four complete replies. They
+hold $4.96\%$ of the original mass. We train the five free logits of
+Chapter~\ref{ch:control} on this support. Our target remains
+\begin{equation}\label{eq:ppo-goal}
+ J(p)=\sum_y p_y R(y)-\beta\DKL(p\Vert q),\qquad \beta=1 .
+\end{equation}
+All sums over replies in this chapter are conditional on one reader.
+We use the count head from Chapter~\ref{ch:reward} for $R$.
+It assigns $(\log6,\log2,0,2\log6)$ in menu order.
+
+Reinforcement learning from human feedback (RLHF) describes the
+source of supervision. PPO specifies how to optimize a policy given
+a reward. Our six comparison rows were constructed for the lab.
+They let us run the mechanics of RLHF without collecting human
+judgments. No rating by a reader is implied.
+
+\clearpage
+\subsection*{Three policies, two comparisons}
+
+Let $p=p_z$ denote the policy we can change. At the beginning of
+a round, copy its distribution to the \emph{behavior policy} $b$.
+Use $b$ to draw a batch, then keep its log probabilities fixed
+throughout all passes over that batch. The reference $q$ stays
+fixed across rounds.
+
+\input{shared/figures/ch05/time}
+
+Two log ratios answer different questions at a visited prefix $s$.
+For an action $a$ sampled from $b(\cdot\mid s)$, define
+\begin{align}
+ k(s,a)&=\log b(a\mid s)-\log q(a\mid s),
+                    \label{eq:ppo-charge}\\
+ \log\rho(s,a)&=\log p(a\mid s)-\log b(a\mid s).
+                    \label{eq:ppo-ratio}
+\end{align}
+The first measures departure from the reference at collection.
+The second measures movement since collection. Initially $p=b=q$.
+At the start of the next round, $p=b$ again, while $b$ may have
+moved far from $q$.
+
+\begin{notebox}[A quick numerical check]
+Suppose $b(D\mid H)=0.10$ and we have just copied $p$ into $b$.
+The repeat ratio is exactly one. The recorded charge before
+multiplying by $\beta$ is $\log(0.10/0.031346)\simeq1.16$ nats.
+Using $q$ in the denominator of $\rho$ would put that action past
+the usual upper clipping point before taking a single step.
+\end{notebox}
+
+The behavior policy is a role in the calculation. For the sampled
+ratios, we can store the observed log probabilities and release the
+copy. Computing an exact divergence over unsampled actions would
+require more information. Here we keep all four probabilities.
+
+\clearpage
+\subsection*{What do we inherit from the previous chapter?}
+
+Before drawing a reply, rebuild Chapter~\ref{ch:control}'s calculation
+using the saved table and fitted coefficients. Compare it with every
+recorded token, payment, value and advantage in \tok{control.json}.
+This checks both readers. We then use the checked values to initialize
+a critic with just two trainable numbers.
+
+\sourcepart{01_roles}{43}{57}{Check the saved paths, then read the reference, rewards and two live values.}{ppo-load}
+\transcript[firstline=1,lastline=5]{01_roles}
+
+The two columns below the values are exact advantages for the
+first two actions at the reference. After $O$ or $I$ the second
+action is forced. After $H$ the two possible second actions have
+opposite signs. Recall that $V_q(H)$ averages over both possible
+continuations, including the one missing from our batch.
+
+\begin{keyidea}
+The two critic entries $v=(v_x,v_H)$ start at $(1.224526,1.847925)$.
+After a reply is determined, the rest of the path is forced under
+every policy on this tree. Its remaining value before the stop is
+the known terminal score. All later log ratios are zero. We can
+supply these values exactly and train only the two uncertain ones.
+\end{keyidea}
+
+The scorer always evaluates a complete reply. The critic predicts
+what remains before the next action, including future changes in
+log probability relative to $q$. Even with the same terminal scores,
+a new policy can have different values. The exact optimum from the
+previous chapter stays outside the training loop.

@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\name/\h/\d/\result in {22/{Under $b$}/.50/.10/.05,10/{Local ratio}/.50/.20/.10,-2/{Under $p$}/.75/.20/.15}{
+ \node[anchor=east] at (26,\y) {\name};
+ \fill[SecondaryPale] (29,\y-4) rectangle (29+90*\h,\y+4);
+ \fill[Primary] (29,\y-4) rectangle (29+90*\result,\y+4);
+ \node[anchor=west] at (99,\y) {$\h\times\d=\result$};
+}
+\fill[Primary] (30,-15) rectangle ++(4,4);
+\node[anchor=west] at (35,-13) {$D$};
+\fill[SecondaryPale] (53,-15) rectangle ++(4,4);
+\node[anchor=west] at (58,-13) {$M$};
+\node[anchor=west] at (78,-13) {Total width gives $P(H)$};
+\end{tikzpicture}
+\caption[Changing the split without changing who arrives]{\IllustrativeTag\quad
+The local correction doubles the fraction of visits ending in $D$.
+The root correction increases the number of visits from one half to
+three quarters of the population.}
+\label{fig:ppo-reach}
+\end{figure}

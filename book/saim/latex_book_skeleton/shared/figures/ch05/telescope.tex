@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+\foreach \x/\labeltext/\a/\b in {19/A_1/x/H,65/A_2/H/s_3,111/{A_{3:T}}/s_3/{\rm end}}{
+ \node[text=Primary] at (\x,16) {$\labeltext$};
+ \node[rounded corners,fill=SAIMLavenderLight,minimum width=42mm,minimum height=10mm] at (\x,6) {$-V^b(\a)+V^b(\b)$};
+}
+\foreach \x in {42,88}{
+ \draw[Secondary,thick] (\x-10,0)--++(0,-3)--++(20,0)--++(0,3);
+ \node[below,text=Secondary,font=\footnotesize] at (\x,-3) {cancel};
+}
+\end{tikzpicture}
+\caption[Values that cancel along a sampled path]{Only the value
+part of each advantage is shown, on a path through $H$. The first
+subtraction survives. The final value is zero. Add the payments
+to recover the full sum.}
+\label{fig:ppo-telescope}
+\end{figure}

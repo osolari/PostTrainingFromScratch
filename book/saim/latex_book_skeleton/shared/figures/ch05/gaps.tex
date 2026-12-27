@@ -1,0 +1,26 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\power in {5/-5,15/-4,25/-3,35/-2,45/-1}{
+ \draw[Rule] (0,\y)--(110.4,\y);
+ \node[anchor=east] at (-1,\y) {$10^{\power}$};
+}
+\foreach \i in {0,4,8,12,16}{
+ \node[below] at (6.9*\i,0) {$\i$};
+}
+\draw[Secondary,very thick] plot coordinates {(0,49.713) (6.9,47.344) (13.8,45.584) (20.70,44.583) (27.6,43.808) (34.5,43.186) (41.40,42.792) (48.30,42.303) (55.2,41.767) (62.1,41.268) (69,40.488) (75.9,39.549) (82.80,38.766) (89.7,38.061) (96.60,37.349) (103.5,36.301) (110.4,34.793)};
+\draw[Primary,very thick] plot coordinates {(0,49.713) (6.9,46.990) (13.8,43.801) (20.70,42.817) (27.6,41.513) (34.5,39.968) (41.40,38.353) (48.30,36.299) (55.2,33.613) (62.1,30.209) (69,26.283) (75.9,20.464) (82.80,17.097) (89.7,14.369) (96.60,12.248) (103.5,9.606) (110.4,7.322)};
+\draw[Negative,dashed,very thick] plot coordinates {(0,49.713) (6.9,46.965) (13.8,43.489) (20.70,41.904) (27.6,40.080) (34.5,36.622) (41.40,33.853) (48.30,32.220) (55.2,29.681) (62.1,28.377) (69,28.394) (75.9,28.465) (82.80,28.171) (89.7,28.678) (96.60,29.392) (103.5,28.477) (110.4,28.869)};
+\draw[Muted,densely dotted,very thick] plot coordinates {(0,49.713) (6.9,43.814) (13.8,41.484) (20.70,38.968) (27.6,37.125) (34.5,27.782) (41.40,22.975) (48.30,18.965) (55.2,15.795) (62.1,14.530) (69,13.003) (75.9,11.910) (82.80,10.716) (89.7,8.478) (96.60,6.364) (103.5,4.399) (110.4,3.051)};
+\node at (54,-11) {Completed rounds};
+\foreach \x/\col/\name/\style in {0/Secondary/One/solid,24/Primary/Four/solid,48/Negative/Sixteen/dashed,82/Muted/Unclipped/densely dotted}{
+ \draw[\col,\style,very thick] (\x,58)--++(8,0);
+ \node[anchor=west] at (\x+8,58) {\name};
+}
+\end{tikzpicture}
+\caption[Mean gap to the analytical optimum]{\MeasuredTag\quad The
+vertical scale is logarithmic. The solid lines use one and four epochs,
+the dashed line sixteen. The dotted line uses four epochs with only
+the gradient norm cap. All use the original count reward.}
+\label{fig:ppo-gaps}
+\end{figure}

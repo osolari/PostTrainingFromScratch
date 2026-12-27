@@ -1,21 +1,25 @@
 # Book status
 
-**C006 · Reinforcement learning for language models · Local draft**
+**C007 · Reinforcement learning from human feedback with PPO · Local draft**
 
-The 131-page reading edition uses the supplied final survey and the original SAIM Technical Book v1.2 design. The preface, introduction and first four chapters assume fluency in probability, statistical inference and linear algebra. The original archives remain intact.
+The 166-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The preface, introduction and first five chapters assume familiarity with probability, statistical inference and linear algebra. The source archives are unchanged.
 
 | Area | Ready | Remaining |
 | --- | --- | --- |
-| Manuscript | Preface, technical introduction, Chapters 1–4, 59 figures, 8 tables, 60 linked solutions and 33 references | Chapters 5–12 and remaining appendices |
-| Companion | 24 standard-library programs and transcripts, four offline exercises, four optional tensor checks, two frozen models and one reference calculation | 48 section tasks |
+| Manuscript | Preface, technical introduction, Chapters 1–5, 79 figures, 10 tables, 75 linked solutions and 35 references | Chapters 6–12 and remaining appendices |
+| Companion | 30 standard-library programs and transcripts, five offline exercises, five optional tensor checks, a frozen SFT model and scorer, exact paths and a PPO checkpoint | 42 section tasks |
 | Scientific source | 46 files mapped and 936 source locations indexed in the selected survey edition | Adapt each remaining item alongside its chapter and check figure provenance |
-| Evidence | Three sentences, two tags, masked training, rank-one adaptations, comparison fitting, exact selection laws, filtered updates, policy gradients and KL control | PPO, transfer and human judgments |
+| Evidence | Three sentences, two tags, masked training, rank-one adaptations, comparison fitting, selection laws, filtered updates, policy gradients, KL control and sampled PPO with 16 seeds | Direct preference fitting, transfer and human judgments |
 | Review | Reader PDF, Overleaf archive, cumulative lab, method map and separate survey with revised Figure 1 | Author review and subsequent editions |
 
-## The starting point for Chapter 5
+## What changed in Chapter 5?
 
-Keep the [four-step SFT policy](book/saim/reference/ch02/sft_parent.json) and the [fitted count head](book/saim/reference/ch03/reward.json) frozen. The [Chapter 4 paths](book/saim/reference/ch04/control.json) give exact regression targets for both tags. They describe the initial policy conditioned on four complete replies, with a separate analytical optimum at β = 1. They cover only 4.96% of the unrestricted policy per tag. The five-logit experiment leaves both original checkpoints unchanged.
+[Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) begins on printed page 103, PDF page 120. The first 32 draws contain no doubled opening. Its probability rises anyway. The [offline lab](book/saim/ch05/clipping.html) follows the two contributions to the gradient. Figure 5.12 gives two policies with identical clipped gains and opposite changes in the true objective. Figures 5.17 and 5.18 use the [recorded runs](book/saim/reference/ch05/study.csv).
 
-For PPO, distinguish the current policy, rollout snapshot, reference, scorer and critic. Start on the same support. At initialization the ratios are one, the shaped payments reduce to the terminal score, and the exact first two advantages on M are +0.623399 and −0.056165. After a policy change, reevaluate the critic and account for each sampled log ratio including the stop. Treat transfer to unrestricted rollouts as a distinct experiment.
+## The starting point for Chapter 6
 
-See the [book plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [C006 review](reports/C006/README.md).
+Use the same [SFT policy](book/saim/reference/ch02/sft_parent.json), six constructed comparison rows and independent checks. The PPO pipeline fitted the [reward head](book/saim/reference/ch03/reward.json) on 28 decisive votes, then sampled 512 replies per seed for the child. Preserve the [exact target and paths](book/saim/reference/ch04/control.json) and [seed-zero PPO result](book/saim/reference/ch05/ppo.json) as comparison points. Start DPO at the supervised reference. Account separately for votes, scorer fitting, fresh generations and optimizer steps.
+
+The four stopped replies contain 4.96% of the original probability per tag. D never enters a fitted pair. Check which log ratios the comparison graph determines before attributing any change in D to the observations. An exact hit on this menu supplies no evidence of generalization to new questions.
+
+See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [C007 review](reports/C007/README.md).

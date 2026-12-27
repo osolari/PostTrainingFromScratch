@@ -1,0 +1,30 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x in {23,78}{
+ \fill[SAIMLavenderLight] (\x,-5) rectangle ++(47,36);
+ \node[text=Muted] at (\x+23,26) {Reuse batch};
+}
+\foreach \y/\lab in {16/p,7/b,-2/q}{
+ \node at (10,\y) {$\lab$};
+}
+\draw[Secondary,very thick] (23,-2)--(125,-2);
+\foreach \x/\k in {23/0,78/4}{
+ \draw[Primary,thick] (\x,7)--++(47,0);
+ \node[fill=SAIMLavenderLight] at (\x+23,7) {$p_{\k}$};
+ \foreach \i in {0,...,4}{
+  \pgfmathtruncatemacro{\n}{\k+\i}
+  \node[fill=white,inner sep=1pt] at (\x+3+10.25*\i,16) {$p_{\n}$};
+ }
+ \draw[arrPrimary] (\x+3,13)--(\x+3,7);
+}
+\draw[arr] (70,16)--(77,16);
+\node[below] at (46,-6) {Round 1};
+\node[below] at (101,-6) {Round 2};
+\end{tikzpicture}
+\caption[When the denominator changes]{\IllustrativeTag\quad Each
+subscript counts completed optimizer steps in a four-step round.
+The same $p_4$ ends one round and supplies the next batch.
+The SFT reference stays fixed.}
+\label{fig:ppo-time}
+\end{figure}

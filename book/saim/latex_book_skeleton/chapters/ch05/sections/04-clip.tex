@@ -1,0 +1,178 @@
+\clearpage
+\section{What clipping can guarantee}
+\label{sec:ppo-clip}
+
+A useful approximation should agree with the true objective at
+least to first order. We can say exactly what PPO leaves out.
+Begin with population expectations, a fixed $b$ and exact values
+for the payments $r^b$ in \eqref{eq:ppo-frozen}. Reserve the hats
+for estimates from the batch. Assume positive probabilities on
+the same finite tree.
+
+\begin{proposition}[The cost of reusing a reward]\label{prop:ppo-difference}
+Let $A^b$ denote the exact advantage under $b$ for its frozen
+payments. Then
+\begin{equation}\label{eq:ppo-difference}
+ J(p)-J(b)=\E_{Y\sim p}\sum_t A^b(s_t,a_t)
+                       -\beta\DKL(p\Vert b).
+\end{equation}
+\end{proposition}
+\begin{proof}
+On this deterministic tree $A^b(s_t,a_t)=r^b_t+V^b(s_{t+1})-V^b(s_t)$.
+Along a complete path the values telescope,
+\[
+ \sum_t A^b(s_t,a_t)=R(Y)-\beta\log(b_Y/q_Y)-J(b).
+\]
+Take the expectation under $p$ and use
+$\log(p_Y/q_Y)=\log(p_Y/b_Y)+\log(b_Y/q_Y)$.
+\end{proof}
+
+This is the finite-tree performance difference calculation
+\citep[cf.][Sec.~2]{trpo} with a correction for the dependence of
+the payments on the policy. The correction is a second divergence.
+It compares $p$ to $b$, even if $b$ is already far from $q$.
+
+\input{shared/figures/ch05/telescope}
+
+For fixed $p$, averaging $W(Y)\sum_t A^b(s_t,a_t)$ over draws
+from $b$ estimates the first term without bias. We still owe the
+KL correction. What changes if we use just one ratio per action?
+
+\clearpage
+\subsection*{A precise account of the approximation}
+
+Write $p_s$ for the action distribution at $s$, $w_p(s)$ for the
+chance of reaching $s$, and $m_s(p)=\sum_a p(a\mid s)A^b(s,a)$.
+The unclipped surrogate in ascent units is
+\begin{align}
+ L_b(p)&=\E_{Y\sim b}\sum_t \rho(s_t,a_t) A^b(s_t,a_t)
+       =\sum_s w_b(s)\,m_s(p). \label{eq:ppo-local}
+\end{align}
+The corresponding expectation in \eqref{eq:ppo-difference} uses
+$w_p$. Our root has reach one and forced states have zero advantage.
+Only the fork survives in the difference,
+\begin{equation}\label{eq:ppo-gap}
+ J(p)-J(b)
+ =L_b(p)+[p(H)-b(H)]m_H(p)-\beta\DKL(p\Vert b).
+\end{equation}
+
+\input{shared/figures/ch05/gap}
+
+Why use $L_b$? At $p=b$ both $p(H)-b(H)$ and $m_H(p)$ vanish,
+so their product has zero first derivative. Also, for any
+simplex tangent $u$ with $\sum_y u_y=0$,
+\[
+ \DKL(b+\tau u\Vert b)
+  =\frac{\tau^2}{2}\sum_y\frac{u_y^2}{b_y}+O(\tau^3).
+\]
+This follows by expanding $\log(1+\tau u_y/b_y)$ at fixed
+positive $b$. The true improvement and surrogate therefore have
+the same value and gradient at collection. The coefficients
+$1/b_y$ explain why the approximation can deteriorate quickly
+when a rare reply gains mass.
+
+The agreement concerns exact expectations. A finite batch
+contains sampling error. With a fitted critic and $\lambda<1$,
+the advantage estimate can introduce bias even before reuse.
+
+\clearpage
+\subsection*{The smaller of two gains}
+
+For a fixed sampled advantage $A$ and $0<\epsilon<1$, define
+the PPO-Clip contribution~\citep[Eq.~7]{ppo}
+\begin{align}
+ C_\epsilon(\rho,A)
+ &=\min\{\rho A,\ \operatorname{clip}(\rho,1-\epsilon,1+\epsilon)A\}
+ \nonumber\\
+ &=\begin{cases}
+ A\min(\rho,1+\epsilon),& A\ge0,\\
+ A\max(\rho,1-\epsilon),& A<0 .
+ \end{cases}\label{eq:ppo-clip}
+\end{align}
+Multiplication by a negative number reverses order. That small
+piece of algebra determines which side goes flat.
+
+\input{shared/figures/ch05/signs}
+
+Take $\epsilon=0.2$. With $A=+1$ and $\rho=1.4$, the two gains
+are $1.4$ and $1.2$, so the contribution is $1.2$. With $A=-1$
+at the \emph{same} ratio, the two gains are $-1.4$ and $-1.2$.
+The smaller is $-1.4$. A bad action has become more likely. The
+gradient still acts to undo the move.
+
+At $\rho=0.6$ a positive action has lost probability. It retains
+its gradient. For a negative action the reduction has already earned
+all the credit this term allows. Replacing the minimum by a clipped
+ratio alone would erase the corrective gradient in both adverse cases.
+
+\begin{keyidea}
+Pointwise, $C_\epsilon(\rho,A)\le\rho A$. This lower bound is
+relative to the \emph{unclipped surrogate}. Equation~\eqref{eq:ppo-gap}
+shows why a bound on that surrogate alone cannot certify an
+improvement in $J$.
+\end{keyidea}
+
+\clearpage
+\subsection*{Follow the derivative through the softmax}
+
+In a minibatch of $B$ replies sum the contributions over decisions
+and divide by $B$. We do not center or rescale the advantages.
+On an active branch the gradient is
+\[
+ \nabla_z C_\epsilon=\widehat A_t\rho_t
+                \nabla_z\log p(a_t\mid s_t).
+\]
+On a flat branch it is zero. At the kink a derivative need not exist.
+The program picks the active one-sided slope at equality. For a
+zero advantage both slopes are zero.
+
+\sourcepart{04_clip}{11}{16}{Return the contribution and its slope with respect to the ratio.}{ppo-term}
+
+Consider increasing the fork logit $z_D$ while holding $z_M$ fixed.
+Write $d=p(D\mid H)$ and $d_0=b(D\mid H)$. The two ratios are
+\[
+ \rho_D=\frac{d}{d_0},\qquad
+ \rho_M=\frac{1-d}{1-d_0}.
+\]
+At $b=q$ the exact repeat advantage is positive and the other
+advantage is negative. When $d$ increases, the repeat term reaches
+its plateau at $(1+\epsilon)d_0\simeq0.03762$. The demonstration
+term stays active until $d=d_0+\epsilon(1-d_0)\simeq0.22508$.
+
+\input{shared/figures/ch05/split}
+
+While the $M$ term remains active its derivative in $z_D$ is
+$-\widehat A_M\rho_M d>0$. Thus a batch containing only $M$ at this
+fork can increase the probability of an action it never took.
+Open \tok{book/saim/ch05/clipping.html} and increase the repeat
+logit by one. Check which of the two terms still has a slope.
+
+\clearpage
+\subsection*{An entire interval of equally good surrogates}
+
+Keep the root at $b=q$ and vary $d$ only. Write $h=q(H)$,
+$\Delta=R(D)-R(M)=\log6$. The exact fork advantages are
+$A_D=(1-d_0)\Delta$ and $A_M=-d_0\Delta$.
+Take the population expectation of the clipped terms under $q$,
+\[
+ L^{\rm clip}_q(d)=
+ h\big[d_0 C_\epsilon(\rho_D,A_D)
+      +(1-d_0)C_\epsilon(\rho_M,A_M)\big].
+\]
+The expected root term vanishes. On the other hand the exact gain
+from \eqref{eq:ppo-gap} is
+\[
+ J(p)-J(q)=h\big[(d-d_0)\Delta-\beta\,\mathrm{kl}(d\Vert d_0)\big],
+\]
+where $\mathrm{kl}$ denotes Bernoulli divergence. Its derivative
+vanishes at $\operatorname{logit}(d)=\operatorname{logit}(d_0)
++\Delta/\beta$, or $d\simeq0.16259$.
+
+\input{shared/figures/ch05/plateau}
+\transcript[firstline=1,lastline=6]{04_clip}
+
+At $d=0.23$ and $0.60$ the clipped derivative in $d$ is zero.
+The root would still move if we released it. The surrogate assigns
+both policies the same positive gain, yet the exact changes have
+opposite signs. We constructed these two policies and used every
+leaf. Even an infinite batch would leave this discrepancy.

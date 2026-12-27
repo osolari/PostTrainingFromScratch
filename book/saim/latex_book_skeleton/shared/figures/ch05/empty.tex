@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\lab/\n/\col in {12/M/20/Primary,47/O/7/Secondary,82/I/5/Muted,117/D/0/Negative}{
+ \draw[RuleDark,rounded corners=2pt] (\x-13,-5) rectangle (\x+13,14);
+ \node[text=\col] at (\x,-10) {$\lab\quad \n$};
+ \ifnum\n>0
+ \foreach \i in {1,...,\n}{
+  \fill[\col] ({\x-8+4*mod(\i-1,5)},{10.5-4*floor((\i-1)/5)}) circle(1.35mm);
+ }
+ \else
+ \node[text=Negative] at (\x,4.5) {No draws};
+ \fi
+}
+\end{tikzpicture}
+\caption[The missing repeat]{\MeasuredTag\quad Our first training batch
+grouped by reply, seed zero. The twenty copies of the demonstration
+all begin with \tok{Air spreads}.}
+\label{fig:ppo-batch}
+\end{figure}

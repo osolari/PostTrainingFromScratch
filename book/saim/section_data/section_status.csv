@@ -23,12 +23,12 @@ chapter,step,reader_task,status,program
 04,04,Derive temporal differences and generalized advantages,draft,ch04/01_main-chapter-code/step_04_gae.py
 04,05,Solve the KL-regularized optimum and check its support,draft,ch04/01_main-chapter-code/step_05_gibbs.py
 04,06,Compare sampled gradients and the enumerated optimum,draft,ch04/01_main-chapter-code/step_06_control.py
-05,01,"Trace current, sampling and reference policies, scorer and critic",planned,
-05,02,Collect rollouts and verify initial policy ratios,planned,
-05,03,Add terminal reward to the token penalties and compute returns,planned,
-05,04,Plot the clipped objective for each advantage sign,planned,
-05,05,Implement minibatch updates with restart and stability checks,planned,
-05,06,Measure independent quality and retention along the RLHF run,planned,
+05,01,"Trace current, sampling and reference policies, scorer and critic",draft,ch05/01_main-chapter-code/step_01_roles.py
+05,02,Collect rollouts and verify initial policy ratios,draft,ch05/01_main-chapter-code/step_02_rollouts.py
+05,03,Add terminal reward to the token penalties and compute returns,draft,ch05/01_main-chapter-code/step_03_returns.py
+05,04,Plot the clipped objective for each advantage sign,draft,ch05/01_main-chapter-code/step_04_clip.py
+05,05,Implement minibatch updates with restart and stability checks,draft,ch05/01_main-chapter-code/step_05_train.py
+05,06,Measure independent quality and retention along the RLHF run,draft,ch05/01_main-chapter-code/step_06_pipeline.py
 06,01,Invert the regularized optimum to recover implicit rewards,planned,
 06,02,Derive DPO by canceling the normalization for a shared prompt,planned,
 06,03,Compute the sky margin and the logistic gradient weight,planned,

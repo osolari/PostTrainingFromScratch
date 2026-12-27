@@ -29,25 +29,22 @@ the reinforcement learning concepts as we need them.
 
 \section*{The first experiment}
 
-Open \texttt{book/saim/ch01/sky.html} locally to vary the demonstrations
-and learning rate. To run the same experiment with Python 3.10 or later,
-start at the top of the companion repository.
+Open \texttt{book/saim/ch01/sky.html} to vary the demonstrations
+and learning rate. From the repository root, use Python 3.10 or
+later and its standard library to reproduce the experiment.
 \begin{lstlisting}[style=console]
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
 \end{lstlisting}
-The program fits the model from counts and compares two updates from
-the same initialization. The six files use only the standard library.
-To inspect the intermediate results and compare them with the printed
-transcripts, run
+Check all six steps of a chapter against the printed transcripts.
 \begin{lstlisting}[style=console]
 python3 book/saim/tools/run_chapter.py 1 --check
 python3 book/saim/tools/run_chapter.py 2 --check
 python3 book/saim/tools/run_chapter.py 3 --check
 python3 book/saim/tools/run_chapter.py 4 --check
+python3 book/saim/tools/run_chapter.py 5 --check
 \end{lstlisting}
-Three more exercises run offline under \texttt{book/saim/}. Change the
-training targets in \texttt{ch02/masks.html}. Vary the number of
-candidates in \texttt{ch03/selection.html}. Explore the cost of changing
-the policy in \texttt{ch04/control.html}. In the book source, keep
-the chapter folders together under \texttt{shared/code}. Each
-exercise links to a worked solution in Appendix~\ref{app:solutions}.
+Under \texttt{book/saim/} try \texttt{ch02/masks.html},
+\texttt{ch03/selection.html}, \texttt{ch04/control.html} and
+\texttt{ch05/clipping.html} offline. In the book source, keep the
+chapter folders together under \texttt{shared/code}. Each exercise
+links to a worked solution in Appendix~\ref{app:solutions}.

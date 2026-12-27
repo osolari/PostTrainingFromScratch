@@ -10,7 +10,7 @@ def sync(write=False):
     sources = [*BOOK.glob("ch*/01_main-chapter-code/step_*.py"),
                *BOOK.glob("reference/ch*/step_*.txt"),
                BOOK / "reference/ch02/sft_parent.json", BOOK / "reference/ch03/reward.json",
-               BOOK / "reference/ch04/control.json"]
+               BOOK / "reference/ch04/control.json", BOOK / "reference/ch05/ppo.json"]
     expected = set()
     for source in sources:
         chapter = source.parents[1] if source.suffix == ".py" else source.parent

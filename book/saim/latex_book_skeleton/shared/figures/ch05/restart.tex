@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\k in {7/0,66/8,125/16}{
+ \node at (\x,24) {Round $\k$};
+}
+\draw[arrPrimary] (7,14)--(125,14);
+\draw[arrSecondary] (7,0)--(50,0);
+\draw[arrSecondary] (82,0)--(125,0);
+\node[rounded corners,fill=SecondaryPale,minimum width=31mm,minimum height=9mm] at (66,0) {Save and load};
+\node[above] at (66,14) {Continuous run};
+\draw[RuleDark,densely dashed] (126,0)--(126,14);
+\foreach \y in {0,14}{\fill[Primary] (126,\y) circle(1mm);}
+\end{tikzpicture}
+\caption[Replay from a round boundary]{Both runs use the same seed
+and generate 512 replies. The second reconstructs the next random
+streams after eight completed rounds.}
+\label{fig:ppo-restart}
+\end{figure}

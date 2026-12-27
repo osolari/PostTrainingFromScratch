@@ -1,0 +1,6 @@
+round one MMMIMMMIMIMOMMOMOMMMOMIMMOMOMOMI
+path  mask     stop  cut   first two log probabilities
+M     1111110    1    0    -0.59389 -0.03185
+D     1111111    1    0    -0.59389 -3.46266
+D     1111110    0    1    -0.59389 -3.46266
+all initial ratios equal one

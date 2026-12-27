@@ -58,9 +58,15 @@ Chapter 4 follows §§2.1–2.2 and 2.4 for the MDP, divergence and GAE, §§5.3
 
 The chapter includes the terminal KL term, spells out the effect of tied maximizers and treats the sample mean as dependent on the action it centers. The variance-minimizing scalar baseline weights returns by squared score norms in the chosen coordinates. A last-word critic that confuses the two prefixes offers a concrete way to check which GAE errors cancel.
 
+## What clipping changes
+
+Chapter 5 adapts §5 and Appendices B, E.3, F and H. The survey’s 50-token arithmetic assumes the mean log ratio includes the final action. It gives a return of 0.45 and leaves intermediate advantages undetermined. The worked training example instead uses the original sky question, fitted reward, exact paths and stopped replies of Chapters 2–4. The [review](../reports/C007/README.md) distinguishes survey illustrations from the [recorded runs](../book/saim/reference/ch05/study.csv) and documents the paper checks.
+
+The local likelihood ratio changes an action distribution. Reweighting the prefix and correcting for the frozen reward are separate operations. The chapter derives both errors and exhibits a population plateau where one policy improves and another declines. It also separates proxy reward, exact-string hits, the conditional repeat check and probability on a familiar sentence. These measures cannot establish human preference or transfer.
+
 ## Review before moving material
 
-- **Chapters 5–6.** Carry forward the support and normalization conditions of the KL optimum and state the comparison graph assumptions in DPO. Work both signs of the PPO advantage. Distinguish clipping the surrogate from bounding every policy change.
+- **Chapter 6.** Carry forward the support and normalization conditions of the KL optimum and state the comparison graph assumptions in DPO. Count the extra rollouts and scorer fit when comparing with PPO.
 - **Chapters 6 and 12.** The two panels of `fig:dpo_ppo_pareto` require separate task descriptions. The supplied left image shows IMDb sentiment. The right panel shows TLDR summarization. Confirm model, metric and paper version before reuse. Check the two different horizontal scales in the reward overoptimization panels independently.
 - **Chapters 7–9.** Specify the standard deviation convention in the group estimator. A tied group can zero the relative advantage while a separate KL contribution remains. In [Lightman et al., Figures 3 and 4a and Appendix C](https://arxiv.org/pdf/2305.20050), distinguish 500 held-out problems from the 1,860 solutions per problem used for the large comparison. Best-of-500 belongs to the separate small-model comparison. [DeepSeek-R1 v1, Figure 2 and Table 2](https://arxiv.org/pdf/2501.12948v1) uses 16 draws per question to estimate the training curve's average accuracy. Table 2 reports R1-Zero at 71.0% pass@1 and 86.7% consensus with 64 draws. Preserve the decoding rule with every number.
 - **Chapters 10–12.** Keep training labels, selection scores and independent evaluation separate. In the production recipes, identify which checkpoint supplies each candidate, judgment and target.

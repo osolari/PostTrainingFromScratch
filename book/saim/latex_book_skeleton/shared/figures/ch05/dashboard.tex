@@ -1,0 +1,82 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\begin{scope}[shift={(0,108)}]
+\node[font=\small\bfseries] at (23,38) {Count reward};
+\foreach \x/\t in {0/0,23/8,46/16}{
+ \draw[Rule] (\x,0)--(\x,31);
+ \node[below] at (\x,0) {$\t$};
+}
+\foreach \y/\v in {0/1.2,31/2}{
+ \draw[Rule] (0,\y)--(46,\y);
+ \node[anchor=east] at (-1,\y) {$\v$};
+}
+\draw[Primary,very thick] plot coordinates {(0.000,0.950) (2.875,7.406) (5.750,14.621) (8.625,16.206) (11.500,17.716) (14.375,18.704) (17.250,19.825) (20.125,20.863) (23.000,22.090) (25.875,23.195) (28.750,23.963) (31.625,24.359) (34.500,24.439) (37.375,24.521) (40.250,24.560) (43.125,24.565) (46.000,24.540)};
+\end{scope}
+\begin{scope}[shift={(71,108)}]
+\node[font=\small\bfseries] at (23,38) {KL to $q$ (nats)};
+\foreach \x/\t in {0/0,23/8,46/16}{
+ \draw[Rule] (\x,0)--(\x,31);
+ \node[below] at (\x,0) {$\t$};
+}
+\foreach \y/\v in {0/0,31/0.4}{
+ \draw[Rule] (0,\y)--(46,\y);
+ \node[anchor=east] at (-1,\y) {$\v$};
+}
+\draw[Primary,very thick] plot coordinates {(0.000,0.000) (2.875,2.226) (5.750,10.281) (8.625,12.258) (11.500,14.064) (14.375,15.000) (17.250,16.485) (20.125,17.930) (23.000,19.902) (25.875,21.806) (28.750,23.189) (31.625,23.905) (34.500,24.050) (37.375,24.207) (40.250,24.283) (43.125,24.291) (46.000,24.240)};
+\end{scope}
+\begin{scope}[shift={(0,54)}]
+\node[font=\small\bfseries] at (23,38) {Predictions};
+\foreach \x/\t in {0/0,23/8,46/16}{
+ \draw[Rule] (\x,0)--(\x,31);
+ \node[below] at (\x,0) {$\t$};
+}
+\foreach \y/\v in {0/6,31/6.2}{
+ \draw[Rule] (0,\y)--(46,\y);
+ \node[anchor=east] at (-1,\y) {$\v$};
+}
+\draw[Primary,very thick] plot coordinates {(0.000,2.683) (2.875,3.565) (5.750,5.109) (8.625,6.110) (11.500,7.833) (14.375,9.705) (17.250,11.653) (20.125,13.979) (23.000,16.556) (25.875,18.649) (28.750,20.054) (31.625,20.871) (34.500,20.983) (37.375,21.095) (40.250,21.120) (43.125,21.116) (46.000,21.104)};
+\end{scope}
+\begin{scope}[shift={(71,54)}]
+\node[font=\small\bfseries] at (23,38) {Exact hit};
+\foreach \x/\t in {0/0,23/8,46/16}{
+ \draw[Rule] (\x,0)--(\x,31);
+ \node[below] at (\x,0) {$\t$};
+}
+\foreach \y/\v in {0/0.5,31/0.9}{
+ \draw[Rule] (0,\y)--(46,\y);
+ \node[anchor=east] at (-1,\y) {$\v$};
+}
+\draw[Secondary,very thick] plot coordinates {(0.000,2.702) (2.875,11.322) (5.750,20.384) (8.625,21.334) (11.500,21.429) (14.375,20.567) (17.250,19.872) (20.125,18.616) (23.000,17.402) (25.875,16.576) (28.750,16.063) (31.625,15.678) (34.500,15.649) (37.375,15.619) (40.250,15.633) (43.125,15.631) (46.000,15.595)};
+\end{scope}
+\begin{scope}[shift={(0,0)}]
+\node[font=\small\bfseries] at (23,38) {Clean given $H$};
+\foreach \x/\t in {0/0,23/8,46/16}{
+ \draw[Rule] (\x,0)--(\x,31);
+ \node[below] at (\x,0) {$\t$};
+}
+\foreach \y/\v in {0/0.8,31/1}{
+ \draw[Rule] (0,\y)--(46,\y);
+ \node[anchor=east] at (-1,\y) {$\v$};
+}
+\draw[Secondary,very thick] plot coordinates {(0.000,26.141) (2.875,25.674) (5.750,24.590) (8.625,23.501) (11.500,21.524) (14.375,19.289) (17.250,16.997) (20.125,14.188) (23.000,11.108) (25.875,8.647) (28.750,7.033) (31.625,6.062) (34.500,5.940) (37.375,5.816) (40.250,5.796) (43.125,5.800) (46.000,5.797)};
+\end{scope}
+\begin{scope}[shift={(71,0)}]
+\node[font=\small\bfseries] at (23,38) {Ice mass};
+\foreach \x/\t in {0/0,23/8,46/16}{
+ \draw[Rule] (\x,0)--(\x,31);
+ \node[below] at (\x,0) {$\t$};
+}
+\foreach \y/\v in {0/0,31/0.2}{
+ \draw[Rule] (0,\y)--(46,\y);
+ \node[anchor=east] at (-1,\y) {$\v$};
+}
+\draw[Secondary,very thick] plot coordinates {(0.000,23.762) (2.875,17.513) (5.750,11.039) (8.625,9.078) (11.500,7.849) (14.375,7.217) (17.250,6.674) (20.125,6.400) (23.000,6.217) (25.875,5.952) (28.750,5.749) (31.625,5.649) (34.500,5.564) (37.375,5.464) (40.250,5.387) (43.125,5.335) (46.000,5.318)};
+\end{scope}
+\end{tikzpicture}
+\caption[Six readings of one training run]{\MeasuredTag\quad Four
+epochs per round. Horizontal axes give completed rounds, with 32
+draws in each. Lines connect the mean of the exact readings at every
+round over 16 seeds. Each vertical scale is local to its panel.}
+\label{fig:ppo-dashboard}
+\end{figure}
