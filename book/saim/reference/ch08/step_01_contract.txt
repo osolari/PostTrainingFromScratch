@@ -1,0 +1,9 @@
+id      count  V L F hit
+M    1.791759 1 1 1 1
+O    0.693147 0 0 1 0
+I    0.000000 0 0 1 0
+D    3.583519 0 1 0 0
+reverse       1 1 1 0
+missing stop  0 0 0 0
+orders=120  P(V)=0.02657952  P(hit)=0.02650934
+P(hit | V)=0.997360  menu=0.534866

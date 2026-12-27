@@ -1,25 +1,25 @@
 # Book status
 
-**C009 · Reinforcement learning without a critic · Local draft**
+**C010 · Reinforcement learning with verifiable rewards · Local draft**
 
-The 241-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The preface, introduction and first seven chapters assume familiarity with probability, statistical inference and linear algebra. The original source archives are unchanged.
+The 278-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The introduction and first eight chapters assume familiarity with probability, statistical inference and linear algebra. The source archives are unchanged.
 
 | Area | Ready | Remaining |
 | --- | --- | --- |
-| Manuscript | Preface, introduction, Chapters 1–7, 131 figures, 14 tables, 105 linked solutions and 39 references | Chapters 8–12 and remaining appendices |
-| Companion | 42 standard-library programs and transcripts, seven offline labs, seven optional tensor checks, saved policies, reward model, exact values and paired studies | 30 section tasks |
+| Manuscript | Preface, introduction, Chapters 1–8, 158 figures, 15 tables, 120 linked solutions and 40 references | Chapters 9–12 and remaining appendices |
+| Companion | 48 standard-library programs and transcripts, eight offline labs, eight optional tensor checks, saved policies, reward model, exact values and paired studies | 24 section tasks |
 | Scientific source | 46 files mapped and 936 source locations indexed in the selected survey | Adapt remaining material and check figure provenance |
-| Evidence | Three sentences, two tags, masked training, rank-one adaptations, comparison fitting, filtered updates, policy gradients, KL control, PPO, DPO, RLOO and GRPO | Verifier behavior, transfer and human judgments |
-| Review | Reader PDF, Overleaf archive, cumulative lab, method map and separate survey with revised Figure 1 | Author review and subsequent editions |
+| Evidence | Chapter 7 GRPO replay, strict and loose verifiers, attempted rollout budgets, transfer probes and counterexamples | Process supervision, search, broader transfer and human judgments |
+| Review | Reading PDF, Overleaf archive, cumulative lab, method map and separate survey with revised Figure 1 | Author review and subsequent editions |
 
-## What changed in Chapter 7?
+## What changed in Chapter 8?
 
-[Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) starts on printed page 166, PDF page 186. RLOO moves the repeat logit down in 86.13% of eight-reply groups at the SFT parent. The expectation is positive. Figures 7.11–7.12 resolve the sign by enumerating all 165 group compositions. In the [offline lab](book/saim/ch07/groups.html) a single new reply can remove the advantage of six unchanged answers.
+[Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) opens on printed page 198, PDF page 219. We keep the child sky prompt and the original four stopped paths. A constructed card task requires the five words of the demonstration exactly once, in any order. The [lab](book/saim/ch08/verifier.html) lets readers change a reply, remove its stop and regrade the same group. The [chapter review](reports/C010/README.md) connects the rule to the initial gradient and the measured trajectories.
 
-The [training study](book/saim/reference/ch07/groups.csv) preserves all 16 seeds and the same stream of 512 fresh draws per online run. Mean exact hits on the child menu reach 73.50% with RLOO and 76.11% with GRPO versus 70.12% with PPO. Chapter 6’s tree DPO fit gives 79.25% from the stored pairs alone. PPO is closest to the regularized count optimum. Figures 7.23–7.26 show timing, repeat mass, paired differences and the length controls. These are conditional probabilities on four replies carrying 4.96% of the original SFT mass.
+The [study](book/saim/reference/ch08/swap.csv) reproduces Chapter 7’s learned-reward GRPO policy in every block. With a strict checker, the mean chance of a legal play after 512 attempts rises from 76.11% to 81.75% over 16 paired seeds. Mean repeats fall from 6.20% to 1.46%. Figures 8.19–8.23 show training progress, differences by seed, false positives and rollout costs. Correctness equals an ordered hit only on the menu, which accounts for 4.96% of the original SFT mass. All 120 permutations are legal outside the restriction. The rule cannot certify an explanation.
 
-## The starting point for Chapter 8
+## The starting point for Chapter 9
 
-Keep the [group estimators](book/saim/ch07/01_main-chapter-code), common random draws and budget accounting. Replace the scorer on a task for which a checker can be independently audited. The eight radii in Section 7.5 start after extraction. Test what happens when extracting an answer is itself part of the problem. Preserve historical verifier behavior in a separate comparison and account for ties, rejected generations and incomplete outputs.
+Use the checked outcomes, logged reply costs and prefix tree to separate one-draw accuracy, selection among multiple draws and step-level credit. Keep the continuation policy explicit when estimating a prefix value. Charge every attempted completion to the budget, including rejected candidates.
 
-See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [C009 review](reports/C009/README.md).
+See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [C010 review](reports/C010/README.md).

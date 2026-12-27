@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \v in {0,.5,1}{
+ \draw[Rule] (0,\v*37)--(98,\v*37);
+ \node[left] at (0,\v*37) {$\v$};
+}
+\foreach \v in {0,.25,.5,.75,1}{\node[below] at (98*\v,0) {$\v$};}
+\foreach \g/\c/\y in {2/Muted/32,4/Secondary/21,8/Primary/10}{
+ \draw[\c,very thick] plot[smooth,domain=0:1,samples=81] ({98*\x},{37*(pow(\x,\g)+pow(1-\x,\g))});
+ \draw[\c,very thick] (104,\y)--(113,\y) node[right] {$G=\g$};
+}
+\node[Muted] at (49,-12) {Single-draw pass probability $v$};
+\node[Muted,above] at (10,39) {Tie probability};
+\end{tikzpicture}
+\caption[Easy and hard prompts both lose their signal]{Exact tie probability under independent sampling. The vertical gap to one is the probability of observing both outcomes.}
+\label{fig:rlvr-ties}
+\end{figure}

@@ -1,0 +1,44 @@
+\chapter[Reinforcement learning with verifiable rewards]{Reinforcement learning\\with verifiable rewards}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 8}}
+\label{ch:rlvr}
+\chaptermark{Reinforcement learning with verifiable rewards}
+\renewcommand{\codechapter}{ch08}
+
+\chapterpromise[What is the second Air worth?]{Chapter~3's reward
+model pays another $\log 6$ for it. One checker deducts a point.
+Another checker accepts the reply. Which one would you train on?}
+
+\input{shared/figures/ch08/air}
+
+Give a child five word cards and ask them to use each card once.
+They can put the cards in any order. Read the second line aloud.
+Where did the extra card come from?
+
+We can settle that question by counting. Deciding whether the
+child understands why the sky looks blue would take quite
+different evidence. In reinforcement learning with verifiable
+rewards (RLVR), we have to say precisely which question the
+training program can settle.
+
+Keep the sky prompt, the supervised checkpoint and all five
+policy logits. We will run Chapter~\ref{ch:groups}'s GRPO trainer
+again. One run must reproduce its entire history. In the next,
+we change only who pays for the answer.
+
+\begin{objectives}
+Write a checker and find a reply that fools a weaker one.
+Derive the mean initial gradient for a binary reward. Compare
+the trained policies under the same tests, including a test
+that neither scorer was built to pass.
+\end{objectives}
+
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 8 --check
+\end{lstlisting}
+\input{chapters/ch08/sections/01-contract}
+\input{chapters/ch08/sections/02-extract}
+\input{chapters/ch08/sections/03-bonus}
+\input{chapters/ch08/sections/04-signal}
+\input{chapters/ch08/sections/05-protocol}
+\input{chapters/ch08/sections/06-swap}
+\input{chapters/ch08/exercises}

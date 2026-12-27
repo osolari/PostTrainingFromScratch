@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[Muted] at (56,28) {Bare};
+\node[Muted] at (102,28) {With prefix};
+\foreach \y/\r in {6/Wrong,18/Correct}{\node[anchor=east] at (31,\y) {\r};}
+\foreach \x/\y/\n/\s/\c in {56/6/2/0/Muted,102/6/3/0.1/Secondary,102/18/11/1.1/Primary}{
+ \fill[\c!12] (\x-22,\y-5.5) rectangle ++(44,11);
+ \node[\c] at (\x,\y) {$\n$ at $\s$};
+}
+\draw[Primary,dashed] (34,12.5) rectangle ++(44,11);
+\node[Primary] at (56,18) {$0$ at $1$};
+\end{tikzpicture}
+\caption[The missing kind of answer]{\IllustrativeTag\quad Sixteen constructed responses. A correct answer without the prefix fills the empty cell on the next pass.}
+\label{fig:rlvr-cells}
+\end{figure}

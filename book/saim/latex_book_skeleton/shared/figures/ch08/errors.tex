@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=west] at (0,17) {Card game $V$};
+\node[anchor=west] at (0,5) {Set test $L$};
+\foreach \x/\r in {43/M,67/D,91/O,115/I}{
+\node at (\x,27) {$\r$};
+\foreach \y in {5,17}{\fill[Muted!10] (\x-11,\y-5) rectangle ++(22,10);}
+}
+\foreach \y in {5,17}{\fill[Primary] (32,\y-5) rectangle ++(22,10);\node[white] at (43,\y) {pass};}
+\fill[Negative] (56,0) rectangle ++(22,10);
+\node[white] at (67,5) {pass};
+\foreach \x/\y in {67/17,91/5,91/17,115/5,115/17}{\node[Muted] at (\x,\y) {fail};}
+\draw[Negative,->] (67,-7)--(67,-1);
+\node[Negative,below] at (67,-7) {False positive of mass $p_D$};
+\end{tikzpicture}
+\caption[Where two implementations disagree]{\IllustrativeTag\quad The loose checker pays for the entire opening branch. The gap between its success rate and the card score has a name on this tree.}
+\label{fig:rlvr-errors}
+\end{figure}

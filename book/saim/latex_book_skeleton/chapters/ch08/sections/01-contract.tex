@@ -1,0 +1,128 @@
+\clearpage
+\section{What can we certify about the sky answer?}
+\label{sec:rlvr-contract}
+
+Call the five printed words $w$. For a string $y$, split on
+whitespace, preserving case and punctuation. Let $n_y(u)$ count
+occurrences of word $u$. A valid play ends with a stop and
+satisfies $n_y(u)=n_w(u)$ for every $u$, including words absent
+from the card. Call its indicator $V$. We record the stop
+separately because stripping it makes an interrupted reply look
+complete. The training loop validates a single terminal marker
+on each full path before it scores any words.
+
+\input{shared/figures/ch08/route}
+
+\sourcepart{01_contract}{29}{36}{Return four verdicts on the same record.}{rlvr-contract}
+
+The other three bits are equality of word sets $L$, the length
+test $F$ and equality of the ordered word tuples (the hit).
+A repeated space costs nothing. An extra word changes the
+counts. In the companion, open \tok{ch08/verifier.html}. Try
+\emph{Echo}, \emph{Reordered} and \emph{Missing stop}. Predict
+which bits survive each change.
+
+\begin{keyidea}
+An outcome verifier inspects the completed record. The optimizer
+uses the resulting scalar. GRPO can consume a learned score
+or a rule, and a rule can also supply PPO's terminal payment.
+Neither choice tells us whether an intermediate step is valid.
+\end{keyidea}
+
+\clearpage
+\subsection*{Four replies or the whole checkpoint?}
+
+From Chapter~\ref{ch:reward} take the frozen count head fitted
+to 28 constructed votes. No training pair contained $D$. With $a=\log 6$
+and $c=\log 2$ its scores on $(M,O,I,D)$ are $(a,c,0,2a)$.
+The other sky reply $O$ starts with \tok{Rayleigh}. The ice
+reply $I$ answers a different question. Both contain five words.
+
+\transcript[firstline=1,lastline=7]{01_contract}
+
+On this menu, a strict pass is exactly a hit. Reverse the
+five cards and we have a perfectly legal play that reads
+\tok{around light blue spreads Air}. How often could that
+distinction matter before we restricted the model?
+
+\input{shared/figures/ch08/support}
+
+\sourcepart{01_contract}{50}{54}{Sum the 120 disjoint paths under the original child checkpoint.}{rlvr-full}
+\transcript[firstline=8,lastline=9]{01_contract}
+
+Each path probability includes its stop. The first permutation
+is the printed order. Thus $99.736\%$ of the passing mass already
+has this order. That is a property of the SFT distribution.
+A uniformly shuffled deck gives the very same checker a pass
+rate of one and an ordered hit rate of $1/120$.
+
+\clearpage
+\subsection*{Where will a checker fail after training?}
+
+Let $A$ denote the event we intended to test and $W$ a binary
+implementation. Soundness requires $\{W=1\}\subseteq A$.
+Completeness requires the converse. Specify the domain first.
+On all stopped strings, $L$ is complete for the card game.
+It is unsound because we can keep adding copies of \tok{Air}.
+For the different task of reproducing the sentence in order,
+even $V$ is unsound.
+
+\input{shared/figures/ch08/errors}
+
+For a policy $p$, let $e_+(p)=p(W=1,A^c)$ and
+$e_-(p)=p(W=0,A)$. Splitting both sets at their intersection gives
+\begin{equation}\label{eq:rlvr-gap}
+ \E_p W-p(A)= e_+(p)-e_-(p).
+\end{equation}
+Equal rates can hide two large errors. The probability of a
+wrong verdict is $e(p)=e_+(p)+e_-(p)$. The error set is fixed
+once we freeze the checker and the task, so
+\[
+ |e(p)-e(q)|\le\sup_B |p(B)-q(B)|
+       =\tfrac12\sum_y|p_y-q_y|.
+\]
+An audit under $q$ travels only as far as this bound permits.
+Re-evaluate under the policy that will actually produce replies.
+
+For $W=L$ and $A=\{V=1\}$ on the menu, the gap is exactly $p_D$.
+At SFT it is only $1.73$ percentage points. Nevertheless, the
+probability of encountering this error in eight independent
+draws is $1-(1-q_D)^8$, about $13\%$. A batch audit and a
+single-reply audit answer different questions.
+
+\clearpage
+\subsection*{An exact prediction before running GRPO}
+
+Suppose we could optimize the sequence objective from
+Chapter~4 exactly. Pay $W\in\{0,1\}$ and charge $\beta>0$ per
+nat of $\DKL(p\Vert q)$. Put $t=e^{1/\beta}-1$ and $w=\E_q W$.
+The Gibbs solution is
+\[
+ u_y=\frac{q_y(1+tW_y)}{1+tw}.
+\]
+Within each verdict, the odds of any two replies remain fixed.
+Multiply by the intended indicator $V$ and sum to get
+\begin{equation}\label{eq:rlvr-tilt}
+ \E_u V-\E_q V=\frac{t\,\Cov_q(V,W)}{1+tw}.
+\end{equation}
+A flawed test can still improve true success. A positive
+covariance at the starting distribution suffices here.
+
+\input{shared/figures/ch08/tilt}
+
+Take $W=L$. Put $h=q_M+q_D$ and $d=q_D/h$. Then
+$\Cov_q(V,L)=q_M(1-h)>0$. Both $M$ and $D$ gain mass,
+and $u_D/(u_M+u_D)=d$. Even as $\beta$ tends to zero the
+hit probability can only approach $1-d$. With $W=V$ it
+approaches one.
+
+For comparison the learned head multiplies the odds $D:M$
+by $\exp(a/\beta)$, six at $\beta=1$. Its favorite reply
+starts so rare that $M$ still leads at this price. Replacing
+the head changes an odds ratio before we ever discuss a sampler.
+
+\begin{notebox}[A prediction we can try to break]
+The loose rule is indifferent at the second branch. Will
+Chapter~7's actual update leave that branch untouched?
+Keep the two path lengths, six and seven, in view.
+\end{notebox}

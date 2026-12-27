@@ -76,6 +76,12 @@ Chapter 7 adapts survey §§8 and 11.5 and Appendices B, C.3–4 and E.6. The [s
 
 GRPO here uses a population standard deviation, an explicit zero branch, per-response token means and a sampled penalty at each token. Its frozen-sample derivative differs from the derivative of the exact sequence divergence. The chapter calculates both. Learned rewards and verifier scores can supply the same group calculation. Ranking for selection, fitting accepted texts and multiplying token scores by relative weights remain separate operations.
 
+## What a checker can certify
+
+Chapter 8 draws on survey §9 (`sections/09_prm_reasoning.tex`), E.8 and Appendices F–G. The quadratic is a hand calculation. The two unformatted answers must also be wrong to give the reported zeros. The new example adds a correct bare answer and defers rounding until after standardization. The [source review](../reports/C010/README.md) distinguishes the published R1-Zero and R1 pipelines, DAPO interventions and VAPO’s value estimates.
+
+The [sky study](../book/saim/reference/ch08/swap.csv) uses the same supervised parent and the original Chapter 7 GRPO implementation. The card game is constructed for the four stopped answers. An exact sum over all 120 valid orders shows why testing the unrestricted model is a separate calculation. The historical PTFS sorting grader stays unchanged. The [paired grader tests](../tests/test_rlvr_checkers.py) exercise it alongside the stricter parser on identical strings.
+
 ## Review before moving material
 
 - **Chapter 12.** Keep the two panels of `fig:dpo_ppo_pareto` separate as in Chapter 6. The left image shows IMDb sentiment. The right shows Reddit summarization. Check reuse rights before publishing any supplied panels. Check the two different horizontal scales in the reward overoptimization panels independently.

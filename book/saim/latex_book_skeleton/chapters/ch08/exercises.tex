@@ -1,0 +1,148 @@
+\clearpage
+\section*{Exercises}
+\phantomsection
+\addcontentsline{toc}{section}{Exercises}
+\markboth{Chapter 8 exercises}{}
+On stopped replies use $V$ for the exact multiset of child words,
+$L$ for equality of word sets and $F$ for the five-word test.
+GRPO uses the population standard deviation and zero weights
+for a tied group, with no stabilizer unless specified.
+
+\begin{exercise}[Can two weak checks suffice?]\label{ex:rlvr-bag}
+For the child card, does passing both $L$ and $F$ imply passing
+$V$? Prove your answer. Then replace the card by a six-word
+target that repeats \tok{Air} and adapt the length test to six.
+Does the same argument work?
+\hyperref[sol:rlvr-bag]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Agreement on a restricted menu]\label{ex:rlvr-order}
+On the four leaves the strict verifier agrees perfectly with an
+ordered match to $M$. Now imagine a generator that returns a
+uniform random permutation of the five words in $M$, then stops.
+Find the two success rates. Which observation about the original
+menu explains the apparent contradiction?
+\hyperref[sol:rlvr-order]{Solution.}
+\end{exercise}
+
+\begin{exercise}[The last integer]\label{ex:rlvr-parser}
+For the quadratic, a parser reads the last run of digits as
+the proposed minimizer. Using replies of the form
+\tok{Final = a/b}, construct a false positive and a false
+negative relative to the chapter's exact grader. How should
+the grader handle two conflicting declarations in one reply?
+\hyperref[sol:rlvr-parser]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Four cells of the reward table]\label{ex:rlvr-bonus}
+Consider four replies, one for each combination of correctness
+$C$ and format compliance $B$. Use $R=C+B/2$. Compute the mean,
+population standard deviation and standardized weight for each
+reply. How can the group contain two negative weights even though
+three rewards are positive?
+\hyperref[sol:rlvr-bonus]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A missing stop]\label{ex:rlvr-cut}
+A logger saves the five words of $M$ at a generation cap of five
+predictions. Another record has the same words and a sixth
+prediction containing the stop. Both records print identically.
+Specify a minimal regression test for the verifier and the
+rollout budget. What information must survive decoding?
+\hyperref[sol:rlvr-cut]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{How does the reward change the update?}
+
+\begin{exercise}[When disagreement disappears]\label{ex:rlvr-masked}
+Draw $G\ge2$ replies independently from $q$. On this same group
+compute GRPO weights once with $V$ and once with $L$. Derive the
+probability that the vectors differ. Evaluate it for $G=8$
+and $q_D=0.017309$. Why is the probability of observing $D$
+slightly too high?
+\hyperref[sol:rlvr-masked]{Solution.}
+\end{exercise}
+
+\begin{exercise}[The same two replies, opposite updates]\label{ex:rlvr-fork}
+Fix the group $(M,D)$ at $p=b=q$. Put $d=p(D\mid\tok{Air})$.
+Derive the first GRPO derivative in the repeat logit under $V$,
+$L$ and the learned count head. Retain the lengths six and
+seven. Which terms can you omit at this point?
+\hyperref[sol:rlvr-fork]{Solution.}
+\end{exercise}
+
+\begin{exercise}[An arbitrarily small bonus]\label{ex:rlvr-small}
+Four replies all fail correctness. Exactly one meets the format
+rule. Let the reward be correctness plus $\lambda>0$ times
+format compliance. Derive the GRPO weights and take
+$\lambda\downarrow0$. Compare with setting $\lambda=0$ first.
+What changes with a fixed stabilizer $\delta>0$ added to the
+standard deviation?
+\hyperref[sol:rlvr-small]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A wider upper clip]\label{ex:rlvr-upper}
+Consider two token gains with ratios $1.25$ and $0.75$ and
+advantages $+2$ and $-2$, respectively. Hold the lower clip
+boundary at $0.8$ and raise the upper boundary from $1.2$ to
+$1.3$. Compute both clipped gains and their slopes in the
+respective ratios, before averaging or adding the penalty.
+\hyperref[sol:rlvr-upper]{Solution.}
+\end{exercise}
+
+\begin{exercise}[When does a blended score prefer the echo?]\label{ex:rlvr-blend}
+Let $R_\lambda=(1-\lambda)R_{\rm count}+\lambda V$ for
+$0\le\lambda\le1$. In the exact KL-regularized optimum at
+price $\beta>0$, derive the multiplier on the reference odds
+of $D$ against $M$. At what weight does it cross one? Does this
+threshold imply equal leaf probabilities?
+\hyperref[sol:rlvr-blend]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{Which comparison would settle the question?}
+
+\begin{exercise}[Which prompts reach the optimizer?]\label{ex:rlvr-filter}
+Two equally frequent prompts have binary success probabilities
+$1/2$ and $1/10$. For groups of two, compare discarding ties and
+drawing a new prompt with retrying the same prompt until mixed.
+Which scheme preserves the prompt mix among accepted groups?
+Which law changes in both schemes?
+\hyperref[sol:rlvr-filter]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Did the reward switch work?]\label{ex:rlvr-switch}
+A trainer appears to use the same scorer in both branches.
+On $(M,I)$ it prints identical normalized weights with the count
+head and $V$. Is this conclusive? Specify a second input and
+the raw and normalized outputs you would assert before any
+optimizer step.
+\hyperref[sol:rlvr-switch]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A matched reward comparison]\label{ex:rlvr-pair}
+Design a 16-seed comparison of the count head and $V$ using
+Chapter~7's four-pass GRPO schedule. A colleague proposes
+training both policies on the count model's saved draws for
+all 16 rounds. Identify the problem and specify the pairing,
+primary endpoint and source of uncertainty.
+\hyperref[sol:rlvr-pair]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A test of instruction following]\label{ex:rlvr-transfer}
+Two instructions ask for the child words in the order printed
+on the card and in reverse order, respectively. The policy sees
+only the child tag and the previous word. Design a test that
+separates failure of the checker, absence of a desired reply
+from the menu and absence of the instruction from the input.
+\hyperref[sol:rlvr-transfer]{Solution.}
+\end{exercise}
+
+\begin{exercise}[More chances to pass]\label{ex:rlvr-search}
+A report compares one draw from the count policy to the best of
+eight from the verifier policy. Design a comparison that separates
+a policy improvement from extra sampling and selection. Include
+a test for a selector that rewards $D$ as highly as $M$.
+\hyperref[sol:rlvr-search]{Solution.}
+\end{exercise}

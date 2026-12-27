@@ -1,0 +1,106 @@
+\clearpage
+\section{Which number counts as the answer?}
+\label{sec:rlvr-extract}
+
+At what $x$ does $f(x)=x^2-4x+7$ attain its minimum?
+A student writes $f(x)=(x-2)^2+3$, followed by $f(2)=3$.
+A grader that keeps the last integer extracts 3. A grader
+that searches anywhere for 2 could accept the question itself.
+
+\input{shared/figures/ch08/vertex}
+
+The unique minimizer is $x^\star=2$ because the square is
+nonnegative and vanishes only there. The minimum is $f(x^\star)=3$.
+We want a value of the argument. We must agree with the solver
+on how to communicate it.
+
+For this exercise we ask for one answer field. Permit a bare
+value or the literal prefix \tok{Final = } followed by a value.
+Read signed integers, terminating decimals and ratios of integers
+with positive denominator. Allow an optional single space and
+a lowercase unit. The length limit is 80 characters.
+
+\sourcepart{02_extract}{7}{8}{Constrain the language of an answer before interpreting it.}{rlvr-grammar}
+
+This is a grammar for the entire field. In a system with a
+separate derivation we would first have to isolate that field
+and decide what to do with multiple declarations. Here we
+reject extra text. Even the correct derivation above would
+need to be submitted through the agreed interface.
+
+\begin{keyidea}
+Three claims require three tests. The field parses. The value
+with its unit answers the question. The writer used the
+preferred form. A single bit conceals which claim failed.
+\end{keyidea}
+
+\clearpage
+\subsection*{A decimal is a rational number here}
+
+Write $(P,C,B)$ for valid parse, correct answer and preferred
+format. Require $P=1$ for either subsequent bit. The exact test
+compares fractions. A tolerance $\tau$ admits both endpoints
+of $[x^\star-\tau,x^\star+\tau]$ in the requested unit.
+
+\sourcepart{02_extract}{17}{31}{Check the whole field. A zero denominator fails the parse.}{rlvr-parse}
+\transcript[firstline=1,lastline=11]{02_extract}
+
+The quadratic asks for a dimensionless value. A perfect number
+with a stray \tok{m} fails. For a length question whose target
+is two metres the identical string can pass. We have specified
+no conversion from centimetres. Giving credit for one would
+change the contract.
+
+\subsubsection*{Four unseen spellings of the same answer}
+
+Submit \tok{2}, \tok{+2.0}, \tok{Final = 6/3} and \tok{Final = 02}.
+All four are correct and two earn the format bit. Strip any
+prefix, then prepend \tok{Result = } to each number. All four
+now fail to parse. The values stayed fixed. Calling this a
+drop in mathematical ability would attribute a change in the
+interface to the solver. These are hand-written probes. We train
+no second policy on the quadratic.
+
+\clearpage
+\subsection*{What if the answer is structured?}
+
+Ask for the sorted permutation of $[2,1]$ in one JSON object
+with only the field \tok{answer}. A previous version of our
+sorting exercise reads the first object and separately scores
+trailing text. Keep its behavior as a control. Run a second,
+stricter contract on the same strings.
+
+\begin{table}[!ht]
+\centering
+\caption[Replaying the original sorting verifier]{\MeasuredTag\quad
+Original correctness flag and scalar reward, followed by the
+new all-or-nothing verdict. Each change starts from the first row.}
+\label{tab:rlvr-old}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Submission & Old exact & Old pay & New pass\\
+\midrule
+$\{$\tok{"answer":[1,2]}$\}$ & 1 & 1.00 & 1\\
+Append \tok{ more} & 1 & 0.90 & 0\\
+Substitute \tok{true} for 1 & 0 & 0.35 & 0\\
+Insert \tok{"answer":[],} first & 1 & 1.00 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\sourcepart{02_extract}{40}{51}{Require one object, one field and integer entries, preserving multiplicities.}{rlvr-sort}
+
+The hook \tok{unique} receives key--value pairs before a dictionary
+can collapse duplicate keys. Without it, the last answer can
+silently replace the first. The exact type test matters too.
+Python regards \tok{True} as equal to 1.
+
+\subsubsection*{From a list to a program}
+
+Suppose a submitted program sorts the test input correctly. A
+constant function returning $[1,2]$ also passes. Add a second input
+$[2,2,1]$ and it fails. For any finite suite on an infinite domain
+one can construct a lookup table agreeing on the suite and
+failing elsewhere. More hidden cases can reveal more errors.
+Certifying the function on its domain needs an exhaustive
+argument or a proof under stated assumptions.

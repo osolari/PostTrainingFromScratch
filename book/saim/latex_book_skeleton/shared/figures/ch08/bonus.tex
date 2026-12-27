@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \v in {0,1,2}{
+\draw[Rule] (0,\v*18)--(82,\v*18);
+\node[left] at (-1,\v*18) {$\v$};
+\node[below] at (41*\v,-1) {$\v$};
+}
+\draw[Rule,dashed] (41,0)--(41,36);
+\draw[Primary,line width=1.2pt] (0,18)--(82,18) node[right] {Correct, bare};
+\draw[Secondary,line width=1.2pt] (0,0)--(82,36) node[right] {Wrong, prefixed};
+\fill[Ink] (41,18) circle (1.3mm);
+\node[Muted,above] at (0,38) {Payment};
+\node[Muted,right] at (83,0) {Bonus $\lambda$};
+\end{tikzpicture}
+\caption[One threshold for two kinds of answer]{\IllustrativeTag\quad A correct bare number always earns one. The preferred prefix alone earns the slope-one line.}
+\label{fig:rlvr-bonus}
+\end{figure}

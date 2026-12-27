@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y in {0,3,6,9,12}{\draw[Rule] (-3,\y*3.45)--(123,\y*3.45);\node[left] at (-3,\y*3.45) {$\y$};}
+\draw[Secondary,dashed,thick] (-3,19.4349)--(123,19.4349);
+\foreach \i/\v in {0/4.50146,1/4.52258,2/5.01733,3/4.24584,4/10.48977,5/3.81830,6/4.01012,7/5.32671,8/7.61016,9/6.10622,10/6.37144,11/4.80813,12/6.23459,13/6.47983,14/4.87769,15/5.71323}{
+ \draw[Primary!38] (8*\i,0)--(8*\i,\v*3.45);
+ \fill[Primary] (8*\i,\v*3.45) circle (1.18mm);
+ \node[below] at (8*\i,-1) {$\i$};
+}
+\node[Muted] at (60,-12) {Seed};
+\end{tikzpicture}
+\caption[Differences for all sixteen training seeds]{\MeasuredTag\quad Strict minus learned, in percentage points of $p_M$. The line marks the paired mean. Each point compares two policies at the same budget.}
+\label{fig:rlvr-paired}
+\end{figure}

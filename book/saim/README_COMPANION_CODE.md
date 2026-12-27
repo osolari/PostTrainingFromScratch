@@ -6,9 +6,11 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
-## Run the seven chapters in Python
+## Run the eight chapters in Python
 
-Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. Keep all seven chapter folders and `reference/` together. Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. The Python standard library is sufficient.
+Run these commands from the folder containing `book/`, either in the repository or after extracting the tiny lab. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all eight chapter folders and `reference/` together.
+
+Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. Chapter 8 replays Chapter 7’s GRPO run with the learned score before changing the reward.
 
 ```bash
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
@@ -19,9 +21,10 @@ python3 book/saim/tools/run_chapter.py 4 --check
 python3 book/saim/tools/run_chapter.py 5 --check
 python3 book/saim/tools/run_chapter.py 6 --check
 python3 book/saim/tools/run_chapter.py 7 --check
+python3 book/saim/tools/run_chapter.py 8 --check
 ```
 
-The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06) and [Chapter 7](reference/ch07). New transcripts go under `book/saim/runs/`.
+The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06), [Chapter 7](reference/ch07) and [Chapter 8](reference/ch08). New transcripts go under `book/saim/runs/`.
 
 ### Chapter 1 · Changing the audience
 
@@ -177,6 +180,42 @@ python3 book/saim/ch07/01_main-chapter-code/step_06_groups.py --csv my-groups.cs
 
 Compare with [groups.csv](reference/ch07/groups.csv). Every row contains 32 draw identifiers in generation order and measurements at the end of that block. There are 16 seeds and 16 blocks per online run. RLOO and `fresh` update after every group of eight. PPO, GRPO, `six` and `sum` make four passes on each block. The latter two variants divide each response sum by six and one respectively. The flat count records clipped nonzero gains across visits. PPO leaves that column empty because the earlier trainer recorded a different post-pass diagnostic. The peak column gives KL from the start to the end of that block. The printed maximum ranges over blocks and seeds. The earlier DPO checkpoint uses no fresh replies and appears in the [summary](reference/ch07/step_06_groups.txt).
 
+## Chapter 8 · What is the second “Air” worth?
+
+Open [verifier.html](ch08/verifier.html) locally. Use each word of “Air spreads blue light around” exactly once, in any order, then stop. Try **Reordered** and **Missing stop**. Which reply passes the strict check? In the group below, choose **One echo**. With six original answers, one ice sentence and one echo, the echo’s GRPO weight changes from +2 under the learned score to −√3 under the strict check. Switch to the set check and try **Only M and D**. Why does every relative weight under this check vanish?
+
+| Step | Operation | Check |
+| --- | --- | --- |
+| [1. Define a pass](ch08/01_main-chapter-code/step_01_contract.py) | Compare word counts, word sets, length and original order. Sum all 120 stopped permutations under the SFT checkpoint. | The strict checker accepts all 120. Only one has the original order. |
+| [2. Extract an answer](ch08/01_main-chapter-code/step_02_extract.py) | Grade one number with its unit or a JSON object containing a sorted list. | `Final = 6/3` earns both correctness and format credit. A duplicate JSON field fails. |
+| [3. Add a bonus](ch08/01_main-chapter-code/step_03_bonus.py) | Add a length bonus to the set check before standardizing seven originals and one echo. | Bonuses of 0.0001 and 0.1 both give the echo a weight of −√7. |
+| [4. Calculate the signal](ch08/01_main-chapter-code/step_04_signal.py) | Average the first GRPO gradient over all 165 group histograms under the SFT policy. | The mean repeat-logit derivative is positive for the learned reward and negative for the strict check. |
+| [5. Collect and update](ch08/01_main-chapter-code/step_05_protocol.py) | Reuse Chapter 7’s trainer. Track ties, interrupted replies, discarded draws and updates. | At seed zero the learned and strict runs share their first 32 draws. Their second blocks differ. |
+| [6. Compare rewards](ch08/01_main-chapter-code/step_06_swap.py) | Replay all 256 GRPO blocks from Chapter 7 and compare five rewards and seven controls. | On the four-reply menu, the strict check raises the mean final probability of the original sentence by 5.63 percentage points relative to the learned score. |
+
+### Rebuild the reward comparison
+
+From the repository root or the root of the extracted lab, run the following command.
+
+```sh
+python3 book/saim/ch08/01_main-chapter-code/step_06_swap.py --csv my-swap.csv
+```
+
+Compare with [swap.csv](reference/ch08/swap.csv). Each run starts from the same SFT policy conditioned on the four replies and draws 16 blocks of 32 replies. The five main conditions change only the reward. They use the learned count score, strict word counts (V), word sets (L), length (F) or the sum L + 0.1 F. Each row records the training rule and the four final probabilities for that block. The `count` column always evaluates the learned score. The `ties` column counts constant groups before any filtering, while `dropped` counts individual draws.
+
+The [summary](reference/ch08/step_06_swap.txt) reports the mean of the 16 paired differences and its standard error (0.42 percentage points for the 5.63-point gain). Its last test replaces the sky words with the ice words. Both requests reach the policy as the same child tag. Only the evaluator sees the new card.
+
 ## Optional tensor comparison
 
-If PyTorch is installed, run `python3 book/saim/ch01/check_with_torch.py`. The script builds the two-dimensional parameter table and uses automatic differentiation to check the losses, all 288 derivatives and the resulting update at a tolerance of 1e−12. This is an independent check of the Python calculation. For the second chapter, run `python3 book/saim/ch02/check_with_torch.py`. It checks the two masks and reductions, the full training path and three adapter runs in double precision. For Chapter 3, `python3 book/saim/ch03/check_with_torch.py` expands the votes and checks the Hessian and every Newton iterate. For Chapter 4, `python3 book/saim/ch04/check_with_torch.py` checks all 288 shared derivatives, the five free logits and the KL gradient at and away from the optimum. For Chapter 5, `python3 book/saim/ch05/check_with_torch.py` checks the first gradient and both parameter blocks after the policy changes, for each audience and both scores. For Chapter 6, `python3 book/saim/ch06/check_with_torch.py` differentiates the expanded vote likelihood and replays all three fits in double precision. For Chapter 7, `python3 book/saim/ch07/check_with_torch.py` checks the ordered groups, both baseline formulas, clipping and the token penalty. All seven offline exercises and 42 reader programs work without PyTorch.
+All eight offline exercises and 48 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.
+
+| Command | What the check covers |
+| --- | --- |
+| `python3 book/saim/ch01/check_with_torch.py` | The losses, all 288 derivatives and the update at a tolerance of 1e−12. |
+| `python3 book/saim/ch02/check_with_torch.py` | Both masks and reductions, the full training path and three adapter runs. |
+| `python3 book/saim/ch03/check_with_torch.py` | The expanded votes, the Hessian and every Newton iterate. |
+| `python3 book/saim/ch04/check_with_torch.py` | All 288 shared derivatives, the five free logits and the KL gradient at and away from the optimum. |
+| `python3 book/saim/ch05/check_with_torch.py` | The first gradient and both parameter blocks after the policy changes, for each audience and both scores. |
+| `python3 book/saim/ch06/check_with_torch.py` | The expanded vote likelihood and all three fits in double precision. |
+| `python3 book/saim/ch07/check_with_torch.py` | The ordered groups, both baseline formulas, clipping and the token penalty. |
+| `python3 book/saim/ch08/check_with_torch.py` | Tie probabilities and initial gradients over 65,536 ordered groups, the small-bonus example and every update in the first block at seeds 0 and 4 for all five rewards. |

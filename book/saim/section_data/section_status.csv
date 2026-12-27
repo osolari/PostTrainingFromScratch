@@ -41,12 +41,12 @@ chapter,step,reader_task,status,program
 07,04,Center group rewards and implement clipped GRPO updates,draft,ch07/01_main-chapter-code/step_04_grpo.py
 07,05,Compute both estimators on eight radii and an all-equal group,draft,ch07/01_main-chapter-code/step_05_radii.py
 07,06,"Compare PPO, RLOO and GRPO with a fixed scorer",draft,ch07/01_main-chapter-code/step_06_groups.py
-08,01,Define exactly what a verifier can certify,planned,
-08,02,Distinguish minimizer and minimum and test malformed inputs,planned,
-08,03,Recompute sixteen scores and perturb the format bonus,planned,
-08,04,Predict and measure groups without a relative signal,planned,
-08,05,Connect a verifier to the trainer and vary rollout settings,planned,
-08,06,Compare reward sources and trace DAPO interventions,planned,
+08,01,Define exactly what a verifier can certify,draft,ch08/01_main-chapter-code/step_01_contract.py
+08,02,Distinguish minimizer and minimum and test malformed inputs,draft,ch08/01_main-chapter-code/step_02_extract.py
+08,03,Recompute sixteen scores and perturb the format bonus,draft,ch08/01_main-chapter-code/step_03_bonus.py
+08,04,Predict and measure groups without a relative signal,draft,ch08/01_main-chapter-code/step_04_signal.py
+08,05,Connect a verifier to the trainer and vary rollout settings,draft,ch08/01_main-chapter-code/step_05_protocol.py
+08,06,Compare reward sources and trace DAPO interventions,draft,ch08/01_main-chapter-code/step_06_swap.py
 09,01,Separate correct outcomes from valid intermediate steps,planned,
 09,02,Estimate step labels with a frozen continuation policy,planned,
 09,03,Fit a process scorer and compare aggregation rules,planned,

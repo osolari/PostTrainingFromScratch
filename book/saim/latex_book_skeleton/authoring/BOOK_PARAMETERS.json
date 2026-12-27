@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07"],
+  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07", "08"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -85,5 +85,15 @@
     "grpo": "16 batches of 32, four passes, population SD, zero relative weight for ties, token ratios and sampled KL, per-reply token mean",
     "controls": ["four-pass PPO replay", "tree DPO checkpoint", "fresh GRPO", "constant divisor six", "token sum"],
     "study": "book/saim/reference/ch07/groups.csv"
+  },
+  "rlvr": {
+    "start": "Chapter 2 balanced SFT child menu, original four stopped replies",
+    "task": "Each token of the child card exactly once, any order",
+    "trainer": "Chapter 7 GRPO, 16 blocks of 32 draws, groups of eight, four passes",
+    "baseline": "Chapter 3 frozen count head, replay every Chapter 7 GRPO block",
+    "rules": ["count", "strict", "loose", "length", "bonus"],
+    "controls": ["small", "large", "warm", "cut", "skip", "mixed", "stages"],
+    "seeds": 16,
+    "study": "book/saim/reference/ch08/swap.csv"
   }
 }

@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[draw=Primary,minimum width=20mm,minimum height=10mm] (A) at (6,0) {Base};
+\node[draw=Secondary,minimum width=59mm,minimum height=9mm] (B) at (61,17) {RL with accuracy and format};
+\node[Secondary] (C) at (116,17) {R1-Zero};
+\node[fill=PrimaryWash,align=center,minimum width=24mm,minimum height=13mm] (D) at (39,-3) {Cold\\start};
+\node[fill=PrimaryWash,align=center,minimum width=30mm,minimum height=13mm] (E) at (76,-3) {Reasoning\\RL};
+\node[fill=PrimaryWash,align=center,minimum width=24mm,minimum height=11mm] (F) at (39,-26) {New SFT};
+\node[fill=PrimaryWash,minimum width=30mm,minimum height=11mm] (G) at (76,-26) {Mixed RL};
+\node[Primary] (I) at (116,-26) {R1};
+\draw[Secondary,->,thick] (A.north)|-(B);
+\draw[Secondary,->,thick] (B)--(C);
+\draw[Primary,->,thick] (A)--(D);
+\draw[Primary,->,thick] (D)--(E);
+\draw[Primary,->,thick] (A.south)|-(F);
+\draw[Primary,->,thick] (F)--(G);
+\draw[Primary,->,thick] (G)--(I);
+\draw[Muted,dashed,->,thick] (E.south)--(76,-15)--(39,-15)--(F.north);
+\node[Muted,anchor=west] at (77,-15) {Filtered examples};
+\end{tikzpicture}
+\caption[Two distinct paths from DeepSeek-V3-Base]{\ExternalTag\quad Simplified training paths from \citet[Secs.~2.2--2.3]{deepseek2025r1}. The dashed arrow carries selected training data. The lower supervised fit starts again from the base weights.}
+\label{fig:rlvr-systems}
+\end{figure}

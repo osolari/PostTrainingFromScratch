@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\id/\s in {0/A/{Draw 32\\from $b$},36/B/{Four groups\\of eight},72/C/{Freeze $Z_i$\\and shuffle},108/D/{Four batches\\per pass}}{
+ \node[fill=PrimaryWash,draw=Primary,rounded corners=2pt,align=center,minimum width=29mm,minimum height=16mm] (\id) at (\x,0) {\s};
+}
+\foreach \i/\j in {A/B,B/C,C/D}{\draw[Primary,->,thick] (\i)--(\j);}
+\draw[Secondary,->,thick] (D.south)--(108,-18)--node[below] {After 16 steps, refresh $b$ from the new policy}(0,-18)--(A.south);
+\end{tikzpicture}
+\caption[A single block of the unchanged GRPO trainer]{\IllustrativeTag\quad Group first, then shuffle. Four passes share the old policy and weights. Each new block refreshes both.}
+\label{fig:rlvr-loop}
+\end{figure}

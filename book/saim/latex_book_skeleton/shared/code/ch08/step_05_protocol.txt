@@ -1,0 +1,8 @@
+block  source    draws                              ties    hit
+   1   count     MMMIMMMIMIMOMMOMOMMMOMIMMOMOMOMI   0   0.62261
+   2   count     MMMMMMOIOMIOMMMMOMMMOOMMOMOMMOOM   0   0.68727
+   1   strict    MMMIMMMIMIMOMMOMOMMMOMIMMOMOMOMI   0   0.62737
+   2   strict    MMMMMMOIOMIOMMMMOMMMOOMMOMMMMOMM   0   0.69069
+cut    cuts=9 dropped=0 steps=256
+skip   cuts=9 dropped=72 steps=220
+mixed  cuts=0 dropped=96 steps=208

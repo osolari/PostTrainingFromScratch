@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\m/\r in {0/48/Count,-13/66/Strict}{
+\node[anchor=east] at (-2,\y) {\r};
+\foreach \a/\z/\id/\c in {0/\m/M/Primary,\m/84/O/Secondary,84/102/I/Muted,102/111/D/Negative}{
+ \fill[\c] (\a,\y-5) rectangle (\z,\y+5);
+ \node[white] at ({(\a+\z)/2},\y) {$\id$};
+}}
+\draw[white,line width=1.65pt] (58,7)--(58,-20);
+\draw[Ink,dashed,thick] (58,9)--(58,-20);
+\node[above] at (58,9) {$U$};
+\node[below] at (0,-19) {$0$};
+\node[below] at (111,-19) {$1$};
+\end{tikzpicture}
+\caption[One random number and two answers]{\IllustrativeTag\quad A boundary moves across the marked uniform draw. The top row samples $O$ and the bottom row samples $M$. The widths are schematic.}
+\label{fig:rlvr-streams}
+\end{figure}

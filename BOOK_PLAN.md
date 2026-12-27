@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -150,7 +150,7 @@ Survey §9, Appendices E.8, F and G. What happens when the feedback comes from a
 5. **Training.** Plug the verifier into Chapter 7’s trainer. Vary temperature, group size, response budget, truncation handling and curriculum one at a time.
 6. **Reasoning systems.** Examine R1-Zero and the separate R1 pipeline. Relate DAPO’s upper clipping threshold, dynamic sampling, token weighting and long-response penalty to measured problems. Compare the critic used in VAPO.
 
-**Experiment.** Keep the optimizer fixed and change the reward source on one task. Audit correctness, formatting, transfer to unseen templates and verifier exploits separately. Report all attempted rollouts, including discarded groups.
+**Experiment.** The [Chapter 8 study](book/saim/reference/ch08/swap.csv) reuses Chapter 7’s four-pass GRPO trainer and replays its learned-reward trace. A child must use each of the five printed words exactly once. On the four-reply menu the strict rule raises mean success from 76.11% to 81.75% in 16 paired runs. A set check rewards repetitions. The [offline lab](book/saim/ch08/verifier.html) changes the verdict and group on demand. The [review](reports/C010/README.md) separates unrestricted SFT behavior, parser transfer, conditional success and discarded groups.
 
 ### 9. Process Supervision, Search and Inference-Time Compute
 

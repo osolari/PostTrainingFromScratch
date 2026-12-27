@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\g/\last in {18/4/7,9/8/3,0/16/1}{
+\node[anchor=east] at (-2,\y) {$G=\g$};
+\foreach \j in {0,...,\last}{
+  \pgfmathtruncatemacro{\shade}{mod(\j,2)}
+  \ifnum\shade=0\def\barcol{Primary}\else\def\barcol{Secondary}\fi
+  \fill[\barcol] ({3.5*\g*\j},\y-3) rectangle ++({3.5*\g-1},6);
+}
+\foreach \i in {0,...,31}{\fill[white] (3.5*\i+1.25,\y) circle (.55mm);}
+}
+\foreach \i in {1,8,16,24,32}{\node[Muted] at (3.5*\i-2.25,27) {$\i$};}
+\end{tikzpicture}
+\caption[Thirty-two attempts, three ways to group them]{\IllustrativeTag\quad Alternating colors separate adjacent groups. Minibatch shuffling happens later.}
+\label{fig:rlvr-blocks}
+\end{figure}

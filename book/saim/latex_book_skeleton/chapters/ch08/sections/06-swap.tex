@@ -1,0 +1,334 @@
+\clearpage
+\section{Which policy would we choose?}
+\label{sec:rlvr-swap}
+
+Specify the decision before opening the results. For the child
+card, maximize the chance of a legal play in one fresh draw
+after 512 training attempts. Track $D$ as a secondary endpoint and the
+ordered hit as a separate audit. On the menu both legal play
+and ordered hit have probability $p_M$. We can sum over leaves
+exactly, with no additional evaluation draws.
+
+\sourcepart{06_swap}{39}{52}{Check the learned run against Chapter 7 and retain every block for pairing.}{rlvr-study}
+\transcript[firstline=1,lastline=7]{06_swap}
+
+Each entry averages 16 final policies, except the common SFT
+row. The same six metrics apply to every training rule. The
+strict run gives $81.75\%$ legal plays and $1.46\%$ echoes.
+The learned run gives $76.11\%$ and $6.20\%$. Ask the frozen
+head to judge and it prefers the very policy with more echoes,
+$1.67014$ to $1.59191$. The last column averages the exact
+leaf divergence $\DKL(p\Vert q)$ in nats.
+
+\begin{keyidea}
+The rule has access to the required words and their counts.
+The learned head saw comparisons on three replies. The result
+measures the effect of substituting that information in this
+trainer. It cannot establish a general ranking of learned and
+programmed feedback.
+\end{keyidea}
+
+\clearpage
+\subsection*{Why did the hit rate turn down?}
+
+Stop halfway and the learned policy has climbed to $77.38\%$.
+Another 256 attempts earn a higher mean count score, from
+$1.60292$ to $1.67014$. Over the same interval its hit rate
+falls. The strict policy gains another $2.18$ percentage points
+over the same interval.
+
+\input{shared/figures/ch08/paths}
+
+The echo accounts for the reversal. Under the learned head
+the mean opening probability $\bar h=\bar p_M+\bar p_D$
+rises from $0.80956$ to $0.82314$. The echo rises by $0.02630$,
+more than absorbing the gain. Subtract the second change from
+the first to recover the change in hits. This identity works
+on means because the decomposition is linear.
+
+On the strict run the echo initially rises too. The opening
+becomes more common before the repeat loses enough ground at
+the fork. Later the two changes reinforce each other in favor
+of the original.
+
+\subsubsection*{Condition on having said Air}
+
+Chapter~7 used four withheld votes to ask which continuation
+the constructed labels favor. All favored the clean opening. Compute
+$p_M/(p_M+p_D)$ separately for each seed, then average. The
+result is $92.46\%$ for the count head and $98.24\%$ for
+strict, against $96.87\%$ at SFT. The learned policy produced
+more originals than SFT while making the second word less
+reliable. The card rule explicitly penalizes this same defect.
+
+The exact sequence objective with payment $V$ and price one
+would give
+\[
+ u_M=\frac{e q_M}{1+(e-1)q_M}\simeq0.7576.
+\]
+The GRPO run exceeds that hit rate. The sequence objective also
+charges for divergence. Its optimum and the maximum success
+rate answer different questions, and the training surrogate
+uses group standardization and a sampled token penalty.
+
+\clearpage
+\subsection*{How much does the seed matter?}
+
+Let $d_i=p^{V}_{M,i}-p^{\rm count}_{M,i}$ at the fixed budget
+for seed $i$. Treat seed streams as independent replicates.
+Estimate the mean contrast and its Monte Carlo standard error by
+\[
+ \bar d=\frac1n\sum_i d_i,\qquad
+ \widehat{\mathrm{se}}(\bar d)
+   =\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}},\qquad n=16 .
+\]
+
+\input{shared/figures/ch08/paired}
+
+\sourcepart{06_swap}{55}{59}{Pair by seed before estimating uncertainty.}{rlvr-pair}
+\transcript[firstline=8,lastline=11]{06_swap}
+
+The gain over the count model is $5.63$ percentage points
+with estimated standard error $0.42$ points. The corresponding
+echo change is $-4.74$ points with standard error $0.33$.
+The variance of a paired difference includes minus twice the
+covariance. Matching streams helps when that covariance is
+positive. The sample variance above estimates the variance
+of the differences directly.
+
+A fresh drawing of the preference labels, a new question or
+a different verifier would require other replications.
+Counting all $16\cdot512$ training attempts as independent
+test cases would discard the dependence introduced by training.
+
+\clearpage
+\subsection*{A checker can give its own policy first place}
+
+Rank the five reward runs by the set test $L$. The loose run beats
+the strict one, $83.94\%$ to $83.21\%$. Now ask how much
+of that bar consists of repeated openings.
+
+\input{shared/figures/ch08/split}
+
+Equation~\eqref{eq:rlvr-gap} explains the reversal exactly.
+Changing from strict to loose loses $0.4674$ percentage points
+of actual hits and gains $1.2000$ points of false positives.
+The resulting $0.73$-point gain in apparent success can be
+computed without another rollout.
+
+The length reward makes its own test look even better,
+$99.05\%$ compliance. Only $52.75\%$ of replies are legal
+plays, below the SFT hit rate. Each of the two wrong
+five-word answers receives full credit.
+
+\transcript[firstline=12,lastline=15]{06_swap}
+
+Adding $0.1F$ to $L$ recovers half a point of hits and
+removes about half a point of echoes. Its mean hit rate is
+$0.0325$ points above strict, smaller than the paired standard
+error of $0.0860$ points. Meanwhile strict leaves $0.6782$
+points fewer echoes. There is little resolution here for
+ranking these two hit rates. A report that gives only the
+winner would hide the more precisely measured difference.
+
+\clearpage
+\subsection*{A ledger of attempts and updates}
+
+Now change one collection choice at a time. The parent for
+each row is strict except that \tok{skip} starts from the
+six-token \tok{cut} protocol. The two budgets are observations
+along the same trajectory. All rows spend 512 attempts per
+seed including discarded records.
+
+\transcript[firstline=16,lastline=28]{06_swap}
+
+Columns give hits at both budgets, percent tied groups before
+filtering, generated tokens, unfinished replies, discarded
+replies and ascent steps. Counts are means over seeds. The
+full trace is \tok{reference/ch08/swap.csv}.
+
+\input{shared/figures/ch08/size}
+
+With $G=4$ we see 647 ties in 2,048 groups. With $G=16$
+we see 14 in 512. The larger groups have higher success on
+this task. They also end farther from $q$, at $0.20667$ nats
+versus $0.13923$. The warmer sampler produces only 11 tied
+groups in 1,024 yet performs worse. Across the 16 runs the
+number of nonzero-weight token gains on the flat part of the
+clip rises from 71 to 10,203. Mixed groups alone cannot
+guarantee useful gradients.
+
+\clearpage
+\subsection*{Which attempts are missing from the update?}
+
+For \tok{cut}, 174 interrupted replies in 8,192 attempts
+slightly change the length weighting. Under \tok{skip} the
+later draws change. We now see 210 cuts, and dropping their
+groups removes 1,528 replies. Several cuts can share a group.
+Every removed group costs four potential steps.
+
+\input{shared/figures/ch08/drop}
+
+\transcript[firstline=29,lastline=35]{06_swap}
+
+The mixed-only run drops 139 tied groups, spends 3,540
+steps across all seeds and gains $0.528$ percentage points
+over strict. It also deletes reference terms and changes
+the shuffles. This is the effect of the complete filtering
+protocol at fixed attempt count.
+
+For a curriculum, take eight blocks of the loose test, then
+eight of the strict test. At the switch the hit rate equals
+the loose run's $0.79558$ by construction. The echo rate
+falls from $0.02580$ to $0.01778$ in the second half. Starting
+strict immediately leaves fewer echoes and gains $0.272$
+points of hits. Delaying a check gives the early policy
+time to learn behavior that the later rule must undo.
+
+To reproduce the ledger from the repository root, save a new
+trace and compare it with the supplied one.
+\begin{lstlisting}[style=console]
+python3 book/saim/ch08/01_main-chapter-code/step_06_swap.py --csv my-swap.csv
+\end{lstlisting}
+
+\clearpage
+\subsection*{Could the policy play with a different card?}
+
+Replace the requested words by \tok{Ice melts in warm water}.
+Keep the child tag and the same four possible replies. This
+time $I$ alone passes. Freeze the policies and change only
+the requested card in the evaluator.
+
+\sourcepart{06_swap}{62}{68}{Evaluate two instructions without changing a logit or drawing more replies.}{rlvr-transfer}
+\transcript[firstline=36,lastline=39]{06_swap}
+
+\input{shared/figures/ch08/alias}
+
+Before training, the ice hit rate was $15.33\%$. Both main
+runs reduce it. The policy sees the child tag and its path
+on the fixed sky tree. It has no input for the new card.
+If the two cards were requested equally often, any policy
+with this information could attain at most
+\[
+ \tfrac12 p_M+\tfrac12 p_I\le\tfrac12 .
+\]
+Even a perfect optimizer cannot recover an instruction absent
+from its input. Adding a text encoder or a card index would
+change the experiment.
+
+There are three distinct tests of transfer in this chapter.
+The reverse order tests a legal answer outside the menu.
+The new number prefix tests a change to the parser's language.
+The ice instruction tests what the policy can observe. None
+measures semantic generalization to a new science question.
+
+\clearpage
+\subsection*{Which parts of a reasoning system used rules?}
+
+In the DeepSeek-R1 report, two routes from the same base model
+are easy to conflate. DeepSeek-R1-Zero applies GRPO to
+DeepSeek-V3-Base without a supervised cold start. Rule-based
+accuracy and format signals guide the update. The mathematical
+answer checker and the tests used for code problems have
+different failure modes, just as our two parsers did.
+
+\input{shared/figures/ch08/systems}
+
+The report gives AIME 2024 pass@1 rising from $15.6\%$ to
+$71.0\%$ for R1-Zero. Its training curve estimates single-draw
+accuracy by averaging 16 responses per problem. The $86.7\%$
+result uses consensus over 64 responses. Generating many
+answers to estimate a single-draw rate differs from combining
+them to return one prediction
+\citep[Fig.~2 and Table~2]{deepseek2025r1}.
+
+For R1, a supervised cold start precedes reasoning RL with
+accuracy and language consistency rewards. Rejection sampling,
+including some model-based judgments, supplies about 600,000
+reasoning examples. Roughly 200,000 other examples join them
+for another supervised fit starting from the base. A final
+mixed RL stage also uses learned feedback for general tasks
+\citep[Sec.~2.3]{deepseek2025r1}.
+
+Neither comparison isolates the effect of swapping the reward
+on a frozen training protocol. The quadratic's sixteen records,
+$0.1$ format bonus and assumed 400-token average are teaching
+choices. They are separate from the published settings and
+from the measured sky runs.
+
+\clearpage
+\subsection*{Where does DAPO change the calculation?}
+
+Follow a single response through DAPO
+\citep[Secs.~2--4]{dapo}. Its binary correctness payment uses
+$+1$ and $-1$. That affine change alone leaves our standardized
+weights unchanged. Four other decisions reach different parts
+of the computation. DAPO also omits the reference KL term.
+
+\input{shared/figures/ch08/dapo}
+
+\textbf{Clip.} With $Z>0$ and ratio $1.25$, the symmetric
+gain is $1.2Z$ and its derivative in the ratio is zero.
+DAPO raises the upper boundary to $1.28$, so the derivative
+is $Z$. Its lower boundary remains $0.8$. This does nothing
+for the flat negative repeat gain in our temperature example.
+
+\textbf{Sample.} Keep prompts with both outcomes and collect
+until the buffer is full. For a fixed policy and fresh iid
+prompts the accepted prompt law is proportional to
+$P(x)[1-v(x)^G-(1-v(x))^G]$. If the average acceptance
+probability is $\alpha>0$, collecting $N$ accepted groups
+costs $N/\alpha$ attempts in expectation, counted in groups.
+Our mixed run pays a fixed budget and never refills.
+
+\textbf{Reduce.} Average token gains over all generated targets.
+A pair of lengths six and seven now contributes reply weights
+$6/13$ and $7/13$ on their respective token means, replacing
+$1/2$ each. Each token has equal weight.
+
+\textbf{Length.} Add zero through 16,384 tokens, then decrease
+the payment linearly to $-1$ extra at 20,480. At 18,432
+tokens the deduction is $1/2$. It enters before standardization
+and can separate two correct answers. These are published
+interventions. Our controls isolate related decisions on a
+different tree.
+
+\clearpage
+\subsection*{A verifier can train a critic too}
+
+Recall the two learned prefix values from Chapter~5.
+A checker supplies a terminal observation. A value function
+can predict the expected future payment from a prefix even
+when that payment is completely deterministic given the final
+answer. The uncertainty lies in the continuation.
+
+\input{shared/figures/ch08/critic}
+
+VAPO takes the actor--critic route. Its authors warm up the
+value network for 50 steps and separate the return used for
+value fitting from the advantage used by the actor. The former
+uses $\lambda=1$. The latter uses the length-dependent
+$\lambda_{\rm policy}=1-1/(0.05\,T)$. They also add a
+language-modeling loss on positive examples
+\citep[Secs.~4--5]{vapo}. At $T=400$ the formula gives
+$0.95$. At six tokens it gives a negative number outside the
+usual GAE interpolation range. Copying the setting into this
+book would lose its intended interpretation.
+
+\begin{keyidea}
+Choose the event first. Ask which errors the verifier can
+make, which of those replies the policy can reach and which
+marks appear together in a group. Only then can we interpret
+the gradient. For our sky example these questions distinguish
+a learned preference for repetition, an omitted multiplicity
+check and a length effect in the optimizer.
+\end{keyidea}
+
+\subsubsection*{What if we let the model try again?}
+
+With $k$ independent attempts of success probability $v$, a
+perfect selector returns a success with probability $1-(1-v)^k$. A loose selector can still pick $D$ when $M$ is
+present. And a correct final number can conceal an invalid
+intermediate step. Chapter~9 separates the quality of a
+single attempt from the quality of the reasoning and the
+procedure that chooses among attempts.

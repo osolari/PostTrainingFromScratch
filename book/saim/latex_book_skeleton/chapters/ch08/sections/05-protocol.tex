@@ -1,0 +1,120 @@
+\clearpage
+\section{How do we change just the scorer?}
+\label{sec:rlvr-protocol}
+
+Start each run from Chapter~2's four-step SFT model. Condition
+on the child menu. To six places
+$q=(0.534866,0.294523,0.153302,0.017309)$.
+Keep the 288 supervised weights fixed. Initialize the two
+softmax rows from $q$ exactly as in Chapter~7. Keep $q$ as
+the reference even after the first update.
+
+\input{shared/figures/ch08/loop}
+
+\sourcepart{05_protocol}{83}{93}{The five reward comparisons all call the original online trainer.}{rlvr-run}
+
+For a main run the object \tok{t} holds the same $q$, the same
+stopped paths and one of the five reward vectors. Computing all
+four verdicts before sampling is safe here. Each is a deterministic
+function of one completed leaf. Only the selected payments on
+sampled leaves enter the group calculation.
+
+Use Eq.~\eqref{eq:group-grpo} with token clip radius $0.2$,
+reference price one, ascent rate $0.25$ and Euclidean gradient
+cap $0.5$. Averages over six or seven targets include the stop
+and every forced token. Reuse each collection for four passes.
+Sixteen collections thus cost 512 fresh attempts and
+$16\cdot4\cdot4=256$ policy steps. Payment units, completed
+tokens and fresh attempts are three different quantities.
+
+\clearpage
+\subsection*{Pair the randomness, then let the policies separate}
+
+Use the same uniform variates for corresponding draws, the
+same order of leaves in the sampler and a separate stream for
+shuffles. At seed zero the first 32 replies agree exactly.
+Compare the first and third lines of data below. At the next
+collection the policies already disagree.
+
+\transcript[firstline=1,lastline=5]{05_protocol}
+
+\input{shared/figures/ch08/streams}
+
+For one uniform $U$ the draw is
+$\min\{j:\sum_{i\le j}b_i>U\}$. Change a boundary and the
+same $U$ can produce a different reply. Each policy still
+gets its own correct sampling law. Recycling the count run's
+texts would silently replace the strict behavior distribution
+with the count behavior distribution. It would also change
+the groups against which each text was scored.
+
+\subsubsection*{Make one run a regression test}
+
+For every seed and block recover Chapter~7's stored GRPO row.
+Require all 32 identifiers in order, generated token count,
+step count, gradient caps, flat gains, policy movement,
+four probabilities, reference divergence and learned reward.
+Each numeric field must be finite and agree within $10^{-11}$.
+The check fails on a missing or duplicate key. Only after
+reproducing all 256 rows do we compare the other runs.
+
+\clearpage
+\subsection*{Which groups reach a minibatch?}
+
+Our shortest complete answer takes six predictions. Lower the
+generation limit from seven to six. We can still distinguish
+all four paths at that point. Only $D$ loses its stop.
+Charge the six generated tokens to the budget even if the
+record never reaches an update.
+
+\input{shared/figures/ch08/cut}
+
+\sourcepart{05_protocol}{35}{42}{Keep the path actually generated. An unfinished reply earns zero.}{rlvr-cuts}
+
+With $V$, the echo already earns zero. Cutting off its forced
+stop changes $T_D$ from seven to six, so the gradient can
+change even with exactly the same rewards. In \tok{skip} we
+instead drop the entire group containing a cut. In \tok{mixed}
+we restore the long limit and drop every constant group.
+Neither variant refills its batch. These are different training
+distributions. A skipped reply still counts as an attempt.
+
+\transcript[firstline=6,lastline=8]{05_protocol}
+
+At seed zero, nine cut records remove 72 attempts from
+\tok{skip}. Four passes through $512-72=440$ retained records
+cost 220 minibatches. Check this arithmetic from the log before
+comparing the result with a 256-step run.
+
+\clearpage
+\subsection*{Group size and sampling temperature}
+
+Keep the 32 draws. For $G=4,8,16$ form eight, four or two
+groups in generation order, respectively. Standardize within
+each group, then shuffle. The update minibatch always has eight
+replies. Changing group size changes who sets the baseline
+even when the very same eight records enter an update.
+
+\input{shared/figures/ch08/blocks}
+
+For the temperature control leave $G=8$ and sample at
+$\tau=1.3$ in each softmax row. At prefix $s$ the behavior
+law is
+\[
+ b_\tau(j\mid s)=
+ \frac{p_{\rm old}(j\mid s)^{1/\tau}}
+      {\sum_a p_{\rm old}(a\mid s)^{1/\tau}} .
+\]
+Use this actual law in the token denominator. Evaluate the
+current and reference policies at temperature one. Freeze
+$b_\tau$ through the four passes.
+
+\sourcepart{05_protocol}{62}{66}{Temper the two rows before drawing. Save the law that generated the batch.}{rlvr-warm}
+
+At SFT the chance of the echo rises from $0.01731$ to
+$0.03350$ under the warmer sampler. Conditional on \tok{Air},
+the first repeat ratio is already $0.4702$. For a negative
+weight its clipped gain is flat below $0.8$. The temperature
+experiment changes both exploration and clipping. A token
+ratio cannot restore the joint law of a whole group used to
+calculate $Z_i$.

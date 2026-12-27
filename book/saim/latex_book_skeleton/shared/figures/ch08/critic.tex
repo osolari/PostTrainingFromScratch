@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[draw=Primary,fill=PrimaryWash,align=center,minimum height=15mm] (V) at (9,0) {Checked\\outcome};
+\node[draw=Secondary,minimum height=11mm,minimum width=45mm] (G) at (58,11) {Compare siblings};
+\node[draw=Primary,minimum height=11mm,minimum width=45mm] (C) at (58,-11) {Fit prefix values};
+\node[align=center,Secondary] (Z) at (113,11) {One weight\\per reply};
+\node[align=center,Primary] (A) at (113,-11) {An advantage\\at each step};
+\foreach \a/\b/\c in {G/Z/Secondary,C/A/Primary}{
+\draw[->,thick,\c] (V)--(\a.west);
+\draw[->,thick,\c] (\a)--(\b.west);
+}
+\end{tikzpicture}
+\caption[One outcome, two ways to estimate an advantage]{\IllustrativeTag\quad The same terminal check can support a group contrast or a value estimate. The latter can vary across prefixes within a single answer.}
+\label{fig:rlvr-critic}
+\end{figure}

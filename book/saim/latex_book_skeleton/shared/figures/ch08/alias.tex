@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\s/\c/\id in {12/Sky/Primary/M,-12/Ice/Secondary/I}{
+ \node[draw=\c,minimum width=24mm,minimum height=9mm] at (10,\y) {\s\ card};
+ \draw[->,\c,thick] (22,\y)--(43,0);
+ \draw[->,\c,thick] (83,0)--(103,\y);
+ \node[\c,anchor=west] at (104,\y) {Pay for $\id$};
+}
+\node[draw=Muted,align=center,fill=PrimaryWash,minimum width=39mm,minimum height=17mm] at (63,0) {Child tag\\one policy $p$};
+\end{tikzpicture}
+\caption[Two different instructions reach the same policy]{\IllustrativeTag\quad Both tasks reach one distribution. Success on ice and on sky uses disjoint leaves of the menu.}
+\label{fig:rlvr-alias}
+\end{figure}

@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\draw[Muted,->] (0,0)--(128,0);
+\foreach \x/\v/\s/\col in {12/{-1}/Strict/Primary,48/0/Loose/Secondary,112.5/{\log 6}/Count/Negative}{
+ \draw[\col,line width=1pt] (\x,0)--(\x,12);
+ \fill[\col] (\x,12) circle (1.4mm);
+ \node[above,\col] at (\x,14) {\s};
+ \node[below] at (\x,-1) {$\v$};
+}
+\node[Muted] at (70,-13) {More repetition $\longrightarrow$};
+\end{tikzpicture}
+\caption[Three changes in the odds at the fork]{\IllustrativeTag\quad Exact sequence control at $\beta=1$. Positions are changes in log odds of $D$ against $M$. Equal multipliers cancel under the loose rule.}
+\label{fig:rlvr-tilt}
+\end{figure}

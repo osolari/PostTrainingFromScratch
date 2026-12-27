@@ -1,0 +1,28 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\begin{scope}[x=3.24mm,y=128mm]
+\foreach \y in {.5,.6,.7,.8}{
+ \draw[Rule] (0,\y)--(16,\y);
+ \node[left] at (0,\y) {$\y$};
+}
+\foreach \x/\s in {0/0,8/256,16/512}{\node[below] at (\x,.5) {$\s$};}
+\node at (8,.91) {Original $M$};
+\draw[Primary,very thick] plot coordinates {(0,0.534866) (1,0.623722) (2,0.683076) (3,0.725170) (4,0.749247) (5,0.766377) (6,0.778773) (7,0.789374) (8,0.795694) (9,0.801865) (10,0.806149) (11,0.810968) (12,0.812306) (13,0.815289) (14,0.815269) (15,0.814889) (16,0.817462)};
+\draw[Negative,dashed,very thick] plot coordinates {(0,0.534866) (1,0.619550) (2,0.675180) (3,0.715449) (4,0.736249) (5,0.749263) (6,0.760791) (7,0.770735) (8,0.773846) (9,0.776057) (10,0.773216) (11,0.773776) (12,0.772127) (13,0.774333) (14,0.769927) (15,0.765081) (16,0.761128)};
+\end{scope}
+\begin{scope}[shift={(72,64)},x=3.24mm,y=640mm]
+\foreach \y in {0,.02,.04,.06}{
+ \draw[Rule] (0,\y)--(16,\y);
+ \node[left] at (0,\y) {$\y$};
+}
+\foreach \x/\s in {0/0,8/256,16/512}{\node[below] at (\x,0) {$\s$};}
+\node at (8,.082) {Echo $D$};
+\draw[Primary,very thick] plot coordinates {(0,0.017309) (1,0.019532) (2,0.020257) (3,0.020647) (4,0.020435) (5,0.019991) (6,0.019882) (7,0.019432) (8,0.018637) (9,0.018001) (10,0.017374) (11,0.016882) (12,0.016015) (13,0.015722) (14,0.015320) (15,0.014947) (16,0.014620)};
+\draw[Negative,dashed,very thick] plot coordinates {(0,0.017309) (1,0.020273) (2,0.023433) (3,0.025574) (4,0.028190) (5,0.030699) (6,0.031629) (7,0.033329) (8,0.035715) (9,0.037579) (10,0.041687) (11,0.045187) (12,0.048865) (13,0.051069) (14,0.053407) (15,0.057155) (16,0.062013)};
+\end{scope}
+\node[Muted] at (62,51) {Fresh attempts per policy};
+\end{tikzpicture}
+\caption[Hits turn down as echoes take off]{\MeasuredTag\quad Means over 16 seeds at each block of 32 fresh draws. Left, probability of the original. Right, probability of the echo. Scales differ. Solid curves use $V$, dashed curves the learned head.}
+\label{fig:rlvr-paths}
+\end{figure}

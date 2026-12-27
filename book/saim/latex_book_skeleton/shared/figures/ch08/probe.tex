@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \i/\v in {0/M,1/M,2/M,3/I,4/M,5/M,6/M,7/D}{
+ \fill[PrimaryWash] (\i*13,19) rectangle ++(12,9);
+ \node[Primary] at (\i*13+6,23.5) {$\v$};
+}
+\draw[Negative,thick] (91,19) rectangle ++(12,9);
+\node[anchor=east] at (-2,12) {Count};
+\node[anchor=east] at (-2,1) {Strict};
+\foreach \i in {0,1,2,4,5,6}{
+ \node[Muted] at (\i*13+6,12) {$0$};
+ \node[Secondary] at (\i*13+6,1) {$+.58$};
+}
+\node[Negative] at (45,12) {$-2$};
+\node[Secondary] at (97,12) {$+2$};
+\foreach \x in {45,97}{\node[Negative] at (\x,1) {$-1.73$};}
+\end{tikzpicture}
+\caption[Replace one ice reply with an echo]{\IllustrativeTag\quad The altered group of Chapter~7, rescored. The six matching replies are interleaved with the two others in generation order.}
+\label{fig:rlvr-probe}
+\end{figure}

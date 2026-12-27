@@ -1,0 +1,166 @@
+\clearpage
+\markboth{Worked solutions for Chapter 8}{}
+\section*{Chapter 8 \quad What did the verifier certify?}
+
+\phantomsection\label{sol:rlvr-bag}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-bag}]
+Five distinct required words occupy at least five slots. If there
+are exactly five slots, each word occurs once. Conversely $V$
+implies both checks. For the longer card, \tok{Air spreads blue
+light around around} passes the set and length tests but repeats
+the wrong word. A multiset check still detects the substitution.
+\hyperref[ex:rlvr-bag]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-order}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-order}]
+Every permutation satisfies the card, so the strict pass rate
+is one. Exactly one of $5!=120$ orders reproduces $M$, giving
+$1/120$ ordered matches. The original menu gives zero probability
+to all 119 other valid orders. Agreement on that support leaves
+the treatment of those orders untested.
+\hyperref[ex:rlvr-order]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-parser}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-parser}]
+The minimizer is $2$. The shortcut accepts \tok{Final = 3/2}
+because the denominator is $2$, although $3/2\ne2$. It rejects
+\tok{Final = 6/3} because the denominator is $3$, although
+$6/3=2$. The grader must match the entire reply to a single
+answer. Reject both orders of conflicting declarations.
+\hyperref[ex:rlvr-parser]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-bonus}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-bonus}]
+In order $(C,B)=(1,1),(1,0),(0,1),(0,0)$ the rewards are
+$3/2,1,1/2,0$. The mean is $3/4$ and the variance is $5/16$.
+Subtract the mean and divide by $\sqrt5/4$ to get
+$(3,1,-1,-3)/\sqrt5$. The formatted error earns a positive
+reward but falls below the group mean.
+\hyperref[ex:rlvr-bonus]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-cut}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-cut}]
+Feed the two records to the same checker. Expect an incomplete
+reply and five charged predictions for the first, a pass and
+six predictions for the second. Preserve the termination cause
+and the live token count including any observed stop. Inferring
+completion from five visible words makes the test fail.
+\hyperref[ex:rlvr-cut]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{How does the reward change the update?}
+
+\phantomsection\label{sol:rlvr-masked}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-masked}]
+With no $D$ the rewards coincide. With only $D$ both groups
+are constant, so each gives zero weights. Otherwise a $D$ has
+nonpositive weight under $V$ and nonnegative weight under $L$.
+At least one is strict since a companion passes both or fails
+both. The probability is $1-(1-q_D)^G-q_D^G\simeq0.13037$.
+\hyperref[ex:rlvr-masked]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-fork}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-fork}]
+The fork scores are $-d$ and $1-d$. Under $V$ the weights are
+$(1,-1)$, giving $-[d/6+(1-d)/7]/2$. Under $L$ both weights
+vanish. The count head gives $( -1,1)$ and reverses the strict
+derivative. Ratios are one, clipping is inactive and the sampled
+penalty has zero derivative at the reference.
+\hyperref[ex:rlvr-fork]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-small}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-small}]
+The mean is $\lambda/4$ and the standard deviation is
+$S=\sqrt3\,\lambda/4$. The formatted reply gets $\sqrt3$
+and the others each get $-1/\sqrt3$ for every $\lambda>0$.
+At zero the tie rule returns four zeros. The stabilizer multiplies
+the nonconstant weights by $S/(S+\delta)$, restoring continuity
+at zero.
+\hyperref[ex:rlvr-small]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-upper}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-upper}]
+The positive gain rises from $2(1.2)=2.4$ to $2(1.25)=2.5$
+and its slope changes from zero to two. The negative gain stays
+at $-2(0.8)=-1.6$, with zero slope in both cases. The wider
+upper interval restores one local incentive. Other contributions
+to the same logit can still oppose it.
+\hyperref[ex:rlvr-upper]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-blend}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-blend}]
+Writing $a=\log6$, the score gap $R_\lambda(D)-R_\lambda(M)$
+is $(1-\lambda)a-\lambda$. The Gibbs formula multiplies $q_D/q_M$
+by $\exp(((1-\lambda)a-\lambda)/\beta)$. At
+$\lambda=a/(1+a)\simeq0.6418$ the original odds are preserved.
+Since $q_D<q_M$, the echo is still less probable. This is a
+distributional optimum, independent of the GRPO training path.
+\hyperref[ex:rlvr-blend]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Which comparison would settle the question?}
+
+\phantomsection\label{sol:rlvr-filter}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-filter}]
+The mixed probabilities are $1/2$ and $9/50$. Redrawing the
+prompt gives the easier one fraction $25/34$ among accepted
+groups. Retrying each selected prompt to acceptance preserves
+the equal prompt frequencies in a sequence of completed requests.
+Both procedures condition the replies on a mixed group. A cap on
+retries can introduce further selection.
+\hyperref[ex:rlvr-filter]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-switch}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-switch}]
+On $(M,I)$ both scorers rank $M$ first. Any two distinct
+scores in descending order give $(1,-1)$. Use $(M,D)$ instead.
+Require raw scores $(\log6,2\log6)$ and $(1,0)$ for the count
+head and $V$, respectively. Require weights $(-1,1)$ and
+$(1,-1)$. Check these at the trainer input after cache lookup.
+\hyperref[ex:rlvr-switch]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-pair}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-pair}]
+After the first change the policies can differ, making stored
+draws off-policy for the verifier run. Start at $q$, keep the same
+trainer and use common uniforms with each policy's own sampler.
+Spend $16\times32$ replies per run. Pair the final differences
+$p_M^{V}-p_M^{\rm count}$ by seed. Report their mean and estimate
+its standard error by their sample standard deviation divided
+by four. This covers training seeds on one prompt.
+\hyperref[ex:rlvr-pair]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-transfer}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-transfer}]
+First score hand-written forward and reverse orders with each
+instruction's ordered audit. The bag rule accepts both. Then
+check whether the reversed answer is reachable. It has zero
+mass on the original menu. Add both orders to a common support
+and compare their odds under each instruction. With identical
+encoded inputs even this expanded policy cannot change the odds.
+\hyperref[ex:rlvr-transfer]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:rlvr-search}
+\begin{solutionbox}[to Exercise \ref{ex:rlvr-search}]
+Cross both frozen policies with budgets of one and eight. Record
+first-draw hits, presence of any $M$ and hits after selection
+with a fixed tie rule. For each policy reuse its candidate lists
+across selectors. Test the orders $(D,M)$ and $(M,D)$ with
+first-maximum ties. The loose rule takes $D$ in the first list.
+Report all draws and checker calls.
+\hyperref[ex:rlvr-search]{Return to the exercise.}
+\end{solutionbox}

@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \y/\id/\pay/\ok in {0/M/a/1,-12/D/2a/0}{
+ \node[Primary] at (-13,\y) {$\id$};
+ \foreach \x/\w in {0/Air,31/spreads,49/blue,65/light,83/around}{
+   \node[draw=Primary,fill=PrimaryWash,minimum height=8mm,rounded corners=1pt]
+      at (\x,\y) {\strut\w};
+ }
+ \node at (107,\y) {$\pay$};
+ \node at (127,\y) {$\ok$};
+}
+\node[draw=Negative,fill=Negative!8,text=Negative,minimum height=8mm,rounded corners=1pt] at (14,-12) {\strut Air};
+\node[Muted] at (107,9) {Learned};
+\node[Muted] at (127,9) {Cards};
+\node[Muted] at (39,9) {Words emitted before the stop};
+\draw[Negative,->] (14,4)--(14,-6);
+\end{tikzpicture}
+\caption[An extra word changes the verdict]{\IllustrativeTag\quad Here $a=\log 6$. Both replies stop. Only one can be made with the five cards on the first line.}
+\label{fig:rlvr-air}
+\end{figure}

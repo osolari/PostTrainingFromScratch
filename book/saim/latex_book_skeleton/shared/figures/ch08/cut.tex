@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\m/\d in {0/Air/Air,1/spreads/Air,2/blue/spreads,3/light/blue,4/around/light,5/stop/around}{
+ \node[Muted] at (18*\x,11) {\the\numexpr\x+1\relax};
+ \fill[PrimaryWash] (18*\x-8.5,-4.5) rectangle ++(17,9);
+ \fill[Secondary!10] (18*\x-8.5,-16.5) rectangle ++(17,9);
+ \node[Primary] at (18*\x,0) {\m};
+ \node[Secondary] at (18*\x,-12) {\d};
+}
+\node at (-14,0) {$M$};
+\node at (-14,-12) {$D$};
+\draw[Negative,thick] (100,12)--(100,-20);
+\draw[Negative,dashed] (102,-16.5) rectangle ++(16,9);
+\node[Negative] at (110,-12) {stop};
+\node[Muted] at (110,11) {7};
+\end{tikzpicture}
+\caption[The cost of one missing stop]{\IllustrativeTag\quad The vertical line is the six-prediction limit. Token six completes the original. Token seven would have completed the echo.}
+\label{fig:rlvr-cut}
+\end{figure}

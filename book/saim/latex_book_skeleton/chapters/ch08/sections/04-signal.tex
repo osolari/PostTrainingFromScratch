@@ -1,0 +1,158 @@
+\clearpage
+\section{When does a group teach us anything?}
+\label{sec:rlvr-signal}
+
+Go back to the first eight draws of Chapter~7. The learned
+head assigns $a$ to $M$ and zero to $I$. The strict rule pays
+one and zero. Multiplying every score by $a>0$ leaves the
+standardized weights unchanged. If we tested the switch on
+this group alone we could miss a disconnected verifier.
+
+Replace the last $I$ by $D$. We still have six copies of $M$,
+one mistake about the topic and one mistake about the cards.
+
+\input{shared/figures/ch08/probe}
+
+\transcript[firstline=1,lastline=6]{04_signal}
+
+With the learned head, the mean is $a$ and the standard deviation
+is $a/2$. The echo gets $+2$. Under $V$, six successes out of
+eight give a failed reply $-\sqrt3$. Under $L$, seven successes
+give $D$ the same $1/\sqrt7$ as $M$. Even the bonus leaves $D$
+above the group mean of $(6\cdot1.1+0.1+1)/8=0.9625$.
+
+Why did the bonus punish $D$ on the previous page? Removing
+a single $M$ and inserting $I$ dragged the mean below one.
+The lab displays the two bits separately. Add a tenth of the
+length bit to the loose verdict by hand. The price of the echo
+stayed fixed, yet its weight changed sign.
+
+\clearpage
+\subsection*{The same mark eight times}
+
+Condition on a fixed prompt and behavior policy $b$. If a
+deterministic reward takes values $r_j$ with probabilities
+$w_j=\sum_{y:R(y)=r_j} b_y$, independent sampling with
+replacement gives
+\[
+ \Pr(S=0)=\sum_j w_j^G .
+\]
+The events of seeing only mark $r_j$ are disjoint. Add
+probabilities of replies with equal marks \emph{before}
+raising to the power $G$. For a binary mark with pass
+probability $v$ the answer reduces to $v^G+(1-v)^G$.
+
+\input{shared/figures/ch08/ties}
+
+\sourcepart{04_signal}{10}{12}{Group probabilities by reward value.}{rlvr-silent}
+\transcript[firstline=13,lastline=18]{04_signal}
+
+The last column reports the fraction tied among 4,096 groups of
+eight at each difficulty, reusing the uniforms. At $v=0.01$,
+only about $7.73\%$ of groups have a contrast. At $v=0.99$
+the scarcity is identical. In the first case we need a success,
+in the second a mistake.
+
+For multiple prompts, average this probability over prompts.
+Inserting the mean pass rate instead underestimates ties by
+convexity for $G\ge2$. A mixture of always-right and always-wrong
+prompts could have overall accuracy $1/2$ and no informative
+group at all.
+
+\clearpage
+\subsection*{An exact mean for a binary verifier}
+
+Let $s(y)=\nabla_z\log p_z(y)$ be the five-dimensional sequence
+score. At the first update $p=b=q$, the token ratios are one
+and the derivative of the sampled reference penalty vanishes.
+The gradient of Eq.~\eqref{eq:group-grpo} on a group is then
+$\widehat g=G^{-1}\sum_i Z_i X_i$ with $X_i=s(Y_i)/T_i$.
+All verdicts and sampled words are held fixed in differentiation.
+
+\begin{theorem}[Conditional contrast]\label{thm:rlvr-mean}
+Let $Y_i$ be iid, with binary reward $W_i$ and $v=\Pr(W_i=1)$
+strictly between zero and one. Write
+$\mu_j=\E[X_i\mid W_i=j]$. With population standardization,
+zero weights on ties and no stabilizer,
+\begin{equation}\label{eq:rlvr-mean}
+ \E\widehat g=c_G(v)(\mu_1-\mu_0),\qquad
+ c_G(v)=\sum_{k=0}^G \binom{G}{k}v^k(1-v)^{G-k}
+                   \frac{\sqrt{k(G-k)}}G .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Condition on the entire indicator vector. If it contains $k$
+ones with $0<k<G$, the weights from Chapter~7 are
+$\sqrt{(G-k)/k}$ for each pass and $-\sqrt{k/(G-k)}$ for
+each failure. Independence gives $\E[X_i\mid W_{1:G}]=\mu_{W_i}$.
+The sum of positive weights divided by $G$ is
+$\sqrt{k(G-k)}/G$, and the negative sum cancels it. The
+endpoints give zero by convention. Average over the binomial
+law of $k$.
+\end{proof}
+
+\input{shared/figures/ch08/balance}
+
+If $v=0$ or $1$ we set the mean gradient to zero directly.
+For interior $v$, $\mu_1-\mu_0=\Cov(X,W)/[v(1-v)]$.
+With a common divisor $T$, the covariance is $\nabla_z v/T$
+at the sampling policy. The mean uncapped gradient is then a
+positive rescaling of the success gradient. A variable divisor
+can rotate it.
+
+\clearpage
+\subsection*{A preference created by a denominator}
+
+Let $h=p_M+p_D$, $d=p_D/h$, $m=p_M$. The repeat logit has
+sequence score $-d$ on $M$, $1-d$ on $D$ and zero on
+$O,I$. The loose checker accepts exactly the $H$ branch.
+Conditioned on passing, the expected repeat score is
+$(1-d)(-d)+d(1-d)=0$. Divide by each path's own length first
+and the cancellation fails.
+
+\input{shared/figures/ch08/fork}
+
+Equation~\eqref{eq:rlvr-mean} gives the repeat components
+\begin{align*}
+ \E\widehat g_D(L)
+    &=c_G(h)d(1-d)\left(\frac17-\frac16\right),\\
+ \E\widehat g_D(V)
+    &=c_G(m)\left(-\frac d6-\frac{p_D}{1-m}\frac{1-d}{7}\right).
+\end{align*}
+Both are negative. Under $L$ this is entirely a consequence
+of dividing by six and seven. Under $V$ the successes actively
+discourage the repeat and some failures do too. We can test
+the general formula without classifying which case we are in.
+
+\sourcepart{04_signal}{35}{44}{Use the binomial slope from Chapter 7 and the five covariances.}{rlvr-cov}
+
+One more distinction matters. A negative derivative in the
+repeat logit can reduce $d$ and still allow $p_D=hd$ to
+increase. The opening can gain faster than its conditional
+repeat probability falls.
+
+\clearpage
+\subsection*{Average over every possible first group}
+
+For the count head, two conditional means no longer suffice.
+Enumerate the $\binom{8+4-1}{4-1}=165$ histograms as in
+Chapter~7. At $p=b=q$ the order within a group cannot change
+the gradient. Weight each histogram by
+$8!\prod_j(q_j^{n_j}/n_j!)$, where $n_j$ is the count of
+leaf $j$.
+
+\sourcepart{04_signal}{15}{21}{Differentiate the existing GRPO objective on each histogram.}{rlvr-exact}
+\transcript[firstline=7,lastline=12]{04_signal}
+
+\input{shared/figures/ch08/signs}
+
+The length test already accepts $1-q_D=0.98269$ of the
+menu. Its rare mixed groups sharply penalize the repeat.
+They also push against the shared opening. A grader can
+suppress the defect by steering the model toward ice.
+
+These are means of \emph{uncapped} gradients at the common
+start. Capping, shuffling and reusing a block move us away
+from the theorem's hypotheses. Once $p$ differs from $q$,
+even a tied group may contribute a reference gradient.
+We need an actual training run to learn where the policies end.

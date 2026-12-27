@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\a/\s/\v in {0/A/Payment/{Shape by\\length},35/B/Buffer/{Retain mixed\\groups},70/C/Gain/{Widen the\\upper clip},105/D/Mean/{Pool target\\tokens}}{
+ \node[Muted] at (\x,14) {\s};
+ \node[fill=Secondary!9,draw=Secondary,align=center,minimum width=29mm,minimum height=16mm] (\a) at (\x,0) {\v};
+}
+\foreach \a/\b in {A/B,B/C,C/D}{\draw[->,Secondary,thick] (\a)--(\b);}
+\end{tikzpicture}
+\caption[Four decisions in DAPO]{\ExternalTag\quad Where the changes act in \citet{dapo}. Filtering concerns the sampled groups. Clipping concerns a token ratio in an update.}
+\label{fig:rlvr-dapo}
+\end{figure}

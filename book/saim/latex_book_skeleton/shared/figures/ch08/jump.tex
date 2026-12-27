@@ -1,0 +1,21 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \o/\s in {0/{Raw gap},72/{Weight gap}}{
+ \begin{scope}[shift={(\o,0)}]
+ \node at (26,35) {\s};
+ \draw[Muted,->] (0,0)--(57,0) node[right] {$\lambda$};
+ \draw[Muted] (0,0)--(0,30);
+ \node[left] at (-1,0) {$0$};
+ \node[below] at (50,-1) {$0.1$};
+ \fill[Primary] (0,0) circle (1.1mm);
+ \end{scope}}
+\draw[Primary,very thick] (0,0)--(50,24);
+\node[left] at (0,24) {$0.1$};
+\draw[Secondary,very thick] (72,24)--(122,24);
+\draw[Secondary,fill=white,thick] (72,24) circle (1.15mm);
+\node[left] at (71,24) {$8/\sqrt7$};
+\end{tikzpicture}
+\caption[Raw gap and standardized gap]{\IllustrativeTag\quad Seven originals and one echo. An open circle marks the right limit at zero. The filled point is the value at a tie.}
+\label{fig:rlvr-jump}
+\end{figure}

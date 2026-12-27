@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \x/\y/\id/\s in {0/0/B/{Draw $Y_i$},48/11/C/{Frozen count head},48/-11/V/{Check the cards},95/0/G/{GRPO},128/0/A/{Audit}}{
+\node[draw=Primary,fill=PrimaryWash,minimum height=10mm,rounded corners=2pt,inner xsep=3mm] (\id) at (\x,\y) {\s};
+}
+\foreach \id in {C,V}{
+\draw[Secondary,->,thick] (B.east)--(17,0)|-(\id.west);
+\draw[Secondary,->,thick] (\id.east)-|(76,0)--(G.west);
+}
+\draw[->,thick,Primary] (G.east)--(A.west);
+\node[Muted] at (47,0) {choose one};
+\end{tikzpicture}
+\caption[Two paths into one group update]{\IllustrativeTag\quad The top and bottom routes see identical replies in the first collection. The audit reads each resulting policy.}
+\label{fig:rlvr-route}
+\end{figure}

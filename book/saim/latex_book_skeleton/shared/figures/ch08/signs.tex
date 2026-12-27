@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \v in {-6,-4,-2,0,2}{
+ \draw[Rule] (10*\v,-2)--(10*\v,36);
+ \node[below] at (10*\v,-2) {$\v$};
+}
+\draw[Muted] (0,-2)--(0,36);
+\foreach \y/\s/\v/\c in {33/Count/2.8314/Negative,25/Strict/-4.7973/Primary,17/Loose/-.3330/Secondary,9/Length/-6.2037/Secondary,1/Bonus/-.8454/Secondary}{
+\node[anchor=east] at (-66,\y) {\s};
+\fill[\c] (0,\y-2.35) rectangle (10*\v,\y+2.35);
+}
+\end{tikzpicture}
+\caption[Five gradients at the same fork]{Exact first-group mean for the repeat logit. Values on the axis are in thousandths. The learned reward is the only one of these five that favors a larger repeat logit in expectation.}
+\label{fig:rlvr-signs}
+\end{figure}

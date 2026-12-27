@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[fill=PrimaryWash,draw=Primary,minimum height=9mm] (H) at (7,0) {\tok{Air}};
+\node[anchor=west] (M) at (38,10) {$M$};
+\node[anchor=west] (D) at (38,-10) {$D$};
+\draw[Secondary,->,thick] (H)--node[above] {$1-d$}(M);
+\draw[Negative,->,thick] (H)--node[below] {$d$}(D);
+\foreach \x/\s in {65/Score,90/Length,117/Quotient}{\node[Muted] at (\x,21) {\s};}
+\foreach \y/\s/\a/\v in {10/{-d}/6/{-d/6},-10/{1-d}/7/{(1-d)/7}}{
+ \node at (65,\y) {$\s$};
+ \node at (90,\y) {$\a$};
+ \node at (117,\y) {$\v$};
+}
+\draw[Rule] (51,0)--(131,0);
+\end{tikzpicture}
+\caption[Why a loose check can move the repeat logit]{Both leaves pass. The conditional probabilities are $1-d$ and $d$. The extra token changes the divisor on the positive score.}
+\label{fig:rlvr-fork}
+\end{figure}

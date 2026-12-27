@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \i in {0,...,5}{
+ \fill[Secondary] (10*\i,0) rectangle ++(9,8);
+ \node[white] at (10*\i+4.5,4) {$+$};
+}
+\foreach \i in {0,1}{
+ \fill[Negative] (70+30*\i,0) rectangle ++(29,8);
+ \node[white] at (84.5+30*\i,4) {$-$};
+}
+\node[Secondary] at (29,15) {Six passes at $1/\sqrt3$};
+\node[Negative] at (99,15) {Two failures at $-\sqrt3$};
+\node at (29,-7) {$+2\sqrt3$};
+\node at (99,-7) {$-2\sqrt3$};
+\node at (64,-7) {$+$};
+\end{tikzpicture}
+\caption[Total weight on each side of a binary group]{Each side contributes the same magnitude before division by $G$. In a six-to-two split each failure weighs three times as much as a pass.}
+\label{fig:rlvr-balance}
+\end{figure}
