@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\v in {0/1,42/0,84/0}{
+\node[draw=Primary,minimum width=24mm] at (\x,0) {Reward $\v$};}
+\draw[Secondary] (29,-6) rectangle (97,6);
+\node[Secondary] at (63,-12) {Other two average to zero};
+\node[anchor=west] at (-14,13) {First weight \quad $1-0=1$\quad or \quad $\frac32(1-\frac13)=1$};
+\end{tikzpicture}
+\caption[Why the denominator loses one]{\IllustrativeTag\quad Three invented rewards. Subtracting the all-draw average leaves only two thirds of the first leave-one-out weight. The factor $B/(B-1)$ restores it.}
+\label{fig:pipe-gradient}
+\end{figure}

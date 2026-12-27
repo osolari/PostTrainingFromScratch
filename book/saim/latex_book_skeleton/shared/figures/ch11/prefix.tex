@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b in {13/{Teacher writes}/0.8672,0/{Parent writes}/0.5793}{
+\node[anchor=east] at (0,\y) {\a};
+\draw[Primary,fill=PrimaryWash] (4,\y-3) rectangle (86,\y+3);
+\fill[Primary!65] (4,\y-3) rectangle ({4+82*\b},\y+3);
+\node[anchor=west] at (87,\y) {$\b$};}
+\node[Muted] at (45,22) {Fraction reaching \tok{Air}};
+\end{tikzpicture}
+\caption[The hidden weight of a local loss]{\IllustrativeTag\quad Even with the same local teacher, changing the writer changes how often the second decision is visited. Both writers visit the root with probability one.}
+\label{fig:pipe-prefix}
+\end{figure}

@@ -1,0 +1,184 @@
+\clearpage
+\section{How do we read a production recipe?}
+\label{sec:pipe-recipes}
+
+In a paper, underline the verb that describes what the model did.
+Did it generate text, assign a score, supply initial weights or
+serve as a reference? A single checkpoint can do several of
+these jobs. Our fifth program records selected stages from five
+reports. Each row describes one fit. Its budget keeps the
+original units.
+
+\transcript[firstline=1,lastline=4]{05_recipes}
+
+\input{shared/figures/ch11/instruct}
+
+\ExternalTag\quad InstructGPT's prompt counts come from
+Table~6 of Ouyang et al.\ \cite{ouyang2022training}. With
+four to nine responses per ranked set, one ranking can supply
+six to 36 pair terms. The terms share responses and a labeler.
+The final 6B reward model started from GPT-3 tuned on public
+NLP tasks, a detail in Appendix~C.2. It initializes the value
+function as well as providing the reward. The supervised policy
+supplies the PPO actor and its frozen KL reference.
+
+PPO-ptx adds a pretraining term. In maximization form this is
+$+\gamma\,\E_{x\sim D_{\rm pre}}\log\pi_\theta(x)$.
+It changes the objective, even for identical rollout data.
+An extra data stream also changes what a training budget must
+include.
+
+\begin{keyidea}
+Keep the comparator with the number. In Section~4.1 of
+\cite{ouyang2022training}, labelers preferred the 175B InstructGPT
+$71\pm4\%$ of the time against few-shot GPT-3 and $85\pm3\%$
+against GPT-3. Substituting the 1.3B model would describe a
+different comparison.
+\end{keyidea}
+
+\clearpage
+\subsection*{Before or after the supervised fit?}
+
+A reward model can influence the next supervised checkpoint
+without supplying a single gradient to its optimizer. It can
+choose the replies that appear in the data loader.
+
+\input{shared/figures/ch11/llama}
+
+\ExternalTag\quad In Llama~2 the 70B policy generated candidates
+for rejection sampling. Smaller models learned from the selected
+replies. Each version began from base weights. After V3 the team
+included earlier winners, and V5 added PPO after supervised
+training \cite[Sec.~3.2.3]{touvron2023llama2}. The sampling
+sweep in Figure~8 does not specify one V5 training group size.
+
+In that PPO stage use the safety score for a safety-tagged
+prompt or when the safety score falls below $0.15$. Otherwise
+use helpfulness. Transform and whiten the selected score.
+This routing rule can give two responses to the same prompt
+different sources of reward. An average of two reward heads
+would implement another rule.
+
+\transcript[firstline=5,lastline=8]{05_recipes}
+
+Llama~3 reports six rounds. Typically 10 to 30 candidates from
+a recent chat model compete under a reward model. Their winners
+enter the supervised mixture. DPO follows SFT
+\cite[Fig.~7 and Secs.~4.1, 4.2.2]{llama3}. The DPO stage uses
+$\beta=0.1$, learning rate $10^{-5}$, masks header and
+termination tokens on both sides, and adds chosen-response
+negative log likelihood with coefficient $0.2$. Our sky loss
+includes stop. Matching the name of the algorithm would miss
+that difference.
+
+\clearpage
+\subsection*{When did the generator give up its weights?}
+
+\ExternalTag\quad In the first DeepSeek-R1 technical report
+\cite[version 1, Secs.~2.3--2.4]{deepseek2025r1}, a small
+cold-start supervised fit precedes reasoning RL. This stage uses
+accuracy and language consistency. Keep it separate from the
+accuracy and format rewards described for R1-Zero.
+
+\input{shared/figures/ch11/rone}
+
+Generate several responses per reasoning prompt. Filtering
+includes checks that use DeepSeek-V3. The report gives about
+600,000 reasoning examples and 200,000 other examples. It
+does not give the number of attempts required to collect the
+reasoning set. Train DeepSeek-V3-Base on the combined examples
+for two epochs. The final RL stage combines rule-based and
+learned rewards.
+
+\transcript[firstline=9,lastline=13]{05_recipes}
+
+The last row follows the smaller student. It receives curated
+text through SFT. Table~6 reports AIME 2024 pass@1 of 72.6\%
+for the distilled 32B Qwen student and 47.0\% for the 32B
+RL-Zero comparison \cite{deepseek2025r1}. The difference
+includes the benefits of an upstream teacher. Equal model
+size leaves the teacher's training and collection costs
+unmatched. The table's consensus over 64 samples is yet
+another decision rule.
+
+The upper path in Figure~\ref{fig:pipe-reset} isolates the same
+ancestry question on our menu. Its generator is an exact tilt,
+its filter reads four possible strings and its student has
+two free parameters. The diagram transfers. The numerical
+effects belong to their own experiments.
+
+\clearpage
+\subsection*{Who wrote the prefixes in Qwen3?}
+
+The flagship recipe goes through long reasoning supervision,
+reasoning RL, fusion of thinking modes and general RL.
+The smaller models first fit teacher responses in both modes.
+Then the student generates trajectories and a larger teacher
+supplies logits \cite[Sec.~4.5]{qwen3}. The report leaves
+the KL direction unspecified. We can identify the prefix
+distribution without inferring the divergence.
+
+\input{shared/figures/ch11/qwen}
+
+\begin{table}[!ht]
+\centering\small
+\caption[Two continuations of an 8B checkpoint]{\ExternalTag\quad
+Qwen3, Table~21 \cite{qwen3}. Math and code training. GPU-hours
+are additional to the shared fit. The last two columns are
+percentages on AIME 2024.}
+\label{tab:pipe-qwen}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+8B checkpoint & GPU-hours & Mean accuracy & pass@64\\\midrule
+Shared start & --- & 55.0 & 90.0\\
+Further RL & 17,920 & 67.6 & 90.0\\
+On-policy distillation & 1,800 & 74.4 & 93.3\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Each question has 64 draws. Mean accuracy averages the
+fraction correct. Pass@64 counts questions with any correct
+draw. Going from 90.0 to 93.3 in that column means covering
+one more question out of 30. An increase in accuracy with
+unchanged coverage is entirely possible.
+
+\transcript[firstline=14,lastline=16]{05_recipes}
+
+The ratio $17{,}920/1{,}800$ compares the continuations.
+Adding a shared cost $c>0$ to both reduces the ratio toward
+one. These observations describe a particular 8B starting
+point and task mix. They do not identify a parameter count
+at which one should switch training methods.
+
+\clearpage
+\subsection*{Make two plausible mistakes on purpose}
+
+In one copy of the stage list, pass the reasoning generator's
+weights to the second R1 supervised fit. In another, store only
+text at the second Qwen3 distillation stage. Both changes yield
+training procedures a programmer could implement. Both change
+the experiment.
+
+\sourcepart{05_recipes}{48}{57}{Check the roles that distinguish the reported branches. Also require equal starting weights for the two 8B continuations.}{pipe-audit}
+
+\transcript[firstline=17,lastline=18]{05_recipes}
+
+\input{shared/figures/ch11/check}
+
+The first check in the program walks the stages in order. It
+rejects missing parents, repeated stage names and an incomplete
+set of stages. The two deliberate substitutions show why
+existence and order alone are insufficient. The wrong parent
+can be a perfectly valid checkpoint.
+
+The audit checks a transcription against explicit facts. It
+cannot recover optimizer states, deduplication decisions or
+decoding settings absent from the paper. Leave such fields
+unknown. A training run needs concrete values, so any experiment
+built from this record must also state what its author chose.
+
+We can give the sky experiment a stronger check. We have its
+inputs and every draw. Stop after the second round, reopen the
+checkpoint and ask whether the next student sees exactly the
+same training examples.

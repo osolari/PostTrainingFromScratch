@@ -94,11 +94,17 @@ Chapter 10 uses survey §10 (`sections/08_rlaif_selfplay.tex`) and Appendices E.
 
 Appendix E.7 supplies the forward log probabilities for the coworker case. The reverse numbers are explicitly constructed. The [sky judgments](../book/saim/reference/ch10/judges.json) preserve two calls in separate contexts with reversed presentations. The model received the words, while the independent replay kept the notes and the original trial keys. The [training and evaluation review](../reports/C012/README.md) distinguishes model decisions from the authored Chapter 3 votes and the independent card checks. Published human comparisons have their own denominators.
 
+## What can the student inherit?
+
+Chapter 11 adapts §§9–11 and 14 and Appendices F–H. The [paper review](../reports/C013/SOURCES.md) checks how STaR, ReST and ReST-EM generate and reuse targets. The chapter derives the acceptance bound on a single prompt and shows where it stops applying. It follows the five production reports separately, preserving the comparator in InstructGPT, the role of selected data in both Llama recipes, the base reset in DeepSeek-R1 and the scope of the additional Qwen3 budgets. Unreported settings remain unknown.
+
+The [tiny run](../book/saim/reference/ch11/students.csv) uses the supplied survey for the questions, Chapter 10 for the two actual model responses and Chapter 8 for its unchanged word check. The limited student, mixed reward weights, filter groups and paired comparison are new. The earlier PTFS treatment of sparse distillation motivated the event alignment and omitted mass tests. The book derives them on complete replies, whose probabilities are available here. The [recorded checkpoints and scope](../reports/C013/README.md) distinguish exact projections, finite updates and selection without any update.
+
 ## Review before moving material
 
 - **Chapter 12.** Keep the two panels of `fig:dpo_ppo_pareto` separate as in Chapter 6. The left image shows IMDb sentiment. The right shows Reddit summarization. Check reuse rights before publishing any supplied panels. Check the two different horizontal scales in the reward overoptimization panels independently.
 - **Chapters 8–9.** Specify the standard deviation convention in the group estimator. A tied group can zero the relative advantage while a separate KL contribution remains. In [Lightman et al., Figures 3 and 4a and Appendix C](https://arxiv.org/pdf/2305.20050), distinguish 500 held-out problems from the 1,860 solutions per problem used for the large comparison. Best-of-500 belongs to the separate small-model comparison. [DeepSeek-R1 v1, Figure 2 and Table 2](https://arxiv.org/pdf/2501.12948v1) uses 16 draws per question to estimate the training curve's average accuracy. Table 2 reports R1-Zero at 71.0% pass@1 and 86.7% consensus with 64 draws. Preserve the decoding rule with every number.
-- **Chapters 11–12.** Keep training labels, selection scores and independent evaluation separate. In the production recipes, identify which checkpoint supplies each candidate, judgment and target.
+- **Chapter 12.** Use the frozen pipeline records to separate training labels, selection scores and independent evaluation. Keep experiments on new prompts distinct from replays of old lists.
 - **Bibliography.** The survey has 85 keys, with 83 distinct keys cited at 244 key occurrences. The uncited entries are `wang2023selfinstruct` and `xu2024wizardlm`. Two keys, `burns2023weak` and `burns2023weaktostrong`, share arXiv identifier 2312.09390. Check author spelling and choose one key before adding this work to the book. Check the original paper and reuse terms for each of the six PNGs before publication.
 
 ## What the earlier PTFS project can supply

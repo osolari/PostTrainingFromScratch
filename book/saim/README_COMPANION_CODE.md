@@ -6,11 +6,11 @@ Both explanations of the blue sky occur once in a three-sentence corpus. A teach
 
 Open [sky.html](ch01/sky.html) locally. No installation, server or network is required. Choose **Child** at a learning rate of one and read the student column. Switch to **Both** and look for the change of sign. Set the rate to zero to recover the starting scores. Every setting starts again from the same counts.
 
-## Run the ten chapters in Python
+## Run the eleven chapters in Python
 
-Run these commands from the folder containing `book/`, either in the repository or after extracting `Chapters-1-10-Tiny-Lab.zip`. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all ten chapter folders and `reference/` together.
+Run these commands from the folder containing `book/`, either in the repository or after extracting `Chapters-1-11-Tiny-Lab.zip`. Use Python 3.10 or newer. The Python standard library is sufficient. Keep all eleven chapter folders and `reference/` together.
 
-Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. Chapter 8 replays Chapter 7’s GRPO run with the learned score before changing the reward. Chapter 9 holds the SFT and Chapter 8 policies fixed, adds an inventory note and compares ways of choosing among their replies. Chapter 10 reuses the candidate lists, replays two AI judgments per word pair and audits the selected replies with the earlier checks.
+Chapter 3 loads the four-step policy saved by Chapter 2. Chapter 4 loads both that policy and the scorer from Chapter 3. Chapter 5 checks both against the exact paths from Chapter 4. Chapter 6 trains directly from the Chapter 2 checkpoint and the six Chapter 3 rows. It uses Chapter 5’s saved study for evaluation. Chapter 7 returns to the SFT checkpoint, uses the frozen count score and checks its PPO and DPO controls against both earlier studies. Chapter 8 replays Chapter 7’s GRPO run with the learned score before changing the reward. Chapter 9 holds the SFT and Chapter 8 policies fixed, adds an inventory note and compares ways of choosing among their replies. Chapter 10 reuses the candidate lists, replays two AI judgments per word pair and audits the selected replies with the earlier checks. Chapter 11 rebuilds the revised policy, fitted reward and teacher from that feedback. Each student learns which word to use first.
 
 ```bash
 python3 book/saim/ch01/01_main-chapter-code/step_06_update.py
@@ -24,9 +24,10 @@ python3 book/saim/tools/run_chapter.py 7 --check
 python3 book/saim/tools/run_chapter.py 8 --check
 python3 book/saim/tools/run_chapter.py 9 --check
 python3 book/saim/tools/run_chapter.py 10 --check
+python3 book/saim/tools/run_chapter.py 11 --check
 ```
 
-The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06), [Chapter 7](reference/ch07), [Chapter 8](reference/ch08), [Chapter 9](reference/ch09) and [Chapter 10](reference/ch10). New transcripts go under `book/saim/runs/`.
+The first command runs the Chapter 1 comparison. The other commands run each section in a separate process and compare the output with the transcripts for [Chapter 1](reference/ch01), [Chapter 2](reference/ch02), [Chapter 3](reference/ch03), [Chapter 4](reference/ch04), [Chapter 5](reference/ch05), [Chapter 6](reference/ch06), [Chapter 7](reference/ch07), [Chapter 8](reference/ch08), [Chapter 9](reference/ch09), [Chapter 10](reference/ch10) and [Chapter 11](reference/ch11). New transcripts go under `book/saim/runs/`.
 
 ### Chapter 1 · Changing the audience
 
@@ -261,9 +262,41 @@ Compare the files with [audit.csv](reference/ch10/audit.csv) and [rounds.csv](re
 
 The rounds file gives exact one-draw probabilities on the four replies, entropy in nats and the expected count score. The first three rows use the revised policy and its two preference fits. The remaining runs start from the original SFT menu. They use constructed feedback rules and a SPIN target that mixes 75% M with 25% SFT. In the lab, move **Training round** and compare **Pass rate**, **Echo rate** and **Entropy**. The position slider affects only the first panel.
 
+## Chapter 11 · Can one draw replace a search?
+
+Open [pipeline.html](ch11/pipeline.html) locally. With temperature 1, keep **Top 1**. Every target starts with “Air” and continues with “spreads”. Why does the best student still repeat the first word? Choose **Unlock the split after “Air”**. Then compare **Pass rate** and **Echo rate** in the search panel at four and five candidates. That panel always freezes the split. Both panels calculate exact optima on the four replies.
+
+| Step | Operation | Check |
+| --- | --- | --- |
+| [1. Rebuild the teacher](ch11/01_main-chapter-code/step_01_lineage.py) | Recover the revised policy s and fitted scores u from the [recorded feedback](reference/ch10/judges.json). Check the resulting teacher T against [rounds.csv](reference/ch10/rounds.csv). | Under s, 3.05% of replies beginning with “Air” repeat it. A student that inherits this split can pass at most 96.95% of the time. |
+| [2. Filter the replies](ch11/01_main-chapter-code/step_02_filter.py) | In each [archived SFT group](reference/ch11/step_02_filter.txt), keep the first reply with the highest score. Then calculate the winner probabilities for fresh groups drawn from s. | With four fresh draws from s, the winner passes with probability 96.31%. A student that copies the winner’s first-word distribution passes with probability 93.91%. |
+| [3. Distill the distribution](ch11/01_main-chapter-code/step_03_distill.py) | Vary temperature and coverage, align labels and compare the two KL directions. | With all four replies at temperature 1, T passes with probability 85.53%. The [forward KL fit](reference/ch11/step_03_distill.txt) reaches 84.07% and the reverse fit reaches 83.98%. |
+| [4. Change the parent](ch11/01_main-chapter-code/step_04_mixed.py) | Draw 32 replies from a verifier-guided policy. Keep the better of each pair under u. Fit to the same 16 winners starting from s or from the generator. | At [seed zero](reference/ch11/step_04_mixed.txt), the two students repeat “Air” after “Air” with probabilities 3.05% and 1.15%. The parent supplies this decision. |
+| [5. Trace published recipes](ch11/01_main-chapter-code/step_05_recipes.py) | Trace the weights, data, feedback and reported budget for selected stages from five reports. | The [audit](reference/ch11/step_05_recipes.txt) catches a generator substituted for a base checkpoint and a text label substituted for teacher logits. |
+| [6. Train and resume](ch11/01_main-chapter-code/step_06_train.py) | Train four students from s for four updates at each of 16 seeds. Enumerate all four replies to find the exact chance of a pass in one draw. | The [mean pass rate](reference/ch11/step_06_train.txt) after filtering exceeds the reinforcement learning result by 4.76 percentage points, with a paired standard error of 0.24 points. |
+
+### Resume the pipeline
+
+Run these commands from the repository root or the root of the extracted lab. Each output directory holds a checkpoint and two measurement files.
+
+```sh
+python3 book/saim/ch11/01_main-chapter-code/step_06_train.py --stop 2 --out my-half
+python3 book/saim/ch11/01_main-chapter-code/step_06_train.py --resume my-half/checkpoint.json --out my-resumed
+python3 book/saim/ch11/01_main-chapter-code/step_06_train.py --out my-full
+python3 -c "from pathlib import Path; assert all(Path('my-resumed', f).read_bytes() == Path('my-full', f).read_bytes() for f in ('checkpoint.json', 'students.csv', 'mixed.csv'))"
+```
+
+The last command is silent when the files agree byte for byte. To start from the [saved round-two checkpoint](reference/ch11/checkpoint.json), replace `my-half/checkpoint.json` in the second command with `book/saim/reference/ch11/checkpoint.json`. The checkpoint records the inputs, settings and training history. The sampler uses a separate stream for each seed and round. Round three can therefore reconstruct its draws after a restart. The optimizer has no momentum.
+
+Read [students.csv](reference/ch11/students.csv) by round, training method and seed. Each row gives the draws, retained replies, winning positions when applicable, costs and updated probabilities. On each round, `rl` scores 32 replies from the current student and uses a leave-one-out baseline. The `filter` run draws and scores 32 and learns from eight winners. The `hard` run learns from 32 teacher draws. The `soft` run uses the four teacher probabilities directly. A zero generated-token count for `soft` assumes those probabilities are available. The counts omit the earlier cost of building the teacher.
+
+Only M passes Chapter 8’s strict word check on this menu. The column `V` gives that probability for a single draw after each update. These short training runs can differ from the exact fits in the browser. All comparisons use the same child prompt.
+
+In [mixed.csv](reference/ch11/mixed.csv), follow one seed across stages to compare students trained on identical winners with different parents. Winning positions in `indices` count from one. An `inf` in `kl_from_teacher` means a reply with positive teacher probability never appeared among the winners. The empirical winner distribution gives it zero probability.
+
 ## Optional tensor comparison
 
-All ten offline exercises and 60 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.
+All eleven offline exercises and 66 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.
 
 | Command | What the check covers |
 | --- | --- |
@@ -277,3 +310,4 @@ All ten offline exercises and 60 reader programs work without PyTorch. If PyTorc
 | `python3 book/saim/ch08/check_with_torch.py` | Tie probabilities and initial gradients over 65,536 ordered groups, the small-bonus example and every update in the first block at seeds 0 and 4 for all five rewards. |
 | `python3 book/saim/ch09/check_with_torch.py` | Newton fitting and curvature for eight smoothed probabilities, then the exact winner law over all 4,096 ordered four-trace pools for the outcome and three process scores. |
 | `python3 book/saim/ch10/check_with_torch.py` | Gradients, Hessians and solutions for Bradley–Terry and DPO under both weighting schemes at β = 0.5, 1 and 2. |
+| `python3 book/saim/ch11/check_with_torch.py` | Both KL projections, the expected leave-one-out gradient against the regularized objective and each of 256 updates across four training methods. |

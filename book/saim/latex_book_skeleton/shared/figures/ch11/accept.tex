@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[draw=Primary] (g) at (8,0) {$Y\sim p$};
+\node[draw=Primary] (c) at (48,0) {Coin $a_Y$};
+\draw[->] (g)--(c);
+\foreach \y/\a/\b in {10/{A(p)}/{Keep from $h$},-10/{1-A(p)}/{Discard}}{
+\node[draw=Secondary,minimum width=31mm] (b) at (112,\y) {\b};
+\draw[->] (c)--node[midway,sloped,above] {$\a$} (b);}
+\end{tikzpicture}
+\caption[A fixed acceptance coin]{\IllustrativeTag\quad The same reply has the same acceptance probability regardless of its neighbors. With a fixed rule, successful replies give a lower bound on improvement.}
+\label{fig:pipe-accept}
+\end{figure}

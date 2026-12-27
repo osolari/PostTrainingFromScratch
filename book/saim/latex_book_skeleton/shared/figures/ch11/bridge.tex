@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\a/\b/\c in {0/Reset/r/83.94,50/Root only/w/87.95,100/Warm/w/89.68}{
+\node at (\x,20) {\a};
+\node[draw=Primary,minimum width=27mm,minimum height=9mm] at (\x,8) {$\c\%$};
+\node at (\x,-2) {Root $x^{\b}$};}
+\draw[->,thick] (14,8)--(36,8);
+\draw[->,thick,Secondary] (64,8)--(86,8);
+\node at (0,-11) {Split $e$};\node at (50,-11) {Split $e$};\node[Secondary] at (100,-11) {Split $e_G$};
+\end{tikzpicture}
+\caption[A controlled path from reset to warm]{\MeasuredTag\quad Single-draw word pass on seed zero before mixed refinement. Only one component changes along each arrow.}
+\label{fig:pipe-bridge}
+\end{figure}

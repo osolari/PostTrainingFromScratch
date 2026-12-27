@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\g/\v/\u/\r in {0/M/1/1.103/1.051,30/D/0/0.282/0.141,60/O/0/-0.257/-0.128,90/I/0/-1.128/-0.564}{
+\node[Primary] at (\x,22) {$\g$};
+\node at (\x,14) {$\v$};
+\node at (\x,6) {$\u$};
+\node[draw=Secondary,minimum width=22mm] at (\x,-4) {$\r$};}
+\foreach \y/\a in {14/V,6/u,-4/r}{\node at (-21,\y) {$\a$};}
+\draw[Secondary] (-11,-10)--(-11,-13)--(41,-13)--(41,-10);
+\node[anchor=west] at (-13,-18) {Combine these two using the inherited split};
+\end{tikzpicture}
+\caption[A score for the frozen branch]{\IllustrativeTag\quad Equal coefficients on two scales. The AI score likes the echo better than $O$. The word rule gives both zero. Within the shared branch, average before exponentiating.}
+\label{fig:pipe-mix}
+\end{figure}

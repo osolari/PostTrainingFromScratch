@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\l/\a/\b in {11/Teacher/85.53/1.18,0/Student/84.07/2.65}{
+\node[anchor=east] at (0,\y) {\l};
+\fill[Primary!24] (3,\y-3) rectangle ({3+\a},\y+3);
+\fill[Secondary] ({3+\a},\y-3) rectangle (89.716,\y+3);
+\node at (42,\y) {$M\quad\a\%$};
+\node[anchor=west] at (91,\y) {$D\ \b\%$};}
+\draw[<->] (3,19)--(89.716,19) node[midway,above] {Same opening mass $86.72\%$};
+\end{tikzpicture}
+\caption[The error left after fitting the opening]{\IllustrativeTag\quad Forward projection. Both bars stop at the same total. The dark sliver for the echo widens at the expense of the demonstration. Values are rounded separately.}
+\label{fig:pipe-floor}
+\end{figure}

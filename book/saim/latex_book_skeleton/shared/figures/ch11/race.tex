@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \a in {55,65,75,85}{
+\draw[RuleDark!30] (0,{1.45*(\a-55)})--(91,{1.45*(\a-55)});
+\node[left] at (0,{1.45*(\a-55)}) {$\a$};}
+\foreach \i in {0,...,4}{\node[below] at (22.5*\i,0) {$\i$};}
+\begin{scope}[shift={(0,-79.75)},x=22.5mm,y=1.45mm]
+\draw[Primary,very thick] plot coordinates {(0,56.161)(1,69.570)(2,76.848)(3,81.450)(4,84.373)};
+\draw[Secondary,thick] plot coordinates {(0,56.161)(1,69.195)(2,75.216)(3,78.122)(4,79.609)};
+\draw[Muted,very thick] plot coordinates {(0,56.161)(1,66.393)(2,71.442)(3,74.829)(4,77.305)};
+\draw[Primary!45,densely dashed,thick] plot coordinates {(0,56.161)(1,66.069)(2,71.650)(3,75.057)(4,77.287)};
+\foreach \x/\y in {1/66.069,2/71.650,3/75.057,4/77.287}{
+\node[draw=Primary,fill=white,inner sep=0pt,minimum size=1.7mm] at (\x,\y) {};}
+\end{scope}
+\node[above,anchor=west] at (0,51) {Mean word pass (\%)};
+\node at (45,-9) {Completed updates};
+\foreach \y/\h/\a/\c in {42.59/44/Filter/Primary,35.68/36/RL/Secondary,32.34/27/Hard/Muted,32.31/19/Soft/Primary}{
+\draw[\c] (90,\y)--(98,\h);
+\node[anchor=west,\c] at (98,\h) {\a};}
+\end{tikzpicture}
+\caption[One-draw success over four rounds]{\MeasuredTag\quad The two imitation curves nearly coincide. Open squares mark the exact teacher updates. Every point averages 16 final or intermediate policies under the same strict word rule.}
+\label{fig:pipe-race}
+\end{figure}

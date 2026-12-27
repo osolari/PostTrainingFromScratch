@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b/\c in {10/{R1 second fit}/{Reasoning policy}/{V3-Base},-2/{Qwen3 on-policy}/{Completed text}/{Teacher logits}}{
+\node[anchor=west] at (0,\y) {\a};
+\node[draw=Secondary,minimum width=37mm] at (65,\y) {\b};
+\node[draw=Primary,minimum width=34mm] at (116,\y) {\c};}
+\node[Secondary] at (65,20) {Substitution};
+\node[Primary] at (116,20) {Required input};
+\end{tikzpicture}
+\caption[A valid file in the wrong role]{\IllustrativeTag\quad A topological sort permits both substitutions. Checking the role of the input catches each one.}
+\label{fig:pipe-check}
+\end{figure}

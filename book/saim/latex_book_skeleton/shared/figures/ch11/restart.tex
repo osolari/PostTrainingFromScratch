@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\l in {11/Full,-6/Restart}{
+\node[anchor=east] at (0,\y) {\l};
+\foreach \x/\t in {17/1,46/2,79/3,108/4}{
+\node[draw=Primary,minimum width=17mm,minimum height=7mm] at (\x,\y) {$t=\t$};}
+\foreach \x/\k in {26/37,88/99}{\draw[->] (\x,\y)--(\k,\y);}}
+\draw[->] (55,11)--(70,11);
+\draw[->,Secondary] (55,-6)--(70,-6);
+\draw[Secondary,dashed] (62.5,17)--(62.5,-12);
+\node[Secondary] at (62.5,-17) {Save and reload the lower run};
+\end{tikzpicture}
+\caption[A replay with the same next draw]{\MeasuredTag\quad Compare every round-three draw and update, then the final files. A matching pass rate alone could conceal a different set of replies.}
+\label{fig:pipe-restart}
+\end{figure}

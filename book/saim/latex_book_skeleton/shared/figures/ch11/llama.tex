@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b/\c in {10/{Llama 2 V5}/{70B winners}/{PPO},-8/{Llama 3}/{SFT mixture}/{DPO}}{
+\node[anchor=west] at (0,\y) {\a};
+\node[draw=Secondary,minimum width=30mm] (w) at (47,\y) {\b};
+\node[draw=Primary,minimum width=20mm] (s) at (87,\y) {SFT};
+\node[draw=Primary,minimum width=20mm] (t) at (121,\y) {\c};
+\draw[->,Secondary,dashed] (w)--(s);
+\draw[->,Primary] (s)--(t);}
+\node[Muted] at (48,21) {Includes selection};
+\node[Muted] at (103,21) {Successive fits};
+\end{tikzpicture}
+\caption[Selected text enters before SFT]{\ExternalTag\quad Two uses of reward-selected replies \cite{touvron2023llama2,llama3}. Read the dashed arrow as examples and the solid arrow as weights. The preference updates consume additional data.}
+\label{fig:pipe-llama}
+\end{figure}

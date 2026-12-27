@@ -1,0 +1,138 @@
+\clearpage
+\section{Which gains survive a change of parent?}
+\label{sec:pipe-mixed}
+
+Now use the two sorts of feedback together. Start from $s$,
+the supervised revision. Let the strict rule train a generator.
+Let the AI score choose among its attempts. Teach the winners
+to a fresh copy of $s$, then refine that student using both
+scores. Mark on the diagram the one place where the generator
+can pass on its improved second word.
+
+\input{shared/figures/ch11/reset}
+
+The generator $G$ has all four leaf probabilities free. Compute
+the exact solution of Chapter~4's control problem with reward
+$V$, reference $s$ and penalty one. Writing $\exp(1)$ in full
+to distinguish it from our echo probability,
+\[
+ G_M=\frac{\exp(1)s_M}{1+(\exp(1)-1)s_M},\qquad
+ e_G=\frac{s_D}{\exp(1)s_M+s_D}.
+\]
+The word pass rate rises from $0.561614$ to $0.776904$.
+Among openings with \tok{Air}, repeats fall from $0.030528$ to
+$0.011451$. This step can change both decisions.
+
+\sourcepart{04_mixed}{20}{25}{Use a separate random stream. The reset and warm starts see exactly the same selected examples.}{pipe-draw}
+
+Our sky task has no hidden reasoning trace. It lets us study
+the handoff from verifiable training to a supervised fit.
+The exact control solution removes optimizer error from that
+handoff. We will use a sampled policy gradient in
+Section~\ref{sec:pipe-train}.
+
+\clearpage
+\subsection*{What did the data carry across?}
+
+Generate 32 answers from $G$ and score them with $u$. Use
+groups of two here, so that the fit has 16 examples and some
+difficult choices. Pay for all 32 attempts. The next two lines
+show seed zero in order. The cost includes every stop.
+
+\transcript[firstline=1,lastline=2]{04_mixed}
+
+\input{shared/figures/ch11/counts}
+
+Let $c_g$ count retained openings and let $a=R(p_0)$ be the
+root of the checkpoint supplying the weights. To keep unseen
+openings possible, add $\lambda=4$ units of supervision in the
+parent proportions. Fit the root exactly by maximizing
+\[
+ \sum_g(c_g+\lambda a_g)\log x_g,\qquad
+ x_g^+=\frac{c_g+\lambda a_g}{16+\lambda}.
+\]
+The stationary equations follow by enforcing $\sum_g x_g=1$.
+This is also a posterior mean under a Dirichlet prior of
+concentration $\lambda$ and mean $a$ for a multinomial root.
+
+\sourcepart{04_mixed}{10}{17}{Keep the parent's conditional branch. The prior also lets the parent influence the opening.}{pipe-prior}
+
+For the reset, $x_A^+=(15+4\cdot0.579299)/20=0.865860$.
+The student passes with probability $0.839427$. The sample
+pass fraction $14/16=0.875$ measures the selection stage.
+Substituting it for the new checkpoint's score would overstate
+what the child gets on one draw.
+
+\clearpage
+\subsection*{Separate the two effects of a warm start}
+
+Initializing from $G$ instead changes both the prior and the
+frozen split. To measure them separately construct a hybrid.
+Take the warm root $x^w$ and restore the old $e$. Write $x^r$
+for the reset root. Add and subtract the hybrid's pass rate.
+\[
+ \begin{aligned}
+ (1-e_G)x_A^w-(1-e)x_A^r
+   &=(1-e)(x_A^w-x_A^r)+(e-e_G)x_A^w\\
+   &=0.040060+0.017305.
+ \end{aligned}
+\]
+Both effects favor the warm start. If we changed the split
+first, the cross term would be assigned differently. Report
+the order with the decomposition.
+
+\input{shared/figures/ch11/bridge}
+
+\transcript[firstline=3,lastline=11]{04_mixed}
+
+Read the rows as a branching experiment. The \tok{selected}
+row is an empirical distribution, the \tok{reward} column the
+mean AI score throughout. The \tok{root only} row is the hybrid.
+The arrow from $G$ through examples carries information about
+both words, but our supervised fit uses only the first. The
+lower repeat probability survives the warm start because it
+travels in the parameters.
+
+If we set $\lambda=0$ the two fitted roots coincide. Seed zero
+would then give zero probability to $I$, making forward KL
+from a full-support teacher infinite. A finite list can hide
+an entire class even on a four-answer problem.
+
+\clearpage
+\subsection*{Mixing two rewards changes the reference question}
+
+For each fitted parent $p_0$, now maximize
+\[
+ \E_{P_{e_0}(x)} r-\KL(P_{e_0}(x)\Vert p_0),\qquad
+ r_i=\tfrac12 V_i+\tfrac12 u_i .
+\]
+Here $e_0$ is the split of $p_0$. Use the restricted control
+solution of Listing~\ref{lst:pipe-reverse}. The half weights
+are a design choice. A binary pass and a fitted log odds score
+have different scales. Adding a constant to $u$ leaves every
+normalized tilt unchanged. Multiplying $u$ by two changes both
+its tradeoff with $V$ and the effective reward scale relative
+to KL.
+
+\input{shared/figures/ch11/mix}
+
+\sourcepart{04_mixed}{26}{30}{Compare the two branches at their own references. Save the empirical distribution separately.}{pipe-mix}
+
+On seed zero, refinement takes the reset pass rate from
+$83.94\%$ to $92.74\%$. It also takes echoes from $2.64\%$
+to $2.92\%$. The warm branch finishes at $95.97\%$ with
+$1.11\%$ echoes. Averaging over the 16 independent pools gives the following results.
+
+\transcript[firstline=10,lastline=11]{06_train}
+
+The mean of the selected pass fractions, $0.925781$, is an
+estimate of $1-(1-G_M)^2=0.950228$. The 16 pools contain
+256 two-way contests in all. The binomial standard error under
+that law is about $0.0136$. The discrepancy illustrates why
+we keep the realized batches alongside the population law.
+
+The comparison controls the examples. It changes the
+checkpoint twice, through the supervised prior and through
+the reference of the final control problem. Neither branch
+is a cost-matched baseline for four sampled updates. The next
+step is to recognize these same decisions in a training report.

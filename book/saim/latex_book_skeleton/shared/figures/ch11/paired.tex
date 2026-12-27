@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \a in {0,2,4,6,8}{
+\draw[RuleDark!30] (0,4.7*\a)--(113,4.7*\a);
+\node[left] at (0,4.7*\a) {$\a$};}
+\foreach \a [count=\i from 0] in {4.100,5.035,5.245,4.256,5.213,4.008,4.610,4.122,4.637,4.422,3.919,4.714,7.645,5.629,3.442,5.222}{
+\draw[Primary!40] (7*\i+4,0)--(7*\i+4,4.7*\a);
+\fill[Primary] (7*\i+4,4.7*\a) circle (1);
+\node[below] at (7*\i+4,0) {\i};}
+\draw[Secondary,dashed,thick] (0,22.39)--(113,22.39);
+\node at (56,-9) {Seed};
+\node at (56,45) {Filter minus direct RL (percentage points)};
+\end{tikzpicture}
+\caption[Sixteen paired differences]{\MeasuredTag\quad Paired differences at round four. The dashed line is the mean. Each dot compares the probability of a pass under two trained policies.}
+\label{fig:pipe-paired}
+\end{figure}

@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) · [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) · [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex) · [Chapter 11](book/saim/latex_book_skeleton/chapters/ch11/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–10 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–11 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -191,7 +191,7 @@ Survey §§9–11 and 14, Appendices F–H. Which gains survive when we remove e
 5. **Production cases.** Reconstruct InstructGPT, Llama 2, Llama 3, DeepSeek-R1 and Qwen3 stage by stage. Annotate published details, unknowns and differences between response and logit distillation.
 6. **Integration.** Run the compact pipeline from saved inputs, repeat from a checkpoint and recover identical evaluation inputs. Keep intermediate datasets and failed examples inspectable.
 
-**Experiment.** Compare direct RL, supervised learning on filtered trajectories and distillation with a common student initialization where possible. Account for teacher generation and filtering costs. Evaluate students without teacher or search assistance.
+**Experiment.** Reconstruct the teacher from Chapter 10’s responses. On the same four replies, train only the opening distribution. A [study of four students](book/saim/reference/ch11/students.csv) over 16 paired seeds and four updates gives 84.37% strict word passes for filtered training, 79.61% for direct RL, 77.31% for response imitation and 77.29% for exact soft targets. The [mixed recipe](book/saim/reference/ch11/mixed.csv) controls the examples and varies the checkpoint that supplies the weights. Use the [lab](book/saim/ch11/pipeline.html) to unlock the frozen decision and compare one draw with search. The [review](reports/C013/README.md) explains the costs, limits and replay checks.
 
 ## Part VI · Evidence, limitations and open research
 

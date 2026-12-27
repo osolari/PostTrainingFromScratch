@@ -1,0 +1,150 @@
+\clearpage
+\section{Which checkpoint taught the student?}
+\label{sec:pipe-lineage}
+
+Ask that question twice. Which checkpoint wrote the examples?
+Which one supplied the weights at the start of the fit? We will
+change the answer to the second question while leaving every
+training example untouched.
+
+\input{shared/figures/ch11/parents}
+
+First recover the experiment. Start from Chapter~2's 288
+parameters. Condition its answer to the child on the four stopped
+strings $\mathcal C=(M,O,I,D)$. These are the demonstration,
+the technical explanation beginning with \tok{Rayleigh}, the ice
+sentence and the echo. Chapter~9 drew lists from this conditional
+law $q$. Take the SFT rows with trials 0 through 63 for each of
+16 seeds. Leave the other trials and the separate fresh draws alone.
+
+\begin{table}[!ht]
+\centering\small
+\caption[The first six draws of a training list]{Uses of each
+of the 1,024 training lists. Record positions before dropping the
+inventory note. The count in the last column is across lists.}
+\label{tab:pipe-lists}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Draws & Use & Records\\\midrule
+1 and 2 & Apply the deletion, then fit & 2,048 drafts\\
+1 and 2 & Count pairs with distinct words & 627 pairs\\
+3 through 6 & Pick one of four by AI score & 1,024 groups\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Of the first 2,048 drafts, 35 begin with two copies of
+\tok{Air}. Chapter~10 replayed one recorded deletion on all 35.
+One masked, token-mean step at rate one gave a new checkpoint.
+Condition \emph{that} checkpoint on $\mathcal C$ to get $s$.
+The original model assigned the menu just 4.96\% of its mass.
+The revision raises this to 5.44\%. From here on our students
+live entirely inside the menu.
+
+A quick denominator check is worth doing. Before revision, an
+unrestricted draw produces $M$ with probability about
+$0.04956\times0.53487=0.02651$. Reporting $53.49\%$ for that
+experiment would silently condition away most possible answers.
+
+\clearpage
+\subsection*{Recover a teacher from two ballots}
+
+The two recorded batches show the same six pairs in opposite
+orders. After aligning the letters, both give $M\succ D\succ O
+\succ I$. Half a pseudovote per side turns a unanimous win into
+a target of $2.5/3$. With $n_{ij}$ the pair counts above,
+Chapter~10 fitted the centered Bradley--Terry scores $u$ by
+minimizing
+\[
+ \sum_{i<j}\frac{n_{ij}}{627}
+ \left[\log(1+\exp(u_i-u_j))-t_{ij}(u_i-u_j)\right].
+\]
+Here $i<j$ uses menu order and $t_{ij}$ favors the winner.
+The repeated pairs supply weights. They do not give us 627
+independent opinions. We make no new calls to a judge.
+
+\input{shared/figures/ch11/tilt}
+
+The optimizer of $\E_p u-\KL(p\Vert s)$ on the full simplex is
+$T_i=s_i\exp(u_i)/Z$, with $Z=\sum_i s_i\exp(u_i)$.
+Substitution gives $\log Z-\KL(p\Vert T)$, proving uniqueness.
+This is the teacher we will try to compress.
+
+\sourcepart{01_lineage}{26}{37}{Rebuild the parent, score and teacher. Require agreement with both Chapter~10 routes to the teacher.}{pipe-recover}
+
+\transcript[firstline=6,lastline=10]{01_lineage}
+
+The row labeled \tok{reward} is in score units. Exponentiating it
+alone would silently replace $s$ by a uniform reference.
+
+\clearpage
+\subsection*{Freeze the second word}
+
+In Chapter~4 the only ambiguous continuation after \tok{Air}
+was whether to write it again. Keep the conditional probability
+$e=s_D/(s_M+s_D)$. Give the student three trainable first-word
+logits $z$, and write $x=\operatorname{softmax}(z)$, indexed by
+$A,O,I$. Only two logit differences matter.
+\[
+ R(p)=(p_M+p_D,p_O,p_I),\qquad
+ P_e(x)=((1-e)x_A,x_O,x_I,e x_A).
+\]
+We start at $x=R(s)$. The identity $P_e(R(s))=s$ ensures
+the restriction costs us nothing at initialization. For exact
+fits we include the boundary of the simplex. Finite logits
+reach only its interior. Zero masses describe limits.
+
+\input{shared/figures/ch11/fork}
+
+\sourcepart{01_lineage}{40}{52}{Keep menu order even though the two leaves that share a prefix sit at opposite ends of the array.}{pipe-fork}
+
+\transcript[firstline=11,lastline=11]{01_lineage}
+
+Use Chapter~8's strict rule $V$. Play each of the five word
+cards exactly once and stop. On $\mathcal C$ only $M$ passes.
+Thus $P(V=1)=(1-e)x_A$ and $p_D=e x_A$. For every update,
+\[
+ \Delta p_D=\frac{e}{1-e}\Delta P(V=1).
+\]
+Every gain in pass rate raises the echo rate. If we also
+required Chapter~9's independent inventory note to be correct,
+the pass probability would be $3p_M/4$. We grade words alone.
+
+\clearpage
+\subsection*{Write down the run before drawing a sample}
+
+A run needs more than a filename for its final weights. Suppose
+we loaded the original SFT law by mistake. Our code would still
+produce four positive probabilities, and $M$ would still win
+the most comparisons. Even the gradient signs could look right.
+
+\transcript[firstline=1,lastline=5]{01_lineage}
+
+These prefixes identify the input files. The checkpoint keeps
+the full digests. The Chapter~3 reward belongs to the earlier
+game that supplied the pools. The scores used here come from
+the ballots. We also save the numbers $s,u,T$, the event order,
+the draw rule and the training schedule.
+
+\input{shared/figures/ch11/ledger}
+
+One student will draw from the teacher and another will draw
+from itself. Both take four steps. Equal step counts tell us
+little about the work. Let $L(y)$ count generated words plus
+the stop. For proposals $Y_j$ and indices $K$ retained for
+supervision, keep separate totals
+\[
+ C_{\rm gen}=\sum_j L(Y_j),\qquad
+ C_{\rm text}=\sum_{j\in K} L(Y_j),\qquad
+ C_{\rm score}=\#\{\text{proposals scored}\}.
+\]
+A teacher probability vector requires a separate entry. Reading
+four numbers from a cache can cost zero new generated tokens.
+Someone still had to obtain those numbers.
+
+\begin{keyidea}
+Save the identity of the generator, the exact conditioning
+event and the initial weights separately. A saved trial tells
+us which answers were available. A saved checkpoint tells us
+what could change when the student saw them.
+\end{keyidea}

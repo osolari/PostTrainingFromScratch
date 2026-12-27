@@ -1,0 +1,19 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\tikzset{b/.style={draw=Primary,minimum width=20mm,minimum height=9mm}}
+\node[b] (s) at (0,0) {Parent $s$};
+\node[b] (g) at (40,0) {Policy $G$};
+\node[b] (w) at (82,0) {Winners};
+\node[b] (a) at (118,17) {Reset};
+\node[b] (b) at (118,-17) {Warm};
+\draw[->,Primary,thick] (s)--node[above]{$V$} (g);
+\draw[->,Secondary,dashed] (g)--node[above]{$u$} (w);
+\draw[->,Secondary,dashed] (w)--(a);
+\draw[->,Secondary,dashed] (w)--(b);
+\draw[->,Primary,thick] (s)|-node[pos=.65,above]{restore $s$} (a);
+\draw[->,Primary,thick] (g)|-node[pos=.65,below]{keep $G$} (b);
+\end{tikzpicture}
+\caption[Where the generator's weights go]{\IllustrativeTag\quad Solid arrows carry parameters. Dashed arrows carry examples. Cover the bottom branch to see the reset recipe. Both branches later receive the same mixed reward.}
+\label{fig:pipe-reset}
+\end{figure}

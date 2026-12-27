@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[draw=Primary,fill=PrimaryWash] (r) at (8,0) {Start};
+\foreach \y/\a/\b in {13/A/Air,0/O/Rayleigh,-13/I/Ice}{
+\node[draw=Primary,minimum width=22mm] (\a) at (60,\y) {\tok{\b}};
+\draw[->,Primary] (r)--node[above,sloped] {$x_{\a}$} (\a);}
+\foreach \y/\a/\b in {21/M/1-e,5/D/e}{
+\node[draw=Secondary,minimum width=24mm] (t) at (119,\y) {$\a$};
+\draw[->,Secondary,thick] (A)--node[above,sloped] {$\b$} (t);}
+\node[Secondary] at (112,-10) {Frozen split};
+\end{tikzpicture}
+\caption[One conditional distribution stays fixed]{\IllustrativeTag\quad Raising the chance of the first word \tok{Air} sends some of every extra unit of mass to the echo. Other continuations are deterministic.}
+\label{fig:pipe-fork}
+\end{figure}

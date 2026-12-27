@@ -1,0 +1,11 @@
+ch02/sft_parent.json   58666b29e4cf
+ch03/reward.json       c5fd3f50e4d8
+ch09/pools.csv         ab946f44d21d
+ch10/judges.json       62ba95eb1bb7
+ch10/rounds.csv        bb47708fbe81
+stage           M        O        I        D
+SFT        0.53487  0.29452  0.15330  0.01731
+revised    0.56161  0.28147  0.13923  0.01768
+reward     1.10282 -0.25694 -1.12767  0.28179
+teacher    0.85531  0.11005  0.02279  0.01185
+echo given Air 0.030528   ceiling 0.969472

@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\l/\v in {0/M/14,36/D/1,72/O/1,108/I/0}{
+\node[draw=Primary,minimum width=25mm] (n\l) at (\x,13) {$\l\quad\v$};}
+\foreach \x/\l/\v in {18/A/15,72/O/1,108/I/0}{
+\node[draw=Secondary,minimum width=25mm] (t\l) at (\x,-6) {$\l\quad\v$};}
+\draw[->] (nM)--(tA);\draw[->] (nD)--(tA);
+\draw[->] (nO)--(tO);\draw[->] (nI)--(tI);
+\end{tikzpicture}
+\caption[From sixteen replies to three counts]{\MeasuredTag\quad The echo and the demonstration supply identical first-word gradients. Swapping any number of them leaves the supervised update unchanged.}
+\label{fig:pipe-counts}
+\end{figure}

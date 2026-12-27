@@ -1,0 +1,38 @@
+\chapter[Building a complete post-training pipeline]{Building a complete\\post-training pipeline}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 11}}
+\label{ch:pipeline}
+\chaptermark{Building a complete post-training pipeline}
+\renewcommand{\codechapter}{ch11}
+
+\chapterpromise[Eight perfect worksheets]{A child asks why the sky
+is blue. We let a model try four times and keep the best reply.
+We repeat this eight times. Every reply we keep is perfect.
+Why does the student who studies them make \emph{more} repetitions?}
+
+\input{shared/figures/ch11/sheets}
+
+Chapter~\ref{ch:feedback} gave us an editor who deletes the extra
+\tok{Air} and a judge who prefers the corrected reply. Keep their
+decisions. Now give a student the stack of marked worksheets.
+At test time the child gets just one answer. The student has no
+editor, no judge and no second attempt.
+
+There is one catch. We can teach our student which word to write
+first. We have frozen the decision it makes immediately afterward.
+
+\begin{objectives}
+Follow the examples and the weights across a training run.
+Calculate the price of freezing one decision. Train four students,
+interrupt the run and check what each can do alone.
+\end{objectives}
+
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 11 --check
+\end{lstlisting}
+\input{chapters/ch11/sections/01-lineage}
+\input{chapters/ch11/sections/02-filter}
+\input{chapters/ch11/sections/03-distill}
+\input{chapters/ch11/sections/04-mixed}
+\input{chapters/ch11/sections/05-recipes}
+\input{chapters/ch11/sections/06-train}
+\input{chapters/ch11/exercises}

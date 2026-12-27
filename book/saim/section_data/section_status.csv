@@ -59,12 +59,12 @@ chapter,step,reader_task,status,program
 10,04,Route common AI judgments to reward learning and DPO,draft,ch10/01_main-chapter-code/step_04_fit.py
 10,05,Compare iterative self-reward with previous-policy self-play,draft,ch10/01_main-chapter-code/step_05_rounds.py
 10,06,Audit human agreement and independent quality over rounds,draft,ch10/01_main-chapter-code/step_06_audit.py
-11,01,"Record checkpoint ancestry, dataset versions and stage budgets",planned,
-11,02,Filter trajectories and trace STaR and ReST iterations,planned,
-11,03,Compare response imitation and teacher distribution matching,planned,
-11,04,Measure each stage of a mixed reasoning and supervision recipe,planned,
-11,05,Map public training recipes and flag unknown details,planned,
-11,06,Replay the pipeline and evaluate students without search,planned,
+11,01,"Record checkpoint ancestry, dataset versions and stage budgets",draft,ch11/01_main-chapter-code/step_01_lineage.py
+11,02,Filter trajectories and trace STaR and ReST iterations,draft,ch11/01_main-chapter-code/step_02_filter.py
+11,03,Compare response imitation and teacher distribution matching,draft,ch11/01_main-chapter-code/step_03_distill.py
+11,04,Measure each stage of a mixed reasoning and supervision recipe,draft,ch11/01_main-chapter-code/step_04_mixed.py
+11,05,Map public training recipes and flag unknown details,draft,ch11/01_main-chapter-code/step_05_recipes.py
+11,06,Replay the pipeline and evaluate students without search,draft,ch11/01_main-chapter-code/step_06_train.py
 12,01,Freeze an evaluation suite and test for leakage,planned,
 12,02,Pair outcomes by prompt and seed and estimate uncertainty,planned,
 12,03,Trace proxy reward and independent quality under optimization,planned,

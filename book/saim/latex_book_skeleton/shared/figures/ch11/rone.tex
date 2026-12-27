@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\tikzset{b/.style={draw=Primary,minimum width=24mm,minimum height=8mm}}
+\node[b] (v) at (0,0) {V3-Base};
+\node[b] (c) at (38,0) {Cold SFT};
+\node[b] (g) at (83,0) {Reasoning RL};
+\node[draw=Secondary] (d) at (83,-15) {Curated mix};
+\node[b] (s) at (45,-30) {Second SFT};
+\node[b] (f) at (45,-45) {Final RL};
+\node[b] (q) at (118,-15) {Qwen};
+\node[b] (k) at (118,-30) {Student};
+\foreach \a/\b in {v/c,c/g,s/f,q/k}{\draw[->,Primary,thick] (\a)--(\b);}
+\draw[->,Primary,thick] (v)|-node[pos=.75,above] {restore} (s);
+\foreach \b in {s,k}{\draw[->,Secondary,dashed] (d)--(\b);}
+\draw[->,Secondary,dashed] (g)--(d);
+\end{tikzpicture}
+\caption[An upstream policy writes data for two fits]{\ExternalTag\quad Selected paths in DeepSeek-R1 v1 \cite{deepseek2025r1}. A dashed path supplies examples. The two solid paths into the later supervised fits begin at different base models.}
+\label{fig:pipe-rone}
+\end{figure}

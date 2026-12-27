@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\g/\a/\b in {0/A/0.5793/+0.4207,-8/O/0.2815/-0.2815,-16/I/0.1392/-0.1392}{
+\node at (2,\y) {$\g$};\node at (32,\y) {$\a$};\node[Secondary] at (72,\y) {$\b$};}
+\node at (32,9) {Start};\node[Secondary] at (72,9) {Logit step};
+\draw[->] (86,0)--(100,0);
+\node[align=center,draw=Primary] at (116,0) {New $x_A$\\$0.7257$};
+\node[anchor=east] at (131,-16) {$p_D=0.0222$};
+\end{tikzpicture}
+\caption[What one perfect minibatch changes]{\MeasuredTag\quad Round one. With only $M$ in the batch, the update increases the logit of the shared opening. Multiply its new probability by $e$ to recover the echo rate.}
+\label{fig:pipe-step}
+\end{figure}

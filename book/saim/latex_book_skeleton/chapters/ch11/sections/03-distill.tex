@@ -1,0 +1,220 @@
+\clearpage
+\section{What can a teacher transfer?}
+\label{sec:pipe-distill}
+
+Chapter~10's teacher can send us a finished answer. It can also
+send four probabilities. Those messages look very different.
+For a particular sampling rule, they give exactly the same
+expected gradient.
+
+\input{shared/figures/ch11/packet}
+
+Let $b=R(T)$, and observe $B$ independent teacher draws. Let
+$\hat b$ be the fraction of their openings in each class. For
+mean negative log likelihood the hard and soft loss gradients
+with respect to $z$ are
+\[
+ g_{\rm hard}=x-\hat b,\qquad g_{\rm soft}=x-b.
+\]
+For fixed $x$, the multinomial covariance gives
+\[
+ \E[g_{\rm hard}]=g_{\rm soft},\qquad
+ \Cov(g_{\rm hard})=\frac{\operatorname{diag}(b)-bb^\top}{B}.
+\]
+The covariance kills the all-ones vector. In the opening
+coordinate alone, $b_A=0.86716$ and $B=32$ give a standard
+deviation of about $0.0600$. More samples reduce this noise.
+They cannot teach the frozen branch how to split the mass.
+
+The expectation requires unfiltered samples at the stated
+temperature, equal weight per sequence and the same stop rule.
+Always sending the most likely answer replaces $b$ by
+$(1,0,0)$. Sending the winner of four draws changes the target
+again. Sequence-level distillation using a beam hypothesis
+\cite{seqkd} is a useful reminder that a teacher can transmit
+the output of a decoding algorithm.
+
+\begin{keyidea}
+Predict the difference a single annotated example can make.
+A sampled $D$ and a sampled $M$ have different losses but
+identical gradients in this student. Their log likelihoods
+differ by the constant $\log(e/(1-e))$. Check this before
+paying to distinguish two kinds of labels.
+\end{keyidea}
+
+\clearpage
+\subsection*{Where does the irreducible error live?}
+
+Write $t=T_D/b_A$. Factor each leaf probability as the
+probability of its opening times a conditional continuation.
+Expanding the log ratio and summing within each opening gives
+\begin{equation}\label{eq:pipe-chain}
+ \KL(T\Vert P_e(x))=
+ \KL(b\Vert x)+b_A\,d(t\Vert e),
+\end{equation}
+where $d(v\Vert w)=v\log(v/w)+(1-v)\log((1-v)/(1-w))$.
+The other two continuations have identical point masses.
+The two terms separate optimization error from an error no
+choice of root can remove.
+
+\input{shared/figures/ch11/floor}
+
+\sourcepart{03_distill}{38}{41}{On positive inputs compare the full divergence with the sum over the two decisions.}{pipe-chain}
+
+\transcript[firstline=14,lastline=14]{03_distill}
+
+The check uses $p=T$ and $q=s$. After an optimal fit, $x=b$,
+the second term still costs $0.0052241$ nats per reply.
+It moves $b_A(e-t)=0.014622$ of the total probability from
+$M$ to $D$. If we unfreeze the second logit difference and
+set it to $\log(t/(1-t))$ in favor of the echo, the same root
+reproduces all four teacher probabilities.
+
+\begin{keyidea}
+Diagnose a poor fit at the decision where its loss occurs.
+Extra steps at the root cannot recover the conditional odds
+after \tok{Air}. Adding a single degree of freedom can.
+\end{keyidea}
+
+\clearpage
+\subsection*{Does direct reinforcement learning aim at the same student?}
+
+The teacher optimized a KL-regularized reward. Restrict the
+\emph{same} objective to our student. The identity on page
+\pageref{fig:pipe-tilt} turns maximization into minimization of
+$\KL(P_e(x)\Vert T)$. Reversing the chain rule gives
+\[
+ \KL(x\Vert b)+x_A\,d(e\Vert t).
+\]
+This time the student controls the multiplier of the conditional
+error. Differentiating with a multiplier for $\sum_g x_g=1$
+and normalizing yields
+\[
+ x^{\rm rev}_g\ \propto\ b_g
+ \exp\!\left(-\mathbf 1_{\{g=A\}}\,d(e\Vert t)\right).
+\]
+Strict convexity on the simplex gives a unique optimum.
+
+\input{shared/figures/ch11/jensen}
+
+An equivalent derivation starts from $s=P_e(R(s))$. The
+conditional KL to $s$ vanishes. Average $u$ within each branch,
+then tilt $R(s)$ by those averages.
+
+\sourcepart{03_distill}{27}{35}{Solve the restricted control problem at any positive penalty using the parent split.}{pipe-reverse}
+
+\transcript[firstline=11,lastline=13]{03_distill}
+
+Read down one KL column at a time. Each optimum wins in its
+own direction. The gap between them is small here because the
+two conditional laws agree on most of the probability mass.
+
+\clearpage
+\subsection*{At whose prefixes do we train?}
+
+Extend the teacher and student to trees of stopped sequences.
+Assume a finite horizon, common token events and the same
+support on complete paths. For a nonterminal
+prefix $h$ let $T[h]$ be the probability of reaching it. Write
+$T_h$ and $p_h$ for the next-token laws, including stop.
+Expand a complete log likelihood ratio into a sum along the
+path, then exchange the two finite sums. Every term at $h$
+receives its reach probability, giving
+\[
+ \KL(T\Vert p)=\sum_{h}T[h]\,\KL(T_h\Vert p_h).
+\]
+
+\input{shared/figures/ch11/prefix}
+
+A sample of teacher prefixes with a full teacher distribution
+at each visited prefix estimates this sum. Add the losses along
+a reply, then average over replies. Dividing each path by its
+own length changes its weight. Omitting stop loses the decision
+to end an otherwise identical string.
+
+Suppose instead that the student writes the prefixes and the
+teacher grades the next word. The weight becomes $p[h]$.
+Keeping the local loss $\KL(T_h\Vert p_h)$ generally gives
+neither sequence KL direction. Reverse sequence KL would also
+reverse the local divergences. Further, treating sampled
+prefixes as fixed omits the derivative of $p[h]$ in a
+student-weighted objective.
+
+For a fixed target and adequate support one could reweight a
+student prefix by $T[h]/p[h]$ to recover a teacher-weighted
+expectation. For the parent at \tok{Air} this factor is
+$0.86716/0.57930\simeq1.50$. On a long path it is a product
+of local ratios. A rare prefix with a large weight can dominate
+the estimate.
+
+On our tree the conditional cost after \tok{Air} is constant in
+$z$. A stopped gradient through the prefix probability gives
+\emph{zero} contribution from that node. Differentiating
+$x_A d(t\Vert e)$ instead gives
+$x_A(\mathbf e_A-x)d(t\Vert e)$. Logging the generator alone
+does not settle which update a trainer takes.
+
+\clearpage
+\subsection*{What exactly did we soften?}
+
+Here we have all four \emph{sequence} probabilities. Use a
+temperature $\tau>0$ to define
+$T_i^{(\tau)}=T_i^{1/\tau}/\sum_j T_j^{1/\tau}$.
+We change only the target and always evaluate the student at
+unit temperature. This differs from applying a temperature to
+each conditional distribution in a tree.
+
+\input{shared/figures/ch11/temperature}
+
+At the root, local scaling gives the \tok{Air} branch an
+unnormalized weight $(T_M+T_D)^{1/\tau}$. Scaling complete
+sequences gives it $T_M^{1/\tau}+T_D^{1/\tau}$. At $\tau=2$
+the latter is strictly larger. Both single-leaf branches keep
+the same unnormalized weights under the two rules. A branch
+with many continuations can therefore gain mass even before
+the student is fitted.
+
+\sourcepart{03_distill}{13}{24}{Temper the complete law first. Rank, measure retained mass and renormalize second.}{pipe-temp}
+
+In conventional soft-label distillation both sets of logits can
+be divided by $\tau$ \cite{hinton}. For free student logits over the four replies the
+gradient then has the form $(p^{(\tau)}-T^{(\tau)})/\tau$.
+With fixed bounded logits the difference is $O(1/\tau)$ at
+high temperature by Taylor expansion around uniform. This
+explains the usual $\tau^2$ multiplier when combining losses.
+Our student logits are unscaled. We have no such multiplier.
+
+\clearpage
+\subsection*{Can a probability file sum to one and still be wrong?}
+
+Let $K$ index the largest $k$ entries of a law $v$, with total
+mass $m$. The renormalized export $v^K_i=v_i\mathbf1_{\{i\in K\}}/m$
+has $\KL(v^K\Vert v)=-\log m$ and total variation $1-m$.
+If $m<1$, then $\KL(v\Vert v^K)=\infty$. A tiny missing
+mass can matter greatly in the second direction.
+
+\transcript[firstline=5,lastline=7]{03_distill}
+
+\input{shared/figures/ch11/tail}
+
+If storage permits, preserve $m$ and combine omitted events in
+one bucket. With $\bar v,\bar p$ the coarsened laws and $H=K^c$,
+the chain rule gives, for positive laws and nonempty $H$,
+\[
+ \KL(v\Vert p)=\KL(\bar v\Vert\bar p)
+ +(1-m)\KL(v(\cdot\mid H)\Vert p(\cdot\mid H)).
+\]
+Bucket matching gives a lower bound and removes the pressure
+to drive all omitted events to zero. It cannot tell the student
+how to allocate probability within the bucket.
+
+\sourcepart{03_distill}{6}{10}{Align complete reply identities before interpreting any probabilities. Reject duplicates or a missing event.}{pipe-align}
+
+\transcript[firstline=15,lastline=15]{03_distill}
+
+The file uses $D,M,O,I$. Its first number is the probability
+of the echo. A sum check passes in either order. A permutation
+works here because both sides tokenize and stop identically.
+With different vocabularies first define common events, such
+as complete decoded strings, and sum the mass of every path
+that maps to each event.

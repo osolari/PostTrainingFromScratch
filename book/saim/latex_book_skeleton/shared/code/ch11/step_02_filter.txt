@@ -1,0 +1,14 @@
+archive   M    O    I    D
+all    2169 1208  653   66
+best    992   28    0    4
+no M ODOO pick D
+k    kept M    tied M    tied D
+1   0.561614  0.561614  0.017685
+2   0.807818  0.797886  0.025125
+4   0.963066  0.939103  0.029571
+8   0.998636  0.968521  0.030498
+t   seed 0   retained     M        D
+1   192 tok  MMMMMMMM  0.703508 0.022153
+2   192 tok  MMMMMMOM  0.743266 0.023405
+3   192 tok  MMMMMMMM  0.799635 0.025180
+4   192 tok  MMMMMMMM  0.834060 0.026264

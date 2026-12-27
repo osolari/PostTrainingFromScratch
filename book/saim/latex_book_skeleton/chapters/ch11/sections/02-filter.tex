@@ -1,0 +1,172 @@
+\clearpage
+\section{What does a filter teach?}
+\label{sec:pipe-filter}
+
+Try the last four draws in Table~\ref{tab:pipe-lists}. Keep the
+first occurrence of the highest AI score in each group. Preserve
+the original position, since an identical string later in the list
+could have a different inventory note.
+
+\sourcepart{02_filter}{18}{26}{Select positions first. Python's maximum returns the first maximizer. Reject an incomplete group.}{pipe-select}
+
+\transcript[firstline=1,lastline=4]{02_filter}
+
+\input{shared/figures/ch11/miss}
+
+The kept set contains $992/1024=96.875\%$ demonstrations.
+It also contains four repetitions. To explain both numbers,
+let $Y_1,\ldots,Y_k$ be independent draws from a common law
+$p$. Write $B_i=\sum_{j:u_j<u_i}p_j$. Since the scores of
+different words are distinct, the winning reply has law
+\begin{equation}\label{eq:pipe-max}
+ W_k(p)_i=(B_i+p_i)^k-B_i^k.
+\end{equation}
+All scores must be at most $u_i$, and at least one must attain it.
+In particular, $W_k(p)_M=1-(1-p_M)^k$. For $D$ we need
+\emph{no} demonstration and at least one echo, giving
+$(1-p_M)^k-(p_O+p_I)^k$. Substitute $q$ for the archived
+lists. In the next experiment we change the generator to $s$.
+
+\clearpage
+\subsection*{Can one draw replace four?}
+
+Suppose we could collect infinitely many winners from $s$ and
+fit by maximum likelihood. For a target law $w$ the only part
+of the negative log likelihood that depends on the root is
+$-\sum_g R(w)_g\log x_g$. Its minimizer is $x=R(w)$.
+Plug in $w=W_k(s)$ and evaluate the resulting student once.
+
+\input{shared/figures/ch11/ceiling}
+
+\sourcepart{02_filter}{35}{42}{Compute the complete law of the winner without drawing a list. The score order need not be the array order.}{pipe-max}
+
+\transcript[firstline=5,lastline=9]{02_filter}
+
+At $k=4$ the student loses 2.40 percentage points relative to
+search. Yet it has room to match the search \emph{pass rate}.
+Setting $x_A=0.963066/(1-e)$ would suffice. That would change
+the balance between the openings relative to the training set.
+
+At $k=5$ the gap becomes unavoidable even with a different loss.
+The first impossible budget is the smallest integer strictly
+greater than $\log e/\log(1-s_M)$. As $k$ grows,
+$W_k(s)$ concentrates on $M$, while the fitted student's echo
+probability tends to $e$.
+
+\clearpage
+\subsection*{When does keeping successes improve a policy?}
+
+Replace ranking by an independent acceptance coin with
+$P(C=1\mid Y=i)=a_i$. For a current policy $p$ write
+$A(p)=\sum_i p_i a_i>0$. A successful draw has law
+$h_i=p_i a_i/A(p)$. A batch of $k$ draws is empty after
+filtering with probability $(1-A(p))^k$.
+
+\input{shared/figures/ch11/accept}
+
+For a positive candidate policy $p'$ and positive $p$,
+\[
+ \log\frac{A(p')}{A(p)}
+ =\log\E_{i\sim h}\frac{p'_i}{p_i}
+ \ \ge\ \E_{i\sim h}[\log p'_i-\log p_i].
+\]
+This is the expectation--maximization (EM) argument in miniature.
+The bound is tight at the old parameters. Any step that increases
+the exact expected log likelihood on the right improves the log
+acceptance probability. With the strict word rule $h$ puts unit
+mass on $M$. Even a constrained step can improve the bound.
+
+Two details narrow the claim. First, with many prompts the bound
+for the mean log pass rate averages one conditional expectation
+\emph{per prompt}. Pooling all successes instead gives more
+weight to easy prompts. A prompt with no successes has no sample
+conditional estimate. Second, the law of a best-of-four winner
+depends on its three rivals. A rank filter may retain a failure.
+The bound above cannot simply be applied to the word pass rate
+after that substitution.
+
+For a concrete contrast, use $k=4$ and $p=s$. The strict
+filter returns an empty group with probability $0.036934$.
+The rank filter uses just those groups to supply all its
+non-$M$ examples. If we throw those groups away, the retained
+histogram contains only $M$, and the number of training
+examples becomes random.
+
+\begin{keyidea}
+Check the event whose probability the proof improves. A fixed
+acceptance coin, a moving threshold and a competition between
+replies produce different training laws.
+\end{keyidea}
+
+\clearpage
+\subsection*{Who writes the second draft?}
+
+In STaR, a failed attempt can receive a hint. Supply the correct
+answer, ask for a rationale, check the answer again and keep the
+successful explanation. Remove the hint from the training input.
+Algorithm~1 uses the current model to generate and restarts the
+fit from the original model \cite{star}.
+
+\input{shared/figures/ch11/hint}
+
+If the generator has seen the answer $y^\star$, rationales come
+from a law conditional on $(x,y^\star)$. Masking the loss on the
+hint leaves that information available to every subsequent
+prediction. Build a fresh input containing only $x$. Even then,
+a final answer check alone cannot certify the intermediate steps.
+
+\ExternalTag\quad On CommonsenseQA development questions with
+GPT-J, the few-shot chain-of-thought baseline scored 36.6\%.
+STaR without rationalization scored 68.8\% and with it 72.5\%
+\cite[Table~1]{star}. The last difference is 3.7 points. Coverage
+of training questions also changed, from 69.7\% to 86.7\%.
+
+ReST separates \emph{Grow}, which adds generated examples, from
+\emph{Improve}, which can revisit a pool several times with
+progressively stricter thresholds \cite[Algorithm~1]{rest}.
+In ReST-EM each fit restarts from the pretrained model.
+Of 32 proposals per MATH problem or 64 per introductory APPS
+problem, at most ten correct solutions per problem survive
+\cite[Sec.~5]{restem}. If $C$ are correct, the expected weight
+is $\E[\min(C,10)]$. A cap reduces the influence of easy problems
+but leaves missing problems missing.
+
+In the sky game a perfect deletion can repair $D$. No such
+deletion turns an ice sentence into the demonstration. Starting
+from $s$, keeping only first successes and successfully repaired
+echoes would raise the expected yield per draw from $s_M$ to
+$s_M+s_D=0.579299$. Every retained target would still read
+$M$. Here a repair improves yield without changing the
+conditional training distribution.
+
+\clearpage
+\subsection*{Train on eight winners}
+
+Now run a small loop of our own. At each step sample 32 fresh
+replies from the current student. Form eight consecutive groups
+of four. Average the log likelihood of their winners, including
+the stop. Keep the current weights for the next step. Our loop
+uses neither a hint nor a restart.
+
+For a histogram $\hat w$ of winners and logits $z$,
+$\nabla_z\log x_g=\mathbf e_g-x$, where $\mathbf e_g$ is a
+coordinate vector. The frozen split contributes zero derivative.
+One ascent step of size one therefore gives
+\[
+ x^+=\operatorname{softmax}\big(\log x+R(\hat w)-x\big).
+\]
+We can use $\log x$ in place of $z$ because the two differ by a
+constant vector. Treat the selection as fixed during the update.
+Differentiating through the law of future winners would define
+a different objective.
+
+\sourcepart{02_filter}{45}{56}{A fit changes the root. The next call draws a new pool from the resulting student.}{pipe-fit}
+
+\input{shared/figures/ch11/step}
+
+\transcript[firstline=10,lastline=14]{02_filter}
+
+This is the stack from the opening page. With seed zero, 31
+of 32 winners over four rounds are $M$. None is $D$. Even so,
+each round increases $p_D$. We can now ask whether a teacher
+who also gives probabilities to the alternatives can do better.

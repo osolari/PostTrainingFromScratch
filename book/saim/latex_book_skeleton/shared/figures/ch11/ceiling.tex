@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \a in {60,70,80,90,100}{
+\draw[RuleDark!35] (0,\a-55)--(112,\a-55);
+\node[left] at (0,\a-55) {$\a$};}
+\foreach \k in {1,...,8}{\node[below] at (16*\k-16,0) {$\k$};}
+\draw[Secondary,dashed,thick] (0,41.947)--(112,41.947);
+\draw[Primary,thick] plot[domain=1:8,samples=50] ({16*\x-16},{45-100*pow(0.4383855,\x)});
+\draw[Muted,thick] plot[domain=1:8,samples=50] ({16*\x-16},{41.9472-96.9472*pow(0.4207009,\x)});
+\foreach \k in {1,...,8}{
+\fill[Primary] (16*\k-16,{45-100*pow(0.4383855,\k)}) circle (1.05);
+\node[fill=Muted,inner sep=0pt,minimum size=1.65mm] at (16*\k-16,{41.9472-96.9472*pow(0.4207009,\k)}) {};}
+\node[anchor=west,Primary] at (0,52) {Pass (\%) \quad $\bullet$ search};
+\node[anchor=west,Muted] at (53,52) {$\blacksquare$ fitted student};
+\node[anchor=east,Secondary] at (112,31) {Ceiling $96.95\%$};
+\draw[->,Secondary] (78,34)--(78,41.5);
+\node at (56,-10) {Proposals $k$ per group};
+\end{tikzpicture}
+\caption[Search crosses the one-draw ceiling]{\IllustrativeTag\quad Exact rates from $s$ at integer budgets. The square is one draw after fitting the winner law. Search first exceeds every frozen student's ceiling at five proposals.}
+\label{fig:pipe-ceiling}
+\end{figure}

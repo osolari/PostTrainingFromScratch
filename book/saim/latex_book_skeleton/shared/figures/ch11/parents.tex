@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\tikzset{box/.style={draw=Primary,fill=PrimaryWash,align=center,minimum width=28mm,minimum height=11mm}}
+\node[box] (q) at (14,0) {SFT};
+\node[box] (s) at (116,0) {Revised $s$};
+\node[box] (l) at (45,23) {Saved lists};
+\node[box] (m) at (93,23) {Edited drafts};
+\draw[->,thick,Primary] (q)--node[below]{initial weights} (s);
+\draw[->,dashed,Secondary] (q)--(l);
+\draw[->,dashed,Secondary] (l)--node[above]{delete} (m);
+\draw[->,dashed,Secondary] (m)--(s);
+\end{tikzpicture}
+\caption[Two paths out of the SFT checkpoint]{\IllustrativeTag\quad Follow the solid line to initialize the fit. Follow the dashed lines to make its examples. The editor changes the examples before any parameters move.}
+\label{fig:pipe-parents}
+\end{figure}

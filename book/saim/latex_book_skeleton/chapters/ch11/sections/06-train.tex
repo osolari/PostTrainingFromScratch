@@ -1,0 +1,208 @@
+\clearpage
+\section{What can the student do alone?}
+\label{sec:pipe-train}
+
+Return to the revised parent $s$. Put the same student at four
+desks. Give each the same initial logits $\log R(s)$ and the
+same frozen $e$. Allow four steps at rate one. The four desks
+receive different messages from Chapter~10.
+
+\input{shared/figures/ch11/desks}
+
+\sourcepart{06_train}{32}{43}{The sampling law and the target are separate choices. The soft branch reads a single cached vector.}{pipe-arms}
+
+For each seed and round, restart a pseudorandom stream with
+the same key across the three sampling branches. Imagine
+writing 32 independent uniforms on the board. Each student uses
+the inverse CDF in menu order under its own sampling law.
+The first RL and filter pools are identical. Later the same
+uniform can yield a different word at each desk.
+
+This couples the runs for comparison. The hard branch draws
+from $T$ even after its student has changed. The soft branch
+is deterministic. The direct RL and filter branches draw
+from their current students. Both spend 32 score lookups per
+round. Only the filter turns a quarter of these proposals
+into supervised targets.
+
+At evaluation we remove the board and every teacher input.
+Compute $V^\top p=p_M$ by summing the student's law. This
+is the expected result of a single draw, evaluated without
+test-sampling noise.
+
+\clearpage
+\subsection*{A policy gradient with no learned critic}
+
+Write $p=P_e(x)$ and $r_i=u_i-\log(p_i/s_i)$.
+For an opening $g(i)$, the score function is
+$f_i=\nabla_z\log p_i=\mathbf e_{g(i)}-x$. Differentiating the
+regularized objective gives
+\[
+ \nabla_z\sum_i p_i r_i
+ =\sum_i p_i(r_i-1)f_i=\E_p[r_i f_i].
+\]
+The extra derivative disappears because $\sum_i p_i f_i=
+\nabla_z\sum_i p_i=0$. In the estimator we treat the sampled
+$r_i$ as fixed coefficients.
+
+For $B>1$ independent draws let $\bar r_{-j}$ average all
+rewards except draw $j$. Conditional on the current policy it
+is independent of $f_{Y_j}$, so the baseline has zero expected
+contribution. Writing $\bar r$ for the ordinary average,
+\[
+ \widehat g=\frac{1}{B}\sum_j(r_{Y_j}-\bar r_{-j})f_{Y_j}
+ =\frac{1}{B-1}\sum_j(r_{Y_j}-\bar r)\,\mathbf e_{g(Y_j)} .
+\]
+The centered weights sum to zero. This cancels the common
+$-x$ vector exactly. Using $B$ in the last denominator would
+shrink the gradient in expectation.
+
+\sourcepart{06_train}{19}{29}{Chapter~7's leave-one-out estimator with a fixed reference, no clipping and no standardization.}{pipe-loo}
+
+\input{shared/figures/ch11/gradient}
+
+Each call uses a fresh batch for one update. Reusing it after
+the parameters move would break the on-policy argument. There
+is no fitted value function or momentum to restore.
+
+\clearpage
+\subsection*{Interrupt the run at round two}
+
+From the repository root enter the folder containing the sixth
+program. On a machine with Python 3.10 or later, run all four
+rounds, run two again and continue from that second run. Use
+the same interpreter and source files throughout.
+
+\begin{lstlisting}[style=console]
+cd book/saim/ch11/01_main-chapter-code
+python3 step_06_train.py --out full
+python3 step_06_train.py --stop 2 --out half
+python3 step_06_train.py --resume half/checkpoint.json --out end
+\end{lstlisting}
+
+\input{shared/figures/ch11/restart}
+
+The checkpoint stores root probabilities at full precision,
+the ordered history of draws and retained strings, and a
+specification of inputs and update rules. We can recover
+equivalent logits by taking logs. Each random stream is keyed
+by seed and round. A stateful sampler would also need its
+internal state or a reproducible route to it.
+
+\sourcepart{06_train}{85}{93}{Check the digest, input specification and ordered update coordinates before extending a saved run.}{pipe-restore}
+
+Compare \tok{students.csv}, \tok{mixed.csv} and
+\tok{checkpoint.json} in \tok{full} and \tok{end}. The files
+agree byte for byte in the reference run. The separate mixed
+experiment is regenerated at export. Its agreement checks
+deterministic replay. Only the four students resume training.
+
+Try changing a saved draw without updating the digest. The
+loader refuses the file. A digest catches accidental edits.
+The independent check is to reconstruct the draws, winners and
+updates from the recorded inputs and compare the entire history.
+
+\clearpage
+\subsection*{Choose a metric before ranking the students}
+
+\transcript[firstline=1,lastline=5]{06_train}
+
+These are means over 16 seeds. The first three numeric columns
+use the final policies. The remaining columns accumulate work
+over the four rounds. Divergence is $\KL(T\Vert p)$ in nats.
+We average \emph{after} evaluating each student. Convexity in
+the second argument implies
+$\KL(T\Vert\bar p)\leq\overline{\KL(T\Vert p)}$.
+Averaging the policies first would evaluate a mixture.
+
+\input{shared/figures/ch11/race}
+
+The filter wins on word pass at this budget. Direct RL is closer
+to the teacher in forward KL and repeats a little less. The
+filtered student even passes more often on average than the
+best forward projection of $T$ ($84.07\%$). There is no
+contradiction. Repeated selection changes the target. The best
+projection minimizes cross-entropy with $T$.
+
+\begin{keyidea}
+Hard and soft imitation have the same expected gradient at
+the same parameters. After the first update the hard student
+itself is random. In general
+$\E[\operatorname{softmax}(Z)]\ne
+\operatorname{softmax}(\E Z)$. Equality of the two learning
+curves would be a stronger claim.
+\end{keyidea}
+
+\clearpage
+\subsection*{What varies across sixteen runs?}
+
+For seed $i$ let $d_i$ be the final pass probability under one
+method minus the probability under another. Pair before
+computing the standard error. For $n=16$ independent streams,
+\[
+ \bar d=\frac1n\sum_i d_i,\qquad
+ \widehat{\operatorname{SE}}(\bar d)=
+ \sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
+\]
+This keeps the covariance induced by the shared uniforms.
+Pooling the 128 draws from a run as independent evaluations of
+the final policy would count data from earlier policies.
+
+\input{shared/figures/ch11/paired}
+
+\transcript[firstline=6,lastline=9]{06_train}
+
+Filtering gains 4.76 percentage points over direct RL with a
+paired standard error of 0.24 points. Hard minus soft imitation
+is about 0.02 points with a standard error of 0.56 points.
+These errors describe training randomness conditional on one
+question, two recorded AI responses, a fixed candidate menu and
+a fixed learning rate. More seeds cannot reveal how another
+judge would rank $D$.
+
+The direct RL and filter rows happen to average exactly
+770.3125 generated tokens each. Each spends 128 proposals per run.
+One proposal costs six tokens except for $D$, which costs
+seven. Different echo counts can separate these budgets.
+Hard imitation charges 128 teacher generations. Soft imitation
+reuses one exact four-entry distribution, with no new text,
+score lookups or hard targets. All methods pay for updates.
+The transcript supplies no hardware times or exchange rate
+between teacher and student tokens.
+
+\clearpage
+\subsection*{Would we give the child this student?}
+
+Imagine a requirement of at least $80\%$ passes and at most
+$2\%$ echoes in one draw. A manager proposes spending twice
+as much on filtering. Before training anything, put those two
+requirements on the same axis.
+
+\input{shared/figures/ch11/gate}
+
+The pass requirement asks for $x_A\geq0.80/(1-e)=0.8252$.
+The echo requirement asks for $x_A\leq0.02/e=0.6551$.
+The intervals are disjoint. Equivalently, a feasible split
+needs $e\leq0.02/(0.80+0.02)$ together with enough attainable
+opening mass. Our starting split fails this test. Chapter~10's
+full teacher passes both requirements.
+
+Open \tok{book/saim/ch11/pipeline.html}. At temperature one,
+retain all four replies. Unlock the split. Both probabilities
+return to the teacher values. Freeze it again, then retain only
+$M$. The target has lost every repetition and the fitted student
+has its highest possible echo rate. In the second panel increase
+the number of attempts to five and compare the selected reply
+with the student trained to imitate that selection.
+
+\begin{keyidea}
+The first eight worksheets were flawless. Every one taught
+the opening \tok{Air}. The mistake happened one word later.
+We can show exactly which conditional probability has to change
+before spending another token on data collection.
+\end{keyidea}
+
+Chapter~12 can start from the saved per-round policies, original
+draws, one-based winner positions and costs. The next question
+is what we would have to change in the evaluation to make a
+claim beyond these four replies.

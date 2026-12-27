@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b/\c in {24/RL/{32 student draws}/{32 centered weights},12/Filter/{32 student draws}/{8 winners},0/Hard/{32 teacher draws}/{32 texts},-12/Soft/{Cached teacher}/{4 probabilities}}{
+\node[anchor=east] at (10,\y) {\a};
+\node[draw=Primary,minimum width=43mm] (d) at (43,\y) {\b};
+\node[draw=Secondary,minimum width=51mm] (w) at (108,\y) {\c};
+\draw[->] (d)--(w);}
+\end{tikzpicture}
+\caption[Four ways to spend an update]{\IllustrativeTag\quad Each row produces one update to the same three root logits. Equal update counts allow very different amounts of teacher information.}
+\label{fig:pipe-desks}
+\end{figure}

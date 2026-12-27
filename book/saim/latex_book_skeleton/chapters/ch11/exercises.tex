@@ -1,0 +1,155 @@
+\clearpage
+\section*{Exercises}
+\phantomsection
+\addcontentsline{toc}{section}{Exercises}
+\markboth{Chapter 11 exercises}{}
+The root assigns probability $x_A$ to opening with \tok{Air}.
+The student has $p_M=(1-e)x_A$ and $p_D=e x_A$ with
+$0<e<1$ fixed. Only $M$ passes the word check $V$.
+
+\begin{exercise}[Two ways to use a checkpoint]\label{ex:pipe-arrows}
+The verifier-trained policy $G$ supplies fresh replies
+to the AI selector. One run refits the root from $s$, another
+from $G$, using the same winners. Which checkpoint supplies
+the weights and which supplies the examples? With a positive
+prior weight, can the comparison isolate the effect of
+changing the frozen split?
+\hyperref[sol:pipe-arrows]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Can a loss mask hide a hint?]\label{ex:pipe-hints}
+After a failed attempt, a generator receives the correct
+answer and produces a rationale. A trainer masks the hint
+tokens in the loss but leaves them in the prefix. Which
+conditional distribution does it train? How should the
+record change for unaided deployment?
+\hyperref[sol:pipe-hints]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Counting examples in ReST]\label{ex:pipe-growth}
+In a ReST loop one team draws 64 replies and makes four
+training passes on the same 16 accepted replies. Another
+draws 256, keeps 64 and makes one pass. Which budgets
+match? Does either team necessarily see more distinct texts?
+\hyperref[sol:pipe-growth]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Can a filter create more echoes?]\label{ex:pipe-copies}
+Take a new source with masses $(0.5,0.3,0.1,0.1)$ in menu order.
+From two independent replies keep the better one under
+$M\succ D\succ O\succ I$. Find the winner probabilities
+of $M$ and $D$. Project the winners by maximum likelihood
+onto a student with $e=1/6$. What happens to the echo rate?
+\hyperref[sol:pipe-copies]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Two ways to apply temperature]\label{ex:pipe-temperature}
+A teacher assigns $1/4$ to each complete reply. Raise
+probabilities to the power $1/2$ and renormalize. Find
+the probability of starting with \tok{Air} if you transform
+the leaves first. Repeat by transforming the conditional
+distribution at each branching point. At a fixed
+student, what variance does one hard draw from this second
+teacher add to the loss gradient for the \tok{Air} logit
+compared with fitting the exact distribution? Use cross-entropy.
+\hyperref[sol:pipe-temperature]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{What changes under training?}
+
+\begin{exercise}[When is training worth the cost?]\label{ex:pipe-budget}
+For each request a search service generates and scores
+four replies at seven units per generation and two per
+score. A student costs $1{,}000$ units to train and seven
+per request. Their respective success rates are $0.96$
+and $0.90$. Find the first positive integer request count
+at which the student costs less per expected success.
+\hyperref[sol:pipe-budget]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Undo a filter]\label{ex:pipe-recover}
+An attempt $Y\sim p$ survives with known probability
+$a_Y$. Only the distribution $g$ of survivors is available.
+Recover $\E_p[f(Y)]$ for any bounded $f$ when all $a_y>0$.
+Give two different source laws with identical survivors
+when one acceptance probability is zero.
+If $a_D=0$ and every other $a_y>0$, would the overall
+survival rate repair the problem?
+\hyperref[sol:pipe-recover]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A direction the student cannot learn]\label{ex:pipe-swap}
+Let $T'$ swap $T_M$ and $T_D$ in a positive teacher
+distribution $T$. Prove that the gradient of
+$\KL(T\|p)$ in the student's root logits is unchanged.
+For which $e$ and teacher masses is the gradient of
+$\KL(p\|T)$ also unchanged at an interior root?
+\hyperref[sol:pipe-swap]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Which reward came last?]\label{ex:pipe-order}
+For a positive reference $p$ define
+$F_u(p)_i\propto p_i\exp(u_i)$ with normalization over
+replies. Prove that two such updates with fixed rewards
+commute. Give a counterexample if the second stage resets
+its reference to the original $p$ before applying its reward.
+\hyperref[sol:pipe-order]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A stale optimizer]\label{ex:pipe-reset}
+An optimizer uses $v^+=0.9v+g$ and
+$\theta^+=\theta-\eta v^+$. A new stage promises a fresh
+optimizer and restores $\theta$ from the intended checkpoint.
+Design a one-step test for accidental inheritance of
+optimizer state. Assume $\eta>0$.
+\hyperref[sol:pipe-reset]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{Can we trust the comparison?}
+
+\begin{exercise}[A plausible but wrong probability file]\label{ex:pipe-tail}
+An export gives $(0.8,0.2)$ on $M,O$ conditional on
+keeping only the top two replies. The retained mass is $0.9$.
+An importer fills $I,D$ with zeros and verifies that the
+sum is one. Find sharp bounds on the teacher's \tok{Air}
+mass and give a test for the importer. Allow zero masses.
+\hyperref[sol:pipe-tail]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A replay that passes the word test]\label{ex:pipe-trace}
+The ordered pool is $(M_3,M_4,D_4,O_3)$. A word scorer
+ranks $M$ first and breaks ties by first occurrence. A replay
+joins each winning string to its last occurrence. Which
+reported rates could still agree? Give a minimal test that detects
+the faulty join.
+\hyperref[sol:pipe-trace]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Who gets the extra attempts?]\label{ex:pipe-retry}
+Two equally common prompts have initial success rates
+$0.9$ and $0.1$. A STaR-style retry with a hint succeeds
+on half the failures of each type. Pool the first successes
+and successful retries. Are the prompts now equally common?
+Propose a correction and a control for the hint.
+\hyperref[sol:pipe-retry]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Whose uncertainty?]\label{ex:pipe-reuse}
+Two pipelines share Chapter~10's AI ballots. Each is
+trained under 16 matched seeds with many candidate lists.
+Define a paired estimator of the difference in single-draw
+success on the menu. Which sources of uncertainty are
+missing even with infinitely many seeds?
+\hyperref[sol:pipe-reuse]{Solution.}
+\end{exercise}
+
+\begin{exercise}[What survived the final stage?]\label{ex:pipe-cross}
+Two runs start from $s$. One trains on first draws and
+the other on AI-selected replies. A final RL stage mixes
+verifier and AI rewards. Design a test of whether this
+stage erases the advantage of selection. What would you
+measure before and after the final stage?
+\hyperref[sol:pipe-cross]{Solution.}
+\end{exercise}

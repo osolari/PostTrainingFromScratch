@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[draw=Primary,align=center] (t) at (12,0) {Teacher\\$T$};
+\foreach \y/\a/\b in {12/{One possible batch of four}/{$M\quad M\quad O\quad M$},-12/{Probabilities in menu order}/{$(.855,\ .110,\ .023,\ .012)$}}{
+\node[draw=Primary,minimum width=62mm,minimum height=10mm] (s) at (91,\y) {\b};
+\node[above,Muted] at (91,\y+5) {\a};
+\draw[->,Secondary] (t)--(s);}
+\end{tikzpicture}
+\caption[A sample and its expectation]{\IllustrativeTag\quad A hard target can be stored as text. The soft target specifies the whole distribution. Both let us compute an update to the first word.}
+\label{fig:pipe-packet}
+\end{figure}

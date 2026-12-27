@@ -1,0 +1,18 @@
+stage      weights   data          signal    reported budget
+IG-SFT     GPT3      demos         text      12725 prompts
+IG-RM      NLP-6B    rankings      order     33207 prompts
+IG-PPO     IG-SFT    rollouts      IG-RM     31144 prompts
+L2-V5-RS   L2-base   70B winners   text      K unknown
+L2-V5-PPO  L2-V5-RS  rollouts      two RMs   batch 512
+L3-SFT     L3-base   RS + others   text      K ~10-30
+L3-DPO     L3-SFT    preferences   pair+NLL  6 rounds total
+R1-cold    V3-base   long traces   text      thousands
+R1-RL      R1-cold   rollouts      rules     steps unknown
+R1-SFT     V3-base   R1-RL + mix   text      ~800k x 2
+R1-final   R1-SFT    rollouts      rules+RM  steps unknown
+R1-KD      Q2.5-32B  R1-RL + mix   text      ~800k
+Q3-off     Q3-8B     teacher       text      cost unknown
+Q3-on      Q3-off    student       logits    1800 GPU-h
+Q3-RL      Q3-off    student       reward    17920 GPU-h
+blocked R1-SFT - generator substituted for base
+blocked Q3-on - wrong on-policy distillation input

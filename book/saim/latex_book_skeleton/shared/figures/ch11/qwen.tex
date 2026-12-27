@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[draw=Primary,align=center] (s) at (10,0) {Shared 8B\\after text fit};
+\foreach \y/\l/\v in {10/{Student samples}/{Reward},-10/{Student samples}/{Teacher logits}}{
+\node[draw=Primary] (m) at (63,\y) {\l};
+\node[draw=Secondary,minimum width=31mm] (t) at (114,\y) {\v};
+\draw[->] (s)--(m);
+\draw[->,Secondary] (m)--(t);}
+\node[Muted] at (63,19) {Who writes?};
+\node[Muted] at (114,19) {What returns?};
+\end{tikzpicture}
+\caption[One parent and two extra budgets]{\ExternalTag\quad The 8B comparison in Qwen3 \cite{qwen3}. Each branch draws its own trajectories. A common parent does not imply a common realized batch.}
+\label{fig:pipe-qwen}
+\end{figure}

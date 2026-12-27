@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\t/\a/\b in {0/0.5/98.28/95.30,42/1/85.53/84.07,84/2/60.99/66.09}{
+\fill[Primary] (\x,0) rectangle +(10,0.32*\a);
+\fill[Secondary!70] (\x+14,0) rectangle +(10,0.32*\b);
+\node at (\x+5,0.32*\a+4) {\a};
+\node at (\x+19,0.32*\b+4) {\b};
+\node at (\x+12,-5) {$\tau=\t$};}
+\draw (-5,0)--(113,0);
+\node[Primary] at (15,43) {Target $M$ (\%)};
+\node[Secondary] at (81,43) {Fitted $M$ (\%)};
+\end{tikzpicture}
+\caption[Temperature changes the target]{\MeasuredTag\quad Keep all four leaves. At temperature two the target repeats more often than the frozen split allows. Projection now increases the pass rate.}
+\label{fig:pipe-temperature}
+\end{figure}

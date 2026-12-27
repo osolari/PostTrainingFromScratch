@@ -1,0 +1,11 @@
+arm        M         D     KL(T|p)  generated scores targets
+rl      0.796089 0.025068 0.019115   770.31    128    0.00
+filter  0.843725 0.026568 0.020870   770.31    128  192.06
+hard    0.773052 0.024343 0.033157   769.31      0  769.31
+soft    0.772873 0.024337 0.031457     0.00      0    0.00
+comparison          delta V    paired SE
+filter - rl        +0.047636   0.002421
+hard - rl          -0.023037   0.007237
+hard - soft        +0.000180   0.005564
+mixed     selected    reset   refined     warm  warm mix
+mean V    0.925781 0.842457 0.927892 0.899881 0.960179

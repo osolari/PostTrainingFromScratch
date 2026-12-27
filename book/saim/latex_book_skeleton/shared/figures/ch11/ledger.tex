@@ -1,0 +1,11 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\l/\r in {24/{Weights and optimizer}/{What can move?},12/{Generator and draw key}/{Which sample?},0/{Score and tie rule}/{Which example?},-12/{Evaluator and cost unit}/{Which claim?}}{
+\node[anchor=west,draw=Primary,minimum width=55mm] at (0,\y) {\l};
+\draw[->,Muted] (58,\y)--(76,\y);
+\node[anchor=west] at (78,\y) {\r};}
+\end{tikzpicture}
+\caption[What crosses a training boundary]{\IllustrativeTag\quad Four questions for a stage record. A change of scorer can alter the examples even if the model and every random draw stay fixed.}
+\label{fig:pipe-ledger}
+\end{figure}

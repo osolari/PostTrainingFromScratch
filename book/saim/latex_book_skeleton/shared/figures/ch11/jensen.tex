@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b in {12/Imitation/{$(1-e)\exp(u_M)+e\exp(u_D)$},0/Control/{$\exp((1-e)u_M+e u_D)$}}{
+\node[anchor=west] at (0,\y) {\a};
+\node[minimum width=74mm,minimum height=9mm,draw=Primary] at (79,\y) {\b};}
+\node[Secondary] at (124,6) {$\geq$};
+\node[Muted] at (79,22) {Multiplier on the parent opening mass};
+\end{tikzpicture}
+\caption[Two ways to average the continuation]{\IllustrativeTag\quad Jensen's inequality before normalization. The top multiplier is larger whenever the two scores differ and $0<e<1$. Both other openings have identical multipliers across fits.}
+\label{fig:pipe-jensen}
+\end{figure}

@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\v/\w/\l/\m in {24/M/56.16/85.53/56.16/85.53,16/O/28.15/11.00/28.15/11.00,8/I/13.92/2.28/13.92/2.28,0/D/1.77/1.18/1.77/1.18}{
+\node at (0,\y) {$\a$};
+\fill[Primary!35] (6,\y) rectangle +(\v,2.3);
+\fill[Primary] (6,\y) rectangle +(\w,-2.3);
+\node[anchor=east] at (113,\y) {\l};
+\node[anchor=east] at (132,\y) {\m};}
+\node[anchor=west,Muted] at (5,33) {Probability in percent};
+\node at (108,33) {Parent};
+\node[Primary] at (127,33) {Teacher};
+\end{tikzpicture}
+\caption[Why the runner-up loses probability]{\MeasuredTag\quad Parent above, teacher below. Even the second-ranked $D$ loses mass because its multiplier $\exp(u_D)$ falls below the average multiplier $Z$.}
+\label{fig:pipe-tilt}
+\end{figure}
