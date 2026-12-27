@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x in {0,...,4}{\node[below] at (21*\x,0) {\x};}
+\foreach \y in {0,0.5,1}{\draw[Rule](0,53*\y)--(84,53*\y);\node[left] at (0,53*\y){\y};}
+\foreach \a/\b/\c/\d/\e/\clr in {.534866/.660417/.678484/.300697/.020870/Primary,.396627/.488945/.512234/.561020/.958864/Secondary,.857143/.936293/.982561/.997641/.999885/Negative}{
+\draw[\clr,thick] (0,53*\a)--(21,53*\b)--(42,53*\c)--(63,53*\d)--(84,53*\e);
+\foreach \i/\v in {0/\a,1/\b,2/\c,3/\d,4/\e}{\fill[\clr] (21*\i,53*\v) circle(.95mm);}}
+\draw[Negative] (85,53)--(91,56) node[right] {Judge for $D$};
+\draw[Secondary] (85,50.82)--(91,47) node[right] {Same words};
+\node[right,Primary] at (91,2) {Legal reply};
+\node[Muted] at (42,-8){Self-reward round};
+\end{tikzpicture}
+\caption[More confidence and less useful diversity]{\MeasuredTag\quad All three probabilities refer to the same policy state. The judge always compares $D$ against $M$. The other curves average over the current generator.}
+\label{fig:feedback-drift}
+\end{figure}

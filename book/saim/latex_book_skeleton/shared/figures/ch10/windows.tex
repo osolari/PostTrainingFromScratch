@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\s in {0/{Draw},29/{Record},74/{Judge},118/{Audit $(V,A_3)$}}{\node[Muted] at (\x,11) {\s};}
+\foreach \y/\i/\w/\n/\v in {0/1/M/3/{1,0},-10/2/D/4/{0,0},-20/3/O/4/{0,0},-30/4/O/3/{0,0}}{
+\node at (0,\y) {\i};
+\node[draw=Primary,fill=PrimaryWash,minimum width=21mm,minimum height=7mm] at (29,\y) {$\w_{\n}$};
+\draw[->,Secondary] (40,\y)--(63,\y);
+\node[draw=Secondary,minimum width=20mm,minimum height=7mm] at (74,\y) {$\w$};
+\node at (118,\y) {$(\v)$};}
+\draw[Negative,thick] (87,-17)--(89,-17)--(89,-33)--(87,-33);
+\node[Negative,right] at (89,-25) {same};
+\end{tikzpicture}
+\caption[What the judge and the auditor see]{\MeasuredTag\quad The judge receives a projection of each record. The audit joins its choice to the original draw and checks both the words $V$ and all three steps $A_3$.}
+\label{fig:feedback-windows}
+\end{figure}

@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\s in {0/{First presentation},73/{Reversed presentation}}{
+\node at (\x+23,34) {\s};
+\foreach \i in {0,...,15}{
+\fill[Negative] ({\x+6*mod(\i,8)},{6*floor(\i/8)+7}) rectangle ++(4.8,4.8);}
+\node at (\x+23,-1) {16 errors};}
+\draw[<->,thick,Negative] (48,12)--(71,12);
+\node[Muted] at (60,24) {Same lists};
+\end{tikzpicture}
+\caption[Which mistakes survive reversal?]{\MeasuredTag\quad One square per error. The 475 remaining SFT audit pairs with a unique passing answer were correct in both orders. The two sets of errors coincide.}
+\label{fig:feedback-errors}
+\end{figure}

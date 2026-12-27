@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Does the judge follow the answer? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#1a1428; --purple:#34147e; --teal:#006b62; --slate:#595464;
+  --line:#dcd6e8; --wash:#f3f0fb; --red:#a23752; --blue:#145ca5;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#faf9fc; color:var(--ink); font:16px/1.46 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:1100px; margin:auto; padding:20px 30px 44px }
+header { display:flex; align-items:center; justify-content:space-between; color:var(--purple); font-size:14px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+header b { letter-spacing:.1em; margin-right:12px }
+h1,h2,p,figure { margin:0 }
+h1 { font-size:clamp(29px,3.5vw,40px); line-height:1.15; letter-spacing:-.035em; margin:20px 0 9px }
+h2 { font-size:20px; letter-spacing:-.015em; line-height:1.3; margin-bottom:6px }
+section { background:white; border:1px solid var(--line); border-radius:14px; margin-top:16px }
+.pad,.finding { padding:17px 20px }
+.finding { background:var(--wash); border-top:1px solid var(--line); border-radius:0 0 13px 13px }
+.note,thead th { font-size:14px; color:var(--slate) }
+button,select { color:var(--purple); background:white; border:1px solid #bcb3d1; border-radius:7px; min-height:40px; font:600 15px system-ui,sans-serif; cursor:pointer; padding:5px 9px; min-width:0 }
+button:hover,select:hover { border-color:var(--purple); background:var(--wash) }
+:focus-visible { outline:3px solid #006b94; outline-offset:2px }
+.controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto; align-items:end; gap:16px; margin:16px 0 8px }
+.controls label { font-weight:600; font-size:15px; color:var(--purple) }
+select,input { width:100%; margin:5px 0 0; display:block }
+input[type=range] { accent-color:var(--purple); cursor:pointer; height:40px }
+#source { margin:0 0 12px }
+#replies,.stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+#replies p { border-left:4px solid; padding:4px 12px 5px; background:#f9f8fc; border-radius:0 6px 6px 0 }
+#replies b,.stats b { display:block; font-size:15px }
+#replies span { color:var(--ink) }
+.x { color:var(--purple) }
+.y { color:var(--teal) }
+#bars { margin:17px 0 12px }
+.order { display:flex; justify-content:space-between; align-items:baseline; gap:6px; font-size:15px }
+.track { margin:4px 0 10px; display:flex; border-radius:5px; overflow:hidden; height:15px; background:var(--teal); position:relative }
+.track i { background:var(--purple) }
+.track:after { content:""; position:absolute; height:100%; left:50%; border-left:1px dashed white }
+#mapped { margin-bottom:10px }
+.stats { padding-top:12px; border-top:1px solid var(--line) }
+.stats strong { font-size:24px; font-weight:650; letter-spacing:-.02em }
+.stats span { color:var(--slate); font-size:14px }
+details { margin-top:14px }
+summary { cursor:pointer; font-weight:600; color:var(--purple) }
+details p { margin-top:8px }
+#roundControls { grid-template-columns:1fr 1.4fr }
+figure { display:grid; grid-template-columns:minmax(0,1fr) minmax(336px,42%); align-items:center; gap:20px; margin-top:18px }
+#chart svg { display:block; width:100%; font-family:inherit }
+table { width:100%; border-collapse:collapse; font-size:15px; text-align:right }
+th,td { padding:9px 4px; font-weight:400 }
+th:first-child { text-align:left }
+thead th { border-bottom:1px solid var(--line) }
+tbody tr+tr { border-top:1px solid #efecf5 }
+th[scope=row] { font-weight:650 }
+tbody td.focus { background:var(--wash); font-weight:650 }
+figcaption p { margin-top:12px }
+#readout { margin-top:10px }
+@media(max-width:900px) {
+  main { padding:14px 16px 30px }
+  .pad,.finding { padding:14px }
+  figure { gap:10px }
+}
+@media(max-width:760px) {
+  main { padding:12px 10px 28px }
+  .pad,.finding { padding:14px 12px }
+  .controls { grid-template-columns:1fr; align-items:stretch; gap:8px }
+  #replies,.stats { gap:10px }
+  figure { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:520px) {
+  header { font-size:12px }
+  header b { display:none }
+  body { font-size:15px }
+  .note,thead th { font-size:13px }
+  #roundControls,#replies { grid-template-columns:1fr }
+  #replies b { display:inline; margin-right:7px }
+  .order { font-size:14px }
+  .stats span { display:block; font-size:13px }
+  .stats b { font-size:14px }
+  th,td { padding:8px 2px }
+}
+@media(max-width:375px) {
+  main { padding:10px 6px 24px }
+  table,.order,thead th,button,select { font-size:13px }
+  .pad,.finding { padding:12px 9px }
+  .stats b { font-size:13px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><b>SAIM</b> Post-Training from Scratch</span><span>Chapter 10</span></header>
+<h1>Does the judge follow the answer?</h1>
+<p>Ask a five-year-old’s question, “Why is the sky blue?” Keep the replies fixed. Does the judge change its mind when you swap their positions?</p>
+<noscript>Enable JavaScript to run this experiment offline.</noscript>
+<section aria-labelledby="first">
+ <div class="pad">
+  <h2 id="first">1. Swap the two replies</h2>
+  <p class="note">Take the first two draws from a Chapter 9 list. Each reply ends with a stop. The digit records the inventory note. Judges see only the words.</p>
+  <div class="controls">
+   <label>Saved pair<select id="pair"></select></label>
+   <label>Bonus for position A · <output id="b" for="bias">+0.4</output> logits
+    <input type="range" id="bias" min="-3" max="3" value="0.4" step="0.1">
+   </label>
+   <button id="swap" type="button">⇄ Swap A and B</button>
+  </div>
+  <p id="source" class="note"></p>
+  <div id="replies"></div>
+  <div id="bars"></div>
+  <p id="mapped"></p>
+  <div class="stats">
+   <div><b>Mean probability</b><strong id="mean"></strong> <span id="avg"></span></div>
+   <div><b>Mean logit → probability</b><strong id="corrected"></strong> <span id="odds"></span></div>
+  </div>
+  <details>
+   <summary>Why does averaging logits cancel the bonus?</summary>
+   <p>Our constructed judge starts with the Chapter 3 count scores. In M, O, I, D order they are ln 6, ln 2, 0 and 2 ln 6. The echo gets credit twice for “Air”. Let Δ be the score of the first displayed reply minus the other score. Let b be the bonus.</p>
+   <p>Condition on an A or B answer. Track the reply now in A. Its probability is σ(Δ + b) in this order and σ(Δ − b) in the reverse order. Here σ(z) = 1 / (1 + exp(−z)). Averaging the two logits gives Δ. Averaging the probabilities need not give σ(Δ). The cancellation assumes an additive bonus that stays fixed under reversal.</p>
+   <p id="math"></p>
+  </details>
+ </div>
+ <div class="finding" role="status">
+  <p id="votes"></p>
+  <p id="contrast"></p>
+  <p class="note">One AI call judged six pairs. A second call saw the six pairs reversed. Both used the same criteria of relevance, clarity, accuracy and no repetition. The slider changes only the constructed judge.</p>
+ </div>
+</section>
+<section aria-labelledby="second">
+ <div class="pad">
+  <h2 id="second">2. Follow the echo through four updates</h2>
+  <p class="note">Start each run from the same four-reply SFT distribution q. These exact updates use all replies, independently of the pair and position bonus above. Try round 3.</p>
+  <div class="controls" id="roundControls">
+   <label>Vertical axis<select id="metric">
+    <option value="M">Pass rate · M</option><option value="D">Echo rate · D</option>
+    <option value="O">Technical reply · O</option><option value="I">Ice reply · I</option>
+    <option value="H">Entropy · nats</option>
+   </select></label>
+   <label>Training round · <output id="t" for="round">3</output>
+    <input id="round" type="range" min="0" max="4" value="3" step="1">
+   </label>
+  </div>
+  <figure>
+   <div id="chart"></div>
+   <figcaption>
+    <table aria-label="Exact policy statistics at the selected round">
+     <thead><tr><th scope="col" id="rowTitle"></th><th scope="col">Pass M</th><th scope="col">Echo D</th><th scope="col">H (nats)</th></tr></thead>
+     <tbody id="results"></tbody>
+    </table>
+    <p id="readout" role="status"></p>
+    <p class="note">Only M passes Chapter 8’s word checker. Entropy H measures spread across the four replies. A concentrated policy can be wrong.</p>
+   </figcaption>
+  </figure>
+  <details>
+   <summary>Which distribution changes each round?</summary>
+   <p>Let p be the current policy and r the frozen count score. Both reward runs set the next policy proportional to p exp(u/2). The fixed judge uses u = r. The self-judge adds the policy’s own gain, u = r + ln(p/q). Compute that score before updating p. This is a constructed feedback rule. The recorded AI votes do not train these policies.</p>
+   <p>SPIN uses an explicit demonstration distribution h = 0.75 δ<sub>M</sub> + 0.25 q, where δ<sub>M</sub> puts all mass on M. Its next policy is proportional to √(p h). All four probabilities stay positive. Each method normalizes the four weights after each update. Here β = λ = 2.</p>
+   <p>For each policy, H = −Σ p(y) ln p(y). The probabilities describe one draw on this menu. They give no estimate of accuracy on new questions.</p>
+  </details>
+ </div>
+ <div class="finding"><b>When does D overtake M?</b> The count head already scores D above M. As the self-judge also rewards gains in probability, the echo overtakes M in round 3. With the fixed judge it takes one more round. SPIN moves toward the demonstration distribution instead.</div>
+</section>
+</main>
+<script id="model">
+"use strict";
+const words = {
+  M:"Air spreads blue light around", O:"Rayleigh scattering favors shorter wavelengths",
+  I:"Ice melts in warm water", D:"Air Air spreads blue light around"
+};
+// Each example keeps draw1 and draw2 of one archived SFT list.
+const pairs = [
+  [1,36,"M3","D4"], [0,3,"O4","M3"], [0,7,"I4","M4"],
+  [0,23,"O4","I4"], [3,54,"D3","O4"], [1,21,"I4","D3"]
+];
+const recordedOrder="MDOI";
+const ids="MOID".split("");
+const q=[0.5348662340443653,0.29452309805644433,0.15330198031268283,0.01730868758650756];
+const r=[Math.log(6),Math.log(2),0,2*Math.log(6)];
+const sigmoid=z=>1/(1+Math.exp(-z));
+function compare(x,y,b) {
+  const gap=r[ids.indexOf(x)]-r[ids.indexOf(y)];
+  const forward=gap+b, reverse=-gap+b;
+  const a=sigmoid(forward), back=1-sigmoid(reverse);
+  const winner=recordedOrder.indexOf(x)<recordedOrder.indexOf(y)?x:y;
+  return {gap,forward,reverse,a,back,mean:(a+back)/2,corrected:sigmoid((forward-reverse)/2),winner};
+}
+const lines=[
+  {name:"Fixed",color:"#145ca5",mark:"●",dash:""},
+  {name:"Self",color:"#a23752",mark:"◆",dash:"7 4"},
+  {name:"SPIN",color:"#006b62",mark:"■",dash:"2 3"}
+];
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+function next(p,rule) {
+  const weights=p.map((x,j)=>{
+    if(rule==="SPIN")return Math.sqrt(x*(.75*(j===0)+.25*q[j]));
+    const u=r[j]+(rule==="Self"?Math.log(x/q[j]):0);
+    return x*Math.exp(u/2);
+  });
+  const total=sum(weights);
+  return weights.map(x=>x/total);
+}
+function run(rule) {
+  let p=q;
+  const points=[];
+  for(let t=0;t<=4;t++) {
+    const [M,O,I,D]=p;
+    points.push({M,O,I,D,H:-sum(p.map(x=>x*Math.log(x)))});
+    if(t<4)p=next(p,rule);
+  }
+  return points;
+}
+const curves=lines.map(line=>run(line.name));
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const pct=x=>(100*x).toFixed(2)+"%";
+const signed=(x,n=3)=>(x>0?"+":"")+x.toFixed(n);
+let flipped=false;
+el("pair").innerHTML=pairs.map(([, ,a,b],i)=>'<option value="'+i+'">'+a+' and '+b+'</option>').join("");
+el("pair").value="0";
+function order(left,right,p) {
+  return '<div class="order"><b class="x">'+left+" · "+pct(p)+'</b><b class="y">'+right+" · "+pct(1-p)+'</b></div>'+
+    '<div class="track"><i style="width:'+(100*p)+'%"></i></div>';
+}
+function pairView() {
+  const [seed,trial,one,two]=pairs[+el("pair").value];
+  const [a,b]=flipped?[two,one]:[one,two];
+  const x=a[0],y=b[0],bonus=+el("bias").value;
+  const s=compare(x,y,bonus);
+  el("b").textContent=signed(bonus,1);
+  el("source").textContent="SFT · seed "+seed+" · trial "+trial+" · draws "+(flipped?"2 and 1":"1 and 2");
+  el("replies").innerHTML='<p class="x"><b>A · '+a+'</b><span>'+words[x]+'</span></p>'+
+    '<p class="y"><b>B · '+b+'</b><span>'+words[y]+'</span></p>';
+  el("bars").innerHTML=order("A = "+x,"B = "+y,s.a)+order("B = "+x,"A = "+y,s.back);
+  el("mapped").textContent="Constructed judge · "+x+" gets "+pct(s.a)+" in position A and "+pct(s.back)+
+    " in B. Both bars keep "+x+" on the left.";
+  el("mean").textContent=pct(s.mean);
+  el("avg").textContent="for "+x+" across orders";
+  el("corrected").textContent=pct(s.corrected);
+  el("odds").textContent="for "+x+" at zero bonus";
+  el("math").textContent="For "+x+", the two logits are "+signed(s.forward)+" and "+signed(-s.reverse)+
+    ". Their mean is "+signed(s.gap)+".";
+  el("votes").textContent="Recorded AI votes · Both orders favor "+s.winner+".";
+  const flips=(s.a>.5)!==(s.back>.5);
+  const threshold=Math.floor(10*Math.abs(s.gap))/10+.1;
+  el("contrast").textContent=flips?
+    "The constructed judge switches winners when the replies swap.":
+    "The constructed judge favors "+(s.a>.5?x:y)+" in both orders. "+
+    (threshold<=3?"Try a bonus of "+signed(threshold,1)+" to flip one choice.":"Even a bonus of +3.0 cannot reverse this pair.");
+}
+function marker(j,x,y) {
+  if(!j)return '<circle cx="'+x+'" cy="'+y+'" r="4"/>';
+  if(j===1)return '<path d="M'+x+' '+y+'m0 -6l6 6 -6 6 -6 -6z"/>';
+  return '<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8"/>';
+}
+const fmt=(key,value)=>key==="H"?value.toFixed(3):pct(value);
+function roundView() {
+  const t=+el("round").value,key=el("metric").value;
+  el("t").textContent=t;
+  el("rowTitle").textContent="Round "+t;
+  el("results").innerHTML=lines.map(({name,color,mark},j)=>{
+    const row=curves[j][t];
+    const cells=["M","D","H"].map(k=>'<td class="'+(key===k?"focus":"")+'">'+fmt(k,row[k])+'</td>');
+    return '<tr><th scope="row" style="color:'+color+'">'+mark+' '+name+'</th>'+cells.join("")+'</tr>';
+  }).join("");
+  const label=key==="H"?"H in nats":"P("+key+")";
+  const values=lines.map(({name},j)=>name+" "+fmt(key,curves[j][t][key])).join(", ");
+  el("readout").textContent=label+" at round "+t+" · "+values+".";
+  const width=Math.max(el("chart").clientWidth,300),height=228;
+  const X=n=>46+n*(width-62)/4,Y=v=>185-170*v/(key==="H"?1.4:1);
+  let svg='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+label+' from round 0 to round 4. '+values+
+    ' at round '+t+'." font-size="13" fill="#595464">';
+  for(const tick of key==="H"?[0,.35,.7,1.05,1.4]:[0,.25,.5,.75,1]) {
+    const y=Y(tick);
+    svg+='<line stroke="#dcd6e8" x1="42" y1="'+y+'" x2="'+(width-8)+'" y2="'+y+'"/>'+
+      '<text x="37" y="'+(y+4)+'" text-anchor="end">'+(key==="H"?tick:tick*100+"%")+'</text>';
+  }
+  svg+='<line stroke="#82779c" stroke-dasharray="3 4" x1="'+X(t)+'" x2="'+X(t)+'" y1="10" y2="193"/>';
+  for(let i=0;i<=4;i++)svg+='<text text-anchor="middle" x="'+X(i)+'" y="207" font-weight="'+(i===t?700:400)+'">'+i+'</text>';
+  svg+='<text text-anchor="middle" x="'+X(2)+'" y="225">Training round</text>';
+  lines.forEach(({color,dash,name},j)=>{
+    const pts=curves[j].map((row,k)=>X(k)+","+Y(row[key])).join(" ");
+    svg+='<g fill="'+color+'"><title>'+name+'</title><polyline fill="none" stroke="'+color+
+      '" stroke-width="2.6" stroke-dasharray="'+(dash||"none")+'" points="'+pts+'"/>'+
+      marker(j,X(t),Y(curves[j][t][key]))+'</g>';
+  });
+  el("chart").innerHTML=svg+"</svg>";
+}
+el("pair").addEventListener("change",()=>{flipped=false;pairView();});
+el("swap").addEventListener("click",()=>{flipped=!flipped;pairView();});
+el("bias").addEventListener("input",pairView);
+el("metric").addEventListener("change",roundView);
+el("round").addEventListener("input",roundView);
+window.addEventListener("resize",roundView);
+pairView();
+roundView();
+</script>
+</body>
+</html>

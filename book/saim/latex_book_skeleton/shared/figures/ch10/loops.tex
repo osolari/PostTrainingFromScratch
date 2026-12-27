@@ -1,0 +1,18 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\tikzset{b/.style={draw=Primary,align=center,minimum width=27mm,minimum height=10mm}}
+\foreach \y/\tag/\from/\act/\out in {0/{Self-reward}/{Two draws\\from $p_t$}/{Judge with\\$p_t$}/{Ranked\\pair},-28/{SPIN}/{Corpus and\\one $p_t$ draw}/{Read the\\source}/{Corpus\\first}}{
+\node[left] at (-19,\y){\tag};
+\node[b] (a) at (0,\y){\from};
+\node[b] (b) at (39,\y){\act};
+\node[b] (c) at (78,\y){\out};
+\draw[Primary,->] (a)--(b);
+\draw[Primary,->] (b)--(c);
+\draw[Primary,->] (c.east)--++(8,0) node[right]{$p_{t+1}$};}
+\draw[->,dashed,Secondary] (104,-4)--(104,-14)--(0,-14)--(0,-6);
+\node[Secondary,fill=white] at (49,-14) {Next round};
+\end{tikzpicture}
+\caption[What determines which answer comes first?]{The upper loop uses a model's judgment. In the lower loop the dataset determines the roles. In each case the new policy becomes the sampler in the next round.}
+\label{fig:feedback-loops}
+\end{figure}

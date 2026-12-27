@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\n/\a/\b in {10/{First $M$}/D/M,-3/{First $D$}/D/D}{
+\node[left] at (0,\y) {\n};
+\fill[PrimaryWash] (0,\y-4) rectangle (65,\y+4);
+\fill[Secondary!15] (65,\y-4) rectangle (109,\y+4);
+\node at (30,\y) {$\a$};\node at (87,\y) {$\b$};}
+\draw[dashed,Negative] (65,-9)--(65,17) node[above] {$b=\log 6$};
+\node[below] at (0,-8) {$0$};
+\node[below] at (109,-8) {$3$};
+\node[below,Muted] at (54,-9) {First-slot bonus};
+\end{tikzpicture}
+\caption[When a judge switches to the first slot]{\IllustrativeTag\quad Winner in each order for the count judge. At the boundary the first row is tied. The second row always returns the echo on this interval.}
+\label{fig:feedback-threshold}
+\end{figure}

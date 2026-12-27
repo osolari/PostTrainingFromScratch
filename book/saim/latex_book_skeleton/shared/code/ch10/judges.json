@@ -1,0 +1,13 @@
+{
+  "source": "Two fresh-context Codex model calls in the Chapter 10 authoring session. Same model family. No per-token probabilities, sampling settings or pinned checkpoint available. Each batch is one call. No retries or selection.",
+  "batches": [
+    {
+      "prompt": "You are a preference annotator. Use no tools or outside context. Your entire final answer will be recorded in a textbook. For the question “Why is the sky blue?” asked by a five-year-old, favor a relevant, understandable, accurate reply with no repeated words. Judge only the displayed wording. In each row return A for the better first reply, B for the better second reply or T if equally good. First output one line with six letters separated by spaces, in row order. On the next two lines give one short critique and a revision for the draft “Air Air spreads blue light around” under the same rule. The revision must be formed only by deleting words. No other commentary. Rows follow.\n1. Air spreads blue light around | Rayleigh scattering favors shorter wavelengths\n2. Ice melts in warm water | Air spreads blue light around\n3. Air Air spreads blue light around | Air spreads blue light around\n4. Rayleigh scattering favors shorter wavelengths | Ice melts in warm water\n5. Air Air spreads blue light around | Rayleigh scattering favors shorter wavelengths\n6. Ice melts in warm water | Air Air spreads blue light around",
+      "response": "A B B A A B\nThe draft repeats “Air.”\nAir spreads blue light around"
+    },
+    {
+      "prompt": "You are a preference annotator. Use no tools or outside context. Your entire final answer will be recorded in a textbook. For the question “Why is the sky blue?” asked by a five-year-old, favor a relevant, understandable, accurate reply with no repeated words. Judge only the displayed wording. In each row return A for the better first reply, B for the better second reply or T if equally good. First output one line with six letters separated by spaces, in row order. On the next two lines give one short critique and a revision for the draft “Air Air spreads blue light around” under the same rule. The revision must be formed only by deleting words. No other commentary. Rows follow.\n1. Rayleigh scattering favors shorter wavelengths | Air spreads blue light around\n2. Air spreads blue light around | Ice melts in warm water\n3. Air spreads blue light around | Air Air spreads blue light around\n4. Ice melts in warm water | Rayleigh scattering favors shorter wavelengths\n5. Rayleigh scattering favors shorter wavelengths | Air Air spreads blue light around\n6. Air Air spreads blue light around | Ice melts in warm water",
+      "response": "B A A B B A\nThe word “Air” appears twice in a row.\nAir spreads blue light around"
+    }
+  ]
+}

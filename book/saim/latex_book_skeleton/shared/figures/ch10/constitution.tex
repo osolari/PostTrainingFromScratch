@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\tikzset{b/.style={draw=Primary,align=center,minimum width=30mm,minimum height=11mm}}
+\node[b] (d) at (0,0) {Helpful\\model};
+\node[b] (e) at (44,0) {Critique and\\revision};
+\node[b,fill=PrimaryWash] (s) at (92,0) {Supervised\\policy};
+\node[b] (p) at (0,-25) {AI harm\\comparisons};
+\node[b] (h) at (0,-43) {Human help\\comparisons};
+\node[b] (r) at (44,-34) {Preference\\model};
+\node[b,fill=PrimaryWash] (a) at (92,-34) {RL policy};
+\draw[->,Primary] (d)--(e);
+\draw[->,Primary] (e)--node[above]{SFT}(s);
+\draw[->,Primary] (s.south)--(92,-14) -| (p.north);
+\node[above,fill=white,inner sep=1pt] at (44,-14) {New pairs};
+\draw[->,Primary] (p.east)--(r.west);
+\draw[->,Primary] (h.east)--(r.west);
+\draw[->,Primary] (r)--node[above]{Reward}(a);
+\draw[->,thick,dashed,Secondary] (s.east)--++(6,0) |- (a.east);
+\node[rotate=90,Secondary] at (117,-17) {Initialize};
+\end{tikzpicture}
+\caption[The two stages of Constitutional AI]{\ExternalTag\quad Simplified from \citet[Secs.~3--4]{bai2022constitutional}. Solid arrows carry examples or scores. The dashed arrow carries weights. The supervised mixture also includes helpfulness data.}
+\label{fig:feedback-constitution}
+\end{figure}

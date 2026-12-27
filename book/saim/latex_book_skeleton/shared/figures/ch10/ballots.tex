@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\s in {8/{First call},66/{Second call},119/{Winner}}{\node[Muted] at (\x,12) {\s};}
+\foreach \y/\a/\b/\u/\v/\id in {0/M/O/A/B/M,-12/D/M/B/A/M,-24/D/O/A/B/D}{
+\node[draw=Primary,minimum width=34mm,minimum height=9mm] at (10,\y) {$\a\quad\b$ \quad \textbf{\u}};
+\node[draw=Secondary,minimum width=34mm,minimum height=9mm] at (66,\y) {$\b\quad\a$ \quad \textbf{\v}};
+\draw[->,Muted] (28,\y)--(48,\y);
+\draw[->,Muted] (84,\y)--(108,\y);
+\node[Primary] at (119,\y) {$\id$};}
+\end{tikzpicture}
+\caption[Moving the reply between seats]{\MeasuredTag\quad Three rows from the two batches. Each box shows the two reply identities followed by the raw letter choice. A change of letter can preserve the winner.}
+\label{fig:feedback-ballots}
+\end{figure}

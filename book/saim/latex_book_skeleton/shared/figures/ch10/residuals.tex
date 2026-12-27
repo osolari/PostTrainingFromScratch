@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\v in {0/0,50/{0.5},100/1}{\draw[Rule] (\x,4)--(\x,-49);\node[above] at (\x,4) {\v};}
+\foreach \y/\k/\a/\b in {0/MO/83.333/79.572,-9/MI/83.333/90.295,-18/MD/83.333/69.445,-27/OI/83.333/70.490,-36/OD/16.667/36.848,-45/ID/16.667/19.632}{
+\node[left] at (-3,\y) {\k};
+\draw[Muted,thick] (\a,\y)--(\b,\y);
+\draw[Secondary,thick,fill=white] (\a,\y) circle(1.4mm);
+\fill[Primary] (\b,\y) circle(1.4mm);}
+\draw[Secondary,thick] (32,-6) circle(1.4mm) node[right=2mm]{Target};
+\fill[Primary] (32,-15) circle(1.4mm) node[right=2mm]{Fit};
+\end{tikzpicture}
+\caption[Where the score table misses the ballots]{\MeasuredTag\quad Estimated preference for the first identity on each edge. The fitted scores preserve every majority decision while missing all six targets.}
+\label{fig:feedback-residuals}
+\end{figure}

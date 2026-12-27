@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\v in {0/0.5,20/0.6,40/0.7}{\draw[Rule] (0,\y)--(104,\y);\node[left] at (0,\y) {\v};}
+\foreach \x in {0,1,2,3,4}{\node[below] at (26*\x,0) {\x};}
+\draw[thick,Primary] (0,37.9949)--(104,37.9949) node[right] {$a$};
+\draw[Secondary,thick,domain=0:4,samples=60] plot ({26*\x},{100*(1/(1+exp(-.8-\x))+1/(1+exp(-.8+\x))-1)});
+\node[Secondary,right] at (104,3.14) {$m$};
+\node[Muted,below] at (52,-6) {First-slot bonus $b$};
+\end{tikzpicture}
+\caption[Average probabilities or average log odds?]{\IllustrativeTag\quad The content gap stays at $0.8$. The order-averaged probability approaches a coin toss as the position effect grows.}
+\label{fig:feedback-shrink}
+\end{figure}

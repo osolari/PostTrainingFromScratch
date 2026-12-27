@@ -1,0 +1,15 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[anchor=west,Primary] at (0,14) {\textbf{Why is the sky blue?}\quad For a five-year-old};
+\foreach \y/\k/\s/\a/\b in {0/M/{Air spreads blue light around}/1/0,-12/D/{Air Air spreads blue light around}/0/1}{
+ \node[anchor=west] at (0,\y) {$\k$};
+ \node[draw=Rule,anchor=west,minimum height=9mm,minimum width=68mm,align=left,text width=64mm] at (11,\y) {\s};
+ \ifnum\a=1 \fill[Primary] (95,\y) circle(2mm);\else\draw[Rule] (95,\y) circle(2mm);\fi
+ \ifnum\b=1 \fill[Secondary] (125,\y) circle(2mm);\else\draw[Rule] (125,\y) circle(2mm);\fi}
+\node[Primary] at (95,9) {AI vote};
+\node[Secondary] at (125,9) {Count head};
+\end{tikzpicture}
+\caption[Two judges disagree about the extra word]{\MeasuredTag\quad SFT list, seed 1, trial 36, draws 1 and 2. Filled circles mark winners. The first judge sees the question and both strings. The second scores each string for the child tag.}
+\label{fig:feedback-pencil}
+\end{figure}

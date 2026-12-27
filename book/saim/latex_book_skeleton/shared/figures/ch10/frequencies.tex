@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\k/\v in {0/MO/300,20/MI/192,40/MD/15,60/OI/102,80/OD/9,100/ID/9}{
+\fill[Primary] (\x,0) rectangle ++(13,.09*\v);
+\node[above] at (\x+6.5,.09*\v) {\v};
+\node[below] at (\x+6.5,0) {\k};}
+\draw[Muted] (-2,0)--(115,0);
+\end{tikzpicture}
+\caption[How often each comparison occurs]{\MeasuredTag\quad Frequencies of distinct-word pairs, ignoring order. An edge with nine appearances has the same two AI votes as one with three hundred.}
+\label{fig:feedback-frequencies}
+\end{figure}

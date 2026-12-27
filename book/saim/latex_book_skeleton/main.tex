@@ -48,6 +48,11 @@
 \begingroup
 \setlength{\parskip}{0pt}
 \small
+% Leave room for two-digit chapter and figure numbers in this index.
+\makeatletter
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{3.5em}}
+\let\l@table\l@figure
+\makeatother
 \markboth{Figures and tables}{}
 \makevisualindex
 \endgroup
@@ -61,10 +66,12 @@
 \input{chapters/ch04/chapter.tex}
 \input{chapters/ch05/chapter.tex}
 \input{chapters/ch06/chapter.tex}
-\addtocontents{toc}{\protect\clearpage}
 \input{chapters/ch07/chapter.tex}
+\addtocontents{toc}{\protect\clearpage}
 \input{chapters/ch08/chapter.tex}
 \input{chapters/ch09/chapter.tex}
+\input{chapters/ch10/chapter.tex}
+\addtocontents{lof}{\protect\clearpage}
 
 \appendix
 \input{chapters/90-solutions.tex}
@@ -76,6 +83,7 @@
 \input{chapters/ch07/solutions}
 \input{chapters/ch08/solutions}
 \input{chapters/ch09/solutions}
+\input{chapters/ch10/solutions}
 
 \backmatter
 \input{chapters/99-references.tex}

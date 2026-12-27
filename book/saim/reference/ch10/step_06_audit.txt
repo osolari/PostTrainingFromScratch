@@ -1,0 +1,24 @@
+policy  rule   any     V   all
+SFT     first   973  533  413
+SFT     count   973  909  694
+SFT     votes   973  973  742
+SFT     fit     973  973  742
+count   first  1019  780  597
+count   count  1019  777  576
+count   votes  1019 1019  767
+count   fit    1019 1019  767
+strict  first  1021  834  634
+strict  count  1021  957  721
+strict  votes  1021 1021  769
+strict  fit    1021 1021  769
+unique pass 491 with echo 16
+test     negative  neutral   positive
+position 0.401312 0.500000 0.598688
+length   0.354344 0.500000 0.645656
+author   0.310026 0.500000 0.689974
+self    V      all     match two draws
+0   0.534866 0.401150 0.396627
+1   0.660417 0.495313 0.488945
+2   0.678484 0.508863 0.512234
+3   0.300697 0.225523 0.561020
+4   0.020870 0.015652 0.958864

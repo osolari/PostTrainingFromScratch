@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\id/\v/\c in {0/M/{+w(v-t)}/Primary,36/O/0/Muted,72/I/0/Muted,108/D/{-w(v-t)}/Secondary}{
+\node[draw=\c,minimum width=28mm,minimum height=9mm] at (\x,0) {$\id$};
+\node[\c] at (\x,-10) {$\v$};}
+\draw[->,thick,Primary] (54,17) -| (0,5);
+\draw[->,thick,Secondary] (54,17) -| (108,5);
+\node[fill=white] at (54,17) {Residual on $MD$};
+\end{tikzpicture}
+\caption[One comparison moves two coordinates]{Components of the loss gradient from a single row. If the model underestimates $M$ against $D$, gradient descent raises $u_M$ and lowers $u_D$.}
+\label{fig:feedback-flow}
+\end{figure}

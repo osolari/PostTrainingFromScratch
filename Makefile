@@ -14,6 +14,7 @@ chapter:
 	$(PYTHON) book/saim/tools/run_chapter.py 7 --check
 	$(PYTHON) book/saim/tools/run_chapter.py 8 --check
 	$(PYTHON) book/saim/tools/run_chapter.py 9 --check
+	$(PYTHON) book/saim/tools/run_chapter.py 10 --check
 
 check: chapter
 	$(PYTHON) book/saim/tools/sync_listings.py

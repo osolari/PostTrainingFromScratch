@@ -1,0 +1,39 @@
+\chapter[AI feedback, Constitutional AI and self-play]{AI feedback, Constitutional AI\\and self-play}
+\addtocontents{lof}{\protect\clearpage\protect\section*{Figures for Chapter 10}}
+\label{ch:feedback}
+\chaptermark{AI feedback and self-play}
+\renewcommand{\codechapter}{ch10}
+
+\chapterpromise[Who should mark the worksheet?]{A teacher asks an
+assistant to cross out a repeated word. The assistant makes a
+perfect edit. If we train on the corrected worksheets, will the
+model give the right answer more often?}
+
+\input{shared/figures/ch10/pencil}
+
+These two replies come from one list in Chapter~\ref{ch:search}.
+The top one has a bad inventory note. The bottom one has an extra
+\tok{Air}. Hide the notes and ask a model to choose the better
+explanation. Then reverse the order and ask again.
+
+Both times the model chose the shorter answer. Chapter~3's
+learned reward confidently picks the longer one. We can turn
+either verdict into training data. We can even let the policy
+write the next set of verdicts itself.
+
+\begin{objectives}
+Trace a correction into a supervised gradient. Fit a reward
+and a policy to the same recorded choices. Derive the dynamics of
+two feedback loops and find the round at which the echo takes over.
+\end{objectives}
+
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 10 --check
+\end{lstlisting}
+\input{chapters/ch10/sections/01-records}
+\input{chapters/ch10/sections/02-revise}
+\input{chapters/ch10/sections/03-judge}
+\input{chapters/ch10/sections/04-fit}
+\input{chapters/ch10/sections/05-rounds}
+\input{chapters/ch10/sections/06-audit}
+\input{chapters/ch10/exercises}

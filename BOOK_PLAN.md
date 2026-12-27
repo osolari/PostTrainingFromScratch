@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [Chapter 3](book/saim/latex_book_skeleton/chapters/ch03/chapter.tex) · [Chapter 4](book/saim/latex_book_skeleton/chapters/ch04/chapter.tex) · [Chapter 5](book/saim/latex_book_skeleton/chapters/ch05/chapter.tex) · [Chapter 6](book/saim/latex_book_skeleton/chapters/ch06/chapter.tex) · [Chapter 7](book/saim/latex_book_skeleton/chapters/ch07/chapter.tex) · [Chapter 8](book/saim/latex_book_skeleton/chapters/ch08/chapter.tex) · [Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) · [Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–9 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1–10 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -175,10 +175,10 @@ Survey §10, Appendices E.7 and F. Which mistakes can a model detect in another 
 2. **Constitutional AI.** Implement critique and revision followed by supervised learning. Trace the second stage from judged comparisons to a learned reward and policy update.
 3. **An AI preference judge.** Use the difficult-coworker prompt. Normalize the two log probabilities −0.3 and −1.5 over A and B to obtain about 0.769 for A. Swap positions and map the result back to candidate identities.
 4. **Training on AI pairs.** Fit a preference model and a direct preference policy on equivalent views of the same data. State how soft labels and ties are handled.
-5. **Self-reward and self-play.** Compare iterative self-judging and DPO with SPIN’s use of human examples and generations from an earlier policy.
+5. **Self-reward and self-play.** Compare iterative self-judging and DPO with SPIN’s use of corpus examples and generations from an earlier policy.
 6. **Independent audit.** Test position, verbosity and self-preference effects, correlated errors, drift in scores and loss of answer diversity across rounds.
 
-**Experiment.** Compare human and AI labels on identical pairs. Evaluate subsequent policies with an independent rubric and report disagreements. Identify any judgments replayed from stored records.
+**Experiment.** The [two recorded AI responses](book/saim/reference/ch10/judges.json) rank six pairs in opposite presentation orders. Reuse the same deletion for all 35 echo drafts in the training half of Chapter 9’s SFT lists. Fit a reward and a direct policy to the same comparisons. Both routes give 85.53% probability to the demonstration on the four-reply menu. The [audit](book/saim/reference/ch10/audit.csv) grades selected replies and their notes independently. The [lab](book/saim/ch10/judge.html) compares a fixed count judge, a judge that reads the current policy and logistic SPIN. The [review](reports/C012/README.md) separates the authored Chapter 3 votes from published human comparisons and the recorded model responses.
 
 ### 11. Building a Complete Post-Training Pipeline
 
@@ -218,7 +218,7 @@ Survey §§11–15 and Appendix H. How much of the apparent progress survives an
 | One rollout interface | PPO, RLOO or GRPO | Scorer, generation budget, initial weights and sampling settings |
 | One optimizer | Learned scorer or verifier | Problem family, output grammar and independent correctness test |
 | Saved candidate sets | Voting, outcome ranking or process ranking | Candidate identities and search costs |
-| Human-judged pairs | AI judgments and repeated self-training | Candidate order controls, evaluation data and provenance |
+| Chapter 9 lists and two recorded AI ballots | Revision, AI preference fitting and repeated updates | Candidate order, fixed word and process checks, judge version and demonstration source |
 | Common student | RL, filtered SFT or distillation | Student capacity, teacher cost and single-draw evaluation |
 
 Preserve the seven survey walkthroughs as transparent arithmetic examples. The small reader programs produce a separate record of measured behavior. A published figure carries the original citation, task, metric, budget and limitations. Keep those three forms of evidence visually distinct in the book.

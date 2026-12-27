@@ -1,0 +1,224 @@
+\clearpage
+\section{Who checks the judge?}
+\label{sec:feedback-audit}
+
+Return to the original worksheet. Suppose the judge sees
+$M_3$ followed by $D_4$ and chooses $M_3$. On the recorded
+ballot the choice agrees with the other presentation.
+Under $V$ it succeeds. Under the three local rules it fails.
+With only those two draws, no judge could have returned a
+fully valid submission.
+
+\input{shared/figures/ch10/checks}
+
+We will run two audits. The first grades \emph{selection}
+from stored lists. The second grades \emph{one draw} from
+each updated policy by summing over its support. Neither
+uses the preferences that trained the model as ground truth.
+Both use the same two narrow, independently specified rules.
+The child has yet to tell us whether the explanation helped.
+
+\sourcepart{06_audit}{15}{27}{Keep the two verdicts out of the ranking functions. The ballot rule counts strict wins against the other three texts.}{feedback-assess}
+
+The ballot gives three wins to $M$, two to $D$, one to $O$
+and none to $I$. We did not ask a model to read a four-way
+list. We used pairwise wins to construct a ranking. A cycle
+or an exact tie in the win count would leave us dependent on
+the tie rule, first occurrence in the list.
+
+\clearpage
+\subsection*{Replay the untouched half of the lists}
+
+Take 1,024 lists per generator. Count and strict use Chapter~8's
+block 16 after 512 training attempts per seed. Score the same
+four draws per list. The \tok{first} control returns draw one.
+Coverage uses all four in every row.
+
+\sourcepart{06_audit}{30}{39}{Every output row retains its generator, seed, trial, rule, one-based index and original trace code.}{feedback-select}
+
+\transcript[firstline=1,lastline=13]{06_audit}
+
+\input{shared/figures/ch10/gains}
+
+On the count-trained lists the Chapter~3 ranker loses three
+successes relative to draw one. The ballot and its fitted
+reward return identical records throughout. Selection alone
+cannot distinguish two scores with the same strict ordering.
+
+\clearpage
+\subsection*{Why 973 right answers give only 742 valid plays}
+
+Among the 973 SFT lists with at least one passing reply,
+the fitted ranker selected the right words every time. The
+selected note was wrong on 231 lists. Would training a more
+accurate judge of the words fix that?
+
+Let $J$ select an index using the entire vector of words
+$Y_{1:N}$ and optional randomness independent of the notes.
+If each $R_i$ is independent of those inputs and has the
+Chapter~9 distribution, then
+\begin{align*}
+ P(A_3(T_J)=1)
+ &=\sum_i \E\!\left[
+   \mathbf 1\{J=i,Y_i=M\}\,
+   P(R_i=4\mid J,Y_{1:N})\right]\\
+ &=\tfrac34 P(Y_J=M).
+\end{align*}
+The conditional probability in each summand is evaluated
+on $J=i$. This identity is about expectations, so the
+observed fraction $742/973$ need not be exactly $3/4$.
+
+\input{shared/figures/ch10/ceiling}
+
+For iid draws with $P(Y=M)=m$, even a perfect word selector
+is bounded above in full validity by
+$\tfrac34[1-(1-m)^N]$. A selector allowed to inspect every
+note and recognize $M_4$ reaches $1-(1-3m/4)^N$. At
+$N=4$ and $m=q_M$ these are $0.71489$ and $0.87139$.
+Chapter~9's minimum step score achieved the second value.
+An information restriction can matter more than better
+optimization of a judge.
+
+\clearpage
+\subsection*{Can the same mistake pass two checks?}
+
+For a test of order sensitivity keep only SFT audit pairs
+with exactly one $M$ in the first two positions. This gives
+491 pairs. Sixteen pair $M$ with $D$. The count judge
+with bonus $0.4$ gets those same sixteen wrong in both
+orders. It gets the others right in both orders.
+
+\transcript[firstline=14,lastline=14]{06_audit}
+
+\input{shared/figures/ch10/errors}
+
+Write $E_1,E_2$ for error indicators after mapping the
+verdicts back to identities. With respect to a uniform draw
+from these pairs, $P(E_1=E_2=1)=16/491$. Independence
+would give $(16/491)^2$. The two observed indicators are
+identical with positive variance, so their correlation is one.
+A second presentation finds position dependence only if the
+mistake responds to that intervention.
+
+For $K$ exchangeable error indicators with common variance
+$\sigma^2>0$ and pairwise correlation $c$, expanding the
+variance of the sum gives
+\[
+ \Var(\overline E)=\frac{\sigma^2}{K}\{1+(K-1)c\}.
+\]
+With $c=1$ there is no variance reduction. This calculation
+concerns a mean. A majority-vote error rate generally
+requires more than pairwise correlations. Even independent
+votes cannot make a misspecified rubric evaluate something
+it never observes.
+
+\clearpage
+\subsection*{Separate length, position and authorship}
+
+A repeated word changes both length and quality. A preference
+for $M$ over $D$ does not isolate a preference for brevity.
+To check our diagnostic code, plant three known effects. Let
+$a$ indicate the focal reply's position, $l$ an extra unit
+of padding and $o$ an ownership tag. Each signed variable
+takes values $-1,0,1$. Use the artificial logit
+\[
+ \delta+0.4a+0.6l+0.8o.
+\]
+Set the underlying gap $\delta=0$. Move one feature at a
+time and keep the other two at zero.
+
+\sourcepart{06_audit}{71}{72}{A controlled diagnostic with known coefficients. No model supplied these probabilities.}{feedback-probe}
+
+\transcript[firstline=15,lastline=18]{06_audit}
+
+\input{shared/figures/ch10/probes}
+
+For a real audit, present both orders, hide the sources and
+randomly switch claimed authorship on unchanged text. Separately
+have independent readers check whether a paraphrase preserves
+quality. In a stress test by \citet[Table~3]{mtbench}, GPT-4
+favored an expanded repetitive answer on two of 23 lists.
+
+An ownership tag measures a response to attribution.
+\citet[Def.~4.1]{selfpreference} instead condition on which
+generator produced the human-preferred answer and compare
+the judge's recall across those groups. A difference can
+also reflect differences in the questions or the difficulty
+of the comparisons. The sky replies supply no such human
+outcomes.
+
+\clearpage
+\subsection*{How much agreement did we measure?}
+
+On the three child pairs shared with Chapter~3, the AI
+majorities agree with every constructed majority. Count
+individual votes instead. On $MO,MI,OI$ there were respectively
+$3,6,2$ votes for the winner and one vote each against.
+Agreement is $11/14$ among decisive votes. Counting the one
+tie as half gives $11.5/15$. These are arithmetic checks on
+authored records. We collected no human ratings for the sky
+experiment.
+
+\input{shared/figures/ch10/lee}
+
+In the study of \citet[Tables~1, 2 and 5]{rlaif}, PaLM~2
+Large decisions on summary pairs agreed with human labels
+$76.1\%$ of the time with a basic zero-shot prompt and
+$78.0\%$ with detailed instructions and a rationale. Prompt
+selection used a high-confidence subset of training data.
+On a separate holdout, a reward model fitted to human labels
+reached $79.3\%$ agreement and one fitted to AI labels
+reached $74.2\%$.
+
+What happened after policy training? People chose the
+AI-feedback policy's summary over the human-feedback
+policy's on $50\%$ of comparisons with no tie option. Those
+policies used PaLM~2 Extra Small and REINFORCE with a baseline.
+A head-to-head win rate of one half is a point estimate.
+Establishing equivalence would require an uncertainty interval
+and a prespecified practical margin.
+
+Thus a human comparison of two policies cannot be read off
+from the difference in reward-model accuracy. Even the
+candidate distributions entering the evaluations differ.
+
+\clearpage
+\subsection*{Keep a fixed test as the judge changes}
+
+On each path freeze the round-$t$ policy and compute
+$p_t^\top V$, the probability of a legal reply in one draw.
+Also compute $H(p_t)=-\sum_i p_t(i)\log p_t(i)$ in nats and
+$\sum_i p_t(i)^2$, the probability that two independent
+word draws agree. The latter ignores notes.
+
+\transcript[firstline=19]{06_audit}
+
+\input{shared/figures/ch10/drift}
+
+At round four, $95.89\%$ of pairs have identical words.
+The self judge's confidence on $D$ against $M$ increased
+while the chance of drawing a legal reply fell to $2.09\%$.
+A fresh pair from that policy has little chance of containing
+a contrast. If we discarded equal texts, we would also
+discard most of the evidence of lost diversity.
+
+Rebuild the two records in a directory of your choice and
+compare them with \tok{reference/ch10/}. The first contains
+12,288 decisions on 3,072 lists. The second contains the
+three supervised and preference results and all fifteen
+policy states in the round comparison.
+
+\begin{lstlisting}[style=console]
+python3 book/saim/ch10/01_main-chapter-code/step_06_audit.py --csv picks.csv --rounds runs.csv
+\end{lstlisting}
+
+\begin{keyidea}
+Keep the generator, the judge and the independent test
+separate in the record, even when one checkpoint performs
+two jobs. A better grade can come from a different answer,
+a different rubric or a different population of candidates.
+\end{keyidea}
+
+Chapter~11 takes those records into a complete training
+pipeline. Suppose we retain only the chosen replies and
+teach a smaller student. Which mistakes will survive the filter?

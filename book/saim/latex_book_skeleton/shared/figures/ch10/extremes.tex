@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\k/\v/\c in {0/1/3/Muted,25/2/4/Primary,50/3/2/Negative,75/4/3/Muted}{
+\fill[\c!22] (\x,0) rectangle ++(15,7*\v);
+\node[above,\c] at (\x+7.5,7*\v) {\v};
+\node[below] at (\x+7.5,0) {Draw \k};}
+\draw[->,Primary] (40,27)--(100,27) node[right]{Chosen};
+\draw[->,Negative] (65,13)--(70,13)--(70,-11)--(101,-11) node[right]{Rejected};
+\end{tikzpicture}
+\caption[Which samples become a preference pair?]{\IllustrativeTag\quad Four hypothetical mean ratings. A highest--lowest comparison discards the two middle replies. The selected score gap is two even if the underlying qualities are equal.}
+\label{fig:feedback-extremes}
+\end{figure}

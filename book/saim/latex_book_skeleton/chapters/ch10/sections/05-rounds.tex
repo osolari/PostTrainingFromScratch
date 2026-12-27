@@ -1,0 +1,251 @@
+\clearpage
+\section{What if the next judge is the new policy?}
+\label{sec:feedback-rounds}
+
+A single preference fit changes the distribution of replies.
+If the fitted policy also judges the next batch, two things
+change together. The judge sees a different sample and it
+can apply a different standard to the same pair. We can
+separate these effects on our menu.
+
+\input{shared/figures/ch10/loops}
+
+In a self-rewarding language model the same checkpoint can
+answer a question and evaluate answers under a different
+prompt. During one training round the sampled texts and the
+resulting labels are fixed. Backpropagation through those
+labels would optimize a different objective. Once the update
+is complete, the new checkpoint can perform both jobs.
+
+In self-play fine-tuning (SPIN), draw one response from an
+existing corpus and one from the previous policy. The source
+of the example supplies the training label. A generated reply
+can be excellent and still occupy the model side of the
+pair. It can even be identical to the demonstration. Then
+the pair contributes a constant logistic loss and zero gradient.
+
+We start both experiments from $q$, before any new supervised
+edit or AI preference update. The written principle, the two
+recorded calls and their fitted scores stay out of both loops.
+This reset lets us isolate a new effect with a known failure
+case, the reward for repeating \tok{Air}.
+
+\clearpage
+\subsection*{A judge whose scores move with the policy}
+
+For the next four rounds, work directly with the four entries
+of a positive policy $p_t$. Define the judge's score by
+\begin{equation}\label{eq:feedback-judge}
+ u_t(i)=r_i+\rho\log\frac{p_t(i)}{q_i},\qquad
+ P_t(i\succ j)=\sigma(u_t(i)-u_t(j)).
+\end{equation}
+At $\rho=0$ this is the original count judge. At $\rho=1$
+a reply that has become more likely relative to SFT earns a
+bonus. Both generation and the second term read the same
+policy. This is a constructed model of feedback. No language
+model was queried to obtain these new scores.
+
+\input{shared/figures/ch10/boost}
+
+Draw $i,j$ independently from $p_t$. Use the soft targets
+above in the direct objective with reference $p_t$ and
+scale $\beta=2$. We can integrate over all sixteen ordered
+pairs exactly. Every unequal pair has positive weight and
+the logits are consistent by construction. Matching every
+target is therefore feasible, and Equation~\eqref{eq:feedback-direct}
+gives the unique optimum
+\[
+ p_{t+1}(i)=\frac{p_t(i)\exp(u_t(i)/\beta)}
+                  {\sum_j p_t(j)\exp(u_t(j)/\beta)} .
+\]
+There is no finite sampling error here. The computation
+would become sensitive to missing edges if we sampled only
+a handful of pairs. In particular, a missing $D$ would leave
+the very comparison we need unidentified.
+
+\sourcepart{05_rounds}{11}{12}{The judge reads the current policy and a separate fixed baseline.}{feedback-judge}
+
+\clearpage
+\subsection*{Predict the first round won by the echo}
+
+Write $p_t(i)\propto q_i\exp(a_t r_i)$. This holds initially
+with $a_0=0$. Inserting it into Equation~\eqref{eq:feedback-judge}
+cancels a common normalizer and leaves
+\[
+ a_{t+1}=(1+\rho/\beta)a_t+1/\beta,\qquad
+ a_t=\begin{cases}
+ t/\beta & \rho=0,\\
+ \big((1+\rho/\beta)^t-1\big)/\rho & \rho>0.
+ \end{cases}
+\]
+Even the fixed judge applies its score repeatedly, because
+the reference for the next fit changes. With $\rho=1$ the
+accumulated coefficient grows geometrically.
+
+\input{shared/figures/ch10/crossing}
+
+The echo wins over $M$ precisely when
+\[
+ \log\frac{p_t(D)}{p_t(M)}
+ =\log\frac{q_D}{q_M}+a_t\log 6>0 .
+\]
+The threshold is about $1.915$. The fixed path reaches
+$2$ in round four. The self path reaches $2.375$ in round
+three. Both paths make the same first update.
+
+\transcript[firstline=1,lastline=11]{05_rounds}
+
+The last column evaluates the same two strings every round
+with that round's judge. By round four the self judge prefers
+$D$ with probability $0.999885$. This increase in confidence
+coincides with the collapse of the passing probability to
+$0.020870$. Neither the checker nor the question has changed.
+
+\clearpage
+\subsection*{How the published self-rewarding loop differs}
+
+\citet[Secs.~2--3]{selfreward} began with a Llama~2 70B
+supervised model trained on instruction following and judging.
+In their main experiment a separate fixed model proposed
+prompts. For each prompt the current model generated four
+answers. It judged each answer three times. The highest
+and lowest mean scores supplied a preference pair when the
+two scores differed.
+
+\input{shared/figures/ch10/extremes}
+
+Our calculation uses every pair and a soft label. Selecting
+extremes changes both the edge weights and the noise. Suppose
+four equal-quality replies receive independent scores
+$\mu+\epsilon_i$ with centered, integrable, nondegenerate
+noise. The expected best score is strictly above $\mu$,
+since the maximum dominates the average and is strictly
+larger with positive probability. The expected worst score
+is below $\mu$. A positive observed margin can arise with
+no quality difference at all.
+
+\begin{table}[!ht]
+\centering\small
+\caption[Answering and judging across two DPO rounds]{\ExternalTag\quad
+\citet[Tables~1, 3 and 4]{selfreward}. Percentages in the last two
+columns come from different evaluations.}
+\label{tab:feedback-yuan}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Checkpoint & New DPO pairs & Answer wins & Judge accuracy\\
+\midrule
+M1, supervised & --- & 9.94 & 78.7\\
+M2 & 3,964 & 15.38 & 80.4\\
+M3 & 6,942 & 20.44 & 81.7\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Answer wins use GPT-4 judging against GPT-4 Turbo on 805
+AlpacaEval 2.0 prompts. Judge accuracy uses pairwise agreement
+with held-out Open Assistant rankings. Exact ranking agreement
+stayed at $14.3\%$ from M2 to M3. These are two preference
+updates after the supervised fit. A win on one benchmark
+does not guarantee a gain on every task.
+
+\clearpage
+\subsection*{SPIN learns to distinguish two sources}
+
+Now take the scores away. Let $h$ be a distribution of
+demonstrations, and sample independently $i\sim h$ and
+$j\sim p_t$. Keep $p_t$ frozen and define
+$z_i=\lambda\log(p_i/p_t(i))$, where $\lambda>0$.
+The logistic version of the SPIN objective is
+\begin{equation}\label{eq:feedback-spin}
+ \mathcal L_t(p)=\sum_{i,j} h_i p_t(j)
+              \log(1+\exp(-(z_i-z_j))).
+\end{equation}
+The positive side comes from the corpus. No judge has said
+that its text is better.
+
+\input{shared/figures/ch10/sources}
+
+Assume $h$ and $p_t$ have common finite positive support.
+Combine terms $(i,j)$ and $(j,i)$ for $i\ne j$. Put
+$A=h_i p_t(j)$, $B=h_j p_t(i)$ and $d=z_i-z_j$.
+The derivative of those two terms with respect to $d$ is
+\[
+ -A\sigma(-d)+B\sigma(d)=(A+B)\sigma(d)-A .
+\]
+The second derivative is positive. The minimizing difference
+is $\log(A/B)=\log(h_i/p_t(i))-\log(h_j/p_t(j))$.
+Every edge agrees with that same score vector. Matching all
+differences and normalizing recovers the exact update
+\begin{equation}\label{eq:feedback-geometric}
+ p_{t+1}(i)\propto p_t(i)^{1-1/\lambda}h_i^{1/\lambda}.
+\end{equation}
+This is the finite-support calculation behind
+\citet[Thm.~5.4]{spin}. At $p_t=h$ the two assignments of
+sources are equiprobable given the unordered pair. A classifier
+cannot distinguish them from the words alone.
+
+\clearpage
+\subsection*{A fixed point can repel nearby policies}
+
+The child has one demonstration $M$. A point mass gives zero
+probability to $D,O,I$. The corresponding cross-source pairs
+have only one orientation and a finite score gap cannot
+minimize their loss. To study the interior calculation, choose
+an explicit synthetic target
+\[
+ h=\tfrac34\mathbf e_M+\tfrac14 q,\qquad h_M=0.883717\ldots .
+\]
+This supplies the demonstration with probability $3/4$ and
+a replay of SFT otherwise. The choice sets the destination of
+the update.
+
+For $i\ne j$ define the error in log odds relative to $h$ as
+$E_t(i,j)=\log(p_t(i)/p_t(j))-\log(h_i/h_j)$. Taking ratios
+in Equation~\eqref{eq:feedback-geometric} gives
+\[
+ E_{t+1}(i,j)=(1-1/\lambda)E_t(i,j).
+\]
+For a constant positive scale, every error contracts in
+magnitude precisely when $\lambda>1/2$. Then convergence of
+all ratios and normalization imply $p_t\to h$. At $\lambda=1$
+one step suffices. At $1/2$ any nonzero error alternates in
+sign forever. Below $1/2$ its magnitude grows.
+
+\input{shared/figures/ch10/stability}
+
+\transcript[firstline=17]{05_rounds}
+
+\sourcepart{05_rounds}{15}{19}{Implement the geometric update. Reject a target on the boundary.}{feedback-spin}
+
+The fixed point remains the same in every row. The table gives
+the $D$ versus $M$ error starting from $q$. In particular,
+the existence of a fixed point alone gives no guarantee that
+repeated retraining will approach it.
+
+\clearpage
+\subsection*{Run the three paths from the same checkpoint}
+
+\sourcepart{05_rounds}{22}{29}{Each update takes the previous policy as reference.}{feedback-rounds}
+
+\transcript[firstline=12,lastline=16]{05_rounds}
+
+\input{shared/figures/ch10/paths}
+
+The SPIN path moves toward a target that explicitly favors
+$M$. The fixed and self paths propagate a preference for
+$D$. Their different outcomes cannot isolate an advantage
+of one optimizer. The source of the positive examples has
+changed. The comparison of fixed with self does isolate the
+added log-ratio term in this model.
+
+In the Zephyr-7B-SFT-full experiment of
+\citet[Sec.~6 and Table~4]{spin}, the corpus was UltraChat,
+itself synthetic. With 50,000 prompts, the first iteration
+used 50,000 opponents and the second pooled old and new
+samples for 100,000. With two epochs each, the six-task
+average moved from $58.14$ to $60.80$ to $62.12$.
+Their comparison with DPO on roughly 62,000 preference
+pairs used different data and budgets. The first update was
+comparable, and the second was ahead on most tasks. These
+measurements cannot identify the effect of changing only
+the source of supervision.

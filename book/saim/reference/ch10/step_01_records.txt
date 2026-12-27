@@ -1,0 +1,14 @@
+edge   fit  audit
+MO     300    314
+MI     192    161
+MD      15     16
+OI     102     98
+OD       9     13
+ID       9      8
+MM     284    295
+OO      92     96
+II      20     22
+DD       1      1
+SFT 1 36 M3 D4 O4 O3
+MO=M IM=M DM=M OI=O DO=D ID=D
+OM=M MI=M MD=M IO=O OD=D DI=D

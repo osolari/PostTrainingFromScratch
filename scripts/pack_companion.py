@@ -17,10 +17,12 @@ def pack():
              BOOK / "reference/ch04/control.json", BOOK / "reference/ch05/ppo.json",
              BOOK / "reference/ch05/study.csv", BOOK / "reference/ch06/dpo.json",
              BOOK / "reference/ch06/trace.csv", BOOK / "reference/ch07/groups.csv",
-             BOOK / "reference/ch08/swap.csv", BOOK / "reference/ch09/pools.csv"]
+             BOOK / "reference/ch08/swap.csv", BOOK / "reference/ch09/pools.csv",
+             BOOK / "reference/ch10/judges.json", BOOK / "reference/ch10/audit.csv",
+             BOOK / "reference/ch10/rounds.csv"]
     chapters = {1: "sky.html", 2: "masks.html", 3: "selection.html", 4: "control.html",
                 5: "clipping.html", 6: "coverage.html", 7: "groups.html", 8: "verifier.html",
-                9: "search.html"}
+                9: "search.html", 10: "judge.html"}
     for number, exercise in chapters.items():
         chapter = f"ch{number:02}"
         folder = BOOK / chapter
@@ -31,7 +33,7 @@ def pack():
         files.extend(sorted((BOOK / "reference" / chapter).glob("step_*.txt")))
         files.extend([folder / exercise, folder / "check_with_torch.py"])
     with TemporaryDirectory(dir=OUT) as temp:
-        archive = Path(temp) / "Chapters-1-9-Tiny-Lab.zip"
+        archive = Path(temp) / "Chapters-1-10-Tiny-Lab.zip"
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
             for file in files:
                 bundle.write(file, file.relative_to(ROOT))
@@ -41,7 +43,7 @@ def pack():
             subprocess.run([sys.executable, "-B", "book/saim/tools/run_chapter.py",
                             str(number), "--check"], check=True, cwd=temp, stdout=subprocess.DEVNULL)
         archive.replace(OUT / archive.name)
-        print("Checked all nine chapters from", OUT / archive.name)
+        print("Checked all ten chapters from", OUT / archive.name)
 
 
 if __name__ == "__main__":

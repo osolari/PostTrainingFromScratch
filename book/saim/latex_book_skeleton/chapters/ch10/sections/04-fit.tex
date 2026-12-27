@@ -1,0 +1,166 @@
+\clearpage
+\section{Can one set of votes train two different learners?}
+\label{sec:feedback-fit}
+
+Begin with an apparent contradiction. The AI judge put $M$
+above $D$, $D$ above $O$ and $M$ above $O$. Each winner
+received $5/6$. Can we assign one real number $u_i$ to each
+reply so that $\sigma(u_i-u_j)$ gives all three probabilities?
+
+\input{shared/figures/ch10/triangle}
+
+The first two edges require $u_M-u_D=u_D-u_O=\log 5$.
+Their sum forces $P(M\succ O)=25/26$. The third edge asks
+for $5/6$. There is no cycle of \emph{winners}, yet the
+log odds cannot come from one score per reply. A fit must
+decide how much each error matters.
+
+Orient every edge in the menu order $M,O,I,D$. Give edge
+$e=(i,j)$ weight $w_e=n_e/627$ from the unequal training
+pairs. For instance, $MO$ receives twenty times the weight
+of $MD$. This approximates the conditional frequency of
+encountering each comparison under the original SFT law.
+It estimates no extra votes.
+
+\sourcepart{04_fit}{8}{13}{Keep a single smoothed target for each edge. Switch to uniform weights for the control.}{feedback-edges}
+
+For independent draws from $q$, the population weight of a
+distinct unordered pair $\{i,j\}$ conditional on different
+answers is $2q_iq_j/(1-\sum_k q_k^2)$. The factor two counts
+the two possible orders. A specified ordered pair has half
+this probability given unequal draws.
+
+\clearpage
+\subsection*{Fit the Bradley--Terry reward}
+
+Make one row $b_e^\top=(\mathbf e_i-\mathbf e_j)^\top$
+per edge of an incidence matrix $B\in\R^{6\times4}$.
+Here $\mathbf e_i$ is a coordinate vector. Stack the soft
+targets as $t$, set $W=\operatorname{diag}(w)$ and let
+$v=\sigma(Bu)$ elementwise. The mean cross-entropy is
+\[
+ L(u)=\sum_e w_e\{\log(1+\exp(b_e^\top u))-t_e b_e^\top u\}.
+\]
+Differentiating in the four scores gives
+\begin{align*}
+ \nabla L &= B^\top W(v-t),\\
+ \nabla^2 L &= B^\top\operatorname{diag}
+       \big(w_e v_e(1-v_e)\big)B .
+\end{align*}
+
+\input{shared/figures/ch10/flow}
+
+For a direction $h$, the curvature sums
+$w_e v_e(1-v_e)(h_i-h_j)^2$. The comparison graph is
+connected, so only a common shift has zero curvature. Fix
+$\sum_i u_i=0$. Escape to infinity on that subspace forces
+at least one edge difference to grow in magnitude without
+bound along a subsequence. Since the graph is finite and
+all targets are interior, the loss grows at least linearly
+in the largest absolute gap. The centered minimizer exists
+and is unique.
+
+\sourcepart{04_fit}{22}{28}{The two increments sum to zero on each edge, preserving the mean score.}{feedback-gradient}
+
+Because $\|b_e\|^2=2$, $v_e(1-v_e)\le 1/4$ and the weights
+sum to one, the Hessian norm is at most $1/2$. A step of
+size three is below twice the reciprocal of this bound.
+The descent lemma guarantees a decrease away from stationarity.
+
+\clearpage
+\subsection*{Read the residuals at the optimum}
+
+\transcript[firstline=1,lastline=9]{04_fit}
+
+\input{shared/figures/ch10/residuals}
+
+The $M$ coordinate of the gradient, multiplied by 627,
+is approximately
+\begin{align*}
+ &300(0.79572-5/6)+192(0.90295-5/6)\\
+ &\hspace{31mm}{}+15(0.69445-5/6)\simeq 0 .
+\end{align*}
+The $MO$ and $MD$ edges contribute negative terms to the
+gradient. The $MI$ edge contributes a positive term. The near-zero gradient
+certifies a balance of weighted residuals. Individual
+discrepancies as large as $0.36848-1/6$ remain. The printed
+gradient rounds to zero after 4,096 steps.
+
+With this reward fixed, use the distributional optimum from
+Chapter~4. For $\beta>0$ and a reference $s_i>0$,
+\[
+ \argmax_{p\in\Delta_4}\{p^\top u-\beta\KL(p\|s)\}
+   =p(u),\qquad
+ p_i(u)=\frac{s_i e^{u_i/\beta}}{\sum_j s_j e^{u_j/\beta}} .
+\]
+The additive ambiguity in $u$ cancels. In a larger model we
+might sample replies, obtain a terminal score and use Chapter~5's
+PPO. Here we can solve the regularized control problem exactly.
+This removes rollout noise and finite policy optimization error
+from the comparison.
+
+\clearpage
+\subsection*{Fit the policy directly}
+
+For free policy logits $z$, put $p=\operatorname{softmax}(z)$.
+Substitute Chapter~6's implicit reward into the same loss,
+with the same $W$ and $t$. The normalizer disappears because
+$B\mathbf 1=0$.
+\begin{equation}\label{eq:feedback-direct}
+ L_{\rm direct}(z)
+ =L\big(\beta\log(p/s)\big)=L\big(\beta(z-\log s)\big).
+\end{equation}
+The ratios and logarithms are componentwise. Both paths can
+represent every interior distribution on this menu.
+
+\input{shared/figures/ch10/routes}
+
+There is a stronger equality than agreement at the optimum.
+Start $u_0=0$ and $z_0=\log s$. Suppose
+$u_k=\beta(z_k-\log s)$. The direct gradient is
+$\beta\nabla L(u_k)$. Take learning rates $\eta$ for $u$ and
+$\eta/\beta^2$ for $z$. Then
+\[
+ \beta(z_{k+1}-\log s)=u_k-\eta\nabla L(u_k)=u_{k+1}.
+\]
+By induction the two probability vectors agree after every
+full step. The program computes the policy probabilities
+explicitly in the direct branch.
+
+\sourcepart{04_fit}{31}{46}{Use exactly one of the two update paths in each run. The reference remains frozen.}{feedback-fit}
+
+\clearpage
+\subsection*{Change one ingredient at a time}
+
+\transcript[firstline=10]{04_fit}
+
+\input{shared/figures/ch10/policies}
+
+All the policy rows describe one draw on the four-reply
+menu. \tok{BT+KL} and \tok{direct} use $s$ and $\beta=1$.
+They agree to the displayed precision. The revised checkpoint
+gave $M$ probability $0.561614$. The common update gives
+$0.855313$. The original count reward under the same control
+rule gives $0.715660$ and over eleven times as much probability
+to $D$ as the fitted AI reward does.
+
+Read \tok{one/edge} next. It uses uniform weights on the
+six comparisons. This moves the probability of $M$ to
+$0.894844$ using precisely the same votes. The choice of
+comparison distribution matters because the targets conflict.
+If all six logits came from a common score vector, every
+positive weighting would fit them exactly.
+
+The last reference controls keep the fitted reward fixed.
+Using the unedited supervised copy gives $0.855364$, very
+close to the revised result. Going straight from the original
+SFT reference gives $0.842881$. Most of the difference between
+the latter and the revised pipeline already appears with
+unmodified drafts.
+
+\begin{keyidea}
+The equality of the two routes uses free logits, identical
+data and a particular scaling of ordinary gradient descent.
+Shared neural weights, clipping, another optimizer or a
+different training distribution can break the argument.
+\end{keyidea}

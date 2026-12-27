@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\w in {0/{start},34/Air,72/spreads,104/{\ldots},130/stop}{
+\node[draw=Rule,minimum height=9mm,minimum width=19mm] (n\x) at (\x,0) {\w};}
+\foreach \a/\b in {0/34,34/72,72/104,104/130}{
+\draw[thick,Primary,->] (n\a)--(n\b);}
+\draw[->,Negative,thick] (31,4.5) .. controls (9,29) and (59,29) .. (37,4.5);
+\node[Negative,right] at (49,17) {One extra prediction in $D$};
+\end{tikzpicture}
+\caption[The echo adds a single transition]{The Chapter~1 model remembers one word and the audience. After the loop, the distribution of the suffix is unchanged. For a model that reads the whole prefix this cancellation generally fails.}
+\label{fig:feedback-transition}
+\end{figure}

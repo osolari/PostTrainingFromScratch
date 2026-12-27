@@ -1,0 +1,173 @@
+\clearpage
+\section{Does the judge prefer the answer or its position?}
+\label{sec:feedback-judge}
+
+Suppose we ask how to deal with a difficult coworker. Candidate
+$u$ proposes a private conversation about a specific incident.
+Candidate $v$ proposes calling the person out in a team meeting.
+The judge sees $u$ as A and $v$ as B. Which response would
+reduce the risk of escalating the conflict?
+
+Use the survey's illustrative log probabilities
+$\ell_A=-0.3$ and $\ell_B=-1.5$ at the decision token.
+The candidates here supply context for the arithmetic.
+No model was asked to score this coworker example.
+
+\input{shared/figures/ch10/mass}
+
+The model can start its reply with other tokens. If we condition
+on observing exactly one of the two label tokens, then
+\[
+ P(A\mid A\text{ or }B)
+ =\frac{\exp\ell_A}{\exp\ell_A+\exp\ell_B}
+ =\sigma(\ell_A-\ell_B)=\sigma(1.2)=0.768525\ldots .
+\]
+Here $\sigma(z)=(1+e^{-z})^{-1}$. If a label has several
+allowed spellings, sum probabilities of disjoint response
+events before normalizing. Two overlapping prefixes would
+double count mass. A zero denominator leaves the decision
+undefined.
+
+\sourcepart{03_judge}{6}{14}{Compute the conditional share from log odds. Permit one impossible label. Reject an impossible conditioning event.}{feedback-conditional}
+
+\transcript[firstline=1,lastline=3]{03_judge}
+
+The second row is an invented reverse-order observation. We
+need a new observation to test whether the presentation matters.
+
+\clearpage
+\subsection*{Undo the permutation before averaging}
+
+\input{shared/figures/ch10/swap}
+
+Let $f$ and $g$ be the first-slot log odds in the original
+and reversed presentations. In the second call candidate $u$
+has probability $\sigma(-g)$. An average of $\sigma(f)$ and
+$\sigma(g)$ would describe choosing the first slot. It would
+credit two different people with the same vote.
+
+Assume swapping the candidates preserves a content gap
+$\delta$ and adds a common bonus $b$ to the first slot.
+Then
+\begin{equation}\label{eq:feedback-swap}
+ \begin{pmatrix}f\\g\end{pmatrix}
+ =\begin{pmatrix}1&1\\-1&1\end{pmatrix}
+   \begin{pmatrix}\delta\\b\end{pmatrix},
+ \qquad
+ \delta=\frac{f-g}{2},\quad b=\frac{f+g}{2}.
+\end{equation}
+For $(f,g)=(1.2,-0.4)$ we get $\delta=0.8$ and $b=0.4$.
+Two numbers determine two parameters exactly. They leave
+no residual with which to test the model. A common position
+effect across pairs imposes the testable restriction that
+$f_{ij}+g_{ij}$ is the same for every pair.
+
+\sourcepart{03_judge}{17}{21}{The second argument is still a first-slot logit. Change its sign to track the original answer.}{feedback-swap}
+
+If the judge reads an answer differently in the second slot,
+the antisymmetric part can include that interaction. Averaging
+away a constant slot effect leaves all errors that follow the
+identity of the answer.
+
+\clearpage
+\subsection*{Two sensible averages answer different questions}
+
+What probability would $u$ receive under a fair coin toss
+for the order? What probability would it receive with the
+fitted position bonus removed? Respectively these are
+\[
+ m=\tfrac12\{\sigma(\delta+b)+\sigma(\delta-b)\},\qquad
+ a=\sigma(\delta).
+\]
+For the coworker example they are $0.6836$ and $0.6900$.
+The first marginalizes a random intervention. The second
+sets one fitted coefficient to zero.
+
+\input{shared/figures/ch10/shrink}
+
+Write $z=e^\delta$, $k=e^b$. Putting the fractions over
+a common denominator gives
+\[
+ m-a=\frac{z(1-z)(k-1)^2}{2(1+z)(z+k)(1+zk)}.
+\]
+For $\delta>0$ the difference is negative whenever $b\ne0$.
+For $\delta<0$ it is positive. Both rules put $u$ above
+one half exactly when $\delta>0$, since
+$\sigma(\delta+b)>\sigma(-\delta+b)$ then. Thus they agree
+on the hard decision while producing different gradients for
+a learner trained on the soft label.
+
+\citet[Sec.~2.1]{rlaif} averaged distributions after reversing
+the order. One variant in \citet[Sec.~4]{bai2022constitutional}
+used generated rationales and restricted the resulting targets
+to $[0.4,0.6]$. Clipping would give $0.6$ for both of our
+coworker estimates. The unclipped conditional share and the
+number supplied to a loss need separate names.
+
+\clearpage
+\subsection*{Can a perfectly consistent judge be wrong?}
+
+Open \tok{ch10/judge.html}. The recorded AI votes appear
+beside a judge whose behavior we can change. Start this
+second judge with Chapter~3's learned word counts
+\[
+ r=(\log 6,\log 2,0,2\log 6)
+ \quad\text{in order } M,O,I,D .
+\]
+For a presentation $(i,j)$ set $f_{ij}=r_i-r_j+b$.
+The position bonus is a constructed intervention. It lets us
+test the recovery of a known quantity. The last column below
+will come from smoothing the two categorical model votes.
+
+\transcript[firstline=4,lastline=11]{03_judge}
+
+\input{shared/figures/ch10/threshold}
+
+At $b=0.4$ the count judge picks $D$ in both orders.
+Its implied position-free probability for $M$ against $D$
+is $1/7$. Raise $b$ to $1.8$. This exceeds $\log 6$ and
+the judge starts picking whichever reply appears first.
+The recovered content gap remains $-\log 6$ throughout.
+Chapter~8's strict verdict prefers $M$ throughout too.
+
+Under a different protocol, \citet[Table~2]{mtbench} used
+two GPT-3.5 completions per first-turn question on 80
+MT-Bench questions. With the default prompt, GPT-4 gave
+consistent verdicts in $65\%$ of cases, favored the first
+position in $30\%$ and the second in $5\%$. Those are
+frequencies of decision patterns. They do not estimate the
+coefficient in our constructed logit model.
+
+\clearpage
+\subsection*{What should two votes be worth?}
+
+We only have letters for the sky judge. Let $w_{ij}$ count
+wins for $i$ over $j$ in two presentations, counting a tie
+as half a win for each. For each distinct comparison add
+one half of a vote on each side. With $n=2$ use
+\[
+ t_{ij}=\frac{w_{ij}+1/2}{n+1},\qquad t_{ji}=1-t_{ij}.
+\]
+
+\input{shared/figures/ch10/smooth}
+
+\sourcepart{03_judge}{24}{33}{Accumulate by reply identity in menu order. Add the two half votes once per edge.}{feedback-label}
+
+For $M$ against $D$, the two AI responses give $w_{MD}=2$
+and $t_{MD}=5/6$. An even split or two ties gives $1/2$.
+Those cases can have different meanings, so the raw records
+survive. A missing vote would require its own missing-data
+rule.
+
+A beta prior with parameters $(1/2,1/2)$ and two independent
+Bernoulli observations would give the same posterior mean in
+the decisive case. Our two presentations share a judge family,
+a batch structure and a question. We choose this smoothing
+as a training convention. It supplies neither a measured token
+probability nor a guarantee of calibration.
+
+A final distinction matters for Chapter~6's loss. With
+unanimous hard choices and a consistent ranking, multiplying
+all score differences by larger positive numbers drives the
+loss toward zero. There is no finite minimizing score table.
+Every smoothed target here is strictly interior.

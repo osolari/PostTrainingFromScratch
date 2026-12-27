@@ -1,25 +1,25 @@
 # Book status
 
-**C011 · Process supervision, search and inference-time compute · Local draft**
+**C012 · AI feedback, Constitutional AI and self-play · Local draft**
 
-The 317-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The introduction and first nine chapters assume familiarity with probability, statistical inference and linear algebra. The source archives are unchanged.
+The 357-page reading edition uses the supplied final survey and SAIM Technical Book v1.2. The introduction and first ten chapters assume familiarity with probability, statistical inference and linear algebra. The source archives are unchanged.
 
 | Area | Ready | Remaining |
 | --- | --- | --- |
-| Manuscript | Preface, introduction, Chapters 1–9, 186 figures, 16 tables, 135 linked solutions and 44 references | Chapters 10–12 and remaining appendices |
-| Companion | 54 standard-library programs and transcripts, nine offline labs, nine optional tensor checks, saved policies, reward model, exact values and paired studies | 18 section tasks |
+| Manuscript | Preface, introduction, Chapters 1–10, 218 figures, 18 tables, 150 linked solutions and 47 references | Chapters 11–12 and remaining appendices |
+| Companion | 60 standard-library programs and transcripts, ten offline labs, ten optional tensor checks, saved policies, reward model, exact values, candidate lists and two AI responses | 12 section tasks |
 | Scientific source | 46 files mapped and 936 source locations indexed in the selected survey | Adapt remaining material and check figure provenance |
-| Evidence | Verifier replay, step and continuation labels, exact search probabilities, matched attempts and cost limits | AI judgments, self-training, transfer and human judgments |
+| Evidence | Supervised revision, reversed AI judgments, reward fitting and direct preference learning, self-reward, SPIN and separate audits | Pipeline comparisons, transfer and new human judgments |
 | Review | Reading PDF, Overleaf archive, cumulative lab, method map and separate survey with revised Figure 1 | Author review and subsequent editions |
 
-## What changed in Chapter 9?
+## What changed in Chapter 10?
 
-[Chapter 9](book/saim/latex_book_skeleton/chapters/ch09/chapter.tex) opens on printed page 231, PDF page 253. A player puts down “Air”, reports three cards left, then uses the remaining four correctly. Chapter 8’s verifier accepts the words. The [offline lab](book/saim/ch09/search.html) lets readers change the count, compare the minimum and product of the step scores, then vary the number of attempts. The [chapter review](reports/C011/README.md) traces the labels, costs, numerical checks and external results.
+[Chapter 10](book/saim/latex_book_skeleton/chapters/ch10/chapter.tex) opens on printed page 266, PDF page 290. Chapter 9’s SFT list at seed 1, trial 36 starts with a correct sentence and a bad count, followed by a repeated word with a correct count. Two [recorded AI responses](book/saim/reference/ch10/judges.json) prefer the first sentence in either presentation order. The [offline lab](book/saim/ch10/judge.html) lets readers change the order, vary a constructed position bias and follow three four-round updates. The [chapter review](reports/C012/README.md) describes what the judges saw, which records trained the model and what was held out.
 
-The [study](book/saim/reference/ch09/pools.csv) reuses the frozen SFT menu and two sets of Chapter 8 policies. On 2,048 SFT lists of four attempts, the strict verifier and the minimum step score each found all 1,949 available legal answers. Requiring every step to be correct gives 1,484 and 1,796 successes respectively. The strict verifier can inspect more candidates at the same cost limit. Figures 9.23–9.26 compare those decisions, a sampling reversal and the exact effect of additional attempts. All trials concern the same prompt and four replies. The added inventory note is a constructed observation independent of the words.
+The supervised step uses 2,048 drafts, including 35 echoes. A single recorded edit removes the duplicated word. The preference stage uses 627 occurrences of six distinct comparisons. On the revised four-reply menu, a Bradley–Terry reward followed by exact KL-regularized control and a direct policy fit both assign 85.53% to the demonstration. The [selection audit](book/saim/reference/ch10/audit.csv) uses different lists from the same prompt. The [round comparison](book/saim/reference/ch10/rounds.csv) starts again from the original SFT menu. It shows how a constructed judge can become more confident while the policy loses diversity and fails the fixed word check.
 
-## The starting point for Chapter 10
+## The starting point for Chapter 11
 
-Keep the candidates, independent checks and trial identities. Ask a model to judge a pair, switch the presentation order and map both choices back to the original replies. Separate the judge’s rubric and training labels from the independent audit. Track which checkpoint generated each reply and which supplied feedback.
+Keep the saved candidates and original indices, selection records, revisions, scores and independent checks. Trace which weights a student inherits and which data it receives. Compare fitting selected replies with using teacher probabilities or an online reward. Track collection, judgment and training costs separately. Measure what the student can do in one unaided draw.
 
-See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md) and [C011 review](reports/C011/README.md).
+See the [plan](BOOK_PLAN.md), [section register](book/saim/section_data/section_status.csv), [migration notes](docs/IMPORT.md), [C012 review](reports/C012/README.md) and [paper checks](reports/C012/SOURCES.md).

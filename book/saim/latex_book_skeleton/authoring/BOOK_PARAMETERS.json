@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+  "draft_chapters": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -108,5 +108,15 @@
     "fresh_per_list": 1,
     "cost_caps": [32, 64],
     "study": "book/saim/reference/ch09/pools.csv"
+  },
+  "feedback": {
+    "candidates": "book/saim/reference/ch09/pools.csv",
+    "ballots": "book/saim/reference/ch10/judges.json",
+    "training": "SFT trials 0-63, first two draws. Replay a single recorded deletion on D. One masked token-mean update at rate 1",
+    "comparison": "Two reversed batches, half credit for ties, half pseudovote each side. Weight six edges by 627 distinct-word occurrences",
+    "fit": "Four free scores or logits, beta 1, 4096 steps at rate 3",
+    "rounds": "SFT menu, exact fixed and self score tilts and smoothed SPIN, scale 2, four rounds",
+    "audit": "Trials 64-127 in each policy family. First four draws, earliest maximum, separate word and process verdicts",
+    "results": ["book/saim/reference/ch10/audit.csv", "book/saim/reference/ch10/rounds.csv"]
   }
 }

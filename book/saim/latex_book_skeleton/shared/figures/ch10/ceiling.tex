@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\s in {0/0,25/{0.5},50/1}{\draw[Rule] (0,\y)--(95,\y);\node[left] at (0,\y){\s};}
+\foreach \x in {1,2,4,8,16}{\node[below] at (6*\x,0){\x};}
+\draw[Muted,dashed] (0,37.5)--(96,37.5);
+\foreach \x in {1,...,16}{
+\fill[Primary] (6*\x,{37.5*(1-pow(.465133766,\x))}) circle(1.1mm);
+\draw[Secondary,thick] (6*\x,{50*(1-pow(.5988503245,\x))}) circle(1.2mm);}
+\node[Primary,right] at (97,37.5) {Words only};
+\node[Secondary,right] at (97,50) {With note};
+\node[Muted] at (48,-9) {Attempts $N$};
+\end{tikzpicture}
+\caption[The cost of hiding the note]{Maximum probability of returning a fully valid trace on the original SFT menu. The dashed ceiling at $3/4$ applies when the selector cannot observe the notes.}
+\label{fig:feedback-ceiling}
+\end{figure}

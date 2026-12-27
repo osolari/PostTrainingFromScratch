@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \a/\b/\c in {0/88.898/Primary,88.898/115.674/Secondary,115.674/120/Muted}{
+\fill[\c] (\a,0) rectangle (\b,9);}
+\node[white] at (43,4.5) {A \quad 0.7408};
+\node[white] at (102,4.5) {B \quad 0.2231};
+\draw[Muted] (118,9)--(118,14) node[above,anchor=south east]{Other \quad 0.0361};
+\draw[Primary,thick] (0,-2)--(0,-5)--(115.674,-5)--(115.674,-2);
+\node[Primary,below] at (58,-5) {Retain 0.9639 and renormalize};
+\end{tikzpicture}
+\caption[Conditioning on the two label tokens]{\IllustrativeTag\quad Probability under the original token distribution. Only the first two intervals enter the conditional decision.}
+\label{fig:feedback-mass}
+\end{figure}

@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\a/\b/\w in {0/i/j/{A=h_i p_t(j)},-14/j/i/{B=h_j p_t(i)}}{
+\node[draw=Secondary,minimum width=24mm,minimum height=9mm] (a) at (0,\y) {$\a$};
+\node[draw=Primary,minimum width=24mm,minimum height=9mm] (b) at (48,\y) {$\b$};
+\node at (24,\y){$\succ$};
+\draw[->,Muted] (b.east)--(74,\y);
+\node[right] at (75,\y) {$\w$};}
+\node[Secondary] at (0,10) {Corpus};
+\node[Primary] at (48,10) {Policy};
+\node[Muted] at (92,10) {Probability};
+\end{tikzpicture}
+\caption[Where the logistic SPIN target comes from]{Two ways to observe $\{i,j\}$ with different identities. Conditional on these two possibilities, the probability that the corpus supplied $i$ is $A/(A+B)$.}
+\label{fig:feedback-sources}
+\end{figure}

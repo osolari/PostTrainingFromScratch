@@ -1,0 +1,14 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\s in {0/{0.3},45/{0.5},90/{0.7}}{\draw[Rule](\x,5)--(\x,-31);\node[above] at (\x,5){\s};}
+\foreach \y/\s/\d in {0/Position/22.205,-13/Length/32.773,-26/Attribution/42.745}{
+\node[left] at (-4,\y) {\s};
+\draw[thick,Muted] (45-\d,\y)--(45+\d,\y);
+\fill[Secondary] (45-\d,\y) circle(1.5mm);
+\draw[Primary,thick,fill=white] (45+\d,\y) circle(1.5mm);
+\fill[Muted] (45,\y) circle(1.1mm);}
+\end{tikzpicture}
+\caption[Three separate interventions on a tied pair]{\IllustrativeTag\quad Focal reply's probability under a negative (filled), neutral (center) and positive (open) feature setting. The order of effect sizes was built into the test.}
+\label{fig:feedback-probes}
+\end{figure}

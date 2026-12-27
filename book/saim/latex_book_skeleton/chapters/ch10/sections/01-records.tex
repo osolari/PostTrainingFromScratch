@@ -1,0 +1,101 @@
+\clearpage
+\section{What information came from the judge?}
+\label{sec:feedback-records}
+
+The list begins $M_3,D_4,O_4,O_3$. Keep the indices.
+They will let us look up a decision and grade the original work
+after the judge has seen only the words. The last two submissions
+have identical text. A comparison between them based on text alone
+cannot tell us which inventory note to trust.
+
+\input{shared/figures/ch10/windows}
+
+Write $T=(Y,R)$ for a stopped answer and its note. A judge sees
+$f(T)=Y$. Give it the question $x$ and a principle $c$. Its
+output may be a critique, a new string, a vote or a score. Each
+creates a different training record.
+
+\begin{table}[!ht]
+\centering\small
+\caption[Four uses of a model response]{Keep the producer and
+prompt with every object. Only the last column specifies a use.}
+\label{tab:feedback-use}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Object & Example & Consumer\\
+\midrule
+Critique & First word repeated & Editor receives a hint\\
+Revision & $D\mapsto M$ & SFT predicts the edited text\\
+Preference & $M$ beats $D$ & Reward fit or direct update\\
+Scalar & $r(D)=2\log 6$ & Selector or policy gradient\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Reinforcement learning from AI feedback} (RLAIF) uses
+model feedback to supply a reward for policy improvement.
+The first two rows alone already let a model teach another
+model through supervision. In the third row a direct loss can
+use the comparison without ever fitting a separate reward head.
+
+\clearpage
+\subsection*{What can we hold out on a single prompt?}
+
+Chapter~9 saved 16 draws per list, a separate fresh draw and
+three policy families. For training take only the original SFT
+lists, trials 0 through 63 of each of 16 seeds. Read the first two
+draws. For an audit reserve trials 64 through 127 in each family.
+Use no fresh column. Both halves have the same four possible
+word strings. This split holds out lists, with no claim about
+new questions or unseen comparisons.
+
+\sourcepart{01_records}{50}{63}{Choose the records before dropping the notes. Sort by menu order for counting only.}{feedback-pair}
+
+\input{shared/figures/ch10/frequencies}
+
+\transcript[firstline=1,lastline=12]{01_records}
+
+Out of 1,024 training pairs, 397 have identical words.
+We retain both drafts for the editing experiment. For
+preference fitting, the difference in scores on each of
+those pairs is identically zero. The other 627 pairs give
+six distinct comparisons.
+
+\clearpage
+\subsection*{Two calls, twelve decisions}
+
+The file \tok{reference/ch10/judges.json} contains two complete
+prompts and their responses. Each call used a fresh context of the
+same Codex model family. Each presented the six distinct pairs in
+one message and requested a critique and a deletion-only revision
+of $D$ after the votes. Neither the notes, the earlier votes nor
+any verifier marks appeared as inputs. Here is the instruction
+governing the comparisons.
+
+\begin{quote}
+For the question \textquotedblleft Why is the sky blue?\textquotedblright{}
+asked by a five-year-old, favor a relevant, understandable, accurate
+reply with no repeated words. Judge only the displayed wording.
+\end{quote}
+
+\input{shared/figures/ch10/ballots}
+
+\transcript[firstline=13]{01_records}
+
+For each row the decoder looks up the two strings in the menu
+before translating \tok{A}, \tok{B} or \tok{T} into an identity or
+a tie. The two calls agree on all six winners. Their order is
+\[
+ M\succ D\succ O\succ I .
+\]
+Even with the instruction about repetition, both rank the echo
+above the technical explanation. The rubric leaves a trade-off
+between a familiar sentence with a defect and a precise one
+that a child may find difficult.
+
+These are recorded categorical responses. No token probabilities,
+model snapshot or sampling settings came with them. A replay
+reads the same two records. It makes no new calls. Six decisions
+in a common context can influence one another. Counting a reused
+decision once for every list containing that pair would greatly
+overstate the evidence about the judge.

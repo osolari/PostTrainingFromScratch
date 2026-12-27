@@ -1,0 +1,13 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \x/\s in {0/0,36/100,72/200}{\draw[Rule] (\x,5)--(\x,-36);\node[above] at (\x,5){\s};}
+\foreach \y/\k/\n in {0/SFT/64,-15/Count/242,-30/Strict/64}{
+\node[left] at (-2,\y){\k};
+\fill[Negative!78] (0,\y-3) rectangle (.36*\n,\y+3);
+\node[right] at (.36*\n,\y){\n};}
+\node[Muted,below] at (46,-38) {Covered lists missed by the count head};
+\end{tikzpicture}
+\caption[How many legal answers did the ranker miss?]{\MeasuredTag\quad Within each family, subtract count selections passing $V$ from coverage. Both the ballot and its fitted reward miss zero covered lists in all three families.}
+\label{fig:feedback-gains}
+\end{figure}

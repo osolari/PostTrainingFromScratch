@@ -1,0 +1,12 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\node[draw=Primary,minimum width=26mm,minimum height=9mm] (p) at (0,0) {Pick $M_3$};
+\foreach \y/\s/\v/\c in {13/{Same winner after swap?}/Yes/Primary,0/{Every word once?}/Yes/Primary,-13/{All three steps valid?}/No/Negative}{
+\draw[->,\c] (p.east)--(31,\y);
+\node[right] at (33,\y) {\s};
+\node[\c] at (106,\y) {\textbf{\v}};}
+\end{tikzpicture}
+\caption[Three tests on a single decision]{Agreement is about the two presentations. Legality is about the answer. Process validity is about the complete record.}
+\label{fig:feedback-checks}
+\end{figure}

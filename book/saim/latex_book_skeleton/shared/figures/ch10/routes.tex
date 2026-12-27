@@ -1,0 +1,17 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\tikzset{b/.style={draw=Primary,align=center,minimum width=24mm,minimum height=10mm}}
+\node[b] (X) at (0,0) {Six targets\\and weights};
+\node[b] (U) at (39,11) {Fit $u$};
+\node[b] (K) at (78,11) {KL optimum};
+\node[b] (Z) at (39,-11) {Fit $z$};
+\node[b] (S) at (78,-11) {Softmax};
+\node[b,fill=PrimaryWash] (P) at (112,0) {Policy $p$};
+\foreach \a/\b in {X/U,U/K,K/P,X/Z,Z/S,S/P}{
+\draw[->,Primary,thick](\a.east)--(\b.west);}
+\node[Secondary] at (58,0){Same reference $s$};
+\end{tikzpicture}
+\caption[Two training paths with the same probabilities]{The upper path fits a reward table and solves for a policy. The lower path differentiates the preference loss in policy coordinates. Only the middle boxes differ.}
+\label{fig:feedback-routes}
+\end{figure}

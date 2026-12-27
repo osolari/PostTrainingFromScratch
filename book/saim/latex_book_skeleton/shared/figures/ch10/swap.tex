@@ -1,0 +1,16 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
+\foreach \y/\k/\i/\j/\v in {0/{Original}/u/v/0.7685,-18/{Reverse}/v/u/0.5987}{
+\node[anchor=east] at (0,\y) {\k};
+\node[draw=Rule,minimum width=24mm,minimum height=10mm] at (22,\y) {$\i$};
+\node[draw=Rule,minimum width=24mm,minimum height=10mm] at (68,\y) {$\j$};
+\node[Primary] at (104,\y) {\v};}
+\draw[->,Primary,thick] (22,-5)--(68,-13);
+\draw[->,Muted,dashed] (68,-5)--(22,-13);
+\foreach \x/\s in {22/A,68/B,104/{$P(u)$}}{\node[Muted] at (\x,10) {\s};}
+\foreach \x/\y in {22/0,68/-18}{\draw[Primary,thick] (\x-12,\y-5) rectangle ++(24,10);}
+\end{tikzpicture}
+\caption[Track one identity through two orders]{\IllustrativeTag\quad The highlighted answer changes slots. On the second line its share is $1-0.4013$, even though it was shown first in the original question.}
+\label{fig:feedback-swap}
+\end{figure}
