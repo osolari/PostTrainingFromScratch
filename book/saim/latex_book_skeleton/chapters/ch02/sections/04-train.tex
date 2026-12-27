@@ -1,0 +1,96 @@
+\clearpage
+\section{Training a policy we can recover}
+\label{sec:sft-train}
+
+Return to $(c,P)$ and $(s,T)$. Set aside the short reply. We will make
+four full-batch updates with plain gradient descent, learning rate one
+and $L_{\rm tok}$. Each step uses twelve targets. This fixes the
+training budget at 48 target presentations, with each distinct
+demonstration repeated four times.
+
+\subsection*{Can we process one row at a time?}
+
+Suppose memory allows us to process only one part of a batch at once.
+Partition the active positions into disjoint groups $G_1,\ldots,G_K$,
+called microbatches, of sizes $N_k>0$. Let $g_k$ be the gradient of
+the mean loss in group $k$. To recover the token gradient we need
+\begin{equation}\label{eq:accum}
+ g=\frac1N\sum_k\sum_{j\in G_k}\nabla_\theta\ell_j
+   =\sum_k\frac{N_k}{N}g_k,\qquad N=\sum_k N_k.
+\end{equation}
+This is an identity at a \emph{single} value of $\theta$. Updating
+parameters between rows violates it. So does dividing a sum of
+microbatch means by $K$ in general. The long and short replies would
+then receive the record weighting of Figure~\ref{fig:weights}.
+
+\sourcepart{04_train}{18}{37}{Accumulate derivatives at fixed weights, then update once.}{accumulate}
+
+In our balanced batch the weights are $6/12$ and $6/12$. The error
+from an unweighted average would be invisible. We test the function
+on the unequal batch as well. A second check uses the first chapter.
+Our gradient is one sixth of the mean of its two sequence gradients.
+The first step here must therefore agree with the earlier program run
+at $\eta=1/6$.
+
+\clearpage
+\subsection*{What does the policy lose as it fits the answers?}
+
+Evaluate after each update, always with the original four combinations
+of reader and task. For the sky, score $P$ for the child and $T$ for
+the student. For ice, score $I$ for both. Report negative log likelihood
+per target. Neither ice probe contributes to training or to the choice
+of the number of steps.
+
+\input{shared/figures/ch02/retention}
+
+\transcript[lastline=6]{04_train}
+
+A change of $0.06526$ nats per token on ice looks small. What does it
+mean for an entire sentence? If $L$ is the loss per target for one
+six-target answer, its probability is $\exp(-6L)$. Here the two tags
+give the same ice score by the exchange symmetry of
+Section~\ref{sec:update}. The ratio of the endpoint probabilities is
+\[
+ \frac{\pi_4(I\mid c)}{\pi_0(I\mid c)}
+ \simeq \exp[-6(0.81331-0.74805)]\simeq 0.676 .
+\]
+The model lost roughly a third of the probability of that exact string
+even though it never used the five ice words as previous words in
+supervised training. Its opening distribution and its audience rows
+changed. Adding paraphrases would give us more rows but still only
+one ice topic.
+
+\clearpage
+\subsection*{Replay is a test of the state we saved}
+
+Stop after two updates. Save the table, the order of the rows and
+output tokens, a format version and the number of completed updates.
+Resume from that file for two more steps. For this test we can demand
+equality of all 288 floating-point entries in the same environment.
+
+\sourcepart{04_train}{83}{97}{Compare the resumed and uninterrupted paths.}{replay}
+\transcript[firstline=7]{04_train}
+
+The loader checks the vocabulary, row order, shape, step count and
+finite weights. Here the next batch and the learning rate are fixed
+and the optimizer has no memory. Thus equality at the checkpoint
+implies equality after the next deterministic step, and by induction
+after every remaining step. An adaptive optimizer may need moment
+estimates and a schedule counter. Shuffling, dropout and random data
+transforms also require restoring the data position and the relevant
+random states for exact replay.
+
+\subsection*{Why did both draws start with ice?}
+
+The program resets a separate sampling generator to seed zero for
+each reader. At each step it samples from the current categorical
+distribution, stopping on the end marker or after twelve predictions.
+The two draws share a stream of random numbers. They can start with
+the same word despite different probabilities of \tok{Air}.
+Their odd continuations also expose how little context a bigram keeps.
+
+For the child the probability of the exact desired six-target path
+after training is still only $\exp(-6\cdot0.60504)\simeq2.65\%$.
+One draw gives a noisy estimate of such a small probability. Here we
+can evaluate the entire product and use the draws to check the
+sampler's behavior.

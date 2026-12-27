@@ -1,0 +1,71 @@
+\clearpage
+\section{What counts as a new example?}
+\label{sec:sft-records}
+
+Ask the model twice why the sky is blue. First ask it to answer a child.
+Then ask for the explanation a physics student would want. A teacher
+can supply the two replies in separate conversations or in successive
+turns. Either way the teacher has supplied two answers to one underlying
+question. How many examples do we have?
+
+A \emph{turn} in this lab consists of a reader tag, a prompt key and
+the teacher's answer. A \emph{record} is a nonempty sequence of turns.
+We distinguish three units. The content item determines the split,
+the record determines what we put in a batch row, and an individual
+target supplies one next-token loss.
+
+\input{shared/figures/ch02/split}
+
+We reserve the ice question before writing the alternative prompts.
+The two sky questions stay together even when the wording, reader or
+answer changes. With a random split of records, one wording of the same
+question might land on either side. For example, if we independently
+assign each of $k$ versions to training with probability $p$, the chance
+of seeing the item on both sides is
+\[
+                 1-p^k-(1-p)^k .
+\]
+At $p=1/2$ and $k=4$ it is $7/8$. The two excluded events are that
+all versions go to training or that all go to validation.
+
+\begin{notebox}[What can the ice question validate?]
+All three sentences appeared during pretraining. We withhold ice
+from the supervised updates and track the likelihood of that familiar
+sentence under each tag. This is a retention check. One content item
+cannot support an estimate of between-topic variability.
+\end{notebox}
+
+\clearpage
+\subsection*{What survives the encoding?}
+
+The key \texttt{ask} stands for \emph{Why is the sky blue?} and
+\texttt{again} for \emph{Explain the blue sky again.} The table associates
+both with the same content item. The first program rejects a conversation
+that straddles the split.
+
+\sourcepart{01_dialogues}{20}{33}{Assign the content before looking up the split.}{split}
+\sourcepart{01_dialogues}{36}{41}{Four sky records and the two ice probes.}{turns}
+\transcript{01_dialogues}
+
+The first two records reproduce the demonstrations $(c,P)$ and $(s,T)$
+of Chapter~\ref{ch:audience}. The record \texttt{MULTI} changes the
+wording of the second question. It also places the first answer in the
+history of the second. We mark the intended reader on each turn. Without
+that second tag a change in reader would be invisible to our model.
+
+\subsection*{An exact prediction about rewording}
+
+Let $H$ be a complete chat history at the start of a reply. Our encoder
+extracts $a(H)$ and resets the previous word to the start marker.
+For any fixed continuation $y$, all conditional probabilities along
+its path depend on $H$ only through $a(H)$. Therefore, if
+$a(H)=a(H')$, then
+\[
+ \pi_\theta(y\mid H)=\pi_\theta(y\mid H')
+ \quad\text{and}\quad
+ \nabla_\theta\log\pi_\theta(y\mid H)=
+ \nabla_\theta\log\pi_\theta(y\mid H').
+\]
+The equality holds for every parameter value. A change of wording
+alone cannot change even one update. We will use this limitation as
+a control in Section~\ref{sec:sft-compare}.

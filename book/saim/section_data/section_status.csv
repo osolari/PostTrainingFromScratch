@@ -5,12 +5,12 @@ chapter,step,reader_task,status,program
 01,04,Trace six gradients and derive the curvature of the observed design,draft,ch01/01_main-chapter-code/step_04_gradient.py
 01,05,Test the common shift and predict both margin slopes analytically,draft,ch01/01_main-chapter-code/step_05_audience.py
 01,06,Plot both margins at four step sizes and restore shared weights,draft,ch01/01_main-chapter-code/step_06_update.py
-02,01,Separate conversation content and wording before splitting,planned,
-02,02,"Shift the labels and mask prompts, roles and padding",planned,
-02,03,Compute the Paris token loss and compare batch weightings,planned,
-02,04,"Train, save and replay a supervised checkpoint",planned,
-02,05,"Test low-rank initialization, scaling and weight merging",planned,
-02,06,Compare data mixtures and freeze a common SFT parent,planned,
+02,01,Separate conversation content and wording before splitting,draft,ch02/01_main-chapter-code/step_01_dialogues.py
+02,02,"Shift the labels and mask prompts, roles and padding",draft,ch02/01_main-chapter-code/step_02_masks.py
+02,03,Compute the Paris token loss and compare batch weightings,draft,ch02/01_main-chapter-code/step_03_loss.py
+02,04,"Train, save and replay a supervised checkpoint",draft,ch02/01_main-chapter-code/step_04_train.py
+02,05,"Test low-rank initialization, scaling and weight merging",draft,ch02/01_main-chapter-code/step_05_lora.py
+02,06,Compare data mixtures and freeze a common SFT parent,draft,ch02/01_main-chapter-code/step_06_compare.py
 03,01,Retain ties and disagreements about valid answers,planned,
 03,02,Derive pair and ranking probabilities and test shift invariance,planned,
 03,03,Fit a scalar reward head on training pairs,planned,

@@ -1,0 +1,145 @@
+\clearpage
+\markboth{Worked solutions for Chapter 2}{}
+\section*{Chapter 2 \quad Records and targets}
+
+\phantomsection\label{sol:sft-message-count}
+\begin{solutionbox}[to Exercise \ref{ex:sft-message-count}]
+The context resets and the reader is supplied anew. Both summed
+reply losses stay fixed. The number of records falls from two to one,
+so $L_{\rm sum}$ doubles. $L_{\rm tok}$ stays fixed. Since each turn
+has six targets, $L_{\rm rec}$ is also unchanged. A model that attends
+to the preceding turn could produce different probabilities.
+\hyperref[ex:sft-message-count]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-split-risk}
+\begin{solutionbox}[to Exercise \ref{ex:sft-split-risk}]
+There are $\binom{12}{6}=924$ assignments. All four versions are in
+training in $\binom82=28$ assignments and all four are out in
+$\binom86=28$. The probability is $1-56/924=31/33$.
+The fixed-size constraint makes the assignments dependent.
+\hyperref[ex:sft-split-risk]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-misaligned}
+\begin{solutionbox}[to Exercise \ref{ex:sft-misaligned}]
+The input assistant markers have mask zero. Both \tok{Air} and
+\tok{Rayleigh} are lost. The first end marker now predicts user ID 17,
+outside the vocabulary. The last visible word of each reply still
+predicts end. Test every start and both sides of an internal boundary.
+\hyperref[ex:sft-misaligned]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-crop}
+\begin{solutionbox}[to Exercise \ref{ex:sft-crop}]
+The extra target costs $-\log(1/32)=\log32\simeq3.465736$ nats.
+Its summed-loss derivative is $1/32-1=-31/32$. A prefix-only loss
+would give zero in this row since \tok{light} has no observed successor.
+\hyperref[ex:sft-crop]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-masked-path}
+\begin{solutionbox}[to Exercise \ref{ex:sft-masked-path}]
+The later probability is $\sigma(2h)$, giving
+$2(\sigma(2h)-1)=-1$ at zero. The prompt's own prediction contributes
+zero. Making the later logits independent of $h$ also removes this
+indirect term.
+\hyperref[ex:sft-masked-path]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Losses and training}
+
+\phantomsection\label{sol:sft-estimand}
+\begin{solutionbox}[to Exercise \ref{ex:sft-estimand}]
+Dividing by the sampled length estimates the record gradient.
+The population mean length is $11/2$. Use $2\nabla L_i/11$ with
+$L_i$ the summed loss. Its expectation is
+$(\nabla L_P+\nabla L_H)/11$. The fixed denominator is essential.
+\hyperref[ex:sft-estimand]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-prior}
+\begin{solutionbox}[to Exercise \ref{ex:sft-prior}]
+The roots are $1/2$ and $5/11$. Since $p=e^w/(15+e^w)$ is increasing,
+both roots are minima. Inverting gives $\log15$ and $\log(25/2)$.
+The stop shares the remaining mass with fourteen rivals. Its
+probabilities are $1/30$ and $2/55$ respectively.
+\hyperref[ex:sft-prior]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-micro}
+\begin{solutionbox}[to Exercise \ref{ex:sft-micro}]
+Two six-target replies hide the bug. With one reply per microbatch
+and lengths six and five, equal averaging implements the record
+objective. The returned derivative minus the desired token derivative
+is $9/640-1/176=59/7040\simeq0.008381$.
+\hyperref[ex:sft-micro]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-sequential}
+\begin{solutionbox}[to Exercise \ref{ex:sft-sequential}]
+Expand $g_2(\theta-\eta g_1/2)=g_2-\eta H_2g_1/2+O(\eta^2)$,
+where $H_2$ is the second loss Hessian. Sequential minus averaged
+weights equal $\eta^2 H_2g_1/4+O(\eta^3)$. Reversing the order
+replaces $H_2g_1$ by $H_1g_2$.
+\hyperref[ex:sft-sequential]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-resume}
+\begin{solutionbox}[to Exercise \ref{ex:sft-resume}]
+The logits immediately after loading still match. With the velocity
+reset to zero, the difference (restarted minus uninterrupted) after one more
+step is $\eta\mu v_k$. Compare the resumed trajectory too.
+\hyperref[ex:sft-resume]{Return to the exercise.}
+\end{solutionbox}
+
+\clearpage
+\section*{Adapters and evidence}
+
+\phantomsection\label{sol:sft-dead}
+\begin{solutionbox}[to Exercise \ref{ex:sft-dead}]
+Both factors could be zero. Alternatively $b_0=0$ with $a_0\ne0$
+and $G_0a_0=0$ can also give zero gradients. Inspect $\|a_0\|$ and
+$\|G_0a_0\|$. With the same repeated batch and no optimizer state
+either stationary initialization persists.
+\hyperref[ex:sft-dead]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-gauge}
+\begin{solutionbox}[to Exercise \ref{ex:sft-gauge}]
+For fixed $\gamma\ne0$ the visible matrix is
+$\gamma(\mathsf X a)(Cb)^\top$. The two factors range over spaces
+of dimensions 17 and 15. When both are nonzero, only reciprocal
+rescaling is redundant, leaving $17+15-1=31$. At $b=0$ only
+$C\,db$ contributes, giving rank 15 if $\mathsf X a\ne0$, zero otherwise.
+\hyperref[ex:sft-gauge]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-scale-match}
+\begin{solutionbox}[to Exercise \ref{ex:sft-scale-match}]
+Both have $\eta\gamma^2=1$, so the first effective matrices match.
+Both $a$ factors stay fixed. The first run's $b_1$ is half the
+second's. They coincide only if $G_0a_0=0$. Later steps can differ. Use a nonzero branch
+with $\gamma\ne1$ and compare all logits to a separate forward pass.
+\hyperref[ex:sft-scale-match]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-symmetry}
+\begin{solutionbox}[to Exercise \ref{ex:sft-symmetry}]
+Repeating the child example in place of the student breaks exchange
+invariance of the loss. The proof no longer forces a tie. Replacing
+\tok{ask} by \tok{again} changes only a field that the encoder discards,
+leaving the same gradient at every step.
+\hyperref[ex:sft-symmetry]{Return to the exercise.}
+\end{solutionbox}
+
+\phantomsection\label{sol:sft-parent}
+\begin{solutionbox}[to Exercise \ref{ex:sft-parent}]
+Cross both learners with each parent. Within each parent use the same
+feedback, budgets and paired evaluation prompts. Save eight candidates
+per prompt and evaluate the first and the selected candidate with a
+fixed independent evaluator. Compare methods within each parent and
+decoding rule. Report differences by topic and repeat over training seeds.
+\hyperref[ex:sft-parent]{Return to the exercise.}
+\end{solutionbox}

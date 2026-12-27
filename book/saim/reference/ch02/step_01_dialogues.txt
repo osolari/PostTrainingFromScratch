@@ -1,0 +1,5 @@
+child   train      turns=1  ask
+student train      turns=1  ask
+both    train      turns=2  ask again
+ice     validation turns=1  recall
+rejected: empty or mixed split

@@ -1,0 +1,224 @@
+\clearpage
+\section{Which changes can a low-rank adapter learn?}
+\label{sec:sft-lora}
+
+The full model has a separate weight for every combination of parameter
+row and next word. Suppose we can change only one pattern of scores.
+For example, we could reward the words of the plain explanation for a
+child and penalize those same words for a student. Can one pattern do
+both jobs?
+
+Write $h=e_u\oplus e_{\rm tag}\in\mathbb R^{18}$ for the concatenated
+one-hot vectors in the previous-word and audience blocks. Let $M_0=\Theta_0^\top$
+be the frozen $16\times18$ table acting on column vectors.
+Low-rank adaptation (LoRA) writes~\citep[Sec.~4.1]{lora}
+\begin{equation}\label{eq:adapter}
+ z=M_0h+\gamma BA h,\qquad
+ A\in\mathbb R^{r\times18},\quad B\in\mathbb R^{16\times r},
+ \quad\gamma=\alpha/r .
+\end{equation}
+Here $B$ is an adapter factor. The audience rows of the original
+model are already inside $M_0$.
+
+\input{shared/figures/ch02/lora}
+
+At rank one write $A=a^\top$ and $B=b$. The branch produces
+$\gamma(a^\top h)b$. The vector $b$ describes a direction in logit
+space. The scalar $a^\top h$ controls its sign and strength for the
+current input. We fit $18+16=34$ scalars. The 288 original weights
+still have to be stored.
+
+In our count table the three opening words have identical rows in
+$M_0$. The twelve other words each have a distinct predecessor, and
+the end marker has its own row pattern. These fourteen distinct rows
+have disjoint nonempty supports. Thus $\operatorname{rank}(M_0)=14$
+and the rank of $M_0+\gamma ba^\top$ is at most fifteen. Only the
+correction has rank at most one.
+
+\begin{workedbox}
+For $a=(e_c-e_s)/\sqrt2$ in the 18-dimensional input space, the branch
+adds $\gamma b/\sqrt2$ for a child and subtracts the same vector for
+a student. Both changes lie on one line. Opposite behavior for two
+readers does not by itself require rank two.
+\end{workedbox}
+
+\clearpage
+\subsection*{Zero output, nonzero gradient}
+
+Let $M=M_0+\gamma BA$ and $G=\nabla_M L$. To propagate a gradient
+through the factors, take differentials and move the factors around
+the trace,
+\begin{align*}
+ dL &= \gamma\operatorname{tr}\!\left[G^\top(dB\, A+B\,dA)\right]\\
+    &= \langle \gamma GA^\top,dB\rangle_F+
+       \langle \gamma B^\top G,dA\rangle_F.
+\end{align*}
+At $B_0=0$ the initial model is exactly $M_0$ for any $A_0$.
+The gradient of $A$ vanishes, but that of $B$ can be nonzero. If both
+factors start at zero, both gradients vanish and this training loop
+never moves.
+
+\begin{proposition}[First effective update]\label{prop:first-lora}
+One simultaneous gradient step of size $\eta$ from $B_0=0$ gives
+\begin{equation}\label{eq:project}
+ M_1-M_0=-\eta\gamma^2G_0 A_0^\top A_0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$A_1=A_0$ and $B_1=-\eta\gamma G_0 A_0^\top$. Substitute these in
+\eqref{eq:adapter}. The scale enters once in the gradient and once
+in the forward pass.
+\end{proof}
+
+When the rows of $A_0$ are orthonormal, $A_0^\top A_0$ projects onto
+their span. With a general Gaussian initialization it can also stretch
+directions within that span. We use unit vectors so that the selected
+direction is easy to identify. The program stores the transpose of
+$G$, as in Chapter~\ref{ch:audience}.
+
+\sourcepart{05_lora}{21}{28}{Use both old factors to compute the two derivatives.}{factors}
+
+A common implementation error is to update $b$ first and immediately
+use the new value when computing the gradient of $a$. That would
+move $a$ on the very step on which the proposition says it must stay
+fixed.
+
+\clearpage
+\subsection*{Choosing the direction of the first step}
+
+Keep the balanced batch and set $r=1$, $\alpha=2$. Compare two
+initializations,
+\[
+ a_-=\frac{e_c-e_s}{\sqrt2},\qquad
+ a_+=\frac{e_c+e_s}{\sqrt2},\qquad b_0=0.
+\]
+Call them \emph{contrast} and \emph{common}. Both give the same
+predictions at initialization. Let $u$ be the derivative of $S_c(P)$
+with respect to the child column of $M$ at the starting model, and
+$v$ the analogous derivative of $S_s(T)$ in the student column.
+The corresponding columns of $G_0$ are $-u/12$ and $-v/12$.
+Equation~\eqref{eq:project} now gives
+\begin{equation}\label{eq:tagfilter}
+ M_1-M_0=\frac{\eta\gamma^2}{24}
+        (u\mathbin{\pm}v)(e_c\mathbin{\pm}e_s)^\top.
+\end{equation}
+
+\input{shared/figures/ch02/contrast}
+
+We can evaluate $d=u-v$ by inspection. The two opening distributions
+are identical. After the opening, each observed next token gets an
+extra $16/32=1/2$ over the common floor. The identical end targets
+cancel. In the output basis,
+\[
+ d=e_{\rm Air}-e_{\rm Rayleigh}
+   +\tfrac12\sum_{j=2}^{5}(e_{P_j}-e_{T_j}),
+ \qquad \|d\|^2=2+8/4=4 .
+\]
+Only the audience columns move on the first step. At the base the
+child margin has derivative $d$ in its audience column. Thus its
+slope along the contrast step is $\gamma^2\|d\|^2/24=2/3$.
+The full step gives $1/6$ by Table~\ref{tab:slopes} and the change
+of denominator. With $\gamma=1$ these initial margin slopes agree.
+That equality need not persist at a finite step.
+
+\clearpage
+\subsection*{Can a lower loss conceal a perfect tie?}
+
+Run the same four updates on both factors. The fifth program compares
+the branch computation with the merged table at each step. Every
+context, audience and output is checked, giving $16\cdot2\cdot16=512$
+logits per model.
+
+\input{shared/figures/ch02/adapter-curves}
+
+\transcript{05_lora}
+
+Both losses fall. With the common initialization, the model makes
+no progress on either ranking. Is the printed zero just rounding?
+For the balanced batch there is an exact reason. Interchange the
+readers and exchange each word in $P$ with its counterpart in $T$.
+The loss sees the same two demonstrations in the opposite order.
+The common adapter preserves a further symmetry that the contrast
+adapter breaks.
+
+\clearpage
+\subsection*{A symmetry that training cannot break}
+
+Let $R$ permute the eighteen input coordinates by exchanging the two
+tags and the corresponding sky words. Let $Q$ exchange the same words
+in the output vocabulary. Leave the start, end and ice words fixed
+in their respective spaces. These permutations are orthogonal
+involutions. The count table satisfies $QM_0R^\top=M_0$.
+
+\begin{proposition}[An invariant training trajectory]\label{prop:fixed}
+On the balanced batch, simultaneous full-batch gradient descent from
+$a_\pm,b_0=0$ preserves $Ra=\pm a$ and $Qb=\pm b$ in exact arithmetic.
+The common initialization gives $m_c=m_s=0$ at every step.
+\end{proposition}
+\begin{proof}
+For $\epsilon=+1$ or $-1$, let $F(a,b)=(\epsilon Ra,\epsilon Qb)$.
+The resulting effective matrix is $QMR^\top$. Applying the same
+permutation to contexts and targets exchanges the two training
+records, hence $L(Fx)=L(x)$ for $x=(a,b)$. Differentiation and
+orthogonality give $\nabla L(Fx)=F\nabla L(x)$. A gradient step
+therefore maps any fixed point of $F$ to another fixed point. The
+chosen initialization is fixed for its own sign.
+
+For either sign, the effective matrix preserves the exchange of readers
+and words, so $m_s=-m_c$. For the common sign we also have $a_c=a_s$.
+The base has identical audience columns. All conditionals therefore
+coincide across readers, giving $m_s=m_c$. Together these equalities
+force both margins to vanish.
+\end{proof}
+
+\subsection*{Why even the contrast adapter affects ice}
+
+For the minus sign, $a$ is zero on the start and ice coordinates,
+while $b$ is zero on ice words and end. On the ice path the target
+logit never changes. At each of its contexts the base distribution
+$p$ is symmetric under $Q$. Thus $\mathbb E_p b_J=0$ and
+\[
+ \frac{Z_{\rm adapted}}{Z_{\rm base}}
+ =\mathbb E_{J\sim p}\exp(\gamma a_{\rm tag}b_J)
+ \ \ge\ \exp(\gamma a_{\rm tag}\mathbb E_p b_J)=1 .
+\]
+This is Jensen's inequality. With a nonconstant shift the inequality
+is strict. A larger denominator lowers the target probability. This
+comparison is to the base. It makes no monotonicity claim between
+successive updates.
+
+\clearpage
+\subsection*{What must be merged, and what stays in memory?}
+
+To deploy one trained adapter, form $M_{\rm merged}=M_0+\gamma BA$.
+Matrix multiplication distributes over addition, so in exact arithmetic
+$M_{\rm merged}h=M_0h+\gamma B(Ah)$ for every $h$. Our code uses the
+transpose convention and rank one.
+
+\sourcepart{05_lora}{9}{18}{Initialize and merge with the same scale used in training.}{merge}
+\sourcepart{05_lora}{40}{45}{Compare the merged table to an independent forward expression.}{merge-check}
+
+Omitting $\gamma$ halves the correction in this run. An initialization
+test would pass even with this bug because $b_0=0$. We need at least
+one nonzero update to test a merge. Saving only the merged table is
+sufficient for this inference calculation. To continue training the
+same factors we must preserve their individual values.
+
+\subsection*{Counting the bytes}
+
+A rank-$r$ update to a $d\times k$ matrix trains $r(d+k)$ scalars.
+Multiplying by the number of adapted projections matters. For 96
+layers of square width 12,288 at rank eight, one projection per layer
+uses $18{,}874{,}368$ entries. All four attention projections would
+use $75{,}497{,}472$~\citep[Table~5]{lora}. The frozen base, activations
+and working buffers remain part of the memory budget.
+
+QLoRA stores a quantized frozen base, dequantizes blocks for computation
+and learns adapter weights~\citep[Sec.~3]{qlora}. With four-bit NF4
+codes and one 32-bit scale per 64 weights, scales cost $32/64=0.5$
+extra bits per weight. Quantizing scales to eight bits with one
+second-level 32-bit scale per 256 blocks gives
+$8/64+32/(64\cdot256)\simeq0.127$ extra bits. Paged optimizers help
+handle spikes in optimizer memory. These are separate mechanisms.
+A zero adapter recovers the dequantized base, which may differ from the
+original full-precision weights. Our lab uses ordinary floating point.

@@ -6,6 +6,7 @@ all: book
 
 chapter:
 	$(PYTHON) book/saim/tools/run_chapter.py 1 --check
+	$(PYTHON) book/saim/tools/run_chapter.py 2 --check
 
 check: chapter
 	$(PYTHON) book/saim/tools/sync_listings.py

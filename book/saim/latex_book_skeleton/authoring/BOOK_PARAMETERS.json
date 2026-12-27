@@ -4,7 +4,7 @@
   "chapters_planned": 12,
   "sections_per_chapter": 6,
   "exercises_per_chapter": 15,
-  "draft_chapters": ["01"],
+  "draft_chapters": ["01", "02"],
   "reader_python_minimum": "3.10",
   "experiment": {
     "task": "sky-audience",
@@ -18,5 +18,18 @@
     "learning_rate": 1.0,
     "reduction": "sum over tokens including end, mean over demonstrations",
     "evidence": "measured on three authored sentences"
+  },
+  "supervised": {
+    "start": "same smoothed counts as Chapter 1",
+    "schedule": "balanced",
+    "reduction": "mean over assistant targets including observed stops",
+    "targets_per_step": 12,
+    "updates": 4,
+    "learning_rate": 1.0,
+    "optimizer": "full-batch gradient descent",
+    "retention": "ice under both tags, seen in pretraining and excluded from SFT",
+    "adapter_rank": 1,
+    "adapter_scales": [2, 1],
+    "parent": "book/saim/reference/ch02/sft_parent.json"
   }
 }

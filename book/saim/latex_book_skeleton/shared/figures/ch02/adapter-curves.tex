@@ -1,0 +1,42 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\foreach \off/\head in {0/{Loss per target (nats)},75/{Child margin (nats)}}{
+ \begin{scope}[shift={(\off,0)}]
+ \node[font=\small\bfseries] at (29,52) {\head};
+ \foreach \x in {0,...,4}{
+  \draw[Rule] (14*\x,0)--(14*\x,44);
+  \node[anchor=north] at (14*\x,-1) {$\x$};
+ }
+ \node at (28,-11) {Updates};
+ \end{scope}
+}
+\foreach \y/\n in {0/0.55,20/0.65,40/0.75}{
+ \draw[Rule] (0,\y)--(56,\y);
+ \node[anchor=east] at (-1,\y) {$\n$};
+}
+\foreach \y in {0,...,3}{
+ \draw[Rule] (75,14*\y)--(131,14*\y);
+ \node[anchor=east] at (74,14*\y) {$\y$};
+}
+\draw[Primary,very thick] (0,39.61)--(14,29.154)--(28,20.118)--(42,11.4)--(56,3.11);
+\draw[Secondary,very thick,dashed] (0,39.61)--(14,34.726)--(28,30.576)--(42,26.72)--(56,23.064);
+\draw[Primary,very thick] (75,0)--(89,9.3408)--(103,18.4856)--(117,28.6076)--(131,39.9854);
+\draw[Secondary,very thick,dashed] (75,0)--(131,0);
+\foreach \j/\m/\common/\d in {0/.74805/.74805/0,1/.69577/.72363/.6672,2/.65059/.70288/1.3204,3/.60700/.68360/2.0434,4/.56555/.66532/2.8561}{
+ \fill[Primary] (14*\j,200*\m-110) circle (2pt);
+ \fill[Primary] (75+14*\j,14*\d) circle (2pt);
+ \fill[Secondary] (14*\j-.63,200*\common-110.63) rectangle ++(1.26,1.26);
+ \fill[Secondary] (74.37+14*\j,-.63) rectangle ++(1.26,1.26);
+}
+\draw[Primary,very thick] (25,-20)--(34,-20);
+\node[anchor=west,text=Primary] at (35,-20) {Contrast};
+\draw[Secondary,very thick,dashed] (76,-20)--(85,-20);
+\node[anchor=west,text=Secondary] at (86,-20) {Common};
+\end{tikzpicture}
+\caption[Loss can fall with both rankings tied]{\MeasuredTag\quad
+The same two replies, $\eta=1$, $\gamma=2$ and 34 trainable numbers
+in each run. The student margin equals the negative of the child
+margin. Both common-direction margins stay at zero.}
+\label{fig:two-lora}
+\end{figure}

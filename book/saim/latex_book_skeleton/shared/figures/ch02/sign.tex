@@ -1,0 +1,30 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\fill[SAIMLavenderLight] (38.182,-25) rectangle (70,25);
+\foreach \y/\t in {-25/-0.02,0/0,25/0.02}{
+ \draw[Rule] (0,\y)--(112,\y);
+ \node[anchor=east] at (-1,\y) {$\t$};
+}
+\foreach \x in {0,38.182,56,70,112}{
+ \draw[Rule] (\x,-25)--(\x,25);
+}
+\foreach \x/\t in {0/0.40,38.182/{5/11},56/0.48,70/0.50,112/0.56}
+ \node[anchor=north] at (\x,-26) {$\t$};
+\draw[Ink,thin] (0,0)--(112,0);
+\draw[Primary,very thick] (0,-22.7273)--(112,13.6364);
+\draw[Secondary,very thick,dashed] (0,-12.5)--(112,24.1667);
+\node[anchor=west,text=Primary] at (113,13.6364) {Token};
+\node[anchor=west,text=Secondary] at (113,24.1667) {Record};
+\node[anchor=west,font=\footnotesize\bfseries] at (0,32) {Derivative with respect to $w$};
+\draw[Muted,densely dotted] (56,-25)--(56,25);
+\fill[Primary] (56,-4.5455) circle (2.3pt);
+\fill[Secondary] (56,5.8333) circle (2.3pt);
+\node at (56,-36) {Probability of \texttt{around} after \texttt{light}};
+\end{tikzpicture}
+\caption[The interval of opposite updates]{\IllustrativeTag\quad
+The curves in \eqref{eq:sign} cross zero at $1/2$ and $5/11$.
+The shaded interval separates these roots. At the two dots, the same
+eleven targets give derivatives of opposite signs.}
+\label{fig:sign}
+\end{figure}

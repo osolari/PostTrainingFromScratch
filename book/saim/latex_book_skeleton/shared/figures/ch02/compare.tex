@@ -1,0 +1,28 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
+\node[anchor=east,font=\footnotesize\bfseries] at (30,35) {Schedule};
+\node[anchor=west,text=Muted] at (34,35) {Technical favored};
+\node[anchor=east,text=Muted] at (137,35) {Plain favored};
+\foreach \x in {-1,0,1,2}{
+ \draw[Rule] (63+30*\x,-1)--(63+30*\x,30);
+ \node[anchor=north] at (63+30*\x,-1.5) {$\x$};
+}
+\draw[Ink,thin] (63,-1)--(63,30);
+\foreach \y/\name/\c/\s in {25/Balanced/.5967/-.5967,15/Repeat/2.2804/1.2225,5/Swap/-.5967/.5967}{
+ \node[anchor=east] at (30,\y) {\name};
+ \draw[RuleDark,thick] (63+30*\c,\y)--(63+30*\s,\y);
+ \fill[Primary] (63+30*\c,\y) circle (2.5pt);
+ \fill[Secondary] (62.05+30*\s,\y-.95) rectangle ++(1.9,1.9);
+}
+\fill[Primary] (31,-13) circle (2.5pt);
+\node[anchor=west] at (33,-13) {Child margin};
+\fill[Secondary] (80,-14) rectangle ++(1.9,1.9);
+\node[anchor=west] at (83,-13) {Student margin};
+\end{tikzpicture}
+\caption[Coverage and label reversal]{\MeasuredTag\quad
+Two margins in nats per schedule after full tuning. A correct pair
+puts the circle to the right of zero and the square to the left.
+Rewording coincides with the balanced row.}
+\label{fig:compare}
+\end{figure}

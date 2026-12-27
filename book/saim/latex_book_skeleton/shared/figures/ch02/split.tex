@@ -1,0 +1,22 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+ rowbox/.style={minimum height=8mm,minimum width=30mm,rounded corners=1.5pt},
+ top/.style={font=\footnotesize\bfseries,text=Muted}]
+\foreach \x/\t in {16/Content,62/Prompt key,115/Supervised split}
+ \node[top] at (\x,41) {\t};
+\node[rowbox,fill=SAIMLavenderLight] (sky) at (16,25) {Blue sky};
+\node[rowbox,fill=LightPanel] (ice) at (16,3) {Ice};
+\node[rowbox,fill=SecondaryPale] (train) at (115,25) {Train};
+\node[rowbox,fill=PositivePale] (valid) at (115,3) {Validation};
+\foreach \k/\y/\u/\v in {ask/31/sky/train,again/19/sky/train,recall/3/ice/valid}{
+ \node[rowbox,draw=Rule] (\k) at (62,\y) {\texttt{\k}};
+ \draw[arrPrimary] (\u.east) -- (\k.west);
+ \draw[arrSecondary] (\k.east) -- (\v.west);
+}
+\end{tikzpicture}
+\caption[Keeping prompt variants together]{Each path inherits its split
+from the content on the left. Each prompt can be paired with either
+reader. Two wordings of the sky prompt still give just one topic.}
+\label{fig:split}
+\end{figure}

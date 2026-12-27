@@ -1,0 +1,9 @@
+step   train    ice   (nats/target)
+   0  0.74805  0.74805
+   1  0.70728  0.76475
+   2  0.67011  0.78121
+   3  0.63615  0.79741
+   4  0.60504  0.81331
+reload and resumed weights identical
+child   P(Air)=0.354046 draw: Ice melts in favors shorter wavelengths
+student P(Air)=0.258215 draw: Ice melts in shorter wavelengths

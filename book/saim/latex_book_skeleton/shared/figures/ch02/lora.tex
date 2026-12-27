@@ -1,0 +1,24 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+ op/.style={rounded corners=1.4pt,minimum height=11mm,minimum width=27mm,align=center,inner sep=2pt},
+ dim/.style={font=\footnotesize,text=Muted}]
+\node[align=center] (x) at (6,0) {$h$};
+\node[op,fill=LightPanel,draw=Rule,minimum width=45mm] (w) at (66,15) {Frozen $M_0$\\$16\times18$};
+\node[op,fill=SAIMLavenderLight,text=Primary] (a) at (36,-13) {$A$\\$r\times18$};
+\node[op,fill=SecondaryPale,text=Secondary] (b) at (87,-13) {$B$\\$16\times r$};
+\node[draw=Primary,circle,inner sep=1.5pt] (add) at (120,0) {$+$};
+\node (z) at (138,0) {$z$};
+\draw[arr,rounded corners=1.4pt] (x)--(15,0)|-(w);
+\draw[arrPrimary,rounded corners=1.4pt] (15,0)|-(a);
+\draw[arrSecondary] (a)--node[above,dim] {$r$ values} (b);
+\draw[arr,rounded corners=1.4pt] (w)-|(add);
+\draw[arrSecondary,rounded corners=1.4pt] (b.east)--node[above] {$\times\gamma$} (120,-13)--(add);
+\draw[arr] (add)--(z);
+\node[dim] at (66,-25) {Trainable branch};
+\end{tikzpicture}
+\caption[Two paths from the context to the logits]{The frozen path
+retains its original prediction. At rank one the lower path sends just
+one scalar between the two factors. The paths add before the softmax.}
+\label{fig:lora}
+\end{figure}

@@ -1,0 +1,23 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+ stage/.style={minimum height=13mm,minimum width=33mm,rounded corners=2pt,align=center,inner sep=1.8mm},
+ lab/.style={font=\footnotesize,text=Muted}]
+\node[stage,draw=Rule,fill=LightPanel] (base) at (18,14) {Count model\\$\Theta_0$};
+\node[stage,fill=Primary,text=white] (sft) at (70,14) {Saved policy\\$\Theta_4$};
+\node[stage,draw=Secondary,fill=SecondaryPale] (fixed) at (125,32) {Reference\\keep fixed};
+\node[stage,draw=Primary,fill=SAIMLavenderLight] (train) at (125,14) {Policy copy\\can change};
+\node[stage,draw=Positive,fill=PositivePale] (pool) at (125,-4) {Candidate\\replies};
+\node[stage,draw=Rule] (data) at (70,40) {$(c,P),\ (s,T)$};
+\draw[arrPrimary] (base)--node[above,lab] {4 steps} (sft);
+\draw[arrSecondary,dashed] (data)--(sft);
+\draw[arrPrimary,rounded corners=2pt] (sft.east)--(97,14)|-(fixed);
+\draw[arrPrimary] (sft.east)--(train);
+\draw[arrSecondary,dashed,rounded corners=2pt] (sft.south)--(70,-4)--node[below,lab] {sample} (pool);
+\end{tikzpicture}
+\caption[What passes to the next stage?]{Solid arrows carry parameters.
+Dashed arrows carry examples. A reference can remain fixed as a
+separate policy changes. The replies still need labels before we can
+fit a preference model.}
+\label{fig:sftparent}
+\end{figure}

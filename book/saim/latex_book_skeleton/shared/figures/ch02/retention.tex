@@ -1,0 +1,29 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=23mm,y=240mm,font=\footnotesize]
+\foreach \y in {0.60,0.65,0.70,0.75,0.80}{
+ \draw[Rule] (0,\y)--(4,\y);
+ \node[anchor=east] at (-0.04,\y) {$\y$};
+}
+\foreach \x in {0,...,4}{
+ \draw[Rule] (\x,.59)--(\x,.83);
+ \node[anchor=north] at (\x,.59) {$\x$};
+}
+\node[anchor=west,font=\footnotesize\bfseries] at (-.08,.855) {Negative log likelihood per target (nats)};
+\node at (2,.55) {Completed updates};
+\draw[Primary,very thick] (0,.74805)--(1,.70728)--(2,.67011)--(3,.63615)--(4,.60504);
+\draw[Secondary,very thick,dashed] (0,.74805)--(1,.76475)--(2,.78121)--(3,.79741)--(4,.81331);
+\foreach \x/\train/\ice in {0/.74805/.74805,1/.70728/.76475,2/.67011/.78121,3/.63615/.79741,4/.60504/.81331}{
+ \fill[Primary] (\x,\train) circle (2.3pt);
+ \fill[Secondary] ([xshift=-1.8pt,yshift=-1.8pt]\x,\ice) rectangle ([xshift=1.8pt,yshift=1.8pt]\x,\ice);
+}
+\node[anchor=west,text=Secondary,font=\small\bfseries] at (4.05,.81331) {Ice};
+\node[anchor=west,text=Primary,font=\small\bfseries] at (4.05,.60504) {Sky};
+\node[anchor=west,text=Muted] at (1.06,.735) {Lower is better};
+\end{tikzpicture}
+\caption[Training and retention over four steps]{\MeasuredTag\quad
+Both curves start at the count model. The solid line follows the two
+training replies. The dashed line follows the same ice sentence under
+each tag. The horizontal scale counts optimizer updates.}
+\label{fig:retention}
+\end{figure}

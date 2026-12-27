@@ -1,0 +1,125 @@
+\clearpage
+\section*{Exercises}
+\phantomsection
+\addcontentsline{toc}{section}{Exercises}
+\markboth{Chapter 2 exercises}{}
+Use the original count model and natural logarithms unless specified.
+Count the end marker once per completed reply.
+
+\begin{exercise}[What changes when turns are joined?]\label{ex:sft-message-count}
+Merge $(c,P)$ and $(s,T)$ into a single dialogue in that order.
+Which of $L_{\rm sum},L_{\rm tok},L_{\rm rec}$ change for this
+two-turn batch? What assumption about the encoder matters?
+\hyperref[sol:sft-message-count]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A split with a fixed size]\label{ex:sft-split-risk}
+A dataset has twelve records. Four are versions of the same item.
+Choose six training records uniformly without replacement. What is the
+probability that this item occurs on both sides? Why does the independent
+assignment formula give a different answer?
+\hyperref[sol:sft-split-risk]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A mask one slot late]\label{ex:sft-misaligned}
+Shift the labels in \tok{MULTI} correctly but use $m_i$ at prediction
+$i$. Name the lost targets and the illegal target. Would a test on
+just the last word of each reply catch the bug?
+\hyperref[sol:sft-misaligned]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A censored reply]\label{ex:sft-crop}
+A loader retains four visible words of $P$ and appends a stop.
+At the base, how many extra nats does this add relative to scoring
+the four observed targets? What derivative does it invent for
+$W_{\mathrm{light},\mathrm{end}}$?
+\hyperref[sol:sft-crop]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Can a masked input matter?]\label{ex:sft-masked-path}
+A masked prompt state $h$ is scalar. Later logits for two words are
+$(2h,0)$ and the first is the target. Compute the derivative with
+respect to $h$ at zero. Explain the effect of blocking that dependency.
+\hyperref[sol:sft-masked-path]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{Losses and training}
+
+\begin{exercise}[Which mean does a random batch estimate?]\label{ex:sft-estimand}
+Suppose the population contains equal numbers of $P$ and $H$ records.
+Draw one record per step. Which mean gradient is unbiasedly estimated
+by dividing by the observed length? Give an unbiased one-record
+estimator for the population token gradient.
+\hyperref[sol:sft-estimand]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Competing stops]\label{ex:sft-prior}
+Hold every other entry fixed and optimize only $w$ in
+\eqref{eq:sign}. Starting with the other fifteen weights equal to one
+after exponentiation, find both optimal logits. Is either optimal
+probability of stopping equal to $1/2$?
+\hyperref[sol:sft-prior]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A pattern that slips through testing]\label{ex:sft-micro}
+An implementation averages the two microbatch means. Give one batch
+on which it passes and one on which it fails. Compute the signed
+error in the derivative in \eqref{eq:sign} at the base.
+\hyperref[sol:sft-micro]{Solution.}
+\end{exercise}
+
+\begin{exercise}[What changes after the first row?]\label{ex:sft-sequential}
+Let $g_1,g_2$ be smooth gradients at the same point. Compare a step on
+their average with consecutive steps of size $\eta/2$ on the two
+losses. Give the leading difference and its dependence on order.
+\hyperref[sol:sft-sequential]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A checkpoint that looks right]\label{ex:sft-resume}
+A momentum optimizer uses $v_{k+1}=\mu v_k+g_k$ and
+$\theta_{k+1}=\theta_k-\eta v_{k+1}$. A restart restores only
+$\theta_k$. Which test in the replay protocol can still pass? Find
+the first parameter discrepancy.
+\hyperref[sol:sft-resume]{Solution.}
+\end{exercise}
+
+\clearpage
+\section*{Adapters and evidence}
+
+\begin{exercise}[An adapter that never moves]\label{ex:sft-dead}
+A merge test at initialization passes. After ten steps the model
+still equals the base. Give two distinct causes involving the factors
+or their gradients, and one check that distinguishes them.
+\hyperref[sol:sft-dead]{Solution.}
+\end{exercise}
+
+\begin{exercise}[How many directions are visible?]\label{ex:sft-gauge}
+At nonzero $a,b$, scaling one factor and inversely scaling the other
+leaves their product fixed. Using Chapter~\ref{ch:audience}'s full design
+$\mathsf X$ and centering matrix $C$, count the dimensions of nonzero
+centered rank-one updates. What is the Jacobian rank at $b=0$?
+\hyperref[sol:sft-gauge]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Matching effective step size]\label{ex:sft-scale-match}
+Compare $(\gamma,\eta)=(2,1/4)$ and $(1,1)$ from the same
+nonzero $a_0$ with $b_0=0$. Are the effective matrices and individual
+factors identical after one step? What should a merge regression test use?
+\hyperref[sol:sft-scale-match]{Solution.}
+\end{exercise}
+
+\begin{exercise}[Breaking the symmetry]\label{ex:sft-symmetry}
+Give one intervention that invalidates the common-direction proof
+without changing the number of presentations. Give another that
+changes the text of the request while preserving the proof.
+\hyperref[sol:sft-symmetry]{Solution.}
+\end{exercise}
+
+\begin{exercise}[A fair comparison after SFT]\label{ex:sft-parent}
+Two preference learners start from different SFT runs. One is
+evaluated by choosing among eight candidates and the other by one
+draw. Design a comparison that separates the parent, training method
+and selection effects.
+\hyperref[sol:sft-parent]{Solution.}
+\end{exercise}

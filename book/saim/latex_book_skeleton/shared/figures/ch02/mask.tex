@@ -1,0 +1,29 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+ cell/.style={minimum width=10.9mm,minimum height=7.5mm,rounded corners=1pt,inner sep=0pt},
+ head/.style={anchor=east,text=Muted,font=\footnotesize\bfseries}]
+\foreach \y/\n in {31/Field,19/Input,0/Label,-11/Score}
+ \node[head] at (19,\y) {\n};
+\foreach \i/\n/\id/\lab in {0/sys/16/x,1/user/17/x,2/child/18/x,3/ask/22/x,4/asst/20/0,5/Air/0/1,6/spreads/1/2,7/blue/2/3,8/light/3/4,9/around/4/15}{
+ \begin{scope}[shift={({26+12.45*\i},0)}]
+ \node[font=\scriptsize] at (0,31) {\n};
+ \node[cell,fill=SAIMLavenderLight] (in\i) at (0,19) {$\id$};
+ \ifnum\i<4
+  \node[cell,fill=LightPanel,text=Muted] at (0,0) {$\bot$};
+  \node[text=Muted] at (0,-11) {0};
+ \else
+  \node[cell,fill=Secondary,text=white] (out\i) at (0,0) {$\lab$};
+  \draw[arrSecondary] (in\i.south) -- (out\i.north);
+  \node[text=Secondary,font=\small\bfseries] at (0,-11) {1};
+ \fi
+ \end{scope}
+}
+\draw[Primary,line width=.65pt,rounded corners=1.3pt] (69.75,-5) rectangle (81.85,24);
+\end{tikzpicture}
+\caption[The assistant marker predicts the first word]{The outlined
+column predicts ID 0 from the start context. ID 0 denotes a real word.
+The last column predicts the stop, ID 15. Only blue cells contribute
+to the objective.}
+\label{fig:mask}
+\end{figure}

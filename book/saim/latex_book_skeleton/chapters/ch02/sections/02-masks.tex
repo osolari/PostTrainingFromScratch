@@ -1,0 +1,117 @@
+\clearpage
+\section{Which token supplies the label?}
+\label{sec:sft-mask}
+
+Give the words their zero-based positions in Chapter~\ref{ch:audience}'s
+vocabulary. The word \tok{Air} is 0, \tok{Rayleigh} is 5, \tok{Ice}
+is 10 and the end marker is 15. IDs above 15 describe the structure
+of a record. Only the first sixteen IDs can be generated.
+
+\begin{table}[!ht]
+\caption[The chat encoding]{One code per field keeps the bookkeeping
+visible. The system field stands for a fixed instruction to explain
+the answer to the specified reader.}
+\label{tab:fields}
+\centering
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+\SAIMTableHead{Field} & \SAIMTableHead{IDs} & \SAIMTableHead{Meaning}\\
+\midrule
+Roles & $16,17,20$ & System, user, assistant \\
+Reader & $18,19$ & Child, student \\
+Padding & $21$ & An unused input slot \\
+Prompt & $22,23,24$ & \tok{ask}, \tok{again}, \tok{recall} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We keep two arrays in lockstep. The first holds token IDs. The second
+names the reader for each assistant target and holds \texttt{None}
+elsewhere. This second array is training metadata. Its tag is copied
+from the preceding request, so the model never needs the future answer
+to determine the reader.
+
+\sourcepart{02_masks}{19}{29}{Append the end marker to every answer before shifting.}{serialize}
+
+\subsection*{A mask belongs to the predicted token}
+
+Write $t_0,\ldots,t_{K-1}$ for the serialized record. Set $m_j=1$ if
+position $j$ is an assistant word or its end marker, and zero otherwise.
+At input position $i$ the next label is
+\begin{equation}\label{eq:mask}
+ \lambda_i=\begin{cases}
+   t_{i+1} & m_{i+1}=1,\\
+   \bot & m_{i+1}=0,
+ \end{cases}
+ \qquad 0\le i<K-1.
+\end{equation}
+The program writes $-100$ for $\bot$. This value never indexes the
+vocabulary. A mask based on $m_i$ would omit the first word after every
+assistant marker. At an internal turn boundary it could also score a
+user marker as though it were an answer.
+
+\clearpage
+\subsection*{Reading the first six predictions}
+
+Find 20 in the input row of Figure~\ref{fig:mask}. This is the
+assistant marker. It supplies the start context used to predict
+\tok{Air}. The prediction immediately \emph{before} 20 has no loss.
+This distinction is easy to miss when the two arrays have the same shape.
+
+\input{shared/figures/ch02/mask}
+
+\sourcepart{02_masks}{32}{45}{Align roles, targets and contexts in \texttt{step\_02\_masks.py}.}{shift-two}
+
+We shift each record separately, then pad the short rows on the right.
+A padding slot has input 21 and label $\bot$. At every active position
+the model sees the reader and either the previous word or the start
+marker. Reading only the six active columns gives exactly the transitions
+of Figure~\ref{fig:shift}. Their summed loss must still be $4.488283$
+nats at initialization.
+
+\transcript[lastline=5]{02_masks}
+
+In \tok{MULTI}, the end of the first reply is an active target. As an
+input it precedes a user marker, so that next prediction is ignored.
+The second assistant marker resets the context and the reader changes
+to \tok{student}. There are twelve active targets in this one row.
+
+\clearpage
+\subsection*{What happens at the boundary of a batch?}
+
+Suppose a length limit counts raw IDs, including all role markers.
+At five IDs the entire child request and assistant marker fit, but
+there is no target. At nine IDs four targets survive. The next word
+is unavailable. Where would a stop target come from?
+
+\input{shared/figures/ch02/branch}
+
+\transcript[firstline=6]{02_masks}
+
+The lab rejects any record that its own length limit would cut.
+A cut made upstream is invisible unless the producer records it.
+Given just the four words, our serializer would append a stop and
+turn the fragment into a false demonstration.
+
+With a known cut we could instead score the observed transitions
+as a prefix event, as in Section~\ref{sec:score}. Discarding long
+records can bias the training distribution toward short replies.
+
+\subsection*{Does a masked token receive a gradient?}
+
+At an ignored position the derivative with respect to that position's
+output logits is zero. In a model with attention, a hidden state $h_i$
+at that same position can still influence later scored logits $z_j$.
+For a causal network, writing $J_{ji}$ for the total Jacobian of $z_j$
+with respect to $h_i$, the contribution is
+\[
+ \nabla_{h_i}\mathcal L
+ =\sum_{j\ge i:\,m_{j+1}=1} J_{ji}^{\top}
+       (p_j-e_{t_{j+1}}).
+\]
+Here $j$ indexes predictions before padding, $p_j$ is the softmax
+of $z_j$ and the loss is a sum. A loss mask selects terms. An attention
+mask selects which earlier states a prediction can use. Packing
+independent conversations into one stream requires enforcing that
+separation if the packed result is to equal separate runs. Our bigram
+resets explicitly at each reply.

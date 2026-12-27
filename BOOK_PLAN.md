@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
+[Reading edition status](BOOK_STATUS.md) · [Chapter 1](book/saim/latex_book_skeleton/chapters/ch01/chapter.tex) · [Chapter 2](book/saim/latex_book_skeleton/chapters/ch02/chapter.tex) · [72 section tasks](book/saim/section_data/section_status.csv) · [Source map](docs/import-map.csv) · [Survey index](docs/survey-index.csv) · [Import decisions](docs/IMPORT.md)
 
 ## What changes when a model learns from feedback?
 
@@ -14,7 +14,7 @@ The scientific source is Omid Shams Solari’s *Post-Training Techniques for Lar
 
 ## The reader's laboratory
 
-**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapter 1 runs on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
+**Keep the required example tiny.** Start with a word-level causal model trained locally on a small corpus. Three five-word sentences yield 15 words plus a stop token. The model adds the previous-word row and an audience row from a table of 18 × 16 = 288 numbers. It sees only a tag for the intended audience and the previous word. Two short answers, two audience settings and one update are enough to measure the effect. Chapters 1 and 2 run on a CPU with the Python standard library. Readers can inspect every probability without downloading a model or dataset.
 
 Keep the same response boundaries, likelihood calculation and before-and-after test when moving to tensors. Use small, bounded CPU experiments for the core algorithms. Introduce PyTorch where it helps with batching, differentiation and training. Treat larger pretrained models, fresh AI judgments and accelerator runs as optional extensions. A recorded teacher response can demonstrate an objective as long as its provenance is clear. Measure transfer separately from the ability to fit an example already seen.
 
@@ -66,7 +66,7 @@ Survey §4 and Appendix E.2. Which next-token predictions should a demonstration
 5. **Parameter-efficient updates.** Derive the low-rank update including the scale α/r. Count trainable weights, trace gradients at initialization and test weight merging. Explain the memory trade-offs in QLoRA.
 6. **How much data?** Use FLAN and LIMA to motivate separate tests of volume, quality and diversity. Hold the initialization and token budget fixed when comparing full tuning with adapters.
 
-**Experiment.** Verify that adding an inactive adapter leaves all logits unchanged. Compare the base and tuned models on prompt following and retention. Freeze one reproducible SFT checkpoint as the common parent for later chapters.
+**Experiment.** The [unequal replies](book/saim/reference/ch02/step_03_loss.txt) give opposite gradient signs for the same weight when the conditional probability of “around” lies between 5/11 and 1/2. On the original balanced pair, [four supervised steps](book/saim/reference/ch02/step_06_compare.txt) lower the sky loss from 0.74805 to 0.60504 nats per target while the familiar ice loss rises to 0.81331. A symmetry proof explains why one rank-one initialization leaves both rankings tied as its loss falls. The [common parent](book/saim/reference/ch02/sft_parent.json) uses the balanced full update. The [review](reports/C004/README.md) gives the scope of each comparison.
 
 ## Part II · Learning from human preferences
 

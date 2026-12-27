@@ -1,0 +1,7 @@
+input  16 17 18 22 20  0  1  2  3  4
+target  .  .  .  .  0  1  2  3  4 15
+input  16 17 18 22 20  0  1  2  3 21
+target  .  .  .  .  0  1  2  3 15  .
+turn starts child student
+limit 5 rejected: no targets
+limit 9 rejected: partial dialogue

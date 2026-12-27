@@ -1,0 +1,149 @@
+\clearpage
+\section{How much did the demonstrations teach?}
+\label{sec:sft-compare}
+
+Suppose we can afford eight presentations of six-target replies.
+We could repeat the best demonstration we have. We could show one
+for each reader. Or we could double the number of written prompts by
+asking each question another way. Which change will survive our
+encoder?
+
+\subsection*{Counting examples at three levels}
+
+Each run begins with the same count model. The reference schedule
+presents $(c,P)$ and $(s,T)$ at every update. The sixth program changes
+one feature of this schedule at a time.
+
+\sourcepart{06_compare}{13}{30}{Two responses at every update, with four choices of data.}{schedule}
+
+\begin{table}[!ht]
+\centering
+\caption[Eight presentations, different evidence]{Counts of distinct
+single-turn records in the training schedule. A visible pair consists
+of the tag and reply after the prompt key has been discarded. The
+last column counts agreements with our two editorial judgments.}
+\label{tab:mix}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrc@{}}
+\toprule
+Schedule & Prompt keys & Records & Visible pairs & Agreements\\
+\midrule
+Balanced & 1 & 2 & 2 & $8/8$\\
+Repeat child & 1 & 1 & 1 & $8/8$\\
+Swap replies & 1 & 2 & 2 & $0/8$\\
+Reword & 2 & 4 & 2 & $8/8$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The repeat schedule has perfect agreement on the only reader it sees.
+It removes the student and doubles the weight of the child. A difference
+from the balanced run cannot isolate a pure effect of duplicate count.
+The swap changes the associations while preserving the marginal
+counts of tags and texts.
+
+\clearpage
+\subsection*{Comparing all runs on the same requests}
+
+The first two numeric columns give $m_c$ and $m_s$ in nats. We want a positive
+child margin and a negative student margin. The last two columns
+give mean token losses on the original balanced sky pair and the ice
+probes. Even when the training labels are reversed, the evaluation
+keeps the original assignments. All trained rows use four steps of
+size one and 48 supervised targets.
+
+\transcript{06_compare}
+
+\textbf{What changed with the labels?} The swap run scores better
+than the base on sky loss. It also gets both rankings wrong. A model
+can increase the probability of both sky texts while learning the
+wrong association with the reader. Rewording gives the same 288
+weights as balanced training.
+The program checks equality before rounding.
+
+\textbf{What changed with the optimizer's coordinates?} The first
+three rows after \tok{full} use the balanced data and rank one.
+The common direction improves the sky loss but leaves both audiences
+tied. The contrast direction separates them. Changing just its scale
+from two to one reduces the child margin from $2.8561$ to $0.6949$.
+A comparison at one learning rate mixes the effects of the allowed
+directions and the size of the effective step.
+
+\input{shared/figures/ch02/compare}
+
+\clearpage
+\subsection*{What would count as evidence about scale?}
+
+Our rewording result is an equality about an encoder. To study new
+instructions we would need a model that can distinguish their wording
+and many independent tasks. Three studies illustrate how much the
+meaning of an example depends on the experimental design.
+
+\textbf{FLAN.} Wei and colleagues organized 62 datasets into twelve
+task clusters. Their 137-billion-parameter model surpassed zero-shot
+175-billion-parameter GPT-3 on 20 of 25 evaluated datasets. The
+evaluation used separate instruction-tuning runs for held-out clusters
+and development data for prompt selection~\citep[Secs.~2--3]{flan}.
+The number 20 counts datasets. A single checkpoint trained on every
+cluster would ask a different question.
+
+\textbf{T0.} In a study of prompted multitask training, the authors
+varied how tasks were phrased and reported the median and interquartile
+range across evaluation prompts~\citep[Secs.~3 and 5]{tzero}.
+Selecting a template on development data measures performance with
+that selection procedure. Reporting a distribution across templates
+makes sensitivity to wording visible.
+
+\textbf{LIMA.} The headline model started from LLaMA-65B and used
+1,000 curated demonstrations. Separate ablations used 7B models.
+At 2,000 records, filtered and unfiltered Stack Exchange training
+sets gave mean scores of $3.83$ and $3.33$ respectively under a
+GPT-3.5-based judge. Increasing filtered data from 2,000 to 32,000
+brought little improvement on that measure~\citep[Sec.~5, Figs.~5--6]{lima}.
+The ablation describes those data, models and evaluator. It supplies
+no general stopping rule at 1,000 examples.
+
+\begin{notebox}[A comparison to run on a larger corpus]
+Reserve whole topics. Fix the base, number of optimizer steps and
+active tokens per step. In one comparison replace repeats with new
+examples from the same topics. In a second vary the number of topics
+at fixed record count. In a third compare alternative answers to the
+same requests under a common rubric. Evaluate on the same held-out
+prompts and retain paired differences by topic. Repeat the training
+runs to measure variability from sampling and optimization separately.
+\end{notebox}
+
+\clearpage
+\subsection*{Which checkpoint should the next experiment inherit?}
+
+We designate the four-step full update on the balanced records as the
+common parent. It is the direct continuation of Chapter~\ref{ch:audience}
+and makes no choice of adapter direction. This is a design choice.
+The contrast run achieved a lower training loss.
+
+\input{shared/figures/ch02/parent}
+
+The companion stores the parent in
+\texttt{book/saim/reference/ch02/sft\_parent.json}. To rebuild it
+without overwriting the reference, run
+\begin{lstlisting}[style=console]
+cd book/saim/ch02/01_main-chapter-code
+python3 step_06_compare.py --save my-sft.json
+\end{lstlisting}
+
+The file contains the effective weights and their indexing convention.
+The four updates are specified by \tok{schedule("balanced")}, the
+token reduction, the initial count model and the unit learning rate.
+Matching the saved table fixes all 512 logits. A later experiment must
+also specify the sampling rule and the records it scores.
+
+\begin{keyidea}
+A demonstration gives us one trajectory to imitate. It leaves open
+whether the teacher would prefer it to a particular alternative.
+A comparative judgment lets us test the model's ranking against
+the teacher's choice.
+\end{keyidea}
+
+Suppose we show a teacher two answers sampled from this checkpoint.
+Can we learn a score that predicts the teacher's choice on a fresh
+pair? And if the score predicts pairs well, will it still choose a
+good answer from a larger pool?

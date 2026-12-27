@@ -1,0 +1,27 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
+ cell/.style={inner sep=0pt,minimum width=14mm,minimum height=7.6mm,rounded corners=1.3pt}]
+\foreach \i/\w [count=\idx] in {0/Air,1/spreads,2/blue,3/light,4/around,5/end}{
+  \node[text=Muted] at (37+17*\i,32) {\idx};
+  \foreach \y in {22,11,0}{
+   \ifnum\i<4
+    \node[cell,fill=SAIMLavenderLight] at (37+17*\i,\y) {\w};
+   \fi
+  }
+}
+\foreach \y/\t in {22/Long,11/Short,0/Cut at 9}
+ \node[anchor=east,font=\small\bfseries] at (26,\y) {\t};
+\node[cell,fill=Secondary,text=white] at (105,22) {around};
+\node[cell,fill=Positive,text=white] at (122,22) {end};
+\node[cell,fill=Positive,text=white] at (105,11) {end};
+\node[cell,draw=Rule,text=Muted] at (122,11) {$\bot$};
+\draw[Negative,dashed,thick] (96,-4.7)--(96,4.7);
+\node[text=Negative,anchor=west] at (97,0) {unknown};
+\end{tikzpicture}
+\caption[Stopping and running out of space]{The rows show the targets
+after removing the four ignored predictions at the front. The short
+reply uses ten raw IDs including its end. Its padded input has no
+target ($\bot$). The cut file has only nine IDs.}
+\label{fig:branch}
+\end{figure}

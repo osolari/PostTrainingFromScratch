@@ -1,0 +1,44 @@
+\chapter{Supervised fine-tuning from scratch}
+\label{ch:sft}
+\chaptermark{Supervised fine-tuning}
+\renewcommand{\codechapter}{ch02}
+
+\chapterpromise[One word short]{A training file ends after
+\emph{Air spreads blue light}. Should the model learn to stop there?}
+
+The answer depends on how the file came to end. A teacher might have
+decided that the last word of \emph{Air spreads blue light around}
+was unnecessary. Or a data loader might have run out of room. The
+four visible words are identical. The evidence about the next word
+is quite different.
+
+\input{shared/figures/ch02/cut}
+
+In Chapter~\ref{ch:audience} a demonstration arrived as a pair of
+strings. We knew where the answer began and where it ended. Now we
+receive whole conversations. We must decide which predictions to
+score and how much weight to give each. One of these decisions can
+reverse the direction of a gradient, even with the same text, model
+and learning rate.
+
+\begin{objectives}
+Recover the six predictions of Chapter~\ref{ch:audience} from a chat
+record. Derive two ways to average their losses and test them on unequal
+replies. Train and restore a policy. Explain how two rank-one adapters
+can start with identical predictions and learn different answers.
+\end{objectives}
+
+We keep all 288 numbers of the original model. The six new programs
+run on a CPU with the Python standard library. From the repository root,
+run the chapter with
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 2 --check
+\end{lstlisting}
+
+\input{chapters/ch02/sections/01-records}
+\input{chapters/ch02/sections/02-masks}
+\input{chapters/ch02/sections/03-objective}
+\input{chapters/ch02/sections/04-train}
+\input{chapters/ch02/sections/05-lora}
+\input{chapters/ch02/sections/06-compare}
+\input{chapters/ch02/exercises}

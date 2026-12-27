@@ -1,0 +1,9 @@
+Paris (given)  loss=0.867501  dL/dz=-0.58
+targets=6  total=4.488283
+targets=5  total=6.688973
+mean       nats      g[light,around]
+token   1.016114  +0.00568182
+record  1.042921  +0.01406250
+controlled p(around | light) = 0.48
+token   -0.00363636
+record  +0.00466667

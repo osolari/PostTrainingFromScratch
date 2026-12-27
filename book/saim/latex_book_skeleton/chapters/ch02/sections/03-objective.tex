@@ -1,0 +1,142 @@
+\clearpage
+\section{Who gets equal weight?}
+\label{sec:sft-loss}
+
+Consider a teacher answering a question about the capital of France. The teacher writes \emph{The capital of France
+is Paris.} Treat each word, the period and the end marker as separate
+targets. These eight positions are an illustrative tokenization. Our
+sixteen-token output vocabulary cannot generate this sentence.
+
+\begin{workedbox}
+Suppose the probability of \emph{Paris} at the sixth prediction is
+$0.42$. The loss there is $-\log(0.42)\simeq 0.867501$ nats. By
+Proposition~\ref{prop:gradient}, the derivative with respect to its
+logit is $0.42-1=-0.58$. The other derivatives sum to $0.58$.
+The seven remaining target probabilities are unknown. One token
+probability cannot determine the sentence likelihood.
+\end{workedbox}
+
+A demonstration tells us which tokens the teacher supplied. It gives
+no explicit judgment of \emph{Paris is the capital of France.} Even so,
+predicting \emph{The} at the start competes with starting with
+\emph{Paris}. The effect on an alternative complete reply depends on
+the overlap of their gradients, as in \eqref{eq:alignment}.
+
+\subsection*{Three denominators in common use}
+
+Let $i$ index the $B$ records in a fixed batch. Write $A_i$ for its
+active prediction positions, $n_i=|A_i|>0$, $N=\sum_i n_i$ and
+$L_i=-\sum_{j\in A_i}\log p_{ij}(\lambda_{ij})$. Each end marker counts
+once. Three ways to combine the terms are
+\begin{align}
+ L_{\rm sum}&=\frac{1}{B}\sum_i L_i, \label{eq:sumavg}\\
+ L_{\rm tok}&=\frac{1}{N}\sum_i L_i,\qquad
+ L_{\rm rec}=\frac{1}{B}\sum_i\frac{L_i}{n_i}.\label{eq:twoavg}
+\end{align}
+Chapter~\ref{ch:audience} uses $L_{\rm sum}$, the mean of the
+sequence losses. Its gradient is $N/B$ times that of $L_{\rm tok}$.
+For this batch we can absorb that factor into the learning rate of
+plain gradient descent.
+
+$L_{\rm tok}$ draws a target uniformly from the $N$ targets.
+$L_{\rm rec}$ first draws a record uniformly and then a target from
+that record. With multi-turn records this gives each conversation
+equal weight. Equal weight per reply would require another grouping.
+
+\clearpage
+\subsection*{Why five predictions can cost more than six}
+
+Return to the two complete replies in Figure~\ref{fig:branch}. The
+long one is $P$. Call the shorter one $H$. They share four predictions
+with total loss
+\[
+ K=-\log(17/64)-3\log(17/32)\simeq 3.223237 .
+\]
+The remaining two transitions in $P$ each have probability $17/32$.
+For $H$ the teacher stops after \tok{light}. During pretraining that
+word was always followed by \tok{around}. Only the pseudocount
+makes a stop possible. Consequently
+\[
+ L_P=K-2\log(17/32)\simeq 4.488283,\qquad
+ L_H=K-\log(1/32)\simeq 6.688973.
+\]
+
+\input{shared/figures/ch02/weights}
+
+\begin{proposition}[Length and prediction difficulty]\label{prop:length}
+Let $\bar\ell_i=L_i/n_i$ and $\bar n=N/B$. Under the uniform empirical
+distribution on records,
+\[
+ L_{\rm tok}-L_{\rm rec}=
+        \frac{\operatorname{Cov}(n_i,\bar\ell_i)}{\bar n}.
+\]
+\end{proposition}
+\begin{proof}
+Expand $\mathbb E[n_i\bar\ell_i]=\bar n\mathbb E[\bar\ell_i]+
+\operatorname{Cov}(n_i,\bar\ell_i)$ and divide by $\bar n$. The same
+identity holds coordinate by coordinate for gradients when the mask
+and lengths are fixed.
+\end{proof}
+
+Here the long reply is easier per token. The covariance is negative,
+so token averaging gives the smaller number. On a random minibatch
+the denominator $N$ can itself be random. The expectation of that
+batch ratio need not equal the ratio of population expectations.
+With one record per batch the two means agree on every update,
+whatever the population length distribution.
+
+\clearpage
+\subsection*{Finding the exact point of disagreement}
+
+Focus on $w=W_{\mathrm{light},\mathrm{around}}$. Both replies use this
+row exactly once. Put $p=p_\theta(\mathrm{around}\mid\mathrm{light},c)$.
+The two contributions to the derivative before weighting are $p-1$
+and $p$. Hence
+\begin{equation}\label{eq:sign}
+ \frac{\partial L_{\rm tok}}{\partial w}=\frac{2p-1}{11},
+ \qquad
+ \frac{\partial L_{\rm rec}}{\partial w}
+ =\frac12\left(\frac{p-1}{6}+\frac{p}{5}\right)=\frac{11p-5}{60}.
+\end{equation}
+At the original $p=17/32$, both derivatives are positive. Now vary
+only $w$. The other fifteen unnormalized weights are one each.
+Choosing $w=\log(15\cdot12/13)$ gives $p=12/25=0.48$.
+
+\input{shared/figures/ch02/sign}
+
+\transcript{03_loss}
+
+At $0.48$ the token objective raises $w$ under gradient descent.
+The record objective lowers it. No positive rescaling of the learning
+rate can make those two updates agree. This statement concerns a single
+coordinate. The change in the probability also involves the audience
+row and all the other logits in the normalizer.
+
+\clearpage
+\subsection*{Implementing both objectives}
+
+The third program uses the same loop for both reductions. A target
+receives reciprocal weight $1/N$ or $1/(B n_i)$. We apply that weight
+once to the loss and once to its derivative. In particular the loop
+skips a masked slot before asking for its context or indexing its label.
+
+\sourcepart{03_loss}{12}{33}{A masked forward and backward pass over the same slots.}{sftloss}
+
+\subsection*{An independent check of the gradient}
+
+For $p=17/32$, \eqref{eq:sign} predicts $1/176$ and $9/640$. Check
+these values without differentiating the code. Perturb only $w$,
+holding the two records and both masks fixed, and compute
+\[
+            \frac{L(w+h)-L(w-h)}{2h},\qquad h=10^{-5}.
+\]
+Use the same check at $p=0.48$. If the derivatives agree at the first
+setting but fail at the second, check that the perturbed weights are
+the ones passed to the forward computation. If both means give the
+same answer at both settings, inspect the two denominators.
+
+\begin{notebox}[Try the short reply]
+Open \texttt{book/saim/ch02/masks.html} in the companion. Find the
+label following \tok{light}, then change the averaging rule. Which
+quantity changes even though the label stays fixed?
+\end{notebox}
