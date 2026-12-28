@@ -20,7 +20,7 @@ Discounting only the tail would miss the factor $\gamma^{t-1}$.
 
 The one-step target is $r_t+\gamma\widehat V(s_{t+1})$. Subtract
 the prediction we made before acting to form the temporal-difference
-(TD) residual
+(TD) residual~\citep[Sec.~3]{gae}
 \begin{equation}\label{eq:rl-td}
  \delta_t=r_t+\gamma\widehat V(s_{t+1})-\widehat V(s_t),
  \qquad \widehat V(s_{T+1})=0 .
@@ -66,7 +66,7 @@ include $\delta_{t+j}$ gives $\lambda^j$.
 \input{shared/figures/ch04/horizons}
 
 We have derived the finite-episode form of generalized advantage
-estimation (GAE)~\citep[Sec.~3]{gae},
+estimation (GAE)~\citep[Eq.~16]{gae},
 \begin{equation}\label{eq:rl-gae}
  \widehat A_t^\lambda
   =\sum_{j=0}^{n-1}(\gamma\lambda)^j\delta_{t+j}

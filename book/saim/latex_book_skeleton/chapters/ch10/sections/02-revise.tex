@@ -110,9 +110,9 @@ experiments on repeated updates.
 \clearpage
 \subsection*{Where humans still enter Constitutional AI}
 
-In the harmlessness example a critic can identify how an answer
-might help someone misuse a technique. A revision can address
-the legitimate problem, for instance by suggesting a locksmith.
+In the survey's lock example~\citep[App.~E.7]{survey}, a critic
+flags potential misuse. A revision addresses the legitimate
+problem by suggesting a locksmith.
 A principle guides the change. The supervised learner can train
 on the revision without being given a human-written answer to
 that particular request.
@@ -120,7 +120,7 @@ that particular request.
 \input{shared/figures/ch10/constitution}
 
 In the study by \citet[Secs.~3--4]{bai2022constitutional}, a
-helpful model generated four successive revisions per red-team
+helpful RLHF model made four successive revisions per red-team
 prompt using principles from a set of sixteen. Supervised
 training of a pretrained model used all four revisions as well
 as helpfulness examples. The supervised policy supplied
@@ -131,8 +131,8 @@ of targets.
 The preference model combined 182,831 AI-labeled harmlessness
 comparisons with 135,296 human helpfulness comparisons.
 The policy learned from that reward. Figure~2 of the paper
-compares crowdworker harmlessness ratings at comparable
-helpfulness. It does not measure the price of producing labels.
+compares crowdworker Elo scores for harmlessness at similar
+helpfulness across 52B runs. It gives no annotation costs.
 
 In the sky experiment we retain the original $q$ lists for
 \emph{both} training stages. The next section reuses those

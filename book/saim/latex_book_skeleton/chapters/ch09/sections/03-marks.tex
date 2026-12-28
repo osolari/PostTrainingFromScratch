@@ -7,12 +7,11 @@ Instead, let a small model learn from eight labeled examples.
 We deliberately give it incomplete features. This makes it
 possible to inspect both how it learns and how it fails.
 
-An \emph{outcome reward model} (ORM) sees a complete answer
-and predicts $V$. Our \emph{process reward model} (PRM)
-predicts $C_j$ from a feature available at checkpoint $j$.
-We will score all three checkpoints, including those after
-a mistake. The local labels here come from rules. Other
-experiments may use human judgments or continuation values.
+Our \emph{outcome reward model} (ORM) predicts $V$ from a
+complete reply. Our \emph{process reward model} (PRM) predicts
+$C_j$ at checkpoint $j$. The human labeling
+protocol in \citet[App.~D]{prm} stops at a negative step.
+Our rules label every checkpoint, even after a mistake.
 
 \input{shared/figures/ch09/heads}
 

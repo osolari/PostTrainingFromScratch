@@ -242,7 +242,7 @@ accuracy by averaging 16 responses per problem. The $86.7\%$
 result uses consensus over 64 responses. Generating many
 answers to estimate a single-draw rate differs from combining
 them to return one prediction
-\citep[Fig.~2 and Table~2]{deepseek2025r1}.
+\citep[Sec.~2.2, Fig.~2 and Table~2]{deepseek2025r1}.
 
 For R1, a supervised cold start precedes reasoning RL with
 accuracy and language consistency rewards. Rejection sampling,
@@ -254,15 +254,15 @@ mixed RL stage also uses learned feedback for general tasks
 
 Neither comparison isolates the effect of swapping the reward
 on a frozen training protocol. The quadratic's sixteen records,
-$0.1$ format bonus and assumed 400-token average are teaching
-choices. They are separate from the published settings and
-from the measured sky runs.
+$0.1$ format bonus and 400-token average are illustrative
+assumptions \citep[App.~E.8]{survey}. The sky measurements
+use our own shorter replies.
 
 \clearpage
 \subsection*{Where does DAPO change the calculation?}
 
 Follow a single response through DAPO
-\citep[Secs.~2--4]{dapo}. Its binary correctness payment uses
+\citep[Secs.~2.3--3.4, 4.1]{dapo}. Its correctness payment uses
 $+1$ and $-1$. That affine change alone leaves our standardized
 weights unchanged. Four other decisions reach different parts
 of the computation. DAPO also omits the reference KL term.
@@ -275,8 +275,8 @@ DAPO raises the upper boundary to $1.28$, so the derivative
 is $Z$. Its lower boundary remains $0.8$. This does nothing
 for the flat negative repeat gain in our temperature example.
 
-\textbf{Sample.} Keep prompts with both outcomes and collect
-until the buffer is full. For fresh iid prompts and independent
+\textbf{Sample.} Keep prompts with both correct and incorrect
+outputs, regardless of length penalties. Refill the buffer. For fresh iid prompts and independent
 draws given each prompt under a fixed policy, the accepted law is proportional to
 $P(x)[1-v(x)^G-(1-v(x))^G]$. If the average acceptance
 probability is $\alpha>0$, each geometric wait averages $1/\alpha$
@@ -291,9 +291,8 @@ $1/2$ each. Each token has equal weight.
 \textbf{Length.} Add zero through 16,384 tokens, then decrease
 the payment linearly to $-1$ extra at 20,480. At 18,432
 tokens the deduction is $1/2$. It enters before standardization
-and can separate two correct answers. These are published
-interventions. Our controls isolate related decisions on a
-different tree.
+and can separate two correct answers in a retained group.
+Our controls isolate related decisions on a different tree.
 
 \clearpage
 \subsection*{A verifier can train a critic too}
@@ -311,8 +310,8 @@ value network for 50 steps and separate the return used for
 value fitting from the advantage used by the actor. The former
 uses $\lambda=1$. The latter uses the length-dependent
 $\lambda_{\rm policy}=1-1/(0.05\,T)$. They also add a
-language-modeling loss on positive examples
-\citep[Secs.~4--5]{vapo}. At $T=400$ the formula gives
+language-modeling loss on correct samples with weight $0.1$
+\citep[Secs.~4, 5.1]{vapo}. At $T=400$ the formula gives
 $0.95$. It requires $T\ge20$ to stay nonnegative.
 At six tokens it gives $-7/3$. Copying the setting into this
 book would lose its intended interpretation.

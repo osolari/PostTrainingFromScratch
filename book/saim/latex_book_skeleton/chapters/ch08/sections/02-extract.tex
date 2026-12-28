@@ -2,17 +2,18 @@
 \section{Which number counts as the answer?}
 \label{sec:rlvr-extract}
 
-At what real $x$ does $f(x)=x^2-4x+7$ attain its minimum?
+Return to the survey's quadratic \citep[App.~E.8]{survey}.
+Where does $f(x)=x^2-4x+7$ attain its minimum on $\mathbb R$?
 A student writes $f(x)=(x-2)^2+3$, followed by $f(2)=3$.
 A grader that keeps the last integer extracts 3. A grader
 that searches anywhere for 2 could accept the question itself.
 
 \input{shared/figures/ch08/vertex}
 
-The unique minimizer is $x^\star=2$ because the square is
-nonnegative and vanishes only there. The minimum is $f(x^\star)=3$.
-We want a value of the argument. We must agree with the solver
-on how to communicate it.
+The introduction asked for the minimum value, $3$. Here the
+survey asks for the minimizer, $x^\star=2$. The square is
+nonnegative and vanishes only there. We must agree with the
+solver on how to communicate the argument.
 
 For this exercise we ask for one answer field. Permit a bare
 value or the literal prefix \tok{Final = } followed by a value.
@@ -82,10 +83,10 @@ no second policy on the quadratic.
 \subsection*{What if the answer is structured?}
 
 Ask for the sorted permutation of $[2,1]$ in one JSON object
-with only the field \tok{answer}. A previous version of our
-sorting exercise reads the first object and separately scores
-trailing text. Keep its behavior as a control. Run a second,
-stricter contract on the same strings.
+with only the field \tok{answer}. Our earlier sorting
+verifier reads the first object and scores trailing text
+separately. Keep it as a control. Run a second, stricter
+contract on the same strings.
 
 \begin{table}[!ht]
 \centering

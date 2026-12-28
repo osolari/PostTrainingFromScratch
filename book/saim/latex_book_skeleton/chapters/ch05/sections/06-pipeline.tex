@@ -169,15 +169,15 @@ Who sets the reward when objectives conflict?
 
 \subsubsection*{InstructGPT and pretraining examples}
 
-\citet[Eq.~2 and Appendix~C.4]{ouyang2022training} mixed gradients
-from the pretraining distribution into PPO. Their training batch of
-512 episodes was split into eight minibatches of 64 for a single
-inner epoch. Even one epoch has seven updates after the first, each
+\citet[Eq.~2 and App.~C.4]{ouyang2022training} added pretraining
+gradients in PPO-ptx. Both PPO variants used $\beta=0.02$ and
+split 512 episodes into eight minibatches of 64 for one inner
+epoch. Even one epoch has seven updates after the first, each
 using data from a policy that may already have moved.
 
 \begin{table}[!ht]
 \centering
-\caption[Two measures of retention in InstructGPT]{Zero-shot results
+\caption[Two measures of retention in InstructGPT]{\ExternalTag\quad Zero-shot results
 at 175 billion parameters from \citet[Table~14]{ouyang2022training}.
 Accuracy is a fraction. F1 uses the paper's point scale.}
 \label{tab:ppo-ptx}
@@ -191,15 +191,15 @@ DROP F1 & 27.53 & 15.79 & 13.08 & 15.23\\
 \end{tabular*}
 \end{table}
 
-Mixing improved both rows relative to PPO. On DROP the score
-remained well below that of the pretrained model. A single aggregate
-could hide that difference. The tiny ice check illustrates how to
-track a trade-off. The two tasks test behavior beyond the training prompts.
+Against PPO, PPO-ptx gained $6.4$ percentage points in HellaSwag
+accuracy and $2.15$ F1 points on DROP. Yet on DROP it remained
+$12.30$ points below GPT-3. A single aggregate could hide that
+difference. Our ice check illustrates how to track a trade-off.
 
 \subsubsection*{Llama 2 and the choice of reward}
 
 The PPO recipe for Llama 2 uses separate helpfulness and safety
-models~\citep[Sec.~3.2.3]{touvron2023llama2}. It selects the safety
+models~\citep[Sec.~3.2.3, p.~15]{touvron2023llama2}. It selects the safety
 score for a safety-tagged prompt or a safety score below $0.15$.
 Otherwise it selects helpfulness. The chosen score is transformed
 to log odds and whitened. A low safety score thus changes which

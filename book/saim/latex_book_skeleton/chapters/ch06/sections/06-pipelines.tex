@@ -175,19 +175,20 @@ frequency answer different questions even on the same two texts.
 \clearpage
 \subsection*{Change the target or change the labels?}
 
-Return to the survey's longer texts. Step 6 also evaluates several
-alternatives on those fixed scores. The calculations below are
-illustrations. No additional models were trained.
+Reuse the survey scores~\citep[Apps.~E.4--E.5]{survey}. Step 6
+illustrates four losses without training new models.
 
 \subsubsection*{A finite target for a winning pair}
 
-Identity preference optimization (IPO) takes the identity map on
-preference probabilities in the $\Psi$PO framework~\citep[Sec.~5]{ipo}.
-In the paired regression form, dropping an overall positive factor
-at fixed $\tau>0$, its one-vote loss is
+Identity preference optimization (IPO) uses the identity map in
+$\Psi$PO~\citep[Sec.~5.2, Alg.~1]{ipo}. Average both orientations
+of one vote at $\tau>0$. Completing the square gives
 \[
- \ell_{\rm IPO}(m)=(m-1/(2\tau))^2 .
+ \tfrac12[(m-\tau^{-1})^2+(-m)^2]
+ =\underbrace{(m-1/(2\tau))^2}_{\ell_{\rm IPO}(m)}+1/(4\tau^2).
 \]
+We follow Algorithm~1. Equation~17 in the proceedings prints an
+extra $\tau$ multiplying the margin, inconsistent with this square.
 At $\tau=0.1$ the target is five nats. At the survey margin $6.8$
 the derivative is $+3.6$. Descent heads back toward five.
 DPO's derivative at $\beta=0.1$ is still negative.
@@ -197,25 +198,25 @@ DPO's derivative at $\beta=0.1$ is still negative.
 \subsubsection*{One judgment per response}
 
 Kahneman--Tversky optimization (KTO) accepts an individual label
-$s=+1$ for desirable or $-1$ for undesirable~\citep[Sec.~4]{kto}.
+$s=+1$ for desirable or $-1$ for undesirable~\citep[Eq.~7]{kto}.
 Write $a=\log(p_i/q_i)$ and express the detached reference level
 $b$ in nats. A contribution has the form
 $\lambda_s[1-\sigma(s\beta(a-b))]$. With an illustrative baseline
 of zero and the two labels assigned separately, the sigmoid values
 are $\sigma(0.26)$ and $\sigma(0.42)$. They appear above.
 
-The ideal baseline $b=\DKL(p\Vert q)$ for the prompt would be
-positive for distinct policies. A practical estimate can use
-mismatched examples in a batch.
-The class weights and the baseline matter. A preference between
-two good explanations does not establish that the loser is
-undesirable. Converting our votes this way would add labels.
+KTO averages $\DKL(p(\cdot\mid x)\Vert q(\cdot\mid x))$ over dataset
+prompts. With one prompt this is positive for distinct policies.
+In practice, the authors average log ratios on mismatched prompt--reply
+pairs, then floor that mean at zero. This estimate is biased~\citep[Sec.~4.1]{kto}.
+Preferring one good explanation to another does not establish
+that the second is undesirable.
 
 \clearpage
 \subsection*{What should a long reply pay for?}
 
 For the two current replies let $a_i=(\log p_i)/T_i$, where $T_i$
-is the number of scored targets. In the survey these lengths are
+is the number of scored targets. In the survey~\citep[App.~E.4]{survey} these lengths are
 60 and 80. The preferred text has higher total log probability
 but lower average log probability.
 
@@ -235,7 +236,7 @@ Dividing by length removes
 a factor of $T_i$, but the distribution of the average can itself
 depend on length.
 
-Odds ratio preference optimization (ORPO)~\citep[Sec.~4]{orpo}
+Odds ratio preference optimization (ORPO)~\citep[Eqs.~3--7]{orpo}
 uses $g_i=e^{a_i}$, the geometric mean of the target probabilities.
 For a token-mean supervised loss on one chosen reply the joint
 loss takes the form
@@ -258,16 +259,15 @@ a common evaluation.
 \clearpage
 \subsection*{Read the axes before comparing the algorithms}
 
-The original DPO study puts two experiments side by side in
-one figure~\citep[Fig.~2 and Secs.~6.1--6.2]{rafailov2023direct}.
+The original DPO study puts two experiments side by side.
 Reading the left panel as a second measurement of the right
 would lead to a claim neither experiment supports.
 
 \begin{table}[!ht]
 \centering
-\caption[Two experiments in the DPO study]{The panels use
-different models, evaluators and horizontal axes. The descriptions
-follow the original paper and its Appendix C.}
+\caption[Two experiments in the DPO study]{\ExternalTag\quad Two panels of
+\citet[Fig.~2, Secs.~6.1--6.2 and App.~C]{rafailov2023direct}
+use different models, evaluators and horizontal axes.}
 \label{tab:dpo-paper}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
@@ -282,13 +282,16 @@ Evaluator & Sentiment classifier & GPT-4\\
 \end{tabular*}
 \end{table}
 
-A review prefix calls for a positive continuation in the first
-experiment. In the second, a judge compares a generated summary
-with a human reference. At temperature zero the authors report
-about $61\%$ wins for DPO and $57\%$ for PPO against those
-references. Neither number is a direct contest between DPO and PPO.
-A separate human comparison in their Section~6.4 uses different
-decoding settings for the two systems.
+In the first experiment the classifier rewards positive continuations
+of review prefixes. In the second, DPO and PPO start from the same
+GPT-J supervised checkpoint. At temperature zero GPT-4 preferred
+DPO to the human summary about $61\%$ of the time and PPO to
+the human summary about $57\%$ of the time~\citep[Sec.~6.2]{rafailov2023direct}.
+
+The direct comparison used human judges. DPO won $58\%$ of
+decisive judgments against PPO, with temperatures $0.25$ and
+$0$, respectively~\citep[Table~2 and App.~D.3]{rafailov2023direct}.
+The opponent, judge and decoding conditions all changed.
 
 \begin{keyidea}
 Our own pair loss, exact hits and count objective ranked the same

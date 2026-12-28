@@ -9,7 +9,8 @@ of the remaining replies score $a$. Its excess is $-6a/7$.
 
 \input{shared/figures/ch07/loo}
 
-For $G\ge2$, the RLOO estimator~\citep{koolbaseline,rloo} uses
+RLOO \citep[Sec.~2.3]{rloo} uses the with-replacement
+estimator of \citet[App.~B]{koolbaseline}. For $G\ge2$,
 \begin{equation}\label{eq:group-loo}
  B_{-i}=\frac{\sum_{j\ne i}F_j}{G-1},\qquad
  A_i=F_i-B_{-i}=\frac{G}{G-1}(F_i-\bar F),\qquad

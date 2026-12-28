@@ -7,6 +7,6 @@
 }
 \foreach \a/\b in {A/B,B/C,C/D}{\draw[->,Secondary,thick] (\a)--(\b);}
 \end{tikzpicture}
-\caption[Four decisions in DAPO]{\ExternalTag\quad Where the changes act in \citet{dapo}. Filtering concerns the sampled groups. Clipping concerns a token ratio in an update.}
+\caption[Four decisions in DAPO]{\ExternalTag\quad Four changes in \citet[Sec.~3, Alg.~1]{dapo}. The filter tests group accuracy. A length penalty can change the rewards without changing that accuracy.}
 \label{fig:rlvr-dapo}
 \end{figure}

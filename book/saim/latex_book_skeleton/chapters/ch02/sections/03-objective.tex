@@ -8,8 +8,8 @@ targets. These eight positions are an illustrative tokenization. Our
 sixteen-token output vocabulary cannot generate this sentence.
 
 \begin{workedbox}
-Suppose the probability of \emph{Paris} at the sixth prediction is
-$0.42$. The loss there is $-\log(0.42)\simeq 0.867501$ nats. By
+Take the survey's probability of $0.42$ for \emph{Paris} at the sixth
+prediction~\citep[App.~E.2]{survey}. The loss there is $-\log(0.42)\simeq 0.867501$ nats. By
 Proposition~\ref{prop:gradient}, the derivative with respect to its
 logit is $0.42-1=-0.58$. The other derivatives sum to $0.58$.
 The seven remaining target probabilities are unknown. One token

@@ -84,9 +84,9 @@ meaning of an example depends on the experimental design.
 task clusters. Their 137-billion-parameter model surpassed zero-shot
 175-billion-parameter GPT-3 on 20 of 25 evaluated datasets. The
 evaluation used separate instruction-tuning runs for held-out clusters
-and development data for prompt selection~\citep[Secs.~2--3]{flan}.
-The number 20 counts datasets. A single checkpoint trained on every
-cluster would ask a different question.
+and the best template per dataset on development data~\citep[Secs.~2--3]{flan}.
+The 20 wins refer to that selection rule. The paper also reports
+averages across templates.
 
 \textbf{T0.} In a study of prompted multitask training, the authors
 varied how tasks were phrased and reported the median and interquartile
@@ -98,8 +98,9 @@ makes sensitivity to wording visible.
 \textbf{LIMA.} The headline model started from LLaMA-65B and used
 1,000 curated demonstrations. Separate ablations used 7B models.
 At 2,000 records, filtered and unfiltered Stack Exchange training
-sets gave mean scores of $3.83$ and $3.33$ respectively under a
-GPT-3.5-based judge. Increasing filtered data from 2,000 to 32,000
+sets gave mean scores of $3.83$ and $3.33$. GPT-3.5 Turbo rated five
+replies per test prompt on a 1--6 scale. Scaling from 2,000 to 32,000
+filtered records
 brought little improvement on that measure~\citep[Sec.~5, Figs.~5--6]{lima}.
 The ablation describes those data, models and evaluator. It supplies
 no general stopping rule at 1,000 examples.

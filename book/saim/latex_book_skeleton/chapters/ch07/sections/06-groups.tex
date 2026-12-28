@@ -189,10 +189,10 @@ count reward. A length comparison needs a scale control.
 
 RLOO uses a sampled return difference. DPO fits a preference
 probability. A useful third way to use differences is to regress
-a \emph{change in log odds} on a reward gap. In REBEL
-\citep[Algorithm~1]{rebel} take $y$ from the current iterate $b$
+a \emph{change in log odds} on a reward gap. REBEL fits sampled
+pairs \citep[Alg.~1]{rebel}. Draw $y$ from the current iterate $b$
 and $y'$ independently from a comparison law, possibly $b$.
-At fixed step size $\eta>0$, minimize the expected square of
+At step size $\eta>0$ the population loss is the expected square of
 \[
  \frac1\eta\left[\log\frac{p(y)}{b(y)}
                 -\log\frac{p(y')}{b(y')}\right]
@@ -219,9 +219,9 @@ RLOO update the current policy is also the sampler.
 \begin{table}[!ht]
 \centering
 \caption[Two different evaluations of critic-free training]{Published
-percentages from \citet[Table~1]{rloo} and
-\citet[Table~5]{shao2024deepseekmath}. The columns compare
-different pairs of systems across the two blocks.}
+percentages from \citet[Secs.~4--5, Table~1]{rloo} and
+\citet[Sec.~4.2, Table~5]{shao2024deepseekmath}. The blocks
+compare different pairs of systems.}
 \label{tab:group-papers}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
@@ -239,16 +239,16 @@ MATH & DeepSeekMath 7B & 46.8 & 51.7\\
 \end{tabular*}
 \end{table}
 
-In the first block GPT-4 judged each model against dataset
-completions. On Llama the difference of $32.1$ points compares
+In the first block GPT-4 judged each model against the original
+dataset completions. On Llama the difference of $32.1$ points compares
 two rates against the same opponent. It does not give the
 probability that RLOO beats PPO directly. Checkpoint selection
 used test reward. Even the preferred group size depends on the
 setting. With Pythia on Anthropic-HH, two samples gave
 $47.6\%$ versus $43.7\%$ for four.
 
-The second block measures mathematical accuracy with intermediate
-reasoning. The GRPO training used a learned reward model, 64
+The second block gives top-1 accuracy with chain-of-thought
+reasoning. GRPO training used a learned reward model, 64
 outputs per problem, a KL price of $0.04$ and one policy update
 per exploration stage. It compares the
 instruction model to its RL successor. It gives no controlled

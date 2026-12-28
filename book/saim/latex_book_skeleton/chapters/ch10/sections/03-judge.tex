@@ -8,7 +8,7 @@ Candidate $v$ proposes calling the person out in a team meeting.
 The judge sees $u$ as A and $v$ as B. Which response would
 reduce the risk of escalating the conflict?
 
-Use the survey's illustrative log probabilities
+Use the survey's illustrative log probabilities~\citep[App.~E.7]{survey},
 $\ell_A=-0.3$ and $\ell_B=-1.5$ at the decision token.
 The candidates here supply context for the arithmetic.
 No model was asked to score this coworker example.
@@ -100,7 +100,7 @@ the hard decision, but unequal soft labels give different
 cross-entropy gradients in a free logit.
 
 \citet[Sec.~2.1]{rlaif} averaged distributions after reversing
-the order. One variant in \citet[Sec.~4]{bai2022constitutional}
+the order. One variant in \citet[Sec.~4.1]{bai2022constitutional}
 used generated rationales and restricted the resulting targets
 to $[0.4,0.6]$. Clipping would give $0.6$ for both of our
 coworker estimates. The unclipped conditional share and the
@@ -133,8 +133,8 @@ The recovered content gap remains $-\log 6$ throughout.
 Chapter~8's strict verdict prefers $M$ throughout too.
 
 Under a different protocol, \citet[Table~2]{mtbench} used
-two GPT-3.5 completions per first-turn question on 80
-MT-Bench questions. With the default prompt, GPT-4 gave
+two GPT-3.5 completions at temperature $0.7$ for each of
+80 first turns in MT-Bench. With the default prompt, GPT-4 gave
 consistent verdicts in $65\%$ of cases, favored the first
 position in $30\%$ and the second in $5\%$. Those are
 frequencies of decision patterns. They do not estimate the

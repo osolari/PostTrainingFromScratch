@@ -34,11 +34,11 @@ detached baseline. At $G=8$ the missing fraction is $1/32$.
 \clearpage
 \subsection*{Can the policy supply its own comparison?}
 
-ReMax~\citep[Sec.~4.2]{remax} compares a sampled answer with a
-greedy decode. Hold $b$ fixed and follow the highest probability
-token at every prefix, breaking ties by position. Call the result
-$y^{\rm gr}$. The number $F_b(y^{\rm gr})$ is then fixed before
-the sampled reply is seen. The mean of the subtracted vector
+ReMax subtracts the reward of a greedy decode
+\citep[Eqs.~8--9]{remax}. We apply this idea to our shaped return.
+At each prefix choose the most probable token under $b$, breaking
+ties by position. For the resulting reply $y^{\rm gr}$, the baseline
+$F_b(y^{\rm gr})$ is fixed before we see the sample. The mean of the subtracted vector
 vanishes even though the greedy text can change abruptly when
 the policy~moves.
 
@@ -77,10 +77,10 @@ $\E\norm{X-\E X}^2$. Conditional independence yields
  B_*&=\frac{\E[F\norm{s}^2]}{\E\norm{s}^2},\qquad
  V_G(B)-V_G(B_*)=\frac{\E\norm{s}^2}{G}(B-B_*)^2 .
 \end{align*}
-The quadratic in $B$ has linear coefficient $-2\E[F\norm{s}^2]/G$.
-Complete the square for $\E\norm{s}^2>0$. In our five
-logits a rare action can have a large score norm. Its residual gets
-more weight than it would in ordinary least squares on~returns.
+Complete the square using the linear coefficient
+$-2\E[F\norm{s}^2]/G$ for $\E\norm{s}^2>0$. This is the bandit
+analogue of \citet[Thm.~11]{greensmith}. A rare action with a
+large score norm gets extra weight in fitting the baseline.
 
 \input{shared/figures/ch07/parabola}
 

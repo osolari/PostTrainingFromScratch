@@ -197,7 +197,7 @@ lets us diagnose a difference that disappears on rounding.
 \clearpage
 \subsection*{Read the denominator in a published search curve}
 
-When \citet[Fig.~3]{prm} compared outcome and process
+When \citet[Fig.~3, App.~C]{prm} compared outcome and process
 supervision on MATH, the large-model experiment used 500
 held-out problems and 1,860 sampled solutions per problem.
 The horizontal axis varied how many complete attempts each
@@ -206,22 +206,22 @@ reranking. It did not expand our prefix tree.
 
 \input{shared/figures/ch09/lightman}
 
-The large PRM used roughly 800,000 human step labels on
-75,000 solutions. Annotations generally stopped at the first
-error. The score multiplied the estimated probability of a
-positive or neutral judgment at each step. Replacing the
-product by the minimum under that treatment of neutral labels
-gave $77.6\%$ \citep[Table~4]{prm}. Our two-trace reversal
+The filtered data contain about 800,000 human step labels on
+75,000 solutions. In phase two, labeling ended at the first
+negative step \citep[Apps.~B, D]{prm}. The PRM multiplied
+the probabilities of a positive or neutral judgment at each
+step. Taking their minimum instead gave $77.6\%$
+\citep[App.~F, Table~4]{prm}. Our two-trace reversal
 cannot determine which reduction will work on MATH.
 
 Three details matter for reading the figure. First, the
 smaller budgets through 1,000 use subsamples of the same
 solution pools. Second, best-of-500 appears in a separate
-small-model comparison \citep[Fig.~4a]{prm}. Third, training
-data and collection strategies differed between the large
-outcome and process models. The 29 additional solved problems
-measure a difference between trained selectors. They do
-not isolate the effect of replacing a single loss.
+small-model comparison \citep[Fig.~4a]{prm}. Third, the
+large outcome model trained on 100 uniform draws per problem,
+disjoint from the process data \citep[Sec.~3]{prm}. The 29
+extra problems solved measure a difference between trained
+selectors. They do not isolate the effect of changing a loss.
 
 With only the two marginal counts we cannot reconstruct a
 paired standard error. A gain of 29 could mean 29 new wins
@@ -248,8 +248,8 @@ this decision. Break ties by first occurrence as before.
 \centering
 \caption[Two stages of aggregation on MATH-500]{\ExternalTag\quad
 Accuracy in percent. Compare rows within one generator and
-one candidate budget. Sources are \citet[Table~1]{mathshepherd}
-and \citet[Table~1]{omegaprm}.}
+one candidate budget. Sources are \citet[Secs.~3.4, 4, Table~1]{mathshepherd}
+and \citet[Sec.~4, Table~1]{omegaprm}.}
 \label{tab:search-math}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlr@{}}
 \toprule
@@ -271,12 +271,12 @@ minimum step score for verification.
 Its $48.1\%$ includes a second aggregation across answers.
 The separate GSM8K change from $77.9\%$ to $84.1\%$ with
 Mistral-7B concerns greedy evaluation after additional policy
-training \citep[Table~2]{mathshepherd}. For the math-tuned
-Gemini Pro, the matched vote comparison is a $2.2$-point
-change. Starting at the underlying model's roughly $51\%$
-would fold in the additional sampling.
+training \citep[Table~2]{mathshepherd}. For math-tuned Gemini Pro,
+OmegaPRM weights each vote by the product of step scores.
+Weighting gains $2.2$ points at 64 draws. A comparison to the
+generator's roughly $51\%$ would also change the sampling budget.
 
-\citet[Sec.~5.1 and App.~E]{snell} trained with continuation
+\citet[Sec.~5.1, App.~E]{snell} trained with continuation
 values and found the last step useful for scoring a solution
 before pooling weights by answer. Equation~\eqref{eq:search-chain}
 explains why an aggregation rule suited to local validity
@@ -299,7 +299,7 @@ averages the correctness of 16 responses per question.
 The other model curve takes a consensus over 16. The paper's
 text reports a change from $15.6\%$ to $71.0\%$ in pass@1.
 Table~2 separately reports $86.7\%$ with consensus over
-\emph{64} responses \citep[Fig.~2 and Table~2]{deepseek2025r1}.
+\emph{64} responses \citep[Sec.~2.2.4, Fig.~2 and Table~2]{deepseek2025r1}.
 That last number belongs to another decoding budget.
 
 \begin{keyidea}

@@ -216,12 +216,12 @@ same factors we must preserve their individual values.
 
 \subsection*{Counting the bytes}
 
-An adapter of width $r$ on a $d\times k$ matrix trains $r(d+k)$ scalars.
-Multiplying by the number of adapted projections matters. For 96
-layers of square width 12,288 at rank eight, one projection per layer
-uses $18{,}874{,}368$ entries. All four attention projections would
-use $75{,}497{,}472$~\citep[Table~5]{lora}. The frozen base, activations
-and working buffers remain part of the memory budget.
+An adapter of rank $r$ on a $d\times k$ matrix trains $r(d+k)$ scalars.
+For 96 layers of width 12,288, one square projection per layer at rank
+eight uses $18{,}874{,}368$ entries. Four at rank eight would use
+$75{,}497{,}472$. Hu and colleagues kept the budget fixed, using rank
+\emph{two} for four projections~\citep[Sec.~7.1, Table~5]{lora}. The base,
+activations and working buffers also occupy memory.
 
 QLoRA stores a quantized frozen base, dequantizes blocks for computation
 and learns adapter weights~\citep[Sec.~3]{qlora}. With four-bit NF4

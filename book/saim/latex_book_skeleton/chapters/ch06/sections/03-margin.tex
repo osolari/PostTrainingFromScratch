@@ -2,10 +2,10 @@
 \section{How much does one vote move the logits?}
 \label{sec:dpo-margin}
 
-Start with the longer sky explanations from the survey. Keep one
-vote for the child-friendly explanation. Here $w$ denotes the
-winning text and $l$ the losing text. These log probabilities are
-illustrative. The four-reply experiment resumes below.
+Take the survey's longer sky explanations~\citep[App.~E.4]{survey}.
+Keep one vote for the child-friendly explanation. Here $w$ denotes
+the winning text and $l$ the losing text. These log probabilities
+are illustrative. The four-reply experiment resumes below.
 
 \input{shared/figures/ch06/ledger}
 
@@ -41,7 +41,7 @@ Since $\mathrm{sp}'(v)=\sigma(v)$, the chain rule gives
  \underbrace{(S_i-S_j)}_{\text{difference of scores}} .
 \end{equation}
 This is the direction for gradient \emph{descent} on the loss
-\citep[Sec.~4]{rafailov2023direct}. At a wrong prediction with
+\citep[App.~A.4]{rafailov2023direct}. At a wrong prediction with
 $u\ll0$ the weight approaches $\beta$. At $u=0$ it is $\beta/2$.
 The sign tells us little about the magnitude of this weight.
 

@@ -25,10 +25,10 @@ The model was fitted to the same 28 constructed votes used for DPO.
 The pairs omit $D$.
 
 \begin{keyidea}
-A stopped answer can be one action in a contextual bandit when its
-scalar payoff can be evaluated from the complete record and the
-prompt law is fixed. This leaves the autoregressive factorization
-intact. If an environment responds between actions, its responses
+For a fixed prompt law and a payoff computed from the complete
+record, a stopped answer can be one contextual bandit action
+\citep[Sec.~3.3]{rloo}. Its probability still factors by token.
+If an environment responds between actions, its responses
 and their sampling law must also be accounted for.
 \end{keyidea}
 

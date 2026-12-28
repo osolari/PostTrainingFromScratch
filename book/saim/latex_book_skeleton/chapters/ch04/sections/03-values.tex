@@ -42,7 +42,7 @@ after termination. At a live prefix
 Past payments are known at the prefix, so their products with $U_t$
 average to zero. For a finite tree we can sum over visits, condition again
 on the action, and subtract $V$ using the same cancellation. This
-gives the episodic policy gradient~\citep{policygradient}
+gives the episodic policy gradient~\citep[Thm.~1]{policygradient}
 \begin{equation}\label{eq:rl-pg}
  \nabla_\theta F
  =\E\sum_{t=1}^T U_tG_t
@@ -95,7 +95,7 @@ $i\ne j$, leaving
 The entire estimate vanishes for $K=1$. Stopping the derivative
 through the sample mean leaves this statistical dependence intact.
 
-For $K>1$, omit $i$ from its own average~\citep{rloo}. Then
+For $K>1$, use the other draws as a baseline~\citep{koolbaseline,rloo}. Then
 \[
  R_i-\bar R_{-i}=\frac{K}{K-1}(R_i-\bar R).
 \]
@@ -107,12 +107,11 @@ toward zero. We will compare errors against a known target.
 \clearpage
 \subsection*{A baseline that almost equals the highest reward}
 
-Which baseline should we use at $H$? To minimize squared prediction
-error for the return, use $V(H)$. To minimize the trace of the
-gradient covariance, solve a different least-squares problem
-\citep{greensmith}. For one visited block with score $U$ and return
-$G$, the mean of $(G-b)U$ is independent of $b$. Differentiate its
-second moment conditional on the state,
+At $H$, $V(H)$ minimizes squared prediction error. Minimizing the
+trace of the gradient covariance calls for weighted least squares
+\citep[cf.][Thm.~13]{greensmith}. For one visited block with score
+$U$ and return $G$, the mean of $(G-b)U$ is independent of $b$.
+Differentiate its conditional second moment,
 \[
  \frac{d}{db}\E[(G-b)^2\norm{U}^2\mid s]
  =2\,\E[(b-G)\norm{U}^2\mid s].

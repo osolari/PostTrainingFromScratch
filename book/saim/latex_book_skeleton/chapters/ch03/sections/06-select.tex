@@ -132,12 +132,11 @@ of $M$. A displayed $1.0000$ for the guarded rule is rounded.
 The probability of missing $M$ remains positive at every finite
 budget.
 
-Gao and colleagues studied an analogous disagreement at a different
-scale. They used a fixed reward model to generate comparison labels
-and evaluate the responses selected by smaller learned proxies.
-With a 1.2-billion-parameter policy and 90,000 training comparisons,
-their best-of-$N$ experiment showed an initial rise and subsequent
-fall in the evaluator's score~\citep[Sec.~3.2, Fig.~2a]{bon}.
+Gao and colleagues used a fixed reward model to label 100,000 pairs
+and evaluate replies selected by smaller proxies. They held out 10,000
+pairs. With a 1.2-billion-parameter policy and 90,000 training pairs,
+the evaluator's score first rose and then fell as the best-of-$N$
+budget grew~\citep[Secs.~2.1 and 3.2, Fig.~2a]{bon}.
 Their evaluator was itself a model. Our exact-match calculation has
 a different endpoint and makes no prediction about their optimal
 budget.
@@ -148,8 +147,8 @@ budget.
 The policy file has not changed. Even so, serving the winner instead
 of the first draw changes the response distribution. The last column
 of the preceding transcript is $\DKL(q_N\Vert q)$ in nats. There
-is a useful bound~\citep{beirami} that we can prove by drawing an
-auxiliary uniform random variable.
+is a useful bound for distinct scores~\citep[Thm.~3.1]{beirami}.
+Grouping replies by score extends it to our first-maximum tie rule.
 
 \input{shared/figures/ch03/quantile}
 

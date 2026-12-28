@@ -32,7 +32,7 @@ The budget matches 48 supervised targets and four updates. The number of trainab
 
 ## Checks against primary papers
 
-The survey's forward expression includes α/r while its merge omits that factor. Section 2.5 keeps it in both places and verifies every logit again after a nonzero update. At width 12,288 and rank eight, 96 copies of one square projection require 18,874,368 trainable entries. Four projections per layer require 75,497,472. The calculation follows [LoRA §4.1 and Table 5](https://arxiv.org/pdf/2106.09685). The [QLoRA §3](https://arxiv.org/pdf/2305.14314) calculation separates the frozen quantized base, scale storage and optimizer paging. The lab does not quantize weights.
+The survey's forward expression includes α/r while its merge omits that factor. Section 2.5 keeps it in both places and verifies every logit again after a nonzero update. At width 12,288 and rank eight, 96 copies of one square projection require 18,874,368 trainable entries. Four projections per layer at the same rank would require 75,497,472. [LoRA §§4.1, 7.1 and Table 5](https://arxiv.org/pdf/2106.09685v2#page=10) hold the budget fixed in the four-projection experiment by reducing the rank to two. The [QLoRA §3](https://arxiv.org/pdf/2305.14314) calculation separates the frozen quantized base, scale storage and optimizer paging. The lab does not quantize weights.
 
 Section 2.6 distinguishes the held-out task clusters in [FLAN §§2–3](https://arxiv.org/pdf/2109.01652), the distribution across prompts in [T0 §§3 and 5](https://arxiv.org/pdf/2110.08207), and the 7B ablations from the 65B headline experiment in [LIMA §5](https://arxiv.org/pdf/2305.11206). These are external results. They do not establish a universal dataset size.
 

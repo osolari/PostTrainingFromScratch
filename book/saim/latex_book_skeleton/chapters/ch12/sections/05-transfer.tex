@@ -71,18 +71,18 @@ the second.
 \subsection*{What qualifies as a solution?}
 
 \ExternalTag\quad Yue et al.\ \cite[Fig.~2]{yue2025rlvr}
-compare Qwen2.5-32B with a model trained by RL. On Minerva the
-trained policy wins at one draw, while the base model leads by
-roughly nine points at 128. The reported setup uses temperature
-$0.6$, top-$p$ of $0.95$ and a 16,384-token limit.
+compare Qwen2.5-32B with its SimpleRLZoo GRPO variant.
+On Minerva, the trained policy leads at one draw and the base
+model by about nine points at 128. They use temperature $0.6$,
+top-$p$ of $0.95$ and a 16,384-token limit.
 
 Wen et al.\ \cite[Fig.~2]{wen2025reasoning} compare
-Qwen2.5-32B and DAPO-Qwen-32B on AIME 2024 and 2025. When
-a correct answer must also have reasoning accepted by a model
-judge, the trained model leads out to 1,024 attempts. The
-shading compares rules for combining verdicts. It is not a
-confidence interval. The tasks, policies and scoring rules
-all change between the studies.
+Qwen2.5-32B and DAPO-Qwen-32B on AIME 2024 and 2025.
+Requiring both a correct answer and reasoning accepted by
+DeepSeek-R1-0528-Qwen3-8B gives the trained model a lead
+through 1,024 attempts. Shading spans any, majority and
+unanimous approval across checks. The tasks, policies and
+scoring rules all change between studies.
 
 \input{shared/figures/ch12/certify}
 
@@ -97,10 +97,10 @@ $0.75[1-(1-s_M)^4]$.
 
 As the list grows, this first-pass selector approaches $0.75$.
 Coverage of a fully valid record approaches one. The distinction also matters for
-code. In \cite[Table~8]{xu2024dpovsppo}, CodeContests
-10@1k screens 1,000 candidates and submits ten for hidden
-testing. The $22.4\%$ PPO result there uses that procedure.
-It cannot be read as oracle coverage over 1,000 attempts.
+code. For CodeContests, public tests screen 1,000 proposals
+before ten enter hidden testing. Code Llama 34B with PPO
+scores $22.4\%$ on the test set under this 10@1k rule
+\citep[Table~8]{xu2024dpovsppo}. Oracle coverage would test all 1,000.
 
 \clearpage
 \subsection*{What can we infer from the policy alone?}

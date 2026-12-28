@@ -33,7 +33,7 @@ temperature, equal weight per sequence and the same stop rule.
 Always sending the most likely answer replaces $b$ by
 $(1,0,0)$. Sending the winner of four draws changes the target
 again. Sequence-level distillation using a beam hypothesis
-\cite{seqkd} is a useful reminder that a teacher can transmit
+\cite[Sec.~3.2]{seqkd} is a reminder that a teacher can transmit
 the output of a decoding algorithm.
 
 \begin{keyidea}
@@ -184,7 +184,7 @@ the student is fitted.
 \sourcepart{03_distill}{13}{24}{Temper the complete law first. Rank, measure retained mass and renormalize second.}{pipe-temp}
 
 In conventional soft-label distillation both sets of logits can
-be divided by $\tau$ \cite{hinton}. For free student logits over the four replies the
+be divided by $\tau$ \cite[Sec.~2]{hinton}. For free student logits over four replies the
 gradient then has the form $(p^{(\tau)}-T^{(\tau)})/\tau$.
 With fixed bounded logits the difference is $O(1/\tau)$ at
 high temperature by Taylor expansion around uniform. This

@@ -22,7 +22,7 @@ NLP tasks, a detail in Appendix~C.2. It initializes the value
 function as well as providing the reward. The supervised policy
 supplies the PPO actor and its frozen KL reference.
 
-PPO-ptx adds a pretraining term. In maximization form this is
+PPO-ptx adds a pretraining term~\citep[Eq.~2]{ouyang2022training}. In maximization form it is
 $+\gamma\,\E_{x\sim D_{\rm pre}}\log\pi_\theta(x)$.
 It changes the objective, even for identical rollout data.
 An extra data stream also changes what a training budget must
@@ -52,9 +52,10 @@ included earlier winners, and V5 added PPO after supervised
 training \cite[Sec.~3.2.3]{touvron2023llama2}. The sampling
 sweep in Figure~8 does not specify one V5 training group size.
 
-In that PPO stage use the safety score for a safety-tagged
+In PPO, use the safety score for a safety-tagged
 prompt or when the safety score falls below $0.15$. Otherwise
-use helpfulness. Transform and whiten the selected score.
+use helpfulness. Apply the logit transform and whiten the
+score~\citep[p.~15, after Eq.~4]{touvron2023llama2}.
 This routing rule can give two responses to the same prompt
 different sources of reward. An average of two reward heads
 would implement another rule.
@@ -75,7 +76,7 @@ that difference.
 \subsection*{When did the generator give up its weights?}
 
 \ExternalTag\quad In the first DeepSeek-R1 technical report
-\cite[version 1, Secs.~2.3--2.4]{deepseek2025r1}, a small
+\cite[version 1, Secs.~2.2--2.4]{deepseek2025r1}, a small
 cold-start supervised fit precedes reasoning RL. This stage uses
 accuracy and language consistency. Keep it separate from the
 accuracy and format rewards described for R1-Zero.
@@ -92,14 +93,14 @@ learned~rewards.
 
 \transcript[firstline=9,lastline=13]{05_recipes}
 
-The last row follows the smaller student. It receives curated
-text through SFT. Table~6 reports AIME 2024 pass@1 of 72.6\%
-for the distilled 32B Qwen student and 47.0\% for the 32B
-RL-Zero comparison \cite{deepseek2025r1}. The difference
-includes the benefits of an upstream teacher. Equal model
-size leaves the teacher's training and collection costs
-unmatched. The table's consensus over 64 samples is yet
-another decision rule.
+The last row follows a Qwen2.5-32B student trained by SFT.
+On AIME 2024, pass@1 was $72.6\%$ for this student and
+$47.0\%$ for DeepSeek-R1-Zero-Qwen-32B
+\citep[Sec.~4.1, Table~6]{deepseek2025r1}. The latter had over
+10,000 RL steps. Matching parameter counts leaves the cost
+of training the teacher and gathering its examples unmatched.
+The table's consensus over 64 samples uses a different
+decision rule.
 
 The upper path in Figure~\ref{fig:pipe-reset} isolates the same
 ancestry question on our menu. Its generator is an exact tilt,
@@ -114,7 +115,7 @@ The flagship recipe goes through long reasoning supervision,
 reasoning RL, fusion of thinking modes and general RL.
 The smaller models first fit teacher responses in both modes.
 Then the student generates trajectories and a larger teacher
-supplies logits \cite[Sec.~4.5]{qwen3}. The report leaves
+supplies logits \cite[Secs.~4.1--4.5]{qwen3}. The report leaves
 the KL direction unspecified. We can identify the prefix
 distribution without inferring the divergence.
 
@@ -123,7 +124,7 @@ distribution without inferring the divergence.
 \begin{table}[!ht]
 \centering\small
 \caption[Two continuations of an 8B checkpoint]{\ExternalTag\quad
-Qwen3, Table~21 \cite{qwen3}. Math and code training. GPU-hours
+Qwen3 \cite[Secs.~4.6--4.7, Table~21]{qwen3}. Math and code training. GPU-hours
 are additional to the shared fit. The last two columns are
 percentages on AIME 2024.}
 \label{tab:pipe-qwen}
@@ -139,8 +140,8 @@ On-policy distillation & 1,800 & 74.4 & 93.3\\
 
 Each question has 64 draws. Mean accuracy averages the
 fraction correct. Pass@64 counts questions with any correct
-draw. Going from 90.0 to 93.3 in that column means covering
-one more question out of 30. An increase in accuracy with
+draw. Going from 90.0 to 93.3 in that column means a net
+gain of one question out of 30. An increase in accuracy with
 unchanged coverage is entirely possible.
 
 \transcript[firstline=14,lastline=16]{05_recipes}

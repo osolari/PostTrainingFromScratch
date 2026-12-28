@@ -1,15 +1,17 @@
 # Book status
 
-**C019 · Mathematical review of the introduction and all twelve chapters**
+**C020 · References and source review across all twelve chapters**
 
-The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C017/README.md) and [current page inventory](reports/C019/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
+The reading edition contains 438 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C017/README.md) and [current page inventory](reports/C020/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
 
 | Area | Reviewed in this edition | Further work |
 | --- | --- | --- |
-| Manuscript | Preface, introduction, 72 sections, 286 figures, 22 numbered tables, 180 exercises with linked solutions and 56 references | Author approval and selection of supplementary appendices |
+| Manuscript | Preface, introduction, 72 sections, 286 figures, 22 numbered tables, 180 exercises with linked solutions and 64 references | Author approval and selection of supplementary appendices |
 | Companion | All 72 section programs and transcripts, twelve offline experiments and twelve tensor checks | Other browser engines and physical devices |
-| Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Bibliographic and rights review before publication |
+| Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Rights and permissions review before publication |
 | Evidence | Reconstructed probabilities, optimizer comparisons, revision targets and paired evaluation | New tasks, human evaluation and measured production costs |
+
+The [citation review](reports/C020/README.md) traces 187 citations at 177 locations to 64 works. The [citation index](reports/C020/citations.csv) links each use to its manuscript line, printed page and chapter notes. The [source register](reports/C020/sources.csv) identifies the editions used. The fourth reference page leaves all twelve chapters on their previous pages.
 
 The [derivation review](reports/C019/README.md) covers all 72 sections and the introduction. The [result index](reports/C019/results.csv) locates 86 numbered equations, 13 propositions, three theorems and 237 unnumbered displays. Fifty new tests check the mathematical claims against independent calculations and the saved experiments.
 

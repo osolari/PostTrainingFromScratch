@@ -6,7 +6,8 @@
 \renewcommand{\theequation}{I.\arabic{equation}}
 \renewcommand{\thefigure}{I.\arabic{figure}}
 
-A student asks a language model for the minimum value of
+The survey asks where a quadratic attains its minimum~\citep[App.~E.8]{survey}.
+Change the question. A student asks for the minimum \emph{value} of
 $f(u)=u^2-4u+7$ on $\mathbb R$. The model completes the square,
 \[
                  f(u)=(u-2)^2+3,
@@ -73,7 +74,7 @@ Given a recorded solution, maximize its conditional log likelihood.
 The source may be a person, a teacher model or a previous policy.
 STaR retains reasoning traces that yield correct answers, including
 successful retries conditioned on the answer, then fits the retained
-traces~\citep{star}. The correctness check selects examples. The
+traces~\citep[Alg.~1]{star}. The correctness check selects examples. The
 subsequent gradient comes from predicting their tokens.
 
 \textbf{2\quad Reinforcement learning with a learned reward.}
@@ -93,7 +94,7 @@ Direct Preference Optimization (DPO) uses the same logistic loss with
 scores $s_\theta(x,y)=\beta\log[\pi_\theta(y\mid x)/q(y\mid x)]$ for a
 fixed reference $q$, positive policy and reference probabilities on
 the pair, and $\beta>0$. Its derivative acts on policy
-parameters through both log likelihoods~\citep{rafailov2023direct}.
+parameters through both log likelihoods~\citep[Eq.~7]{rafailov2023direct}.
 IPO changes the margin loss, SimPO uses length-normalized scores, and
 ORPO includes an imitation term~\citep{ipo,simpo,orpo}. KTO can learn
 from individually labeled outputs~\citep{kto}.
@@ -110,7 +111,7 @@ the winner alone gives $g_{y_w}$. Discarding the losing response removes its gra
 \textbf{4\quad Reinforcement learning with verifiable rewards (RLVR).}
 A program can score a fresh response using an answer key or tests.
 The policy update depends on those scores. DeepSeek-R1-Zero and DAPO
-illustrate this route~\citep{deepseek2025r1,dapo}. Checking the boxed
+illustrate this route~\citep{tulu3,deepseek2025r1,dapo}. Checking the boxed
 answer alone can reward an invalid derivation.
 
 \textbf{5\quad AI feedback and self-play.}
@@ -145,7 +146,7 @@ $b_i=(G-1)^{-1}\sum_{j\ne i}R_j$. Conditional independence gives
  =\mathbb E[b_i\mid x]\,\nabla_\theta\sum_y\pi_\theta(y\mid x)=0,
 \]
 so $G^{-1}\sum_i(R_i-b_i)s_i$ is unbiased for the on-policy
-gradient~\citep{rloo}. The rewards and baselines multiplying each
+gradient~\citep{koolbaseline,rloo}. The rewards and baselines multiplying each
 log-probability gradient are held fixed. For $G=3$ in Figure~\ref{fig:intro-uses},
 the centered rewards are $1/2,-1,1/2$. Compare the usual group mean
 $\bar R$. Since $R_i-\bar R=(1-1/G)(R_i-b_i)$, centering on the full
@@ -155,7 +156,7 @@ Group relative policy optimization (GRPO) can instead center and scale
 rewards within a group, then use a clipped policy objective. Its
 normalizer depends on the samples. The argument for the independent
 baseline does not establish unbiasedness for this update. The original
-GRPO work considered learned outcome and process rewards~\citep{shao2024deepseekmath}.
+GRPO work considered learned outcome and process rewards~\citep[Secs.~4.1.2--4.1.3]{shao2024deepseekmath}.
 A rule can supply the scores too.
 
 \subsection*{Three choices that cut across the map}
@@ -177,17 +178,16 @@ weights frozen. QLoRA stores the frozen base in quantized form~\citep{lora,qlora
 \phantomsection\addcontentsline{toc}{section}{Two experiments and two meanings of improvement}
 
 \textbf{Preference on an instruction distribution.}
-In reinforcement learning from human feedback (RLHF), an important
-outcome is how often evaluators prefer the trained policy to a particular
-competitor. In the InstructGPT study, evaluators preferred responses from
-a 1.3-billion-parameter InstructGPT model to those from 175-billion-parameter
-GPT-3 on the authors' test distribution~\citep[Fig.~1]{ouyang2022training}.
+A win rate depends on the opponent. On the InstructGPT study's API
+prompts, the 1.3B PPO-ptx model outperformed 175B GPT-3 in human
+preferences. The plotted rates compare each model to the \emph{same}
+175B supervised baseline~\citep[Fig.~1]{ouyang2022training}.
 
-A separate comparison held both model sizes at 175 billion parameters.
-The reported preference rate for InstructGPT was $85\%\pm3$ percentage
-points against GPT-3 and $71\%\pm4$ percentage points against few-shot
-GPT-3. The paper reports 95\% confidence intervals
-\citep[Sec.~4.1 and Fig.~1]{ouyang2022training}. The additional examples
+In \emph{direct} comparisons at 175 billion parameters, evaluators
+preferred InstructGPT $85\%$ of the time against GPT-3 and $71\%$
+against few-shot GPT-3. The reported 95\% confidence intervals have
+half-widths of 3 and 4 percentage points, respectively
+\citep[Sec.~4.1 and Fig.~1 caption]{ouyang2022training}. The examples
 changed the competitor's prompt while leaving its weights fixed.
 The comparison thus depends on how the competing model is used.
 
@@ -195,8 +195,8 @@ The comparison thus depends on how the competing model is used.
 DeepSeek-R1-Zero started from DeepSeek-V3-Base and went directly into
 RL with accuracy and format rewards. The original report describes an
 increase from $15.6\%$ to $71.0\%$ in average single-draw accuracy
-on AIME 2024. Its training curve averages 16 responses per question.
-Its separate comparison table reports $86.7\%$ for consensus over 64
+on AIME 2024. The authors' Figure~2 shows the mean and consensus
+for 16 responses per question. Their Table~2 reports $86.7\%$ for consensus over 64
 responses~\citep[Sec.~2.2.4, Fig.~2 and Table~2]{deepseek2025r1}.
 The latter comparison changes the decoding budget.
 
@@ -244,7 +244,7 @@ independent sampling unit.
 
 With $m$ independent attempts, the probability of at least one success
 for a fixed problem is $1-(1-p_i)^m$. For $1\le m\le k$, average over
-all subsets of $m$ distinct draws from the recorded batch~\citep{codex}.
+all subsets of $m$ distinct draws from the recorded batch~\citep[Sec.~2.1 and App.~A]{codex}.
 \[
  \widehat{\mathrm{pass@}m}_i
  = 1-\frac{\binom{k-C_i}{m}}{\binom{k}{m}},
@@ -280,7 +280,7 @@ demonstration loss while leaving expected reward fixed.
 
 Fix $x$ and a finite response space $\mathcal Y$. Let $q(y)>0$ be the
 reference policy and $r(y)$ a finite reward. Penalizing a change of
-distribution gives the objective~\citep{rafailov2023direct}
+distribution gives the objective~\citep[Eq.~3]{rafailov2023direct}
 \begin{equation}\label{eq:intro-kl}
  J(\pi)=\sum_y \pi(y)r(y)-\beta
  \underbrace{\sum_y\pi(y)\log\frac{\pi(y)}{q(y)}}_

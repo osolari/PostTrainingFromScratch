@@ -1,0 +1,35 @@
+# Preface and introduction · Where the examples and comparisons come from
+
+[Preface](../../book/saim/latex_book_skeleton/chapters/00-frontmatter.tex) · [Introduction](../../book/saim/latex_book_skeleton/chapters/00-introduction.tex) · [Derivations](../C019/intro.md)
+
+## The two opening examples
+
+- `moebook` · Checked the author's [MoE Models from Scratch](https://solari.stat.berkeley.edu/MoEfromScratch/) in the local C039 source edition. Its project and people records name Omid Shams Solari, December 2026, and §1.3 combines two expert outputs by hand. The preface now points to that specific example. The 288-entry policy in this book is a separate construction.
+- `survey` · The author's [archived survey](../../history/README.md) gives the quadratic in Appendix E.8, lines 144–148. The source asks for the minimizing argument, 2. The introduction explicitly changes the question to the minimum value, 3. The factorial grid and the two toy policies are instructional extensions. The title block gives no publication date.
+
+## Methods map and five training procedures
+
+Figure I.1 classifies operations by which records reach which objective. This is an editorial synthesis. Its source trail is the five descriptions following the figure and the three choices on the next page.
+
+- `star` · [Zelikman et al., v2, Algorithm 1](https://arxiv.org/pdf/2203.14465v2#page=4) retain correct generations, retry failed questions with a hint and train on accepted rationales. The solution check filters training examples. The supervised objective predicts the retained text.
+- `bt`, `ouyang2022training`, `ppo` · [Bradley and Terry, §2, p. 325](https://doi.org/10.1093/biomet/39.3-4.324) give the relative-strength probability. Taking logs of the strengths gives the sigmoid of a score difference. [Ouyang et al., v1, §3.5](https://arxiv.org/pdf/2203.02155v1#page=8) fit the comparison loss and then use PPO with a reference penalty. [Schulman et al., v2, §3](https://arxiv.org/pdf/1707.06347v2#page=3) define the clipped surrogate. The preference data and reference penalty belong to the application.
+- `rafailov2023direct` · [Rafailov et al., v3, Eqs. 3–7 and Appendix A.1](https://arxiv.org/pdf/2305.18290v3#page=3) give the KL-regularized objective, its optimum, the promptwise normalizer and the direct pair loss. The zero-margin derivative and the binary-event specialization are derived in the book.
+- `ipo`, `simpo`, `orpo`, `kto` · The [IPO algorithm](https://proceedings.mlr.press/v238/gheshlaghi-azar24a.html) fits a finite target. [SimPO, §3](https://arxiv.org/pdf/2405.14734v3#page=3) uses mean token log probability and a target gap. [ORPO, §3](https://arxiv.org/pdf/2403.07691v2#page=4) combines a chosen-response likelihood with an odds-ratio term. [KTO, Eq. 7](https://proceedings.mlr.press/v235/ethayarajh24a.html) can use individual desirability labels. See the [Chapter 6 check](ch06.md) for the IPO equation discrepancy and the KTO reference distribution.
+- `tulu3`, `deepseek2025r1`, `dapo` · Added [Lambert et al., v5, §6](https://arxiv.org/pdf/2411.15124v5#page=30) for the definition of RLVR. [R1-Zero, §2.2](https://arxiv.org/pdf/2501.12948v1#page=5) uses accuracy and format rewards. [DAPO, §2.4](https://arxiv.org/pdf/2503.14476v2#page=4) gives a rule-based correctness reward. The possibility of a correct answer reached through an invalid argument is a logical limitation of final-answer checking.
+- `bai2022constitutional` · [Bai et al., §1.2](https://arxiv.org/pdf/2212.08073v1#page=5) separate critique and revision for supervised learning from the preference phase. Human helpfulness comparisons remain in the latter alongside AI harmlessness labels.
+- `selfreward`, `spin` · [Yuan et al., §§2–3](https://arxiv.org/pdf/2401.10020v3#page=3) generate, judge and pair replies for iterative DPO. [Chen et al., §4 and Algorithm 1](https://arxiv.org/pdf/2401.01335v3#page=5) instead assign sides by provenance, corpus versus model. SPIN needs a demonstration distribution but no separate AI judge.
+
+## Estimators, selection and parameterization
+
+- `koolbaseline`, `rloo`, `shao2024deepseekmath` · [Kool et al., Appendix B](https://openreview.net/pdf?id=r1lgTGL5DE#page=10) derive the group-mean correction. [Ahmadian et al., §2.3](https://aclanthology.org/2024.acl-long.662.pdf#page=4) apply leave-one-out to language-model replies. [Shao et al., §§4.1.1–4.1.3](https://arxiv.org/pdf/2402.03300v3#page=14) normalize group rewards and discuss outcome and process supervision. The independent-peer proof in the introduction covers the unnormalized leave-one-out estimator only.
+- `bon`, `rest`, `prm` · [Gao et al., §2](https://proceedings.mlr.press/v202/gao23h/gao23h.pdf#page=2) select the highest proxy score from samples. [Gulcehre et al., §§3–4](https://arxiv.org/pdf/2308.08998v2) alternate generation and optimization on filtered translations. [Lightman et al., §§2–4](https://arxiv.org/pdf/2305.20050v1#page=3) compare step and outcome scores as selectors. Selecting a candidate alone leaves the policy unchanged.
+- `lora`, `qlora` · [Hu et al., §4.1](https://arxiv.org/pdf/2106.09685v2) train a factored update to a frozen matrix. [Dettmers et al., §3](https://arxiv.org/pdf/2305.14314v1) backpropagate through a frozen quantized base. The [Chapter 2 audit](ch02.md) checks the rank and storage conventions.
+- `codex` · [Chen et al., §2.1 and Appendix A](https://arxiv.org/pdf/2107.03374v2#page=3) average over subsets of distinct generated attempts. The paper's sample count and attempt budget are called k and m, respectively, here. The small counts, conditional variance and bias calculation are the book's examples.
+
+## Two headline results and the R1 pipeline
+
+**InstructGPT.** [Figure 1](https://arxiv.org/pdf/2203.02155v1#page=2) plots rates against 175B SFT on API prompts, including the 1.3B PPO-ptx and 175B GPT-3 models. Its caption states the intervals are 95% confidence intervals. In [§4.1](https://arxiv.org/pdf/2203.02155v1#page=11), the separate direct comparisons at 175B give 85% ± 3 points versus GPT-3 and 71% ± 4 versus prompted GPT-3. The revised text distinguishes the common baseline from the direct comparisons.
+
+**DeepSeek-R1-Zero.** [Version 1, §2.2.4, Figure 2 and Table 2](https://arxiv.org/pdf/2501.12948v1#page=7) report the AIME 2024 increase from 15.6% to 71.0%. The training plot uses 16 samples, including its consensus curve. The table's 86.7% uses consensus over 64. The two budgets are now explicit.
+
+**DeepSeek-R1.** [Sections 2.3.1–2.3.4](https://arxiv.org/pdf/2501.12948v1#page=10) distinguish the cold start and reasoning RL, rejection sampling and a new supervised fit, then final RL. The reasoning phase sums accuracy and language consistency rewards. Roughly 600,000 reasoning and 200,000 other examples enter the second supervised fit from V3-Base. Figure I.5 separates generated data from inherited weights. The proposed matched filtering experiment and the [restart guide](../../book/saim/latex_book_skeleton/chapters/00-experiment.tex) describe this book's controls.

@@ -7,8 +7,7 @@ count reward. Finite tree logits can approach this limit.
 Chapter~\ref{ch:reward} found no training comparison involving that
 reply. How far should we let an extrapolation move the policy?
 
-Freeze $q$ and choose a price $\beta>0$ in reward units per nat.
-Write $p$ for a candidate distribution. We will maximize
+Fix $q$ and a price $\beta>0$ per nat. Over laws $p$, maximize~\citep[Eq.~3]{rafailov2023direct}
 \begin{equation}\label{eq:rl-cost}
  J_\beta(p)=\E_p R-\beta\DKL(p\Vert q),\qquad
  \DKL(p\Vert q)=\sum_{y:p_y>0}p_y\log\frac{p_y}{q_y}.
@@ -79,9 +78,9 @@ alone does not change the distribution of visits.
 \clearpage
 \subsection*{Solve for the distribution before training it}
 
-The introduction gave a formula for the optimum. We now derive it
-on the simplex of supported replies. Keep the support finite and
-the rewards finite. For interior $p$ introduce a multiplier $\nu$
+We derive the Gibbs solution~\citep[Eq.~4 and App.~A.1]{rafailov2023direct}
+on the simplex of supported replies. Assume finite support and
+finite rewards. For interior $p$ introduce a multiplier $\nu$
 for $\sum_y p_y=1$. Differentiating
 $J_\beta(p)+\nu(1-\sum_y p_y)$ gives
 \[

@@ -6,7 +6,7 @@ Fix a prompt $x$ including its reader tag. Give each candidate $i$
 a positive strength $\lambda_i=\exp r_i$, where $r_i=r(x,y_i)$ is
 a real score. Suppose the odds of choosing $i$ over $j$ are
 $\lambda_i/\lambda_j$. Solving $p_{ij}/(1-p_{ij})=\lambda_i/\lambda_j$
-gives the Bradley--Terry model~\citep{bt}
+gives the Bradley--Terry model~\citep[Sec.~2, p.~325]{bt}
 \begin{equation}\label{eq:rm-bt}
  p_{ij}=\Pr(i\succ j\mid x,i,j,\text{decisive})
        =\frac{\lambda_i}{\lambda_i+\lambda_j}
@@ -81,8 +81,9 @@ all scores in a subset that wins every comparison across its boundary
 strictly improves the likelihood when at least one such vote exists.
 Removing the common offset cannot repair this separation.
 
-For free scores this gives an exact existence test. Draw an arrow from
-winner to loser for each decisive vote. Within each connected component
+For free scores, apply the connectivity test~\citep[Assumption~1 and
+Lemma~1(a)]{hunter}. Draw an arrow from winner to loser for each vote.
+Within each connected component
 of the undirected graph, every vertex must reach every other by arrows.
 Otherwise, choose a vertex that cannot reach all others. The set it
 can reach, including itself, has no outgoing wins and at least one
@@ -113,8 +114,9 @@ $\Pr(T_j>t+u\mid T_j>t)=e^{-\lambda_j u}$ for $u,t\ge0$.
 Given the first arrival and its time $t$, the remaining clocks are
 conditioned only on their separate events $T_j>t$. Their residual
 times are therefore independent exponentials with the original rates.
-Repeating gives the Plackett--Luce law~\citep{luce,plackett} for
-a permutation $\rho$ of $K$ distinct items,
+The first choice follows Luce's rule~\citep{luce,lucenote}. Applying
+it successively gives the Plackett--Luce law~\citep[p.~193]{plackett}
+for a permutation $\rho$ of $K$ distinct items,
 \begin{equation}\label{eq:rm-pl}
  \Pr(\rho\mid x)=
    \prod_{k=1}^{K}\frac{\exp r_{\rho(k)}}

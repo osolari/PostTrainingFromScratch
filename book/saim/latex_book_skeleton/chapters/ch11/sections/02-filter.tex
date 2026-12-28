@@ -111,8 +111,8 @@ replies produce different training laws.
 In STaR, a failed attempt can receive a hint. Supply the correct
 answer, ask for a rationale, check the answer again and keep the
 successful explanation. Remove the hint from the training input.
-Algorithm~1 uses the current model to generate and restarts the
-fit from the original model \cite{star}.
+The current model generates. Each fit starts from the original
+model~\citep[Algorithm~1]{star}.
 
 \input{shared/figures/ch11/hint}
 
@@ -131,12 +131,13 @@ of training questions also changed, from 69.7\% to 86.7\%.
 ReST separates \emph{Grow}, which adds generated examples, from
 \emph{Improve}, which can revisit a pool several times with
 progressively stricter thresholds \cite[Algorithm~1]{rest}.
-In ReST-EM each fit restarts from the pretrained model.
-Of 32 proposals per MATH problem or 64 per introductory APPS
-problem, at most ten correct solutions per problem survive
-\cite[Sec.~5]{restem}. If $C$ are correct, the expected number kept
-is $\E[\min(C,10)]$. The cap limits the influence of easy problems
-but leaves missing problems missing.
+ReST-EM restarts each fit from the pretrained model.
+The authors draw 32 solutions per MATH problem or 64 per
+introductory APPS problem, retaining at most ten correct
+solutions per problem~\citep[Secs.~3 and~5]{restem}.
+For a random count $C$ of successes the expected number kept
+is $\E[\min(C,10)]$. The cap limits the weight of easy problems
+without adding missing ones.
 
 In the sky game a perfect deletion can repair $D$. No such
 deletion turns an ice sentence into the demonstration. Starting

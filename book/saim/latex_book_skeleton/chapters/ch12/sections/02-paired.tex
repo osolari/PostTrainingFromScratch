@@ -94,10 +94,10 @@ of interest, their exact average would have no sampling error.
 For a rough interval on the mean over independent training
 streams use $\bar d\pm 2.131s_d/\sqrt{16}$, where $s_d$ is
 the sample standard deviation of the sixteen paired differences.
-The multiplier is the rounded $0.975$ quantile of the Student
-$t$ law with 15 degrees of freedom. Exact 95\% coverage assumes
-iid normal differences. Bounded, sometimes discrete run differences make
-these descriptive intervals.
+The multiplier rounds the $0.975$ quantile of $t_{15}$.
+The unrounded interval has 95\% coverage for iid normal
+differences~\citep[Sec.~III, rescaled]{studentt}. Our bounded,
+sometimes discrete differences make this approximation descriptive.
 
 \input{shared/figures/ch12/interval}
 
@@ -108,9 +108,9 @@ limits. An observed tie on the sampled test cannot establish
 equivalence. A prospective equivalence test would set its
 tolerance and error rates before looking at these results.
 
-To see the cost of a conservative guarantee, assume only that
-the independent seed differences lie in $[-1,1]$. Hoeffding's
-inequality gives
+To see the cost of a conservative guarantee, assume the
+differences are independent and lie in $[-1,1]$. Apply
+\citet[Thm.~2]{hoeffding} to both tails and add the bounds.
 \[
  \Pr(|\bar d-\E\bar d|\ge\epsilon)
  \le 2\exp(-n\epsilon^2/2).
@@ -138,20 +138,20 @@ measured on the same observation?
 
 \ExternalTag\quad In Figure~2 of Rafailov et al.\
 \cite{rafailov2023direct}, IMDb sentiment uses a classifier.
-On Reddit summarization at decoding temperature zero, the plot
-gives roughly $61\%$ for DPO and $57\%$ for PPO against a
-human reference under GPT-4. Subtracting the two rates does
-not recover a head-to-head win probability. Table~2 makes a
-different comparison. Human evaluators favor DPO at temperature
-$0.25$ over PPO at zero in $58\%$ of cases.
+On Reddit TL;DR at temperature zero, GPT-4 prefers DPO
+to a human reference roughly $61\%$ of the time and PPO
+roughly $57\%$. Their difference does not give a head-to-head
+win rate. Table~2 compares DPO at temperature $0.25$ directly
+with PPO at zero. Humans favor DPO in $58\%$ of 272 judgments
+after excluding ties (Appendix~D.3).
 
 Now change the task. On SafeRLHF, Xu et al.\
 \cite[Table~2]{xu2024dpovsppo} report safety rates of $55.4\%$
 for DPO and $99.5\%$ for PPO after starting from Llama-2-7B
 with Alpaca supervision. Separate evaluation models supply the
-scores. After extra supervised data, new generations, learned
-labels and reference updates, iterative DPO reaches $99.9\%$.
-Its reported change in helpfulness is $-2.96$, compared with
+scores. After extra safety demonstrations, new generations,
+learned labels and reference updates, DPO iteration four scores
+$99.9\%$. Its helpfulness change is $-2.96$, compared with
 $+1.69$ for PPO.
 
 A claim about the update rule alone would need controls on
@@ -177,9 +177,9 @@ unmeasured if discarded judgments were never saved.
 
 \ExternalTag\quad In the first-turn comparison in
 \cite[Table~5(a)]{mtbench}, GPT-4 versus human agreement is
-$66\%$ over 1,343 votes with ties included under the S1
-convention. S2 gives $85\%$ on 859 non-tied votes. The
-handling of inconsistent positions matters too. In the
+$66\%$ over 1,343 votes under S1, which counts inconsistent
+judgments across orders as ties and retains ties. S2 gives
+$85\%$ on 859 non-tied votes. In the
 similar-answer order test, the default GPT-4 judge gives
 consistent decisions on $65\%$ of pairs \cite[Table~2]{mtbench}.
 
