@@ -35,7 +35,8 @@ decision determines whether the second occurs. Find the rank.
 For convenience a sampler independently draws both decisions every
 time. It uses the second only after $H$, yet multiplies both scores
 by $R(Y)$ on every path. Does this bias the gradient? Calculate
-the increase in the trace of its covariance. How would you detect the error in code?
+the increase in the trace of its covariance per reply. How would
+you detect the extra term in code?
 \solutionlink{rl-mask}
 \end{exercise}
 
@@ -43,7 +44,7 @@ the increase in the trace of its covariance. How would you detect the error in c
 Suspect a decoder of banning $D$. Reject the claim that it samples
 from $q$ if no repeat appears in $n$ independent replies. Choose
 the smallest fixed $n$ with false alarm probability at most $5\%$.
-Would 32 replies suffice? Which alternatives escape this test?
+Would 32 replies suffice? Give the power against any repeat rate.
 \solutionlink{rl-power}
 \end{exercise}
 
@@ -64,7 +65,7 @@ A buffer fills just after the child policy emits \tok{Air}. The
 episode continues elsewhere. Using exact values under $q$, compute
 the first TD residual with a bootstrap at the cut. Compute it again
 if the buffer marks the cut as terminal with zero reward. What
-happens to the sign of the update to the opening logit?
+happens to the sign of the one-step TD actor update to the opening logit?
 \solutionlink{rl-cut}
 \end{exercise}
 
@@ -86,10 +87,11 @@ mean direction? Suggest a test using a constant reward.
 \end{exercise}
 
 \begin{exercise}[Selecting a trace parameter]\label{ex:rl-tune}
-With one fixed approximate critic, compare $\lambda=0,1/2,1$
-for estimating the gradient at $q$ from 16 replies. Design a
-paired experiment to select $\lambda$ and report its performance
-against Monte Carlo. How would you distinguish bias from noise?
+Use the critic that predicts $V(H)$ at \tok{Air Air} and is exact
+elsewhere. For $\lambda=0,1/2,1$ compute the mean squared error
+of the five-logit gradient estimate from 16 independent replies
+at $q$. Design a paired experiment to choose $\lambda$ and check
+it against Monte Carlo. How would you separate bias from noise?
 \solutionlink{rl-tune}
 \end{exercise}
 

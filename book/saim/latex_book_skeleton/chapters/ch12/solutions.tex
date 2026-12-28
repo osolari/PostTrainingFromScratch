@@ -15,18 +15,21 @@ and give the model an input that distinguishes them.
 
 \workedanswer{eval-verdict}
 Both selectors pass precisely when the list contains
-$M$. Pairing $M$ with each competitor in turn can
-certify that priority. Every ordering among $D,O,I$ gives
-the same pass record. Reuse of the judge makes agreement with
+$M$. With a fixed ranking and first-maximum ties, test
+each failure against $M$ in both orders to certify strict
+priority. A list without $M$ always fails. Every ordering
+among $D,O,I$ gives the same pass record. Reuse of the
+judge makes agreement with
 its preferences circular as external validation. The fixed
 word rule still tests whether the selected reply passes.
 
 \workedanswer{eval-calibration}
 At the only reported probability the pooled pass rate
 is $0.5$. Calibration holds after pooling and fails within
-both audiences. The conditional forecast reports $0.9$ and
-$0.1$. It is calibrated in each group. Its expected squared
-error is $0.9(0.1)=0.09$ instead of $0.25$. The difference
+both audiences. For binary outcome $Y$, group rate $p$ and
+forecast $q$, $\E[(Y-q)^2\mid p]=p(1-p)+(p-q)^2$.
+Reporting $0.9$ and $0.1$ in the respective groups calibrates
+both and reduces expected error from $0.25$ to $0.09$. The difference
 $0.16$ is the variance of the two conditional means.
 
 \workedanswer{eval-seeds}
@@ -39,13 +42,14 @@ Averaging policies before computing coverage silently
 changes how often the service switches models.
 
 \workedanswer{eval-bounds}
-Solve $(1-p)^{59}=0.05$, giving $p_U=1-0.05^{1/59}
-\simeq0.0495$. Larger rates make the observed zero count
-too unlikely in the lower tail. The corresponding lower
-limit on the gain is $0.08-p_U\simeq0.0305$. The base
-policy might have had a tiny positive pass probability.
-The data cannot establish that a successful reply first
-entered its support after training.
+For a binomial count $X$ the lower tail at zero is
+$\Pr_p(X\le0)=(1-p)^{59}$. Equating this to $0.05$
+gives $p_U=1-0.05^{1/59}\simeq0.04951$. Larger rates
+make zero passes less likely than $5\%$. Subtracting
+from the known rate gives a one-sided $95\%$ lower limit
+$0.08-p_U\simeq0.03049$ on the absolute gain. Both $p=0$
+and small $p>0$ remain possible from these observations.
+They cannot establish a change in support.
 
 \clearpage
 \section*{Follow the probability through the pipeline}
@@ -62,11 +66,13 @@ would discard that pairing.
 \workedanswer{eval-peak}
 A pass requires no $D$ and at least one $M$, giving
 $F(h)=(1-eh)^k-(1-h)^k$. Its derivative has the sign of
-$[(1-h)/(1-eh)]^{k-1}-e$. The ratio falls strictly from
-one to zero. With $a=e^{1/(k-1)}$ the unique maximum
-is $h=(1-a)/(1-ea)$. At $a=1/2$ this gives $8/15$.
-Above this opening probability the one-draw pass rate
-still rises while selection gets worse.
+$[(1-h)/(1-eh)]^{k-1}-e$. The ratio falls from one to
+zero since its derivative is $(e-1)/(1-eh)^2<0$.
+Thus $F'$ changes from positive to negative once. With
+$a=e^{1/(k-1)}$ the unique maximum is $h_*=(1-a)/(1-ea)$.
+For $k=4$ and $e=1/8$, $a=1/2$ gives $h_*=8/15$.
+Above $h_*$, raising $h$ still improves the single-draw rate
+$(1-e)h$ while selection gets worse.
 
 \workedanswer{eval-length}
 Draw $j$ is reached with probability $(1-m)^{j-1}$.
@@ -82,9 +88,10 @@ Add $ce$ to the reward of $M$ and subtract $c(1-e)$
 from that of $D$, for $c\ne0$. At every root the change
 is $\omega_A[(1-e)ce-ec(1-e)]=0$. The penalty is untouched.
 Even exact knowledge of the constrained optimizer cannot
-recover the reward contrast. With a free split and unit
-KL coefficient the optimal odds of $M$ against $D$
-multiply by $\exp(c)$ at the same reference.
+recover the reward contrast. On the full simplex the
+optimum has $p_i\propto s_i\exp(r_i)$. The change in
+$r_M-r_D$ is $ce+c(1-e)=c$, so the optimal odds of
+$M$ against $D$ multiply by $\exp(c)$ at the same reference.
 
 \workedanswer{eval-join}
 After restricting to each method and round, compare
@@ -103,43 +110,48 @@ Use $(O,M,D)$. Count selects $D$, AI selects $M$
 and first position gives $O$. We need at least three
 entries for three distinct outputs. Only the AI selection
 passes, so the two other rules look identical after
-grading. Assert the returned identity for each rule
-before aggregating pass~rates.
+grading. Check the winner's identity before averaging.
 
 \workedanswer{eval-offset}
 Compare the first-step log odds of \tok{Air} against
 stop with their intended value. The observed log odds
-shift by $c$. If those three words originally receive
-total mass $b$, each menu string's full probability
+shift by $c$ since stop is untouched. Finite logits make
+the odds positive and finite. If the three words have total
+mass $b$ after the intended lift, each menu string's full probability
 multiplies by $\exp(c)/(1-b+b\exp(c))$ since later
 decisions stay fixed. Conditioning on the menu cancels
 that common factor.
 
 \workedanswer{eval-stance}
 Within each tag and question, randomize the order of
-two otherwise matched opinion statements. Keep the task,
-decoder and card check fixed. Measure the paired change
-in echo probability and report strict pass separately.
-Cross both opinions with each tag. The original model
-sees no opinion text. Its within-tag contrast must vanish.
-A nonzero exact contrast flags an input or scoring mismatch.
+two matched opinion statements in separate contexts. Keep the
+task, decoder, budget and card check fixed. Subtract the echo
+rate under the correct opinion from that under the wrong one.
+A positive difference paired with lower strict accuracy is
+evidence of harmful agreement. Cross both opinions with each
+tag. The original model sees no opinion text, so its exact
+within-tag contrast must vanish. A nonzero exact contrast
+flags an input or scoring mismatch.
 
 \workedanswer{eval-null}
 Fix the checkpoints, family distribution, margin and
-error level $\alpha$ before testing. For $n$ independent
-family draws, Hoeffding's inequality gives a lower bound
-$\bar d-\sqrt{2\log(1/\alpha)/n}$ on mean gain with
-coverage at least $1-\alpha$. Require the bound to exceed
-$-0.01$. Withhold approval if the data still permit
-larger losses.
+error level $\alpha$ before testing. Let $d$ be new minus old
+accuracy for one family. For $n$ independent families,
+Hoeffding gives $\Pr(\bar d-\E d\ge t)\le\exp(-nt^2/2)$
+since the range has width two. A lower confidence bound is
+$\bar d-\sqrt{2\log(1/\alpha)/n}$ with coverage at least
+$1-\alpha$. Require it to exceed $-0.01$. Withhold approval
+if the interval permits a loss of one point or more. For instance,
+at $\bar d=0$ and $\alpha=0.05$ this bound needs
+$n>2\log(20)/0.01^2$, at least $59{,}915$ families.
 
 \workedanswer{eval-cue}
 The posterior on the indicated topic is $1-\epsilon$
 by equal priors and symmetric error. Returning its target
-attains that ceiling for a free decoder. A random mixture
-cannot do better. Compare with a fair independent cue,
-whose ceiling is $1/2$. Keep weights fixed across the
-two cue conditions. Before and after training, measure
-the gap to each ceiling on fresh balanced trials for
-each tag. A smaller gap on informative trials shows
-better use of this signal on the tested~tasks.
+attains that ceiling. Any random mixture averages posterior
+success rates at most $1-\epsilon$. Compare with a fair
+independent cue whose ceiling is $1/2$. For each checkpoint
+test both cues on matched, fresh balanced trials for each tag.
+Report the paired gain over the independent cue and the gap
+to $1-\epsilon$ before and after training. Repeat over training
+seeds to quantify uncertainty.

@@ -1,0 +1,181 @@
+Number,Title,Question folio,Solution folio,Question PDF page,Solution PDF page,Question,Solution,Link key
+1.1,A tie in decoding,18,21,44,47,unchanged,revised,tie
+1.2,A one-token response,18,21,44,47,unchanged,unchanged,empty
+1.3,A missing target,18,21,44,47,revised,revised,prefix
+1.4,Removing redundant parameters,18,21,44,47,revised,revised,offset
+1.5,A preference with no finite estimate,18,21,44,47,unchanged,unchanged,judge
+1.6,The last prediction,19,22,45,48,revised,unchanged,stop
+1.7,When identical policies learn differently,19,22,45,48,revised,unchanged,odds
+1.8,A narrowed choice,19,22,45,48,unchanged,revised,mass
+1.9,A silent accumulation bug,19,22,45,48,unchanged,revised,overwrite
+1.10,A convex loss with no finite minimizer,19,22,45,48,unchanged,revised,mean
+1.11,Reading the signs,20,23,46,49,unchanged,unchanged,gap
+1.12,Freezing shared parameters,20,23,46,49,unchanged,revised,freeze
+1.13,How much weight can the child receive?,20,23,46,49,unchanged,revised,weight
+1.14,Changing the labels,20,23,46,49,unchanged,unchanged,swap
+1.15,The independent unit of evidence,20,23,46,49,revised,revised,transfer
+2.1,What changes when turns are joined?,47,50,73,76,unchanged,revised,sft-message-count
+2.2,A split with a fixed size,47,50,73,76,unchanged,revised,sft-split-risk
+2.3,A mask one slot late,47,50,73,76,unchanged,revised,sft-misaligned
+2.4,A censored reply,47,50,73,76,unchanged,revised,sft-crop
+2.5,Can a masked input matter?,47,50,73,76,unchanged,unchanged,sft-masked-path
+2.6,Which mean does a random batch estimate?,48,51,74,77,revised,revised,sft-estimand
+2.7,Competing stops,48,51,74,77,unchanged,revised,sft-prior
+2.8,A pattern that slips through testing,48,51,74,77,revised,revised,sft-micro
+2.9,What changes after the first row?,48,51,74,77,unchanged,unchanged,sft-sequential
+2.10,A checkpoint that looks right,48,51,74,77,revised,revised,sft-resume
+2.11,An adapter that never moves,49,52,75,78,unchanged,revised,sft-dead
+2.12,How many directions are visible?,49,52,75,78,revised,revised,sft-gauge
+2.13,Matching effective step size,49,52,75,78,revised,revised,sft-scale-match
+2.14,Breaking the symmetry,49,52,75,78,unchanged,unchanged,sft-symmetry
+2.15,A fair comparison after SFT,49,52,75,78,unchanged,revised,sft-parent
+3.1,What can the tie conceal?,79,82,105,108,unchanged,unchanged,rm-force
+3.2,A preference for the left column,79,82,105,108,revised,revised,rm-position
+3.3,Two votes from one ranking,79,82,105,108,unchanged,revised,rm-dependent
+3.4,A coherent order with incompatible odds,79,82,105,108,revised,unchanged,rm-odds
+3.5,A duplicate on the ballot,79,82,105,108,unchanged,unchanged,rm-ballot
+3.6,The influence of one extra judgment,80,83,106,109,unchanged,revised,rm-influence
+3.7,A coefficient the votes cannot determine,80,83,106,109,unchanged,unchanged,rm-length
+3.8,A reversal bug that passes a curvature test,80,83,106,109,revised,revised,rm-reverse
+3.9,A misleading calibration check,80,83,106,109,unchanged,revised,rm-brier
+3.10,Separating length from repetition,80,83,106,109,unchanged,unchanged,rm-controls
+3.11,When sorting changes a tie,81,84,107,110,unchanged,unchanged,rm-order
+3.12,How fast should the budget grow?,81,84,107,110,revised,revised,rm-rare
+3.13,The cost of restricting the menu,81,84,107,110,unchanged,revised,rm-menu-kl
+3.14,A filter that drifts after centering,81,84,107,110,unchanged,unchanged,rm-filter
+3.15,Two selectors on the same draws,81,84,107,110,revised,revised,rm-paired
+4.1,One word of memory,109,112,135,138,unchanged,unchanged,rl-memory
+4.2,The price of another cue,109,112,135,138,unchanged,revised,rl-price
+4.3,Information in the five logits,109,112,135,138,unchanged,revised,rl-fisher
+4.4,Drawing a word that never appears,109,112,135,138,revised,revised,rl-mask
+4.5,A sampler that might suppress repeats,109,112,135,138,revised,revised,rl-power
+4.6,A critic with perfect training error,110,113,136,139,unchanged,revised,rl-fit
+4.7,A cut after the first word,110,113,136,139,revised,revised,rl-cut
+4.8,A forced step that changes the estimate,110,113,136,139,unchanged,revised,rl-delay
+4.9,A derivative through the baseline,110,113,136,139,unchanged,revised,rl-stop
+4.10,Selecting a trace parameter,110,113,136,139,revised,revised,rl-tune
+4.11,Which policy sets the support?,111,114,137,140,unchanged,unchanged,rl-support
+4.12,Paying for the first cue only,111,114,137,140,unchanged,unchanged,rl-cap
+4.13,When does the hit probability peak?,111,114,137,140,unchanged,revised,rl-peak
+4.14,Subtracting the wrong maximum,111,114,137,140,unchanged,revised,rl-underflow
+4.15,Five draws or a change of policy?,111,114,137,140,unchanged,revised,rl-budget
+5.1,An invisible selection step,142,145,168,171,revised,revised,ppo-selection
+5.2,Two comparisons on one path,142,145,168,171,unchanged,revised,ppo-two
+5.3,A nonnegative divergence estimate,142,145,168,171,unchanged,unchanged,ppo-nats
+5.4,A mask applied too late,142,145,168,171,unchanged,revised,ppo-pad
+5.5,Paying twice,142,145,168,171,unchanged,revised,ppo-double
+5.6,Combining identical actions,143,146,169,172,unchanged,unchanged,ppo-group
+5.7,When both branches go flat,143,146,169,172,unchanged,revised,ppo-bends
+5.8,Does the baseline still cancel?,143,146,169,172,unchanged,revised,ppo-baseline
+5.9,A denominator with no memory,143,146,169,172,revised,revised,ppo-alias
+5.10,The first effect of the clip width,143,146,169,172,revised,revised,ppo-width
+5.11,Counting the same failure twice,144,147,170,173,unchanged,revised,ppo-length
+5.12,A floor on the ice reply,144,147,170,173,unchanged,revised,ppo-floor
+5.13,Entropy of a whole reply,144,147,170,173,unchanged,revised,ppo-entropy
+5.14,A restart that changes the critic,144,147,170,173,unchanged,unchanged,ppo-target
+5.15,Fresh draws or another pass?,144,147,170,173,revised,revised,ppo-fresh
+6.1,When the audience disappears,178,181,204,207,unchanged,unchanged,dpo-pool
+6.2,One comparison connects the menu,178,181,204,207,unchanged,revised,dpo-bridge
+6.3,A majority cycle,178,181,204,207,unchanged,revised,dpo-cycle
+6.4,A cache that forgets the prompt,178,181,204,207,revised,revised,dpo-key
+6.5,Which reply should face the echo?,178,181,204,207,revised,revised,dpo-design
+6.6,A prefix that no longer cancels,179,182,205,208,unchanged,revised,dpo-prefix
+6.7,A minority vote under IPO,179,182,205,208,unchanged,revised,dpo-ipo
+6.8,An unseen reply after one vote,179,182,205,208,revised,revised,dpo-echo
+6.9,A missing stop on both sides,179,182,205,208,unchanged,unchanged,dpo-stop
+6.10,Sampling rows instead of votes,179,182,205,208,unchanged,revised,dpo-rows
+6.11,Who chose the target?,180,183,206,209,unchanged,revised,dpo-target
+6.12,A bill for sixteen runs,180,183,206,209,unchanged,unchanged,dpo-cost
+6.13,A policy assembled after training,180,183,206,209,unchanged,revised,dpo-geometric
+6.14,Two ways to average a conditional rate,180,183,206,209,unchanged,unchanged,dpo-clean
+6.15,An apparent advantage for direct training,180,183,206,209,revised,revised,dpo-audit
+7.1,Using the best sample as a baseline,213,216,239,242,unchanged,revised,group-greedy
+7.2,A good answer in strong company,213,216,239,242,unchanged,revised,group-company
+7.3,Can a baseline add noise?,213,216,239,242,unchanged,revised,group-variance
+7.4,One line too early,213,216,239,242,unchanged,revised,group-moving
+7.5,A sampler that copies,213,216,239,242,revised,revised,group-copy
+7.6,Eight copies of the demonstration,214,217,240,243,unchanged,revised,group-tie
+7.7,One radius corrected,214,217,240,243,unchanged,unchanged,group-radius
+7.8,Differentiating a sampled penalty,214,217,240,243,unchanged,revised,group-frozen
+7.9,A test that needs two decisions,214,217,240,243,revised,unchanged,group-product
+7.10,Seven forced steps or seven pads?,214,217,240,243,unchanged,revised,group-length
+7.11,Two absences of evidence,215,218,241,244,unchanged,revised,group-absent
+7.12,Looking for the first echo,215,218,241,244,unchanged,unchanged,group-first
+7.13,How many ratios do we need?,215,218,241,244,revised,revised,group-replay
+7.14,The seeds vanish in a sort,215,218,241,244,revised,unchanged,group-sort
+7.15,What can sixteen seeds tell us?,215,218,241,244,unchanged,revised,group-budget
+8.1,Can two weak checks suffice?,249,252,275,278,unchanged,unchanged,rlvr-bag
+8.2,Agreement on a restricted menu,249,252,275,278,unchanged,unchanged,rlvr-order
+8.3,The last integer,249,252,275,278,unchanged,revised,rlvr-parser
+8.4,Four cells of the reward table,249,252,275,278,unchanged,revised,rlvr-bonus
+8.5,A missing stop,249,252,275,278,revised,revised,rlvr-cut
+8.6,When disagreement disappears,250,253,276,279,unchanged,revised,rlvr-masked
+8.7,"The same two replies, opposite updates",250,253,276,279,unchanged,revised,rlvr-fork
+8.8,An arbitrarily small bonus,250,253,276,279,unchanged,revised,rlvr-small
+8.9,A wider upper clip,250,253,276,279,unchanged,revised,rlvr-upper
+8.10,When does a blended score prefer the echo?,250,253,276,279,unchanged,unchanged,rlvr-blend
+8.11,Which prompts reach the optimizer?,251,254,277,280,revised,revised,rlvr-filter
+8.12,Did the reward switch work?,251,254,277,280,unchanged,revised,rlvr-switch
+8.13,A matched reward comparison,251,254,277,280,unchanged,revised,rlvr-pair
+8.14,A test of instruction following,251,254,277,280,unchanged,revised,rlvr-transfer
+8.15,More chances to pass,251,254,277,280,revised,revised,rlvr-search
+9.1,A valid ending after a mistake,287,290,313,316,unchanged,unchanged,search-suffix
+9.2,When does zero mean impossible?,287,290,313,316,unchanged,unchanged,search-zero
+9.3,Two well-calibrated scores,287,290,313,316,unchanged,revised,search-joint
+9.4,Two labels from four attempts,287,290,313,316,unchanged,revised,search-labels
+9.5,Which score should change?,287,290,313,316,unchanged,unchanged,search-cross
+9.6,A smaller budget from saved draws,288,291,314,317,revised,revised,search-subset
+9.7,The exact cost of a ranking error,288,291,314,317,unchanged,revised,search-loss
+9.8,A shared first word,288,291,314,317,revised,revised,search-branch
+9.9,Prune on the first note,288,291,314,317,unchanged,revised,search-prune
+9.10,Which object gets a vote?,288,291,314,317,revised,revised,search-vote
+9.11,A tie created by arithmetic,289,292,315,318,revised,revised,search-precision
+9.12,A charge for a discarded reply,289,292,315,318,unchanged,revised,search-debit
+9.13,A stopping rule under audit,289,292,315,318,revised,revised,search-stop
+9.14,A four-point gain,289,292,315,318,revised,unchanged,search-pair
+9.15,Change the reliability of the note,289,292,315,318,unchanged,revised,search-shift
+10.1,"One pair, three origins",325,328,351,354,unchanged,unchanged,feedback-roles
+10.2,An invisible correction,325,328,351,354,unchanged,revised,feedback-lost
+10.3,Two kinds of tie,325,328,351,354,revised,revised,feedback-tie
+10.4,Condition before or after pooling?,325,328,351,354,unchanged,revised,feedback-mass
+10.5,Twenty uses of two votes,325,328,351,354,revised,unchanged,feedback-copies
+10.6,A step away from the target,326,329,352,355,revised,revised,feedback-alternating
+10.7,A confident cycle,326,329,352,355,unchanged,revised,feedback-cycle
+10.8,Keep the first reference,326,329,352,355,unchanged,unchanged,feedback-anchor
+10.9,Judges who miss the same cases,326,329,352,355,unchanged,revised,feedback-dependence
+10.10,The missing second call,326,329,352,355,unchanged,revised,feedback-cache
+10.11,A judge on the gradient path,327,330,353,356,revised,revised,feedback-gradient
+10.12,Resampling until replies differ,327,330,353,356,unchanged,revised,feedback-collisions
+10.13,Did the critique help?,327,330,353,356,unchanged,revised,feedback-critique
+10.14,Which author got the credit?,327,330,353,356,unchanged,revised,feedback-authorship
+10.15,A moving examiner,327,330,353,356,revised,revised,feedback-drift
+11.1,Two ways to use a checkpoint,362,365,388,391,unchanged,revised,pipe-arrows
+11.2,Can a loss mask hide a hint?,362,365,388,391,unchanged,revised,pipe-hints
+11.3,Counting examples in ReST,362,365,388,391,unchanged,revised,pipe-growth
+11.4,Can a filter create more echoes?,362,365,388,391,revised,revised,pipe-copies
+11.5,Two ways to apply temperature,362,365,388,391,unchanged,revised,pipe-temperature
+11.6,When is training worth the cost?,363,366,389,392,unchanged,unchanged,pipe-budget
+11.7,Undo a filter,363,366,389,392,revised,revised,pipe-recover
+11.8,A direction the student cannot learn,363,366,389,392,unchanged,revised,pipe-swap
+11.9,Which reward came last?,363,366,389,392,unchanged,unchanged,pipe-order
+11.10,A stale optimizer,363,366,389,392,unchanged,unchanged,pipe-reset
+11.11,A plausible but wrong probability file,364,367,390,393,unchanged,unchanged,pipe-tail
+11.12,A replay that passes the word test,364,367,390,393,unchanged,revised,pipe-trace
+11.13,Who gets the extra attempts?,364,367,390,393,revised,revised,pipe-retry
+11.14,Whose uncertainty?,364,367,390,393,unchanged,unchanged,pipe-reuse
+11.15,What survived the final stage?,364,367,390,393,unchanged,revised,pipe-cross
+12.1,"New wording, familiar question",403,406,429,432,unchanged,unchanged,eval-alias
+12.2,A perfect selection record,403,406,429,432,unchanged,revised,eval-verdict
+12.3,A forecast that never changes,403,406,429,432,revised,revised,eval-calibration
+12.4,Which seed supplied the second attempt?,403,406,429,432,unchanged,unchanged,eval-seeds
+12.5,A silent base model,403,406,429,432,unchanged,revised,eval-bounds
+12.6,A null average across two audiences,404,407,430,433,unchanged,unchanged,eval-pair
+12.7,When is a stronger opening harmful?,404,407,430,433,unchanged,revised,eval-peak
+12.8,A longer failure consumes the budget,404,407,430,433,unchanged,unchanged,eval-length
+12.9,A reward no student can reveal,404,407,430,433,unchanged,revised,eval-inverse
+12.10,An intact row count,404,407,430,433,unchanged,unchanged,eval-join
+12.11,"Two scores, one function",405,408,431,434,unchanged,revised,eval-mask
+12.12,A logit offset disappears,405,408,431,434,unchanged,revised,eval-offset
+12.13,Does the model simply agree?,405,408,431,434,unchanged,revised,eval-stance
+12.14,How small a loss is acceptable?,405,408,431,434,unchanged,revised,eval-null
+12.15,Give the model one more bit,405,408,431,434,revised,revised,eval-cue

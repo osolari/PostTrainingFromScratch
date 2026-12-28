@@ -55,8 +55,9 @@ to tie the echo's?
 Eight saved candidates include two copies of $M$.
 Select three distinct indices uniformly. What is the chance
 of covering $M$? Compare with three independent draws from
-the empirical distribution. Which probability estimates coverage for three fresh
-draws without bias if the eight came from an iid sample?
+the empirical distribution. If the eight originally came from
+iid draws, which estimate is unbiased over repeated pools?
+Give the direction of any bias.
 \solutionlink{search-subset}
 \end{exercise}
 
@@ -70,8 +71,8 @@ Check your result at $N=2$.
 \end{exercise}
 
 \begin{exercise}[A shared first word]\label{ex:search-branch}
-Draw one opening, then sample $k$ independent continuations
-given it. Let $h$ be the probability of \tok{Air} and $u$
+Draw one opening, then sample $k\ge1$ independent continuations
+given it. Let $h>0$ be the probability of \tok{Air} and $u$
 the conditional probability of $M$ after it. Compare coverage
 with $k$ independent complete draws. Prove the ordering
 and state when it is strict.
@@ -91,9 +92,9 @@ covering an entirely valid~process?
 A program votes on trace identifiers and breaks ties
 by first occurrence. It sees $(I_4,M_3,M_4)$. Another votes on
 word strings after retaining just the first instance of each.
-It uses the same tie rule. Give the
-outputs of both programs and specify a test for a correct
-plurality vote on answers.
+It uses the same tie rule. Which record does each return?
+Specify a test for a correct plurality vote on answers,
+including the note on the winning record.
 \solutionlink{search-vote}
 \end{exercise}
 
@@ -103,7 +104,7 @@ plurality vote on answers.
 \begin{exercise}[A tie created by arithmetic]\label{ex:search-precision}
 A long-trace test scores $A$ with 1,076 factors of
 $1/2$ and $B$ with 1,075 such factors. In binary64 with
-round-to-nearest, ties to even, both products print as zero.
+round-to-nearest, ties to even, both products round to zero.
 How can a first-maximum selector fail on $(A,B)$?
 Give a numerical repair and a test for a genuine~zero.
 \solutionlink{search-precision}
@@ -120,19 +121,19 @@ Reconstruct the balance and identify a possible bug.
 
 \begin{exercise}[A stopping rule under audit]\label{ex:search-stop}
 Design a paired test of stopping at the first strict
-pass against completing all $N$ attempts and returning the
-first strict pass. Require both methods to return the first
-candidate if none passes. What should agree on every list,
-and what should differ on some lists?
+pass against generating and checking all $N\ge2$ attempts
+and returning the first strict pass. Require both methods
+to return the first candidate if none passes. What should
+agree on every list, and what should differ on some lists?
 \solutionlink{search-stop}
 \end{exercise}
 
 \begin{exercise}[A four-point gain]\label{ex:search-pair}
-Two selectors see the same 100 independent pools for one
-prompt. Only the first succeeds on 12 pools and only the
-second on eight. Design a paired estimate of the change
-in accuracy and its standard error. Which uncertainty
-remains outside the comparison?
+Two selectors see the same 100 independent pools from one
+distribution for one prompt. Only the first succeeds on 12
+pools and only the second on eight. Estimate the first
+selector's accuracy minus the second's and give a paired
+standard error. Which uncertainty remains outside the comparison?
 \solutionlink{search-pair}
 \end{exercise}
 

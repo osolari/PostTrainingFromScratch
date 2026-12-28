@@ -20,22 +20,24 @@ of a card available once. This obstruction holds for any
 append-only policy.
 
 \workedanswer{search-joint}
-By the union bound on the two failure events the lower
-limit is $0.6$, attained with disjoint failures. Coincident
-failures give the upper limit $0.8$. The chain rule multiplies
-$0.8$ by the chance of a valid second step given a valid first
-one in this group. The product $0.64$ requires that conditional
-chance to equal $0.8$.
+Write $t$ for the joint success probability in this group.
+The four cells (both, first only, second only, neither) have
+probabilities $t,0.8-t,0.8-t,t-0.6$. They are nonnegative
+exactly for $0.6\le t\le0.8$, and every such table has the
+given marginals. The chain rule multiplies $0.8$ by the chance
+of a valid second step given a valid first step in this group.
+The product $0.64$ requires that conditional chance to equal $0.8$.
 
 \workedanswer{search-labels}
 The count $K$ is binomial with parameters $4$ and $1/4$.
-Thus
+It has mean $4(1/4)=1$ and variance $4(1/4)(3/4)=3/4$.
+Scaling by $1/4$ gives
 \[
- \E[K/4]=1/4,\qquad \Var(K/4)=3/64.
+ \E[K/4]=1/4,\qquad \Var(K/4)=(3/4)/16=3/64.
 \]
-The binary label has mean $1-(3/4)^4=175/256$. Increasing the number of
-attempts drives this last mean toward one even when the
-probability per attempt stays at $1/4$.
+The binary label is one with probability $1-\Pr(K=0)
+=1-(3/4)^4=175/256$. More attempts drive this probability
+toward one even when the pass rate stays at $1/4$.
 
 \workedanswer{search-cross}
 The minima are $1/4$ and $1/5$, so $M_3$ wins. The products
@@ -48,73 +50,79 @@ prefers $M_3$.
 \section*{What can search recover?}
 
 \workedanswer{search-subset}
-There are $\binom83=56$ subsets of three indices, of which
-$\binom63=20$ miss $M$. Coverage is $9/14$. Independent
-resampling gives $1-(6/8)^3=37/64$ because it allows the
-same index to recur. A uniformly chosen triple of distinct
-indices from an iid sample has the fresh triple's law before
-conditioning on the pool. Hence the subset estimate is unbiased.
+Of $\binom83=56$ subsets, $\binom63=20$ miss $M$, so coverage
+is $9/14$. Drawing with replacement gives $1-(6/8)^3=37/64$.
+Before observing the pool, every fixed triple of distinct
+indices has the fresh iid law. Averaging their pass indicators
+therefore gives an unbiased estimate. Resampling with replacement
+gives $f(\hat m)$ for the pool fraction $\hat m$ and
+$f(x)=1-(1-x)^3$. Since $\E\hat m=m=\Pr(M)$ and $f$ is strictly
+concave on $[0,1]$, $\E f(\hat m)< f(m)$ when $0<m<1$.
 
 \workedanswer{search-loss}
-The list must omit $M_4$ and contain both $D_4$ and $M_3$.
-Among lists omitting $M_4$, subtract those missing either
-required type and restore the intersection. The probability is
+Any $M_4$ wins. Without it, a pass requires $M_3$ and
+only $D_4$ can outrank that pass. Among lists omitting $M_4$,
+subtract those missing either required type and restore
+the intersection. Independence gives
 \[
  (1-a)^N-(1-a-b)^N-(1-a-c)^N+(1-a-b-c)^N.
 \]
 At two draws this gives $2bc$, one term per order.
 
 \workedanswer{search-branch}
-Shared coverage is $h[1-(1-u)^k]$, since other openings
-cannot pass. Independent coverage is $1-(1-hu)^k$.
-Apply Jensen's inequality to the concave function
-$f(z)=1-(1-z)^k$ at a random success probability equal to
-$u$ with probability $h$ and zero otherwise. For $k>1$,
-$0<h<1$ and $u>0$ the shared coverage is strictly lower.
+For $f(x)=1-(1-x)^k$, sharing gives $h f(u)$ since other
+openings cannot pass. Independent draws give $f(hu)$.
+For $k>1$, $f'(x)=k(1-x)^{k-1}$ strictly decreases.
+Concavity gives $h f(u)+(1-h)f(0)\le f(hu)$, with
+$f(0)=0$. The inequality is strict exactly when $k>1$,
+$0<h<1$ and $u>0$. For $k=1$ both sides are $hu$.
 
 \workedanswer{search-prune}
-Couple the runs by imagining all ungenerated suffixes.
-The original covers $M$ with probability $1-(1-m)^N$,
-the pruned run with $1-(1-3m/4)^N$. The loss is
-$(1-3m/4)^N-(1-m)^N$. Both runs cover the only fully
-valid trace $M_4$ equally often. Reinvesting the saved
-budget would change the comparison.
+Imagine drawing every suffix, including those later pruned.
+An attempt covers $M$ with probability $m$ before pruning and
+$\Pr(M_4)=3m/4$ afterward by independence. Subtracting
+coverage probabilities gives $(1-3m/4)^N-(1-m)^N$.
+Every $M_4$ survives and no other trace is fully valid.
+Both schemes therefore cover a valid process with probability
+$1-(1-3m/4)^N$ under this fixed attempt budget.
 
 \workedanswer{search-vote}
-The three traces each get one vote, so the first program
-returns $I$. Keeping only the first occurrence of each answer
-leaves $(I,M)$ and again returns $I$. Accumulate one vote
-per occurrence under its word string. Assert counts
-$(1,2)$ for $(I,M)$, winner $M$ and three charged attempts.
-Reverse the list to check that a unique winner stays fixed.
+All three trace identifiers tie, so the first program
+returns $I_4$. Deduplicating answers leaves $(I_4,M_3)$
+and another tie won by $I_4$. A correct vote counts all
+three attempts by word string. Assert counts $(1,2)$ for
+$(I,M)$ and return $M_3$, the earliest winning record.
+Reversing the list must keep $M$ ahead but now return $M_4$.
 
 \clearpage
 \section*{What did the extra compute buy?}
 
 \workedanswer{search-precision}
-The smallest positive subnormal is $2^{-1074}$. Half of
-that rounds to zero, so both products tie and the selector
-returns $A$. Compare sums of log scores to recover $B$.
-Handle a zero factor explicitly as a log score of $-\infty$.
-Insert a zero in $B$ and require $A$ to win. Replacing zero
-by a fixed positive floor changes the ranking problem.
+The smallest positive subnormal is $2^{-1074}$. The exact
+score of $B$ is halfway to it from zero, which wins the
+even tie. The still smaller score of $A$ also rounds to zero.
+The selector returns $A$ despite $B$ having twice the score.
+Compare log sums $-1076\log2$ and $-1075\log2$ to recover $B$.
+Treat a zero factor as a log score of $-\infty$.
+Insert a zero in $B$ and require $A$ to win.
 
 \workedanswer{search-debit}
-Each draw needs a reservation of $7+1+3=11$ units.
-The charges are $11,10,10$, including one note per draw.
-Balances are $21,11,1$. The third reservation just fits.
-The fourth is impossible. Charging six predictions including
-the stop for every path misses the extra \tok{Air}
-in the discarded echo. Assert each debit before selection.
+Reserve eleven units before each draw. The echo costs seven
+predictions through the stop, one note and three scores.
+The next two cost ten each. Balances are $21,11,1$.
+The third reservation just fits. The fourth is impossible.
+Charging six predictions for every path overlooks the extra
+\tok{Air} in the discarded echo, leaving $32-3(10)=2$.
+Assert each debit before selection.
 
 \workedanswer{search-stop}
-Use the same ordered iid stream for both rules and the same
-deterministic $V$. Test a pass in position one, a pass only
-at $N$ and no pass. Require identical returned indices,
-coverage and correctness. Charge each rule only for the
-prefix it generates and checks. With an early pass the
-stopping rule spends less. Separate audit work on the saved
-list from deployment cost.
+Replay the same ordered attempts with deterministic $V$.
+If the first pass is at $j$, both return record $j$.
+With no pass both return record one. Thus the selected note,
+coverage and correctness agree on every list. Test an early
+pass followed by another, a pass only at $N$ and no pass.
+Only the first case saves work, namely $N-j$ generations and
+checks. Keep the cost of the test replay separate.
 
 \workedanswer{search-pair}
 Use one difference per pool, first success indicator minus
@@ -128,11 +136,12 @@ prompt and these fixed models. A claim about other prompts
 requires replication across prompts.
 
 \workedanswer{search-shift}
-Freeze the generator and ranker. Save ordered word paths
-and one independent uniform per path. Use two thresholds
-on each uniform for the probability of a correct note.
-Recompute all scores, keeping the same tie rule. First-draw
-word accuracy and word coverage must agree exactly.
-On $(M_3,D_3)$ the product chooses $M_3$. If only $D_3$
-becomes $D_4$, the product switches to the echo. Report
-the mean paired change over pools as well.
+Freeze the generator, product ranker and tie rule. Save ordered
+word lists of fixed length with one independent uniform per path.
+Report four when that uniform falls below the chosen reliability.
+Pair the same paths and uniforms at both thresholds.
+First-draw word accuracy and coverage must agree.
+On $(M_3,D_3)$ the product picks $M_3$. If only the echo's note
+changes to four, its score rises from $3/70$ to $3/20$,
+crossing $6/49$ for $M_3$. The selected verdict falls from
+one to zero. Average paired changes in $V$ over lists.

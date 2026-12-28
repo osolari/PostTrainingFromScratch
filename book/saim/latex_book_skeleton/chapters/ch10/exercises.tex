@@ -26,8 +26,8 @@ original word model to count? Specify the missing prediction.
 
 \begin{exercise}[Two kinds of tie]\label{ex:feedback-tie}
 A judge declares a tie on $M_3$ versus $M_4$ and another
-on $M_4$ versus $D_4$. A score sees only words.
-If a tie contributes half a vote to each side, which row
+on $M_4$ versus $D_4$. Fit a free Bradley--Terry score per
+word string. If a tie contributes half a vote to each side, which row
 can change the fit? What if both rows are dropped?
 \solutionlink{feedback-tie}
 \end{exercise}
@@ -42,7 +42,7 @@ and explain the change of winner.
 \end{exercise}
 
 \begin{exercise}[Twenty uses of two votes]\label{ex:feedback-copies}
-Two votes for $M$ over $D$ are reused on twenty lists.
+The same two votes for $M$ over $D$ label each of twenty lists.
 Add half a pseudovote to each side. Find the target and
 log odds if smoothing precedes reuse and if each copy is
 counted as fresh evidence before smoothing.
@@ -53,7 +53,7 @@ counted as fresh evidence before smoothing.
 \section*{What can the update learn?}
 
 \begin{exercise}[A step away from the target]\label{ex:feedback-alternating}
-For a positive target $h$ and policy $p$, take the exact
+For positive laws $h$ and $p$ on the menu, take the exact
 logistic SPIN update $p^+\propto p(h/p)^{1/\lambda}$.
 The odds of $M$ against $D$ start at sixteen times their
 target value. Cycle through $\lambda=2/5$ and $2$. Find the
@@ -101,7 +101,7 @@ audit. What belongs in the cache~key?
 \section*{How would we test the judge?}
 
 \begin{exercise}[A judge on the gradient path]\label{ex:feedback-gradient}
-A student uses logit $z$. Its target is
+A student predicts $\sigma(z)$ from logit $z$. Its target is
 $a(z)=\sigma(z+\log 2)$, where $\sigma$ is the logistic
 function. For binary cross-entropy at $z=\log 2$, give
 the gradient with the target frozen and the gradient
@@ -138,7 +138,8 @@ could survive a null result?
 Both the policy and the judge changed between rounds zero
 and four. The new judge awards higher scores to new answers
 than the old judge gave old answers. Design a crossed
-evaluation that separates the two changes. Give a contrast
+evaluation on a common scale that separates the two changes.
+Give a contrast
 for an interaction and an independent check.
 \solutionlink{feedback-drift}
 \end{exercise}

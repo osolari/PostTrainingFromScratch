@@ -12,17 +12,20 @@ The three wins among four decisive judgments estimate a different
 conditional probability.
 
 \workedanswer{rm-position}
-Randomly assign comparable judges to the two display orders.
-For gap $d=r(M)-r(O)$ the respective left log odds are
-$u=d+\delta$ and $v=-d+\delta$. Thus $\delta=(u+v)/2$ and
-$d=(u-v)/2$. Relabeling old votes forces $v=-u$ and supplies
-no observation of the other display.
+Randomize comparable judges between the two display orders, with
+both orders represented. Among decisive choices, use the log odds
+of a left win in each group. For $d=r(M)-r(O)$ the population values
+are $u=d+\delta$ ($M$ left) and $v=-d+\delta$ ($O$ left).
+Thus $\delta=(u+v)/2$ and $d=(u-v)/2$. Relabeling old votes
+forces $v=-u$ and hides any position effect.
 
 \workedanswer{rm-dependent}
-Both indicators are one exactly when $M$ finishes first, with
-probability $6/9$. The marginal probabilities are $6/8$ and $6/7$.
-The covariance is $6/9-(6/8)(6/7)=1/42$. Treating these two
-comparisons as independent understates the variance of their sum.
+The product indicates that $M$ finishes first, with probability $6/9$.
+For $M$ to beat $O$, either $M$ wins outright or $I$ goes first and
+$M$ beats $O$ next. This gives $6/9+(1/9)(6/8)=6/8$. Similarly
+$M$ beats $I$ with probability $6/9+(2/9)(6/7)=6/7$.
+The covariance is $6/9-(6/8)(6/7)=1/42$. Ignoring dependence
+understates the variance of the sum by $2/42$.
 
 \workedanswer{rm-odds}
 The order $M>O>I$ fits every majority. Score differences add, so
@@ -40,11 +43,12 @@ $6/8$ for first place and precludes a second copy.
 \section*{Fitting and testing the head}
 
 \workedanswer{rm-influence}
-At $w=(\log6,\log2)$ the original Hessian is
-$H=\operatorname{diag}(6/7,2/3)$, using $np(1-p)$ on each edge.
-Write $v=(1,-1)^\top$. The new vote has gradient $-v/4$.
-Differentiating stationarity gives $Hw'(0)=v/4$, so the gap
-derivative is $v^\top H^{-1}v/4=(7/6+3/2)/4=2/3$.
+At $w=(\log6,\log2)$ the Hessian of the original summed loss is
+$H=\operatorname{diag}(6/7,2/3)$, from $np(1-p)$ on each edge.
+It is invertible, so the stationary point varies smoothly near zero.
+For $v=(1,-1)^\top$ the added loss per unit weight has gradient
+$(3/4-1)v=-v/4$. Differentiating stationarity gives
+$Hw'(0)=v/4$, hence $v^\top w'(0)=(7/6+3/2)/4=2/3$.
 
 \workedanswer{rm-length}
 All training replies have five words, so every real $\lambda$ works.
@@ -53,16 +57,19 @@ for $\lambda<-\log6$. The penalty selects zero, a convention that
 leaves $D$ ahead without any vote about the extra word.
 
 \workedanswer{rm-reverse}
-Put $v=(1,-1)^\top$. The faulty numerator is
+Let $v=(1,-1)^\top$ and $p=\sigma(w^\top v)$. The faulty row gives
 $[4(1-p)-3](-v)$ in place of $(4p-3)v$. Subtracting and dividing
-by 28 gives $v/14$ at every $w$. Both $p(1-p)$ and $vv^\top$
-survive reversal. The Hessians coincide. Test the gradient at zero.
+by 28 yields $v/14$ at every $w$. Both Hessian contributions are
+$4p(1-p)vv^\top/28$. A curvature check misses the fault. Check
+the row gradient at zero, where it must be $-v/28$ before reversal.
 
 \workedanswer{rm-brier}
-Both overall means are $1/2$. In each group the Brier score is
-the empirical variance plus the squared probability error,
-$(3/5)(2/5)+(3/4-3/5)^2=0.2625$. The excess is $0.0225$.
-The errors cancel in the mean. The reversed rows add no new evidence.
+Reversal gives prediction $1/4$ and frequency $2/5$. Equal group
+sizes give pooled means $(3/4+1/4)/2=(3/5+2/5)/2=1/2$.
+Within either group, the Brier score is the empirical variance plus
+squared probability error, $(3/5)(2/5)+(3/4-3/5)^2=0.2625$.
+Using each group's frequency gives $0.24$. The excess $0.0225$
+survives pooling. The reversed rows add no independent evidence.
 
 \workedanswer{rm-controls}
 Start with $M$ and replace \tok{spreads} by \tok{Air} for the
@@ -80,18 +87,26 @@ Sorting returns $M$ whenever present, with probability
 $1-0.8^2=0.36$. The extra mass comes from $(D,M)$.
 
 \workedanswer{rm-rare}
-Write $a=1-\epsilon>b$ for small $\epsilon$. The gain from one
-more draw is $(1-b)b^N-\epsilon a^N$. Its first nonpositive value
-occurs at $N_*=\lceil\log((1-b)/\epsilon)/\log(a/b)\rceil$.
-Thus $N_*\sim\log(1/\epsilon)/\log(1/b)$. Since $b^{N_*}=O(\epsilon)$
-and $\epsilon N_*\to0$, the miss probability
-$1-a^{N_*}+b^{N_*}\sim\epsilon N_*$.
+Put $a=1-\epsilon>b$. The gain from one more draw is
+$(1-b)b^N-\epsilon a^N$. Since $(b/a)^N$ decreases, the first
+maximizer is $N_*=\lceil x\rceil$ for $x=\log((1-b)/\epsilon)/\log(a/b)$.
+If $x$ is integral, $N_*+1$ ties. Thus $N_*\sim\log(1/\epsilon)/\log(1/b)$.
+At the crossing $b^{N_*}\le\epsilon a^{N_*}/(1-b)=O(\epsilon)$.
+Since $\epsilon N_*\to0$, the miss probability is
+\[
+ 1-a^{N_*}+b^{N_*}
+ =\epsilon N_*+O((\epsilon N_*)^2+\epsilon)
+ \sim\frac{\epsilon\log(1/\epsilon)}{\log(1/b)}.
+\]
 
 \workedanswer{rm-menu-kl}
-On the menu $\pi(y)=c_{\mathcal C} q(y)$, hence averaging the log ratio under
-$s$ gives $D_{\rm KL}(s\Vert q)-\log c_{\mathcal C}$. Here $c_{\mathcal C}\simeq0.04956256$,
-so the total is about $0.54673+3.00452=3.55125$ nats. Even one draw
-from the menu incurs the conditioning cost.
+On the menu $\pi(y)=c_{\mathcal C}q(y)$. Averaging the log ratio
+under $s$ gives $D_{\rm KL}(s\Vert q)-\log c_{\mathcal C}$.
+In increasing score order $(I,O,M,D)$ let $F_j$ be the cumulative
+menu probability, with $F_0=0$. The maximum of five i.i.d.\ draws
+has masses $s_j=F_j^5-F_{j-1}^5$. With $c_{\mathcal C}\simeq0.04956256$,
+the total is $0.54673+3.00452\simeq3.55125$ nats. For $N=1$ we have
+$s=q$, so the entire divergence comes from conditioning.
 
 \workedanswer{rm-filter}
 Both winners keep their rank. The first winner $M$ falls below
@@ -100,8 +115,12 @@ Use $r(x,y)-r(x,M)\ge0$ with the same scorer for both terms.
 The shift cancels and the original cutoff is recovered.
 
 \workedanswer{rm-paired}
-Score the same pool both ways. The guarded hit minus the fitted hit
-is one exactly when both $M$ and $D$ occur, zero otherwise.
-Inclusion--exclusion gives
-$u=1-(1-q_M)^5-(1-q_D)^5+(1-q_M-q_D)^5\simeq0.07984$.
-Average the $G$ differences. The variance is $u(1-u)/G$.
+On pool $g$ let $X_g$ be the guarded hit indicator minus the fitted
+one. The guard ranks $M$ first, but the fitted head ranks $D$ above
+it. Thus $X_g=1$ exactly when both occur, and zero otherwise.
+By inclusion--exclusion the success probability is
+\[
+ u=1-(1-q_M)^5-(1-q_D)^5+(1-q_M-q_D)^5\simeq0.07984.
+\]
+These Bernoulli observations are independent across pools. Their
+mean $G^{-1}\sum_g X_g$ is unbiased for $u$ with variance $u(1-u)/G$.

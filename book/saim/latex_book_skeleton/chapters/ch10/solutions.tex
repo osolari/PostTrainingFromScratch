@@ -13,27 +13,33 @@ draft, rubric or sampling checkpoint as appropriate.
 Only the second file records a preference decision.
 
 \workedanswer{feedback-lost}
-Each such repair adds one fully valid play while leaving $V$
+After one of five cards is played, four remain. Each repair
+adds one fully valid play while leaving the word check $V$
 unchanged. With $k$ repairs among $n$ records the fraction
 rises by $k/n$. With the same weights on the same words,
 supervised loss and gradient are identical before and after
 repair. Learning to predict the note would require an output
 for the count after the opening word and a loss on that output.
+If every target is four, even a constant predictor succeeds.
+Test counting on prefixes with different inventories.
 
 \workedanswer{feedback-tie}
 Two copies of $M$ have score difference zero for every
 parameter setting. Their loss is the constant $\log 2$.
-The distinct pair pulls the difference toward zero and
-adds curvature even at equality. Dropping both removes this
-constraint. Dropping only identical pairs can still rescale
-a mean loss relative to a separate penalty.
+For the distinct pair, let $d=u_M-u_D$. The tie loss
+$\log(1+\exp d)-d/2$ has derivative $\sigma(d)-1/2$
+and strictly positive curvature. Only this row pulls a gap
+toward zero. Dropping both leaves no evidence from either
+row. If other rows remain, dropping even a constant term
+can rescale a mean loss relative to a separate penalty.
 
 \workedanswer{feedback-mass}
 Within each order $M$ has support $0.36/0.40=0.9$ and
 $0.12/0.60=0.2$. Their mean is $0.55$. Pooling first gives
 $(0.36+0.12)/(0.40+0.60)=0.48$. Drawing the order uniformly
 and retaining only A or B outputs makes the reversed order
-account for $60\%$ of retained cases.
+account for $60\%$ of retained cases. That order favors $D$
+strongly enough to reverse the pooled decision.
 
 \workedanswer{feedback-copies}
 Two wins and zero losses give $2.5/3=5/6$ and log odds
@@ -50,13 +56,14 @@ A step raises the odds relative to target to the power
 $1-1/\lambda$. The first step yields $16^{-3/2}=1/64$ and
 the next $1/8$. Every full cycle multiplies each log odds
 error by $-3/4$. Both even and odd errors tend to zero.
-On this finite menu the normalized distributions therefore
-converge to $h$.
+For example, $p_t(M)=1/\sum_i[p_t(i)/p_t(M)]$ tends to
+$h_M$. The same normalization works for each reply.
 
 \workedanswer{feedback-cycle}
 The three oriented score differences sum to zero. Each
 would have to equal $\log 5$ to match its label. The loss
-per difference $z$ is $\log(1+e^z)-(5/6)z$, strictly convex.
+per difference $z$ is $\log(1+e^z)-(5/6)z$, with second
+derivative $\sigma(z)(1-\sigma(z))>0$.
 Jensen's inequality gives the minimum at three equal
 differences, necessarily zero. All fitted probabilities are
 $1/2$, with one free common shift of the scores.
@@ -69,15 +76,19 @@ $a_t=1-2^{-t}$. The odds $p_t(D)/p_t(M)$ are
 $(q_D/q_M)6^{a_t}$, always below one, even in the limit.
 
 \workedanswer{feedback-dependence}
-Both err with probability $(1/5)^2+(1/2)(1/5)(4/5)=3/25$.
+Each error indicator has variance $4/25$. Adding the
+covariance to the product of the means gives joint error
+probability $(1/5)^2+(1/2)(4/25)=3/25$.
 Both succeed with probability $1-2/5+3/25=18/25$.
 Unanimity retains $21/25$, of which $3/21=1/7$ are wrong.
-Under independence the corresponding fractions are $17/25$
-and $1/17$. More agreement can accompany a higher error
+Under independence, both err on $1/25$ and both succeed on
+$16/25$, giving retention $17/25$ and error $1/17$.
+More agreement can accompany a higher error
 rate among the retained labels.
 
 \workedanswer{feedback-cache}
-Use a mock judge that always chooses A. Request $(M,D)$
+Start with an empty cache and a judge that always chooses A.
+Request $(M,D)$
 then $(D,M)$. Expect two calls and opposite winning identities.
 The faulty cache always returns the same identity. Key the
 ordered presentation, prompt, rubric, judge version and
@@ -88,41 +99,48 @@ requests represent fresh stochastic judgments.
 \section*{How would we test the judge?}
 
 \workedanswer{feedback-gradient}
-The loss is $\log(1+e^z)-a(z)z$. The frozen derivative is
-$2/3-4/5=-2/15$. Differentiating the target adds
-$-z\,a(z)(1-a(z))=-(4/25)\log 2$. At zero that extra
+The loss is $\log(1+e^z)-a(z)z$. At $z=\log 2$, the frozen
+derivative is $\sigma(z)-a(z)=2/3-4/5=-2/15$.
+Differentiating the target adds $-z\,a(z)(1-a(z))$, giving
+$-2/15-(4/25)\log 2\simeq-0.24424$. At zero that extra
 term vanishes. For a finite-difference test of the intended
 update, cache the central target and reuse it for both
 perturbations.
 
 \workedanswer{feedback-collisions}
 For $i\ne j$ the code gives $(i,j)$ mass
-$h_i p_j/(1-p_i)$. The odds $h_i p_j/(h_j p_i)$ therefore
+$h_i\sum_{k\ge0}p_i^k p_j=h_i p_j/(1-p_i)$, summing over
+the number of collisions. The odds $h_i p_j/(h_j p_i)$ therefore
 acquire a factor $(1-p_j)/(1-p_i)$. Redrawing both conditions
 the original joint law on inequality, dividing both masses by
 $1-\sum_k h_kp_k$. That common factor preserves the odds.
 
 \workedanswer{feedback-critique}
-Pair each draft with its own critique and a length-matched
-generic reminder under the same rule. Randomize presentation,
-match revision budgets and grade blindly. This tests the
-extra value of specific advice. Then fit two copies of one
-student on the two sets of revisions with matched training
-budgets. Compare single draws on separate prompts.
+In separate contexts give the same rewriter each draft twice,
+once with its critique and once with a length-matched generic
+reminder of the same rule. Match decoding and token budgets.
+Have independent readers grade blindly and average the paired
+score differences. This tests the extra value of specific advice.
+Then fit two copies of one student on the respective revisions
+with matched budgets and seeds. Compare single draws on held-out
+prompts under the same independent rubric.
 
 \workedanswer{feedback-authorship}
 Present each fixed pair in both orders with both assignments
-of the two author labels, using fresh contexts. Within each
+of the two author labels. Randomize these four trials and use
+fresh contexts. Within each
 order compare support for one fixed answer when tagged as the
 judge's own versus the other family's. Average paired changes
-over orders, then prompts. A judge could still favor its
-family's style when authorship is hidden.
+over orders, then prompts. With labels hidden, a judge could still
+favor familiar phrasing or other stylistic cues to authorship.
 
 \workedanswer{feedback-drift}
 Save replies from each policy on identical prompts and have
 both judges score both sets blindly with the same rubric.
 Let $s_{ij}$ be the mean for policy $i$ and judge $j$.
-The contrast $(s_{44}-s_{04})-(s_{40}-s_{00})$ measures
-how much the apparent gain depends on the judge. Compare
+The policy change at judge $j$ is $d_j=s_{4j}-s_{0j}$.
+The judge change at policy $i$ is $s_{i4}-s_{i0}$. Thus
+$s_{44}-s_{00}=d_0+(s_{44}-s_{40})$. The interaction
+$d_4-d_0$ measures how much the apparent gain depends on the judge. Compare
 the same replies with fixed $V$ for card legality and
 independent readers for clarity.

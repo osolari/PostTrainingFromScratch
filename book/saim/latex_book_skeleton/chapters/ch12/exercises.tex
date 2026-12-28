@@ -28,7 +28,7 @@ What if the judge supplied the training labels too?
 
 \begin{exercise}[A forecast that never changes]\label{ex:eval-calibration}
 Two equally common audiences have pass probabilities
-$0.9$ and $0.1$. A forecaster always reports $0.5$. Is it
+$0.9$ and $0.1$. A binary pass forecaster always reports $0.5$. Is it
 calibrated? Does the answer hold within each audience?
 Could another calibrated forecaster have smaller expected
 squared error on exactly these trials?
@@ -153,7 +153,8 @@ often and have distinct correct replies. A new binary
 cue reports the topic incorrectly with probability
 $\epsilon<1/2$ for each topic and tag. Design a control for the
 value of this cue. What is the best possible one-draw
-accuracy given only the tag and cue? How would you test
+accuracy of a free decoder given only the tag and cue?
+How would you test
 whether training approaches it?
 \solutionlink{eval-cue}
 \end{exercise}

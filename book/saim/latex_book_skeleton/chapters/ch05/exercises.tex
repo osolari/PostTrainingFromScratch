@@ -8,7 +8,7 @@ $\beta=\gamma=1$. Unless stated otherwise, the behavior policy $b$
 equals the reference $q$. Write $p$ for the current policy and $H$ for \tok{Air}.
 
 \begin{exercise}[An invisible selection step]\label{ex:ppo-selection}
-A worker draws twice from $q$, keeps the higher score and logs the
+A worker draws twice independently from $q$, keeps the higher score and logs the
 winner's token probabilities under $q$. All initial ratios are one.
 Does this certify on-policy sampling? Use the frequency of $D$
 to explain your answer.
@@ -75,15 +75,16 @@ clipped objective. Compare with the unclipped answer.
 \end{exercise}
 
 \begin{exercise}[A denominator with no memory]\label{ex:ppo-alias}
-At every pass a program sets the denominator to a detached copy
+At each gradient evaluation a program sets the denominator to a detached copy
 of the current probability. Why can it pass a first-gradient
-check? On a stored $D$, double $d$ from $d_0$ and give a test
-that distinguishes its repeat gradient from the correct one.
+check? On a stored $D$ with the exact fork advantage, double
+$d$ from $d_0$. Give a test that distinguishes its repeat gradient
+from the correct one.
 \solutionlink{ppo-alias}
 \end{exercise}
 
 \begin{exercise}[The first effect of the clip width]\label{ex:ppo-width}
-Compare $\epsilon=0.1$ and $0.3$ on a fixed rollout batch.
+Start at $p=b=q$. Compare $\epsilon=0.1$ and $0.3$ on a fixed rollout batch.
 When can the two training runs first diverge solely because of
 the width? Design a controlled experiment that guarantees
 a difference in the actor gradients.
@@ -127,7 +128,7 @@ What data would prevent the error?
 \end{exercise}
 
 \begin{exercise}[Fresh draws or another pass?]\label{ex:ppo-fresh}
-Compare four passes over $B$ replies with four successive fresh
+From the same checkpoint, compare four passes over $B$ replies with four successive fresh
 batches of $B$, one pass each. Use identical minibatch sizes.
 Which costs match? Add a comparison at fixed rollout count.
 How would you quantify uncertainty in the resulting hit rates

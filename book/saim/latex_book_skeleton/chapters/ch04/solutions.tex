@@ -11,37 +11,45 @@ other replies. Conditioning its complete draws on the menu introduces
 dependence on the full prefix even for a bigram source.
 
 \workedanswer{rl-price}
-Since $h$ stays fixed and $d'=d(1-d)$, the hit derivative is
+The fork softmax gives $\partial d/\partial z_D=d(1-d)$ at fixed
+$h$. Differentiating $h(1-d)$ gives the hit derivative
 $-hd(1-d)\simeq-0.01677$. Each unit transferred from $M$ to $D$
 gains $R(D)-R(M)=\log6$, giving reward derivative $+0.03004$.
 
 \workedanswer{rl-fisher}
-Under $v$ the score is one-hot minus $v$, with covariance
+For an action $a$ drawn from $v$, the score is $e_a-v$.
+Since $\E[e_ae_a^\top]=\operatorname{diag}(v)$, its covariance is
 $C(v)=\operatorname{diag}(v)-vv^\top$.
 The blocks are $C((h,q_O,q_I)^\top)$ and $hC((1-d,d)^\top)$.
-The fork score has mean zero given each root choice, so the
-cross term vanishes. Since $a^\top C(v)a$
-is the variance of the entries of $a$ under $v$, only constant
+The fork score is zero off $H$ and centered given $H$. This
+explains the factor $h$ and makes its conditional product with
+the fixed root score average to zero. Since $x^\top C(v)x$
+is the variance of the entries of $x$ under $v$, only constant
 vectors are null in each block. The rank is $2+1=3$.
 
 \workedanswer{rl-mask}
-Off the branch, the extra score has conditional mean zero and
-mean squared norm $2d(1-d)$. The gradient stays unbiased. Only
-$O$ adds noise since $R(I)=0$ and the correct fork block vanishes
-on both paths. The trace increases by
-$2q_O(\log2)^2d(1-d)\simeq0.00859$. Assert a zero fork block on $O$.
+Given $O$ or $I$, the unused draw is independent of the reply.
+Its score has mean zero and mean squared norm
+$2[(1-d)d^2+d(1-d)^2]=2d(1-d)$. The gradient stays unbiased.
+Its squared norm gains only the extra fork block's squared norm
+since the correct block is zero there. Thus the covariance trace
+increases by $2q_O(\log2)^2d(1-d)\simeq0.00859$ since $R(I)=0$.
+Force an $O$ path and assert both fork derivatives are zero.
 
 \workedanswer{rl-power}
 The false alarm rate $(1-q_D)^n$ is about $0.572$ at 32.
 Take $n=\lceil\log(0.05)/\log(1-q_D)\rceil=172$.
-A ban always triggers rejection. Redistributing mass among
-$M,O,I$ alone leaves the rejection probability unchanged.
+At 171 and 172 the rates are $0.05050$ and $0.04963$.
+For independent replies with repeat rate $r$ the power is
+$(1-r)^{172}$. A ban always triggers rejection. Changes preserving
+$q_D$ leave the rate unchanged and larger rates make rejection rarer.
 
 \clearpage
 \section*{Credit across time}
 
 \workedanswer{rl-fit}
-Every estimated advantage vanishes. Freezing the fit preserves
+Each fitted value equals the realized return, so every advantage
+and the entire sample gradient vanish. Freezing the fit preserves
 its dependence on the sampled action. On a fresh draw, condition
 on the fitted table. Each baseline is fixed before the action,
 so its product with the score has mean zero. Unbiasedness returns.
@@ -49,30 +57,37 @@ so its product with the score has mean zero. Unbiasedness returns.
 \workedanswer{rl-cut}
 The continuation is
 $(1+d)\log6\simeq1.84792$, against a root value of $1.22453$.
-The residual is about $+0.62340$, or $-1.22453$ if we discard
-the continuation. Since $1-h>0$, the faulty update suppresses
-\tok{Air}.
+Thus $0+V(H)-V(\text{root})\simeq+0.62340$, or $-1.22453$
+with zero continuation. Multiplication by the score $1-h>0$
+turns these into an increase and a decrease of $z_H$, respectively.
 
 \workedanswer{rl-delay}
 Write $B=V(H)-V(\text{root})$ and $X=R(Y)-V(H)$. On this branch
 the only possible nonzero residuals are $B$ and $X$. Inserting a
 zero changes $B+\lambda X$ to $B+\lambda^2 X$. Given $H$, $X$
-has mean zero and variance $v=d(1-d)(\log6)^2$. The mean stays
-$B$ and the variance changes from $\lambda^2v$ to $\lambda^4v$.
+has mean zero and variance $v=d(1-d)(\log6)^2$. Both estimates
+have mean $B$. Their respective variances are $\lambda^2v$ before
+the delay and $\lambda^4v$ afterward.
 
 \workedanswer{rl-stop}
-The extra term averages to $-\E[\log p_z(Y)]\nabla b(z)$.
+The product rule gives $(R-b)S-\log p_z(Y)\nabla b$.
+Since $\E S=0$, the error is $-\E[\log p_z(Y)]\nabla b(z)$.
 For the exact mean baseline the expected gradient is scaled by
 $1-\E[\log p_z(Y)]>0$ without rotation.
 Set $R=0$ and $b=z_D$. The true mean gradient vanishes.
 The faulty derivatives average to entropy in coordinate $D$. Detach~$b$.
 
 \workedanswer{rl-tune}
-Share batches of 16 across methods. Select by mean squared error
-against the exact gradient. On $n$ fresh independent batches report
-the mean paired loss difference versus $\lambda=1$ and its standard
-error $s_{\rm diff}/\sqrt n$. Estimate bias by mean error and noise by the
-sample covariance of batch gradients.
+For each $\lambda$, average the four single-reply estimates $X$
+with weights $q$. Write $g$ for the exact gradient. Using the bias
+norms and traces in Step 4,
+$\norm{\E X-g}^2+\operatorname{tr}\Cov(X)/16$
+gives $0.01494,0.01529,0.02030$ respectively. The smallest risk
+is at zero despite its larger bias. For a sample comparison, share
+batches of 16 and select by mean squared distance to $g$. On $n$
+fresh independent batches report the mean paired squared error
+difference versus $\lambda=1$ and its standard error $s_{\rm diff}/\sqrt n$.
+Mean error estimates bias and batch covariance measures noise.
 
 \clearpage
 \section*{What a divergence budget buys}
@@ -90,24 +105,29 @@ $0.79134$ for $M$ and $0.02561$ for $D$. Equal tilts restore $d$ even as
 opening with \tok{Air} becomes more likely.
 
 \workedanswer{rl-peak}
-For $Z(t)=\sum_y q_y e^{tR(y)}$, $(\log Z)'=\mu$. Hence
-$(\log u_t(y))'=R(y)-\mu$, $\mu'=\Var_{u_t}(R)>0$ and
-$K'= (t\mu-\log Z)'=t\mu'$. The mean climbs from $1.22453$
+The sum $Z(t)=\sum_y q_y e^{tR(y)}$ satisfies $(\log Z)'=\mu$.
+Thus $(\log u_t(y))'=R(y)-\mu$. Differentiating the weighted
+mean gives $\mu'=\E_{u_t}[R(R-\mu)]=\Var_{u_t}(R)>0$.
+Also $K'= (t\mu-\log Z)'=t\mu'$. The mean climbs from $1.22453$
 toward $2\log6$. The derivative for $\log u_t(M)$ changes sign
 once, at $\mu=\log6$. Bisection on $[0,2]$ gives
 $t\simeq0.93820$ and hit probability $0.70243$.
 
 \workedanswer{rl-underflow}
 Even $\exp(-1000\log6)$, the largest supported factor, rounds
-to zero. The maximum has zero mass. Restrict to $q'_y>0$ and form
-$a_y=\log q'_y+R(y)/\beta$. Then normalize $\exp(a_y-\max a)$ on this set. At least one
-weight is one. Assign zero elsewhere.
+to zero. The maximum has zero mass, so normalization gives $0/0$.
+Restrict to $q'_y>0$ and set $a_y=\log q'_y+R(y)/\beta$,
+$s_y=a_y-\max a$. Return $s_y-\log\sum_j e^{s_j}$ there and
+$-\infty$ elsewhere as log probabilities. One exponential is one.
+Keep log values since tiny positive probabilities can still round to zero.
 
 \workedanswer{rl-budget}
-Use the same menu and fitted head. In ascending score order, let $F_j$ be the cumulative mass under $q$
-and $F_0=0$. The winner law $w_j=F_j^5-F_{j-1}^5$ has divergence $0.54673$ nats, reward $1.92170$ and hit rate
+In score order $I,O,M,D$, let $F_j$ be the cumulative mass under $q$
+and $F_0=0$. All five draws fall at or below rank $j$ with probability
+$F_j^5$. Thus $w_j=F_j^5-F_{j-1}^5$ gives divergence $0.54673$ nats, reward $1.92170$ and hit rate
 $0.89839$. Solving $K(t)=0.54673438$ by bisection gives
 $t\simeq1.27336$, reward $2.03870$ and hit rate $0.67473$.
-At matched KL, $J_{1/t}(u_t)\ge J_{1/t}(w)$ guarantees at least as much reward.
+At matched KL the costs cancel, so $J_{1/t}(u_t)\ge J_{1/t}(w)$
+predicts the reward ordering, strictly for distinct laws.
 Hits have no such guarantee. Selection scores five draws per
 answer. The prepared optimum needs one draw.

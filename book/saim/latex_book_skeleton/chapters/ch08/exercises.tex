@@ -47,8 +47,9 @@ three rewards are positive?
 A logger saves the five words of $M$ at a generation cap of five
 predictions. Another record has the same words and a sixth
 prediction containing the stop. Both records print identically.
-Specify a minimal regression test for the verifier and the
-rollout budget. What information must survive decoding?
+Specify a minimal regression test for $V$ and the rollout budget,
+including a cut reply discarded before training.
+What information must survive decoding?
 \solutionlink{rlvr-cut}
 \end{exercise}
 
@@ -105,10 +106,10 @@ threshold imply equal leaf probabilities?
 
 \begin{exercise}[Which prompts reach the optimizer?]\label{ex:rlvr-filter}
 Two equally frequent prompts have binary success probabilities
-$1/2$ and $1/10$. For groups of two, compare discarding ties and
-drawing a new prompt with retrying the same prompt until mixed.
-Which scheme preserves the prompt mix among accepted groups?
-Which law changes in both schemes?
+$1/2$ and $1/10$. Draw two independent replies given a prompt.
+After a tie, compare drawing a fresh prompt with retrying the
+same prompt until mixed. Find the prompt mix among accepted groups
+in each scheme. How does conditioning on acceptance change the replies?
 \solutionlink{rlvr-filter}
 \end{exercise}
 
@@ -143,6 +144,7 @@ from the menu and absence of the instruction from the input.
 A report compares one draw from the count policy to the best of
 eight from the verifier policy. Design a comparison that separates
 a policy improvement from extra sampling and selection. Include
-a test for a selector that rewards $D$ as highly as $M$.
+a test that distinguishes a selector tying $D$ with $M$ from one
+that strictly prefers either answer.
 \solutionlink{rlvr-search}
 \end{exercise}

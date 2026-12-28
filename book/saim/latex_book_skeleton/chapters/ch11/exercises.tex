@@ -35,10 +35,10 @@ match? Does either team necessarily see more distinct texts?
 \end{exercise}
 
 \begin{exercise}[Can a filter create more echoes?]\label{ex:pipe-copies}
-Take a new source with masses $(0.5,0.3,0.1,0.1)$ in menu order.
+Assign $(0.5,0.3,0.1,0.1)$ to $(M,O,I,D)$ respectively.
 From two independent replies keep the better one under
 $M\succ D\succ O\succ I$. Find the winner probabilities
-of $M$ and $D$. Project the winners by maximum likelihood
+of $M$ and $D$. Project the winner law by maximum likelihood
 onto a student with $e=1/6$. What happens to the echo rate?
 \solutionlink{pipe-copies}
 \end{exercise}
@@ -70,7 +70,7 @@ at which the student costs less per expected success.
 
 \begin{exercise}[Undo a filter]\label{ex:pipe-recover}
 An attempt $Y\sim p$ survives with known probability
-$a_Y$. Only the distribution $g$ of survivors is available.
+$a_Y$. The survival rate is positive. Only the law $g$ of survivors is available.
 Recover $\E_p[f(Y)]$ for any bounded $f$ when all $a_y>0$.
 Give two different source laws with identical survivors
 when one acceptance probability is zero.
@@ -131,7 +131,8 @@ the faulty join.
 Two equally common prompts have initial success rates
 $0.9$ and $0.1$. A STaR-style retry with a hint succeeds
 on half the failures of each type. Pool the first successes
-and successful retries. Are the prompts now equally common?
+and successful retries. Are prompt types equally common
+among retained records in the population?
 Propose a correction and a control for the hint.
 \solutionlink{pipe-retry}
 \end{exercise}

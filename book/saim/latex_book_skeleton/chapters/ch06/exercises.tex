@@ -34,15 +34,15 @@ minimizer?
 
 \begin{exercise}[A cache that forgets the prompt]\label{ex:dpo-key}
 A cache keyed only by reply text stores the child's reference log
-probabilities first. At $p=q$ the student then uses those cached
-values. Predict the student's erroneous $m_{MO}$. Give a test
-that exposes the bug even if only one row per reader is available.
+probabilities first. At $p=q$ the student uses those cached values.
+Predict the student's erroneous $m_{MO}$ in the student's role order.
+Give a test using just the $M/O$ row for each reader.
 \solutionlink{dpo-key}
 \end{exercise}
 
 \begin{exercise}[Which reply should face the echo?]\label{ex:dpo-design}
 Choose one opponent for $D$ to maximize the Fisher information
-per decisive vote about its score, holding the other scores fixed.
+per decisive vote about $R(D)$, holding the other scores fixed.
 Assume Bradley--Terry votes. Which opponent is best under the
 count head? Under the guard? Which maximizes the worse of the two
 information values?
@@ -72,7 +72,8 @@ Which method still pushes the margin up at $6.8$?
 Start at $q$ in the five independent tree logits. Take one
 gradient descent step of size $\eta$ on a single $M$ win over $O$.
 At $\eta=0$, differentiate $\log p_D$ with respect to $\eta$.
-Does the chance of $D$ move in the same direction as $p(D\mid H)$?
+For small positive steps does $p_D$ move in the same direction
+as $p(D\mid H)$?
 \solutionlink{dpo-echo}
 \end{exercise}
 
@@ -135,6 +136,6 @@ condition on the two columns makes these rules agree in general?
 Suppose DPO yields more exact hits than count-based PPO. Design
 a comparison that separates the scorer's extrapolation to $D$
 from PPO's optimization error. Which inputs and costs would you
-hold fixed, and which two exact calculations would you use?
+hold fixed? Use the two exact optima to decompose the hit gap.
 \solutionlink{dpo-audit}
 \end{exercise}

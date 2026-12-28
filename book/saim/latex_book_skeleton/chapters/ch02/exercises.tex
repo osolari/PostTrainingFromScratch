@@ -48,7 +48,7 @@ respect to $h$ at zero. Explain the effect of blocking that dependency.
 
 \begin{exercise}[Which mean does a random batch estimate?]\label{ex:sft-estimand}
 Suppose the population contains equal numbers of $P$ and $P^-$ records.
-Draw one record per step. Which gradient do we estimate without bias
+Sample one record uniformly at each step. Which gradient do we estimate without bias
 by dividing the record gradient by the observed length? Give an unbiased one-record
 estimator for the population token~gradient.
 \solutionlink{sft-estimand}
@@ -63,7 +63,8 @@ probability of stopping equal to $1/2$?
 \end{exercise}
 
 \begin{exercise}[A pattern that slips through testing]\label{ex:sft-micro}
-An implementation averages the two microbatch means. Give one batch
+An implementation estimates the token gradient by averaging
+two microbatch means with equal weight. Give one batch
 on which it passes and one on which it fails. Compute the signed
 error in the derivative in \eqref{eq:sign} at the base.
 \solutionlink{sft-micro}
@@ -79,8 +80,9 @@ losses. Give the leading difference and its dependence on order.
 \begin{exercise}[A checkpoint that looks right]\label{ex:sft-resume}
 A momentum optimizer uses $v_{k+1}=\mu v_k+g_k$ and
 $\theta_{k+1}=\theta_k-\eta v_{k+1}$. A restart restores only
-$\theta_k$. Which test in the replay protocol can still pass? Find
-the first parameter discrepancy.
+$\theta_k$, sets velocity to zero and uses the same next batch.
+Which test in the replay protocol can still pass? Find the first
+parameter discrepancy.
 \solutionlink{sft-resume}
 \end{exercise}
 
@@ -96,14 +98,15 @@ or their gradients, and one check that distinguishes them.
 
 \begin{exercise}[How many directions are visible?]\label{ex:sft-gauge}
 At nonzero $a,b$, scaling one factor and inversely scaling the other
-leaves their product fixed. Using Chapter~\ref{ch:audience}'s full design
-$\mathsf X$ and centering matrix $C$, count the dimensions of nonzero
-centered rank-one updates. What is the Jacobian rank at $b=0$?
+leaves their product fixed. For fixed $\gamma\ne0$, use Chapter~\ref{ch:audience}'s full design
+$\mathsf X$ and centering matrix $C$ to count the dimensions of nonzero
+centered rank-one updates. At $b=0$, what rank does the Jacobian of the
+centered logits with respect to $(a,b)$ have?
 \solutionlink{sft-gauge}
 \end{exercise}
 
 \begin{exercise}[Matching effective step size]\label{ex:sft-scale-match}
-Compare $(\gamma,\eta)=(2,1/4)$ and $(1,1)$ from the same
+Under simultaneous gradient descent, compare $(\gamma,\eta)=(2,1/4)$ and $(1,1)$ from the same
 nonzero $a_0$ with $b_0=0$. Are the effective matrices and individual
 factors identical after one step? What should a merge regression test use?
 \solutionlink{sft-scale-match}

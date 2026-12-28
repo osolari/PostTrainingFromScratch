@@ -5,40 +5,47 @@
 \markboth{Chapter \thechapter\ worked solutions}{}
 
 \workedanswer{group-greedy}
-The sampled maximum depends on the very action whose score it
-multiplies. With one draw it equals the reward and every update
-vanishes. At fixed prompt and policy, deterministic greedy decoding
-with a fixed tie rule gives a constant $B$. Its contribution has
-mean $B\E_p s=0$, even if a draw happens to match the greedy reply.
+For $B=\max_i R_i$ the change in expectation is
+$-\E[B\bar s]$, where $\bar s$ averages the scores.
+Even though $\E\bar s=0$, each action can affect $B$.
+With one draw $B=R_1$, so every update vanishes, even when
+$\E[Rs]\ne0$. At fixed prompt and policy a separate greedy
+decode with a fixed tie rule gives a constant $B$. Then
+$B\E\bar s=0$, even if a draw matches the greedy reply.
 
 \workedanswer{group-company}
-The other rewards sum to $\log6+\log2+2\log6$. Subtracting
-their mean from $\log6$ gives $-(\log2)/3\simeq-0.23105$.
-With only the first draw fixed, the three others have mean
-reward $1.224526$ each. The expected advantage is therefore
-$\log6-1.224526\simeq+0.56723$.
+Write $a=\log6$ and $c=\log2$. The peers pay $a,c,2a$.
+The advantage $a-(3a+c)/3=-c/3\simeq-0.23105$ is negative.
+The population mean is $\E_q R=(q_M+2q_D)a+q_O c\simeq1.224526$.
+Given $Y_1=M$, each independent peer still has law $q$. Thus
+$\E[A_1\mid Y_1=M]=a-\E_q R\simeq+0.56723$.
 
 \workedanswer{group-variance}
 For bit $Y$ the score is $Y-1/2$. Multiplying by $2Y-1$
 always gives $1/2$, so the average has mean $1/2$ and zero
-variance. RLOO gives zero for equal bits and one for different
-bits, each with probability $1/2$. Its mean is still $1/2$
-but its variance is $1/4$. The random baseline disrupts an
-already constant product.
+variance. The two-draw RLOO average is
+$(R_1-R_2)(s_1-s_2)/2=(Y_1-Y_2)^2$.
+It equals zero for equal bits and one for different bits,
+each with probability $1/2$. Its mean is still $1/2$
+but its variance is $1/4$. Estimating the baseline introduces
+noise into an already constant product.
 
 \workedanswer{group-moving}
-Since $R-m'=(1-a)(R-m)$, the conditional mean is
-$(1-a)g$ for $g=\E_p[Rs]$. The bias is $-ag$.
-Detachment changes differentiation but leaves the dependence
+Since $R-m'=(1-a)(R-m)$ and the old $m$ is fixed given
+the history $\mathcal H$, we have $\E[ms\mid\mathcal H]=0$.
+The conditional mean is $(1-a)g$ for $g=\E[Rs\mid\mathcal H]$.
+The bias is $-ag$. Detachment leaves the dependence
 on this draw intact. Use the stored $m$ for the gradient, then
 update the running mean for the next draw.
 
 \workedanswer{group-copy}
-Enumerate the 16 ordered pairs with weights
-$q_i[(1-c)q_j+c\mathbf 1_{\{i=j\}}]$. Copies give zero advantage,
-and independent pairs give mean gradient $g=\E_q[Rs]$, so the
-weighted sum must equal $(1-c)g$. Each marginal still equals $q$.
-The match rate rises from $\sum_i q_i^2$ to
+For each of the 16 ordered pairs $(i,j)$, weight
+$(R_i-R_j)(s_i-s_j)/2$ by $q_i[(1-c)q_j+c\mathbf1_{\{i=j\}}]$.
+Copies give zero. Under independence the cross terms vanish
+since $\E_q s=0$. Check the sum against $(1-c)g$ for
+$g=\sum_i q_i R_i s_i$. The bias is $-cg$.
+Both marginal frequencies still target $q$, even at $c=1$.
+The match probability rises from $\sum_i q_i^2$ to
 $c+(1-c)\sum_i q_i^2$.
 
 \clearpage
@@ -49,7 +56,7 @@ Put $h=p(H)$. The opening contributes a $k_3$ derivative of
 $(1-q(H)/h)(1-h)>0$ in the root logit. The remaining decisions
 contribute zero. Ascent on the penalized mean therefore lowers
 this logit, with gradient $-\beta(1-q(H)/h)(1-h)/6$.
-Dropping the group loses that correction.
+Discarding the group would instead give zero gradient on its eight replies.
 
 \workedanswer{group-radius}
 A success leaves six other successes and a failure leaves seven.
@@ -60,10 +67,12 @@ despite an extra success. The lone failure absorbs the entire
 negative sum.
 
 \workedanswer{group-frozen}
-Write $a=p(1)$. For a fixed action the derivative is
-$(1-u)(Y-a)$, with mean $a-q(1)=0.30$. Yet
-$\E_p k_3=\DKL(p\Vert q)$ since $\E_p u=1$. Its derivative
-is $a(1-a)\log4\simeq0.22181$. Differentiating the sampling
+Write $a=p(1)$. For a fixed action $\partial_z u=-u(Y-a)$,
+so $\partial_z k_3=(1-u)(Y-a)$. Averaging gives
+$\E_p(Y-a)-\E_q(Y-a)=a-q(1)=0.30$.
+Since $\E_p u=1$, the mean penalty is
+$a\log(2a)+(1-a)\log(2(1-a))$. Its derivative is
+$a(1-a)\log4\simeq0.22181$. Differentiating the sampling
 weights adds $\E_p[k_3(Y-a)]$, accounting for the difference.
 
 \workedanswer{group-product}
@@ -76,20 +85,26 @@ with the fork ratio held fixed.
 \workedanswer{group-length}
 Insert seven forced steps before the stop on $D$ in all
 policies. Strip them before scoring the text. They add zero
-log probability and zero derivative. GRPO halves the original
-$D$ gradient through $1/T_D$, while RLOO keeps it intact.
-Now append seven masked pads instead. Both gradients must stay
-unchanged or the mask or length calculation needs inspection.
+log probability and zero derivative. The unique high reward
+gives $Z_D=\sqrt7$. At $p=b=q$ the penalty is stationary.
+Doubling $T_D$ from 7 to 14 halves the GRPO contribution
+$Z_Ds_D/(8T_D)$. RLOO keeps $(R_D-R_M)s_D/8$ intact.
+Now append seven masked pads instead. Both gradients must match
+the originals. A change suggests a mask or length error.
 
 \clearpage
 \section*{What makes two runs comparable?}
 
 \workedanswer{group-absent}
-Any positive sampling policy can later draw $D$ and receive its
-score $2\log6$. Replaying the fixed pairs never supplies a
-comparison involving $D$. Both methods can move $p_D$ through
-shared logits. Increasing the probability of the common opening
-alone increases $p_D$ at a fixed fork.
+A positive sampler can later draw $D$ and receive $2\log6$.
+The fixed DPO pairs never reveal that preference. Rescaling
+all three observed probabilities together and assigning the
+remaining mass to $D$ preserves every fitted pair ratio.
+Yet both can move $p_D$. At $q$, RLOO on $(O,I)$ and DPO on an
+$O$ win over $I$ both raise $z_O$ and lower $z_I$ by equal amounts
+within each update. The score difference is $e_O-e_I$ at the root
+and zero at the fork. Along this direction the derivative of
+$\log p_D$ is $q_I-q_O<0$ even though neither reply is $D$.
 
 \workedanswer{group-first}
 Independence gives $(1-p_D)^{32}$, about $0.572$, $0.457$
@@ -99,17 +114,19 @@ conditional chances of avoiding $D$ given no earlier echo,
 averaging over the histories still possible at~each~step.
 
 \workedanswer{group-replay}
-Fix the other replies and hence their mean $B$. With $w=p/b$,
+Condition on the other replies. Their mean return $B$ is fixed
+and the focal draw still has law $b$. With $w=p/b$,
 \[
- \E_b[w(F-B)s]=\E_p[Fs]-B\E_p s=\E_p[Fs].
+ \E_b[w(F_p-B)s]=\E_p[F_p s]-B\E_p s=\E_p[F_p s].
 \]
-This is the desired gradient, as differentiating $F$ adds
-$-\beta\E_p s=0$. Using $b$ inside $F$ adds
+This equals the gradient since $\E_p[\nabla F_p]=-\beta\E_p s=0$.
+Each term has that mean, so their average does too.
+Using $F_b-F_p=\beta\log(p/b)$ gives bias
 \[
  \beta\E_p[\log(p/b)s]=\beta\nabla\DKL(p\Vert b).
 \]
-This proof uses independent draws, unclipped weights and a fixed
-$p$. A $p$ fitted to this same group can depend on the focal draw.
+A stale peer mean alone still cancels. The proof needs unclipped
+weights and a policy $p$ independent of this group.
 
 \workedanswer{group-sort}
 The original differences are $0.25,-0.15$. Their mean is $0.05$
@@ -119,11 +136,13 @@ reporting zero standard error. Join on unique seed IDs, reject
 missing partners and test invariance to permuting~input~rows.
 
 \workedanswer{group-budget}
-Start at $q$. Pair the online runs by seed and draw index with
-common uniforms, scoring each policy's own draws. For differences
-in final $p_M$, report the paired mean and standard error
-(sample standard deviation divided by four).
-Subtract the fixed DPO result within each seed for that contrast.
-Track count reward and $p_D$ together. Log votes, scorer fits,
-draws, tokens, passes and steps. DPO uses no fresh replies.
-New prompts and judgments are needed to assess~transfer.
+Start at $q$ with the same count head. For each of 16 independent
+seeds share uniforms by draw index across online methods, sampling
+512 replies per method from its own evolving policy.
+Estimate the mean difference in final exact $p_M$ over seeds.
+Subtract the single saved DPO value for each offline contrast.
+Report paired means and sample standard deviations divided by four.
+Check whether count reward rises with echo mass $p_D$.
+Log votes, scorer fits, draws, tokens, passes and steps.
+DPO uses no fresh replies. Assessing transfer needs new prompts
+and independent judgments.

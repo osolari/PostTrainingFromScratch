@@ -44,8 +44,8 @@ before the draw. Would detaching $m'$ suffice? Repair the~update.
 
 \begin{exercise}[A sampler that copies]\label{ex:group-copy}
 Draw $Y_1$ from $q$. With probability $c$ copy it into $Y_2$.
-Otherwise draw $Y_2$ independently from $q$. Design an exact
-test for the resulting RLOO bias. Which check on the sampled
+Otherwise draw $Y_2$ independently from $q$. Derive the RLOO
+bias and design an exact test for it. Which check on the sampled
 replies would pass even at $c=1$?
 \solutionlink{group-copy}
 \end{exercise}
@@ -85,7 +85,7 @@ A program clips the product of token ratios once per reply.
 Test it on $D$ with both nontrivial ratios equal to $1.1$.
 Set the advantage to $+1$, clip width to $0.2$ and penalty to
 zero. Compare its gain and local slope in the root ratio with
-the GRPO mean over all seven predictions.
+the GRPO mean over all seven predictions. Hold the fork ratio fixed.
 \solutionlink{group-product}
 \end{exercise}
 
@@ -119,21 +119,21 @@ into the same formula for a whole training run?
 \end{exercise}
 
 \begin{exercise}[How many ratios do we need?]\label{ex:group-replay}
-Draw a group of size $G\ge2$ from a fixed positive $b$.
-For a fixed positive $p$ chosen before seeing the group, use
-$s_i=\nabla\log p(Y_i)$ and recompute $F_i=R_i-\beta\log[p(Y_i)/q(Y_i)]$.
-Weight each RLOO term by its own sequence ratio $p(Y_i)/b(Y_i)$.
-Prove that the mean estimates the regularized gradient at $p$
-without bias. Find the bias if $F_i$ still uses $b$.
+Draw $G\ge2$ independent replies from a fixed positive $b$.
+Fix positive $p,q$ on the same menu before sampling. Use
+$s_i=\nabla\log p(Y_i)$ and $F_i=R_i-\beta\log[p(Y_i)/q(Y_i)]$.
+Weight each RLOO term by $p(Y_i)/b(Y_i)$. Prove their average
+is unbiased for the regularized gradient at $p$. Find the bias
+if the returns still use $b$ in place of $p$.
 \solutionlink{group-replay}
 \end{exercise}
 
 \begin{exercise}[The seeds vanish in a sort]\label{ex:group-sort}
 Two methods give exact hit rates $(0.80,0.60)$ and
 $(0.55,0.75)$ in the same seed order. A report sorts each
-column separately before computing paired differences. Which
-summary survives? Compute both standard errors and propose a
-check that prevents this failure.
+column separately in ascending order before computing paired
+differences. Which summary survives? Compute both standard
+errors and propose a check that prevents this failure.
 \solutionlink{group-sort}
 \end{exercise}
 

@@ -1,6 +1,6 @@
 # Book status
 
-**C017 · Page-by-page visual review**
+**C018 · Review of all 180 exercises and worked solutions**
 
 The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C017/README.md) and [page inventory](reports/C017/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
 
@@ -10,6 +10,8 @@ The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v
 | Companion | All 72 section programs and transcripts, twelve offline experiments and twelve tensor checks | Other browser engines and physical devices |
 | Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Bibliographic and rights review before publication |
 | Evidence | Reconstructed probabilities, optimizer comparisons, revision targets and paired evaluation | New tasks, human evaluation and measured production costs |
+
+The [exercise review](reports/C018/README.md) gives an independent result for every problem. Its [index](reports/C018/exercises.csv) lists the question and solution pages, link keys and which entries were revised. The review preserves all 12 sets and the existing pagination.
 
 Each chapter’s 15 exercises are followed by three pages of unboxed solutions. Each question links to its answer and gives its printed page. Answer headings link back. All twelve labs passed live checks in an offscreen WebKit browser at six widths from 320 to 1280 pixels.
 

@@ -19,57 +19,70 @@ to all 119 other valid orders. Agreement on that support leaves
 the treatment of those orders~untested.
 
 \workedanswer{rlvr-parser}
-The minimizer is $2$. The shortcut accepts \tok{Final = 3/2}
-because the denominator is $2$, although $3/2\ne2$. It rejects
+Completing the square gives $(x-2)^2+3$, minimized only at
+$x=2$. The shortcut accepts \tok{Final = 3/2} because the
+denominator is $2$, although $3/2\ne2$. It rejects
 \tok{Final = 6/3} because the denominator is $3$, although
-$6/3=2$. The grader must match the entire reply to a single
-answer. Reject both orders of conflicting declarations.
+$6/3=2$. Match the whole field to one declaration before
+evaluating its fraction. Conflicting declarations in either
+order fail the parse and earn neither correctness nor format credit.
 
 \workedanswer{rlvr-bonus}
 In order $(C,B)=(1,1),(1,0),(0,1),(0,0)$ the rewards are
-$3/2,1,1/2,0$. The mean is $3/4$ and the variance is $5/16$.
-Subtract the mean and divide by $\sqrt5/4$ to get
-$(3,1,-1,-3)/\sqrt5$. The formatted error earns a positive
-reward but falls below the group mean.
+$3/2,1,1/2,0$. Subtracting their mean $3/4$ gives
+$(3,1,-1,-3)/4$. The population variance is
+$(9+1+1+9)/(4\cdot16)=5/16$, so $S=\sqrt5/4$.
+Dividing the deviations by $S$ gives $(3,1,-1,-3)/\sqrt5$.
+Both errors score below the mean, even though the formatted
+error earns $1/2$.
 
 \workedanswer{rlvr-cut}
-Feed the two records to the same checker. Expect an incomplete
-reply and five charged predictions for the first, a pass and
-six predictions for the second. Preserve the termination cause
-and the live token count including any observed stop. Inferring
-completion from five visible words makes the test fail.
+Keep the same visible words and assert
+$(\text{stopped},V,\text{predictions})=(0,0,5)$ for the cut
+and $(1,1,6)$ for the completed reply. Both are attempts.
+Even if the cut is discarded, charge eleven predictions in total.
+Preserve the termination cause and live token count including
+any observed stop. Never infer completion from the printed words.
 
 \clearpage
 \section*{How does the reward change the update?}
 
 \workedanswer{rlvr-masked}
-With no $D$ the rewards coincide. With only $D$ both groups
-are constant, so each gives zero weights. Otherwise a $D$ has
-nonpositive weight under $V$ and nonnegative weight under $L$.
-At least one is strict since a companion passes both or fails
-both. The probability is $1-(1-q_D)^G-q_D^G\simeq0.13037$.
+Only $D$ changes verdict. With no $D$ the rewards coincide.
+With only $D$ both groups are constant and give zero weights.
+In a mixed list a $D$ has nonpositive weight under $V$ and
+nonnegative weight under $L$. An accompanying $M$ makes the
+first strict, while an $O$ or $I$ makes the second strict.
+Thus the probability of different vectors is
+$1-(1-q_D)^G-q_D^G\simeq0.13037$. Counting every list with
+an echo overstates it by $q_D^8\simeq8.06\times10^{-15}$ here.
 
 \workedanswer{rlvr-fork}
-The fork scores are $-d$ and $1-d$. Under $V$ the weights are
-$(1,-1)$, giving $-[d/6+(1-d)/7]/2$. Under $L$ both weights
-vanish. The count head gives $( -1,1)$ and reverses the strict
-derivative. Ratios are one, clipping is inactive and the sampled
-penalty has zero derivative at the reference.
+Differentiating $\log(1-d)$ and $\log d$ in the repeat logit
+gives $-d$ and $1-d$. Only the fork depends on this logit.
+Ratios are one, clipping is inactive and the sampled penalty
+has zero derivative at the reference. For weights $(Z_M,Z_D)$
+the derivative is $[-Z_M d/6+Z_D(1-d)/7]/2$.
+Under $V$, $(1,-1)$ gives $-[d/6+(1-d)/7]/2$.
+Under $L$ both weights vanish. The count head pays twice as
+much for $D$, giving $(-1,1)$ and reversing the strict derivative.
 
 \workedanswer{rlvr-small}
-The mean is $\lambda/4$ and the standard deviation is
-$S=\sqrt3\,\lambda/4$. The formatted reply gets $\sqrt3$
-and the others each get $-1/\sqrt3$ for every $\lambda>0$.
-At zero the tie rule returns four zeros. The stabilizer multiplies
-the nonconstant weights by $S/(S+\delta)$, restoring continuity
-at zero.
+The deviations from $\lambda/4$ are $3\lambda/4$ once and
+$-\lambda/4$ three times, so $S=\sqrt3\,\lambda/4$.
+The formatted reply gets $\sqrt3$ and the others each get
+$-1/\sqrt3$ for every $\lambda>0$. These are also the
+right-hand limits. At zero the tie rule returns four zeros.
+A fixed stabilizer multiplies the nonconstant weights by
+$S/(S+\delta)\to0$, restoring continuity.
 
 \workedanswer{rlvr-upper}
-The positive gain rises from $2(1.2)=2.4$ to $2(1.25)=2.5$
-and its slope changes from zero to two. The negative gain stays
-at $-2(0.8)=-1.6$, with zero slope in both cases. The wider
-upper interval restores one local incentive. Other contributions
-to the same logit can still oppose it.
+For positive advantage the smaller gain uses the smaller of
+the ratio and upper boundary. It rises from $2(1.2)=2.4$ to
+$2(1.25)=2.5$ and its slope changes from zero to two.
+Multiplication by $-2$ reverses the comparison. The negative
+gain uses the larger of $0.75$ and $0.8$, hence stays at
+$-1.6$ with zero slope under both upper boundaries.
 
 \workedanswer{rlvr-blend}
 Writing $a=\log6$, the score gap $R_\lambda(D)-R_\lambda(M)$
@@ -86,41 +99,49 @@ distributional optimum, independent of the GRPO training path.
 \section*{Which comparison would settle the question?}
 
 \workedanswer{rlvr-filter}
-The mixed probabilities are $1/2$ and $9/50$. Redrawing the
-prompt gives the easier one fraction $25/34$ among accepted
-groups. Retrying each selected prompt to acceptance preserves
-the equal prompt frequencies in a sequence of completed requests.
-Both procedures condition the replies on a mixed group. A cap on
-retries can introduce further selection.
+The mixed probability $2p(1-p)$ is $1/2$ or $9/50$.
+With fresh prompts, normalizing these rates gives accepted
+shares $25/34$ and $9/34$. Retrying to acceptance succeeds
+almost surely on either prompt, preserving equal frequencies
+among completed requests. In both schemes each accepted pair
+has one success and one failure in either order with probability
+$1/2$ each. The two verdicts are now dependent.
 
 \workedanswer{rlvr-switch}
 On $(M,I)$ both scorers rank $M$ first. Any two distinct
 scores in descending order give $(1,-1)$. Use $(M,D)$ instead.
 Require raw scores $(\log6,2\log6)$ and $(1,0)$ for the count
 head and $V$, respectively. Require weights $(-1,1)$ and
-$(1,-1)$. Check these at the trainer input after cache~lookup.
+$(1,-1)$. Test after the cache lookup.
 
 \workedanswer{rlvr-pair}
-After the first change the policies can differ, making stored
-draws off-policy for the verifier run. Start at $q$, keep the same
-trainer and use common uniforms with each policy's own sampler.
-Spend $16\times32$ replies per run. Pair the final differences
-$p_M^{V}-p_M^{\rm count}$ by seed. Report their mean and estimate
-its standard error by their sample standard deviation divided
-by four. This covers training seeds on one prompt.
+Once policies diverge, replay changes the verifier run's
+sampling law and its comparison groups. Start both at $q$.
+For each of 16 independent seeds share uniforms by draw index
+and use identical shuffles. Sample each policy's own four
+groups of eight per round, freezing weights before shuffling.
+Sixteen rounds with four passes cost 512 replies and 256 steps
+per run. Pair final exact $p_M^{V}-p_M^{\rm count}$ by seed.
+Report the mean difference. Its standard error is the sample
+standard deviation of differences divided by four. This covers
+seed variation on one prompt.
 
 \workedanswer{rlvr-transfer}
-First score hand-written forward and reverse orders with each
-instruction's ordered audit. The bag rule accepts both. Then
-check whether the reversed answer is reachable. It has zero
-mass on the original menu. Add both orders to a common support
-and compare their odds under each instruction. With identical
-encoded inputs even this expanded policy cannot change the~odds.
+Cross the two stopped orders with the two instructions. Require
+the ordered checker to accept exactly the two matching cases.
+The bag rule accepts all four. The original menu excludes the
+reverse order. Give both orders positive mass on a common menu
+and compare their odds across instructions. Identical encoded
+inputs force identical odds. As a control, supply a distinct
+tag per order and test whether separate logits can favor
+each requested order.
 
 \workedanswer{rlvr-search}
-Cross both frozen policies with budgets of one and eight. Record
-first-draw hits, presence of any $M$ and hits after selection
-with a fixed tie rule. For each policy reuse its candidate lists
-across selectors. Test the orders $(D,M)$ and $(M,D)$ with
-first-maximum ties. The loose rule takes $D$ in the first list.
-Report all draws and checker calls.
+For each frozen policy save ordered lists of eight independent
+draws. Grade by $V$ throughout. Compare first-draw hits across
+policies. Within each policy, compare these hits to the fraction
+of lists containing $M$ and then to hits after selection.
+The first gap measures added coverage, the second missed passes.
+Reuse lists across selectors and charge draws and scorer calls.
+On $(D,M)$ and $(M,D)$ a first-maximum tie returns $D$ then $M$.
+Either strict ranking picks the same answer in both orders.

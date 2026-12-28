@@ -5,25 +5,34 @@
 \markboth{Chapter \thechapter\ worked solutions}{}
 
 \workedanswer{tie}
-The opening tie now favors \tok{Ice}. The remaining choices are unique,
-giving \tok{Ice melts in warm water} for both tags. Reordering preserves
-all counts and hence all six likelihoods.
+A tie goes to the first maximizer in vocabulary order, now \tok{Ice}.
+All subsequent maxima are unique, including the stop after \tok{water}.
+Both tags give \tok{Ice melts in warm water}. Reordering only permutes
+indices. Each named transition retains its count and denominator, so
+all six likelihoods stay fixed.
 
 \workedanswer{empty}
 Neither the start row nor the \tok{Air} row has an observed stop.
 The empty response wins with $1/64$ against $(17/64)(1/32)=17/2048$.
 
 \workedanswer{prefix}
-Omitting the stop after \tok{around} inflates the log probability by
-$-\log(17/32)\simeq0.632523$ nats. Require $L+1$ targets ending in
-\texttt{END}, even for $L=0$.
+The shorter list ends at \tok{around}, so that word is never paired
+with the end marker. The computed score is the log probability of a
+prefix. Computed minus correct is $-\log(17/32)\simeq0.632523$ nats.
+Require $L+1$ targets and a unique final \texttt{END}. With $L=0$,
+check for exactly the start-to-end pair, of probability $1/64$.
 
 \workedanswer{offset}
 Add $B_{s,:}$ to every row of $W$ and subtract it from both rows of
-$B$. Subtract each resulting row's end entry from the entire row.
-This preserves every logit difference. Student log odds against end
-give $W$ uniquely. The child's log odds minus the student's give
-$B_{c,:}$. This leaves $17\cdot15=255$ free entries.
+$B$. Subtract each resulting row's end entry from that row. All logit
+differences survive. Let $\ell_a(u,v)$ denote the log odds of $v$ against end
+given $(u,a)$. Then for every $u$,
+\[
+ W_{uv}=\ell_s(u,v),\qquad B_{cv}=\ell_c(u,v)-\ell_s(u,v).
+\]
+The latter difference
+is independent of $u$ by additivity. This determines every free entry,
+of which there are $16\cdot15+15=255$.
 
 \workedanswer{judge}
 Write $d=r(P)-r(T)$. The log likelihood up to a constant is
@@ -51,23 +60,26 @@ $\eta(1+\lambda^2)$ for the child and $\eta$ for the student. All
 initial policies agree because $\lambda H=0$.
 
 \workedanswer{mass}
-By conditioning on the two supported answers, the restricted probability
-is $1/(1+e^{-2.0194})\simeq0.8828$. For unrestricted sampling,
-$\pi(P\mid s)\simeq e^{-2.8837}=0.0559$. The other strings carry most of
-the mass in the full distribution.
+After the unit step the student scores are $-2.8837$ for $P$ and
+$-4.9031$ for $T$. Dividing the first likelihood by their sum gives
+$1/(1+e^{-2.0194})\simeq0.8828$. In unrestricted sampling there is
+no such division, so $\pi(P\mid s)\simeq e^{-2.8837}\simeq0.0559$.
 
 \workedanswer{overwrite}
-Only the final prediction survives. Its target is the stop symbol and
-$p(\mathrm{Air}\mid\mathrm{around},c)=1/32$. The corrupted row sums
-to zero because it still contains one valid softmax gradient. A centered
-finite difference of the complete loss gives $-37/64$ instead of $1/32$.
+Only the stop prediction survives, giving
+$p(\mathrm{Air}\mid\mathrm{around},c)=1/32$. This last error vector
+already sums to zero. Perturb the child entry for \tok{Air} by
+$\pm h$ and divide the difference in complete losses by $2h$.
+As $h\to0$ the result should approach
+$(17/64-1)+5/32=-37/64$.
 
 \workedanswer{mean}
-Full row rank gives a right inverse $X^+=X^\top(XX^\top)^{-1}$.
-Choose $\Theta_t=tX^+Y$. Then $X\Theta_t=tY$, so each position
-costs $\log(1+15e^{-t})\to0$. No finite logits give a target probability
-of one. The convex loss has infimum zero but never attains it. The
-unbounded parameter space permits this escape.
+Ten distinct word rows and the two start rows with different tags
+give $\operatorname{rank}X=12$. For the one-hot target matrix $Y$ take
+$\Theta_t=tX^\top(XX^\top)^{-1}Y$. Then $X\Theta_t=tY$, so each
+target costs $\log(1+15e^{-t})\to0$. Every finite loss is strictly
+positive. Convexity guarantees global optimality of any local minimum,
+but does not imply attainment on an unbounded domain.
 \clearpage
 \section*{Controls and interpretation}
 
@@ -78,16 +90,19 @@ for the student. Adding a common offset to the margins can change
 their signs without changing $\Delta_m$.
 
 \workedanswer{freeze}
-After computing \texttt{g}, set \texttt{g[r] = dict.fromkeys(VOCAB, 0.0)}
-for each row \texttt{r} other than \texttt{"child"}. Pass this gradient
-to \texttt{apply}. All parameters on the student path remain fixed,
-giving $m_s=0$. The child margin is approximately $1.9846$.
+The student uses only $W$ and $B_{s,:}$, so $m_s$ must stay zero.
+Keep the original table and replace only its child row with the
+one from the child-only update, as in \texttt{step\_06\_update.py}.
+The child scores for $(P,T)$ are $(-3.2920,-5.2766)$, giving
+$m_c\simeq1.9846$. Both student scores remain $-4.4883$.
 
 \workedanswer{weight}
 Exchange tags and texts in Table~\ref{tab:slopes}. The student-only
 slopes are $(-139,-267)/64$. Linearity in the direction gives
-$m'_c=(406w-139)/64$ and $m'_s=(406w-267)/64$. Thus
-$139/406<w<267/406$. For each such $w$, differentiability and the
+\[
+ m'_c=(406w-139)/64,\qquad m'_s=(406w-267)/64.
+\]
+Requiring $m'_c>0>m'_s$ gives $139/406<w<267/406$. For each such $w$, differentiability and the
 initial tie guarantee both rankings for sufficiently small positive
 steps. At either endpoint one slope vanishes and the first-order
 test is inconclusive.
@@ -100,10 +115,15 @@ scores are $(-3.1856,-4.1134)$. A failure suggests an indexing error
 or unequal starting conditions.
 
 \workedanswer{transfer}
-Reserve i.i.d.\ topics, each with its own pair of texts. Both policies
-see the same paraphrases. For each topic $i$ average the paired
-differences of $\mathbf1[m_c>0,m_s<0]$ over its paraphrases to get
-$d_i$. Report $\bar d$ with standard error $s_d/\sqrt n$ for $n>1$,
-where $s_d$ is the sample standard deviation across independent
-topics. Ice supplies only one text. This model would also need a topic
-input and a vocabulary covering the test words.
+Sample topics i.i.d.\ and use identical paraphrases for both policies.
+For topic $i$ average the paired differences (A minus B) in
+$\mathbf1[m_c>0,m_s<0]$ over its paraphrases to get $d_i$. Report
+\[
+ \bar d=\frac1n\sum_i d_i,\qquad
+ \widehat{\mathrm{SE}}(\bar d)=
+ \sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
+\]
+Each topic has equal weight regardless of paraphrase count. Ice is
+one familiar text with no paired alternative. It cannot estimate
+between-topic variation. The model needs a topic input and a
+vocabulary covering both candidates.

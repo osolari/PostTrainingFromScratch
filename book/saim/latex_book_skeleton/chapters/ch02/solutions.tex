@@ -5,28 +5,32 @@
 \markboth{Chapter \thechapter\ worked solutions}{}
 
 \workedanswer{sft-message-count}
-The context resets and the reader is supplied anew. Both summed
-reply losses stay fixed. The number of records falls from two to one,
-so $L_{\rm sum}$ doubles. $L_{\rm tok}$ stays fixed. Since each turn
-has six targets, $L_{\rm rec}$ is also unchanged. A model that attends
-to the preceding turn could produce different probabilities.
+Let the two summed losses be $U$ and $V$. Resetting the context and
+supplying each turn's own reader preserves both values. The mean
+of sums $L_{\rm sum}$ goes from $(U+V)/2$ to $U+V$. Both other
+losses equal $(U+V)/12$ before and after, since each turn has six
+targets. With unequal lengths the record mean could change. With
+cross-turn attention even the second turn's predictions could change.
 
 \workedanswer{sft-split-risk}
-There are $\binom{12}{6}=924$ assignments. All four versions are in
-training in $\binom82=28$ assignments and all four are out in
-$\binom86=28$. The probability is $1-56/924=31/33$.
-The fixed-size constraint makes the assignments dependent.
+Of $\binom{12}{6}=924$ training sets, $\binom82=28$ include
+all four and $\binom86=28$ include none. The probability of overlap
+is $1-56/924=31/33$. Independent fair assignments give
+$1-2(1/2)^4=7/8$. Filling one of six slots with one version
+reduces the next version's chance to $5/11$.
 
 \workedanswer{sft-misaligned}
-The input assistant markers have mask zero. Both \tok{Air} and
-\tok{Rayleigh} are lost. The first end marker now predicts user ID 17,
-outside the vocabulary. The last visible word of each reply still
-predicts end. Test every start and both sides of an internal boundary.
+The assistant markers have mask zero. Both \tok{Air} and
+\tok{Rayleigh} disappear as targets. The first end marker now
+predicts user ID 17, outside the output vocabulary. A check confined
+to the final words misses this. Their predecessors and the words
+themselves all have mask one, so the last words and both stops
+remain targets. Check starts and turn boundaries.
 
 \workedanswer{sft-crop}
 The extra target costs $-\log(1/32)=\log32\simeq3.465736$ nats.
-Its summed-loss derivative is $1/32-1=-31/32$. A prefix-only loss
-would give zero in this row since \tok{light} has no observed successor.
+Its summed-loss derivative is $1/32-1=-31/32$. The observed prefix
+ends at \tok{light}, so it contributes zero to this row.
 
 \workedanswer{sft-masked-path}
 The later probability is $\sigma(2h)$, giving
@@ -38,22 +42,28 @@ indirect term.
 \section*{Losses and training}
 
 \workedanswer{sft-estimand}
-Dividing by the sampled length estimates the record gradient.
-The population mean length is $11/2$. Use $2\nabla L_i/11$ with
-$L_i$ the summed loss. Its expectation is
-$(\nabla L_P+\nabla L_{P^-})/11$. The fixed denominator is essential.
+Let $g_i=\nabla L_i$ for the summed loss. Uniform sampling gives
+$\E[g_i/n_i]=(g_P/6+g_{P^-}/5)/2=\nabla L_{\rm rec}$.
+The population token gradient is $\E[g_i]/\E[n_i]$. Since
+$\E[n_i]=11/2$, use $2g_i/11$. Its expectation is
+$(g_P+g_{P^-})/11$, even though the sampled length varies.
 
 \workedanswer{sft-prior}
-The roots are $1/2$ and $5/11$. Since $p=e^w/(15+e^w)$ is increasing,
-both roots are minima. Inverting gives $\log15$ and $\log(25/2)$.
-The stop shares the remaining mass with fourteen rivals. Its
-probabilities are $1/30$ and $2/55$ respectively.
+Setting the two derivatives to zero gives the \tok{around}
+probabilities $p=1/2$ (token) and $p=5/11$ (record).
+Both derivatives cross from negative to positive since
+$p=e^w/(15+e^w)$ increases strictly. Inverting gives
+$w=\log[15p/(1-p)]$, hence $\log15$ and $\log(25/2)$.
+Each stop probability is $(1-p)/15$, respectively $1/30$ and $2/55$.
 
 \workedanswer{sft-micro}
-Two six-target replies hide the bug. With one reply per microbatch
-and lengths six and five, equal averaging implements the record
-objective. The returned derivative minus the desired token derivative
-is $9/640-1/176=59/7040\simeq0.008381$.
+Use one reply per microbatch. With $P,T$ the two weights are both
+$6/12$, so the method passes. With $P,P^-$ the correct weights are
+$6/11$ and $5/11$. Equal weighting estimates the record derivative
+instead. At $p=17/32$, returned minus required is
+\[
+ \frac{9}{640}-\frac{1}{176}=\frac{59}{7040}\simeq0.008381.
+\]
 
 \workedanswer{sft-sequential}
 Expand $g_2(\theta-\eta g_1/2)=g_2-\eta H_2g_1/2+O(\eta^2)$,
@@ -62,31 +72,37 @@ weights equal $\eta^2 H_2g_1/4+O(\eta^3)$. Reversing the order
 replaces $H_2g_1$ by $H_1g_2$.
 
 \workedanswer{sft-resume}
-The logits immediately after loading still match. With the velocity
-reset to zero, the difference (restarted minus uninterrupted) after one more
-step is $\eta\mu v_k$. Compare the resumed trajectory~too.
+The reloaded weights and logits still match. The next velocities
+are $g_k$ after restart and $\mu v_k+g_k$ without interruption.
+Thus restarted minus uninterrupted weights equal $\eta\mu v_k$
+after that step. Test a restart with nonzero momentum and stored
+velocity, since a zero product would conceal the omission.
 
 \clearpage
 \section*{Adapters and evidence}
 
 \workedanswer{sft-dead}
-Both factors could be zero. Alternatively $b_0=0$ with $a_0\ne0$
-and $G_0a_0=0$ can also give zero gradients. Inspect $\|a_0\|$ and
-$\|G_0a_0\|$. With the same repeated batch and no optimizer state
-either stationary initialization persists.
+With $b_0=0$, the gradients are $\nabla_a L=0$ and
+$\nabla_b L=\gamma G_0a_0$. Either $a_0=0$ or $a_0$ selects an
+unused context, such as the previous word \tok{Ice} on the sky batch.
+Then $G_0a_0=0$ in both cases. Repeating this batch with plain
+gradient descent leaves the factors fixed. Check $\norm{a_0}$ to
+distinguish the cases and $\norm{G_0a_0}$ to verify the diagnosis.
 
 \workedanswer{sft-gauge}
-For fixed $\gamma\ne0$ the visible matrix is
-$\gamma(\mathsf X a)(Cb)^\top$. The two factors range over spaces
-of dimensions 17 and 15. When both are nonzero, only reciprocal
-rescaling is redundant, leaving $17+15-1=31$. At $b=0$ only
-$C\,db$ contributes, giving rank 15 if $\mathsf X a\ne0$, zero otherwise.
+The visible matrix is $\gamma(\mathsf X a)(Cb)^\top$ with factor
+spaces of dimensions 17 and 15. A nonzero product determines both
+lines and fixes the product of scales, leaving $17+15-1=31$ dimensions.
+At $b=0$ the differential reduces to
+$\gamma(\mathsf X a)(C\,db)^\top$. Its rank is 15 if $\mathsf X a\ne0$
+and zero otherwise, even for a nonzero $a$ in the kernel.
 
 \workedanswer{sft-scale-match}
-Both have $\eta\gamma^2=1$, so the first effective matrices match.
-Both $a$ factors stay fixed. The first run's $b_1$ is half the
-second's. They coincide only if $G_0a_0=0$. Later steps can differ. Use a nonzero branch
-with $\gamma\ne1$ and compare all logits to a separate forward pass.
+Both keep $a_1=a_0$. Since $b_1=-\eta\gamma G_0a_0$, the first
+run gives $-G_0a_0/2$ and the second $-G_0a_0$. They agree only
+if $G_0a_0=0$. Both effective updates equal $-G_0a_0a_0^\top$.
+Use a nonzero correction with $\gamma\ne1$. Compare the merged
+logits with the separate branch computation on all 32 contexts.
 
 \workedanswer{sft-symmetry}
 Repeating the child example in place of the student breaks exchange
@@ -95,8 +111,10 @@ invariance of the loss. The proof no longer forces a tie. Replacing
 leaving the same gradient at every step.
 
 \workedanswer{sft-parent}
-Cross both learners with each parent. Within each parent use the same
-feedback, budgets and paired evaluation prompts. Save eight candidates
-per prompt and evaluate the first and the selected candidate with a
-fixed independent evaluator. Compare methods within each parent and
-decoding rule. Report differences by topic and repeat over training seeds.
+Train both learners from each parent with matched feedback and
+budgets. Include both unmodified parents. For each policy and held-out
+prompt draw eight i.i.d.\ candidates. Compare the first with the
+winner under one fixed selector. Score both with the same independent
+evaluator. Vary one factor at a time. To test for interaction, compare
+the selection gains of the two methods. Estimate uncertainty over
+paired prompts and training seeds.

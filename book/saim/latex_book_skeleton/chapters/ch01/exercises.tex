@@ -4,7 +4,8 @@
 \addcontentsline{toc}{section}{Exercises}
 \markboth{Chapter 1 exercises}{}
 Use the model of Table~\ref{tab:corpus} and natural logarithms. Each
-experiment starts from the original counts unless stated otherwise.
+experiment starts from the original counts. For demonstration updates, take
+one unit step on the mean of the summed losses unless specified.
 
 \begin{exercise}[A tie in decoding]\label{ex:tie}
 Move the ice sentence to the front of the corpus and rebuild the vocabulary
@@ -22,15 +23,15 @@ a stop. Which response is more likely at initialization?
 
 \begin{exercise}[A missing target]\label{ex:prefix}
 An implementation pairs \texttt{[START] + words} with \texttt{words} using
-Python's \texttt{zip}. What transition disappears? Compute the resulting
-error in the plain sentence's log probability and propose a test.
+Python's \texttt{zip}. What transition disappears? With the weights fixed,
+compute the error in the plain sentence's log probability and propose a test.
 \solutionlink{prefix}
 \end{exercise}
 
 \begin{exercise}[Removing redundant parameters]\label{ex:offset}
 Find a representation of any fitted model with $B_{s,:}=0$ and the
 end column of both blocks zero. Prove uniqueness from the conditional
-probabilities. How many free entries~remain?
+probabilities for all contexts and both tags. How many free entries~remain?
 \solutionlink{offset}
 \end{exercise}
 
@@ -45,7 +46,7 @@ trial? Would an additional demonstration of $P$ settle the issue?
 \section*{Gradients and probabilities}
 
 \begin{exercise}[The last prediction]\label{ex:stop}
-For the child's demonstration, compute the gradient for the stop column
+For the child's summed loss on $P$, compute the gradient for the stop column
 in the \tok{around} row, then in the child row. Account for the earlier
 positions where stopping would be premature.
 \solutionlink{stop}
@@ -53,7 +54,7 @@ positions where stopping would be premature.
 
 \begin{exercise}[When identical policies learn differently]\label{ex:odds}
 Replace $B$ by $\lambda H$, with $H=0$ initially. Apply ordinary
-gradient descent in $(W,H)$ on the child example. Find the first-word
+gradient descent with step size $\eta$ in $(W,H)$ on the child example. Find the first-word
 log odds changes for \tok{Air} against \tok{Rayleigh} for both tags.
 How does $\lambda$ affect the initial policy?
 \solutionlink{odds}
@@ -111,7 +112,8 @@ two sky sentences. How does this check help diagnose an implementation?
 \end{exercise}
 
 \begin{exercise}[The independent unit of evidence]\label{ex:transfer}
-Design an evaluation on $n$ new topics, each with several paraphrases.
+Design an evaluation on $n>1$ independent new topics, each with
+several paraphrases and a pair of candidate answers.
 Give a paired estimator and a standard error for the difference in
 joint ranking success between two policies. Why is ice insufficient?
 \solutionlink{transfer}

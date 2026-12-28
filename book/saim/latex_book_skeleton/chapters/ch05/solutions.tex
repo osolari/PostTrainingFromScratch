@@ -5,17 +5,18 @@
 \markboth{Chapter \thechapter\ worked solutions}{}
 
 \workedanswer{ppo-selection}
-$D$ wins whenever it occurs. Its frequency tends to
+No. $D$ wins whenever it occurs. Its frequency tends to
 $1-(1-q_D)^2\simeq0.03432$, almost twice $q_D\simeq0.01731$.
 The ratio test establishes agreement with the logged probabilities.
 Both numerator and denominator can omit the same selection step.
 
 \workedanswer{ppo-two}
-The ratios are $1.1$ and $0.9$. Their product is
-$p_D/b_D=0.99$. At collection $b_D=0.024$ and
+The ratios are $0.66/0.60=1.1$ and $0.036/0.04=0.9$.
+All forced ratios are one, so $p_D/b_D=0.99$.
+At collection $b_D=0.60\cdot0.04=0.024$ and
 $b_D/q_D\simeq1.38659$. The stored sum is
-$2\log6-\log(0.024/q_D)\simeq3.25667$. The two comparisons
-are compatible because $q_D<p_D<b_D$.
+$2\log6-\log(0.024/q_D)\simeq3.25667$ since the token log
+ratios add to the path log ratio. Indeed $q_D<p_D=0.02376<b_D$.
 
 \workedanswer{ppo-nats}
 The tangent bound $\log u\le u-1$ gives nonnegativity.
@@ -28,14 +29,17 @@ into $\log[b(Y)/p(Y)]$ with expectation $\DKL(b\Vert p)$.
 Subtracting the infinities produces an undefined value and
 multiplying by zero leaves it undefined. Gather valid entries
 before subtraction, with the original reduction. Compare an
-unpadded $M$ with $M$ padded to the length of $D$. Require
-identical finite losses and gradients and zero padding gradient.
+unpadded $M$ with $M$ padded to the length of $D$. Use $p=b$
+and a unit opening advantage with all other terms zero. The
+actor gain must be one with $z_H$ derivative $1-q(H)$ in both
+versions. Require finite gradients and zero padding gradient.
 
 \workedanswer{ppo-double}
-Fix positive $b\ne q$ and average full returns using $b$ at
-$\beta=0$ and $1$. The drop should be $\DKL(b\Vert q)$.
-A double charge doubles the drop. Resetting the reference
-makes it zero. At $b=q$ each log ratio vanishes in all three cases.
+Set $b_i=1/4$ on all four leaves. Compare the full return on
+each leaf at $\beta=0$ and $1$. The drop should be $\log(b_i/q_i)$,
+whose average is $\DKL(b\Vert q)\simeq0.55871$.
+A double charge doubles the drop. Resetting the reference to $b$
+makes it zero. At $b=q$ all three drops vanish.
 
 \clearpage
 \section*{What survives clipping?}
@@ -48,32 +52,37 @@ $\min(\rho,1.2)$ and the second by $\max(\rho,0.8)$. Keep the
 original denominator.
 
 \workedanswer{ppo-bends}
-The positive term flattens when $d/d_0$ reaches $1.2$,
-at $d\simeq0.03762$. The negative term flattens when
-$(1-d)/(1-d_0)$ reaches $0.8$, at $d\simeq0.22508$.
+Since $A(H,D)=(1-d_0)\log6>0$, the repeat term flattens when
+$d/d_0$ reaches $1.2$, at $d\simeq0.03762$.
+Since $A(H,M)=-d_0\log6<0$, the other term flattens when
+$(1-d)/(1-d_0)$ reaches $0.8$, at $d=0.2+0.8d_0\simeq0.22508$.
 The repeat ratio there is $0.8+0.2/d_0\simeq7.18$.
 These thresholds concern the actor surrogate alone.
 
 \workedanswer{ppo-baseline}
 The signs survive. The $D$ ratio is two and its term is flat.
 The $M$ ratio is $0.96764$ to five decimals, so its weighted
-term is $(1-d)(A(H,M)-c)$. Its derivative increases by $c$.
-Without clipping, the change from $d(A(H,D)-c)$ cancels
-this increase exactly.
+term is $(1-d)(A(H,M)-c)$. Thus the conditional slope rises
+from $-A(H,M)$ to $-A(H,M)+c$. Without clipping, differentiating
+$d(A(H,D)-c)$ cancels this increase. The slope stays $\log6$.
 
 \workedanswer{ppo-alias}
 At initialization both denominators have the correct value and
 zero derivative. With $d=2d_0$ the correct repeat ratio is two,
 so its positive term has zero slope. The faulty ratio reads one
-on every pass. In logit $z_D$ the faulty slope is
-$A(H,D)(1-d)>0$. Test that term alone.
+on every pass. Its denominator is fixed during differentiation,
+so the ratio's $z_D$ derivative is $d(1-d)/d=1-d$.
+On that term alone check for zero gradient. The bug gives
+$A(H,D)(1-d)\simeq1.62679$ instead.
 
 \workedanswer{ppo-width}
 At $p=b$ both slopes agree. The second update can differ.
 Use one $D$ with fixed positive fork advantage and no entropy bonus.
-Disable the norm cap and update only $z_D$. Divide the log odds change from $d_0$ to
-$1.2d_0$ by the common positive first gradient to set the step
-size. Only the narrower clip zeros the next gradient.
+Disable the norm cap and update only $z_D$. The common first
+gradient is $A(H,D)(1-d_0)$. Divide the log odds change from
+$d_0$ to $1.2d_0$ by this gradient to set the ascent step size.
+The new ratio $1.2$ lies between $1.1$ and $1.3$. The next
+gradients are zero and $1.2A(H,D)(1-1.2d_0)>0$, respectively.
 
 \clearpage
 \section*{What should we preserve?}
@@ -81,23 +90,30 @@ size. Only the narrower clip zeros the next gradient.
 \workedanswer{ppo-length}
 On every draw $T=6+\mathbf1_{\{Y=D\}}$. Even the two empirical
 averages on the same batch differ by exactly six. Moving mass
-from $O$ to $M$ raises the hit rate and leaves both statistics
+of size $0<\delta<p_O$ from $O$ to $M$ raises the hit rate by
+$\delta$ and leaves both statistics
 unchanged.
 
 \workedanswer{ppo-floor}
 Write $x=p_I$. The gap $\DKL(p\Vert u)$ splits into binary KL
 for $I$ versus its complement plus $1-x$ times conditional KL
-on the complement. Keep the conditional law of $u$. Binary KL
-increases above $u_I<q_I$, so $x=q_I$.
-Then $p_M=u_M(1-q_I)/(1-u_I)\simeq0.61457$. The cost is
-$q_I\log(q_I/u_I)+(1-q_I)\log[(1-q_I)/(1-u_I)]\simeq0.12106$.
+on the complement. Set the latter KL to zero. The binary term has
+slope $\log[x(1-u_I)/(u_I(1-x))]>0$ for $u_I<x<1$, so the floor
+binds at $x=q_I$. For $j\ne I$ take $p_j=u_j(1-q_I)/(1-u_I)$.
+This gives $(0.61457,0.11280,0.15330,0.11933)$ in menu order.
+At unit price the objective cost in reward units is
+\[
+ q_I\log\frac{q_I}{u_I}+(1-q_I)\log\frac{1-q_I}{1-u_I}\simeq0.12106.
+\]
 
 \workedanswer{ppo-entropy}
 Let $E_0,E_H$ be the current root and fork entropies.
 Factoring the leaf law gives $E_0+hE_H$, where $h=p(H)$.
-The expected bonus is $E_0+b(H)E_H$. Only the first expression
-differentiates the chance of visiting the fork. Its extra
-derivative is $h(1-h)E_H\simeq0.03447$ at $q$.
+The expected bonus is $E_0+b(H)E_H$. Its $z_H$ derivative
+is just $\partial_{z_H}E_0$ since $b$ is fixed and the fork has
+independent parameters. Leaf entropy also differentiates $h$,
+adding $h(1-h)E_H\simeq0.03447$ at $q$, where
+$E_H=-d_0\log d_0-(1-d_0)\log(1-d_0)$.
 
 \workedanswer{ppo-target}
 Take old value zero, advantage one and current value two.
@@ -107,9 +123,11 @@ Save either the fixed target or the old prediction together
 with the advantage for every visited state.
 
 \workedanswer{ppo-fresh}
-Both process $4B$ reply occurrences with equal update counts.
-The fresh arm generates four times as many replies. Add a
-single pass over $B$ for equal draws and fewer updates.
+With minibatches of $m$ dividing $B$, both process $4B$ reply
+occurrences in $4B/m$ updates. Fresh batches cost $4B$ draws
+and scores versus $B$ for reuse. Token counts can differ. Add
+one pass over the same initial $B$ replies for equal generation
+cost and $B/m$ updates. Keep the scorer, reference and optimizer fixed.
 Across independent paired seeds compute final $p_M$ exactly
 for each arm. For $n$ pairs report the mean difference and
 its standard error $s_{\rm diff}/\sqrt n$.

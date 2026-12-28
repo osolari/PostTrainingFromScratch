@@ -7,8 +7,10 @@
 \workedanswer{pipe-arrows}
 Both runs learn from $G$'s replies, filtered by the AI
 score. One inherits $s$ and the other $G$. Changing the
-parent changes the prior over first words as well as the
-frozen split. To isolate the latter, hold the fitted root
+parent changes the frozen split and the prior root $a$.
+For $n$ winners with opening counts $c$ the fitted root
+$(c+\lambda a)/(n+\lambda)$ still depends on $a$ for
+$\lambda>0$. To isolate the split, hold the fitted root
 fixed and switch only the conditional probability of $D$
 given \tok{Air} between its two inherited values.
 
@@ -18,33 +20,35 @@ predicts $z$ given $(x,h)$. Even masked tokens can affect
 later hidden states. Rebuild the input from $x$ alone,
 keep an independently checked rationale and answer as
 targets, and preserve the hint in the generation log.
-Evaluate without~hints.
+Evaluate the resulting policy on fresh, unaided requests.
 
 \workedanswer{pipe-growth}
-Both process 64 accepted records during training and
-accept one quarter of the proposals. The second generates
-and checks four times as many proposals. Token counts may
-differ. Sixty-four retained draws could all spell $M$,
-while the first team might have retained several distinct
-texts. Count both draws and distinct strings.
+Both accept a quarter of proposals and present $4\cdot16
+=1\cdot64$ records to the optimizer. The second generates,
+checks and retains four times as many draws. Token counts
+and optimizer steps need not match. Either team's accepted
+draws could all spell $M$ while the other team retains
+several distinct texts.
 
 \workedanswer{pipe-copies}
 A winner is $M$ with probability $1-0.5^2=0.75$.
-It is $D$ with probability $0.5^2-0.4^2=0.09$. Fitting
-the first word gives $\omega_A=0.84$. The student returns $M$
+For $D$ to win we need no $M$ but at least one $D$,
+giving $0.5^2-0.4^2=0.09$. Maximum likelihood matches
+opening frequencies, so $\omega_A=0.75+0.09=0.84$.
+Splitting this mass in the ratio $5:1$, the student returns $M$
 with probability $0.70$ and $D$ with probability $0.14$.
 Filtering reduced the rate of echoes in the retained texts
 but increased it in the student relative to the source.
 
 \workedanswer{pipe-temperature}
 All four transformed leaves remain equally likely,
-giving $\omega_A=1/2$. The root masses before heating are
-$(1/2,1/4,1/4)$. Locally, $\omega_A$ becomes
+giving the teacher an \tok{Air} mass of $1/2$. Its original root
+is $(1/2,1/4,1/4)$. Local scaling gives \tok{Air} probability
 $\sqrt2/(\sqrt2+2)\simeq0.4142$. The conditional split
 after \tok{Air} remains even. The two operations differ
 because \tok{Air} leads to two complete replies.
-Write $b$ for the second teacher's opening probability.
-The two gradients and their variances are
+Write $b$ for this probability and $\omega_A$ for the student's.
+The sampled gradient adds variance $b(1-b)=3\sqrt2-4$.
 \[
 \begin{aligned}
  g_{\mathrm{sample}}&=\omega_A-\mathbf1\{\text{opens with Air}\},
@@ -68,7 +72,8 @@ minimum success rate above $0.90$ would reject it.
 \workedanswer{pipe-recover}
 Since $g_y=p_y a_y/\E_p[a_Y]$, dividing by $a_y$ and
 normalizing gives
-$\E_p[f]=\E_g[f/a]/\E_g[1/a]$.
+$\E_p[f]=\E_g[f/a]/\E_g[1/a]$. Indeed,
+$\E_g[1/a]=1/\E_p[a_Y]$ when all $a_y>0$.
 If $a_D=0$ and $a_M=1$, both a point mass on $M$ and
 an even mixture of $M,D$ produce only $M$ among survivors.
 Their acceptance rates differ, but $g$ alone cannot reveal
@@ -83,9 +88,10 @@ original forward loss from the new one gives
 $(T_M-T_D)\log(p_M/p_D)
 =(T_M-T_D)\log((1-e)/e)$, constant in the root.
 The reverse loss changes by
-$\omega_A(1-2e)\log(T_M/T_D)$. The gradient of $\omega_A$ in the
-root logits is nonzero in the interior, so the reverse
-gradients agree exactly when $e=1/2$ or $T_M=T_D$.
+$(p_M-p_D)\log(T_M/T_D)=\omega_A(1-2e)\log(T_M/T_D)$.
+Since $\partial\omega_A/\partial z_A=\omega_A(1-\omega_A)>0$
+in the interior, the reverse gradients agree exactly when
+$e=1/2$ or $T_M=T_D$.
 
 \workedanswer{pipe-order}
 Both orders yield weights proportional to
@@ -116,19 +122,21 @@ to reject conditional data in full-distribution mode.
 
 \workedanswer{pipe-trace}
 With $M$ ranked first, both logs give the same words,
-the same coverage and $V=1$. The correct first occurrence
-has a bad note. The replay incorrectly records all steps
-valid. Check the selected index and trace against the
-ordered pool keyed by generator, seed and trial. Swapping
-the two copies should reverse the process verdict.
+the same coverage and $V=1$. With one-based indices the
+correct output is $(1,M_3)$, which fails the note check.
+The replay returns $(2,M_4)$ and records all steps valid.
+Assert $(1,M_3)$ against the ordered pool for that generator,
+seed and trial. Swap the copies and require $(1,M_4)$ with
+the opposite process verdict.
 
 \workedanswer{pipe-retry}
-The retention rates are $0.95$ and $0.55$. The harder
-prompt supplies $11/30$ of the pool. Weight retained
-examples by the reciprocal of their prompt's retention
-rate to restore equal mass in expectation. This leaves the
-within-prompt mixture of hinted and unaided answers intact.
-Compare against an unaided retry on the same failures.
+Initial success probability $p$ yields retention
+$p+(1-p)/2$. Thus the rates $0.95$ and $0.55$ give shares
+$19/30$ and $11/30$. Weight by the reciprocal of each
+type's retention rate to restore equal mass in expectation.
+This preserves the mixture of hinted and unaided answers
+within each type. On the same failures compare a second
+attempt without the hint, matching the decoding budget.
 
 \workedanswer{pipe-reuse}
 For seed $j$, subtract one fitted policy's exact $M$
@@ -141,11 +149,16 @@ Treating every list as an independent training run
 would ignore that lists share the fitted policy.
 
 \workedanswer{pipe-cross}
-Match candidate pools, supervised budgets and seeds.
-Save both checkpoints and refine each with the same rule
-and budget. Measure each policy's single-draw $V$ and
-process validity separately. For each metric, subtract the
-first-draw arm from the selection arm at each stage. To claim
-practical erasure, predefine a negligible gap and require
-the initial paired confidence interval to lie above it and
-the final interval to lie within that tolerance.
+Match candidate pools, training budgets and seeds. Save both
+checkpoints. Apply the same reward mix, update rule and budget
+to each, using each policy as its own reference. For each seed
+compare single-draw pass probabilities. Subtract the first-draw
+arm from the selection arm before and after RL to get $d_0,d_1$.
+Repeat for process validity with a fixed note generator.
+Report the average of $d_1-d_0$ across seeds. Choose a tolerance
+$\delta>0$ in advance. To claim erasure, require simultaneous
+paired confidence intervals for the mean gaps to lie above
+$\delta$ initially and inside $(-\delta,\delta)$ afterward.
+For each of the two gaps, use a two-sided interval with coverage at
+least $1-\alpha/2$. The union bound gives joint coverage of at least
+$1-\alpha$ for that endpoint.
