@@ -2,11 +2,10 @@
 \section{How much did the demonstrations teach?}
 \label{sec:sft-compare}
 
-Suppose we can afford eight presentations of six-target replies.
-We could repeat the best demonstration we have. We could show one
-for each reader. Or we could double the number of written prompts by
-asking each question another way. Which change will survive our
-encoder?
+With a budget of eight replies, which matters more, covering both
+readers or varying the wording? We can also run a control that
+preserves every word count while assigning each reply to
+the wrong reader.
 
 \subsection*{Counting examples at three levels}
 
@@ -44,26 +43,24 @@ counts of tags and texts.
 \clearpage
 \subsection*{Comparing all runs on the same requests}
 
-The first two numeric columns give $m_c$ and $m_s$ in nats. We want a positive
-child margin and a negative student margin. The last two columns
-give mean token losses on the original balanced sky pair and the ice
-probes. Even when the training labels are reversed, the evaluation
-keeps the original assignments. All trained rows use four steps of
-size one and 48 supervised targets.
+Compare \tok{full} with \tok{repeat} first. Does a larger child
+margin come at the expense of the student? The two margins are in
+nats. The last columns give mean token losses for the original sky
+assignments and ice probes, even when we train on swapped labels.
+All trained rows use four steps of size one and 48 targets.
 
 \transcript{06_compare}
 
-\textbf{What changed with the labels?} The swap run scores better
-than the base on sky loss. It also gets both rankings wrong. A model
-can increase the probability of both sky texts while learning the
-wrong association with the reader. Indeed the swap just permutes
-the two trained tag rows, since both started at zero and the same
-texts train the shared rows. Rewording gives the same 288 weights
-as balanced training.
-The program checks equality before rounding.
+Repeating the child example raises $m_c$ to $2.2804$ and takes
+$m_s$ across zero to $1.2225$. Swapping the labels reverses both
+rankings even as the sky loss improves over the base. The swap
+simply exchanges the trained tag rows, since they started at zero
+and the same texts train the shared rows. Rewording leaves all
+288 weights unchanged from the balanced run, as the program
+checks before rounding.
 
-\textbf{What changed with the optimizer's coordinates?} The first
-three rows after \tok{full} use the balanced data and rank one.
+Now hold the data fixed. Compare \tok{full} with the next three
+rows, which use rank one.
 The common direction improves the sky loss but leaves both audiences
 tied. The contrast direction separates them. Changing just its scale
 from two to one reduces the child margin from $2.8561$ to $0.6949$.
@@ -118,10 +115,11 @@ runs to measure variability from sampling and optimization separately.
 \clearpage
 \subsection*{Which checkpoint should the next experiment inherit?}
 
-Our common parent $\pi_4$ starts from Chapter~\ref{ch:audience}'s counts.
-We discard both one-step experiments and take four new steps on the
-balanced pair, updating all 288 weights. This avoids choosing an
-adapter direction. The contrast run achieved a lower training loss.
+We carry forward $\pi_4$, the \tok{full} row. Its four balanced
+steps start from Chapter~\ref{ch:audience}'s counts and update all
+288 weights. The contrast adapter achieved lower training loss.
+We choose the full model to give later experiments a common starting
+point independent of the adapter direction.
 
 \input{shared/figures/ch02/parent}
 
@@ -140,13 +138,10 @@ The saved table determines all 512 logits. A later experiment must
 also specify the sampling rule and the records it scores.
 
 \begin{keyidea}
-A demonstration gives us one trajectory to imitate. It leaves open
-whether the teacher would prefer it to a particular alternative.
-A comparative judgment lets us test the model's ranking against
-the teacher's choice.
+We taught the model to imitate $P$ for a child and measured its
+odds against $T$. The teacher never had to choose between them.
 \end{keyidea}
 
-Suppose we show a teacher two answers sampled from this checkpoint.
-Can we learn a score that predicts the teacher's choice on a fresh
-pair? And if the score predicts pairs well, will it still choose a
-good answer from a larger pool?
+Now suppose we collect votes on pairs of replies. Can we use
+those votes to score a new reply? What happens when we let that
+score choose among many samples from $\pi_4$?

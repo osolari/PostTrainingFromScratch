@@ -8,16 +8,16 @@
 We can afford to generate sixty-four answers and return the one with
 the highest score. Should we spend the entire budget?}
 
-Load the model we saved at the end of Chapter~\ref{ch:sft}. Here are
-two answers it can produce. Read them aloud.
+Start from $\pi_4$, the full model saved in Chapter~\ref{ch:sft}.
+Read these two possible replies aloud.
 
 \input{shared/figures/ch03/echo}
 
-The repeated word is easy to hear. Will a reward model notice it?
-We will give the scorer every comparison it needs to order the three
-original sentences. Then we will let it choose among fresh samples.
-The more chances we give it to find a good answer, the more chances
-it has to find one that exposes a mistake in its scoring rule.
+You can hear the extra word. Can a scorer trained on the three
+original sentences detect it? We will give the scorer a choice
+among samples from the same policy. A larger pool makes it easier
+to find the demonstration. It also makes it easier to find the
+repetition. Which of the two will the scorer return?
 
 \begin{objectives}
 Fit a reward function with two parameters. Derive what comparisons

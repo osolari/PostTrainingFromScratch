@@ -2,23 +2,21 @@
 \section{What did the reader choose?}
 \label{sec:rm-votes}
 
-Write $\pi_4$ for the four-step supervised checkpoint. For a child,
-the \emph{matched} answer $M$ is the plain sentence $P$ and the
-\emph{other} answer $O$ is the technical sentence $T$. For a student
-these roles reverse. Keep $I$ for ice. To form $D$, repeat the first word
-of $M$. Thus $D$ starts with \tok{Air Air} for the child and with
-\tok{Rayleigh Rayleigh} for the student. We assign these roles before
-fitting a scorer.
+Keep the three sentences $P,T,I$ from Chapter~\ref{ch:audience}.
+Their roles depend on the reader. For the child, the \emph{matched}
+reply $M$ is $P$ and the \emph{other} sky reply $O$ is $T$. For the
+physics student $M=T$ and $O=P$. Ice stays $I$. To make the fourth
+reply $D$, repeat the first word of $M$. That gives \tok{Air Air}
+for the child and \tok{Rayleigh Rayleigh} for the student.
 
 \sourcepart{01_votes}{22}{33}{Restore the policy and construct the four possible replies for our first experiment.}{rm-parent}
 
 \transcript[firstline=1,lastline=3]{01_votes}
 
-The program uses \eqref{eq:score} to compute the probability of each
-complete string. The four probabilities sum to only $0.049563$ per
-reader. Nearly all the probability mass lies outside this list. We
-will first condition on the list to make the selection calculation
-transparent. Then we will lift that restriction.
+By \eqref{eq:score}, these four complete paths carry just $0.049563$
+of the probability under $\pi_4$ for either reader. We will first
+draw from this four-reply menu, then allow the generator to use its
+whole vocabulary. The repeated word is rare even on the menu.
 
 \begin{workedbox}
 Let $u$ be the first word of $M$. Both paths in
@@ -40,23 +38,21 @@ already favors $M$. How often will the reader agree?
 \clearpage
 \subsection*{Which disagreement should we record?}
 
-One reader likes the plain explanation because a child can follow it.
-Another values the more specific account of scattering. A third
-considers the two answers equally useful. A tie is one judgment.
-A vote each way is disagreement between two judgments. They need
-different fields in the data.
+One judge prefers the plain explanation for a child. A second
+prefers the more specific description of scattering. A third sees
+no difference in usefulness. The first two judges disagree. Only
+the third reported a tie. We need to preserve that distinction.
 
 \input{shared/figures/ch03/votes}
 
 \sourcepart{01_votes}{36}{50}{One row aggregates judgments of the same ordered pair at the same prompt.}{rm-votes}
 \transcript[firstline=4]{01_votes}
 
-The counts are constructed to make the fit solvable by hand. There
-was no panel of human annotators. Each tag has three comparisons
-and fifteen judgments. We wrote the pairs in the order $M/O$, $M/I$, $O/I$ and constructed
-left majorities throughout. These columns name texts. The scorer
-sees one reply at a time. In a study we would randomize display order
-and record the order, annotator and rubric for each judgment.
+We constructed these counts so we can solve the fit by hand.
+For each tag we assigned fifteen judgments to three pairs, always
+putting the majority choice on the left. The columns identify texts.
+The scorer sees one text at a time. With human judges we would
+randomize display order and record it along with the judge and rubric.
 
 We retain the two ties and fit the other 28 votes. The fitted target
 is therefore the probability of a left win \emph{given a decisive

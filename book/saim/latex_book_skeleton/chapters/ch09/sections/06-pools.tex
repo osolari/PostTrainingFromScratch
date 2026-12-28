@@ -2,23 +2,22 @@
 \section{Did the policy improve, or did search help?}
 \label{sec:search-pools}
 
-Return to the last experiment of Chapter~8. Freeze the SFT
-menu and the 16 final policies from each of the learned
-count and strict verification runs. The latter two families
-have already spent 512 training attempts per seed. We do
-no further policy training.
+Freeze the SFT policy and the two families trained in Chapter~8.
+Each family contains 16 final policies, one per seed, trained
+with either the count head or strict verification. Each trained
+policy already cost 512 attempts. We will vary the search budget
+without taking another training step.
 
 \input{shared/figures/ch09/replay}
 
 \sourcepart{06_pools}{24}{34}{Separate the fresh draw from the list. Reuse the random streams across policies.}{search-study}
 
-At each of 16 seeds generate 128 trials per family. A trial
-has one independent fresh draw and an ordered list of sixteen.
-The same uniforms can yield different words under different
-policies. Within a policy and trial, every selector starts
-with the same list. The first four draws are also the first
-four of every longer comparison. The seed and trial number
-identify a row within a~family.
+For each seed and family, generate 128 trials. Each contains
+a fresh draw independent of an ordered list of sixteen attempts.
+We share uniforms across policies, so the words may differ.
+Within a trial for one policy, every selector gets the same
+ordered list. Smaller budgets use prefixes of that list.
+Seed and trial identify a row within a family.
 
 \begin{lstlisting}[style=console]
 python3 book/saim/ch09/01_main-chapter-code/step_06_pools.py --csv run.csv
@@ -55,11 +54,11 @@ valid alternative was available. The minimum rescued all 312.
 Its success as a process selector follows from its ordering
 on eight particular traces.
 
-The product found the same 1,796 completely valid records
-as the minimum, counting one per list. It also chose twelve
-echoes when an $M_3$ was available. Asking only about correct
-processes would hide those twelve differences. Asking only
-about answers would hide the 312.
+The product and the minimum each returned a fully valid record
+on the same 1,796 lists. On twelve other lists the product chose
+an echo over an available $M_3$. Checking only the process would
+hide those twelve losses. Checking only the words would hide
+the 312 improvements over the strict checker.
 
 \clearpage
 \subsection*{Separate a policy change from a selection change}
@@ -86,10 +85,10 @@ the nonlinear calculation.
  \frac1{16}\sum_i\big[(1-d_i)^4-(1-d_i-m_i)^4\big]
        =0.77391,\qquad \frac1{16}\sum_i m_i=0.76113.
 \]
-The exact ordering reverses the sampled comparison. This
-calculation conditions on the 16 trained policies. It removes
-evaluation sampling error while retaining variation in the
-training~outcomes.
+For these 16 trained policies, ranking four replies improves
+expected success even though the sampled rates suggested a loss.
+Summing over lists removes evaluation noise. Differences among
+the trained policies remain.
 
 For a fixed selector $s$, let $S_N(p,s)$ denote its chance
 of returning a legal answer. One useful decomposition is
@@ -285,22 +284,21 @@ may be poorly suited to forecasts of eventual correctness.
 \clearpage
 \subsection*{Which axis moved?}
 
-Return to the reasoning results in the introduction. A
-checkpoint can improve as training proceeds. A fixed
-checkpoint can also benefit from more samples or a longer
-continuation. The reader needs both axes to tell these
-explanations apart.
+Chapter~8 reported two AIME results for DeepSeek-R1-Zero.
+Which change reflects further training and which reflects a
+larger decoding budget? Check both what varied across points
+and how each point combined the responses.
 
 \input{shared/figures/ch09/axes}
 
-For DeepSeek-R1-Zero on AIME 2024, the training figure uses
-training steps on the horizontal axis. Its pass@1 curve
-averages the correctness of 16 responses per question.
-The other model curve takes a consensus over 16. The paper's
-text reports a change from $15.6\%$ to $71.0\%$ in pass@1.
-Table~2 separately reports $86.7\%$ with consensus over
-\emph{64} responses \citep[Sec.~2.2.4, Fig.~2 and Table~2]{deepseek2025r1}.
-That last number belongs to another decoding budget.
+In the AIME 2024 training plot, the horizontal axis counts
+training steps. One curve grades 16 responses per question and
+averages the verdicts to estimate pass@1. The other forms a
+consensus over 16 responses and grades that answer. The reported
+rise from $15.6\%$ to $71.0\%$ concerns pass@1. Table~2 reports
+$86.7\%$ with consensus over \emph{64} responses
+\citep[Sec.~2.2.4, Fig.~2 and Table~2]{deepseek2025r1}.
+That result uses a different decoding budget.
 
 \begin{keyidea}
 To measure a policy, draw once from it. To measure coverage,
@@ -312,8 +310,8 @@ experiments produced each point on a curve.
 
 \subsubsection*{Who gets to mark the next worksheet?}
 
-We wrote down the three step rules and could audit the
-selected answer independently. Suppose the next task has no
-card inventory and we ask another model to judge the work.
-Would it make the same choice if we reversed the candidates?
-Chapter~10 takes the paired records and changes the judge.
+Our saved lists let us change the judge while keeping the
+question and the candidates fixed. In Chapter~10 another model
+sees the answers without their inventory notes. We keep the
+complete worksheets to audit both the chosen answer and the
+work that accompanies it.

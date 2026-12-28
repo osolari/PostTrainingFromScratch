@@ -2,11 +2,11 @@
 \section{From completion to instruction following}
 \label{sec:model}
 
-A five-year-old and a physics student ask the same question. Since the
-topic is fixed, a single variable $a$ suffices to distinguish the two
-requests. We set $a=c$ for the child and $a=s$ for the student. This
-encoding gives us the audience directly. Learning to extract it from the
-words of an arbitrary question would require a separate experiment.
+We give the model a single clue about the questioner, an audience
+tag $a$. Set $a=c$ for the child and $a=s$ for the physics student.
+Since the topic stays fixed, the tag distinguishes the two requests.
+This lets us measure how the model uses a cue we supply. Inferring
+the audience from a question would require a separate experiment.
 
 \begin{table}[ht]
 \caption[The entire pretraining corpus]{The three lines seen during
@@ -25,12 +25,11 @@ $I$ \quad Unrelated & \texttt{Ice melts in warm water}\\
 \end{tabularx}
 \end{table}
 
-These are compressed statements. A full explanation needs more than
-five words. Their equal lengths and distinct vocabularies give us
-experimental control. Each sentence occurs once. We exclude the ice
-sentence from supervised updates in Chapters 1 and 2 to test whether
-training on sky explanations changes the probability of familiar
-text on another topic.
+Each sky explanation has five words and appears once. With length
+and frequency held fixed and no words in common, we can trace exactly
+where the predictions share parameters. We leave the ice sentence out
+of supervised training and use it to measure the effect of the updates
+on a familiar reply about another topic.
 
 \subsection*{How much of the past does the model retain?}
 
@@ -58,21 +57,20 @@ $\theta=(W,B)$ has only $256+32=288$ scalar entries.
 \clearpage
 \subsection*{Fitting the starting model by counting}
 
-We can fit $W$ in one pass. Let $n_{uv}$ count occurrences of $u$ followed
-by $v$, and let $n_u=\sum_v n_{uv}$. Zero probabilities for unseen transitions would give
-many strings a log likelihood of $-\infty$. Add $1/16$ of a count to each possible next token.
-This adds one count in total to each row.
+Include the start and end markers on each line. Let $n_{uv}$ count
+transitions from $u$ to $v$ and let $n_u=\sum_v n_{uv}$. Under raw
+frequencies, one unseen transition gives the entire reply a log
+likelihood of $-\infty$. To avoid this, spread one extra count per
+row equally over the sixteen possible next tokens.
 
-Initialize $B$ to zero. We want the following distribution before the
-model sees any instructions.
+The corpus has no reader tags, so we initialize both rows of $B$ at zero.
 \begin{equation}
  p_0(v\mid u,a)=\frac{n_{uv}+1/16}{n_u+1}
               =\frac{16n_{uv}+1}{16n_u+16}.
  \label{eq:counts}
 \end{equation}
-Choosing $W_{uv}=\log(1+16n_{uv})$ gives exactly this distribution.
-Exponentiating a logit recovers the numerator. Summing the numerators
-over the vocabulary gives the denominator. The audience labels are absent from the corpus, so we give neither label an initial advantage.
+Choose $W_{uv}=\log(1+16n_{uv})$. Exponentiating gives the numerator
+in the last fraction, and summing over the vocabulary gives its denominator.
 
 \sourcepart{01_model}{14}{26}{Counting within lines in \texttt{step\_01\_model.py}.}{pretrain}
 
@@ -85,9 +83,10 @@ as $u$, and stops at the end marker or a twelve-step limit.
 
 \transcript{01_model}
 
-All three opening words have probability $17/64$. Python chooses
-\tok{Air} because it comes first in the vocabulary. Reordering the three
-lines can change the printed sentence while leaving every word probability
-unchanged. We therefore need a measurement that survives a tie.
+The three observed openers tie at $17/64$. Python picks \tok{Air}
+because it comes first in the vocabulary. Reordering the corpus can
+change the printed reply without changing a single word probability.
+We will compare models by their probabilities. How many independent
+quantities can those probabilities reveal about the 288 entries?
 
 \input{chapters/ch01/sections/identifiability}

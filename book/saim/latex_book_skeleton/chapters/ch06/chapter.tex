@@ -4,21 +4,21 @@
 \chaptermark{Direct preference optimization}
 \renewcommand{\codechapter}{ch06}
 
-\chapterpromise[A missing comparison]{We have 28 votes and four
-possible replies. Can two models fit every observed fraction exactly
-while one repeats the first word thirty times as often as the other?}
+\chapterpromise[A missing comparison]{Can two policies match all six
+observed win fractions if one repeats the first word on $2\%$ of
+replies and the other on $60\%$?}
 
 \input{shared/figures/ch06/triangle}
 
-In Chapter~\ref{ch:ppo} we spent 512 draws per run to learn from
-a reward model. The scorer paid twice for \tok{Air~Air}. Look
-at the records we used to fit it. Who voted for that reply?
+In Chapter~\ref{ch:ppo}'s main run the count model scored 512
+sampled replies. Now read the six rows that trained the scorer.
+The 28 decisive votes cover only three replies per reader.
+No vote mentions the echo, which starts with \tok{Air Air} for the child.
 
-This time we will read the votes straight into the policy.
-We will keep the same four-step supervised checkpoint and the same
-five logits. We will also try an intervention. If we build the
-reward model's assumption about repeated words into the policy,
-how much of the difference between the two training runs survives?
+Start the five logits again at the four-step supervised checkpoint.
+We will fit the votes directly, then repeat the fit with the
+count model's assumption about repeated words built into the
+policy. How much of the difference from PPO survives?
 
 \begin{objectives}
 Derive direct preference optimization (DPO) from the regularized

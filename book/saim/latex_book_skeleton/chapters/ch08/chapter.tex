@@ -10,20 +10,20 @@ Another checker accepts the reply. Which one would you train on?}
 
 \input{shared/figures/ch08/air}
 
-Give a child five word cards and ask them to use each card once.
-They can put the cards in any order. Read the second line aloud.
-Where did the extra card come from?
+Give a child five word cards to play once each, in any order.
+Read the second line aloud. Where did the extra card come from?
 
-We can settle that question by counting. Deciding whether the
-child understands why the sky looks blue would take quite
+Counting settles whether the play is legal. To decide whether
+the child understands why the sky looks blue, we would need
 different evidence. Reinforcement learning with verifiable
-rewards (RLVR) uses a checkable outcome as the training signal
-\citep[Sec.~6]{tulu3}. What can the program settle?
+rewards (RLVR) uses a checkable outcome as its training signal
+\citep[Sec.~6]{tulu3}. Here we can specify that outcome exactly.
 
-Keep the sky prompt, the supervised checkpoint and all five
-policy logits. We will run Chapter~\ref{ch:groups}'s GRPO trainer
-again. One run must reproduce its entire history. In the next,
-we change only who pays for the answer.
+Restart Chapter~\ref{ch:groups}'s GRPO trainer on the sky prompt.
+Initialize all five logits from the supervised checkpoint.
+First reproduce the entire run with the learned reward. Then
+restart with the same logits and let the card rule pay for
+each answer.
 
 \begin{objectives}
 Write a checker and find a reply that fools a weaker one.

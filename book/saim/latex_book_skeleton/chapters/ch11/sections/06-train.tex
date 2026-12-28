@@ -2,10 +2,11 @@
 \section{What can the student do alone?}
 \label{sec:pipe-train}
 
-Return to the revised parent $s$. Put the same student at four
-desks. Give each the same initial logits $\log \mathcal R(s)$ and the
-same frozen $e$. Allow four steps at rate one. The four desks
-receive different messages from Chapter~10.
+Return to the revised parent $s$. Give four copies of the
+student the same opening logits $\log \mathcal R(s)$ and
+frozen split $e$. Each takes four steps at rate one. What
+changes across the four desks is how we use Chapter~10's
+feedback.
 
 \input{shared/figures/ch11/desks}
 
@@ -116,12 +117,12 @@ Averaging the policies first would evaluate a mixture.
 
 \input{shared/figures/ch11/race}
 
-The filter wins on word pass at this budget. Direct RL is closer
-to the teacher in forward KL and repeats a little less. The
-filtered student even passes more often on average than the
-best forward projection of $T$ ($84.07\%$). There is no
-contradiction. Repeated selection changes the target. The best
-projection minimizes cross-entropy with $T$.
+Filtering gives the highest word pass rate at this budget.
+Direct RL comes closer to the teacher in forward KL and
+repeats a little less. Even the best forward projection of
+$T$ passes less often ($84.07\%$) than the average filtered
+student. That projection minimizes cross-entropy with $T$.
+Filtering fits a new set of winners at every step.
 
 \begin{keyidea}
 Hard and soft imitation have the same expected gradient at
@@ -199,13 +200,12 @@ the number of attempts to five and compare the selected reply
 with the student trained to imitate that selection.
 
 \begin{keyidea}
-The first eight worksheets were flawless. Every one taught
-the opening \tok{Air}. The mistake happened one word later.
-We can show exactly which conditional probability has to change
-before spending another token on data collection.
+All eight worksheets taught the student to start with
+\tok{Air}. That gave it more chances to repeat the word.
+Meeting both requirements means changing the second decision.
 \end{keyidea}
 
-Chapter~12 can start from the saved per-round policies, original
-draws, one-based winner positions and costs. The next question
-is what we would have to change in the evaluation to make a
-claim beyond these four replies.
+Chapter~12 replays the saved policies, draws, winner positions
+and costs. Even a perfect replay leaves one entry blank. When
+the physics student asks the same question as the child,
+how likely is the model to give the technical answer?

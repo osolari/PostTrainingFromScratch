@@ -55,10 +55,10 @@ Missing stop & --- & 0 & 0 & 0 & 0\\
 \end{tabular*}
 \end{center}
 
-On $\mathcal C$ the strict verdict $V$ equals the hit indicator. Reverse the
-five cards and we have a perfectly legal play that reads
-\tok{around light blue spreads Air}. How often could that
-distinction matter before we restricted the model?
+Only $M$ uses all five cards once on $\mathcal C$, so the strict
+verdict $V$ and the ordered hit agree there. The reverse order
+\tok{around light blue spreads Air} passes $V$ too. How often
+did the full SFT model produce legal plays in a different order?
 
 \input{shared/figures/ch08/support}
 
@@ -89,7 +89,8 @@ $e_-(p)=p(W=0,A)$. Splitting both sets at their intersection gives
 \begin{equation}\label{eq:rlvr-gap}
  \E_p W-p(A)= e_+(p)-e_-(p).
 \end{equation}
-Equal rates can hide two large errors. The probability of a
+A checker can predict the right pass rate while making equally
+many errors in each direction. The probability of a
 wrong verdict is $e(p)=e_+(p)+e_-(p)$. The error set is fixed
 once we freeze the checker and the task, so
 \[
@@ -97,7 +98,8 @@ once we freeze the checker and the task, so
        =\tfrac12\sum_y|p_y-q_y|.
 \]
 The positive and negative parts of $p-q$ have equal mass.
-Taking $B=\{y:p_y>q_y\}$ attains this bound.
+The event $B=\{y:p_y>q_y\}$ attains the supremum. The checker's
+error set may give a smaller difference.
 Re-evaluate under the policy that will actually produce replies.
 
 For $W=L$ and $A=\{V=1\}$ on the menu, the gap is exactly $p_D$.
@@ -122,8 +124,9 @@ Multiply by the intended indicator $V$ and sum to get
 \begin{equation}\label{eq:rlvr-tilt}
  \E_u V-\E_q V=\frac{t\,\Cov_q(V,W)}{1+tw}.
 \end{equation}
-A flawed test can still improve true success. A positive
-covariance at the starting distribution suffices here.
+Under this exact optimum, even a flawed test increases true
+success precisely when the two verdicts have positive covariance
+under $q$.
 
 \input{shared/figures/ch08/tilt}
 

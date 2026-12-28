@@ -2,22 +2,20 @@
 \section{Measuring sensitivity to the audience}
 \label{sec:measure}
 
-Suppose we raise only the opening logit for \tok{Air} under both tags.
-This raises the probability of the child's target. How can we tell
-whether the intervention responds to the audience tag?
-
-Score both sentences under both tags. For a fixed audience, define
+The student row stayed fixed, yet the odds of opening with
+\tok{Air} over \tok{Rayleigh} rose. We need a way to separate a preference for simpler
+wording shared by both readers from a response specific to the tag.
+Score both complete sentences under each tag and define
 \begin{equation}
  m_a=S_a(P)-S_a(T)=
  \log\frac{\pi_\theta(P\mid a)}{\pi_\theta(T\mid a)},\qquad
  \Delta_m=m_c-m_s .
  \label{eq:margins}
 \end{equation}
-A positive margin favors $P$. A negative margin favors $T$.
-Our two judgments call for $m_c>0$ and $m_s<0$. The gap $\Delta_m$
-compares the log odds of the same two texts across tags. Both margins
-can be positive even when $\Delta_m>0$. We need the signs as well as
-the gap, printed as \tok{gap} below.
+The sign of $m_a$ tells us which answer the model favors. Our two
+judgments require $m_c>0$ and $m_s<0$. The gap $\Delta_m$ measures
+how much the log odds change with the reader. A positive gap alone
+allows both readers to receive higher odds for $P$ than for $T$.
 
 \subsection*{A control with a known answer}
 

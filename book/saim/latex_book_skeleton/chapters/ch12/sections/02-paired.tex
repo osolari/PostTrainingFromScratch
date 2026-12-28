@@ -2,13 +2,13 @@
 \section{How certain is a four-point gain?}
 \label{sec:eval-paired}
 
-Recover the four students of Chapter~11. They started at the
-same revised distribution $s$. Each made four updates to the
-opening, keeping the probability of repeating \tok{Air} given
-that opening fixed. Filtering used winners of groups of four.
-Direct RL used the same number of fresh proposals with a
-leave-one-out baseline. Hard imitation sampled the AI teacher.
-Soft imitation used its four probabilities.
+Before changing the request, check the size of the gain for
+the child. Recover Chapter~11's four student models. Each took
+four steps from $s$ with a fixed chance of repeating \tok{Air}
+after that opening. Filtering kept winners of groups of four.
+Direct RL used as many proposals with a leave-one-out baseline.
+Hard imitation sampled the teacher. Soft imitation used
+its full law.
 
 \input{shared/figures/ch12/replay}
 
@@ -50,11 +50,11 @@ other statistic.
 
 \transcript[firstline=1,lastline=7]{02_paired}
 
-All five policies have the same most likely reply on every
-seed. Greedy evaluation is saturated. With one sample the hard
-and soft students both pass 787 times, although their exact
-means differ. Their first replies differ on 25 trials. Only 20
-change the pass verdict, ten in each direction.
+Every policy favors the same reply on every seed, so greedy
+decoding yields a tie. Even sampling gives hard and soft
+imitation 787 passes apiece despite different exact means.
+Inspect the pairs. The first replies differ on 25 trials, but
+only 20 switch the verdict, ten in each direction.
 
 \clearpage
 \subsection*{Which observations are independent?}
@@ -81,12 +81,12 @@ only the second term.
 
 \transcript[firstline=8,lastline=11]{02_paired}
 
-The filtered advantage over RL is $4.76$ percentage points
-with standard error $0.24$ using exact evaluation. The sampled
-estimate is $4.10$ points with standard error $0.62$. These
-are two estimates of the same effect. Their precision differs.
-If we fixed the sixteen trained models as the entire population
-of interest, their exact average would have no sampling error.
+Filtering leads direct RL by $4.76$ percentage points with
+standard error $0.24$ under exact evaluation. Sampling gives
+$4.10$ points with standard error $0.62$. Both estimate the
+mean gain over training runs. If our interest ended with the
+sixteen saved runs, their exact mean would have no sampling
+error.
 
 \clearpage
 \subsection*{How small a difference would matter?}
@@ -130,9 +130,9 @@ cannot generally represent both.
 \clearpage
 \subsection*{When two published comparisons disagree}
 
-Reconstruct the question behind each panel of the original
-DPO comparison. Could the two vertical coordinates even be
-measured on the same observation?
+The same care with pairing matters in published comparisons.
+If two policies each face a common opponent, can we tell how
+often one would beat the other?
 
 \input{shared/figures/ch12/panels}
 
@@ -183,11 +183,11 @@ $85\%$ on 859 non-tied votes. In the
 similar-answer order test, the default GPT-4 judge gives
 consistent decisions on $65\%$ of pairs \cite[Table~2]{mtbench}.
 
-For our six sky comparisons, Chapter~10 already recorded both
-orders. Map letter choices back to strings before counting
-agreement. All six winners survive reversal. The responses
-came from two batches in one model family. The result says
-little about unrelated prompts or independent human opinion.
+Chapter~10 kept both orders of each sky comparison. Map each
+letter back to the reply it names. All six winners survive
+reversal, but recall that the decisions came in two batches
+from one model family. They tell us little about other prompts
+or independent human opinion.
 
 \begin{keyidea}
 An evaluation can change its denominator before it changes a

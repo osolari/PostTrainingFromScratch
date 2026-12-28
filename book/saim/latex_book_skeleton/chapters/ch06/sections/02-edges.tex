@@ -20,11 +20,12 @@ We now put a trainable $p$ in place of the unknown optimum,
 
 \input{shared/figures/ch06/cancel}
 
-At initialization $p=q$. The implicit judge predicts $1/2$ for
-either side of every decisive comparison, even on a $6:1$ row.
-Yet the policy \emph{generates} $M$ more often than $O$. The initial generation
-odds are $0.534866/0.294523\simeq1.816$. To predict three wins
-for every loss at $\beta=1$, it must triple those odds.
+At initialization $p=q$, so every margin is zero. The implicit
+judge predicts $1/2$ for either side of every decisive comparison,
+even on a $6:1$ row. The initial odds of \emph{generating} $M$
+versus $O$ are already $0.534866/0.294523\simeq1.816$.
+Predicting three wins per loss at $\beta=1$ requires tripling
+those generation odds.
 
 \begin{notebox}[The condition behind the cancellation]
 Comparing answers to different prompts introduces
@@ -53,10 +54,10 @@ $-\log\sigma(\beta m_{ij})$ when we list the winner first.
 \sourcepart{02_edges}{32}{44}{Evaluate one reader's loss. The arguments of the two softplus terms have opposite signs.}{dpo-risk}
 \transcript[firstline=1,lastline=7]{02_edges}
 
-Two of the 30 judgments are ties. Removing those two changes the
-estimand to a probability \emph{given a decisive vote}. We retain
-both directions of every contested pair. A majority label would
-turn a $3:1$ row and a $6:1$ row into the same categorical outcome.
+Two of the 30 judgments are ties. Omitting them makes the target
+a win probability \emph{given a decisive vote}. Keep wins on both
+sides. A majority label would erase the difference between a
+$3:1$ row and a $6:1$ row.
 
 The six rows contribute in proportion to their decisive counts.
 For each tag, the three weights within the tag are $4/14$, $7/14$
@@ -128,11 +129,11 @@ $A=6q_M+2q_O+q_I$. All positive minimizers on one menu have the form
 \sourcepart{02_edges}{47}{51}{Select any interior echo probability and normalize the observed component.}{dpo-family}
 \transcript[firstline=8]{02_edges}
 
-Both policies fit every observed win rate, yet the second echoes
-thirty times as often. Could we realize both with the original
-bigram? Proposition~\ref{prop:rl-bigram} requires $t<(1-t)c_M$,
-or $t<c_M/(1+c_M)\simeq0.4482$. This excludes $0.60$.
-The free tree can realize both. The votes alone exclude neither.
+The policies with $t=0.02$ and $t=0.60$ fit every observed
+fraction. The second repeats thirty times as often. The free tree
+can realize both. The original bigram requires $t<(1-t)c_M$ by
+Proposition~\ref{prop:rl-bigram}, or $t<c_M/(1+c_M)\simeq0.4482$.
+The choice of model rules out $0.60$ even though the votes allow it.
 
 In \tok{book/saim/ch06/coverage.html}, vary $t$ and then $\beta$.
 At a new price replace $6,2,1$ by $6^{1/\beta},2^{1/\beta},1$

@@ -2,10 +2,10 @@
 \section{Differentiating an expectation over words}
 \label{sec:rl-scores}
 
-Consider two payoffs on the same four strings. One counts cues.
-The other returns $\mathbf 1_{\{y=M\}}$. An equality test has no useful
-derivative with respect to a word. Yet we can differentiate the
-probability of passing it.
+The count model rewards $M$, $O$ and $D$. Suppose we paid
+$\mathbf 1_{\{y=M\}}$ instead. How would the update change?
+The equality test has no useful derivative with respect to a word.
+We can still differentiate the probability of passing it.
 
 Fix $x$ and let $p_\theta$ have positive differentiable probabilities
 on a fixed finite set. Hold the function $R$ fixed. The
@@ -59,14 +59,16 @@ $\nabla_z\log 1=0$.
 
 \sourcepart{02_scores}{17}{30}{One row per reply. A path that misses the fork contributes two zeros.}{rl-scores}
 
-Pick coordinate $z_H$. The derivative of the log probability is
-$1-h$ on $M,D$ and $-h$ on $O,I$. With $p=q$ we get
+Return to the count reward. In coordinate $z_H$ the log
+probability derivative is $1-h$ on $M,D$ and $-h$ on $O,I$.
+With $p=q$ we get
 \[
  \partial_{z_H}F
  = (1-h)\big[q_M\log6+2q_D\log6\big]-h q_O\log2 .
 \]
-The omitted term is $-h q_I\cdot 0$. Even an answer that begins
-with \tok{Rayleigh} tells us something about the logit of \tok{Air}.
+The omitted term is $-h q_I\cdot 0$. Raising $z_H$ also lowers the
+probability of \tok{Rayleigh} through the shared softmax denominator.
+That is why $O$ contributes to the derivative for \tok{Air}.
 
 \input{shared/figures/ch04/sum}
 
@@ -96,13 +98,12 @@ $-\nabla_\theta\ell_\theta$, which reverses the sign of the multiplier below.
 \sourcepart{02_scores}{33}{38}{Reuse the complete negative log likelihood gradient, including the stop.}{rl-table}
 \transcript[firstline=1,lastline=3]{02_scores}
 
-The first number on the gradient line agrees with the start row.
-In fact $\partial_{W_{\rm start,Air}}\ell_\theta=\mathbf1_H-
-p_\theta(\text{Air}\mid\text{start},c)$. The second term cancels
-after centering. The child row acts again at every subsequent
-prediction, including the one after a repeated word. Its derivative
-is larger. No information about these shared effects is present in
-the five free logits.
+The free opening logit and the start row both give $+0.344225$.
+Indeed $\partial_{W_{\rm start,Air}}\ell_\theta=\mathbf1_H-
+p_\theta(\text{Air}\mid\text{start},c)$. Centering cancels the second
+term. The child row acts at every prediction, even after a repeat,
+giving $+0.390634$. Sharing weights also constrains which leaf
+probabilities we can reach.
 
 \begin{proposition}[Menu distributions attainable by a bigram]\label{prop:rl-bigram}
 Fix one reader. Conditioning the bigram with arbitrary finite weights

@@ -2,10 +2,10 @@
 \section{Can one set of votes train two different learners?}
 \label{sec:feedback-fit}
 
-Begin with an apparent contradiction. The AI judge put $M$
-above $D$, $D$ above $O$ and $M$ above $O$. Each winner
-received $5/6$. Can we assign one real number $u_i$ to each
-reply so that $\sigma(u_i-u_j)$ gives all three probabilities?
+Take three comparisons. The judge put $M$ above $D$, $D$
+above $O$ and $M$ above $O$. Smoothing gives each winner
+probability $5/6$. We want a score $u_i$ per reply with
+$\sigma(u_i-u_j)$ equal to the target on every comparison.
 
 \input{shared/figures/ch10/triangle}
 
@@ -80,11 +80,11 @@ is approximately
  &300(0.79572-5/6)+192(0.90295-5/6)\\
  &\hspace{31mm}{}+15(0.69445-5/6)\simeq 0 .
 \end{align*}
-The $MO$ and $MD$ edges contribute negative terms to the
-gradient. The $MI$ edge contributes a positive term. The near-zero gradient
-certifies a balance of weighted residuals. Individual
-discrepancies as large as $0.36848-1/6$ remain. The printed
-gradient rounds to zero after 4,096 steps.
+The negative contributions from $MO$ and $MD$ nearly cancel
+the positive one from $MI$. After 4,096 steps the gradient
+rounds to zero. Yet for $O$ against $D$, the fitted probability
+exceeds the target by $0.36848-1/6$. The gradient measures
+the balance of weighted errors at each reply.
 
 With this reward fixed, use the distributional optimum from
 Chapter~4. For $\beta>0$ and a reference $s_i>0$,
@@ -153,12 +153,11 @@ comparison distribution matters because the targets conflict.
 If all six logits came from a common score vector, every
 positive weighting would fit them exactly.
 
-The last reference controls keep the fitted reward fixed.
-Using the unedited supervised copy gives $0.855364$, very
-close to the revised result. Going straight from the original
-SFT reference gives $0.842881$. Most of the difference between
-the latter and the revised pipeline already appears with
-unmodified drafts.
+Finally, fix the reward and change its reference. The
+unedited supervised copy gives $M$ probability $0.855364$,
+almost the revised result. The original SFT reference gives
+$0.842881$. Training again on the drafts accounts for most of
+the gain without a single edit.
 
 \begin{keyidea}
 The equality of the two routes uses free logits, identical

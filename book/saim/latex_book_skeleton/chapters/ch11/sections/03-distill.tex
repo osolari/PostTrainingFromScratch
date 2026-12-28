@@ -2,10 +2,10 @@
 \section{What can a teacher transfer?}
 \label{sec:pipe-distill}
 
-Chapter~10's teacher can send us a finished answer. It can also
-send four probabilities. Those messages look very different.
-For a particular sampling rule, they give exactly the same
-expected gradient.
+Set aside the winners and return to the teacher $T$.
+It can send us a reply sampled from its distribution or
+send all four probabilities. At a fixed student, how much
+noise does the first choice add to the gradient?
 
 \input{shared/figures/ch11/packet}
 
@@ -65,13 +65,13 @@ choice of root can remove.
 
 \transcript[firstline=14,lastline=14]{03_distill}
 
-The listing evaluates $\DKL(T\Vert s)$ before training.
-After an optimal fit, $\omega=b$,
-the second term still costs $0.0052241$ nats per reply.
-It moves $b_A(e-t)=0.014622$ of the total probability from
-$M$ to $D$. If we unfreeze the second logit difference and
-set it to $\log(t/(1-t))$ in favor of the echo, the same root
-reproduces all four teacher probabilities.
+The listing evaluates $\DKL(T\Vert s)$ before training. Even
+at the optimal root $\omega=b$, the conditional term costs
+$0.0052241$ nats per reply. The frozen split assigns
+$b_A(e-t)=0.014622$ more mass to $D$ than the teacher does,
+all at the expense of $M$. Unfreeze the second logit difference
+and set it to $\log(t/(1-t))$ in favor of the echo. The same
+root now reproduces the teacher.
 
 \begin{keyidea}
 Diagnose a poor fit at the decision where its loss occurs.
@@ -110,9 +110,10 @@ then tilt $\mathcal R(s)$ by those averages.
 
 \transcript[firstline=11,lastline=13]{03_distill}
 
-Read down one KL column at a time. Each optimum wins in its
-own direction. The gap between them is small here because the
-two conditional laws agree on most of the probability~mass.
+Read down one KL column at a time. Forward imitation matches
+the teacher's opening frequencies. Reverse KL slightly reduces
+the probability of \tok{Air} to pay the conditional penalty
+less often. Each fit wins in its own column.
 
 \clearpage
 \subsection*{At whose prefixes do we train?}
@@ -219,9 +220,8 @@ how to allocate probability within the bucket.
 
 \transcript[firstline=15,lastline=15]{03_distill}
 
-The file uses $D,M,O,I$. Its first number is the probability
-of the echo. A sum check passes in either order. A permutation
-works here because both sides tokenize and stop identically.
-With different vocabularies first define common events, such
-as complete decoded strings, and sum the mass of every path
-that maps to each event.
+The file lists $D,M,O,I$, so its first number belongs to the
+echo. A sum check cannot catch a permutation. We can simply
+reorder the entries because both sides tokenize and stop alike.
+With different vocabularies, define common events such as
+complete strings and sum over all paths decoding to each.

@@ -2,12 +2,12 @@
 \section{What clipping can guarantee}
 \label{sec:ppo-clip}
 
-A useful approximation should agree with the true objective at
-least to first order. We can say exactly what PPO leaves out.
-Begin with population expectations, a fixed $b$ and exact values
-for the payments $r^b$ in \eqref{eq:ppo-frozen}. Reserve the hats
-for estimates from the batch. Assume positive probabilities on
-the same finite tree.
+Reusing the batch keeps two quantities tied to $b$. The charges
+use the behavior policy, and the frequency of visits to $H$
+reflects the same policy. Separate these effects before
+clipping. Assume positive probabilities on the same finite tree,
+fixed $b$ and exact values for $r^b$ in \eqref{eq:ppo-frozen}.
+Reserve hats for batch estimates.
 
 \begin{proposition}[The cost of reusing a reward]\label{prop:ppo-difference}
 Let $A^b$ denote the exact advantage under $b$ for its frozen
@@ -35,8 +35,8 @@ already far from $q$.
 \input{shared/figures/ch05/telescope}
 
 For fixed $p$, averaging $W(Y)\sum_t A^b(s_t,a_t)$ over draws
-from $b$ estimates the first term without bias. We still owe the
-KL correction. What changes if we use just one ratio per action?
+from $b$ estimates the first term without bias. This leaves
+the KL correction. What changes if we use one ratio per action?
 
 \clearpage
 \subsection*{A precise account of the approximation}
@@ -50,7 +50,8 @@ The unclipped surrogate in ascent units is~\citep[Eq.~6]{ppo}
 \end{align}
 The corresponding expectation in \eqref{eq:ppo-difference} uses
 $w_p$. Our root has reach one and forced states have zero advantage.
-Only the fork survives in the difference,
+The only discrepancy in the advantage sum is the change in
+visits to $H$ times the mean advantage there,
 \begin{equation}\label{eq:ppo-gap}
  J(p)-J(b)
  =L_b(p)+[p(H)-b(H)]m_H(p)-\beta\DKL(p\Vert b).
@@ -170,8 +171,9 @@ It decreases strictly on $(0,1)$ and vanishes at $d\simeq0.16259$.
 \input{shared/figures/ch05/plateau}
 \transcript[firstline=1,lastline=6]{04_clip}
 
-At $d=0.23$ and $0.60$ the clipped derivative in $d$ is zero.
-The root could still move. With the root fixed, the true gain
-crosses zero again at $d\simeq0.33560$ (bisect between $0.23$
-and $0.60$). Once both terms flatten, their sum is
-$2h\epsilon d_0(1-d_0)\Delta\simeq0.012016$. Even an infinite batch would leave this discrepancy.
+At $d=0.23$ and $0.60$ the clipped slope in $d$ vanishes.
+With the root fixed, the first policy improves $J$ and the second
+makes it worse. Bisection gives a second zero of the true gain at
+$d\simeq0.33560$. Throughout the interval the two flat terms sum
+to $2h\epsilon d_0(1-d_0)\Delta\simeq0.012016$, even with infinite
+data. This plateau concerns $d$ alone. The root could still move.

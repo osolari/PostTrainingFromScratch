@@ -4,22 +4,23 @@
 \chaptermark{AI feedback and self-play}
 \renewcommand{\codechapter}{ch10}
 
-\chapterpromise[Who should mark the worksheet?]{A teacher asks an
-assistant to cross out a repeated word. The assistant makes a
-perfect edit. If we train on the corrected worksheets, will the
-model give the right answer more often?}
+\chapterpromise[A perfect edit]{A teacher asks an assistant to cross
+out a repeated word. It removes exactly the right word. If we train
+on the corrected worksheets, will the model give the right answer
+more often?}
 
 \input{shared/figures/ch10/pencil}
 
-These two replies come from one list in Chapter~\ref{ch:search}.
-The top one has a bad inventory note. The bottom one has an extra
-\tok{Air}. Hide the notes and ask a model to choose the better
-explanation. Then reverse the order and ask again.
+Take the SFT list from Chapter~\ref{ch:search}, seed 1,
+trial 36. The first submission has the right words and a
+wrong inventory note. The second counts correctly but
+repeats \tok{Air}. Hide the notes, ask a model to choose
+the better explanation, then reverse the order and ask again.
 
-Both times the model chose the shorter answer. Chapter~3's
-learned reward confidently picks the longer one. We can turn
-either verdict into training data. We can even let the policy
-write the next set of verdicts itself.
+In both orders the model chose the reply with a single
+\tok{Air}. Chapter~3's count reward favors the echo.
+Which verdict should we train on? And what happens if
+the policy we train becomes the judge in the next round?
 
 \begin{objectives}
 Trace a correction into a supervised gradient. Fit a reward

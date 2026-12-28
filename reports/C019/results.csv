@@ -13,45 +13,45 @@ Intro,Introduction,Equation,I.4,xi,eq:intro-kl,00-introduction.tex,284,intro.md
 Intro,Introduction,Unnumbered display,,,,00-introduction.tex,297,intro.md
 Intro,Introduction,Unnumbered display,,,,00-introduction.tex,333,intro.md
 Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
-1.1,From completion to instruction following,Equation,1.1,2,eq:word,ch01/sections/01-model.tex,47,ch01.md
-1.1,From completion to instruction following,Equation,1.2,3,eq:counts,ch01/sections/01-model.tex,71,ch01.md
-1.1,From completion to instruction following,Unnumbered display,,,,ch01/sections/identifiability.tex,42,ch01.md
+1.1,From completion to instruction following,Equation,1.1,2,eq:word,ch01/sections/01-model.tex,46,ch01.md
+1.1,From completion to instruction following,Equation,1.2,3,eq:counts,ch01/sections/01-model.tex,70,ch01.md
+1.1,From completion to instruction following,Unnumbered display,,,,ch01/sections/identifiability.tex,44,ch01.md
 1.2,How likely is a complete answer?,Equation,1.3,5,eq:chain,ch01/sections/02-score.tex,15,ch01.md
 1.2,How likely is a complete answer?,Equation,1.4,5,eq:score,ch01/sections/02-score.tex,23,ch01.md
-1.2,How likely is a complete answer?,Unnumbered display,,,,ch01/sections/02-score.tex,37,ch01.md
-1.3,What does each training record say?,Unnumbered display,,,,ch01/sections/03-records.tex,23,ch01.md
-1.4,Following one gradient through the model,Equation,1.5,8,eq:tokenloss,ch01/sections/04-gradient.tex,13,ch01.md
-1.4,Following one gradient through the model,Proposition,1.1,8,prop:gradient,ch01/sections/04-gradient.tex,25,ch01.md
-1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/04-gradient.tex,27,ch01.md
-1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/04-gradient.tex,43,ch01.md
-1.4,Following one gradient through the model,Equation,1.6,9,eq:sharedgrad,ch01/sections/04-gradient.tex,68,ch01.md
-1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/04-gradient.tex,73,ch01.md
+1.2,How likely is a complete answer?,Unnumbered display,,,,ch01/sections/02-score.tex,36,ch01.md
+1.3,What does each training record say?,Unnumbered display,,,,ch01/sections/03-records.tex,22,ch01.md
+1.4,Following one gradient through the model,Equation,1.5,8,eq:tokenloss,ch01/sections/04-gradient.tex,12,ch01.md
+1.4,Following one gradient through the model,Proposition,1.1,8,prop:gradient,ch01/sections/04-gradient.tex,24,ch01.md
+1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/04-gradient.tex,26,ch01.md
+1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/04-gradient.tex,42,ch01.md
+1.4,Following one gradient through the model,Equation,1.6,9,eq:sharedgrad,ch01/sections/04-gradient.tex,67,ch01.md
+1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/04-gradient.tex,72,ch01.md
 1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/curvature.tex,7,ch01.md
 1.4,Following one gradient through the model,Equation,1.7,10,eq:relative-change,ch01/sections/curvature.tex,21,ch01.md
-1.4,Following one gradient through the model,Proposition,1.2,11,prop:curvature,ch01/sections/curvature.tex,47,ch01.md
-1.4,Following one gradient through the model,Equation,1.8,11,eq:curvature,ch01/sections/curvature.tex,52,ch01.md
-1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/curvature.tex,62,ch01.md
-1.5,Measuring sensitivity to the audience,Equation,1.9,12,eq:margins,ch01/sections/05-audience.tex,14,ch01.md
-1.5,Measuring sensitivity to the audience,Unnumbered display,,,,ch01/sections/05-audience.tex,27,ch01.md
-1.5,Measuring sensitivity to the audience,Unnumbered display,,,,ch01/sections/alignment.tex,7,ch01.md
-1.5,Measuring sensitivity to the audience,Equation,1.10,13,eq:alignment,ch01/sections/alignment.tex,12,ch01.md
-1.5,Measuring sensitivity to the audience,Unnumbered display,,,,ch01/sections/alignment.tex,39,ch01.md
-1.6,One update on one or two demonstrations,Equation,1.11,14,eq:step,ch01/sections/06-update.tex,13,ch01.md
-1.6,One update on one or two demonstrations,Unnumbered display,,,,ch01/sections/06-update.tex,88,ch01.md
-2.1,What counts as a new example?,Unnumbered display,,,,ch02/sections/01-records.tex,25,ch02.md
-2.1,What counts as a new example?,Unnumbered display,,,,ch02/sections/01-records.tex,63,ch02.md
+1.4,Following one gradient through the model,Proposition,1.2,11,prop:curvature,ch01/sections/curvature.tex,49,ch01.md
+1.4,Following one gradient through the model,Equation,1.8,11,eq:curvature,ch01/sections/curvature.tex,54,ch01.md
+1.4,Following one gradient through the model,Unnumbered display,,,,ch01/sections/curvature.tex,64,ch01.md
+1.5,Measuring sensitivity to the audience,Equation,1.9,12,eq:margins,ch01/sections/05-audience.tex,13,ch01.md
+1.5,Measuring sensitivity to the audience,Unnumbered display,,,,ch01/sections/05-audience.tex,25,ch01.md
+1.5,Measuring sensitivity to the audience,Unnumbered display,,,,ch01/sections/alignment.tex,9,ch01.md
+1.5,Measuring sensitivity to the audience,Equation,1.10,13,eq:alignment,ch01/sections/alignment.tex,13,ch01.md
+1.5,Measuring sensitivity to the audience,Unnumbered display,,,,ch01/sections/alignment.tex,40,ch01.md
+1.6,One update on one or two demonstrations,Equation,1.11,14,eq:step,ch01/sections/06-update.tex,14,ch01.md
+1.6,One update on one or two demonstrations,Unnumbered display,,,,ch01/sections/06-update.tex,87,ch01.md
+2.1,What counts as a new example?,Unnumbered display,,,,ch02/sections/01-records.tex,23,ch02.md
+2.1,What counts as a new example?,Unnumbered display,,,,ch02/sections/01-records.tex,60,ch02.md
 2.2,Which token supplies the label?,Equation,2.1,27,eq:mask,ch02/sections/02-masks.tex,41,ch02.md
 2.2,Which token supplies the label?,Unnumbered display,,,,ch02/sections/02-masks.tex,108,ch02.md
-2.3,Who gets equal weight?,Equation,2.2,30,eq:sumavg,ch02/sections/03-objective.tex,32,ch02.md
-2.3,Who gets equal weight?,Equation,2.3,30,eq:twoavg,ch02/sections/03-objective.tex,34,ch02.md
-2.3,Who gets equal weight?,Unnumbered display,,,,ch02/sections/03-objective.tex,52,ch02.md
-2.3,Who gets equal weight?,Unnumbered display,,,,ch02/sections/03-objective.tex,59,ch02.md
-2.3,Who gets equal weight?,Proposition,2.1,31,prop:length,ch02/sections/03-objective.tex,66,ch02.md
-2.3,Who gets equal weight?,Unnumbered display,,,,ch02/sections/03-objective.tex,69,ch02.md
+2.3,Who gets equal weight?,Equation,2.2,30,eq:sumavg,ch02/sections/03-objective.tex,31,ch02.md
+2.3,Who gets equal weight?,Equation,2.3,30,eq:twoavg,ch02/sections/03-objective.tex,33,ch02.md
+2.3,Who gets equal weight?,Unnumbered display,,,,ch02/sections/03-objective.tex,51,ch02.md
+2.3,Who gets equal weight?,Unnumbered display,,,,ch02/sections/03-objective.tex,58,ch02.md
+2.3,Who gets equal weight?,Proposition,2.1,31,prop:length,ch02/sections/03-objective.tex,65,ch02.md
+2.3,Who gets equal weight?,Unnumbered display,,,,ch02/sections/03-objective.tex,68,ch02.md
 2.3,Who gets equal weight?,Equation,2.4,32,eq:sign,ch02/sections/03-objective.tex,97,ch02.md
 2.3,Who gets equal weight?,Unnumbered display,,,,ch02/sections/03-objective.tex,134,ch02.md
-2.4,Training a policy we can recover,Equation,2.5,34,eq:accum,ch02/sections/04-train.tex,17,ch02.md
-2.4,Training a policy we can recover,Unnumbered display,,,,ch02/sections/04-train.tex,57,ch02.md
+2.4,Training a policy we can recover,Equation,2.5,34,eq:accum,ch02/sections/04-train.tex,16,ch02.md
+2.4,Training a policy we can recover,Unnumbered display,,,,ch02/sections/04-train.tex,56,ch02.md
 2.5,Which changes can a low-rank adapter learn?,Equation,2.6,37,eq:adapter,ch02/sections/05-lora.tex,15,ch02.md
 2.5,Which changes can a low-rank adapter learn?,Unnumbered display,,,,ch02/sections/05-lora.tex,51,ch02.md
 2.5,Which changes can a low-rank adapter learn?,Proposition,2.2,38,prop:first-lora,ch02/sections/05-lora.tex,61,ch02.md
@@ -59,47 +59,47 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 2.5,Which changes can a low-rank adapter learn?,Unnumbered display,,,,ch02/sections/05-lora.tex,93,ch02.md
 2.5,Which changes can a low-rank adapter learn?,Equation,2.8,39,eq:tagfilter,ch02/sections/05-lora.tex,104,ch02.md
 2.5,Which changes can a low-rank adapter learn?,Unnumbered display,,,,ch02/sections/05-lora.tex,115,ch02.md
-2.5,Which changes can a low-rank adapter learn?,Proposition,2.3,41,prop:fixed,ch02/sections/05-lora.tex,159,ch02.md
-2.5,Which changes can a low-rank adapter learn?,Unnumbered display,,,,ch02/sections/05-lora.tex,190,ch02.md
+2.5,Which changes can a low-rank adapter learn?,Proposition,2.3,41,prop:fixed,ch02/sections/05-lora.tex,157,ch02.md
+2.5,Which changes can a low-rank adapter learn?,Unnumbered display,,,,ch02/sections/05-lora.tex,188,ch02.md
 2.6,How much did the demonstrations teach?,Section,,,,ch02/sections/06-compare.tex,1,ch02.md
-3.1,What did the reader choose?,Equation,3.1,54,eq:rm-echo,ch03/sections/01-votes.tex,28,ch03.md
-3.2,From comparisons to a ranking,Equation,3.2,56,eq:rm-bt,ch03/sections/02-choices.tex,10,ch03.md
-3.2,From comparisons to a ranking,Unnumbered display,,,,ch03/sections/02-choices.tex,25,ch03.md
-3.2,From comparisons to a ranking,Proposition,3.1,57,prop:rm-graph,ch03/sections/02-choices.tex,55,ch03.md
-3.2,From comparisons to a ranking,Unnumbered display,,,,ch03/sections/02-choices.tex,107,ch03.md
-3.2,From comparisons to a ranking,Equation,3.3,58,eq:rm-pl,ch03/sections/02-choices.tex,120,ch03.md
-3.2,From comparisons to a ranking,Unnumbered display,,,,ch03/sections/02-choices.tex,138,ch03.md
+3.1,What did the reader choose?,Equation,3.1,54,eq:rm-echo,ch03/sections/01-votes.tex,26,ch03.md
+3.2,From comparisons to a ranking,Equation,3.2,56,eq:rm-bt,ch03/sections/02-choices.tex,11,ch03.md
+3.2,From comparisons to a ranking,Unnumbered display,,,,ch03/sections/02-choices.tex,24,ch03.md
+3.2,From comparisons to a ranking,Proposition,3.1,57,prop:rm-graph,ch03/sections/02-choices.tex,54,ch03.md
+3.2,From comparisons to a ranking,Unnumbered display,,,,ch03/sections/02-choices.tex,106,ch03.md
+3.2,From comparisons to a ranking,Equation,3.3,58,eq:rm-pl,ch03/sections/02-choices.tex,119,ch03.md
+3.2,From comparisons to a ranking,Unnumbered display,,,,ch03/sections/02-choices.tex,137,ch03.md
 3.2,From comparisons to a ranking,Unnumbered display,,,,ch03/sections/02-choices.tex,159,ch03.md
-3.3,Fitting a two-parameter reward model,Unnumbered display,,,,ch03/sections/03-head.tex,39,ch03.md
-3.3,Fitting a two-parameter reward model,Equation,3.4,61,eq:rm-loss,ch03/sections/03-head.tex,52,ch03.md
-3.3,Fitting a two-parameter reward model,Equation,3.5,61,eq:rm-curvature,ch03/sections/03-head.tex,67,ch03.md
-3.3,Fitting a two-parameter reward model,Proposition,3.2,62,prop:rm-hess,ch03/sections/03-head.tex,78,ch03.md
-3.3,Fitting a two-parameter reward model,Unnumbered display,,,,ch03/sections/03-head.tex,113,ch03.md
+3.3,Fitting a two-parameter reward model,Unnumbered display,,,,ch03/sections/03-head.tex,40,ch03.md
+3.3,Fitting a two-parameter reward model,Equation,3.4,61,eq:rm-loss,ch03/sections/03-head.tex,53,ch03.md
+3.3,Fitting a two-parameter reward model,Equation,3.5,61,eq:rm-curvature,ch03/sections/03-head.tex,69,ch03.md
+3.3,Fitting a two-parameter reward model,Proposition,3.2,62,prop:rm-hess,ch03/sections/03-head.tex,80,ch03.md
+3.3,Fitting a two-parameter reward model,Unnumbered display,,,,ch03/sections/03-head.tex,116,ch03.md
 3.4,What changes when we reverse a pair?,Unnumbered display,,,,ch03/sections/04-reverse.tex,26,ch03.md
 3.4,What changes when we reverse a pair?,Unnumbered display,,,,ch03/sections/04-reverse.tex,40,ch03.md
-3.5,Does the scorer generalize to new pairs?,Unnumbered display,,,,ch03/sections/05-audit.tex,61,ch03.md
-3.5,Does the scorer generalize to new pairs?,Unnumbered display,,,,ch03/sections/05-audit.tex,101,ch03.md
+3.5,Does the scorer generalize to new pairs?,Unnumbered display,,,,ch03/sections/05-audit.tex,62,ch03.md
+3.5,Does the scorer generalize to new pairs?,Unnumbered display,,,,ch03/sections/05-audit.tex,102,ch03.md
 3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,15,ch03.md
 3.6,How many candidates should we draw?,Proposition,3.3,70,prop:rm-select,ch03/sections/06-select.tex,50,ch03.md
 3.6,How many candidates should we draw?,Equation,3.6,70,eq:rm-select,ch03/sections/06-select.tex,53,ch03.md
 3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,62,ch03.md
 3.6,How many candidates should we draw?,Equation,3.7,71,eq:rm-hit,ch03/sections/06-select.tex,90,ch03.md
 3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,95,ch03.md
-3.6,How many candidates should we draw?,Proposition,3.4,73,prop:rm-kl,ch03/sections/06-select.tex,164,ch03.md
-3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,166,ch03.md
-3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,177,ch03.md
-3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,236,ch03.md
-3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,253,ch03.md
-3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,273,ch03.md
+3.6,How many candidates should we draw?,Proposition,3.4,73,prop:rm-kl,ch03/sections/06-select.tex,163,ch03.md
+3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,165,ch03.md
+3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,176,ch03.md
+3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,235,ch03.md
+3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,252,ch03.md
+3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,272,ch03.md
 3.6,How many candidates should we draw?,Unnumbered display,,,,ch03/sections/06-select.tex,357,ch03.md
-4.1,Two decisions inside one reply,Equation,4.1,87,eq:rl-conditional,ch04/sections/01-tree.tex,50,ch04.md
-4.1,Two decisions inside one reply,Unnumbered display,,,,ch04/sections/01-tree.tex,80,ch04.md
-4.1,Two decisions inside one reply,Equation,4.2,88,eq:rl-factor,ch04/sections/01-tree.tex,87,ch04.md
+4.1,Two decisions inside one reply,Equation,4.1,87,eq:rl-conditional,ch04/sections/01-tree.tex,51,ch04.md
+4.1,Two decisions inside one reply,Unnumbered display,,,,ch04/sections/01-tree.tex,82,ch04.md
+4.1,Two decisions inside one reply,Equation,4.2,88,eq:rl-factor,ch04/sections/01-tree.tex,89,ch04.md
 4.2,Differentiating an expectation over words,Equation,4.3,89,eq:rl-reinforce,ch04/sections/02-scores.tex,20,ch04.md
 4.2,Differentiating an expectation over words,Unnumbered display,,,,ch04/sections/02-scores.tex,40,ch04.md
-4.2,Differentiating an expectation over words,Unnumbered display,,,,ch04/sections/02-scores.tex,64,ch04.md
-4.2,Differentiating an expectation over words,Unnumbered display,,,,ch04/sections/02-scores.tex,85,ch04.md
-4.2,Differentiating an expectation over words,Proposition,4.1,91,prop:rl-bigram,ch04/sections/02-scores.tex,107,ch04.md
+4.2,Differentiating an expectation over words,Unnumbered display,,,,ch04/sections/02-scores.tex,65,ch04.md
+4.2,Differentiating an expectation over words,Unnumbered display,,,,ch04/sections/02-scores.tex,87,ch04.md
+4.2,Differentiating an expectation over words,Proposition,4.1,91,prop:rl-bigram,ch04/sections/02-scores.tex,108,ch04.md
 4.3,Credit relative to the alternatives,Unnumbered display,,,,ch04/sections/03-values.tex,8,ch04.md
 4.3,Credit relative to the alternatives,Unnumbered display,,,,ch04/sections/03-values.tex,23,ch04.md
 4.3,Credit relative to the alternatives,Unnumbered display,,,,ch04/sections/03-values.tex,39,ch04.md
@@ -117,12 +117,12 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 4.4,How far should credit travel?,Unnumbered display,,,,ch04/sections/04-gae.tex,132,ch04.md
 4.5,The price of changing a policy,Equation,4.10,100,eq:rl-cost,ch04/sections/05-gibbs.tex,11,ch04.md
 4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,24,ch04.md
-4.5,The price of changing a policy,Equation,4.11,101,eq:rl-chain,ch04/sections/05-gibbs.tex,52,ch04.md
-4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,62,ch04.md
-4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,86,ch04.md
-4.5,The price of changing a policy,Equation,4.12,102,eq:rl-gibbs,ch04/sections/05-gibbs.tex,91,ch04.md
-4.5,The price of changing a policy,Proposition,4.2,102,prop:rl-gap,ch04/sections/05-gibbs.tex,99,ch04.md
-4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,102,ch04.md
+4.5,The price of changing a policy,Equation,4.11,101,eq:rl-chain,ch04/sections/05-gibbs.tex,51,ch04.md
+4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,61,ch04.md
+4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,85,ch04.md
+4.5,The price of changing a policy,Equation,4.12,102,eq:rl-gibbs,ch04/sections/05-gibbs.tex,90,ch04.md
+4.5,The price of changing a policy,Proposition,4.2,102,prop:rl-gap,ch04/sections/05-gibbs.tex,98,ch04.md
+4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,101,ch04.md
 4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,133,ch04.md
 4.5,The price of changing a policy,Unnumbered display,,,,ch04/sections/05-gibbs.tex,149,ch04.md
 4.5,The price of changing a policy,Equation,4.13,103,eq:rl-backup,ch04/sections/05-gibbs.tex,159,ch04.md
@@ -131,127 +131,127 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 4.6,Two tests against exact answers,Unnumbered display,,,,ch04/sections/06-control.tex,52,ch04.md
 4.6,Two tests against exact answers,Unnumbered display,,,,ch04/sections/06-control.tex,75,ch04.md
 4.6,Two tests against exact answers,Unnumbered display,,,,ch04/sections/06-control.tex,128,ch04.md
-5.1,Which policy generated the data?,Equation,5.1,116,eq:ppo-goal,ch05/sections/01-roles.tex,20,ch05.md
-5.1,Which policy generated the data?,Equation,5.2,117,eq:ppo-charge,ch05/sections/01-roles.tex,48,ch05.md
-5.1,Which policy generated the data?,Equation,5.3,117,eq:ppo-ratio,ch05/sections/01-roles.tex,50,ch05.md
-5.2,What must a rollout remember?,Unnumbered display,,,,ch05/sections/02-rollouts.tex,64,ch05.md
-5.2,What must a rollout remember?,Unnumbered display,,,,ch05/sections/02-rollouts.tex,76,ch05.md
-5.2,What must a rollout remember?,Unnumbered display,,,,ch05/sections/02-rollouts.tex,83,ch05.md
+5.1,Which policy generated the data?,Equation,5.1,116,eq:ppo-goal,ch05/sections/01-roles.tex,19,ch05.md
+5.1,Which policy generated the data?,Equation,5.2,117,eq:ppo-charge,ch05/sections/01-roles.tex,47,ch05.md
+5.1,Which policy generated the data?,Equation,5.3,117,eq:ppo-ratio,ch05/sections/01-roles.tex,49,ch05.md
+5.2,What must a rollout remember?,Unnumbered display,,,,ch05/sections/02-rollouts.tex,63,ch05.md
+5.2,What must a rollout remember?,Unnumbered display,,,,ch05/sections/02-rollouts.tex,75,ch05.md
+5.2,What must a rollout remember?,Unnumbered display,,,,ch05/sections/02-rollouts.tex,82,ch05.md
 5.3,What should the critic predict?,Equation,5.4,122,eq:ppo-frozen,ch05/sections/03-returns.tex,6,ch05.md
 5.3,What should the critic predict?,Equation,5.5,123,eq:ppo-target,ch05/sections/03-returns.tex,44,ch05.md
 5.3,What should the critic predict?,Unnumbered display,,,,ch05/sections/03-returns.tex,56,ch05.md
-5.3,What should the critic predict?,Unnumbered display,,,,ch05/sections/03-returns.tex,63,ch05.md
-5.3,What should the critic predict?,Unnumbered display,,,,ch05/sections/03-returns.tex,79,ch05.md
+5.3,What should the critic predict?,Unnumbered display,,,,ch05/sections/03-returns.tex,64,ch05.md
+5.3,What should the critic predict?,Unnumbered display,,,,ch05/sections/03-returns.tex,80,ch05.md
 5.3,What should the critic predict?,Unnumbered display,,,,ch05/sections/03-returns.tex,90,ch05.md
 5.4,What clipping can guarantee,Proposition,5.1,125,prop:ppo-difference,ch05/sections/04-clip.tex,12,ch05.md
 5.4,What clipping can guarantee,Equation,5.6,125,eq:ppo-difference,ch05/sections/04-clip.tex,15,ch05.md
 5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,23,ch05.md
 5.4,What clipping can guarantee,Equation,5.7,126,eq:ppo-local,ch05/sections/04-clip.tex,49,ch05.md
-5.4,What clipping can guarantee,Equation,5.8,126,eq:ppo-gap,ch05/sections/04-clip.tex,54,ch05.md
-5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,64,ch05.md
-5.4,What clipping can guarantee,Equation,5.9,127,eq:ppo-clip,ch05/sections/04-clip.tex,90,ch05.md
-5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,120,ch05.md
-5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,132,ch05.md
-5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,156,ch05.md
-5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,163,ch05.md
-5.5,Training on a batch more than once,Equation,5.10,130,eq:ppo-full,ch05/sections/05-train.tex,10,ch05.md
-5.5,Training on a batch more than once,Unnumbered display,,,,ch05/sections/05-train.tex,27,ch05.md
-5.5,Training on a batch more than once,Unnumbered display,,,,ch05/sections/05-train.tex,76,ch05.md
-5.5,Training on a batch more than once,Unnumbered display,,,,ch05/sections/05-train.tex,82,ch05.md
-5.6,What did the child gain?,Unnumbered display,,,,ch05/sections/06-pipeline.tex,90,ch05.md
-5.6,What did the child gain?,Unnumbered display,,,,ch05/sections/06-pipeline.tex,115,ch05.md
-5.6,What did the child gain?,Unnumbered display,,,,ch05/sections/06-pipeline.tex,143,ch05.md
+5.4,What clipping can guarantee,Equation,5.8,126,eq:ppo-gap,ch05/sections/04-clip.tex,55,ch05.md
+5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,65,ch05.md
+5.4,What clipping can guarantee,Equation,5.9,127,eq:ppo-clip,ch05/sections/04-clip.tex,91,ch05.md
+5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,121,ch05.md
+5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,133,ch05.md
+5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,157,ch05.md
+5.4,What clipping can guarantee,Unnumbered display,,,,ch05/sections/04-clip.tex,164,ch05.md
+5.5,Training on a batch more than once,Equation,5.10,130,eq:ppo-full,ch05/sections/05-train.tex,11,ch05.md
+5.5,Training on a batch more than once,Unnumbered display,,,,ch05/sections/05-train.tex,28,ch05.md
+5.5,Training on a batch more than once,Unnumbered display,,,,ch05/sections/05-train.tex,78,ch05.md
+5.5,Training on a batch more than once,Unnumbered display,,,,ch05/sections/05-train.tex,84,ch05.md
+5.6,What did the child gain?,Unnumbered display,,,,ch05/sections/06-pipeline.tex,89,ch05.md
+5.6,What did the child gain?,Unnumbered display,,,,ch05/sections/06-pipeline.tex,114,ch05.md
+5.6,What did the child gain?,Unnumbered display,,,,ch05/sections/06-pipeline.tex,142,ch05.md
 6.1,What reward would make this policy optimal?,Unnumbered display,,,,ch06/sections/01-inverse.tex,16,ch06.md
 6.1,What reward would make this policy optimal?,Equation,6.1,149,eq:dpo-inverse,ch06/sections/01-inverse.tex,21,ch06.md
-6.1,What reward would make this policy optimal?,Equation,6.2,150,eq:dpo-implicit,ch06/sections/01-inverse.tex,40,ch06.md
-6.1,What reward would make this policy optimal?,Unnumbered display,,,,ch06/sections/01-inverse.tex,46,ch06.md
-6.1,What reward would make this policy optimal?,Proposition,6.1,150,prop:dpo-inverse,ch06/sections/01-inverse.tex,51,ch06.md
-6.1,What reward would make this policy optimal?,Unnumbered display,,,,ch06/sections/01-inverse.tex,59,ch06.md
+6.1,What reward would make this policy optimal?,Equation,6.2,150,eq:dpo-implicit,ch06/sections/01-inverse.tex,41,ch06.md
+6.1,What reward would make this policy optimal?,Unnumbered display,,,,ch06/sections/01-inverse.tex,47,ch06.md
+6.1,What reward would make this policy optimal?,Proposition,6.1,150,prop:dpo-inverse,ch06/sections/01-inverse.tex,52,ch06.md
+6.1,What reward would make this policy optimal?,Unnumbered display,,,,ch06/sections/01-inverse.tex,60,ch06.md
 6.2,Which comparisons determine a policy?,Equation,6.3,152,eq:dpo-m,ch06/sections/02-edges.tex,17,ch06.md
 6.2,Which comparisons determine a policy?,Equation,6.4,152,eq:dpo-win,ch06/sections/02-edges.tex,18,ch06.md
-6.2,Which comparisons determine a policy?,Equation,6.5,153,eq:dpo-loss,ch06/sections/02-edges.tex,42,ch06.md
-6.2,Which comparisons determine a policy?,Theorem,6.2,154,thm:dpo,ch06/sections/02-edges.tex,77,ch06.md
-6.2,Which comparisons determine a policy?,Unnumbered display,,,,ch06/sections/02-edges.tex,89,ch06.md
-6.2,Which comparisons determine a policy?,Unnumbered display,,,,ch06/sections/02-edges.tex,117,ch06.md
-6.2,Which comparisons determine a policy?,Equation,6.6,155,eq:dpo-family,ch06/sections/02-edges.tex,122,ch06.md
+6.2,Which comparisons determine a policy?,Equation,6.5,153,eq:dpo-loss,ch06/sections/02-edges.tex,43,ch06.md
+6.2,Which comparisons determine a policy?,Theorem,6.2,154,thm:dpo,ch06/sections/02-edges.tex,78,ch06.md
+6.2,Which comparisons determine a policy?,Unnumbered display,,,,ch06/sections/02-edges.tex,90,ch06.md
+6.2,Which comparisons determine a policy?,Unnumbered display,,,,ch06/sections/02-edges.tex,118,ch06.md
+6.2,Which comparisons determine a policy?,Equation,6.6,155,eq:dpo-family,ch06/sections/02-edges.tex,123,ch06.md
 6.3,How much does one vote move the logits?,Unnumbered display,,,,ch06/sections/03-margin.tex,17,ch06.md
 6.3,How much does one vote move the logits?,Equation,6.7,157,eq:dpo-direction,ch06/sections/03-margin.tex,38,ch06.md
 6.3,How much does one vote move the logits?,Unnumbered display,,,,ch06/sections/03-margin.tex,52,ch06.md
 6.3,How much does one vote move the logits?,Unnumbered display,,,,ch06/sections/03-margin.tex,71,ch06.md
 6.3,How much does one vote move the logits?,Unnumbered display,,,,ch06/sections/03-margin.tex,100,ch06.md
 6.3,How much does one vote move the logits?,Equation,6.8,159,eq:dpo-laplace,ch06/sections/03-margin.tex,112,ch06.md
-6.4,How do we train from the stored pairs?,Unnumbered display,,,,ch06/sections/04-cache.tex,13,ch06.md
-6.4,How do we train from the stored pairs?,Unnumbered display,,,,ch06/sections/04-cache.tex,119,ch06.md
+6.4,How do we train from the stored pairs?,Unnumbered display,,,,ch06/sections/04-cache.tex,14,ch06.md
+6.4,How do we train from the stored pairs?,Unnumbered display,,,,ch06/sections/04-cache.tex,120,ch06.md
 6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,15,ch06.md
-6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,44,ch06.md
-6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,76,ch06.md
-6.5,Can a winning answer lose probability?,Equation,6.9,167,eq:dpo-flat,ch06/sections/05-drift.tex,83,ch06.md
-6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,107,ch06.md
-6.5,Can a winning answer lose probability?,Equation,6.10,168,eq:dpo-tree-step,ch06/sections/05-drift.tex,119,ch06.md
-6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,133,ch06.md
+6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,43,ch06.md
+6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,75,ch06.md
+6.5,Can a winning answer lose probability?,Equation,6.9,167,eq:dpo-flat,ch06/sections/05-drift.tex,82,ch06.md
+6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,106,ch06.md
+6.5,Can a winning answer lose probability?,Equation,6.10,168,eq:dpo-tree-step,ch06/sections/05-drift.tex,118,ch06.md
+6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,132,ch06.md
 6.5,Can a winning answer lose probability?,Unnumbered display,,,,ch06/sections/05-drift.tex,145,ch06.md
 6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,57,ch06.md
-6.6,What explains the difference from PPO?,Equation,6.11,173,eq:dpo-split,ch06/sections/06-pipelines.tex,113,ch06.md
-6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,129,ch06.md
+6.6,What explains the difference from PPO?,Equation,6.11,173,eq:dpo-split,ch06/sections/06-pipelines.tex,112,ch06.md
+6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,128,ch06.md
 6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,154,ch06.md
-6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,186,ch06.md
-6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,227,ch06.md
-6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,243,ch06.md
-7.1,What is the score of a whole answer?,Equation,7.1,186,eq:group-score,ch07/sections/01-sequences.tex,45,ch07.md
-7.1,What is the score of a whole answer?,Unnumbered display,,,,ch07/sections/01-sequences.tex,74,ch07.md
-7.1,What is the score of a whole answer?,Equation,7.2,187,eq:group-true,ch07/sections/01-sequences.tex,80,ch07.md
-7.1,What is the score of a whole answer?,Unnumbered display,,,,ch07/sections/01-sequences.tex,93,ch07.md
+6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,188,ch06.md
+6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,229,ch06.md
+6.6,What explains the difference from PPO?,Unnumbered display,,,,ch06/sections/06-pipelines.tex,245,ch06.md
+7.1,What is the score of a whole answer?,Equation,7.1,186,eq:group-score,ch07/sections/01-sequences.tex,46,ch07.md
+7.1,What is the score of a whole answer?,Unnumbered display,,,,ch07/sections/01-sequences.tex,75,ch07.md
+7.1,What is the score of a whole answer?,Equation,7.2,187,eq:group-true,ch07/sections/01-sequences.tex,81,ch07.md
+7.1,What is the score of a whole answer?,Unnumbered display,,,,ch07/sections/01-sequences.tex,94,ch07.md
 7.2,Where can we get a baseline?,Unnumbered display,,,,ch07/sections/02-anchors.tex,13,ch07.md
 7.2,Where can we get a baseline?,Unnumbered display,,,,ch07/sections/02-anchors.tex,75,ch07.md
 7.3,Can seven replies judge the eighth?,Equation,7.3,191,eq:group-loo,ch07/sections/03-rloo.tex,14,ch07.md
 7.3,Can seven replies judge the eighth?,Theorem,7.1,192,thm:group-loo,ch07/sections/03-rloo.tex,35,ch07.md
 7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,45,ch07.md
-7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,74,ch07.md
-7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,78,ch07.md
-7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,89,ch07.md
-7.3,Can seven replies judge the eighth?,Equation,7.4,193,eq:group-cov,ch07/sections/03-rloo.tex,105,ch07.md
-7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,112,ch07.md
-7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,127,ch07.md
-7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,153,ch07.md
-7.4,What changes when we standardize a group?,Equation,7.5,196,eq:group-std,ch07/sections/04-grpo.tex,18,ch07.md
-7.4,What changes when we standardize a group?,Unnumbered display,,,,ch07/sections/04-grpo.tex,38,ch07.md
+7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,75,ch07.md
+7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,79,ch07.md
+7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,90,ch07.md
+7.3,Can seven replies judge the eighth?,Equation,7.4,193,eq:group-cov,ch07/sections/03-rloo.tex,106,ch07.md
+7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,113,ch07.md
+7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,128,ch07.md
+7.3,Can seven replies judge the eighth?,Unnumbered display,,,,ch07/sections/03-rloo.tex,154,ch07.md
+7.4,What changes when we standardize a group?,Equation,7.5,196,eq:group-std,ch07/sections/04-grpo.tex,17,ch07.md
+7.4,What changes when we standardize a group?,Unnumbered display,,,,ch07/sections/04-grpo.tex,37,ch07.md
 7.4,What changes when we standardize a group?,Unnumbered display,,,,ch07/sections/04-grpo.tex,60,ch07.md
 7.4,What changes when we standardize a group?,Unnumbered display,,,,ch07/sections/04-grpo.tex,84,ch07.md
 7.4,What changes when we standardize a group?,Equation,7.6,198,eq:group-grpo,ch07/sections/04-grpo.tex,93,ch07.md
 7.4,What changes when we standardize a group?,Unnumbered display,,,,ch07/sections/04-grpo.tex,116,ch07.md
 7.4,What changes when we standardize a group?,Equation,7.7,199,eq:group-reverse,ch07/sections/04-grpo.tex,125,ch07.md
-7.4,What changes when we standardize a group?,Unnumbered display,,,,ch07/sections/04-grpo.tex,162,ch07.md
-7.5,What do six correct radii teach us?,Unnumbered display,,,,ch07/sections/05-radii.tex,16,ch07.md
-7.5,What do six correct radii teach us?,Unnumbered display,,,,ch07/sections/05-radii.tex,38,ch07.md
-7.5,What do six correct radii teach us?,Unnumbered display,,,,ch07/sections/05-radii.tex,70,ch07.md
+7.4,What changes when we standardize a group?,Unnumbered display,,,,ch07/sections/04-grpo.tex,163,ch07.md
+7.5,What do six correct radii teach us?,Unnumbered display,,,,ch07/sections/05-radii.tex,17,ch07.md
+7.5,What do six correct radii teach us?,Unnumbered display,,,,ch07/sections/05-radii.tex,39,ch07.md
+7.5,What do six correct radii teach us?,Unnumbered display,,,,ch07/sections/05-radii.tex,71,ch07.md
 7.6,What do 512 new replies buy us?,Unnumbered display,,,,ch07/sections/06-groups.tex,131,ch07.md
 7.6,What do 512 new replies buy us?,Unnumbered display,,,,ch07/sections/06-groups.tex,196,ch07.md
 8.1,What can we certify about the sky answer?,Equation,8.1,222,eq:rlvr-gap,ch08/sections/01-contract.tex,89,ch08.md
-8.1,What can we certify about the sky answer?,Unnumbered display,,,,ch08/sections/01-contract.tex,95,ch08.md
-8.1,What can we certify about the sky answer?,Unnumbered display,,,,ch08/sections/01-contract.tex,117,ch08.md
-8.1,What can we certify about the sky answer?,Equation,8.2,223,eq:rlvr-tilt,ch08/sections/01-contract.tex,122,ch08.md
+8.1,What can we certify about the sky answer?,Unnumbered display,,,,ch08/sections/01-contract.tex,96,ch08.md
+8.1,What can we certify about the sky answer?,Unnumbered display,,,,ch08/sections/01-contract.tex,119,ch08.md
+8.1,What can we certify about the sky answer?,Equation,8.2,223,eq:rlvr-tilt,ch08/sections/01-contract.tex,124,ch08.md
 8.2,Which number counts as the answer?,Section,,,,ch08/sections/02-extract.tex,1,ch08.md
-8.3,How small is a format bonus?,Unnumbered display,,,,ch08/sections/03-bonus.tex,18,ch08.md
+8.3,How small is a format bonus?,Unnumbered display,,,,ch08/sections/03-bonus.tex,17,ch08.md
 8.3,How small is a format bonus?,Unnumbered display,,,,ch08/sections/03-bonus.tex,61,ch08.md
 8.3,How small is a format bonus?,Unnumbered display,,,,ch08/sections/03-bonus.tex,75,ch08.md
 8.4,When does a group teach us anything?,Unnumbered display,,,,ch08/sections/04-signal.tex,23,ch08.md
-8.4,When does a group teach us anything?,Unnumbered display,,,,ch08/sections/04-signal.tex,40,ch08.md
-8.4,When does a group teach us anything?,Theorem,8.1,232,thm:rlvr-mean,ch08/sections/04-signal.tex,74,ch08.md
-8.4,When does a group teach us anything?,Equation,8.3,232,eq:rlvr-mean,ch08/sections/04-signal.tex,79,ch08.md
-8.4,When does a group teach us anything?,Unnumbered display,,,,ch08/sections/04-signal.tex,119,ch08.md
-8.5,How do we change just the scorer?,Unnumbered display,,,,ch08/sections/05-protocol.tex,104,ch08.md
-8.6,Which policy would we choose?,Unnumbered display,,,,ch08/sections/06-swap.tex,67,ch08.md
-8.6,Which policy would we choose?,Unnumbered display,,,,ch08/sections/06-swap.tex,81,ch08.md
-8.6,Which policy would we choose?,Unnumbered display,,,,ch08/sections/06-swap.tex,212,ch08.md
+8.4,When does a group teach us anything?,Unnumbered display,,,,ch08/sections/04-signal.tex,41,ch08.md
+8.4,When does a group teach us anything?,Theorem,8.1,232,thm:rlvr-mean,ch08/sections/04-signal.tex,75,ch08.md
+8.4,When does a group teach us anything?,Equation,8.3,232,eq:rlvr-mean,ch08/sections/04-signal.tex,80,ch08.md
+8.4,When does a group teach us anything?,Unnumbered display,,,,ch08/sections/04-signal.tex,120,ch08.md
+8.5,How do we change just the scorer?,Unnumbered display,,,,ch08/sections/05-protocol.tex,101,ch08.md
+8.6,Which policy would we choose?,Unnumbered display,,,,ch08/sections/06-swap.tex,64,ch08.md
+8.6,Which policy would we choose?,Unnumbered display,,,,ch08/sections/06-swap.tex,78,ch08.md
+8.6,Which policy would we choose?,Unnumbered display,,,,ch08/sections/06-swap.tex,208,ch08.md
 9.1,Where was the first mistake?,Unnumbered display,,,,ch09/sections/01-traces.tex,11,ch09.md
-9.1,Where was the first mistake?,Unnumbered display,,,,ch09/sections/01-traces.tex,98,ch09.md
-9.1,Where was the first mistake?,Unnumbered display,,,,ch09/sections/01-traces.tex,109,ch09.md
-9.2,Can a good ending certify an earlier step?,Equation,9.1,259,eq:search-value,ch09/sections/02-futures.tex,14,ch09.md
-9.2,Can a good ending certify an earlier step?,Unnumbered display,,,,ch09/sections/02-futures.tex,39,ch09.md
-9.2,Can a good ending certify an earlier step?,Unnumbered display,,,,ch09/sections/02-futures.tex,44,ch09.md
-9.3,How do three local scores become one ranking?,Unnumbered display,,,,ch09/sections/03-marks.tex,45,ch09.md
-9.3,How do three local scores become one ranking?,Unnumbered display,,,,ch09/sections/03-marks.tex,79,ch09.md
-9.3,How do three local scores become one ranking?,Unnumbered display,,,,ch09/sections/03-marks.tex,112,ch09.md
+9.1,Where was the first mistake?,Unnumbered display,,,,ch09/sections/01-traces.tex,96,ch09.md
+9.1,Where was the first mistake?,Unnumbered display,,,,ch09/sections/01-traces.tex,107,ch09.md
+9.2,Can a good ending certify an earlier step?,Equation,9.1,259,eq:search-value,ch09/sections/02-futures.tex,13,ch09.md
+9.2,Can a good ending certify an earlier step?,Unnumbered display,,,,ch09/sections/02-futures.tex,37,ch09.md
+9.2,Can a good ending certify an earlier step?,Unnumbered display,,,,ch09/sections/02-futures.tex,42,ch09.md
+9.3,How do three local scores become one ranking?,Unnumbered display,,,,ch09/sections/03-marks.tex,46,ch09.md
+9.3,How do three local scores become one ranking?,Unnumbered display,,,,ch09/sections/03-marks.tex,80,ch09.md
+9.3,How do three local scores become one ranking?,Unnumbered display,,,,ch09/sections/03-marks.tex,113,ch09.md
 9.3,How do three local scores become one ranking?,Equation,9.2,267,eq:search-chain,ch09/sections/03-marks.tex,136,ch09.md
 9.3,How do three local scores become one ranking?,Unnumbered display,,,,ch09/sections/03-marks.tex,152,ch09.md
 9.4,Which attempts should we keep exploring?,Unnumbered display,,,,ch09/sections/04-search.tex,41,ch09.md
@@ -260,20 +260,20 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 9.4,Which attempts should we keep exploring?,Unnumbered display,,,,ch09/sections/04-search.tex,110,ch09.md
 9.5,What can we buy with another prediction?,Unnumbered display,,,,ch09/sections/05-limits.tex,24,ch09.md
 9.5,What can we buy with another prediction?,Unnumbered display,,,,ch09/sections/05-limits.tex,49,ch09.md
-9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,85,ch09.md
-9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,96,ch09.md
-9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,112,ch09.md
-9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,238,ch09.md
-10.1,What information came from the judge?,Unnumbered display,,,,ch10/sections/01-records.tex,88,ch10.md
-10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,29,ch10.md
-10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,54,ch10.md
-10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,84,ch10.md
+9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,84,ch09.md
+9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,95,ch09.md
+9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,111,ch09.md
+9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,237,ch09.md
+10.1,What information came from the judge?,Unnumbered display,,,,ch10/sections/01-records.tex,87,ch10.md
+10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,27,ch10.md
+10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,52,ch10.md
+10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,82,ch10.md
 10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,20,ch10.md
-10.3,Does the judge prefer the answer or its position?,Equation,10.1,302,eq:feedback-swap,ch10/sections/03-judge.tex,52,ch10.md
-10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,78,ch10.md
-10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,91,ch10.md
-10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,115,ch10.md
-10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,150,ch10.md
+10.3,Does the judge prefer the answer or its position?,Equation,10.1,302,eq:feedback-swap,ch10/sections/03-judge.tex,53,ch10.md
+10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,79,ch10.md
+10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,93,ch10.md
+10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,117,ch10.md
+10.3,Does the judge prefer the answer or its position?,Unnumbered display,,,,ch10/sections/03-judge.tex,152,ch10.md
 10.4,Can one set of votes train two different learners?,Unnumbered display,,,,ch10/sections/04-fit.tex,41,ch10.md
 10.4,Can one set of votes train two different learners?,Unnumbered display,,,,ch10/sections/04-fit.tex,45,ch10.md
 10.4,Can one set of votes train two different learners?,Unnumbered display,,,,ch10/sections/04-fit.tex,79,ch10.md
@@ -290,37 +290,37 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 10.5,What if the next judge is the new policy?,Equation,10.5,315,eq:feedback-geometric,ch10/sections/05-rounds.tex,181,ch10.md
 10.5,What if the next judge is the new policy?,Unnumbered display,,,,ch10/sections/05-rounds.tex,197,ch10.md
 10.5,What if the next judge is the new policy?,Unnumbered display,,,,ch10/sections/05-rounds.tex,207,ch10.md
-10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,61,ch10.md
-10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,108,ch10.md
-10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,126,ch10.md
+10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,60,ch10.md
+10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,107,ch10.md
+10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,125,ch10.md
 11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,56,ch11.md
 11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,67,ch11.md
-11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,88,ch11.md
-11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,106,ch11.md
-11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,136,ch11.md
+11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,90,ch11.md
+11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,108,ch11.md
+11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,138,ch11.md
 11.2,What does a filter teach?,Equation,11.1,336,eq:pipe-max,ch11/sections/02-filter.tex,21,ch11.md
 11.2,What does a filter teach?,Unnumbered display,,,,ch11/sections/02-filter.tex,27,ch11.md
-11.2,What does a filter teach?,Unnumbered display,,,,ch11/sections/02-filter.tex,75,ch11.md
-11.2,What does a filter teach?,Unnumbered display,,,,ch11/sections/02-filter.tex,163,ch11.md
+11.2,What does a filter teach?,Unnumbered display,,,,ch11/sections/02-filter.tex,76,ch11.md
+11.2,What does a filter teach?,Unnumbered display,,,,ch11/sections/02-filter.tex,165,ch11.md
 11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,16,ch11.md
 11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,22,ch11.md
 11.3,What can a teacher transfer?,Equation,11.2,342,eq:pipe-chain,ch11/sections/03-distill.tex,53,ch11.md
 11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,89,ch11.md
 11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,96,ch11.md
-11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,128,ch11.md
-11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,167,ch11.md
-11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,210,ch11.md
+11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,129,ch11.md
+11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,168,ch11.md
+11.3,What can a teacher transfer?,Unnumbered display,,,,ch11/sections/03-distill.tex,211,ch11.md
 11.4,Which gains survive a change of parent?,Unnumbered display,,,,ch11/sections/04-mixed.tex,18,ch11.md
 11.4,Which gains survive a change of parent?,Unnumbered display,,,,ch11/sections/04-mixed.tex,50,ch11.md
 11.4,Which gains survive a change of parent?,Unnumbered display,,,,ch11/sections/04-mixed.tex,75,ch11.md
-11.4,Which gains survive a change of parent?,Unnumbered display,,,,ch11/sections/04-mixed.tex,107,ch11.md
+11.4,Which gains survive a change of parent?,Unnumbered display,,,,ch11/sections/04-mixed.tex,106,ch11.md
 11.5,How do we read a production recipe?,Section,,,,ch11/sections/05-recipes.tex,1,ch11.md
-11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,40,ch11.md
-11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,52,ch11.md
-11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,130,ch11.md
-11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,143,ch11.md
-12.1,What exactly should improve?,Equation,12.1,369,eq:eval-risk,ch12/sections/01-protocol.tex,27,ch12.md
-12.1,What exactly should improve?,Unnumbered display,,,,ch12/sections/01-protocol.tex,133,ch12.md
+11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,41,ch11.md
+11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,53,ch11.md
+11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,131,ch11.md
+11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,144,ch11.md
+12.1,What exactly should improve?,Equation,12.1,369,eq:eval-risk,ch12/sections/01-protocol.tex,26,ch12.md
+12.1,What exactly should improve?,Unnumbered display,,,,ch12/sections/01-protocol.tex,131,ch12.md
 12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,36,ch12.md
 12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,69,ch12.md
 12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,114,ch12.md
@@ -328,7 +328,7 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 12.3,When does a better policy give a worse answer?,Unnumbered display,,,,ch12/sections/03-pressure.tex,17,ch12.md
 12.3,When does a better policy give a worse answer?,Equation,12.2,380,eq:eval-pass,ch12/sections/03-pressure.tex,38,ch12.md
 12.3,When does a better policy give a worse answer?,Unnumbered display,,,,ch12/sections/03-pressure.tex,68,ch12.md
-12.3,When does a better policy give a worse answer?,Unnumbered display,,,,ch12/sections/03-pressure.tex,111,ch12.md
+12.3,When does a better policy give a worse answer?,Unnumbered display,,,,ch12/sections/03-pressure.tex,110,ch12.md
 12.3,When does a better policy give a worse answer?,Unnumbered display,,,,ch12/sections/03-pressure.tex,133,ch12.md
 12.4,When is it worth training?,Unnumbered display,,,,ch12/sections/04-costs.tex,44,ch12.md
 12.4,When is it worth training?,Unnumbered display,,,,ch12/sections/04-costs.tex,59,ch12.md

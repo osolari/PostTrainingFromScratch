@@ -33,24 +33,24 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 25,Front,xiii,14,8,deepseek2025r1,Sec. 2.3,chapters/00-introduction.tex,383,intro.md
 26,1,1,27,33,nasasky,,chapters/ch01/chapter.tex,11,ch01.md
 27,1,1,27,48,rayleigh,,chapters/ch01/chapter.tex,13,ch01.md
-28,1,7,33,44,survey,App. E.3,chapters/ch01/sections/03-records.tex,21,ch01.md
-29,1,7,33,4,bt,Sec. 2,chapters/ch01/sections/03-records.tex,22,ch01.md
+28,1,7,33,44,survey,App. E.3,chapters/ch01/sections/03-records.tex,20,ch01.md
+29,1,7,33,4,bt,Sec. 2,chapters/ch01/sections/03-records.tex,21,ch01.md
 30,2,30,56,44,survey,App. E.2,chapters/ch02/sections/03-objective.tex,12,ch02.md
 31,2,37,63,19,lora,Sec. 4.1,chapters/ch02/sections/05-lora.tex,14,ch02.md
-32,2,42,68,19,lora,"Sec. 7.1, Table 5",chapters/ch02/sections/05-lora.tex,223,ch02.md
-33,2,42,68,9,qlora,Sec. 3,chapters/ch02/sections/05-lora.tex,227,ch02.md
-34,2,45,71,54,flan,Secs. 2–3,chapters/ch02/sections/06-compare.tex,87,ch02.md
-35,2,45,71,39,tzero,Secs. 3 and 5,chapters/ch02/sections/06-compare.tex,93,ch02.md
-36,2,45,71,64,lima,"Sec. 5, Figs. 5–6",chapters/ch02/sections/06-compare.tex,104,ch02.md
-37,3,56,82,4,bt,"Sec. 2, p. 325",chapters/ch03/sections/02-choices.tex,9,ch03.md
-38,3,57,83,20,hunter,Assumption 1 and Lemma 1(a),chapters/ch03/sections/02-choices.tex,84,ch03.md
-39,3,58,84,28,luce,,chapters/ch03/sections/02-choices.tex,117,ch03.md
-39,3,58,84,29,lucenote,,chapters/ch03/sections/02-choices.tex,117,ch03.md
-40,3,58,84,35,plackett,p. 193,chapters/ch03/sections/02-choices.tex,118,ch03.md
+32,2,42,68,19,lora,"Sec. 7.1, Table 5",chapters/ch02/sections/05-lora.tex,221,ch02.md
+33,2,42,68,9,qlora,Sec. 3,chapters/ch02/sections/05-lora.tex,225,ch02.md
+34,2,45,71,54,flan,Secs. 2–3,chapters/ch02/sections/06-compare.tex,84,ch02.md
+35,2,45,71,39,tzero,Secs. 3 and 5,chapters/ch02/sections/06-compare.tex,90,ch02.md
+36,2,45,71,64,lima,"Sec. 5, Figs. 5–6",chapters/ch02/sections/06-compare.tex,101,ch02.md
+37,3,56,82,4,bt,"Sec. 2, p. 325",chapters/ch03/sections/02-choices.tex,10,ch03.md
+38,3,57,83,20,hunter,Assumption 1 and Lemma 1(a),chapters/ch03/sections/02-choices.tex,83,ch03.md
+39,3,58,84,28,luce,,chapters/ch03/sections/02-choices.tex,116,ch03.md
+39,3,58,84,29,lucenote,,chapters/ch03/sections/02-choices.tex,116,ch03.md
+40,3,58,84,35,plackett,p. 193,chapters/ch03/sections/02-choices.tex,117,ch03.md
 41,3,59,85,34,ouyang2022training,"Secs. 3.2 and 3.5, Table 6",chapters/ch03/sections/02-choices.tex,176,ch03.md
 42,3,72,98,11,bon,"Secs. 2.1 and 3.2, Fig. 2a",chapters/ch03/sections/06-select.tex,139,ch03.md
-43,3,73,99,3,beirami,Thm. 3.1,chapters/ch03/sections/06-select.tex,150,ch03.md
-44,4,88,114,1,rloo,Sec. 2.2,chapters/ch04/sections/01-tree.tex,73,ch04.md
+43,3,73,99,3,beirami,Thm. 3.1,chapters/ch03/sections/06-select.tex,149,ch03.md
+44,4,88,114,1,rloo,Sec. 2.2,chapters/ch04/sections/01-tree.tex,75,ch04.md
 45,4,89,115,56,williams,Sec. 5,chapters/ch04/sections/02-scores.tex,23,ch04.md
 46,4,93,119,50,policygradient,Thm. 1,chapters/ch04/sections/03-values.tex,45,ch04.md
 47,4,94,120,22,koolbaseline,,chapters/ch04/sections/03-values.tex,98,ch04.md
@@ -59,100 +59,100 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 49,4,96,122,41,gae,Sec. 3,chapters/ch04/sections/04-gae.tex,23,ch04.md
 50,4,97,123,41,gae,Eq. 16,chapters/ch04/sections/04-gae.tex,69,ch04.md
 51,4,100,126,37,rafailov2023direct,Eq. 3,chapters/ch04/sections/05-gibbs.tex,10,ch04.md
-52,4,102,128,37,rafailov2023direct,Eq. 4 and App. A.1,chapters/ch04/sections/05-gibbs.tex,81,ch04.md
+52,4,102,128,37,rafailov2023direct,Eq. 4 and App. A.1,chapters/ch04/sections/05-gibbs.tex,80,ch04.md
 53,4,108,134,37,rafailov2023direct,Eq. 5,chapters/ch04/sections/06-control.tex,127,ch04.md
-54,5,116,142,34,ouyang2022training,Fig. 2,chapters/ch05/sections/01-roles.tex,28,ch05.md
-55,5,116,142,42,ppo,Alg. 1,chapters/ch05/sections/01-roles.tex,29,ch05.md
+54,5,116,142,34,ouyang2022training,Fig. 2,chapters/ch05/sections/01-roles.tex,27,ch05.md
+55,5,116,142,42,ppo,Alg. 1,chapters/ch05/sections/01-roles.tex,28,ch05.md
 56,5,122,148,34,ouyang2022training,Eq. 2,chapters/ch05/sections/03-returns.tex,5,ch05.md
 57,5,122,148,44,survey,App. E.3,chapters/ch05/sections/03-returns.tex,19,ch05.md
 58,5,125,151,40,trpo,cf. Eqs. 1–2,chapters/ch05/sections/04-clip.tex,31,ch05.md
 59,5,126,152,42,ppo,Eq. 6,chapters/ch05/sections/04-clip.tex,46,ch05.md
-60,5,127,153,42,ppo,Eq. 7,chapters/ch05/sections/04-clip.tex,82,ch05.md
-61,5,130,156,42,ppo,Eq. 9,chapters/ch05/sections/05-train.tex,18,ch05.md
-62,5,141,167,34,ouyang2022training,Eq. 2 and App. C.4,chapters/ch05/sections/06-pipeline.tex,172,ch05.md
-63,5,141,167,34,ouyang2022training,Table 14,chapters/ch05/sections/06-pipeline.tex,181,ch05.md
-64,5,141,167,51,touvron2023llama2,"Sec. 3.2.3, p. 15",chapters/ch05/sections/06-pipeline.tex,202,ch05.md
-65,6,150,176,37,rafailov2023direct,Secs. 4–5.1,chapters/ch06/sections/01-inverse.tex,39,ch06.md
+60,5,127,153,42,ppo,Eq. 7,chapters/ch05/sections/04-clip.tex,83,ch05.md
+61,5,130,156,42,ppo,Eq. 9,chapters/ch05/sections/05-train.tex,19,ch05.md
+62,5,141,167,34,ouyang2022training,Eq. 2 and App. C.4,chapters/ch05/sections/06-pipeline.tex,171,ch05.md
+63,5,141,167,34,ouyang2022training,Table 14,chapters/ch05/sections/06-pipeline.tex,180,ch05.md
+64,5,141,167,51,touvron2023llama2,"Sec. 3.2.3, p. 15",chapters/ch05/sections/06-pipeline.tex,201,ch05.md
+65,6,150,176,37,rafailov2023direct,Secs. 4–5.1,chapters/ch06/sections/01-inverse.tex,40,ch06.md
 66,6,152,178,4,bt,,chapters/ch06/sections/02-edges.tex,11,ch06.md
 67,6,152,178,37,rafailov2023direct,Eqs. 4–7,chapters/ch06/sections/02-edges.tex,13,ch06.md
 68,6,156,182,44,survey,App. E.4,chapters/ch06/sections/03-margin.tex,5,ch06.md
 69,6,157,183,37,rafailov2023direct,App. A.4,chapters/ch06/sections/03-margin.tex,44,ch06.md
-70,6,165,191,38,directoverfit,"Sec. 3.5, Fig. 5",chapters/ch06/sections/05-drift.tex,26,ch06.md
-71,6,175,201,44,survey,Apps. E.4–E.5,chapters/ch06/sections/06-pipelines.tex,178,ch06.md
-72,6,175,201,13,ipo,"Sec. 5.2, Alg. 1",chapters/ch06/sections/06-pipelines.tex,184,ch06.md
-73,6,175,201,10,kto,Eq. 7,chapters/ch06/sections/06-pipelines.tex,201,ch06.md
-74,6,175,201,10,kto,Sec. 4.1,chapters/ch06/sections/06-pipelines.tex,211,ch06.md
-75,6,176,202,44,survey,App. E.4,chapters/ch06/sections/06-pipelines.tex,219,ch06.md
-76,6,176,202,31,simpo,"Sec. 2.3, Eq. 6",chapters/ch06/sections/06-pipelines.tex,225,ch06.md
-77,6,176,202,18,orpo,Eqs. 3–7,chapters/ch06/sections/06-pipelines.tex,239,ch06.md
-78,6,177,203,37,rafailov2023direct,"Fig. 2, Secs. 6.1–6.2 and App. C",chapters/ch06/sections/06-pipelines.tex,269,ch06.md
-79,6,177,203,37,rafailov2023direct,Sec. 6.2,chapters/ch06/sections/06-pipelines.tex,289,ch06.md
-80,6,177,203,37,rafailov2023direct,Table 2 and App. D.3,chapters/ch06/sections/06-pipelines.tex,293,ch06.md
+70,6,165,191,38,directoverfit,"Sec. 3.5, Fig. 5",chapters/ch06/sections/05-drift.tex,25,ch06.md
+71,6,175,201,44,survey,Apps. E.4–E.5,chapters/ch06/sections/06-pipelines.tex,180,ch06.md
+72,6,175,201,13,ipo,"Sec. 5.2, Alg. 1",chapters/ch06/sections/06-pipelines.tex,186,ch06.md
+73,6,175,201,10,kto,Eq. 7,chapters/ch06/sections/06-pipelines.tex,203,ch06.md
+74,6,175,201,10,kto,Sec. 4.1,chapters/ch06/sections/06-pipelines.tex,213,ch06.md
+75,6,176,202,44,survey,App. E.4,chapters/ch06/sections/06-pipelines.tex,221,ch06.md
+76,6,176,202,31,simpo,"Sec. 2.3, Eq. 6",chapters/ch06/sections/06-pipelines.tex,227,ch06.md
+77,6,176,202,18,orpo,Eqs. 3–7,chapters/ch06/sections/06-pipelines.tex,241,ch06.md
+78,6,177,203,37,rafailov2023direct,"Fig. 2, Secs. 6.1–6.2 and App. C",chapters/ch06/sections/06-pipelines.tex,271,ch06.md
+79,6,177,203,37,rafailov2023direct,Sec. 6.2,chapters/ch06/sections/06-pipelines.tex,291,ch06.md
+80,6,177,203,37,rafailov2023direct,Table 2 and App. D.3,chapters/ch06/sections/06-pipelines.tex,295,ch06.md
 81,7,185,211,1,rloo,Sec. 3.3,chapters/ch07/sections/01-sequences.tex,30,ch07.md
 82,7,189,215,25,remax,Eqs. 8–9,chapters/ch07/sections/02-anchors.tex,38,ch07.md
 83,7,190,216,14,greensmith,Thm. 11,chapters/ch07/sections/02-anchors.tex,82,ch07.md
 84,7,191,217,1,rloo,Sec. 2.3,chapters/ch07/sections/03-rloo.tex,12,ch07.md
 85,7,191,217,22,koolbaseline,App. B,chapters/ch07/sections/03-rloo.tex,13,ch07.md
-86,7,196,222,45,shao2024deepseekmath,Sec. 4.1.2,chapters/ch07/sections/04-grpo.tex,14,ch07.md
+86,7,196,222,45,shao2024deepseekmath,Sec. 4.1.2,chapters/ch07/sections/04-grpo.tex,13,ch07.md
 87,7,198,224,45,shao2024deepseekmath,Eqs. 3–4,chapters/ch07/sections/04-grpo.tex,92,ch07.md
-88,7,202,228,44,survey,App. E.6,chapters/ch07/sections/05-radii.tex,5,ch07.md
-89,7,204,230,44,survey,App. E.6,chapters/ch07/sections/05-radii.tex,91,ch07.md
+88,7,202,228,44,survey,App. E.6,chapters/ch07/sections/05-radii.tex,7,ch07.md
+89,7,204,230,44,survey,App. E.6,chapters/ch07/sections/05-radii.tex,92,ch07.md
 90,7,211,237,12,rebel,Alg. 1,chapters/ch07/sections/06-groups.tex,193,ch07.md
 91,7,212,238,1,rloo,"Secs. 4–5, Table 1",chapters/ch07/sections/06-groups.tex,221,ch07.md
 92,7,212,238,45,shao2024deepseekmath,"Sec. 4.2, Table 5",chapters/ch07/sections/06-groups.tex,222,ch07.md
-93,8,219,245,23,tulu3,Sec. 6,chapters/ch08/chapter.tex,21,ch08.md
-94,8,224,250,44,survey,App. E.8,chapters/ch08/sections/02-extract.tex,5,ch08.md
+93,8,219,245,23,tulu3,Sec. 6,chapters/ch08/chapter.tex,20,ch08.md
+94,8,224,250,44,survey,App. E.8,chapters/ch08/sections/02-extract.tex,6,ch08.md
 95,8,227,253,44,survey,App. E.8,chapters/ch08/sections/03-bonus.tex,6,ch08.md
 96,8,246,272,8,deepseek2025r1,Secs. 2.2–2.3,shared/figures/ch08/systems.tex,22,ch08.md
-97,8,246,272,8,deepseek2025r1,"Sec. 2.2, Fig. 2 and Table 2",chapters/ch08/sections/06-swap.tex,243,ch08.md
-98,8,246,272,8,deepseek2025r1,Sec. 2.3,chapters/ch08/sections/06-swap.tex,251,ch08.md
-99,8,246,272,44,survey,App. E.8,chapters/ch08/sections/06-swap.tex,256,ch08.md
-100,8,247,273,58,dapo,"Secs. 2.3–3.4, 4.1",chapters/ch08/sections/06-swap.tex,263,ch08.md
+97,8,246,272,8,deepseek2025r1,"Sec. 2.2, Fig. 2 and Table 2",chapters/ch08/sections/06-swap.tex,240,ch08.md
+98,8,246,272,8,deepseek2025r1,Sec. 2.3,chapters/ch08/sections/06-swap.tex,248,ch08.md
+99,8,246,272,44,survey,App. E.8,chapters/ch08/sections/06-swap.tex,253,ch08.md
+100,8,247,273,58,dapo,"Secs. 2.3–3.4, 4.1",chapters/ch08/sections/06-swap.tex,260,ch08.md
 101,8,247,273,58,dapo,"Sec. 3, Alg. 1",shared/figures/ch08/dapo.tex,10,ch08.md
-102,8,248,274,61,vapo,"Secs. 4, 5.1",chapters/ch08/sections/06-swap.tex,312,ch08.md
-103,9,262,288,52,mathshepherd,"Secs. 3.3, 4",chapters/ch09/sections/02-futures.tex,117,ch09.md
-104,9,262,288,30,omegaprm,Sec. 3,chapters/ch09/sections/02-futures.tex,120,ch09.md
-105,9,263,289,26,prm,App. D,chapters/ch09/sections/03-marks.tex,13,ch09.md
-106,9,276,302,32,s1,Secs. 3–4,chapters/ch09/sections/05-limits.tex,111,ch09.md
+102,8,248,274,61,vapo,"Secs. 4, 5.1",chapters/ch08/sections/06-swap.tex,309,ch08.md
+103,9,262,288,52,mathshepherd,"Secs. 3.3, 4",chapters/ch09/sections/02-futures.tex,114,ch09.md
+104,9,262,288,30,omegaprm,Sec. 3,chapters/ch09/sections/02-futures.tex,117,ch09.md
+105,9,263,289,26,prm,App. D,chapters/ch09/sections/03-marks.tex,14,ch09.md
+106,9,276,302,32,s1,Secs. 3–4,chapters/ch09/sections/05-limits.tex,109,ch09.md
 107,9,276,302,32,s1,Table 5,shared/figures/ch09/wait.tex,20,ch09.md
-108,9,284,310,26,prm,"Fig. 3, App. C",chapters/ch09/sections/06-pools.tex,200,ch09.md
+108,9,284,310,26,prm,"Fig. 3, App. C",chapters/ch09/sections/06-pools.tex,199,ch09.md
 109,9,284,310,26,prm,Fig. 3,shared/figures/ch09/lightman.tex,12,ch09.md
-110,9,284,310,26,prm,"Apps. B, D",chapters/ch09/sections/06-pools.tex,211,ch09.md
-111,9,284,310,26,prm,"App. F, Table 4",chapters/ch09/sections/06-pools.tex,214,ch09.md
-112,9,284,310,26,prm,Fig. 4a,chapters/ch09/sections/06-pools.tex,220,ch09.md
-113,9,284,310,26,prm,Sec. 3,chapters/ch09/sections/06-pools.tex,222,ch09.md
-114,9,285,311,52,mathshepherd,"Secs. 3.4, 4, Table 1",chapters/ch09/sections/06-pools.tex,251,ch09.md
-115,9,285,311,30,omegaprm,"Sec. 4, Table 1",chapters/ch09/sections/06-pools.tex,252,ch09.md
-116,9,285,311,52,mathshepherd,Table 2,chapters/ch09/sections/06-pools.tex,274,ch09.md
-117,9,285,311,47,snell,"Sec. 5.1, App. E",chapters/ch09/sections/06-pools.tex,279,ch09.md
+110,9,284,310,26,prm,"Apps. B, D",chapters/ch09/sections/06-pools.tex,210,ch09.md
+111,9,284,310,26,prm,"App. F, Table 4",chapters/ch09/sections/06-pools.tex,213,ch09.md
+112,9,284,310,26,prm,Fig. 4a,chapters/ch09/sections/06-pools.tex,219,ch09.md
+113,9,284,310,26,prm,Sec. 3,chapters/ch09/sections/06-pools.tex,221,ch09.md
+114,9,285,311,52,mathshepherd,"Secs. 3.4, 4, Table 1",chapters/ch09/sections/06-pools.tex,250,ch09.md
+115,9,285,311,30,omegaprm,"Sec. 4, Table 1",chapters/ch09/sections/06-pools.tex,251,ch09.md
+116,9,285,311,52,mathshepherd,Table 2,chapters/ch09/sections/06-pools.tex,273,ch09.md
+117,9,285,311,47,snell,"Sec. 5.1, App. E",chapters/ch09/sections/06-pools.tex,278,ch09.md
 118,9,286,312,8,deepseek2025r1,Fig. 2,shared/figures/ch09/axes.tex,11,ch09.md
-119,9,286,312,8,deepseek2025r1,"Sec. 2.2.4, Fig. 2 and Table 2",chapters/ch09/sections/06-pools.tex,302,ch09.md
+119,9,286,312,8,deepseek2025r1,"Sec. 2.2.4, Fig. 2 and Table 2",chapters/ch09/sections/06-pools.tex,300,ch09.md
 120,10,294,320,24,rlaif,Sec. 2.2,chapters/ch10/sections/01-records.tex,36,ch10.md
-121,10,300,326,44,survey,App. E.7,chapters/ch10/sections/02-revise.tex,113,ch10.md
+121,10,300,326,44,survey,App. E.7,chapters/ch10/sections/02-revise.tex,111,ch10.md
 122,10,300,326,2,bai2022constitutional,Secs. 3–4,shared/figures/ch10/constitution.tex,22,ch10.md
-123,10,300,326,2,bai2022constitutional,Secs. 3–4,chapters/ch10/sections/02-revise.tex,122,ch10.md
+123,10,300,326,2,bai2022constitutional,Secs. 3–4,chapters/ch10/sections/02-revise.tex,120,ch10.md
 124,10,301,327,44,survey,App. E.7,chapters/ch10/sections/03-judge.tex,11,ch10.md
-125,10,303,329,24,rlaif,Sec. 2.1,chapters/ch10/sections/03-judge.tex,102,ch10.md
-126,10,303,329,2,bai2022constitutional,Sec. 4.1,chapters/ch10/sections/03-judge.tex,103,ch10.md
-127,10,304,330,63,mtbench,Table 2,chapters/ch10/sections/03-judge.tex,135,ch10.md
+125,10,303,329,24,rlaif,Sec. 2.1,chapters/ch10/sections/03-judge.tex,104,ch10.md
+126,10,303,329,2,bai2022constitutional,Sec. 4.1,chapters/ch10/sections/03-judge.tex,105,ch10.md
+127,10,304,330,63,mtbench,Table 2,chapters/ch10/sections/03-judge.tex,137,ch10.md
 128,10,311,337,59,selfreward,Sec. 2,chapters/ch10/sections/05-rounds.tex,13,ch10.md
 129,10,311,337,7,spin,Eq. 4.7,chapters/ch10/sections/05-rounds.tex,19,ch10.md
 130,10,314,340,59,selfreward,Secs. 2–3,chapters/ch10/sections/05-rounds.tex,106,ch10.md
 131,10,314,340,59,selfreward,Sec. 3.1 and Tables 1 and 4,chapters/ch10/sections/05-rounds.tex,129,ch10.md
 132,10,315,341,7,spin,Thm. 5.4,chapters/ch10/sections/05-rounds.tex,185,ch10.md
-133,10,317,343,7,spin,"Sec. 6, Fig. 3 and Table 4",chapters/ch10/sections/05-rounds.tex,244,ch10.md
-134,10,322,348,63,mtbench,Table 3,chapters/ch10/sections/06-audit.tex,141,ch10.md
-135,10,322,348,53,selfpreference,Def. 4.1,chapters/ch10/sections/06-audit.tex,145,ch10.md
+133,10,317,343,7,spin,"Sec. 6, Fig. 3 and Table 4",chapters/ch10/sections/05-rounds.tex,243,ch10.md
+134,10,322,348,63,mtbench,Table 3,chapters/ch10/sections/06-audit.tex,140,ch10.md
+135,10,322,348,53,selfpreference,Def. 4.1,chapters/ch10/sections/06-audit.tex,144,ch10.md
 136,10,323,349,24,rlaif,"Tables 1, 2 and 5",shared/figures/ch10/lee.tex,9,ch10.md
-137,10,323,349,24,rlaif,"Tables 1, 2 and 5",chapters/ch10/sections/06-audit.tex,166,ch10.md
-138,10,323,349,24,rlaif,Secs. 3.1–3.4,chapters/ch10/sections/06-audit.tex,180,ch10.md
-139,11,339,365,62,star,Algorithm 1,chapters/ch11/sections/02-filter.tex,115,ch11.md
+137,10,323,349,24,rlaif,"Tables 1, 2 and 5",chapters/ch10/sections/06-audit.tex,165,ch10.md
+138,10,323,349,24,rlaif,Secs. 3.1–3.4,chapters/ch10/sections/06-audit.tex,179,ch10.md
+139,11,339,365,62,star,Algorithm 1,chapters/ch11/sections/02-filter.tex,117,ch11.md
 140,11,339,365,62,star,,shared/figures/ch11/hint.tex,17,ch11.md
-141,11,339,365,62,star,Table 1,chapters/ch11/sections/02-filter.tex,128,ch11.md
-142,11,339,365,15,rest,Algorithm 1,chapters/ch11/sections/02-filter.tex,133,ch11.md
-143,11,339,365,46,restem,Secs. 3 and 5,chapters/ch11/sections/02-filter.tex,137,ch11.md
+141,11,339,365,62,star,Table 1,chapters/ch11/sections/02-filter.tex,130,ch11.md
+142,11,339,365,15,rest,Algorithm 1,chapters/ch11/sections/02-filter.tex,135,ch11.md
+143,11,339,365,46,restem,Secs. 3 and 5,chapters/ch11/sections/02-filter.tex,139,ch11.md
 144,11,341,367,21,seqkd,Sec. 3.2,chapters/ch11/sections/03-distill.tex,36,ch11.md
-145,11,345,371,16,hinton,Sec. 2,chapters/ch11/sections/03-distill.tex,187,ch11.md
+145,11,345,371,16,hinton,Sec. 2,chapters/ch11/sections/03-distill.tex,188,ch11.md
 146,11,351,377,34,ouyang2022training,,shared/figures/ch11/instruct.tex,14,ch11.md
 147,11,351,377,34,ouyang2022training,,chapters/ch11/sections/05-recipes.tex,17,ch11.md
 148,11,351,377,34,ouyang2022training,Eq. 2,chapters/ch11/sections/05-recipes.tex,25,ch11.md
@@ -161,13 +161,13 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 150,11,352,378,27,llama3,,shared/figures/ch11/llama.tex,14,ch11.md
 151,11,352,378,51,touvron2023llama2,Sec. 3.2.3,chapters/ch11/sections/05-recipes.tex,52,ch11.md
 152,11,352,378,51,touvron2023llama2,"p. 15, after Eq. 4",chapters/ch11/sections/05-recipes.tex,58,ch11.md
-153,11,352,378,27,llama3,"Fig. 7 and Secs. 4.1, 4.2.2",chapters/ch11/sections/05-recipes.tex,68,ch11.md
-154,11,353,379,8,deepseek2025r1,"version 1, Secs. 2.2–2.4",chapters/ch11/sections/05-recipes.tex,79,ch11.md
+153,11,352,378,27,llama3,"Fig. 7 and Secs. 4.1, 4.2.2",chapters/ch11/sections/05-recipes.tex,67,ch11.md
+154,11,353,379,8,deepseek2025r1,"version 1, Secs. 2.2–2.4",chapters/ch11/sections/05-recipes.tex,78,ch11.md
 155,11,353,379,8,deepseek2025r1,,shared/figures/ch11/rone.tex,18,ch11.md
-156,11,353,379,8,deepseek2025r1,"Sec. 4.1, Table 6",chapters/ch11/sections/05-recipes.tex,99,ch11.md
-157,11,354,380,36,qwen3,Secs. 4.1–4.5,chapters/ch11/sections/05-recipes.tex,118,ch11.md
+156,11,353,379,8,deepseek2025r1,"Sec. 4.1, Table 6",chapters/ch11/sections/05-recipes.tex,97,ch11.md
+157,11,354,380,36,qwen3,Secs. 4.1–4.5,chapters/ch11/sections/05-recipes.tex,116,ch11.md
 158,11,354,380,36,qwen3,Table 21,shared/figures/ch11/qwen.tex,13,ch11.md
-159,11,354,380,36,qwen3,"Secs. 4.6–4.7, Table 21",chapters/ch11/sections/05-recipes.tex,127,ch11.md
+159,11,354,380,36,qwen3,"Secs. 4.6–4.7, Table 21",chapters/ch11/sections/05-recipes.tex,125,ch11.md
 160,12,376,402,49,studentt,"Sec. III, rescaled",chapters/ch12/sections/02-paired.tex,99,ch12.md
 161,12,376,402,17,hoeffding,Thm. 2,chapters/ch12/sections/02-paired.tex,113,ch12.md
 162,12,377,403,37,rafailov2023direct,,shared/figures/ch12/panels.tex,15,ch12.md

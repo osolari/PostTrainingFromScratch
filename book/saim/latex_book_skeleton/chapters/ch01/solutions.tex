@@ -16,9 +16,8 @@ Neither the start row nor the \tok{Air} row has an observed stop.
 The empty response wins with $1/64$ against $(17/64)(1/32)=17/2048$.
 
 \workedanswer{prefix}
-The shorter list ends at \tok{around}, so that word is never paired
-with the end marker. The computed score is the log probability of a
-prefix. Computed minus correct is $-\log(17/32)\simeq0.632523$ nats.
+The last word, \tok{around}, has no partner in the shorter list.
+The program scores the prefix, including paths that continue. Computed minus correct is $-\log(17/32)\simeq0.632523$ nats.
 Require $L+1$ targets and a unique final \texttt{END}. With $L=0$,
 check for exactly the start-to-end pair, of probability $1/64$.
 

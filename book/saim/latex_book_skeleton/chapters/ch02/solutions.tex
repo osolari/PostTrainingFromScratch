@@ -115,6 +115,7 @@ Train both learners from each parent with matched feedback and
 budgets. Include both unmodified parents. For each policy and held-out
 prompt draw eight i.i.d.\ candidates. Compare the first with the
 winner under one fixed selector. Score both with the same independent
-evaluator. Vary one factor at a time. To test for interaction, compare
-the selection gains of the two methods. Estimate uncertainty over
+evaluator. Within each parent compare methods at fixed selection budget.
+Within each method compare parents. Subtract the two methods'
+selection gains to test for interaction. Estimate uncertainty over
 paired prompts and training seeds.

@@ -11,16 +11,15 @@ those replies, will the policy be more or less likely to repeat
 
 \input{shared/figures/ch05/empty}
 
-In Chapter~\ref{ch:control} we could inspect every reply before each
-gradient step. Now we have to spend a sample to learn what happened.
-Once we have paid to generate a batch, it is tempting to use it again.
-But the first update changes the policy. What does the second update
-estimate?
+A batch of 32 misses the repeat about $57\%$ of the time under
+the reference policy from Chapter~\ref{ch:control}. We will train
+on just such a batch, then use it again. The first update changes
+the policy. What does the second update estimate?
 
-We will implement proximal policy optimization (PPO) and test its
-answer against a problem we can still solve exactly. Follow the
-probability of a repeat \emph{given} the first word. That isolates
-the decision to say it again.
+We will implement proximal policy optimization (PPO) and check it
+against the exact solution. Track the chance of repeating
+\emph{given} the first word. A policy can generate more repeats
+simply by opening with \tok{Air} more often.
 
 \begin{objectives}
 Collect a batch, compute token rewards and train a policy and critic.

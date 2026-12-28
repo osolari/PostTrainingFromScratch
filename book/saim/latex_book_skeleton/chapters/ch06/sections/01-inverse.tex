@@ -2,13 +2,13 @@
 \section{What reward would make this policy optimal?}
 \label{sec:dpo-inverse}
 
-Take the child's question $x$. For a stopped reply $i$, let $q_i$
-be its Chapter~\ref{ch:sft} probability conditional on the menu
-$\mathcal C=\{M,O,I,D\}$. The menu carries $4.96\%$ of the SFT mass.
-Write $p_i$ for the current probability on this same menu.
-The first two replies are the matching demonstration
-and the explanation for the other reader. The third is about ice.
-The fourth repeats the first word of $M$.
+Fix the child's question $x$. The four stopped replies
+$\mathcal C=\{M,O,I,D\}$ carry $4.96\%$ of the mass of
+Chapter~\ref{ch:sft}'s policy. Condition on that menu and call
+the resulting probabilities $q_i$. We want to infer the policy
+probabilities $p_i$ from votes on the demonstration $M$, the
+other reader's explanation $O$ and the ice sentence $I$. The
+policy must also allocate mass to the repeat $D$.
 
 On this small set the reference has full support. With a finite
 score $R_i$ and price $\beta>0$, Equation~\eqref{eq:rl-gibbs} gives
@@ -28,9 +28,10 @@ Divide by $q_i$, take natural logs and solve in the other direction,
 For example, $M$ has probability $0.534866$ before training and
 $0.701516$ at the count optimum. With $\beta=1$, the change in its
 log probability is only $0.271227$. Where did the rest of its score
-$\log6=1.791759$ go? The common subtraction is $1.520532$, precisely
-the return we saw on every path in Chapter~\ref{ch:ppo} at the
-optimum. We can recover that offset here because we know the scores.
+$\log6=1.791759$ go? Subtracting the same $1.520532$ from
+every score gives each change in log probability. That offset is the
+constant return at the optimum in Chapter~\ref{ch:ppo}. We can
+compute it here because we know the scores.
 
 \clearpage
 \subsection*{A reward for every positive policy}
@@ -90,10 +91,9 @@ head. Could we infer it from the original votes alone?
 \input{shared/figures/ch06/routes}
 
 Set the analytical solution aside. For the direct fit, return to
-$q$ and use only the comparison records. The model that generated
-the text, the policy used as a reference and the policy we train can
-play three distinct roles. Here the texts were written by hand, the
-reference comes from SFT and the policy begins as a copy of it.
+$q$ and use only the comparison records. The replies can come from
+outside the reference policy. We wrote ours by hand and initialized
+the trainable policy from the SFT reference.
 
 \begin{keyidea}
 Given $q$ and $\beta$, a positive policy fixes the reward up to an

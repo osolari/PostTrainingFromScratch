@@ -18,11 +18,10 @@ $B\times7$ matrices. The value arrays have $T_i+1$ live entries in
 record $i$. A rectangular implementation can pad them to eight.
 The row for $M$ has six active predictions and seven values.
 
-There are two reasons a gradient contribution can vanish. A
-padding slot was never sampled and has no likelihood. A forced action
-was sampled with probability one. It contributes zero to the actor
-gradient but takes time in the advantage recursion. We retain all
-seven actions of $D$, even though only two require a choice.
+Padding and forced actions both contribute zero actor gradient,
+but only the latter take time in the advantage recursion. A padding
+slot has no likelihood. A forced action has probability one. Keep
+all seven actions of $D$, even though only two require a choice.
 
 \clearpage
 \subsection*{Sampling exactly the policy we record}
@@ -38,10 +37,10 @@ sequence of visited states.
 
 \transcript{02_rollouts}
 
-Read the first line as a sequence of 32 independent draws before
-shuffling. Duplicates count separately. We see twenty $M$, seven
-$O$, five $I$ and no $D$. The next three lines are explicit test
-records, including two versions of the missing reply.
+Before shuffling, the 32 independent draws on the first line give
+twenty $M$, seven $O$, five $I$ and no $D$. We reached $H$ twenty
+times and chose \tok{spreads} every time. The next three lines
+are separate test records, including two versions of $D$.
 
 In the third test the collector stopped just before $D$ could emit
 its stop. The six words identify which reply it would finish.
@@ -95,5 +94,6 @@ on our four replies. After seeing it, give that leaf probability
 $1/2$ in $p$ and each other leaf $1/6$. The observed ratio is
 always two, even though the mean ratio on fresh draws is one.
 Reusing a sample to choose $p$ and to evaluate it breaks the
-fixed-policy argument. We will quantify another source of error
-when PPO uses local ratios.
+fixed-policy argument. Even for fixed $p$, the fork calculation
+leaves a question. What do we lose by keeping the old frequency
+of visits to $H$ when we estimate the gain in $J$?

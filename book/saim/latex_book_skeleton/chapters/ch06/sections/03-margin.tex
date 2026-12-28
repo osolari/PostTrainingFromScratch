@@ -9,10 +9,10 @@ are illustrative. The four-reply experiment resumes below.
 
 \input{shared/figures/ch06/ledger}
 
-There are two differences of $6.8$ in this example. The reference
-already prefers the winning text by $-45.3-(-52.1)=6.8$ nats.
-The current gap is $-42.7-(-56.3)=13.6$ nats. Their difference
-is again $6.8$. The loss sees only the change in the gap.
+The reference gives the winner a log probability lead of
+$-45.3-(-52.1)=6.8$ nats. The current lead is
+$-42.7-(-56.3)=13.6$ nats. DPO measures the \emph{increase}
+in the lead, which happens to equal the original $6.8$ nats.
 At the survey price $\beta=0.1$,
 \[
  m_{wl}=2.6-(-4.2)=6.8,\quad u=\beta m_{wl}=0.68,\quad
@@ -25,9 +25,9 @@ At the survey price $\beta=0.1$,
 The first line of numbers uses $p=q$. Any pair has loss $\log2$
 there, regardless of how differently the reference scores its
 members. The second line uses the four numbers in the diagram.
-The probability of a decisive win is about $0.664$. The derivative
-in the last column has a different magnitude from the probability
-of a loss. It includes a factor of $\beta$.
+The predicted win probability is about $0.664$. The derivative
+in the last column is $-\beta$ times the probability assigned
+to the opposite outcome.
 
 \clearpage
 \subsection*{A gradient in the directions the policy can move}
@@ -43,7 +43,7 @@ Since $\mathrm{sp}'(v)=\sigma(v)$, the chain rule gives
 This is the direction for gradient \emph{descent} on the loss
 \citep[App.~A.4]{rafailov2023direct}. At a wrong prediction with
 $u\ll0$ the weight approaches $\beta$. At $u=0$ it is $\beta/2$.
-The sign tells us little about the magnitude of this weight.
+For a confident correct prediction the weight approaches zero.
 
 \input{shared/figures/ch06/weight}
 
@@ -85,9 +85,9 @@ equal numbers when the prediction is close to one.
 The transcript averages over the four votes on the $M/O$ row.
 At $m=0$ three left wins and a right win give
 $[3(-1/2)+1/2]/4=-1/4$. At $m=\log3$ their gradients cancel.
-At $m=2$ the model is too confident in the majority. Descent
-\emph{reduces} the margin. The less popular answer is exactly
-what makes this row informative about the magnitude of the gap.
+At $m=2$ the model overpredicts the majority's win rate and
+descent \emph{reduces} the margin. The single vote for $O$ gives
+this row a finite preferred margin.
 
 \clearpage
 \subsection*{Where does the curvature vanish?}

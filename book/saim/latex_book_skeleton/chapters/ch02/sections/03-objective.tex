@@ -2,10 +2,10 @@
 \section{Who gets equal weight?}
 \label{sec:sft-loss}
 
-Consider a teacher answering a question about the capital of France. The teacher writes \emph{The capital of France
-is Paris.} Treat each word, the period and the end marker as separate
-targets. These eight positions are an illustrative tokenization. Our
-sixteen-token output vocabulary cannot generate this sentence.
+The mask tells us which errors count. How much should each count?
+Consider a teacher who writes \emph{The capital of France is Paris.}
+In this larger vocabulary, count the six words, the period and the
+stop as eight separate targets.
 
 \begin{workedbox}
 Take the survey's probability of $0.42$ for \emph{Paris} at the sixth
@@ -16,11 +16,10 @@ The seven remaining target probabilities are unknown. One token
 probability cannot determine the sentence likelihood.
 \end{workedbox}
 
-A demonstration tells us which tokens the teacher supplied. It gives
-no explicit judgment of \emph{Paris is the capital of France.} Even so,
-predicting \emph{The} at the start competes with starting with
-\emph{Paris}. The effect on an alternative complete reply depends on
-the overlap of their gradients, as in \eqref{eq:alignment}.
+Adding the eight losses or taking their mean only changes the scale
+of this reply's gradient. Now put a shorter reply in the batch.
+Its gradient could point a different way, as in \eqref{eq:alignment}.
+How much influence should we give each reply?
 
 \subsection*{Three denominators in common use}
 
@@ -38,17 +37,17 @@ summed losses per record. Its gradient is $N/B$ times that of $L_{\rm tok}$.
 For this batch we can absorb that factor into the learning rate of
 plain gradient~descent.
 
-$L_{\rm tok}$ draws a target uniformly from the $N$ targets.
-$L_{\rm rec}$ first draws a record uniformly and then a target from
-that record. With multi-turn records this gives each conversation
-equal weight. Equal weight per reply would require another grouping.
+Think of $L_{\rm tok}$ as the expected loss of a uniformly chosen
+target. For $L_{\rm rec}$ choose a record uniformly, then a target
+uniformly within it. This gives equal weight to conversations.
+Equal weight per reply would require grouping by turn.
 
 \clearpage
 \subsection*{Why five predictions can cost more than six}
 
-Return to the two complete replies in Figure~\ref{fig:branch}. The
-long one is $P$. Call the shorter one $P^-$. They share four predictions
-with total loss
+Take the two \emph{complete} replies in Figure~\ref{fig:branch}.
+Call the long one $P$ and the deliberately short one $P^-$. Their
+first four predictions coincide, with total loss
 \[
  K=-\log(17/64)-3\log(17/32)\simeq 3.223237 .
 \]
@@ -90,10 +89,11 @@ whatever the population length distribution.
 \clearpage
 \subsection*{Finding the exact point of disagreement}
 
-Focus on $w=W_{\mathrm{light},\mathrm{around}}$. Both replies use this
-row exactly once. Put $p=p_\theta(\mathrm{around}\mid\mathrm{light},c)$.
-The two contributions to the derivative before weighting are $p-1$
-and $p$. Hence
+After \tok{light}, $P$ continues with \tok{around} and $P^-$ stops.
+Each visits the row of $w=W_{\mathrm{light},\mathrm{around}}$ once.
+Let $p=p_\theta(\mathrm{around}\mid\mathrm{light},c)$. The derivatives
+$p-1$ and $p$ pull in opposite directions. Equal weight per record
+gives the stop more influence because it is one target in five.
 \begin{equation}\label{eq:sign}
  \frac{\partial L_{\rm tok}}{\partial w}=\frac{2p-1}{11},
  \qquad

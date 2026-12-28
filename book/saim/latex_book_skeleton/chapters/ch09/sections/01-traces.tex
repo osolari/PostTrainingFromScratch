@@ -2,31 +2,30 @@
 \section{Where was the first mistake?}
 \label{sec:search-traces}
 
-Five distinct cards read \tok{Air}, \tok{spreads}, \tok{blue},
-\tok{light} and \tok{around}. Play each exactly once in any
-order and stop. Keep the child menu $\mathcal C$ of Chapter~4.
-The demonstration $M$ passes. The technical explanation $O$,
-the ice sentence $I$ and the echo $D$ fail. In this order the
-conditional SFT probabilities are
+Keep Chapter~8's rule. Play \tok{Air}, \tok{spreads}, \tok{blue},
+\tok{light} and \tok{around} once each in any order, then stop.
+On Chapter~4's menu $\mathcal C$, only the demonstration $M$
+passes. The technical explanation $O$, the ice sentence $I$
+and the echo $D$ fail. In this order the conditional SFT
+probabilities are
 \[
  q=(0.534866,\ 0.294523,\ 0.153302,\ 0.017309).
 \]
 
-Add a separate inventory note $N_{\rm left}$ just after the first word.
-A coin in the program reports four remaining cards with
-probability $3/4$ and three otherwise. Its draw is independent
-of the words. We write $M_3$ and $M_4$ for the two ways of
-recording $M$. The note is a constructed observation that the
-288-parameter model never sees.
+After the first word, add an inventory note $N_{\rm left}$.
+The program flips a biased coin independently of the words.
+It reports four cards left with probability $3/4$ and three
+otherwise. This gives us two records $M_4$ and $M_3$ for the
+same $M$. The 288-parameter model never sees the note.
 
 \input{shared/figures/ch09/fork}
 
 With $Y\sim p$ on $\mathcal C$, the trace law is
 $P(Y=y,N_{\rm left}=r)=p_y\,\nu_r$, where $\nu_4=3/4$ and
 $\nu_3=1/4$. Summing out $N_{\rm left}$ recovers every Chapter~8
-probability. The note appears on the worksheet alone.
-The answer checker still receives just the words and stop
-flag. No new vocabulary entry or policy update is needed.
+probability. As before, the checker receives only the words and
+the stop flag. We can study errors in the work without adding
+a token to the vocabulary or changing a policy weight.
 
 \begin{keyidea}
 An outcome label belongs to the submitted answer. A process
@@ -88,10 +87,9 @@ ID & Moves & $V$ & All & Words\\
 \end{center}
 \transcript[firstline=10,lastline=11]{01_traces}
 
-The missing-stop check on the penultimate line keeps the
-entire printed sentence. That distinguishes an unfinished
-play from one with an incorrect inventory. In both cases
-some process label is zero, yet the two outcome marks differ.
+Compare \tok{cut} with $M_3$. Both show the right words and a
+mistake in the work. The cut loses its stop and fails $V$.
+The bad count on $M_3$ costs it the first move alone.
 
 With the independent note, full validity on this support is
 the single event $M_4$. For any fixed menu policy,
@@ -114,8 +112,6 @@ The score in $\eta$ is identically zero on the interior for
 consistent observations. Even infinitely many such labels
 cannot identify $P(A_3=1)=\eta p_M$ when $p_M>0$.
 
-We could record the actual notes and apply the rule ourselves.
-For a mathematical proof, deciding whether an intermediate
-inference follows may require an expert. A tempting shortcut
-is to finish the proof several times and grade each ending.
-What does that estimate?
+Recording the notes would let us check each count directly.
+In a proof, checking an intermediate inference may require an
+expert. Could we finish the proof several times and grade the endings?

@@ -6,29 +6,27 @@
 more likely for a child. What does the same update do to the probability
 of a technical explanation for a physics student?}
 
-Consider a request to \emph{explain why the sky is blue to a five-year-old}.
-We might start with the idea that sunlight contains many colors and that
-the air scatters blue light more strongly than red~\citep{nasasky}.
-In a physics class we could introduce Rayleigh scattering and ask how
-the strength depends on wavelength~\citep{rayleigh}.
+A five-year-old asks why the sky is blue. We might explain that
+sunlight contains many colors and that air scatters blue light more
+strongly than red~\citep{nasasky}. A physics student asks the same
+question. This time we might introduce Rayleigh scattering and the
+dependence of its strength on wavelength~\citep{rayleigh}.
 
-Suppose a model can produce both accounts. We give it a demonstration
-of the first one, take a single gradient step and find that its probability
-has increased. There are two plausible explanations for this improvement.
-The model may have become more responsive to the age of the reader.
-It may also have become more inclined to use the same explanation for
-everyone. The two effects can occur together.
+Suppose a model can already give either explanation. We show it how
+to answer the child. After one gradient step, it gives the simpler
+answer to the child more often. Has it learned who is asking?
 
-To separate them, we will shorten each account to five words and encode
-the audience explicitly. The two accounts remain fixed throughout the
-experiment. We will add one training record and measure four
-probabilities.
+The physics student gives us a way to tell. If the simpler answer
+gains ground with both readers, part of the change may be a general
+preference for that wording. To measure how much the audience matters,
+we will score each explanation under both requests, before and after
+training. Four probabilities at each stage suffice for this comparison.
 
 \begin{objectives}
-Compute a complete sentence probability, including termination.
-Count the identifiable parameters. Use gradient inner products to
-predict how training on one answer affects another. Test both rankings,
-then isolate the contribution of the shared parameters.
+Compute the probability of a complete answer, including its stop.
+Count the identifiable parameter directions. Use gradient inner
+products to predict how training on one answer affects the other.
+Test both rankings and isolate the effect of the shared parameters.
 \end{objectives}
 
 \begin{notebox}[A prediction to make before running the code]

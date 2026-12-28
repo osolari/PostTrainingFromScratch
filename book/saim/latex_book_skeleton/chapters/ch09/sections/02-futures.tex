@@ -2,11 +2,10 @@
 \section{Can a good ending certify an earlier step?}
 \label{sec:search-futures}
 
-Stop immediately after \tok{Air}. The note reads three.
-The first step is definitely wrong. Now draw the rest of
-the words from the SFT tree. Nearly $97\%$ of completions
-will pass. Both statements are exact consequences of the
-rules we chose.
+Stop just after \tok{Air} with a note reporting three cards left.
+The first move fails with certainty, yet nearly $97\%$ of SFT
+continuations pass the answer check. Repeated completions estimate the
+chance of a good ending after this error.
 
 Let $h$ denote a prefix and $p$ a fixed continuation policy.
 For $p(h)>0$ write $h\preceq y$ when $y$ extends its words.
@@ -23,12 +22,11 @@ law with a known failure.
 \input{shared/figures/ch09/value}
 
 \sourcepart{02_futures}{26}{37}{Keep every compatible stopped path and renormalize its probability.}{search-prefix}
-The code uses the same placeholder note for every completion
-because the grader never reads it. At \tok{Air} the quotient
-is $q_M/(q_M+q_D)=0.968654$. After the second \tok{Air} the
-only remaining reply is $D$. Appending words cannot remove a
-duplicate. This zero follows from the support and the rule,
-even before we draw a continuation.
+The code can reuse one placeholder note because the verifier
+ignores it. After \tok{Air} the quotient is
+$q_M/(q_M+q_D)=0.968654$. After \tok{Air Air} the only possible
+reply is $D$. This prefix has positive probability and its
+value is exactly zero. Appending words cannot erase a duplicate.
 
 \clearpage
 \subsection*{A fraction and an existence test}
@@ -65,10 +63,10 @@ fixed-sample interval would require a new coverage argument.
 \clearpage
 \subsection*{Change the policy that finishes the work}
 
-We have three usable policies. Load the SFT parent, then
-the last block from the count and strict runs of Chapter~8.
-Here we use training seed zero. Each row starts 1,024 groups
-of eight fresh continuations from a specified prefix.
+Take the SFT policy and the final count and strict policies
+from Chapter~8 at training seed zero. Starting from the same
+prefix, change only the policy that completes it. For each
+policy and prefix draw 1,024 groups of eight fresh continuations.
 
 \sourcepart{02_futures}{40}{55}{Use the same completions to estimate two different targets.}{search-probe}
 \transcript{02_futures}
@@ -82,12 +80,11 @@ The simulation resets its stream for each row. Each row costs
 through the stop, excluding the already supplied prefix and
 any inventory notation.
 
-At the root the count policy beats SFT. Conditional on
-\tok{Air} the ordering reverses. The root probability is a
-product of the chance of opening with \tok{Air} and the chance
-of continuing cleanly. A new policy can raise the first
-factor while lowering the second. An automatic label stored
-without its continuation policy loses that distinction.
+The count policy beats SFT at the root but loses after
+\tok{Air}. We saw the mechanism in Chapter~8. The model opens
+with \tok{Air} more often, then repeats it more often too.
+A label based on continuations therefore needs to record
+which policy supplied them.
 
 \clearpage
 \subsection*{What can binary search locate?}

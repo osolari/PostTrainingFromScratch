@@ -2,10 +2,10 @@
 \section{Two tests against exact answers}
 \label{sec:rl-control}
 
-First hold the policy fixed. How noisy would training be if we had
-to sample? Next remove sampling noise and train the five logits.
-Does the resulting policy attain the value we derived? Keeping the
-experiments separate makes it possible to diagnose either failure.
+At a fixed policy we can measure sampling error against the
+exact gradient. Then we can train the five logits with exact
+gradients and measure the remaining objective gap to the Gibbs
+solution. Each test isolates one source of error.
 
 \subsection*{Predict an error before sampling}
 
@@ -102,9 +102,9 @@ can overshoot, and shared parameters may preclude this optimum.
 
 At step 10 the child sees \tok{Air} first with probability $0.8214$.
 By step 50 this rises to $0.8372$. Yet the probability of the
-demonstration falls from $0.7606$ to $0.7011$. The difference between
-the two curves is exactly $p_z(D)$. Learning to start well and
-learning to continue well are different objectives here.
+demonstration falls from $0.7606$ to $0.7011$. Subtract the two curves.
+The repeat $D$ accounts for the whole gap, growing from about
+$0.0608$ to $0.1361$.
 
 Open \tok{book/saim/ch04/control.html}. Lower $\beta$ from one to
 one half. Follow the split after \tok{Air}, then switch the reward
@@ -123,11 +123,10 @@ objective cannot certify the scorer.
 Keep \tok{book/saim/reference/ch04/control.json} in the companion. It stores
 the reference, token payments, exact prefix values and advantages
 at that reference for both readers, plus the $\beta=1$ optimum.
-Once the policy moves, recompute its values. For DPO, retain the
-identity for $q(y)q(y')>0$~\citep[Eq.~5]{rafailov2023direct}
+The values change with the policy. Chapter~\ref{ch:dpo} will
+recover reward differences from the optimum. For $q(y)q(y')>0$~\citep[Eq.~5]{rafailov2023direct}
 \[
  R(y)-R(y')=\beta\log\frac{p_\beta(y)\,q(y')}{p_\beta(y')\,q(y)} .
 \]
-For PPO we face a more immediate question. If a batch came from
-yesterday's policy, how many updates can we take on it before its
-choices cease to represent today's policy?
+For now, suppose we can afford only 32 samples from the reference.
+What will our gradient estimate miss if a rare reply never appears?

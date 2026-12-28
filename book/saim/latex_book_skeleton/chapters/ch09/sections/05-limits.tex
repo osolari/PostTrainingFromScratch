@@ -2,10 +2,10 @@
 \section{What can we buy with another prediction?}
 \label{sec:search-limits}
 
-The generation limit, the number of attempts and the number
-of times we ask for a revision all allocate compute. They act
-on different random objects. Begin with one draw and vary
-only the number of word predictions allowed, including the stop.
+One extra prediction could finish the current reply, start
+another or revise the work already on the page. First keep a
+single draw and vary the number of word predictions allowed,
+including the stop.
 
 \input{shared/figures/ch09/limits}
 
@@ -67,11 +67,10 @@ on the very first echo.
 \clearpage
 \subsection*{Force a second look at the count}
 
-A forced continuation needs a place where the generator can
-continue. On our four paths the last stop has probability one.
-Masking it would leave no distribution to sample. Instead,
-before taking the second word, instruct the child to recount
-the cards. Require $k$ independent reports in total.
+After the last word the stop has probability one on every
+path. Mask it and there is no distribution left to sample.
+We can still ask for a recount before the second word.
+Require $k$ independent reports in total.
 
 \input{shared/figures/ch09/recount}
 
@@ -92,12 +91,11 @@ a note that agrees with that knowledge. If we required
 every draft note to be correct, the corresponding probability
 would instead be $m(3/4)^k$.
 
-The generation column includes all $k$ reports. Reading
-a discrete note for equality is treated as bookkeeping,
-like counting votes. Charging one extra check per report
-would add $k$ units for the second controller. This toy
-intervention makes the assumptions behind additional
-deliberation visible.
+The generation column includes all $k$ reports. We treat
+checking a discrete note as bookkeeping, like counting votes.
+Charging one extra check per report would add $k$ units for
+the second controller. Either way, recounting cannot change
+the words here. What if the generator could read its revisions?
 
 \clearpage
 \subsection*{What did the extra thinking tokens change?}
@@ -151,10 +149,11 @@ skip the first two evaluations.
 \sourcepart{05_limits}{29}{44}{Reserve the longest possible attempt. Debit the actual length and all paid scores.}{search-budget}
 \transcript[firstline=14,lastline=16]{05_limits}
 
-With 32 units, a strict run after $D_4,M_3,O_4$ has seven
-units left. It needs nine to guarantee a complete next try.
-It must stop before looking at $M_4$. Stopping on the first
-pass spends only seventeen units and returns the same $M_3$.
+Start with 32 units. Checking $D_4,M_3,O_4$ costs nine, eight
+and eight units, leaving seven. We must reserve nine for the
+next attempt, so we stop before looking at $M_4$. Stopping
+at the first pass would spend only seventeen units and return
+the same $M_3$.
 
 Our reserve rule is conservative. We could start a reply
 and risk truncation, but then we would need a new rule

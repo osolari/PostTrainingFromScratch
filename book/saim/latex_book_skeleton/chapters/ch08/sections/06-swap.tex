@@ -2,12 +2,11 @@
 \section{Which policy would we choose?}
 \label{sec:rlvr-swap}
 
-Specify the decision before opening the results. For the child
-card, maximize the chance of a legal play in one fresh draw
-after 512 training attempts. Track $D$ as a secondary endpoint and the
-ordered hit as a separate audit. On the menu both legal play
-and ordered hit have probability $p_M$. We can sum over leaves
-exactly, with no additional evaluation draws.
+Before comparing runs, fix the decision. Choose the policy
+most likely to make a legal play in one fresh draw after 512
+training attempts. Also track $D$ and audit the printed order.
+On this menu legal play and ordered hit both have probability
+$p_M$. Summing over leaves gives these probabilities exactly.
 
 \sourcepart{06_swap}{39}{52}{Check the learned run against Chapter 7 and retain every block for pairing.}{rlvr-study}
 \transcript[firstline=1,lastline=7]{06_swap}
@@ -31,21 +30,19 @@ programmed feedback.
 \clearpage
 \subsection*{Why did the hit rate turn down?}
 
-Stop halfway and the learned policy has climbed to $77.38\%$.
-Another 256 attempts earn a higher mean count score, from
-$1.60292$ to $1.67014$. Over the same interval its hit rate
-falls. The strict policy gains another $2.18$ percentage points
-over the same interval.
+Halfway through training, the learned policy hits $77.38\%$.
+Over the next 256 attempts its mean count reward rises from
+$1.60292$ to $1.67014$ while the hit rate falls. The strict
+policy gains another $2.18$ percentage points in hits.
 
 \input{shared/figures/ch08/paths}
 
-Resolve the change in hit probability into two terms.
-Under the learned head
-the mean opening probability $\bar h=\bar p_M+\bar p_D$
-rises from $0.80956$ to $0.82314$. The echo rises by $0.02630$,
-more than absorbing the gain. Subtract the second change from
-the first to recover the change in hits. This identity works
-on means because the decomposition is linear.
+To locate the loss, write $p_M=h-p_D$ for each policy.
+Under the learned head the mean opening probability
+$\bar h=\bar p_M+\bar p_D$ rises from $0.80956$ to $0.82314$.
+The echo gains $0.02630$, more than absorbing the increase.
+Linearity lets us subtract the two changes in means to recover
+the mean change in hits.
 
 On the strict run the echo initially rises too. The opening
 becomes more common before the repeat loses enough ground at
@@ -67,10 +64,10 @@ would give
 \[
  u_M=\frac{e q_M}{1+(e-1)q_M}\simeq0.7576.
 \]
-The GRPO run exceeds that hit rate. The sequence objective also
-charges for divergence. Its optimum and the maximum success
-rate answer different questions, and the training surrogate
-uses group standardization and a sampled token penalty.
+GRPO exceeds this hit rate without contradicting optimality.
+The sequence objective charges for divergence as well as
+rewarding hits. GRPO optimizes a different surrogate with
+group standardization and a sampled token penalty.
 
 \clearpage
 \subsection*{How much does the seed matter?}
@@ -126,19 +123,18 @@ five-word answers receives full credit.
 Adding $0.1F$ to $L$ recovers half a point of hits and
 removes about half a point of echoes. Its mean hit rate is
 $0.0325$ points above strict, smaller than the paired standard
-error of $0.0860$ points. Meanwhile strict leaves $0.6782$
-points fewer echoes. There is little resolution here for
-ranking these two hit rates. A report that gives only the
-winner would hide the more precisely measured difference.
+error of $0.0860$ points. The strict rule produces $0.6782$
+percentage points fewer echoes. The paired data distinguish the
+echo rates more clearly than the hit rates.
 
 \clearpage
 \subsection*{A ledger of attempts and updates}
 
-Now change one collection choice at a time. The parent for
-each row is strict except that \tok{skip} starts from the
-six-token \tok{cut} protocol. The two budgets are observations
-along the same trajectory. All rows spend 512 attempts per
-seed including discarded records.
+Use strict as the starting protocol and vary one collection
+choice per row. The exception is \tok{skip}, which adds filtering
+to the six-token \tok{cut} protocol. Both budgets refer to points
+on the same trajectory. Every run spends 512 attempts per seed,
+including discarded records.
 
 \transcript[firstline=16,lastline=28]{06_swap}
 
@@ -225,8 +221,9 @@ measures semantic generalization to a new science question.
 \clearpage
 \subsection*{Which parts of a reasoning system used rules?}
 
-In the DeepSeek-R1 report, two routes from the same base model
-are easy to conflate. DeepSeek-R1-Zero applies GRPO to
+A verifier can enter a larger system at several stages. Compare
+the two routes from the same base in the DeepSeek-R1 report.
+DeepSeek-R1-Zero applies GRPO to
 DeepSeek-V3-Base without a supervised cold start. Rule-based
 accuracy and format signals guide the update. The mathematical
 answer checker and the tests used for code problems have
@@ -325,9 +322,9 @@ check and a length effect in the optimizer.
 
 \subsubsection*{What if we let the model try again?}
 
-With $k$ independent attempts of success probability $v$, a
-perfect selector returns a success with probability $1-(1-v)^k$. A loose selector can still pick $D$ when $M$ is
-present. And a correct final number can conceal an invalid
-intermediate step. Chapter~9 separates the quality of a
-single attempt from the quality of the reasoning and the
-procedure that chooses among~attempts.
+So far we have judged one draw at a time. With $k$ independent
+attempts of success probability $v$, a perfect selector succeeds
+with probability $1-(1-v)^k$. A loose selector may still choose
+$D$ over an available $M$. Even a perfect answer checker sees
+only the submitted words. In Chapter~9 we keep the child's work
+as well, so we can check how the cards were counted.

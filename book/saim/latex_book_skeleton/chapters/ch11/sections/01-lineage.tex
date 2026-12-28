@@ -2,10 +2,10 @@
 \section{Which checkpoint taught the student?}
 \label{sec:pipe-lineage}
 
-Ask that question twice. Which checkpoint wrote the examples?
-Which one supplied the weights at the start of the fit? We will
-change the answer to the second question while leaving every
-training example untouched.
+A checkpoint can supply training examples, initial weights
+or both. To see which lessons travel in the weights, we will
+give two students exactly the same examples and change only
+the checkpoint each starts from.
 
 \input{shared/figures/ch11/parents}
 
@@ -73,7 +73,9 @@ Writing the objective as $\log Z-\DKL(p\Vert T)$ shows why the teacher $T$ is un
 
 \transcript[firstline=6,lastline=10]{01_lineage}
 
-The \tok{reward} row holds scores. Exponentiating them alone assumes a uniform reference.
+The \tok{reward} row contains scores. Normalizing their
+exponentials alone would silently replace $s$ with a uniform
+reference.
 
 \clearpage
 \subsection*{Freeze the second word}
@@ -143,8 +145,8 @@ four numbers from a cache can cost zero new generated tokens.
 Someone still had to obtain those numbers.
 
 \begin{keyidea}
-Save the identity of the generator, the exact conditioning
-event and the initial weights separately. A saved trial tells
-us which answers were available. A saved checkpoint tells us
-what could change when the student saw them.
+Save the generator, the conditioning event and the initial
+weights separately. The trial records which answers the
+student saw. To know what it could learn from them, we also
+need the rule that froze the second decision.
 \end{keyidea}

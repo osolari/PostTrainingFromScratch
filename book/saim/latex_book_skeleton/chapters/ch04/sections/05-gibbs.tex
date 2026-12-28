@@ -25,15 +25,14 @@ the menu, $\pi_4(y\mid x)=c_{\mathcal C} q_y$ on every path that it takes, so
  \DKL(p\Vert\pi_4)=\DKL(p\Vert q)-\log c_{\mathcal C}
                    \simeq \DKL(p\Vert q)+3.00452 .
 \]
-We would pay over three nats just to restrict the vocabulary paths
-in this way. The constant leaves the maximizer on the menu unchanged.
-It matters immediately under a hard budget of, say, one nat. That
-budget is feasible relative to $q$ and impossible relative to $\pi_4$
-for any law confined to the menu.
+A budget of one nat covers selection from $q$. Starting from
+$\pi_4$, even the cheapest policy confined to the menu costs over
+three nats. This constant leaves the maximizer on the menu unchanged
+but rules out every such policy under the same budget.
 
 \begin{keyidea}
-Always name both laws. In the optimization experiment that follows,
-we take the four-reply conditional law $q$ as the reference.
+For the rest of this experiment we measure the cost of changing
+the four-reply conditional law $q$.
 \end{keyidea}
 
 \clearpage
@@ -51,9 +50,9 @@ the probability of reaching $s$,
         \DKL\big(p(\cdot\mid s)\Vert q(\cdot\mid s)\big).
  \label{eq:rl-chain}
 \end{align}
-A forced action in both laws costs zero. A single realized log
-ratio can be negative, even though every conditional divergence
-in the second line is nonnegative.
+An action forced under both laws costs zero. A draw with
+$p(a\mid s)<q(a\mid s)$ incurs a negative charge. Averaging under
+$p(\cdot\mid s)$ gives the nonnegative divergence in the second line.
 
 \input{shared/figures/ch04/charges}
 
@@ -121,8 +120,9 @@ the substitution legitimate. Normalizing an infinite series alone
 does not rule out subtracting two infinities.
 
 On our positive menu the five logits realize every $p_\beta$, $\beta>0$.
-Proposition~\ref{prop:rl-bigram} gives a different answer for the
-conditioned bigram. How large can its unavoidable shortfall be?
+The conditioned bigram requires $p_D<p_M$ by
+Proposition~\ref{prop:rl-bigram}. How much does this restriction cost
+when the optimum favors the repeat?
 
 \subsection*{A cost no amount of training can remove}
 

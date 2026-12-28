@@ -2,12 +2,11 @@
 \section{How small is a format bonus?}
 \label{sec:rlvr-bonus}
 
-Reconstruct the sixteen scores in the survey's example
-\citep[App.~E.8]{survey} from two bits.
-Eleven have the right answer and format. Three have only
-the format. Two lack the format. That last statement leaves
-their correctness open. To reproduce the two zero scores we
-must assume that both are also wrong.
+Now turn correctness and format into a single reward.
+In the survey's sixteen replies \citep[App.~E.8]{survey},
+eleven satisfy both tests and three satisfy only the format
+test. The two unformatted answers could still be correct.
+The two zero scores require us to assume both are wrong.
 
 \input{shared/figures/ch08/cells}
 
@@ -25,10 +24,10 @@ early would turn the first weight into $0.67708$.
 \sourcepart{03_bonus}{13}{21}{Reconstruct the sixteen payments, then supply the missing kind of answer.}{rlvr-quad}
 \transcript[firstline=1,lastline=4]{03_bonus}
 
-The seventeenth writer simply submits \tok{2}. This answer earns
-one point. The changed mean and scale reach all sixteen other
-writers. The first writer's weight falls even though the grader
-has changed no earlier verdict.
+A seventeenth writer submits \tok{2}, the missing combination
+of a correct value and no prefix. It earns one point. The mean
+and scale change for everyone. The first answer keeps its score
+but now carries less weight in the update.
 
 \clearpage
 \subsection*{When does a bonus reverse the ranking?}
@@ -56,8 +55,9 @@ and it detects the echo. What can it repair?
 
 In order $M,O,I,D$, the blended payment is
 $(1+\lambda,\lambda,\lambda,1)$. With $\lambda=0.1$, $D$
-still beats the two unrelated word sets. At $\lambda=1$
-something special happens. On these four leaves,
+still beats the two unrelated word sets. At $\lambda=1$ the two weak
+checks together reproduce the strict reward up to a constant
+on these four leaves,
 \[
                         L+F=1+V.
 \]

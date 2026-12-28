@@ -21,8 +21,9 @@ increments. Factoring the original normalizer out of the new one gives
 \begin{equation}\label{eq:relative-change}
  \log\frac{p'_j}{p_j}=\delta_j-\log\mathbb E_{J\sim p}\exp(\delta_J).
 \end{equation}
-Here the log normalizer increases by about $0.3815$, exceeding
-$0.3125$. Even the sign of the logit change can be misleading.
+Here the log normalizer rises by about $0.3815$. The increase of
+$0.3125$ in the logit for \tok{spreads} falls short by $0.0690$ nats.
+That shortfall is the drop in its opening log probability.
 
 \subsection*{Where six errors meet}
 
@@ -38,8 +39,9 @@ perform this matrix product without storing the zeros.
 \clearpage
 \subsection*{Which perturbations can the data detect?}
 
-The gradient measures the first-order effect of a step. Can a direction
-with zero slope still change the loss? Fix a matrix $U$ of the
+The zero student row and the zero sum of each gradient row have
+different causes. Can we tell which zero slopes reflect directions
+along which the loss stays constant? Fix a matrix $U$ of the
 same shape as $\Theta$ and consider $\Theta+\eta U$. At position $t$,
 write $p_t$ for the probability vector and $v_t$ for the corresponding
 row of $XU$, both viewed as~columns.
@@ -85,8 +87,9 @@ rows both use the start marker, but have different audience columns.
 In a zero linear combination, the ten distinct word columns first
 force ten coefficients to vanish. The two tag columns then force the
 remaining two to vanish. Thus the Hessian rank is $15\cdot12=180$.
-Of its $288-180$ null directions, 33 are invisible everywhere. This leaves
-$255-180=75$ independent directions modulo that global ambiguity.
+Of the $288-180$ null directions, 33 are invisible everywhere.
+The remaining $255-180=75$ independent directions, modulo that global
+ambiguity, can change predictions at contexts outside the batch.
 
 \begin{keyidea}
 A direction with zero curvature here leaves the entire observed loss

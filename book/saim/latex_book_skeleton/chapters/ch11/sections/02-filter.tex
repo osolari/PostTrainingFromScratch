@@ -2,10 +2,10 @@
 \section{What does a filter teach?}
 \label{sec:pipe-filter}
 
-Try the last four draws in Table~\ref{tab:pipe-lists}. Keep the
-first occurrence of the highest AI score in each group. Preserve
-the original position, since an identical string later in the list
-could have a different inventory note.
+Use draws 3 through 6 from each SFT list in
+Table~\ref{tab:pipe-lists}. Keep the first occurrence of the
+highest AI score. Save its position. A later copy of the same
+words can carry a different note.
 
 \sourcepart{02_filter}{19}{27}{Select positions first. Python's maximum returns the first maximizer. Reject an incomplete group.}{pipe-select}
 
@@ -13,9 +13,9 @@ could have a different inventory note.
 
 \input{shared/figures/ch11/miss}
 
-The kept set contains $992/1024=96.875\%$ demonstrations.
-It also contains four repetitions. To explain both numbers,
-take $k\ge1$ independent draws $Y_1,\ldots,Y_k$ from a common
+The filter kept $992/1024=96.875\%$ demonstrations and
+four echoes. How can an echo win? To calculate the
+probability of each outcome, take $k\ge1$ independent draws $Y_1,\ldots,Y_k$ from a common
 law $p$. Write $B_i=\sum_{j:u_j<u_i}p_j$. Since different replies
 have distinct scores, the winning reply has law
 \begin{equation}\label{eq:pipe-max}
@@ -48,10 +48,11 @@ Plug in $w=W_k(s)$ and evaluate the resulting student once.
 
 \transcript[firstline=5,lastline=9]{02_filter}
 
-At $k=4$ the student loses 2.40 percentage points relative to
-search. Yet it has room to match the search \emph{pass rate}.
-Setting $\omega_A=W_4(s)_M/(1-e)$ would suffice. That would change
-the balance between the openings relative to the training set.
+At $k=4$ the fitted student trails search by 2.40 percentage
+points. Maximum likelihood matches the winners' opening
+frequencies. To match their \emph{pass rate} instead, set
+$\omega_A=W_4(s)_M/(1-e)$. That requires opening with
+\tok{Air} more often than the winners do.
 
 At $k=5$ the gap becomes unavoidable even with a different loss.
 Search beats the ceiling $1-e$ when $(1-s_M)^k<e$. Since
@@ -108,10 +109,11 @@ replies produce different training laws.
 \clearpage
 \subsection*{Who writes the second draft?}
 
-In STaR, a failed attempt can receive a hint. Supply the correct
-answer, ask for a rationale, check the answer again and keep the
-successful explanation. Remove the hint from the training input.
-The current model generates. Each fit starts from the original
+STaR gives the current model a second chance after a failure.
+Supply the correct answer as a hint, ask for a rationale, check
+the answer again and keep the successful explanation. Remove
+the hint from the training input. The current model writes the
+examples, but each fit starts from the original
 model~\citep[Algorithm~1]{star}.
 
 \input{shared/figures/ch11/hint}
@@ -174,7 +176,8 @@ a different objective.
 
 \transcript[firstline=10,lastline=14]{02_filter}
 
-This is the stack from the opening page. With seed zero, 31
-of 32 winners over four rounds are $M$. None is $D$. Even so,
-each round increases $p_D$. We can now ask whether a teacher
-who also gives probabilities to the alternatives can do better.
+The first row gives the eight worksheets from the opening
+page. With seed zero, 31 of 32 winners across four rounds are
+$M$. None is $D$. Yet every update makes the student start
+with \tok{Air} more often, raising $p_D$. Would teaching
+it the full distribution help?

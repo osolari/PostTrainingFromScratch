@@ -1,73 +1,73 @@
 chapter,step,reader_task,status,program,editorial_review
-01,01,Fit three lines and count the identifiable logit directions,draft,ch01/01_main-chapter-code/step_01_model.py,C022
-01,02,Score terminated strings and bound the mass of unfinished paths,draft,ch01/01_main-chapter-code/step_02_score.py,C022
-01,03,Distinguish a comparison from a win probability and a verifier score,draft,ch01/01_main-chapter-code/step_03_records.py,C022
-01,04,Trace six gradients and derive the curvature of the observed design,draft,ch01/01_main-chapter-code/step_04_gradient.py,C022
-01,05,Test the common shift and predict both margin slopes analytically,draft,ch01/01_main-chapter-code/step_05_audience.py,C022
-01,06,Plot both margins at four step sizes and restore shared weights,draft,ch01/01_main-chapter-code/step_06_update.py,C022
-02,01,Separate conversation content and wording before splitting,draft,ch02/01_main-chapter-code/step_01_dialogues.py,C022
-02,02,"Shift the labels and mask prompts, roles and padding",draft,ch02/01_main-chapter-code/step_02_masks.py,C022
-02,03,Compute the Paris token loss and compare batch weightings,draft,ch02/01_main-chapter-code/step_03_loss.py,C022
-02,04,"Train, save and replay a supervised checkpoint",draft,ch02/01_main-chapter-code/step_04_train.py,C022
-02,05,"Test low-rank initialization, scaling and weight merging",draft,ch02/01_main-chapter-code/step_05_lora.py,C022
-02,06,Compare data mixtures and freeze a common SFT parent,draft,ch02/01_main-chapter-code/step_06_compare.py,C022
-03,01,Retain ties and disagreements about valid answers,draft,ch03/01_main-chapter-code/step_01_votes.py,C022
-03,02,Derive pair and ranking probabilities and test shift invariance,draft,ch03/01_main-chapter-code/step_02_choices.py,C022
-03,03,Fit a scalar reward head on training pairs,draft,ch03/01_main-chapter-code/step_03_head.py,C022
-03,04,Differentiate the sky ranking and reverse the pair,draft,ch03/01_main-chapter-code/step_04_reverse.py,C022
-03,05,"Audit calibration, length sensitivity and held-out ranking",draft,ch03/01_main-chapter-code/step_05_audit.py,C022
-03,06,Compare best-of-N selection and filtered fine-tuning,draft,ch03/01_main-chapter-code/step_06_select.py,C022
-04,01,Enumerate a token decision tree and its sequence actions,draft,ch04/01_main-chapter-code/step_01_tree.py,C022
-04,02,Compute the exact score-function gradient,draft,ch04/01_main-chapter-code/step_02_scores.py,C022
-04,03,"Calculate values, advantages and baseline invariance",draft,ch04/01_main-chapter-code/step_03_values.py,C022
-04,04,Derive temporal differences and generalized advantages,draft,ch04/01_main-chapter-code/step_04_gae.py,C022
-04,05,Solve the KL-regularized optimum and check its support,draft,ch04/01_main-chapter-code/step_05_gibbs.py,C022
-04,06,Compare sampled gradients and the enumerated optimum,draft,ch04/01_main-chapter-code/step_06_control.py,C022
-05,01,"Trace current, sampling and reference policies, scorer and critic",draft,ch05/01_main-chapter-code/step_01_roles.py,C022
-05,02,Collect rollouts and verify initial policy ratios,draft,ch05/01_main-chapter-code/step_02_rollouts.py,C022
-05,03,Add terminal reward to the token penalties and compute returns,draft,ch05/01_main-chapter-code/step_03_returns.py,C022
-05,04,Plot the clipped objective for each advantage sign,draft,ch05/01_main-chapter-code/step_04_clip.py,C022
-05,05,Implement minibatch updates with restart and stability checks,draft,ch05/01_main-chapter-code/step_05_train.py,C022
-05,06,Measure independent quality and retention along the RLHF run,draft,ch05/01_main-chapter-code/step_06_pipeline.py,C022
-06,01,Invert the regularized optimum to recover implicit rewards,draft,ch06/01_main-chapter-code/step_01_inverse.py,C022
-06,02,Derive DPO by canceling the normalization for a shared prompt,draft,ch06/01_main-chapter-code/step_02_edges.py,C022
-06,03,Compute the sky margin and the logistic gradient weight,draft,ch06/01_main-chapter-code/step_03_margin.py,C022
-06,04,Cache reference scores and test equality and pair reversal,draft,ch06/01_main-chapter-code/step_04_cache.py,C022
-06,05,Trace absolute likelihoods beside a rising relative margin,draft,ch06/01_main-chapter-code/step_05_drift.py,C022
-06,06,Compare DPO and PPO pipelines and diagnose targeted variants,draft,ch06/01_main-chapter-code/step_06_pipelines.py,C022
-07,01,Derive sequence gradients from token scores,draft,ch07/01_main-chapter-code/step_01_sequences.py,C022
-07,02,Compare moving and greedy-response baselines,draft,ch07/01_main-chapter-code/step_02_anchors.py,C022
-07,03,Implement RLOO and check its leave-one-out expectation,draft,ch07/01_main-chapter-code/step_03_rloo.py,C022
-07,04,Center group rewards and implement clipped GRPO updates,draft,ch07/01_main-chapter-code/step_04_grpo.py,C022
-07,05,Compute both estimators on eight radii and an all-equal group,draft,ch07/01_main-chapter-code/step_05_radii.py,C022
-07,06,"Compare PPO, RLOO and GRPO with a fixed scorer",draft,ch07/01_main-chapter-code/step_06_groups.py,C022
-08,01,Define exactly what a verifier can certify,draft,ch08/01_main-chapter-code/step_01_contract.py,C022
-08,02,Distinguish minimizer and minimum and test malformed inputs,draft,ch08/01_main-chapter-code/step_02_extract.py,C022
-08,03,Recompute sixteen scores and perturb the format bonus,draft,ch08/01_main-chapter-code/step_03_bonus.py,C022
-08,04,Predict and measure groups without a relative signal,draft,ch08/01_main-chapter-code/step_04_signal.py,C022
-08,05,Connect a verifier to the trainer and vary rollout settings,draft,ch08/01_main-chapter-code/step_05_protocol.py,C022
-08,06,Compare reward sources and trace DAPO interventions,draft,ch08/01_main-chapter-code/step_06_swap.py,C022
-09,01,Separate correct outcomes from valid intermediate steps,draft,ch09/01_main-chapter-code/step_01_traces.py,C022
-09,02,Estimate step labels with a frozen continuation policy,draft,ch09/01_main-chapter-code/step_02_futures.py,C022
-09,03,Fit a process scorer and compare aggregation rules,draft,ch09/01_main-chapter-code/step_03_marks.py,C022
-09,04,"Count calls in voting, reranking and bounded search",draft,ch09/01_main-chapter-code/step_04_search.py,C022
-09,05,Measure response length and the cost of budget forcing,draft,ch09/01_main-chapter-code/step_05_limits.py,C022
-09,06,"Compare candidate coverage, selection and single-draw accuracy",draft,ch09/01_main-chapter-code/step_06_pools.py,C022
-10,01,"Trace the provenance of critiques, demonstrations and scores",draft,ch10/01_main-chapter-code/step_01_records.py,C022
-10,02,Run critique and revision and map the two Constitutional AI stages,draft,ch10/01_main-chapter-code/step_02_revise.py,C022
-10,03,Normalize the coworker judgments and reverse candidate positions,draft,ch10/01_main-chapter-code/step_03_judge.py,C022
-10,04,Route common AI judgments to reward learning and DPO,draft,ch10/01_main-chapter-code/step_04_fit.py,C022
-10,05,Compare iterative self-reward with previous-policy self-play,draft,ch10/01_main-chapter-code/step_05_rounds.py,C022
-10,06,Audit human agreement and independent quality over rounds,draft,ch10/01_main-chapter-code/step_06_audit.py,C022
-11,01,"Record checkpoint ancestry, dataset versions and stage budgets",draft,ch11/01_main-chapter-code/step_01_lineage.py,C022
-11,02,Filter trajectories and trace STaR and ReST iterations,draft,ch11/01_main-chapter-code/step_02_filter.py,C022
-11,03,Compare response imitation and teacher distribution matching,draft,ch11/01_main-chapter-code/step_03_distill.py,C022
-11,04,Measure each stage of a mixed reasoning and supervision recipe,draft,ch11/01_main-chapter-code/step_04_mixed.py,C022
-11,05,Map public training recipes and flag unknown details,draft,ch11/01_main-chapter-code/step_05_recipes.py,C022
-11,06,Replay the pipeline and evaluate students without search,draft,ch11/01_main-chapter-code/step_06_train.py,C022
-12,01,Freeze an evaluation suite and test for leakage,draft,ch12/01_main-chapter-code/step_01_protocol.py,C022
-12,02,Pair outcomes by prompt and seed and estimate uncertainty,draft,ch12/01_main-chapter-code/step_02_paired.py,C022
-12,03,Trace proxy reward and independent quality under optimization,draft,ch12/01_main-chapter-code/step_03_pressure.py,C022
-12,04,"Account for training, teacher and inference costs",draft,ch12/01_main-chapter-code/step_04_costs.py,C022
-12,05,Design a test of capability elicitation and acquisition,draft,ch12/01_main-chapter-code/step_05_transfer.py,C022
-12,06,Return to the two audiences and choose a method under budget,draft,ch12/01_main-chapter-code/step_06_decide.py,C022
+01,01,Fit three lines and count the identifiable logit directions,draft,ch01/01_main-chapter-code/step_01_model.py,C023
+01,02,Score terminated strings and bound the mass of unfinished paths,draft,ch01/01_main-chapter-code/step_02_score.py,C023
+01,03,Distinguish a comparison from a win probability and a verifier score,draft,ch01/01_main-chapter-code/step_03_records.py,C023
+01,04,Trace six gradients and derive the curvature of the observed design,draft,ch01/01_main-chapter-code/step_04_gradient.py,C023
+01,05,Test the common shift and predict both margin slopes analytically,draft,ch01/01_main-chapter-code/step_05_audience.py,C023
+01,06,Plot both margins at four step sizes and restore shared weights,draft,ch01/01_main-chapter-code/step_06_update.py,C023
+02,01,Separate conversation content and wording before splitting,draft,ch02/01_main-chapter-code/step_01_dialogues.py,C023
+02,02,"Shift the labels and mask prompts, roles and padding",draft,ch02/01_main-chapter-code/step_02_masks.py,C023
+02,03,Compute the Paris token loss and compare batch weightings,draft,ch02/01_main-chapter-code/step_03_loss.py,C023
+02,04,"Train, save and replay a supervised checkpoint",draft,ch02/01_main-chapter-code/step_04_train.py,C023
+02,05,"Test low-rank initialization, scaling and weight merging",draft,ch02/01_main-chapter-code/step_05_lora.py,C023
+02,06,Compare data mixtures and freeze a common SFT parent,draft,ch02/01_main-chapter-code/step_06_compare.py,C023
+03,01,Retain ties and disagreements about valid answers,draft,ch03/01_main-chapter-code/step_01_votes.py,C023
+03,02,Derive pair and ranking probabilities and test shift invariance,draft,ch03/01_main-chapter-code/step_02_choices.py,C023
+03,03,Fit a scalar reward head on training pairs,draft,ch03/01_main-chapter-code/step_03_head.py,C023
+03,04,Differentiate the sky ranking and reverse the pair,draft,ch03/01_main-chapter-code/step_04_reverse.py,C023
+03,05,"Audit calibration, length sensitivity and held-out ranking",draft,ch03/01_main-chapter-code/step_05_audit.py,C023
+03,06,Compare best-of-N selection and filtered fine-tuning,draft,ch03/01_main-chapter-code/step_06_select.py,C023
+04,01,Enumerate a token decision tree and its sequence actions,draft,ch04/01_main-chapter-code/step_01_tree.py,C023
+04,02,Compute the exact score-function gradient,draft,ch04/01_main-chapter-code/step_02_scores.py,C023
+04,03,"Calculate values, advantages and baseline invariance",draft,ch04/01_main-chapter-code/step_03_values.py,C023
+04,04,Derive temporal differences and generalized advantages,draft,ch04/01_main-chapter-code/step_04_gae.py,C023
+04,05,Solve the KL-regularized optimum and check its support,draft,ch04/01_main-chapter-code/step_05_gibbs.py,C023
+04,06,Compare sampled gradients and the enumerated optimum,draft,ch04/01_main-chapter-code/step_06_control.py,C023
+05,01,"Trace current, sampling and reference policies, scorer and critic",draft,ch05/01_main-chapter-code/step_01_roles.py,C023
+05,02,Collect rollouts and verify initial policy ratios,draft,ch05/01_main-chapter-code/step_02_rollouts.py,C023
+05,03,Add terminal reward to the token penalties and compute returns,draft,ch05/01_main-chapter-code/step_03_returns.py,C023
+05,04,Plot the clipped objective for each advantage sign,draft,ch05/01_main-chapter-code/step_04_clip.py,C023
+05,05,Implement minibatch updates with restart and stability checks,draft,ch05/01_main-chapter-code/step_05_train.py,C023
+05,06,Measure independent quality and retention along the RLHF run,draft,ch05/01_main-chapter-code/step_06_pipeline.py,C023
+06,01,Invert the regularized optimum to recover implicit rewards,draft,ch06/01_main-chapter-code/step_01_inverse.py,C023
+06,02,Derive DPO by canceling the normalization for a shared prompt,draft,ch06/01_main-chapter-code/step_02_edges.py,C023
+06,03,Compute the sky margin and the logistic gradient weight,draft,ch06/01_main-chapter-code/step_03_margin.py,C023
+06,04,Cache reference scores and test equality and pair reversal,draft,ch06/01_main-chapter-code/step_04_cache.py,C023
+06,05,Trace absolute likelihoods beside a rising relative margin,draft,ch06/01_main-chapter-code/step_05_drift.py,C023
+06,06,Compare DPO and PPO pipelines and diagnose targeted variants,draft,ch06/01_main-chapter-code/step_06_pipelines.py,C023
+07,01,Derive sequence gradients from token scores,draft,ch07/01_main-chapter-code/step_01_sequences.py,C023
+07,02,Compare moving and greedy-response baselines,draft,ch07/01_main-chapter-code/step_02_anchors.py,C023
+07,03,Implement RLOO and check its leave-one-out expectation,draft,ch07/01_main-chapter-code/step_03_rloo.py,C023
+07,04,Center group rewards and implement clipped GRPO updates,draft,ch07/01_main-chapter-code/step_04_grpo.py,C023
+07,05,Compute both estimators on eight radii and an all-equal group,draft,ch07/01_main-chapter-code/step_05_radii.py,C023
+07,06,"Compare PPO, RLOO and GRPO with a fixed scorer",draft,ch07/01_main-chapter-code/step_06_groups.py,C023
+08,01,Define exactly what a verifier can certify,draft,ch08/01_main-chapter-code/step_01_contract.py,C023
+08,02,Distinguish minimizer and minimum and test malformed inputs,draft,ch08/01_main-chapter-code/step_02_extract.py,C023
+08,03,Recompute sixteen scores and perturb the format bonus,draft,ch08/01_main-chapter-code/step_03_bonus.py,C023
+08,04,Predict and measure groups without a relative signal,draft,ch08/01_main-chapter-code/step_04_signal.py,C023
+08,05,Connect a verifier to the trainer and vary rollout settings,draft,ch08/01_main-chapter-code/step_05_protocol.py,C023
+08,06,Compare reward sources and trace DAPO interventions,draft,ch08/01_main-chapter-code/step_06_swap.py,C023
+09,01,Separate correct outcomes from valid intermediate steps,draft,ch09/01_main-chapter-code/step_01_traces.py,C023
+09,02,Estimate step labels with a frozen continuation policy,draft,ch09/01_main-chapter-code/step_02_futures.py,C023
+09,03,Fit a process scorer and compare aggregation rules,draft,ch09/01_main-chapter-code/step_03_marks.py,C023
+09,04,"Count calls in voting, reranking and bounded search",draft,ch09/01_main-chapter-code/step_04_search.py,C023
+09,05,Measure response length and the cost of budget forcing,draft,ch09/01_main-chapter-code/step_05_limits.py,C023
+09,06,"Compare candidate coverage, selection and single-draw accuracy",draft,ch09/01_main-chapter-code/step_06_pools.py,C023
+10,01,"Trace the provenance of critiques, demonstrations and scores",draft,ch10/01_main-chapter-code/step_01_records.py,C023
+10,02,Run critique and revision and map the two Constitutional AI stages,draft,ch10/01_main-chapter-code/step_02_revise.py,C023
+10,03,Normalize the coworker judgments and reverse candidate positions,draft,ch10/01_main-chapter-code/step_03_judge.py,C023
+10,04,Route common AI judgments to reward learning and DPO,draft,ch10/01_main-chapter-code/step_04_fit.py,C023
+10,05,Compare iterative self-reward with previous-policy self-play,draft,ch10/01_main-chapter-code/step_05_rounds.py,C023
+10,06,Audit human agreement and independent quality over rounds,draft,ch10/01_main-chapter-code/step_06_audit.py,C023
+11,01,"Record checkpoint ancestry, dataset versions and stage budgets",draft,ch11/01_main-chapter-code/step_01_lineage.py,C023
+11,02,Filter trajectories and trace STaR and ReST iterations,draft,ch11/01_main-chapter-code/step_02_filter.py,C023
+11,03,Compare response imitation and teacher distribution matching,draft,ch11/01_main-chapter-code/step_03_distill.py,C023
+11,04,Measure each stage of a mixed reasoning and supervision recipe,draft,ch11/01_main-chapter-code/step_04_mixed.py,C023
+11,05,Map public training recipes and flag unknown details,draft,ch11/01_main-chapter-code/step_05_recipes.py,C023
+11,06,Replay the pipeline and evaluate students without search,draft,ch11/01_main-chapter-code/step_06_train.py,C023
+12,01,Freeze an evaluation suite and test for leakage,draft,ch12/01_main-chapter-code/step_01_protocol.py,C023
+12,02,Pair outcomes by prompt and seed and estimate uncertainty,draft,ch12/01_main-chapter-code/step_02_paired.py,C023
+12,03,Trace proxy reward and independent quality under optimization,draft,ch12/01_main-chapter-code/step_03_pressure.py,C023
+12,04,"Account for training, teacher and inference costs",draft,ch12/01_main-chapter-code/step_04_costs.py,C023
+12,05,Design a test of capability elicitation and acquisition,draft,ch12/01_main-chapter-code/step_05_transfer.py,C023
+12,06,Return to the two audiences and choose a method under budget,draft,ch12/01_main-chapter-code/step_06_decide.py,C023

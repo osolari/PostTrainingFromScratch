@@ -2,12 +2,11 @@
 \section{Who checks the judge?}
 \label{sec:feedback-audit}
 
-Return to the original worksheet. Suppose the judge sees
-$M_3$ followed by $D_4$ and chooses $M_3$. On the recorded
-ballot the choice agrees with the other presentation.
-Under $V$ it succeeds. Under the three local rules it fails.
-With only those two draws, no judge could have returned a
-fully valid submission.
+Restore the inventory notes on the opening pair. Both ballots
+favored the words of $M_3$ over those of $D_4$. The winner
+passes $V$ but fails the local check on the note. Even a judge
+who could read both notes would have no fully valid submission
+to return.
 
 \input{shared/figures/ch10/checks}
 
@@ -84,11 +83,11 @@ optimization of a judge.
 \clearpage
 \subsection*{Can the same mistake pass two checks?}
 
-For a test of order sensitivity keep only SFT audit pairs
-with exactly one $M$ in the first two positions. This gives
-491 pairs. Sixteen pair $M$ with $D$. The count judge
-with bonus $0.4$ gets those same sixteen wrong in both
-orders. It gets the others right in both orders.
+In the SFT audit, 491 lists have exactly one $M$ among the
+first two draws. Its rival is $D$ in sixteen of them. With a
+position bonus of $0.4$, the count judge gets these sixteen
+comparisons wrong in both orders and all the others right
+in both orders.
 
 \transcript[firstline=14,lastline=14]{06_audit}
 
@@ -224,6 +223,7 @@ two jobs. A better grade can come from a different answer,
 a different rubric or a different population of candidates.
 \end{keyidea}
 
-Chapter~11 takes those records into a complete training
-pipeline. Suppose we retain only the chosen replies and
-teach a smaller student. Which mistakes will survive the filter?
+Leave the audit lists untouched. Chapter~11 uses the revised
+policy $s$ and the fitted score $u$ to teach a smaller model.
+If we keep only the winners, can that model learn to repeat a
+word more often than before?

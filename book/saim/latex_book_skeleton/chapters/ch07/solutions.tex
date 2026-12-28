@@ -34,8 +34,8 @@ noise into an already constant product.
 Since $R-m'=(1-a)(R-m)$ and the old $m$ is fixed given
 the history $\mathcal H$, we have $\E[ms\mid\mathcal H]=0$.
 The conditional mean is $(1-a)g$ for $g=\E[Rs\mid\mathcal H]$.
-The bias is $-ag$. Detachment leaves the dependence
-on this draw intact. Use the stored $m$ for the gradient, then
+The bias is $-ag$. Even after detachment, $m'$ still
+contains a fraction $a$ of this reply's reward. Use the stored $m$ for the gradient, then
 update the running mean for the next draw.
 
 \workedanswer{group-copy}

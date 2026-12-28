@@ -10,14 +10,15 @@ A physics student takes the child's seat. What will the model say?}
 
 \input{shared/figures/ch12/seat}
 
-Chapter~\ref{ch:pipeline} saved every example, every update and
-the final probabilities. We could replay that experiment a
-million times and still leave the lower right cell empty.
+The physics student is our second reader from Chapter~1.
+The student model we trained in Chapter~\ref{ch:pipeline}
+has a distribution for the child alone. Replaying every
+update still leaves the lower right cell empty.
 
-Here is a way to see the problem. Write two programs that
-agree on \emph{every} Chapter~11 prediction. Give them the
-same questions at test time. One program will raise the average
-score across the two readers. The other will lower it.
+We will build two programs that agree on \emph{every}
+Chapter~11 prediction. Let both readers ask about the sky
+equally often. Compared with the revised parent, one program
+raises the average score and the other lowers it.
 
 \begin{objectives}
 Separate the effect of training from the effect of choosing a

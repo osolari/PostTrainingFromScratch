@@ -42,8 +42,9 @@ One prefix permits a repetition and the other requires
 \clearpage
 \subsection*{Which distribution lives on this tree?}
 
-Return to $\pi_4$, the SFT checkpoint. The two policies trained on
-filtered examples in Chapter~\ref{ch:reward} stay on the shelf.
+Set aside both policies trained on filtered replies in
+Chapter~\ref{ch:reward}. How does conditioning $\pi_4$ on a
+complete menu reply change the odds of its first word?
 Let $m(u)$ be the mass under $\pi_4$ of all menu replies beginning
 with prefix $u$. For the empty prefix $\varnothing$, write
 $c_{\mathcal C}=m(\varnothing)=\pi_4(\mathcal C\mid x)$. For $m(u)>0$ at a live prefix,
@@ -60,8 +61,9 @@ includes the probability of stopping.
 \sourcepart{01_tree}{23}{34}{Normalize the complete likelihoods, then recover the two rows.}{rl-tree}
 \transcript[firstline=1,lastline=5]{01_tree}
 
-Here $H$ denotes the matched opening. The last line masks the root
-to three words and the fork to two. Let $L(u)$ be the probability of
+Here $H$ is the opening \tok{Air}. Masking to three words at the
+root and two at $H$ gives the last line. Why do the probabilities
+differ? Let $L(u)$ be the probability of
 finishing on the menu given $u$ under $\pi_4$. By Bayes' rule,
 $q(a\mid u)=p_4(a\mid u,x)L(ua)/L(u)$, with $p_4$ the raw token law.
 Local masking agrees exactly when the positive $L(ua)$ are equal.
@@ -101,5 +103,5 @@ degrees of freedom.
 The program repeats the calculation for the student, swapping the
 roles of the two sky answers. In that context $H$ is \tok{Rayleigh}.
 By symmetry the numbers agree in role order. We train only the
-child's five logits in this chapter. The original table remains
-available for a separate derivative check.
+child's five logits in this chapter. We will also check how changing
+the original table affects the same four probabilities.

@@ -2,10 +2,10 @@
 \section{Does the scorer generalize to new pairs?}
 \label{sec:rm-audit}
 
-Keep the six training rows out of the following three checks. Each
-check uses a new set of constructed votes under both tags. We keep
-the policy, feature map and fitted weights fixed. The checks are
-designed to diagnose different errors.
+The fit matches all six training fractions. Now freeze the policy,
+features and weights. Change the wording of the question, change
+the topic, then introduce the repeated word. Each test uses fresh
+constructed votes for both readers.
 
 \begin{table}[!ht]
 \centering
@@ -46,11 +46,12 @@ changed input. It assigns the extra occurrence a positive weight.
 \clearpage
 \subsection*{A correct majority can conceal a probability error}
 
-Report accuracy per decisive vote, giving half credit to a predicted
-tie. Also report the mean prediction, observed left fraction, mean
-squared probability error against individual binary labels (the
-Brier score), and mean negative log likelihood in nats. The first
-row below is an in-sample diagnostic.
+On \tok{again} the model still picks the majority answer. How
+well does it predict an individual vote? Read the first row as a
+training check. The program reports accuracy per decisive vote
+(half credit for a predicted tie), mean prediction, observed left
+fraction, mean squared error on binary votes (Brier score) and
+mean negative log likelihood in nats.
 
 \transcript[lastline=5]{05_audit}
 
@@ -90,10 +91,10 @@ of a second rule that we will now construct.
 
 \transcript[firstline=6]{05_audit}
 
-An extra word can leave the score unchanged. Changing one word
-without increasing length can double it. Here the score responds to the count of the matched cue. This test isolates
-the effect on the program. It says little about a person's taste
-for longer answers.
+Adding \tok{around} leaves the score unchanged. Replacing
+\tok{spreads} with \tok{Air} doubles it at fixed length. This
+isolates what the program rewards. A claim about how readers
+respond to length would require their judgments.
 
 \subsection*{Two scorers that agree on every training vote}
 
@@ -113,7 +114,7 @@ $\lambda<w_1$, ties it at $w_1$ and loses above that value.
 
 \input{shared/figures/ch03/extension}
 
-We designed this alternative after considering the repetition failure.
-It still fails on ice and still rewards repetitions of the other cue.
-A fair test of a proposed repair would reserve further prompts and
-responses that did not guide its design.
+We chose the penalty after seeing the repetition failure. It still
+fails on ice and rewards repetitions of the other cue. To assess
+the repair fairly we would need fresh prompts and replies. We can
+already ask how often the two rules disagree on a fixed menu.

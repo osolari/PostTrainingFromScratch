@@ -2,21 +2,19 @@
 \section{What does one good edit teach?}
 \label{sec:feedback-revise}
 
-A constitution gives the critic a written basis for its
-judgment. Take one clause from our instructions, the rule
-against repetition. Ask for the smallest repair. Here is the
-draft followed by the first call's critique and revision.
+A constitution states the principles a critic should apply.
+Our instruction includes one we can test with a single deletion.
+It asks for an answer free of repeated words. Here are the
+draft, the first call's critique and its proposed repair.
 
 \transcript[firstline=1,lastline=3]{02_revise}
 
 \input{shared/figures/ch10/erase}
 
-Both calls proposed the same edited string. Store the first
-response. Apply it whenever the exact same draft occurs.
-For the other three strings use the identity edit. We have
-one model-generated correction and a rule for reusing it.
-The ice sentence survives because our replay changes only
-$D$. The editor never received $I$ for revision.
+Both calls returned the same revision. Save the first and
+reuse it for every occurrence of $D$. Leave the other three
+strings untouched. This explains why the ice sentence survives
+every replay. The editor never saw $I$ as a draft to revise.
 
 \sourcepart{02_revise}{10}{16}{Limit the scope of the edit. Refuse a missing critique or a different revision.}{feedback-edit}
 
@@ -79,8 +77,8 @@ by that mass to get its conditional probability on the menu.
 
 \input{shared/figures/ch10/odds}
 
-Take the ratio. The normalization and all the common path
-factors cancel, leaving
+Compare the echo with the demonstration. They share the
+menu denominator and all but one transition, so
 \[
  \frac{p_D}{p_M}
  =p_\theta(\tok{Air}\mid\tok{Air},\text{child}).
@@ -96,11 +94,11 @@ The unrestricted probability of the stopped sentence rises
 from $0.030534$ to $0.030540$. More mass moves onto the menu
 than the fall in $M$'s share can offset.
 
-Two controls matter here. The change from the parent includes
-the effects of training again on a restricted set of answers.
-Comparing the two copies isolates the effect of the edit under
-our token averaging convention. A training set with no echoes
-still leaves the trained model positive probability of an echo.
+Which change can we attribute to editing? Both copies had
+another step on a restricted set of answers. Comparing either
+with the parent includes that effect. Comparing the copies
+isolates the deletion under our token averaging convention.
+Even after editing, echoes remain possible.
 
 Write $s$ for the revised model conditioned on the four
 stopped replies. We will keep $s$ as a reference for preference
@@ -134,7 +132,6 @@ The policy learned from that reward. Figure~2 of the paper
 compares crowdworker Elo scores for harmlessness at similar
 helpfulness across 52B runs. It gives no annotation costs.
 
-In the sky experiment we retain the original $q$ lists for
-\emph{both} training stages. The next section reuses those
-pairs with an AI judge. Sampling fresh pairs from $s$ would
-also change how frequently the judge sees an echo.
+For the sky task we keep the original $q$ lists for
+\emph{both} stages. Drawing from $s$ would change the
+frequency of echoes. Fix the pairs and vary only their presentation order.

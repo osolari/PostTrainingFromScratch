@@ -2,7 +2,9 @@
 \section{Which number counts as the answer?}
 \label{sec:rlvr-extract}
 
-Return to the survey's quadratic \citep[App.~E.8]{survey}.
+Counting cards was easy once we knew what counted as a word.
+For the survey's quadratic \citep[App.~E.8]{survey}, even a
+correct solution can contain several numbers.
 Where does $f(x)=x^2-4x+7$ attain its minimum on $\mathbb R$?
 A student writes $f(x)=(x-2)^2+3$, followed by $f(2)=3$.
 A grader that keeps the last integer extracts 3. A grader
@@ -10,10 +12,10 @@ that searches anywhere for 2 could accept the question itself.
 
 \input{shared/figures/ch08/vertex}
 
-The introduction asked for the minimum value, $3$. Here the
-survey asks for the minimizer, $x^\star=2$. The square is
-nonnegative and vanishes only there. We must agree with the
-solver on how to communicate the argument.
+The introduction asked for the minimum value, $3$. Here we
+want the minimizer, $x^\star=2$, the only point where the
+nonnegative square vanishes. How can the writer tell the grader
+which number to check?
 
 For this exercise we ask for one answer field. Permit a bare
 value or the literal prefix \tok{Final = } followed by a value.
@@ -30,9 +32,9 @@ reject extra text. Even the correct derivation above would
 need to be submitted through the agreed interface.
 
 \begin{keyidea}
-Three claims require three tests. The field parses. The value
-with its unit answers the question. The writer used the
-preferred form. A single bit conceals which claim failed.
+Can we parse the field? Does the value, including its unit,
+answer the question? Did the writer use the preferred form?
+A single verdict would conceal which test failed.
 \end{keyidea}
 
 \clearpage
@@ -70,22 +72,21 @@ The contract includes no conversion from centimetres.
 
 \subsubsection*{Four unseen spellings of the same answer}
 
-Submit \tok{2}, \tok{+2.0}, \tok{Final = 6/3} and \tok{Final = 02}.
+Submit \tok{2}, \tok{+2.0}, \tok{Final = 8/4} and \tok{Final = 02}.
 All four are correct and two earn the format bit. Strip any
 prefix, then prepend \tok{Result = } to each number. All four
-now fail to parse. The values stayed fixed. Calling this a
-drop in mathematical ability would attribute a change in the
-interface to the solver. These are hand-written probes. We train
-no second policy on the quadratic.
+now fail to parse. These hand-written probes change the
+interface while holding the numbers fixed. The drop in marks
+tells us about the parser. We train no policy on the quadratic.
 
 \clearpage
 \subsection*{What if the answer is structured?}
 
 Ask for the sorted permutation of $[2,1]$ in one JSON object
-with only the field \tok{answer}. Our earlier sorting
-verifier reads the first object and scores trailing text
-separately. Keep it as a control. Run a second, stricter
-contract on the same strings.
+with only the field \tok{answer}. Keep the original sorting verifier
+as a control. It grades the first object and scores trailing
+text separately. The stricter verifier must account for the
+whole submission.
 
 \begin{table}[!ht]
 \centering

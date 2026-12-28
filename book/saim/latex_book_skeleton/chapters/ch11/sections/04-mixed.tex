@@ -2,12 +2,12 @@
 \section{Which gains survive a change of parent?}
 \label{sec:pipe-mixed}
 
-Now use the two sorts of feedback together. Start from $s$,
-the supervised revision. Let the strict rule train a generator.
-Let the AI score choose among its attempts. Teach the winners
-to a fresh copy of $s$, then refine that student using both
-scores. Mark on the diagram the one place where the generator
-can pass on its improved second word.
+Can a student inherit a better second word from a generator
+that learned to pass the strict check? Start from the revised
+policy $s$. Train a generator with the strict rule, then use
+the AI score to select its best replies. Teach the same
+winners to two students, one starting from $s$ and one from
+the generator. Refine each student with a mix of the two scores.
 
 \input{shared/figures/ch11/reset}
 
@@ -87,13 +87,12 @@ Its $0.079$ percentage points accrue to whichever change comes last.
 
 \transcript[firstline=3,lastline=11]{04_mixed}
 
-Read the rows as a branching experiment. The \tok{selected}
-row is an empirical distribution, the \tok{reward} column the
-mean AI score throughout. The \tok{root only} row is the hybrid.
-The arrow from $G$ through examples carries information about
-both words, but our supervised fit uses only the first. The
-lower repeat probability survives the warm start because it
-travels in the parameters.
+The \tok{selected} row gives empirical frequencies. The
+\tok{reward} column always gives mean AI score. Compare the
+\tok{root only} hybrid with the warm start. The examples
+record both words, yet the fit can change only the first.
+The warm student repeats less often after \tok{Air} because
+it inherited that decision in the generator's weights.
 
 If we set $\lambda=0$ the two fitted roots coincide. Seed zero
 would then give zero probability to $I$, making forward KL
@@ -133,8 +132,8 @@ estimate of $1-(1-G_M)^2=0.950228$. The 16 pools contain
 that law is about $0.0136$. The discrepancy illustrates why
 we keep the realized batches alongside the population law.
 
-The comparison controls the examples. It changes the
-checkpoint twice, through the supervised prior and through
-the reference of the final control problem. Neither branch
-is a cost-matched baseline for four sampled updates. The next
-step is to recognize these same decisions in a training report.
+The two runs share the winners. Their initial weights affect
+both the supervised fit and the reference for refinement.
+Neither run matches the cost of four sampled updates. In a
+published recipe, how can we tell which weights a stage
+inherited and which examples it saw?

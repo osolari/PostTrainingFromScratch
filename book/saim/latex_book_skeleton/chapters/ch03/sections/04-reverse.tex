@@ -2,15 +2,16 @@
 \section{What changes when we reverse a pair?}
 \label{sec:rm-reverse}
 
-Return to the two numbers we assumed in Section~\ref{sec:records}.
-In the illustrative comparison a teacher picked the plain answer over
-the technical one for a child. The scores $1.2$ and $-0.4$ give a gap
-of $1.6$. Our fitted head instead gives $\log 6-\log 2=\log 3$.
+A teacher picks $P$ over $T$ for a child. If we store $T$ first,
+we must record a right win. We can test the bookkeeping at two
+score gaps. The illustrative scores $1.2$ and $-0.4$ in
+Section~\ref{sec:records} give $1.6$ in the original order.
+The fitted head gives $\log 6-\log 2=\log 3$.
 
 \input{shared/figures/ch03/logistic}
 
 \begin{workedbox}
-At $d=1.6$ the model assigns the chosen text probability
+At $d=1.6$ the predicted chance of a left win is
 $\sigma(d)\simeq0.832018$. The loss on this one vote is
 $-\log\sigma(d)\simeq0.183901$ nats. The derivatives with respect
 to the two scores are $\sigma(d)-1\simeq-0.167982$ and its opposite.
@@ -19,18 +20,17 @@ so the loss derivative is $(\sigma(d)-1)(h_L-h_R)$. It is zero
 along $(1,1)$ and $2(\sigma(d)-1)$ along $(1,-1)$.
 \end{workedbox}
 
-Here are three probabilities for the same child and two sentences.
-Evaluate $S_c$ at the SFT weights. Sampling freely from $\pi_4$ returns $M$
-with probability $0.026509$. Conditioning a single draw on
-$\{M,O\}$ raises this to
+How often does the child get $M$? Under free sampling from $\pi_4$
+the chance is $0.026509$. Restrict the draw to $\{M,O\}$ and evaluate
+$S_c$ at the same SFT weights. The chance becomes
 \[
  \frac{\pi_4(M\mid c)}{\pi_4(M\mid c)+\pi_4(O\mid c)}
  =\sigma(S_c(M)-S_c(O))\simeq0.644892 .
 \]
-Our fitted model of a decisive judgment gives $0.75$. The same
-sigmoid appears twice because each experiment involves two positive
-weights. The conditional sampler uses string probabilities as weights.
-The judgment model uses exponentiated reward scores.
+The fitted probability that a judge chooses $M$ in a decisive
+comparison is $0.75$. Both binary experiments use a sigmoid. In
+one the log odds are a difference of sequence log probabilities.
+In the other they are a difference of rewards.
 
 \clearpage
 \subsection*{Move the label with the text}

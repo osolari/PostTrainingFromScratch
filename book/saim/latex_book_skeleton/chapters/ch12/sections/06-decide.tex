@@ -85,12 +85,12 @@ so its two implementations coincide.
 
 \input{shared/figures/ch12/grid}
 
-First compare the two filter rows without the bit. Gating
-moves the mean from $0.29793$ to $0.39373$. It changes only
-the second reader's law. Compare this last row with the
-unmodified parent. The mean rises, yet Brier loss gets worse.
-A policy that concentrates on the child sky answer forecasts
-the ice case poorly.
+Without the bit, routing the filter update only to the child
+raises the mean from $0.29793$ to $0.39373$ by restoring the
+physics student's predictions. This gated model also beats
+the unmodified parent on mean hits, yet its Brier loss is
+higher. Concentrating on the child's sky answer makes a poor
+forecast for the child's ice question.
 
 Next turn on the bit with the same gated filter. The mean
 rises to $0.74165$. How much should we attribute to filtering?
@@ -165,9 +165,10 @@ optimization pressure on the revised parent alone.
 
 \transcript[firstline=13,lastline=16]{06_decide}
 
-The difference between the two sky estimates dwarfs either
-standard error. More precise arithmetic on one implementation
-cannot determine which implementation will be deployed.
+For equally frequent sky requests, sharing the update gives a
+loss and gating gives a gain. The standard errors describe
+variation across runs within each design. They cannot tell
+us which design a service uses.
 
 Open \tok{book/saim/ch12/evidence.html}. Keep the child
 policy fixed and vary the fraction of its update applied to the
@@ -178,11 +179,11 @@ the population being scored.
 \clearpage
 \subsection*{A decision with conditions attached}
 
-Suppose the service can deliver just one sampled reply from
-the four strings. It receives an audience tag and a trusted
-topic flag. We want the highest average target probability
-over the four equally weighted cases. We have already trained
-the four students. Which would we use?
+Suppose the service receives an audience tag and a trusted
+topic flag. It must sample once from the four replies. Which
+saved model maximizes mean target probability on the four
+equally weighted cases? The ice column below tracks the
+physics student, our second reader.
 
 \begin{table}[!ht]
 \centering\small
@@ -223,36 +224,34 @@ survives when the verifier is taken away.
 \clearpage
 \subsection*{Return to the first question}
 
-The child asks why the sky is blue. The physics student asks
-the same question. In Chapter~1 we changed one row and watched
-a word become more likely. By now we can follow that word
-through a demonstration, a preference, a reward, a search,
-a correction and a second model.
+When the model learns to explain the blue sky to a child,
+what happens to the physics student? On the four-reply menu,
+training on AI-selected replies raised the child's chance
+of getting the simple answer in one draw from $56.16\%$ to
+$84.37\%$, averaged over sixteen runs.
 
 \input{shared/figures/ch12/close}
 
-What actually improved? On the child menu, training on
-AI-selected replies raised the probability of the requested
-sentence. Applying that change to both readers made the
-technical reply less likely. Giving the old reward more
-attempts eventually made it almost certain to return an echo.
-None of these operations supplied the missing question.
+Share the update and the physics student's chance of getting
+the technical answer falls from $53.11\%$ to $21.70\%$. Apply it
+only to the child and that chance stays at $53.11\%$. Every
+prediction for the child agrees across these two programs.
+The difference appears when the second reader asks.
 
-The most informative request in the last experiment was
-the one about ice. We had put the answer into the corpus
-on the very first page of code. The model could write it.
-It had no way to know when we wanted it.
+Now keep the child and ask about ice. The answer was in the
+original corpus. The model could write it, but it had no way
+to tell when we wanted it. A single topic bit let us raise
+the probability of that answer while leaving every sky
+prediction unchanged.
 
 \begin{keyidea}
-State the behavior you want, identify the input that should
-change it and preserve a second case where the answer should
-stay fixed. Check both after training, at the cost and under
-the decision rule the reader will actually experience.
+Decide which behavior to change and which to preserve.
+Measure both under the decision rule and budget the reader
+will experience. Even a better first draw can yield a worse
+answer when the count reward chooses among four attempts.
 \end{keyidea}
 
-For a harder problem, find the analogue of the second reader.
-Choose a case on which two explanations of the improvement
-make different predictions. Keep that case out of the next
-training decision. Measure the difference on fresh cases. If
-the uncertainty still covers both predictions, the experiment
-has yet to distinguish them.
+For a new model, look for the second reader. Find cases where
+two explanations of a gain predict different outcomes. Keep
+them out of training and model selection. If the uncertainty
+on fresh cases spans both predictions, the question stays open.

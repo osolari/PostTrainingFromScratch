@@ -2,11 +2,10 @@
 \section{What changes when we standardize a group?}
 \label{sec:group-grpo}
 
-Keep the six $M$ replies. Replace one ice sentence with $D$.
-What has happened to the other six scores? Nothing. What has
-happened to their advantages? All six have fallen to zero.
-The new mean is $(6a+0+2a)/8=a$. Replacing both ice sentences
-would make all six advantages~negative.
+Replace one ice sentence with $D$. Each of the six $M$ replies
+still earns $a$, now exactly the group mean $(6a+0+2a)/8=a$.
+Replace both ice sentences and all six advantages turn negative.
+Centering alone explains the reversal. GRPO takes a further step.
 
 \input{shared/figures/ch07/company}
 
@@ -39,13 +38,14 @@ At $p=b=q$, $F_i=R_i$. Before any length reduction,
  \widehat g_Z=\frac1G\sum_i Z_i s_i
            =\frac{G-1}{G S}\widehat g_L .
 \]
-The two estimates point along the same ray \emph{in one group}.
-But $S$ and $\widehat g_L$ come from the same replies. Taking
-expectations cannot in general pull $1/S$ outside the average.
+Within a group, standardizing rescales the estimate by a positive
+factor. Across groups it gives more weight to small spreads.
+Since $S$ and $\widehat g_L$ depend on the same draws, we cannot
+generally take $1/S$ outside the expectation.
 
 \input{shared/figures/ch07/pairs}
 
-With two distinct rewards the weights are exactly $+1,-1$ in
+For $G=2$ and unequal rewards the weights are $+1,-1$ in
 descending order. A tiny positive gap and a very large one
 receive equal weight. For larger $G$ the standardized weight is
 invariant under $R\mapsto \alpha R+c$ with $\alpha>0$. RLOO on
@@ -75,8 +75,8 @@ and averaging only over the rest.
 Freeze $b$, the sampled tokens and $Z_i$. Write $p_{it}, b_{it}, q_{it}$
 for the probabilities each policy assigns to the observed token
 at its actual prefix. Define $\rho_{it}=p_{it}/b_{it}$ and
-$\ell_{it}=\log(q_{it}/p_{it})$. The two ratios have different
-denominators and serve different purposes.
+$\ell_{it}=\log(q_{it}/p_{it})$. Clipping compares $p$ to the
+sampler $b$. The penalty compares $p$ to the fixed reference $q$.
 
 \input{shared/figures/ch07/ratios}
 
@@ -129,8 +129,9 @@ actions gives
 
 \input{shared/figures/ch07/kl}
 
-The missing product-rule term is $\E_p[k_3 s]$. Adding it back
-differentiates the sampling law too. Equation~\eqref{eq:group-reverse}
+Why did the arguments of KL switch places? Differentiating the
+sampling law as well would add $\E_p[k_3 s]$ and recover the
+gradient of $\DKL(p\Vert q)$. Equation~\eqref{eq:group-reverse}
 describes a single fixed prefix before any length weighting.
 In the actual objective, old draws have law $b$, prefix frequencies
 also come from $b$ and $1/T_i$ can depend on the sampled action.
@@ -209,5 +210,5 @@ that merely multiplies its gradient by a small number.
 Finally, draw \emph{fresh} groups at $p=b=u$. RLOO has constant
 shaped returns and vanishes group by group. The GRPO number is
 $\norm{\E[\nabla L]}$, computed by enumeration. It is strictly
-positive. Even this tiny example distinguishes the stationary
-points of the two update rules.
+positive. Thus $u$ is stationary for RLOO but still moves under the
+mean GRPO update.

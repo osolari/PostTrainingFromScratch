@@ -2,11 +2,11 @@
 \section{What information came from the judge?}
 \label{sec:feedback-records}
 
-The list begins $M_3,D_4,O_4,O_3$. Keep the indices.
-They will let us look up a decision and grade the original work
-after the judge has seen only the words. The last two submissions
-have identical text. A comparison between them based on text alone
-cannot tell us which inventory note to trust.
+The list begins $M_3,D_4,O_4,O_3$. A judge who reads only
+words can distinguish the first two submissions. The next
+two look identical to it, yet only one gives the right count.
+Keep each draw's position so we can recover its note after
+the judge has chosen.
 
 \input{shared/figures/ch10/windows}
 
@@ -41,13 +41,12 @@ use the comparison without ever fitting a separate reward head.
 \clearpage
 \subsection*{What can we hold out on a single prompt?}
 
-Chapter~9 saved 16 draws per list, a separate fresh draw and
-three policy families. For training take only the original SFT
-lists, trials 0 through 63 of each of 16 seeds. Read the first two
-draws. For an audit reserve trials 64 through 127 in each family.
-Use no fresh column. Both halves have the same four possible
-word strings. This split holds out lists, with no claim about
-new questions or unseen comparisons.
+Each Chapter~9 list contains 16 draws. Keep the separate fresh
+draw out of this experiment. For each of 16 seeds, train on
+the first two draws of the SFT lists in trials 0 through 63.
+Reserve trials 64 through 127 in all three policy families
+for the audit. Both halves use the same four strings. This
+split tests new lists of familiar replies to one question.
 
 \sourcepart{01_records}{50}{63}{Choose the records before dropping the notes. Sort by menu order for counting only.}{feedback-pair}
 
@@ -55,11 +54,11 @@ new questions or unseen comparisons.
 
 \transcript[firstline=1,lastline=12]{01_records}
 
-Out of 1,024 training pairs, 397 have identical words.
-We retain both drafts for the editing experiment. For
-preference fitting, identical texts give a score difference
-of zero, hence constant logistic loss $\log 2$ and zero
-gradient. The other 627 pairs give six distinct comparisons.
+Of 1,024 training pairs, 397 have identical words. Keep
+both drafts for editing. In a preference fit their score
+difference is always zero, so their logistic loss is constant
+at $\log 2$ and their gradient vanishes. The 627 remaining
+pairs give just six distinct comparisons.
 
 \clearpage
 \subsection*{Two calls, twelve decisions}

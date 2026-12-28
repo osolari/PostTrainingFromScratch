@@ -2,11 +2,10 @@
 \section{Training a policy we can recover}
 \label{sec:sft-train}
 
-Return to $(c,P)$ and $(s,T)$. Set aside the short reply. We will make
-four full-batch updates with plain gradient descent, learning rate one
-and $L_{\rm tok}$. Each step uses twelve targets. This fixes the
-training budget at 48 target presentations, with each distinct
-demonstration repeated four times.
+Restore the original counts and train on $(c,P)$ and $(s,T)$.
+Both replies have six targets, so the token and record means agree.
+We use $L_{\rm tok}$ and take four full-batch gradient steps of size
+one. Twelve targets per step give 48 target presentations in all.
 
 \subsection*{Can we process one row at a time?}
 
@@ -18,12 +17,12 @@ the mean loss in group $k$. To recover the token gradient we need
  g=\frac1N\sum_k\sum_{j\in G_k}\nabla_\theta\ell_j
    =\sum_k\frac{N_k}{N}g_k,\qquad N=\sum_k N_k.
 \end{equation}
-Expanding $N_k g_k$ recovers the sum of the gradients in group $k$.
-All terms must use the same $\theta$, contexts, masks and any random
-choices in the forward pass. Updating parameters between rows
-generally changes the sum. So does dividing a sum of
-microbatch means by $K$ in general. The long and short replies would
-then receive the record weighting of Figure~\ref{fig:weights}.
+Multiplying by $N_k$ recovers each group's sum. Every term must
+use the same parameters, contexts, masks and random choices as in
+the full batch. Updating between rows changes the point at which
+we evaluate later gradients. Averaging the $g_k$ equally can
+misweight groups of different sizes. For one reply per group
+it implements the record mean of Figure~\ref{fig:weights}.
 
 \sourcepart{04_train}{18}{39}{Accumulate derivatives at fixed weights, then update once.}{accumulate}
 
@@ -58,11 +57,10 @@ is orthogonal. The ratio of the endpoint probabilities is
  \frac{\pi_4(I\mid c)}{\pi_0(I\mid c)}
  \simeq \exp[-6(0.81331-0.74805)]\simeq 0.676 .
 \]
-The model lost roughly a third of the probability of that exact string
-even though it never used the five ice words as previous words in
-supervised training. Its opening distribution and its audience rows
-changed. Adding paraphrases would give us more rows but still only
-one ice~topic.
+The exact sentence lost about a third of its probability. The
+five ice words never served as previous words in these updates,
+so their rows in $W$ stayed fixed. The shared opening row and the
+audience rows changed.
 
 \clearpage
 \subsection*{Replay is a test of the state we saved}
@@ -94,8 +92,7 @@ for \tok{Ice} runs from $0.73452$ to $0.92712$. Swapping the sky words
 changes their order of probabilities but preserves their total mass.
 The shared seed puts the same first draw, $0.84442$, inside both intervals.
 
-For the child the probability of the exact desired six-target path
-after training is still only $\exp(-6\cdot0.60504)\simeq2.65\%$.
-One draw gives a noisy estimate of such a small probability. Here we
-can evaluate the entire product and use the draws to check the
-sampler's behavior.
+For the child the exact desired reply still has probability only
+$\exp(-6\cdot0.60504)\simeq2.65\%$. A single draw helps check the
+sampler but tells us little about such a rare event. We will use
+the full product again when we restrict which weights can move.

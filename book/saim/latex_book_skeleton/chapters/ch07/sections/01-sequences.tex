@@ -18,11 +18,11 @@ the shared opening \tok{Air}. We train these five numbers. The 288
 supervised weights and both count coefficients stay fixed.
 Let $h=p(H)$ and $d=p(D\mid H)$. Then $p_M=h(1-d)$ and $p_D=hd$.
 
-The count head gives $R=(a,c,0,2a)$ with $a=\log 6$ and $c=\log 2$.
-The word \tok{Air} earns $a$ on \emph{each} occurrence. This single
-detail determines the sign of the reward gradient at the fork.
-The model was fitted to the same 28 constructed votes used for DPO.
-The pairs omit $D$.
+Chapter~3's count head learned from the same 28 decisive votes
+as DPO. None compared $D$. Yet the head assigns
+$R=(a,c,0,2a)$ with $a=\log 6$ and $c=\log 2$.
+It extrapolates by paying $a$ on \emph{each} occurrence of
+\tok{Air}. That second payment favors repetition at the fork.
 
 \begin{keyidea}
 For a fixed prompt law and a payoff computed from the complete
@@ -38,9 +38,10 @@ and their sampling law must also be accounted for.
 A draw $Y_i$ includes its stop. Let $T_i$ count predictions through
 that stop. Write $s_i=S_z(Y_i)$ for Chapter~4's statistical score,
 and $s_{it}=\nabla_z\log p(Y_{it}\mid x,Y_{i,<t})$ for its token
-contribution. Here $s_i$ is a vector, distinct from the prefix state.
-On our fixed support
-every allowed transition has positive probability. The product
+contribution. Here $s_i$ denotes a vector, distinct from the
+prefix state. It measures sensitivity to the logits. The scalar
+reward measures what the reply earns. All allowed transitions
+on our fixed support have positive probability. The product
 rule for probabilities gives
 \begin{equation}\label{eq:group-score}
  s_i=\nabla_z\log p(Y_i)=\sum_{t=1}^{T_i}s_{it},
@@ -100,4 +101,5 @@ equal $\beta\log Z$, so $\nabla_z J(u)=0$.
 
 \input{shared/figures/ch07/equal}
 
-At $\beta=1$ we compare all sky policies to $u$, regardless of their training objective.
+We use $u$ at $\beta=1$ to evaluate every sky policy. How much
+noise do we introduce by estimating the gradient from eight draws?

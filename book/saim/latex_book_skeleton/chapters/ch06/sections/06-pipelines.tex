@@ -2,11 +2,11 @@
 \section{What explains the difference from PPO?}
 \label{sec:dpo-compare}
 
-Load Chapter~\ref{ch:ppo}'s saved four-pass runs. Use the child,
-the same reference conditioned on four stopped replies, the same
-scoring conventions and the same price $\beta=1$. Compare both
-routes from the point where we receive the six preference rows.
-No vote in those rows came from a newly sampled policy.
+Start both pipelines with the same six preference rows. Compare
+the child policy with Chapter~\ref{ch:ppo}'s saved four-pass runs
+at $\beta=1$, keeping the four stopped replies, conditional
+reference and scoring conventions fixed. Both pipelines use
+the original votes. Only PPO draws new replies during training.
 
 \begin{table}[!ht]
 \centering
@@ -82,12 +82,12 @@ is linear in $p$ and does commute with averaging.
 \input{shared/figures/ch06/outcomes}
 \transcript[firstline=6,lastline=15]{06_pipelines}
 
-The first numeric column is the loss per decisive vote in nats.
-The last is the gap to the count optimum, in reward units. Rows
-marked PPO mean and SE summarize the sixteen independent training
-seeds. The KL column measures divergence to $q$. The last line resolves the small positive PPO gap that
-rounding obscures. DPO is deterministic here. Running it sixteen
-times on the same data would add no information.
+Read the first and last numeric columns together. The first gives
+loss per decisive vote in nats. The last gives the gap to the count
+optimum in reward units. KL measures divergence to $q$. PPO mean
+and SE summarize sixteen independent seeds, with the small positive
+gap shown at higher precision below. DPO is deterministic on these
+fixed rows.
 
 All percentages condition on the four replies that carry
 $4.96\%$ of the original SFT mass. Tree DPO produces the
@@ -97,11 +97,10 @@ points. The standard error of this difference over PPO seeds is
 about $0.015$ percentage points. This calculation holds the prompt
 and votes fixed.
 
-On the regularized count objective, PPO is much closer to the
-optimum. The tied DPO fit nearly coincides with that optimum.
-Both give more probability to the echo than the tree fit does.
-If we report only exact hits or only the count objective we can
-tell opposing stories from these same runs.
+PPO comes much closer to the regularized count optimum than
+tree DPO does. Tied DPO nearly attains it. Both allocate more mass
+to the echo than tree DPO does. How much of the gap in the count
+objective can we explain by this one probability?
 
 \clearpage
 \subsection*{Locate the entire gap}
@@ -131,8 +130,9 @@ echo mass. At the tree endpoint
 \]
 For a finite iterate the hit difference is
 $p_M-u_M=(t^*-t)c_M^*+(1-t)(c_{p,M}-c_M^*)$.
-Here the second term and the conditional KL vanish to display
-precision. The tree fit gains about $0.09098$ in hits.
+The second term and the conditional KL vanish to display
+precision. Relative to the exact optimum the tree gains about
+$0.09098$ in hits. The earlier $9.13$ points used the PPO mean.
 
 This is why the tied fit matters. By changing only the policy
 features we can reproduce the count head's extrapolation without
@@ -148,9 +148,9 @@ favor $M$ over $D$. Keep them out of every fit. Our model uses a
 tag and has no way to distinguish this wording from \tok{ask}.
 The comparison tests a new pair on the familiar menu.
 
-There are two ways to ask whether the policy prefers $M$ to $D$.
-Conditioning a generation on opening with $H$ gives
-$p_M/(p_M+p_D)$. The implicit Bradley--Terry judge instead gives
+Recall the two odds in Section~\ref{sec:dpo-edges}. Given
+the opening $H$, the policy generates $M$ with probability
+$p_M/(p_M+p_D)$. The implicit Bradley--Terry judge gives
 \[
  s_{MD}=\sigma\left(\log\frac{p_M/p_D}{q_M/q_D}\right)
        =\frac{p_M q_D}{p_M q_D+p_D q_M}.
@@ -175,8 +175,10 @@ frequency answer different questions even on the same two texts.
 \clearpage
 \subsection*{Change the target or change the labels?}
 
-Reuse the survey scores~\citep[Apps.~E.4--E.5]{survey}. Step 6
-illustrates four losses without training new models.
+Does the loss keep rewarding a larger margin? Does one preference
+supply two individual labels? Step 6 uses the same survey
+scores~\citep[Apps.~E.4--E.5]{survey} to compare four losses
+without training new models.
 
 \subsubsection*{A finite target for a winning pair}
 
@@ -259,9 +261,9 @@ a common evaluation.
 \clearpage
 \subsection*{Read the axes before comparing the algorithms}
 
-The original DPO study puts two experiments side by side.
-Reading the left panel as a second measurement of the right
-would lead to a claim neither experiment supports.
+The original DPO study reports two win rates against human
+summaries and a separate head-to-head comparison. To see which
+question each number answers, start with the two panels below.
 
 \begin{table}[!ht]
 \centering
@@ -303,8 +305,7 @@ in the model accounted for almost the whole difference.
 
 \subsubsection*{Keep the same sampler}
 
-DPO dispensed with a learned critic by returning to stored
-comparisons. What if we still want fresh replies? Return to the
-supervised reference and the count head. In Chapter~7 we will
-draw a group of replies to one prompt and ask whether the other
-members of the group can supply a baseline for each draw.
+Return to the supervised reference and count head. This time
+we know what $D$ earns. Chapter~7 replaces the fixed votes with
+fresh groups of replies. What can a group teach us about a
+repeat it never contains?

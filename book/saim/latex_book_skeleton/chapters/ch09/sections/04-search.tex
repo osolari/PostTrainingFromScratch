@@ -2,9 +2,10 @@
 \section{Which attempts should we keep exploring?}
 \label{sec:search-tree}
 
-Choose \emph{Chapter 9 pool} in the lab. We have generated
-four complete records in order. Rank them seven ways. The
-winner must be one of the records on the desk.
+Choose \emph{Chapter 9 pool} in the lab. Put $D_4$ before $M_3$
+and add $O_4$ and $O_3$. Which of the four worksheets would
+each of our seven rules return? For now, all four are complete
+and we must choose from this list.
 
 \input{shared/figures/ch09/pool}
 
@@ -23,11 +24,10 @@ switch their choice. The minimum keeps $M_3$ in either order.
 
 \transcript[firstline=1,lastline=9]{04_search}
 
-Read the last two columns separately. They average over
-\emph{all} ordered SFT lists of length four under the specified
-score. They do not describe the four examples above. We need a
-different calculation for voting because a vote total depends
-on the other candidates in the list.
+The first columns describe this list. The last two give success
+probabilities over \emph{all} ordered SFT lists of length four.
+The voting row leaves those entries blank because a candidate's
+vote count depends on its rivals. We will compute it separately.
 
 \clearpage
 \subsection*{How often does a selector miss an available answer?}
@@ -43,9 +43,9 @@ list, when $h_N>0$,
  1-S_N=\underbrace{1-h_N}_{\text{no solution drawn}}
           +\underbrace{h_N-S_N}_{\text{solution missed}} .
 \]
-The factorization and decomposition need no independence.
-The power formula does. An editor that writes a new answer
-after reading the list may even solve an uncovered problem.
+Only the power formula needs independence. The other identities
+use the fact that returning a success requires drawing one.
+An editor allowed to write a new answer could break that link.
 
 \input{shared/figures/ch09/loss}
 
@@ -129,11 +129,12 @@ more votes make that error increasingly reliable.
 \clearpage
 \subsection*{Search before a reply is complete}
 
-Our menu is small enough to expand every supported choice.
-Branch on the opening word, the note, the second word and
-then the forced suffix. Suppose we seek the highest
-\emph{product} score. With scores in $[0,1]$ the partial
-product $U(h)$ upper-bounds every completion below $h$.
+So far we have paid for every word before ranking the attempts.
+Can we discard a prefix without finishing it? On our menu, branch
+on the opening word, the note, the second word and then the
+forced suffix. Every factor in the \emph{product} score lies in
+$[0,1]$, so the partial product $U(h)$ bounds the score of every
+completion of $h$ from above.
 
 \input{shared/figures/ch09/prune}
 

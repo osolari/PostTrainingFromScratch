@@ -15,14 +15,13 @@ exactly from the margin. We can predict the finite change,
 \[
  \Delta m_{OI}=-1/28+3/14=5/28\simeq0.178571.
 \]
-The odds of $O$ against $I$ rise by a factor of $\exp(5/28)$.
-Yet $p_O$ drops from $0.29452$ to $0.25444$. The first log
-probability falls by $0.14630$ nats and the second falls by
-$0.32487$. Both helped pay for a more probable opening with
-\tok{Air}.
+The odds of $O$ against $I$ rise by a factor of $\exp(5/28)$,
+yet $p_O$ drops from $0.29452$ to $0.25444$. The log probabilities
+of $O$ and $I$ fall by $0.14630$ and $0.32487$ nats respectively.
+Both lose mass to the opening \tok{Air}. The batch also favors
+$M$ over $O$, so this shift agrees with the other votes.
 
-Where did the probability go? Our batch also favors $M$ over
-$O$, so the shift agrees with the other votes. In a separate
+In a separate
 experiment, \citet[Sec.~3.5, Fig.~5]{directoverfit} plot win rates
 against the square root of the negative mean implicit reward for
 preferred replies on held-out pairs. A decrease in their likelihood
@@ -50,7 +49,7 @@ The corresponding one-vote loss tends to zero for every fixed
 $\beta>0$. This example concerns just the one-vote objective.
 
 \begin{keyidea}
-Work in free leaf logits. Connectivity and a finite estimate are distinct questions.
+In free leaf logits, connectivity alone cannot ensure a finite fit.
 Even a connected two-vertex graph with a single unanimous
 edge exhibits separation. Conversely, if every observed edge
 has both outcomes, sending any edge difference to infinity makes
@@ -87,15 +86,15 @@ so
 
 \input{shared/figures/ch06/flat}
 
-The echo logit never moves. Its probability nearly halves.
-This calculation uses plain descent in the stated coordinates.
+The echo offset stays at zero. Its probability nearly halves
+because the other offsets change the normalizer. This prediction
+assumes plain descent in these coordinates.
 A parameter-dependent preconditioner need not conserve the sum
 of the other three entries.
 
 For the tree, a single opening logit affects both $M$ and $D$.
-An additional softmax decides the split between them. The same
-observations therefore have another route into the probability
-of $D$. We can trace it without changing a single vote.
+An additional softmax decides the split between them. We can follow both
+changes analytically while keeping all 28 votes fixed.
 
 \clearpage
 \subsection*{A different constraint in the tree}
@@ -140,8 +139,9 @@ as exact at a finite learning rate would miss this difference.
 \clearpage
 \subsection*{Put the count assumption inside DPO}
 
-Fit two coordinates. For leaf $i$, let $f_i$ count the
-two cues from Chapter~\ref{ch:reward}. Use
+Can we recover the count optimum from the same votes? Replace
+the free offsets with two coefficients. For leaf $i$, let $f_i$
+count the two cues from Chapter~\ref{ch:reward}. Use
 \[
  p_i(w)=\frac{q_i e^{w^\top f_i}}
                  {\sum_j q_j e^{w^\top f_j}},

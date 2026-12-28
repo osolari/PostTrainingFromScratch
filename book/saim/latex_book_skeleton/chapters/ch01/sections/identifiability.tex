@@ -1,17 +1,19 @@
 \clearpage
 \subsection*{Which distributions can 288 numbers represent?}
 
-There is a statistical interpretation of the extra count. Give each
-transition row $p_{u,:}$ an independent Dirichlet prior with all sixteen
+First consider what the counts determine. Give each transition row
+$p_{u,:}$ an independent Dirichlet prior with all sixteen
 concentrations equal to $1/16$. Multiplying its density by the transition
 likelihood $\prod_v p_{uv}^{n_{uv}}$ adds $n_{uv}$ to each corresponding
 concentration. Dividing each concentration by the new total $n_u+1$
-gives the posterior mean \eqref{eq:counts}. We freeze these means.
-Integrating an entire path over the posterior would couple repeated
-visits to a row. For instance, two consecutive self-transitions would
-use $\E[p_{uu}^2]$ rather than $(\E p_{uu})^2$.
+gives the posterior mean \eqref{eq:counts}. We use these means as a
+fixed starting policy. Integrating an entire path over the posterior
+would couple repeated visits to a row. Two self-transitions at a word
+$u$, for instance, would contribute $\E[p_{uu}^2]$ in place of
+$(\E p_{uu})^2$.
 
-Fix two possible next words $j,k$. Let $d_u=W_{uj}-W_{uk}$ and
+Once we train the audience rows, how far can the two readers' predictions
+diverge? For next words $j,k$, write $d_u=W_{uj}-W_{uk}$ and
 $b_a=B_{aj}-B_{ak}$. The log odds of $j$ against $k$ are $d_u+b_a$.
 If the child tag doubles the odds of \tok{Air} against \tok{Rayleigh}
 at the start compared with the student tag, it must also double them
@@ -43,6 +45,6 @@ output directions admits 17 independent context coefficients, giving
  \operatorname{rank}(\Theta\mapsto\mathsf X\Theta C)
  =\operatorname{rank}(C^\top\otimes\mathsf X)=15\cdot17=255.
 \]
-The remaining 33 directions are invisible even with perfect knowledge
-of every conditional distribution. An actual training batch may reveal
-much less.
+Even knowing every conditional distribution leaves 33 parameter
+directions invisible. A single demonstration visits just six of the
+32 contexts. We will see how much it can reveal once we have scored it.

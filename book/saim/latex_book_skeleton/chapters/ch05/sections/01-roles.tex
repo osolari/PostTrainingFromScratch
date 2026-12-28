@@ -2,13 +2,12 @@
 \section{Which policy generated the data?}
 \label{sec:ppo-roles}
 
-Take the child's sky question $x$ and the same four stopped replies.
-$M$ is the matching demonstration, $O$ the explanation for the other
-reader, $I$ the sentence about ice and $D$ the demonstration with
-its first word doubled. As before, $H$ denotes the matched opening.
-There are only two prefixes with a choice. At the root we can start
-with \tok{Air}, \tok{Rayleigh} or \tok{Ice}. After \tok{Air} we can
-choose \tok{spreads} or another \tok{Air}.
+Which draws contribute directly to the repeat gradient? On the
+child's sky question $x$, only two stopped replies reach the
+opening $H=\text{Air}$. The demonstration $M$ continues with
+\tok{spreads} and $D$ with another \tok{Air}. The other reader's
+answer $O$ starts with \tok{Rayleigh} and the unrelated sentence
+$I$ with \tok{Ice}. Both bypass the second decision.
 
 \input{shared/figures/ch05/roles}
 
@@ -62,10 +61,10 @@ Using $q$ in the denominator of $\rho$ would put that action past
 the usual upper clipping point before taking a single step.
 \end{notebox}
 
-The behavior policy is a role in the calculation. For the sampled
-ratios, we can store the observed log probabilities and release the
-copy. Computing an exact divergence over unsampled actions would
-require more information. Here we keep all four probabilities.
+To compute ratios on sampled actions we can store their log
+probabilities under $b$ and release the copy of the policy.
+An exact divergence also needs probabilities for actions the batch
+missed. Here we keep all four leaf probabilities.
 
 \clearpage
 \subsection*{What do we inherit from the previous chapter?}
@@ -79,11 +78,10 @@ a critic with just two trainable numbers.
 \sourcepart{01_roles}{45}{59}{Check the saved paths, then read the reference, rewards and two live values.}{ppo-load}
 \transcript[firstline=1,lastline=5]{01_roles}
 
-The two columns below the values are exact advantages for the
-first two actions at the reference. After $O$ or $I$ the second
-action is forced. After $H$ the two possible second actions have
-opposite signs. Recall that $V^q(H)$ averages over both possible
-continuations, including the one missing from our batch.
+The two columns below the values give exact advantages for the
+first two actions at $q$. After $O$ or $I$ the second action is
+forced. At $H$ the two advantages have opposite signs. Even if the batch
+misses $D$, the critic's $V^q(H)$ averages over both continuations.
 
 \begin{keyidea}
 The two critic entries $v=(v_x,v_H)$ start at $(1.224526,1.847925)$.

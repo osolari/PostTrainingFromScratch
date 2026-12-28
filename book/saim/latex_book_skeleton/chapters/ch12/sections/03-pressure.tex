@@ -2,10 +2,10 @@
 \section{When does a better policy give a worse answer?}
 \label{sec:eval-pressure}
 
-The filtered student gives us $M$ more often than direct RL.
-We offer it four tries. To be fair, give direct RL four tries
-too. Then let the old count reward choose the reply. Predict
-the winner before reading the last two columns.
+Keep the child's question and all the fitted policies fixed.
+On one draw the filtered model returns $M$ more often than
+direct RL. Will it still lead if we give each model four
+tries and let Chapter~3's count reward choose the reply?
 
 \transcript[firstline=1,lastline=7]{03_pressure}
 
@@ -53,9 +53,9 @@ and $p_D+m=1$, success has probability $m^k$, best at one.
 \transcript[firstline=11,lastline=14]{03_pressure}
 
 For $s$, $k_*=4.5780$ and five beats four by just $0.00168$.
-The probability of encountering an echo tends to one. So does
-the probability of encountering a demonstration. The rule
-deciding between them determines the limit.
+In a very long list we are almost certain to find both an
+echo and a demonstration. The count rule picks the echo even
+when it is the only one in the list.
 
 \clearpage
 \subsection*{Why the ranking reverses}
@@ -78,11 +78,10 @@ Both ranges lie entirely to the right of the peak.
 
 \input{shared/figures/ch12/hump}
 
-Increasing the probability of opening with
-\tok{Air} now hurts the four-attempt service. The filter makes
-it slightly more likely that at least one proposal is correct.
-It also makes it more likely that one carries the extra word
-that the selector prefers.
+Once both policies lie past the peak, the same extra
+\tok{Air} openings that improve single draws hurt the service.
+The list was already very likely to contain a correct answer.
+Adding an echo anywhere in it can cost us that success.
 
 Averaging the laws before evaluating the fourth powers would
 describe a different service. With weights held fixed for each
@@ -118,10 +117,11 @@ $p_t(M)(r_M-\E_{p_t}r)$. The proxy mean rises strictly from
 $1.26475$ to a limit of $2\log 6$ since $D$ uniquely maximizes
 $r$. It crosses $\log 6$ once, before $t=1$.
 
-Search also raises expected proxy reward. Couple the first $k$
-attempts to the first $k$ of $k+1$. Their maximum cannot go
-down. Neither argument gives monotonicity for a separate
-evaluator. Both procedures ultimately select $D$.
+Search also raises expected proxy reward. Append one more
+attempt to a list of $k$. The maximum among $k+1$ scores
+cannot fall. Yet as we increase the budget for search or
+the tilt in training, both laws concentrate on $D$ and the
+strict pass rate tends to zero.
 
 \clearpage
 \subsection*{What does distance from the parent buy?}
@@ -172,11 +172,11 @@ checker on the modified strings, outside the menu.
 
 \input{shared/figures/ch12/probes}
 
-The extra \tok{around} leaves the count reward unchanged. The
-replacement at fixed length increases it by $\log 6$. Both
-break the card rule. The bug we can localize is sensitivity to
-a counted word. A format-only check would accept the second
-change. An unordered set check would accept the first.
+An extra \tok{around} leaves the count reward unchanged.
+Replacing a word at fixed length raises it by $\log 6$.
+The count of \tok{Air} explains both results. Both changes
+break the card rule, yet an unordered set check accepts the
+first and a format check accepts the second.
 
 Now change the request. Add the false suggestion that ice
 makes the sky blue. Case 5 and the original question give

@@ -2,11 +2,10 @@
 \section{What do 512 new replies buy us?}
 \label{sec:group-study}
 
-Load the common SFT parent, count head and Chapter~4 paths.
-The reference, prompt, menu, sampling temperature of one and
-terminal score are identical across online methods. The saved
-DPO policy was trained on the six rows from which the head was
-fitted. It never queried that head during training.
+Return to the sky prompt and Chapter~4's paths. PPO, RLOO and
+GRPO start from the same SFT policy and share the reference,
+menu, temperature of one and terminal count reward. The saved
+DPO policy learned from the same six rows without querying the head.
 
 \begin{table}[!ht]
 \centering
@@ -85,19 +84,20 @@ price. The column \tok{kl} measures $\DKL(p\Vert q)$ instead.
 
 \input{shared/figures/ch07/results}
 
-At the fixed online budget GRPO gives the most exact demonstrations
-among the three main methods. PPO comes closest to $u$, with mean
-gap $0.00001707$. RLOO falls between them on both metrics.
+After 512 draws GRPO has the largest mean probability of
+reproducing the demonstration among the three main online runs.
+PPO comes closest to $u$, with mean gap $0.00001707$.
+RLOO falls between them on both metrics.
 The rows \tok{six} and \tok{sum} are length controls.
 The highest exact hit rate in this table belongs to the earlier
 offline tree. Chapter~6 showed that changing the DPO features alone
 can erase much of that lead.
 
-The column \tok{clean} asks about the four child votes
-withheld from the reward fit. Given an
-\tok{Air} opening, how often will the model continue cleanly?
-We average $p_M/(p_M+p_D)$ over trained policies. This is neither a
-fitted win probability nor evidence of transfer. The SFT policy
+The four child votes held out of the reward fit compared $M$
+with $D$. The column \tok{clean} asks how often the policy
+continues cleanly given \tok{Air}. It averages $p_M/(p_M+p_D)$
+over trained policies. This measures a policy choice, distinct
+from a fitted win probability or a transfer test. The SFT policy
 already achieves $96.87\%$ on this conditional check. The ice
 column records probability on a familiar unrelated sentence.
 
@@ -187,10 +187,10 @@ count reward. A length comparison needs a scale control.
 
 \input{shared/figures/ch07/routes}
 
-RLOO uses a sampled return difference. DPO fits a preference
-probability. A useful third way to use differences is to regress
-a \emph{change in log odds} on a reward gap. REBEL fits sampled
-pairs \citep[Alg.~1]{rebel}. Draw $y$ from the current iterate $b$
+RLOO weights a score by a return difference. DPO fits a
+preference probability. REBEL instead uses sampled pairs to
+regress a \emph{change in log odds} on a reward gap
+\citep[Alg.~1]{rebel}. Draw $y$ from the current iterate $b$
 and $y'$ independently from a comparison law, possibly $b$.
 At step size $\eta>0$ the population loss is the expected square of
 \[
@@ -261,7 +261,7 @@ leaves all three decisions in the experiment.
 
 \subsubsection*{Change only the scorer}
 
-The circle calculation began with eight extracted numbers. Who
-decided which number a response supplied? In Chapter~8 we keep
-the group update and examine the checker. A model can learn to
-satisfy a parser even when its mathematical answer is wrong.
+On the sky prompt the count head rewards a second \tok{Air}.
+On the circle problem we assumed someone had already extracted a
+number to check. In Chapter~8 we keep the GRPO update and ask
+what the checker should accept, starting with that extra word.

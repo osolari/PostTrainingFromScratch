@@ -11,17 +11,17 @@ Can the gradient estimate still be~unbiased?}
 
 \input{shared/figures/ch07/first}
 
-Take the first eight draws from Chapter~\ref{ch:ppo}, before any
-shuffling. Six times we get \tok{Air spreads blue light around}
-and twice we get \tok{Ice melts in warm water}. We never see
-\tok{Air Air}. Chapter~\ref{ch:dpo} asked what missing comparisons
-leave undetermined. Here the missing reply has a known score.
-What can the sampler tell us about it?
+The first eight draws in Chapter~\ref{ch:ppo}, before shuffling,
+gave us six copies of \tok{Air spreads blue light around} and
+two of \tok{Ice melts in warm water}. Where is \tok{Air Air}?
+In Chapter~\ref{ch:dpo} the votes left its rank undetermined.
+Here we know its reward, yet we drew no copies.
 
-Keep the supervised policy and the reward model. Remove the two
-learned values from PPO. Let each answer supply information about
-the others. We will use the same eight replies twice and get two
-different answers to a simple question. How good was that first reply?
+Set aside PPO's two learned values. How much credit should the
+first sky answer get? We can compare its reward with the mean
+of the other seven or measure its distance from the group mean
+in standard deviations. We will see how each choice affects the
+probability of the reply we never drew.
 
 \begin{objectives}
 Derive REINFORCE leave-one-out (RLOO) and group relative policy

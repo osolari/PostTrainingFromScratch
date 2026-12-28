@@ -64,9 +64,10 @@ probability of stopping equal to $1/2$?
 
 \begin{exercise}[A pattern that slips through testing]\label{ex:sft-micro}
 An implementation estimates the token gradient by averaging
-two microbatch means with equal weight. Give one batch
-on which it passes and one on which it fails. Compute the signed
-error in the derivative in \eqref{eq:sign} at the base.
+two microbatch means with equal weight. Use one reply per group. Give
+one batch on which this works and one on which it fails. For the
+failing batch compute the derivative it returns minus the derivative
+in \eqref{eq:sign} for the token mean at the base.
 \solutionlink{sft-micro}
 \end{exercise}
 

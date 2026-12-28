@@ -2,10 +2,10 @@
 \section{Which token supplies the label?}
 \label{sec:sft-mask}
 
-Give the words their zero-based positions in Chapter~\ref{ch:audience}'s
-vocabulary. The word \tok{Air} is 0, \tok{Rayleigh} is 5, \tok{Ice}
-is 10 and the end marker is 15. IDs above 15 describe the structure
-of a record. Only the first sixteen IDs can be generated.
+Chapter~\ref{ch:audience}'s model can predict sixteen tokens. A chat
+record also has to say who is speaking and whom the reply addresses.
+Keep IDs 0 through 15 for the output vocabulary, from \tok{Air} to
+the stop. Reserve higher IDs for the record structure.
 
 \begin{table}[!ht]
 \caption[The chat encoding]{One code per field keeps the bookkeeping
@@ -79,23 +79,23 @@ to \tok{student}. There are twelve active targets in this one row.
 \clearpage
 \subsection*{What happens at the boundary of a batch?}
 
-Suppose a length limit counts raw IDs, including all role markers.
-At five IDs the entire child request and assistant marker fit, but
-there is no target. At nine IDs four targets survive. The next word
-is unavailable. Where would a stop target come from?
+Return to the four words at the start of the chapter. A limit of
+nine raw IDs leaves room for the five IDs through the assistant
+marker and four words of $P$. At that point we have observed four
+targets. What would justify adding a fifth?
 
 \input{shared/figures/ch02/branch}
 
 \transcript[firstline=6]{02_masks}
 
-The lab rejects any record that its own length limit would cut.
-A cut made upstream is invisible unless the producer records it.
-Given just the four words, our serializer would append a stop and
-turn the fragment into a false demonstration.
+A deliberate stop after \tok{light} supplies a fifth target. A cut
+at the same word tells us nothing about the next prediction. Our
+serializer appends a stop to every reply it receives, so the data
+producer must flag any earlier cut to prevent a false demonstration.
 
-With a known cut we could instead score the observed transitions
-as a prefix event, as in Section~\ref{sec:score}. Discarding long
-records can bias the training distribution toward short replies.
+The lab rejects records that exceed its own length limit. This
+can favor short replies. With a known cut we could instead score
+the observed prefix as in Section~\ref{sec:score}.
 
 \subsection*{Does a masked token receive a gradient?}
 

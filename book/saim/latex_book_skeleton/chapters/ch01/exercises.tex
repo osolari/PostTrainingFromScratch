@@ -24,7 +24,8 @@ a stop. Which response is more likely at initialization?
 \begin{exercise}[A missing target]\label{ex:prefix}
 An implementation pairs \texttt{[START] + words} with \texttt{words} using
 Python's \texttt{zip}. What transition disappears? With the weights fixed,
-compute the error in the plain sentence's log probability and propose a test.
+find the reported log probability of $P$ minus its true value.
+Propose a test that catches the error.
 \solutionlink{prefix}
 \end{exercise}
 
@@ -112,9 +113,10 @@ two sky sentences. How does this check help diagnose an implementation?
 \end{exercise}
 
 \begin{exercise}[The independent unit of evidence]\label{ex:transfer}
-Design an evaluation on $n>1$ independent new topics, each with
-several paraphrases and a pair of candidate answers.
-Give a paired estimator and a standard error for the difference in
-joint ranking success between two policies. Why is ice insufficient?
+Compare two policies on the same $n>1$ independent topics drawn
+from one population. Each topic has several paraphrases and a pair
+of candidate answers. Give a paired estimate and standard error for
+the difference in joint ranking success, weighting topics equally.
+Why is the ice sentence insufficient?
 \solutionlink{transfer}
 \end{exercise}

@@ -2,15 +2,15 @@
 \section{Which changes can a low-rank adapter learn?}
 \label{sec:sft-lora}
 
-The full model has a separate weight for every combination of parameter
-row and next word. Suppose we can change only one pattern of scores.
-For example, we could reward the words of the plain explanation for a
-child and penalize those same words for a student. Can one pattern do
-both jobs?
+Full fine-tuning lets each row of $\Theta$ learn a different pattern
+of logit changes. Suppose every row had to use a multiple of one
+pattern. Could we still favor the plain words for the child and
+suppress them for the student?
 
 Write $h=e_u\oplus e_{\rm tag}\in\mathbb R^{18}$ for the concatenated
 one-hot vectors in the previous-word and audience blocks. Let $M_0=\Theta_0^\top$
-be the frozen $16\times18$ table acting on column vectors.
+be the frozen $16\times18$ table. We transpose the table from
+Chapter~\ref{ch:audience} so that it acts on the column vector $h$.
 Low-rank adaptation (LoRA) writes~\citep[Sec.~4.1]{lora}
 \begin{equation}\label{eq:adapter}
  z=M_0h+\gamma BA h,\qquad
@@ -139,13 +139,11 @@ logits per model.
 
 \transcript{05_lora}
 
-Both losses fall. With the common initialization, the model makes
-no progress on either ranking. Is the printed zero just rounding?
-For the balanced batch there is an exact reason. Interchange the
-readers and exchange each word in $P$ with its counterpart in $T$.
-The loss sees the same two demonstrations in the opposite order.
-The common initialization also forces the two readers' predictions
-to agree on every shared prefix throughout training.
+The common adapter lowers the loss while leaving both margins at
+zero. Could rounding hide a small preference? Interchange the readers
+and swap each word of $P$ with its counterpart in $T$. The training
+records simply trade places. We can use that symmetry to show that
+the tie is exact.
 
 \clearpage
 \subsection*{A symmetry that training cannot break}

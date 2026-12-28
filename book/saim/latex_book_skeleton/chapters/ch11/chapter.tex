@@ -4,21 +4,21 @@
 \chaptermark{Building a complete post-training pipeline}
 \renewcommand{\codechapter}{ch11}
 
-\chapterpromise[Eight perfect worksheets]{A child asks why the sky
-is blue. We let a model try four times and keep the best reply.
-We repeat this eight times. Every reply we keep is perfect.
-Why does the student who studies them make \emph{more} repetitions?}
+\chapterpromise[Eight perfect worksheets]{A child asks why the
+sky is blue. We give a model four tries and keep the best reply.
+We do this eight times. Every winner passes the word check.
+Why does a model trained on them repeat itself \emph{more} often?}
 
 \input{shared/figures/ch11/sheets}
 
-Chapter~\ref{ch:feedback} gave us an editor who deletes the extra
-\tok{Air} and a judge who prefers the corrected reply. Keep their
-decisions. Now give a student the stack of marked worksheets.
-At test time the child gets just one answer. The student has no
-editor, no judge and no second attempt.
+Chapter~\ref{ch:feedback}'s editor deleted the extra \tok{Air}.
+Its judge preferred the corrected reply. We now use the
+revised checkpoint and the judge's scores to train a smaller
+model, the \emph{student}. At test time the child gets one
+answer from that model, with no editor or judge to help.
 
-There is one catch. We can teach our student which word to write
-first. We have frozen the decision it makes immediately afterward.
+The student can learn the first word. Its chance of repeating
+\tok{Air} after that opening is fixed.
 
 \begin{objectives}
 Follow the examples and the weights across a training run.

@@ -2,10 +2,10 @@
 \section{Did the model learn something new?}
 \label{sec:eval-transfer}
 
-Ask the original model to play the five sky cards in a curious
-order, \tok{blue light around Air spreads}, and stop. It uses
-each card once. It is absent from every four-reply experiment
-in the book. Could the model ever write it?
+Could the original model produce a legal answer we never saw
+on the menu? Try the five sky cards in the order
+\tok{blue light around Air spreads}, followed by a stop.
+The result obeys the word rule despite its peculiar syntax.
 
 \transcript[firstline=16,lastline=17]{05_transfer}
 
@@ -24,8 +24,8 @@ With zero successes in $n$ independent draws, invert the
 probability of that observation to form a one-sided $95\%$
 upper confidence bound, $p_U=1-0.05^{1/n}$. At $n=1024$
 this is $0.002921$, more than a thousand times our rare
-probability. The absence of a sample is compatible with
-both mechanisms.
+probability. Zero hits would fit both the rare event in
+the full model and the impossible event on the menu.
 
 A word sequence with nonzero probability need not reflect a
 reliable skill. Neither a support test nor a single lucky
@@ -72,8 +72,8 @@ the second.
 
 \ExternalTag\quad Yue et al.\ \cite[Fig.~2]{yue2025rlvr}
 compare Qwen2.5-32B with its SimpleRLZoo GRPO variant.
-On Minerva, the trained policy leads at one draw and the base
-model by about nine points at 128. They use temperature $0.6$,
+On Minerva, the trained policy leads at one draw. At 128
+draws the base model leads by about nine points. They use temperature $0.6$,
 top-$p$ of $0.95$ and a 16,384-token limit.
 
 Wen et al.\ \cite[Fig.~2]{wen2025reasoning} compare
@@ -128,8 +128,8 @@ has an extra ambiguity beyond a common offset. Removing it
 requires information such as comparisons within the branch
 or interventions that change the split.
 
-There is a related distinction about convergence. For the
-fixed positive teacher $T$, forward imitation in opening
+Recovering a reward this way also assumes optimality. For
+the fixed positive teacher $T$, forward imitation in opening
 logits has Hessian $\operatorname{diag}(\omega)-\omega\omega^\top$.
 Its quadratic form on a direction $d$ is $\Var_{g\sim\omega}(d_g)$,
 positive for any nonzero centered $d$ in the interior and
@@ -163,11 +163,11 @@ chess and reward modeling. These are different tests of weak
 supervision. A result on language classification cannot stand
 in for the ability to evaluate a long solution.
 
-In our experiment $u$ ranks four texts and the student
-generates them. A ranker supplies no one-draw pass probability
-until we give it a proposal law and a selection rule. It would
-be a mistake to plug its training accuracy into $W$ and the
-student's generation rate into $S_W$.
+In our experiment $u$ ranks texts while the student model
+generates them. To give the ranker a one-draw pass rate we
+would need a proposal law and a decision rule. Substituting
+its training accuracy for $W$ and the model's generation rate
+for $S_W$ would mix two different tasks.
 
 \begin{keyidea}
 For a test of scalable oversight, reserve difficult cases on
@@ -181,8 +181,8 @@ rule out exploitation of a rare mistake.
 \clearpage
 \subsection*{Put the checkpoint back in the word model}
 
-We can now fill the missing cell. Let $p$ be a final
-Chapter~11 student and $s$ the revised parent on the child
+Return to the missing physics prediction. Let $p$ be a final
+Chapter~11 policy and $s$ the revised parent on the child
 menu. Proposition~\ref{prop:rl-bigram} guarantees that the bigram can
 realize $p$ for this reader because $p_D/p_M=s_D/s_M<1$. In fact
 $p_M/s_M=p_D/s_D$, so the second decision can stay fixed.
@@ -203,12 +203,12 @@ sums over the entire vocabulary.
 
 \sourcepart{05_transfer}{10}{25}{Make a copy for each query. A shared update changes the start row for both audiences. A gated update uses the changed row only for the child.}{eval-lift}
 
-On conditioning again, $Z_a$ cancels. For the child the reweighted
-conditional menu masses are $s_j(p_j/s_j)=p_j$, already
-summing to one. We have exactly reconstructed every student
-probability. Both implementations do so. Gating is an extra
-routing decision at inference, not an audience-specific start
-row already present in Chapter~1.
+Conditioning on the menu cancels $Z_a$. For the child the
+new masses $s_j(p_j/s_j)=p_j$ already sum to one. We can
+therefore reproduce every child prediction in two ways.
+Share the updated start row, or route only the child to it.
+The second option adds a gate at inference to Chapter~1's
+model.
 
 \clearpage
 \subsection*{Recover the interaction from Chapter 1}
@@ -221,21 +221,21 @@ $\Delta_m=m_c-m_s$ for the interaction.
 
 \transcript[firstline=1,lastline=4]{05_transfer}
 
-With the shared update, both margins rise by precisely
-$\delta_{\rm Air}-\delta_{\rm Rayleigh}$. Their difference
-cannot change. The gate gives this increase only to the
-child. We can read the two predictions for the missing
-audience directly from the saved experiment.
+Sharing the update adds $\delta_{\rm Air}-\delta_{\rm Rayleigh}$
+to both margins and leaves their difference unchanged.
+Gating adds it only to the child's margin. The next table
+gives two predictions for the physics student under these
+two assumptions about deployment.
 
 \input{shared/figures/ch12/answer}
 
 \transcript[firstline=5,lastline=11]{05_transfer}
 
-The shared implementation pushes the physics student toward
-the child's explanation. The gap remains positive at $1.222654$,
-yet both readers now favor the simple wording over the technical
-one on average in log odds. A positive interaction alone does
-not guarantee the intended sign for either margin.
+With shared weights the filter favors the simple explanation
+for both readers on average in log odds. The gap is still
+$1.222654$. It tells us how much more strongly the model
+favors this wording for the child, even when it gives the
+physics student the wrong ranking.
 
 If a fraction $w$ of requests are from children, the shared
 filter's gain in one-draw sky success is

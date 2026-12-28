@@ -2,19 +2,20 @@
 \section{Fitting a two-parameter reward model}
 \label{sec:rm-fit}
 
-The observed pairs leave the score of $D$ free. To extrapolate
-to $D$ we will share parameters across texts. Return to the three
-original sentences. A quick way to distinguish them is to look for
-\tok{Air} and \tok{Rayleigh}. Each appears once in one sentence and
-nowhere in the others. This economical representation has a cost.
+How could we score $D$ without a single vote about it? Notice that
+\tok{Air} identifies $P$ and \tok{Rayleigh} identifies $T$ among
+the original sentences. If we learn a weight for each cue, we can
+reuse those weights on new replies. We must decide what to do when
+a cue appears twice.
 
 \subsection*{Which state do we read?}
 
-Start with $f_0=(0,0)^\top$. Reading the matched cue adds
-$(1,0)^\top$ and reading the other cue adds $(0,1)^\top$. All other
-words add zero. Let $f_t$ be the counts after $t$ words. The cues
-exchange roles with the reader tag. Pool at the last visible word,
-before the end marker, using $f_0$ for an empty reply.
+Start with $f_0=(0,0)^\top$. The two cues are the opening words
+of $M$ and $O$, respectively. Every time we see the first cue,
+add $(1,0)^\top$. For the second add $(0,1)^\top$. All other words
+add zero. Let $f_t$ be the counts after $t$ words. The cues exchange
+roles with the reader tag. Read the state at the last visible word,
+using $f_0$ for an empty reply.
 
 \input{shared/figures/ch03/head}
 
@@ -52,9 +53,10 @@ of $w$, the mean negative log likelihood is
  \label{eq:rm-loss}
 \end{align}
 We use the first line in code to avoid subtracting two large terms.
-The second line makes differentiation easier. The code weights each
-decisive vote equally. Averaging the six row means instead would give
-one vote on the $O,I$ edge more weight than one on the $M,I$ edge.
+The second makes differentiation easier. As with the two reply
+lengths in Chapter~\ref{ch:sft}, the denominator matters. We weight
+each decisive vote equally. Averaging the six row means would give
+one vote on $O/I$ more weight than one on $M/I$.
 
 \input{shared/figures/ch03/design}
 
@@ -95,8 +97,9 @@ The proof recovers the missing directions in
 Proposition~\ref{prop:rm-graph}. For a feature matrix $F$ with one
 row per candidate, the design becomes $EF$. In general a weight perturbation $z$ is invisible exactly
 when $Fz$ is constant within each component, since $EFz=0$.
-Here $X$ has full column rank and $f(x,D)=2f(x,M)$, forcing
-$r_D=2r_M$ for \emph{every} $w$.
+Here $X$ has full column rank. Within this model the weights are
+unique. The feature identity $f(x,D)=2f(x,M)$ forces $r_D=2r_M$
+for \emph{every} $w$, even before we fit a single vote.
 
 \sourcepart{03_head}{25}{46}{One pass returns a scalar, two first derivatives and a symmetric two-by-two matrix.}{rm-obj}
 

@@ -52,13 +52,12 @@ included earlier winners, and V5 added PPO after supervised
 training \cite[Sec.~3.2.3]{touvron2023llama2}. The sampling
 sweep in Figure~8 does not specify one V5 training group size.
 
-In PPO, use the safety score for a safety-tagged
-prompt or when the safety score falls below $0.15$. Otherwise
-use helpfulness. Apply the logit transform and whiten the
-score~\citep[p.~15, after Eq.~4]{touvron2023llama2}.
-This routing rule can give two responses to the same prompt
-different sources of reward. An average of two reward heads
-would implement another rule.
+Llama~2's PPO stage uses the safety score for safety-tagged
+prompts or when that score falls below $0.15$. Otherwise it
+uses helpfulness. The selected score undergoes a logit
+transform and whitening~\citep[p.~15, after Eq.~4]{touvron2023llama2}.
+Two replies to the same prompt can therefore receive rewards
+from different heads. Averaging the heads would change this rule.
 
 \transcript[firstline=5,lastline=8]{05_recipes}
 
@@ -83,13 +82,12 @@ accuracy and format rewards described for R1-Zero.
 
 \input{shared/figures/ch11/rone}
 
-Generate several responses per reasoning prompt. Filtering
-includes checks that use DeepSeek-V3. The report gives about
-600,000 reasoning examples and 200,000 other examples. It
-does not give the number of attempts required to collect the
-reasoning set. Train DeepSeek-V3-Base on the combined examples
-for two epochs. The final RL stage combines rule-based and
-learned~rewards.
+The reasoning model generates several replies per prompt.
+Filtering includes checks using DeepSeek-V3. The report lists
+about 600,000 reasoning examples and 200,000 others, leaving
+the reasoning attempt count unspecified. The next fit starts
+from DeepSeek-V3-Base and runs for two epochs on the combined
+set. Final RL combines rule-based and learned~rewards.
 
 \transcript[firstline=9,lastline=13]{05_recipes}
 
@@ -102,11 +100,11 @@ of training the teacher and gathering its examples unmatched.
 The table's consensus over 64 samples uses a different
 decision rule.
 
-The upper path in Figure~\ref{fig:pipe-reset} isolates the same
-ancestry question on our menu. Its generator is an exact tilt,
-its filter reads four possible strings and its student has
-two free parameters. The diagram transfers. The numerical
-effects belong to their own experiments.
+Follow the upper path in Figure~\ref{fig:pipe-reset}. The
+same distinction between examples and weights holds on the
+sky menu. Here the generator is an exact tilt, the filter
+can see only four strings and the student has two free
+parameters. These differences limit numerical comparisons.
 
 \clearpage
 \subsection*{Who wrote the prefixes in Qwen3?}
@@ -138,11 +136,11 @@ On-policy distillation & 1,800 & 74.4 & 93.3\\
 \end{tabular*}
 \end{table}
 
-Each question has 64 draws. Mean accuracy averages the
-fraction correct. Pass@64 counts questions with any correct
-draw. Going from 90.0 to 93.3 in that column means a net
-gain of one question out of 30. An increase in accuracy with
-unchanged coverage is entirely possible.
+Each question gets 64 draws. Mean accuracy averages the
+fraction correct. Pass@64 counts questions with any success.
+Further RL raises the first metric while leaving the second
+unchanged. Distillation raises coverage from 90.0 to 93.3,
+a net gain of one question out of 30.
 
 \transcript[firstline=14,lastline=16]{05_recipes}
 

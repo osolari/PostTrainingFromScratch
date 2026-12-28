@@ -2,9 +2,9 @@
 \section{How likely is a complete answer?}
 \label{sec:score}
 
-The first word is \tok{Air} with probability $17/64$. Does the model
-therefore give the plain explanation about a quarter of the time?
-It still has to predict four more words, in order, and stop.
+For either reader the starting model opens with \tok{Air} with
+probability $17/64$. How much of that mass reaches the end of the
+plain explanation and stops there?
 
 A complete reply $y=(y_1,\ldots,y_L,y_{L+1})$ has $L$ visible words.
 Set $y_0=\langle\mathrm{start}\rangle$ and $y_{L+1}=\langle\mathrm{end}\rangle$.
@@ -14,19 +14,18 @@ For a general causal model with prompt $x$, the chain rule gives
  =\prod_{t=1}^{L+1}p_\theta(y_t\mid x,y_{<t}).
  \label{eq:chain}
 \end{equation}
-A transformer may use the entire prefix in each factor. Our model keeps
-$a$ and $y_{t-1}$. For this model write the complete probability
-as $\pi_\theta(y\mid a)$ and call its natural logarithm $S_a(y)$.
-Taking logarithms gives
+A transformer may use the entire prefix in each factor. Our bigram
+keeps only the tag $a$ and the last token $y_{t-1}$. Write
+$\pi_\theta(y\mid a)$ for its probability of the complete reply and
+$S_a(y)$ for the corresponding log probability,
 \begin{equation}
  S_a(y)=\sum_{t=1}^{L+1}\log p_\theta(y_t\mid y_{t-1},a).
  \label{eq:score}
 \end{equation}
-Each term has an observable meaning. Imagine covering up the answer
-after \tok{Air spreads}. Ask the model for the probability of \tok{blue}.
-Now reveal \tok{blue}, regardless of which word the model would have
-chosen. Ask for the probability of \tok{light}. Supplying the recorded
-prefix at each step is called \emph{teacher forcing}.
+To evaluate the term for \tok{blue}, supply the prefix \tok{Air spreads}.
+Then reveal \tok{blue} and ask for the probability of \tok{light}, even
+if the model would have chosen a different word. Feeding it the recorded
+prefix at every step is called \emph{teacher forcing}.
 
 \input{shared/figures/shift}
 
@@ -45,10 +44,9 @@ tie breaking can give it every time, even when sampling rarely does.
 \clearpage
 \subsection*{Reading a likelihood one transition at a time}
 
-The second program makes the chain rule visible. The iterator
-\texttt{transitions} pairs each word with its predecessor. The first
-column of the trace is the context used to predict the second column.
-The last two columns record $p$ and $\log p$.
+Read each line of the trace as one factor of the product. On the
+left of the arrow is the context, on the right the recorded target.
+The two numbers are its probability and log probability.
 
 \sourcepart{02_score}{7}{15}{Teacher-forced scoring in \texttt{step\_02\_score.py}.}{score}
 \transcript{02_score}
@@ -56,9 +54,8 @@ The last two columns record $p$ and $\log p$.
 A tiny probability can round to zero. In that case \tok{log\_target}
 uses the most probable word $m$ and the logits $z$ to recover
 $\log p_v=\log p_m+(z_v-z_m)$. Taking the natural log of
-\eqref{eq:chain} gives the score in \emph{nats}. Negating the score gives
-a loss of $4.488283$ nats for this response.
-Dividing this by six gives $0.748047$ nats per predicted token.
+\eqref{eq:chain} gives the score in \emph{nats}. Its negative is the
+loss, $4.488283$ nats for this reply or $0.748047$ per predicted token.
 
 \subsection*{Which event did we measure?}
 
@@ -69,10 +66,10 @@ is included in this event. The probability of the prefix is approximately
 $0.021158$, almost twice the exact answer probability. The difference
 is the mass of all longer continuations of this prefix.
 
-The mean score $S_a(y)/(L+1)$ answers another question. Its exponential is the
-geometric mean of the correct next-token probabilities. This quantity
-is useful for comparing typical prediction difficulty. Exponentiating
-the mean does not recover the probability of the sentence.
+Exponentiating the mean score $S_a(y)/(L+1)$ gives the geometric
+mean of the correct next-token probabilities. It measures typical
+prediction difficulty. To recover the probability of the reply,
+exponentiate the \emph{sum}.
 
 \subsection*{Does the model eventually stop?}
 

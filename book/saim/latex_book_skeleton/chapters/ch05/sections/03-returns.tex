@@ -9,9 +9,9 @@ Use the per-token KL charge of \citet[Eq.~2]{ouyang2022training} at collection,
 \end{equation}
 For a complete reply the sum is $R(Y)-\beta\log(b_Y/q_Y)$.
 Averaging over $Y\sim b$ yields $J(b)$ by the KL chain rule.
-Subtracting the signed charge turns raw expected reward into the regularized
-criterion. Distributing the same total cost across time preserves
-its undiscounted sum on each path.
+Moving a charge to a different step preserves this undiscounted
+sum. It can still change what the critic should predict. At $H$,
+for instance, the opening charge has already been paid.
 
 \input{shared/figures/ch05/return}
 
@@ -57,9 +57,10 @@ and $-0.056165$. The rest vanish. For our choice $\lambda=0.95$,
  \widehat A_1(M)\simeq0.623399-0.95(0.056165)\simeq0.570042 .
 \]
 On $D$ the second residual becomes $+1.735594$. The same first
-action now receives $2.272214$. Why do the two estimates still
-average to $0.623399$ given $H$? Write $d_0=q(D\mid H)$. The
-expected second residual is
+action now receives $2.272214$. The two estimates average to
+$0.623399$ when weighted by their conditional probabilities
+given $H$. Indeed, with $d_0=q(D\mid H)$ the expected second
+residual is
 \[
  (1-d_0)A^q(H,M)+d_0 A^q(H,D)=0.
 \]
@@ -81,9 +82,8 @@ over $M,D$ given the opening $H$. The true values are
  V^b(H)=\sum_{y\in\{M,D\}}b(y\mid H)
        \left[R(y)-\beta\log\frac{b(y\mid H)}{q(y\mid H)}\right].
 \]
-The root charge has already been paid on arrival at $H$.
-Subtracting it again would undervalue that continuation whenever
-the charge was positive.
+Only the conditional log ratio appears in $V^b(H)$. Subtracting
+a positive opening charge again would undervalue both continuations.
 
 At the exact optimum $p_\beta$ in \eqref{eq:rl-gibbs}, take logs
 of the Gibbs law and rearrange. Every supported reply satisfies
@@ -100,8 +100,7 @@ At $b=p_\beta$, subtract the \emph{signed payments} already
 received. On reaching $H$, for example, the remaining return
 is $1.520532-(-0.416826)=1.937358$ to six places, on either path.
 The same cancellation holds at every prefix.
-With exact values all the TD residuals vanish, including the two
-at the forks. In this particular problem even a single sampled
-gradient then vanishes with an exact critic. A nonzero gradient at
-that test point warrants checking the critic, the stopping rule,
-the sign of the charge and which policy appears in each ratio.
+With an exact critic every TD residual vanishes, so even a
+single draw at this optimum gives zero policy gradient.
+If it does not vanish, check the critic, stopping rule, sign of
+the charge and policies in each ratio.

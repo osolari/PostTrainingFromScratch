@@ -2,9 +2,10 @@
 \section{Training on a batch more than once}
 \label{sec:ppo-train}
 
-We now have everything needed for a PPO update. Our actor has five
-logits. Our critic has two scalar predictions. Both receive a
-gradient on each minibatch. Let $\mathcal D_i$ be the decision
+The plateau describes an average over every possible reply.
+What happens over several passes through our finite batch?
+Each minibatch updates five actor logits and two critic predictions.
+Let $\mathcal D_i$ be the decision
 positions of reply $i$. Every reply contributes the opening. Only
 $M,D$ add the fork. For $B$ replies maximize
 \begin{equation}\label{eq:ppo-full}
@@ -48,8 +49,9 @@ of logits.
 
 Two counters answer different questions. The first counts ratios
 outside $[1-\epsilon,1+\epsilon]$. The second counts nonzero
-advantages on the flat part of the objective. Every flat term lies
-outside the band with our boundary convention. The converse fails. Some ratios outside the band still have a nonzero slope.
+advantages on the flat part of the objective. With our boundary convention
+every flat term lies outside the band. Outside the band a term can
+still have a slope if the move opposes the advantage.
 
 \begin{notebox}[The gradient at collection]
 At $p=b=q$ every ratio equals one. Weight one example per leaf by
@@ -91,11 +93,11 @@ The repeat log odds therefore change by
 $0.25(g_D-g_M)\simeq0.0003301$. Its probability rises by a factor
 of about $1.00032$. The change is small but unambiguous.
 
-This is how the absent reply receives an update. We saw what
-happened when we continued with \tok{spreads}, and the critic
-expected slightly more. The initial critic had access to the exact
-average over both continuations. A critic fitted only on these three
-visits would have very different information.
+Each time we chose \tok{spreads}, the return fell short of the
+critic's prediction. Lowering the probability of \tok{spreads}
+transfers mass to the only alternative, \tok{Air}.
+The initial critic averaged over both replies. A critic fitted to
+these three visits alone would see only $M$.
 
 \clearpage
 \subsection*{Which quantity does the optimizer limit?}
@@ -115,7 +117,7 @@ the entire round.
 
 \input{shared/figures/ch05/ratios}
 
-The fourth minibatch has no $O$. Its probability still moves
+The fourth minibatch has no $O$. Its probability changes
 because all three logits enter the root softmax. In four steps all
 three ratios have crossed their respective thresholds, even though
 none of those steps required norm clipping.
@@ -142,19 +144,18 @@ examples.
 The counters \tok{out} and \tok{flat} are recomputed on all 52
 decisions after each epoch, including 32 openings and twenty
 visits to $H$. The entry \tok{cap} counts rescaled minibatches
-within the epoch. The divergences use all four leaves. The value
-loss still measures fit to the old targets.
+within the epoch. The divergences use all four leaves.
 
 At the end of the first epoch all 32 root terms are flat. With
 disjoint rows and no entropy bonus, the opening probabilities stay
-fixed for the rest of this round. The fork can still move.
+fixed for the rest of this round. The fork keeps moving.
 The conditional repeat probability ends at approximately $0.03161$,
 up from $0.03135$. The full probability of $D$ rises from $0.01731$
 to $0.02099$, largely because we open with \tok{Air} more often.
 
-The final two lines compare the learned critic with \eqref{eq:ppo-goal}
-at the new policy and its exact continuation value. A small loss on
-yesterday's targets would give no guarantee of matching those values.
+The value loss compares the critic with frozen targets. The
+last two lines compare its predictions with \eqref{eq:ppo-goal}
+and the exact continuation value under the updated policy.
 
 \clearpage
 \subsection*{Refresh the batch and resume a run}

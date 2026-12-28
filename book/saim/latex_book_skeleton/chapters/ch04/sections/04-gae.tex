@@ -2,9 +2,9 @@
 \section{How far should credit travel?}
 \label{sec:rl-gae}
 
-Suppose we have a prediction $\widehat V(s)$ of the remaining
-return. We can wait for the reply to end or take one step and
-predict the rest. This second operation is called \emph{bootstrapping}.
+A critic's prediction $\widehat V(s)$ can do more than center a
+sampled return. After one step we can use the next prediction in
+place of the remaining payments. This is \emph{bootstrapping}.
 With a discount $\gamma\in[0,1]$, define
 $G_t^\gamma=\sum_{j=t}^T\gamma^{j-t}r_j$. Let $V^\gamma,Q^\gamma$
 refer to this return. Our calculations keep $\gamma=1$ so that
@@ -38,9 +38,9 @@ recording after \tok{Air} and generation continues, $V(H)$ still
 belongs in the target. Setting it to zero would penalize a good opening.
 
 \begin{keyidea}
-A stop belongs to the response. A cut can belong to the way we
-collect it. Only a true terminal state has no future by definition.
-If a task itself ends at a time limit, specify the payoff there.
+A stop ends the episode. A full buffer can interrupt a reply
+with value still to come. If the task itself has a time limit,
+specify the payoff at that limit.
 \end{keyidea}
 
 \clearpage
@@ -73,10 +73,10 @@ estimation (GAE)~\citep[Eq.~16]{gae},
   =\delta_t+\gamma\lambda\widehat A_{t+1}^\lambda,
  \qquad \widehat A_{T+1}^\lambda=0 .
 \end{equation}
-The endpoint $\lambda=0$ uses one residual. At $\lambda=1$ we
-recover $G_t^\gamma-\widehat V(s_t)$. In the first case, an error
-at the next state can depend on today's action. In the second,
-only the starting prediction survives.
+At $\lambda=0$ we use one residual. The action selects the next
+state and hence the prediction error we inherit. At $\lambda=1$
+we recover $G_t^\gamma-\widehat V(s_t)$. Only the error at the
+starting prefix survives.
 
 \clearpage
 \subsection*{Where does an error go?}
@@ -92,8 +92,8 @@ Collect equal errors to obtain
 \end{equation}
 For a fixed critic the first term is a baseline. Later errors can
 correlate with $U_t$. With exact values, each future residual has
-conditional mean zero given its own prefix, hence also given today's
-state and action when extended by zero after termination. So every
+conditional mean zero given its own prefix, hence also given the
+earlier state and action when extended by zero after termination. So every
 $\lambda$ targets the same conditional advantage with an exact critic.
 
 \input{shared/figures/ch04/alias}
@@ -132,7 +132,7 @@ $-d$ and its residual is $-d\log6$, so
 \[
  \E_q[X_{0,D}]=q_M d^2\log6\simeq0.000942.
 \]
-The mistaken critic produces the smallest trace and loses nearly
-all of the gradient in that coordinate. For $B$ independent draws
+At $\lambda=0$ the mistaken critic has the smallest trace, yet
+the target derivative is $0.030041$. For $B$ independent draws
 the mean squared error of the average equals squared bias plus
 trace divided by $B$. Larger batches reduce only the second term.

@@ -9,11 +9,10 @@ two possible replies are \tok{Ice melts in warm water} and
 \tok{Air Air spreads blue light around}. Write $M,O,I,D$ in
 that order. Include the stop in every reply.
 
-Keep these letters attached to the same strings even when the
-audience changes. Earlier chapters used $M$ for the
-\emph{matched} answer to either audience. Here the physics
-student wants $O$. Changing the menu along with the audience
-would make the comparison harder to interpret.
+Earlier, $M$ denoted the answer \emph{matched} to the
+audience. To track the same words across readers we now
+keep the child menu fixed. For the physics student, $M$ still
+names the simple explanation and the target is $O$.
 
 \input{shared/figures/ch12/records}
 
@@ -32,11 +31,11 @@ Here the proposals are independent conditional on the request
 and checkpoint. The inner expectation also includes any
 randomness in selection or grading.
 
-The first estimand in Chapter~11 set $\mu$ to a point mass at
-the child sky prompt, $k=J=1$ and $v$ to the strict card rule.
-We know exactly what improved on that test. To fill the empty
-cell we need a policy for another input. To judge the two cells
-together we also need the relative frequency of the two readers.
+For the one-draw test in Chapter~11, $\mu$ put all its mass
+on the child's sky question, $k=J=1$ and $v$ was the strict
+card rule. The empty cell requires a policy for the second
+reader. Combining the two cells also requires a choice about
+how often each reader asks.
 
 \clearpage
 \subsection*{A new sentence can be an old input}
@@ -63,11 +62,10 @@ respectively. Cases 6 and 7 ask the visitor about sky and ice.
 
 \transcript[firstline=10,lastline=12]{01_protocol}
 
-On the two original sky requests versus the four probes the
-strings are distinct. The visible keys overlap. Within the four
-primary cases each tag has two incompatible targets. Counting
-different spellings as independent new tasks would conceal
-both facts.
+None of the four probes repeats the text of either original
+sky request. Yet the child probes look identical to the
+original request at the model's input. Even among the four
+primary cases, each tag now calls for two incompatible answers.
 
 \clearpage
 \subsection*{Keep the grader outside the training loop}
@@ -109,11 +107,11 @@ Affordable? & Work per served reply & Device time\\
 \end{tabular*}
 \end{table}
 
-These checks can be redundant. On this menu $V=1$ exactly
-when $Y=M$. With the independent note, the probability of
-passing every step is $0.75p_M$. Three columns can therefore
-contain just one independent piece of information about the
-word policy.
+On the child's sky question, three checks give us the same
+information about the word policy. The requested answer is
+$M$, the strict check gives $V=1$ exactly when $Y=M$, and
+with the independent note the chance of passing every step
+is $0.75p_M$.
 
 \clearpage
 \subsection*{A calibration check with only two questions}
@@ -141,11 +139,11 @@ change in the score.
 
 \input{shared/figures/ch12/calibration}
 
-Restrict this calculation to the child. The equally likely topics give
-$p^\star=(1/2,0,1/2,0)$ before any question cue. The minimum Brier
-loss in that group is $1/2$. A policy always returning $M$
-also has a one-draw hit rate of $1/2$, but its Brier loss is
-$1$. The same pass rate hides very different predictions.
+For the child, both topics produce the same forecast until
+we supply a question cue. With equal topic weights,
+$p^\star=(1/2,0,1/2,0)$. Sampling from this law gives a hit
+rate of $1/2$ and the minimum Brier loss of $1/2$. Always
+returning $M$ keeps the hit rate but doubles the loss to~$1$.
 
 \begin{keyidea}
 Before comparing scores, freeze the list of requests, their

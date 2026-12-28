@@ -14,12 +14,11 @@ is quite different.
 
 \input{shared/figures/ch02/cut}
 
-In Chapter~\ref{ch:audience} a demonstration arrived as a pair of
-strings. We knew where the answer began and where it ended. Now we
-receive whole conversations. We must decide which predictions to
-score and how much weight to give each. One of these decisions can
-reverse the direction of a gradient, even with the same text, model
-and learning rate.
+Chapter~\ref{ch:audience} gave us a reader tag and a complete reply.
+In a conversation, even the request occupies space in the record.
+We have to locate the reply, decide whether we saw it end and choose
+how to weight its predictions. That last choice alone can reverse a
+gradient component with the text and model held fixed.
 
 \begin{objectives}
 Recover the six predictions of Chapter~\ref{ch:audience} from a chat
@@ -28,9 +27,9 @@ replies. Train and restore a policy. Explain how two rank-one adapters
 can start with identical predictions and learn different answers.
 \end{objectives}
 
-We keep all 288 numbers of the original model. The six new programs
-run on a CPU with the Python standard library. From the repository root,
-run the chapter with
+We reset all 288 weights to their values before either one-step
+experiment. The six programs need only a CPU and the Python standard
+library. From the repository root, run
 \begin{lstlisting}[style=console]
 python3 book/saim/tools/run_chapter.py 2 --check
 \end{lstlisting}

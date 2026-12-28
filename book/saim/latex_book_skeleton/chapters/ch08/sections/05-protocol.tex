@@ -13,11 +13,10 @@ the reference even after the first update.
 
 \sourcepart{05_protocol}{85}{95}{The five reward comparisons all call the original online trainer.}{rlvr-run}
 
-For a main run the object \tok{t} holds the same $q$, the same
-stopped paths and one of the five reward vectors. Computing all
-four verdicts before sampling is safe here. Each is a deterministic
-function of one completed leaf. Only the selected payments on
-sampled leaves enter the group calculation.
+In each main run \tok{t} holds $q$, the stopped paths and one
+of five reward vectors. We can score all four leaves in advance
+because each reward depends only on the completed reply.
+The trainer standardizes only the rewards of the sampled leaves.
 
 Use Eq.~\eqref{eq:group-grpo} with token clip radius $0.2$,
 reference price one, ascent rate $0.25$ and Euclidean gradient
@@ -42,12 +41,10 @@ In block two, look at draws 27 and 31.
 
 For $U$ uniform on $[0,1)$ take the first $j$ with
 $\sum_{i\le j}b_i>U$. Its interval has length $b_j$.
-Change a boundary and the
-same $U$ can produce a different reply. Each policy still
-gets its own correct sampling law. Recycling the count run's
-texts would silently replace the strict behavior distribution
-with the count behavior distribution. It would also change
-the groups against which each text was scored.
+Once the policies move, the same $U$ can land on different sides
+of a boundary. Sharing $U$ preserves each policy's sampling law.
+Replaying the count run's texts would force the strict run to
+use the count policy's distribution for both replies and peers.
 
 \subsubsection*{Make one run a regression test}
 
@@ -82,10 +79,10 @@ distributions. A skipped reply still counts as an attempt.
 
 \transcript[firstline=6,lastline=8]{05_protocol}
 
-At seed zero, nine cut records remove 72 attempts from
-\tok{skip}. Four passes through $512-72=440$ retained records
-cost 220 minibatches. Check this arithmetic from the log before
-comparing the result with a 256-step run.
+At seed zero the nine cuts fall in nine separate groups, so
+\tok{skip} withholds 72 replies from training. Four passes through
+$512-72=440$ retained records cost 220 minibatches. The budget
+still includes all 512 attempts.
 
 \clearpage
 \subsection*{Group size and sampling temperature}

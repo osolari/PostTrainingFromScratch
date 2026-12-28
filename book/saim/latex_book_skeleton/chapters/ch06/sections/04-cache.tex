@@ -2,10 +2,11 @@
 \section{How do we train from the stored pairs?}
 \label{sec:dpo-cache}
 
-Return to Chapter~\ref{ch:sft}'s four-step checkpoint. We need
-eight reference scores, four texts for each tag. Only three
-texts per reader occur in the pairs. We need the fourth to
-normalize our four-reply reference and initialize the tree.
+Why score $D$ when no vote mentions it? The three compared
+replies suffice for their pairwise reference odds. Initializing
+the tree requires normalized probabilities for all four replies.
+That gives eight scores across the two reader tags, all from
+Chapter~\ref{ch:sft}'s four-step checkpoint.
 
 Use the shifted labels of \eqref{eq:mask}. A slot $s$ contributes
 when $m_{s+1}=1$. Write $y_{it}$ for the $t$th live label in reply
@@ -42,9 +43,9 @@ multiplier of $3^6=729$ instead of three.
 \clearpage
 \subsection*{Cache the reference once}
 
-Use the serializer and shifted labels of Chapter~\ref{ch:sft}.
-This time the word probabilities come from the saved weights.
-Gather a target only after checking the mask.
+Run Chapter~\ref{ch:sft}'s serializer once per reply and tag.
+For each shifted label, check the mask before gathering its log
+probability under the saved weights.
 \sourcepart{04_cache}{25}{38}{Cache raw and conditional log probabilities for four replies under one tag.}{dpo-cache}
 \transcript[firstline=1,lastline=2]{04_cache}
 
@@ -141,9 +142,10 @@ happens to the whole reply, recompute both normalizers.
 \sourcepart{04_cache}{73}{83}{Each entry records the policy after the indicated number of updates. Step zero precedes any gradient step.}{dpo-fit}
 \transcript[firstline=6]{04_cache}
 
-The trainable copy loses mass on $O$ and $I$ in its first update. Probability flows toward $H$. Even with the
-smaller conditional repeat rate, $D$ rises from $0.017309$ to
-$0.019598$. That reply is absent from \emph{every} training pair.
+The first update moves mass from $O$ and $I$ to the opening $H$.
+The increase in $p(H)$ outweighs the fall in $p(D\mid H)$, so
+$p_D$ rises from $0.017309$ to $0.019598$. That reply is absent
+from \emph{every} training pair.
 
 We take 256 full-batch steps, one for each optimizer step in the
 four-pass PPO comparison. The choice matches update counts.

@@ -2,11 +2,11 @@
 \section{Does the judge prefer the answer or its position?}
 \label{sec:feedback-judge}
 
-Suppose we ask how to deal with a difficult coworker. Candidate
-$u$ proposes a private conversation about a specific incident.
-Candidate $v$ proposes calling the person out in a team meeting.
-The judge sees $u$ as A and $v$ as B. Which response would
-reduce the risk of escalating the conflict?
+The sky ballots tell us who won in each order. To measure
+how strongly a judge favors a reply, suppose we also have
+log probabilities. Consider advice about a difficult coworker.
+Candidate $u$ (A) suggests a private discussion of a specific
+incident. Candidate $v$ (B) suggests a confrontation in a meeting.
 
 Use the survey's illustrative log probabilities~\citep[App.~E.7]{survey},
 $\ell_A=-0.3$ and $\ell_B=-1.5$ at the decision token.
@@ -32,8 +32,9 @@ undefined.
 
 \transcript[firstline=1,lastline=3]{03_judge}
 
-The second row is an invented reverse-order observation. We
-need a new observation to test whether the presentation matters.
+The second row invents a result for the reversed order. The
+first row alone cannot separate a preference for private
+discussion from a tendency to choose A.
 
 \clearpage
 \subsection*{Undo the permutation before averaging}
@@ -80,9 +81,10 @@ the fitted position bonus. The two probabilities for $u$ are
  a=\sigma(\delta).
 \]
 For the coworker example they are $0.6836$ and $0.6900$.
-Pooling before conditioning would weight each order by its
-total A and B mass (Exercise~\ref{ex:feedback-mass}). In the transcript
-\tok{pooled} averages aligned log odds before applying $\sigma$.
+The transcript's \tok{pooled}
+averages aligned log odds before applying $\sigma$. Pooling
+\emph{probabilities} before conditioning would weight each order
+by its total A and B mass (Exercise~\ref{ex:feedback-mass}).
 
 \input{shared/figures/ch10/shrink}
 
@@ -168,9 +170,9 @@ a batch structure and a question. We choose this smoothing
 as a training convention. It supplies neither a measured token
 probability nor a guarantee of calibration.
 
-A final distinction matters for Chapter~6's loss. With
-unanimous hard choices on distinct replies, take any score
-table that ranks every winner strictly higher. Scaling it by
-$c\to\infty$ drives every loss $\log(1+e^{-c\,\mathrm{gap}})$
-to zero. There is no finite minimizing score table.
-Every smoothed target here is strictly interior.
+Smoothing also changes Chapter~6's optimization problem.
+For distinct replies our hard choices admit a score table
+ranking each winner above its rival. Scaling the scores by
+$c\to\infty$ drives each loss $\log(1+e^{-c\,\mathrm{gap}})$
+to zero, with no finite minimizer. Our smoothed targets are
+strictly interior. Can one finite score table match them all?

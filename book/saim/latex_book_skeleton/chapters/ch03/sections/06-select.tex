@@ -2,11 +2,11 @@
 \section{How many candidates should we draw?}
 \label{sec:rm-select}
 
-Give the fitted model a choice of $M,O,I,D$. The scores in that
-order are $(\log6,\log2,0,2\log6)$. On the original three replies
-it agrees with every training majority. Given all four it returns
-$D$. Whether this matters in practice depends on how often the
-generator puts $D$ in front of the~scorer.
+The fitted scores for $M,O,I,D$ are $(\log6,\log2,0,2\log6)$.
+The count head will choose the echo $D$ whenever it appears. The
+guarded head will choose $M$ whenever it appears. The two rules
+agree on every training pair. How often will a sample contain
+both $D$ and $M$?
 
 \subsection*{A proposal we can enumerate}
 
@@ -16,17 +16,17 @@ $q$ by conditioning $\pi_4$ on membership in $\mathcal C$,
  c_{\mathcal C}=\sum_{y\in\mathcal C}\pi_4(y\mid a)\simeq0.049563,\qquad
  q_y=\frac{\pi_4(y\mid a)}{c_{\mathcal C}}\quad (y\in\mathcal C).
 \]
-We sample directly from these four probabilities. Drawing freely
-until a menu item appears gives a geometric waiting time under
-independent sampling. Its mean, including the accepted draw, is
-$1/c_{\mathcal C}\simeq20.18$. Here $N$ counts draws from $q$.
+For now $N$ counts independent draws directly from $q$. Generating
+freely until a menu item appeared would cost more. Under independent
+sampling the waiting time is geometric with mean
+$1/c_{\mathcal C}\simeq20.18$ draws, including the accepted one.
 
 \sourcepart{06_select}{14}{18}{Condition on four complete paths, including their end markers.}{rm-q}
 
 \input{shared/figures/ch03/menu}
 
-Draw $N$ times independently with replacement. Retain duplicates.
-Return the first occurrence of the highest score. We define success
+Sample with replacement and retain duplicates. Return the first
+occurrence of the highest score. We define success
 in advance as returning exactly $M$. The evaluator checks the text
 against the original demonstration. This strict check rejects even
 a useful paraphrase. It is independent of the reward calculation
@@ -144,11 +144,10 @@ budget.
 \clearpage
 \subsection*{How far has selection moved the distribution?}
 
-The policy file has not changed. Even so, serving the winner instead
-of the first draw changes the response distribution. The last column
-of the preceding transcript is $\DKL(q_N\Vert q)$ in nats. There
-is a useful bound for distinct scores~\citep[Thm.~3.1]{beirami}.
-Grouping replies by score extends it to our first-maximum tie rule.
+How can the returned replies change so much with all 288 weights
+fixed? To measure the effect of selection alone, compare $q_N$ with
+the menu law $q$. A bound for distinct scores~\citep[Thm.~3.1]{beirami}
+extends to our tie rule by grouping replies with equal scores.
 
 \input{shared/figures/ch03/quantile}
 
@@ -191,11 +190,11 @@ $-\log q_D\simeq4.057$. The upper bound keeps growing.
 \clearpage
 \subsection*{What if the generator can use all its words?}
 
-Return to $\pi_4$ and draw one token at a time. Stop at the first end
-marker or after seven predictions. A complete reply has at most six
-visible words and a stop. A cut path cannot win. An immediate stop produces a complete
-empty reply with score zero. A pool with no completion counts as a
-miss. We can now select nonsense strings that never fit on the menu.
+The menu excluded over $95\%$ of the mass under $\pi_4$. Now spend
+one draw on a path from $\pi_4$ itself. Stop at the first end marker
+or after seven predictions. An immediate stop gives a complete empty
+reply with score zero. A path still unfinished after seven predictions
+is a cut and cannot win. A pool of cuts counts as a miss.
 
 Here is the first child pool with five draws. The program restarts
 the sampler with each indicated seed. A trailing ellipsis marks a cut.
@@ -291,19 +290,20 @@ Bernoulli trials would give a misleading uncertainty calculation.
 
 \input{shared/figures/ch03/raw}
 
-The menu and raw peaks answer different questions. A menu draw is
-already conditioned on four texts. A raw draw can end immediately,
-time out, or tie with $M$ while having very different content.
-Neither budget is a general prescription.
+The answer to the opening question depends on how we draw. On
+the menu, five draws give an $89.84\%$ hit rate. With a seven-token
+limit and the full vocabulary, ten draws give $9.13\%$. In both
+experiments using all sixty-four draws lowers the chance of $M$.
 
 \clearpage
 \subsection*{When selection becomes training}
 
-So far we have not changed a single transition. Now go back to the
-four-item proposal and use the same sampled pools for both rules.
-Generate four pools of five per tag, child first, with a single
-random generator seeded at zero. Select the first maximum and retain
-it if its score is at least $w_1$, the score of $M$ in both rules.
+Selection alone leaves $\pi_4$ unchanged. What if we teach the
+policy to imitate the winners? Return to the menu. Generate four
+pools of five per tag, child first, with one generator seeded at
+zero. Give both rules the same pools. Keep the first maximum in
+each pool if its score reaches $w_1$, the score of $M$ under either
+rule.
 
 \input{shared/figures/ch03/filter}
 
@@ -311,8 +311,8 @@ it if its score is at least $w_1$, the score of $M$ in both rules.
 
 \transcript[firstline=17,lastline=26]{06_select}
 
-Repeated winners retain their multiplicity. An empty pool supplies
-no training row. If no winner passes, the function returns the
+Each accepted pool contributes one row, even if its winner has
+appeared before. If no winner passes, the function returns the
 original policy and an empty list. An absolute threshold depends
 on the origin of the scores. In this experiment ice anchors zero.
 A comparison with the score of a fixed reference reply would
@@ -373,8 +373,7 @@ changes how often we see that extrapolation. Training on the winners
 then changes the distribution that will produce the next pool.
 \end{keyidea}
 
-Keep the original $\pi_4$, the six comparison rows and the two fitted
-coefficients. The two filtered updates were interventions on separate
-copies. For the next experiment we will start again from $\pi_4$ and
-ask a different question. If a reward arrives only when an answer
-ends, how can we tell which first word to make more likely?
+Set aside both filtered copies. Take the original $\pi_4$, the six
+comparison rows and the fitted count head into the next chapter.
+The head scores a whole answer. What does that score tell us about
+choosing \tok{Air} first and \tok{spreads} second?

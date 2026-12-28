@@ -2,17 +2,15 @@
 \section{What counts as a new example?}
 \label{sec:sft-records}
 
-Ask the model twice why the sky is blue. First ask it to answer a child.
-Then ask for the explanation a physics student would want. A teacher
-can supply the two replies in separate conversations or in successive
-turns. Either way the teacher has supplied two answers to one underlying
-question. How many examples do we have?
+A teacher supplies both sky explanations. We could store them as two
+turns of one conversation or as two separate conversations. Would that
+change the amount of evidence?
 
-A \emph{turn} in this lab consists of a reader tag, a prompt key and
-the teacher's answer. A \emph{record} is a nonempty sequence of turns.
-We distinguish three units. The content item determines the split,
-the record determines what we put in a batch row, and an individual
-target supplies one next-token loss.
+A \emph{turn} consists of a reader tag, a prompt key and the teacher's
+answer. A \emph{record} is a nonempty sequence of turns. In either
+version we have one content item for splitting the data and twelve
+targets for the loss. What changes is the number of records in the
+batch, from one row to two.
 
 \input{shared/figures/ch02/split}
 
@@ -47,11 +45,10 @@ that straddles the split.
 \sourcepart{01_dialogues}{36}{41}{Four sky records and the two ice probes.}{turns}
 \transcript{01_dialogues}
 
-The first two records reproduce the demonstrations $(c,P)$ and $(s,T)$
-of Chapter~\ref{ch:audience}. The record \texttt{MULTI} changes the
-wording of the second question. It also places the first answer in the
-history of the second. We mark the intended reader on each turn. Without
-that second tag a change in reader would be invisible to our model.
+Read the second turn of \texttt{MULTI} beside the stand-alone
+student record. The request has changed wording and the child's
+answer is now part of the history. Can our model tell the difference
+when it predicts \tok{Rayleigh}?
 
 \subsection*{An exact prediction about rewording}
 

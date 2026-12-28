@@ -2,34 +2,34 @@
 \section{One update on one or two demonstrations}
 \label{sec:update}
 
-Start two copies of the model at precisely the same counts. Give the
-first copy just the child's demonstration $(c,P)$. Give the second copy
-both $(c,P)$ and $(s,T)$. For a batch $\mathcal B$ of demonstrations
-take one gradient descent step with learning rate $\eta=1$,
+The slopes predict opposite changes in the student margin near zero.
+Do they predict the rankings after a full step? Start both runs at
+the original counts. Use $(c,P)$ alone in the first batch and add
+$(s,T)$ in the second. For each batch $\mathcal B$, take one step
+at learning rate $\eta=1$,
 \begin{equation}
  \theta'=\theta_0-\frac{\eta}{|\mathcal B|}
                 \sum_{(a,y)\in\mathcal B}\nabla_\theta
                 \mathcal L(\theta_0;a,y).
  \label{eq:step}
 \end{equation}
-Each response contributes a sum over six positions. The second copy
-averages the two gradients at the starting point. Taking two consecutive
-steps would evaluate the second gradient at different weights.
+Each reply contributes a sum over six positions. The paired run
+averages two gradients at the starting point. Two consecutive steps
+would evaluate the second gradient at different weights.
 
 \sourcepart{06_update}{9}{22}{Independent updates from one starting model in \texttt{step\_06\_update.py}.}{update}
 
-In the first block, read the margins across a row. In the second block
-the batch size identifies the run, with zero denoting the original model.
-The three numeric columns give the log probabilities of complete sentences.
-The final column shows only the first word of a greedy generation.
+Read the student margin first. Then use the three log probabilities
+in the second block to see which replies gained or lost mass. Batch
+size zero denotes the starting model. The final column gives the
+greedy opening word.
 
 \transcript[lastline=11]{06_update}
 
-The two gaps are nearly equal, $1.8089$ and $1.8556$. The difference
-becomes clear when we inspect the signs in the student column.
-After the child-only update, both tags favor the plain text. The greedy
-opening for the student is still \tok{Air}, just as it was at the initial
-tie. With both records the student's margin turns negative.
+The gaps are close, $1.8089$ and $1.8556$ nats. But the probability
+of $T$ for the student, initially $1.12\%$, falls to $0.74\%$ after
+the child-only update. With both demonstrations it rises to $4.14\%$.
+Only in this second run does the student margin turn negative.
 
 \clearpage
 \subsection*{How the student inherited the child's update}
@@ -52,18 +52,17 @@ $7.53$ to $1$ advantage over the technical text.
 
 \subsection*{What did the second example cost?}
 
-With both demonstrations the child's probability of the plain sentence
-falls from $12.74\%$ in the first run to $4.14\%$. The technical answer
-for the student rises from $0.74\%$ to $4.14\%$. Even the less favored sky sentence for each
-reader rises from $1.12\%$ at initialization to $1.64\%$. The preferred
-one simply gains more.
+The gain for the student comes at a cost for the child. Adding the
+student demonstration reduces the child's probability of $P$ from
+$12.74\%$ to $4.14\%$. Compared with initialization, even the less
+favored sky answer for each reader rises from $1.12\%$ to $1.64\%$.
+The preferred answer gains more.
 
-The unrelated ice sentence falls from $1.12\%$ at initialization to
-$0.56\%$ for either reader. It shares no visible word with either sky sentence.
-It still competes for the opening position, and all three sentences use
-the same audience rows and end token. This is a measured change in the
-likelihood of a familiar string. It gives us no evidence about whether
-the model can answer a new question about ice.
+Some of that mass comes at the expense of ice. Its probability falls
+from $1.12\%$ to $0.56\%$ for either reader. Although the sentences
+share no visible words, they compete at the opening and use the same
+reader row and end marker. This is a retention cost on a familiar
+sentence. Transfer to new questions remains untested.
 
 \input{chapters/ch01/sections/step-size}
 
@@ -97,18 +96,17 @@ in sentence scores would miss this interaction.
 
 \subsection*{Did a smaller step explain the reversal?}
 
-The two-example batch halves the weight of the child demonstration.
-Repeating the single demonstration at half weight still gives a positive
-student margin of $1.0473$. Adding the student gradient at the same
-starting point moves it to $-0.9278$. Halving the step alone cannot
-explain the reversal.
+Averaging the pair halves the child's contribution. To isolate that
+change, train on the child alone at half rate. The student margin
+remains positive at $1.0473$. The paired step adds half the student
+gradient evaluated at the same starting point and gives $-0.9278$.
+The second demonstration accounts for the reversal.
 
 \begin{keyidea}
-A zero gradient in the student row left the student's predictions free
-to move through shared parameters. To test instruction following, hold
-the possible answers fixed and change who is asking.
+Training on the child alone made the technical explanation less
+likely for the student. Restoring the shared weights erased the
+change in the student's margin, even with the new child row in place.
 \end{keyidea}
 
-In a conversation the request and the answer occupy the same token
-stream. Which positions should provide context and which should
-contribute to the supervised loss?
+A chat record puts the request, the reply and the turn boundaries
+in one stream. Which six predictions belong to our demonstration?

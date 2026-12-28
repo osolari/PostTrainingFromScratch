@@ -1,14 +1,15 @@
 \clearpage
 \subsection*{Predicting the effect of a training step}
 
-Can we predict the shift in the student margin before changing a weight? Let $g_{ay}=\nabla_\Theta S_a(y)|_{\Theta_0}$ be a log-likelihood
-gradient at the starting model. Its sign is opposite to that of the loss
-gradient in the program. Consider two directions,
+Before running the update, predict which way the student margin
+will move. Let $g_{ay}=\nabla_\Theta S_a(y)|_{\Theta_0}$ be the
+log-likelihood gradient at the starting model. Its sign is opposite
+to the loss gradient in the program. Training on the child alone
+or giving equal weight to both readers yields the respective directions
 \[
  U_1=g_{cP},\qquad U_2=\tfrac12(g_{cP}+g_{sT}).
 \]
-A dot product predicts the first-order response of \emph{any} score.
-Using the Frobenius inner product gives
+The first-order change of any score along $U$ is a Frobenius inner product,
 \begin{equation}\label{eq:alignment}
  \left.\frac{d}{d\eta}S_a(y;\Theta_0+\eta U)\right|_{\eta=0}
  =\langle g_{ay},U\rangle_F=\operatorname{tr}(g_{ay}^{\top}U).

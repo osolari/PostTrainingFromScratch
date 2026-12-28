@@ -2,9 +2,9 @@
 \section{Where can we get a baseline?}
 \label{sec:group-anchor}
 
-Suppose the last batch earned one unit per reply. We could pay
-each new sample only the excess over one. What if we update that
-average with today's rewards before we subtract it?
+Suppose the last batch earned one unit per reply on average.
+We can subtract one from each new return. Would we still estimate
+the same gradient if we updated the average before subtracting it?
 
 Let $\mathcal H$ contain the prompt, policy and past observations.
 Conditionally on $\mathcal H$, draw $G$ independent replies from
@@ -13,10 +13,10 @@ $F_i=F_b(Y_i)$. For a scalar $B_i$ the required cancellation is
 \[
  \E[B_i s_i\mid\mathcal H]=0 .
 \]
-A baseline fixed by $\mathcal H$ works. So does a random baseline
-conditionally independent of $Y_i$. Detaching a number during
-differentiation prevents an unwanted derivative. It cannot
-remove statistical dependence.
+Because $\E[s_i\mid\mathcal H]=0$, any baseline fixed by
+$\mathcal H$ works. So does a random baseline independent of
+$Y_i$ given $\mathcal H$. Detaching a baseline during differentiation
+blocks derivatives through it but leaves its dependence on the draw intact.
 
 \input{shared/figures/ch07/time}
 
@@ -87,8 +87,8 @@ large score norm gets extra weight in fitting the baseline.
 \sourcepart{02_anchors}{14}{18}{Weight the baseline by squared score norms.}{groups-optimal}
 \transcript[firstline=1,lastline=5]{02_anchors}
 
-All four estimates have the same expectation. On these particular
-coordinates the greedy baseline helps less than the exact return
-mean. A change of parameterization can change this ranking. The
-last two baselines require expectations that would be expensive in
-a large vocabulary. Can the other seven observations replace them?
+All four gradient estimates have the same mean. In these logit
+coordinates the exact mean return reduces variance more than the
+greedy baseline. Reparameterizing can change the ranking. On a
+large tree both exact baselines are costly to compute. Can we
+estimate the mean for one reply from its seven peers?

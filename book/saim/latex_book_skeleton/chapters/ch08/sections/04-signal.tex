@@ -2,11 +2,11 @@
 \section{When does a group teach us anything?}
 \label{sec:rlvr-signal}
 
-Go back to the first eight draws of Chapter~7. The learned
-head assigns $a$ to $M$ and zero to $I$. The strict rule pays
-one and zero. Multiplying every score by $a>0$ leaves the
-standardized weights unchanged. If we tested the switch on
-this group alone we could miss a disconnected~verifier.
+Would Chapter~7's first group reveal that we changed scorers?
+The learned head pays $a$ for $M$ and zero for $I$. The strict
+rule pays one and zero. The common factor $a>0$ disappears in
+standardization, so this test would pass even if the trainer
+never called the new verifier.
 
 Replace the last $I$ by $D$. We still have six copies of $M$,
 one mistake about the topic and one mistake about the cards.
@@ -24,16 +24,17 @@ above the group mean
  \bar R=\frac{6\cdot1.1+0.1+1}{8}=0.9625.
 \]
 
-Why did the bonus punish $D$ on the previous page? Removing
-a single $M$ and inserting $I$ dragged the mean below one.
-The lab displays the two bits separately. Add a tenth of the
-length bit to the loose verdict by hand. The price of the echo
-stayed fixed, yet its weight changed sign.
+Compare the previous group of seven $M$ replies and one $D$.
+Replacing one $M$ with $I$ lowered the mean below one. The echo
+still earns one, but its weight changes sign. Check this in the
+lab by adding a tenth of the length bit to the loose verdict.
 
 \clearpage
 \subsection*{The same mark eight times}
 
-Condition on a fixed prompt and behavior policy $b$. If a
+Chapter~7 counted ties for one prompt. How many should we
+expect when prompts differ in difficulty? First fix the prompt
+and behavior policy $b$. If a
 deterministic reward takes values $r_j$ with probabilities
 $w_j=\sum_{y:R(y)=r_j} b_y$, independent sampling with
 replacement gives
@@ -122,17 +123,16 @@ Equation~\eqref{eq:rlvr-mean} gives the repeat components
  \E\widehat g_D(V)
     &=c_G(m)\left(-\frac d6-\frac{p_D}{1-m}\frac{1-d}{7}\right).
 \end{align*}
-Both are negative. Under $L$ this is entirely a consequence
-of dividing by six and seven. Under $V$ the successes actively
-discourage the repeat and some failures do too. We can test
-the general formula without classifying which case we are in.
+Both are negative. This resolves the puzzle about $L$. The
+exact sequence optimum preserves the odds at the fork, yet
+dividing by six and seven gives GRPO a preference for $M$.
+With $V$, successes and the subset of failures containing the
+echo both discourage repetition.
 
 \sourcepart{04_signal}{35}{46}{Use the binomial slope from Chapter 7 and the five covariances.}{rlvr-cov}
 
-One more distinction matters. A negative derivative in the
-repeat logit can reduce $d$ and still allow $p_D=hd$ to
-increase. The opening can gain faster than its conditional
-repeat probability~falls.
+This derivative describes the fork. As in Chapter~7, $p_D=hd$
+can rise even while $d$ falls if the opening gains enough mass.
 
 \clearpage
 \subsection*{Average over every possible first group}

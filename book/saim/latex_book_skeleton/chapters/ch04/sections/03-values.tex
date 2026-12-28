@@ -25,11 +25,11 @@ At the two forks the backward calculation gives
  V(x)&=hV(H)+q_O\log2+q_I\cdot0\simeq 1.224526 .
 \end{align*}
 
-Now answer the opening question. Choosing \tok{Air} buys
-$1.847925-1.224526\simeq+0.623399$. Following it with \tok{spreads}
-gives up about $0.056165$. Both statements concern the same $M$.
-The local alternatives have changed. So has the appropriate standard
-for comparison.
+Choosing \tok{Air} raises the expected score by
+$1.847925-1.224526\simeq+0.623399$. That new expectation includes
+a small chance of earning $2\log 6$ by repeating. Choosing
+\tok{spreads} rules out the repeat and fixes the score at $\log 6$,
+a drop of about $0.056165$.
 
 \clearpage
 \subsection*{How often can an action earn credit?}
@@ -85,8 +85,8 @@ can be inaccurate.
 Try estimating a scalar baseline from the very batch that it
 centers. For $K$ independent replies at one prompt, write
 $R_i=R(Y_i)$, $S_i=\nabla\log p(Y_i)$ and
-$\bar R=K^{-1}\sum_jR_j$. Independence kills the terms with
-$i\ne j$, leaving
+$\bar R=K^{-1}\sum_jR_j$. For $j\ne i$, independence gives
+$\E[R_j S_i]=\E[R_j]\E[S_i]=0$. The term with $j=i$ survives,
 \[
  \E[(R_i-\bar R) S_i]
  =\nabla F-\frac1K\sum_{j=1}^K\E[R_j S_i]
@@ -137,6 +137,6 @@ The visit itself remains random.
 
 The last column sums the five coordinate variances for one draw.
 A fixed baseline of four preserves the gradient and increases that
-sum more than sixfold relative to zero. The two optimal numbers
-require information we usually have to estimate. They serve here
-as a benchmark.
+sum more than sixfold relative to zero. We computed the optimal
+baselines from all four paths. What if all we have at a prefix
+is a prediction of the remaining return?

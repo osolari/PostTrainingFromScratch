@@ -10,15 +10,15 @@ likely next time?}
 
 \input{shared/figures/ch04/opening}
 
-Read the sentence twice. Cover everything after \tok{Air}. What
-other answers could we have given before choosing that word? Now
-uncover \tok{spreads}. Which alternative did we just forgo?
+On the four-reply menu, \tok{Air} competes with \tok{Rayleigh}
+and \tok{Ice} at the start. After \tok{Air}, the choice narrows to
+\tok{spreads} or a second \tok{Air}.
 
-We will ask the reward model from Chapter~\ref{ch:reward} both
-questions. It gives the completed reply a score of $\log 6$. We will
-find that the first two choices deserve credit of \emph{opposite
-signs}. Then we will train a policy and see whether the child gets
-this answer more often.
+The count model from Chapter~\ref{ch:reward} assigns $\log 6$ to
+the completed demonstration. To give credit to a word, compare
+the score we expect just after choosing it with the score we
+expected just before. The first two words of the same reply will
+earn credit of \emph{opposite signs}.
 
 \begin{objectives}
 Derive a policy gradient in two sets of coordinates. Compute the
@@ -27,9 +27,9 @@ and solve the regularized problem exactly. Use that solution to
 check a numerical optimizer.
 \end{objectives}
 
-Keep the original four-step policy from Chapter~\ref{ch:sft} and
-both fitted reward weights. The following experiment runs on a CPU
-with the Python standard library.
+Use the four-step policy $\pi_4$ from Chapter~\ref{ch:sft} and both
+fitted reward weights. This experiment uses the Python standard
+library and runs on a CPU.
 \begin{lstlisting}[style=console]
 python3 book/saim/tools/run_chapter.py 4 --check
 \end{lstlisting}

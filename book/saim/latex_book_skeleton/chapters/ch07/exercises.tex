@@ -35,9 +35,9 @@ RLOO. Explain the variance ordering.
 \end{exercise}
 
 \begin{exercise}[One line too early]\label{ex:group-moving}
-Before computing the gradient on a new reply, a worker replaces the
-running mean $m$ by $m'=(1-a)m+aR$, with $0<a<1$. It then
-uses $(R-m')s$. Determine the bias conditional on the history
+A worker updates the running mean $m$ at rate $0<a<1$.
+On a new reply the worker sets $m'=(1-a)m+aR$, then
+estimates the gradient by $(R-m')s$. Determine the bias conditional on the history
 before the draw. Would detaching $m'$ suffice? Repair the~update.
 \solutionlink{group-moving}
 \end{exercise}

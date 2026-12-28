@@ -88,12 +88,11 @@ rate among the retained labels.
 
 \workedanswer{feedback-cache}
 Start with an empty cache and a judge that always chooses A.
-Request $(M,D)$
-then $(D,M)$. Expect two calls and opposite winning identities.
-The faulty cache always returns the same identity. Key the
-ordered presentation, prompt, rubric, judge version and
-decoding settings. Include a draw identifier if repeated
-requests represent fresh stochastic judgments.
+Request $(M,D)$ and then $(D,M)$. Expect two calls with opposite
+winners. Sorting the pair produces a cache hit and the same
+winner twice. Include the ordered pair, prompt, rubric, judge
+version and decoding settings in the key. Add a draw identifier
+for fresh stochastic judgments.
 
 \clearpage
 \section*{How would we test the judge?}

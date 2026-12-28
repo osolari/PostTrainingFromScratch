@@ -27,7 +27,7 @@ copy of a text would make the baseline depend on its identity.
 For example, only $M$ visits $H$ in this group. Since $\sum_i A_i=0$,
 the $-h$ terms in the opening coordinate cancel. The resulting
 estimate is $6(2a/7)/8=3a/14$. The repeat coordinate is
-$-d(3a/14)$, negative as advertised.
+$-d(3a/14)$, opposite in sign to $g_D$ at $q$.
 
 \clearpage
 \subsection*{What does unbiasedness require?}
@@ -53,7 +53,8 @@ pathwise equality in \eqref{eq:group-loo}.
 
 \input{shared/figures/ch07/independent}
 
-Zero mean advantage alone proves very little. Suppose we draw
+A zero sum within a group does not imply unbiasedness across
+groups. Suppose we draw
 one text and copy it eight times. Each entry has marginal law
 $b$ and all advantages vanish. At $q$ the true opening gradient
 is $0.344225$. Sampling without replacement also changes the
@@ -107,12 +108,12 @@ $\E V=0$, we get the exact matrix identity
  \frac{\Cov(Ws)}G+
  \frac{\Var(F) C+gg^\top}{G(G-1)}.}
 \end{equation}
-The second term is positive semidefinite. At $q$ and $G=8$
-its trace is
+The positive semidefinite second term is the extra covariance
+we pay for estimating the mean. At $q$ and $G=8$ its trace is
 \[
  0.0606361-0.0510005=0.0096356.
 \]
-RLOO saves variance relative to zero here. Exercise~\ref{ex:group-variance}
+RLOO still beats the zero baseline here. Exercise~\ref{ex:group-variance}
 gives a counterexample to any universal ordering. Ordinary
 centering has smaller covariance by the factor $(7/8)^2$ but
 also scales the target by $7/8$.
@@ -167,8 +168,9 @@ conditional mean by its probability to see the balance.
 
 \input{shared/figures/ch07/rare}
 
-The contributions sum to $+0.030041$ to six places, as predicted
-by the two branches. The sampling median is negative.
+The rare groups with echoes more than offset the negative
+contributions. The mean is $+0.030041$ to six places, as the fork
+calculation predicted, even though the median is negative.
 
 \begin{notebox}[Which probability moves?]
 For our first group the repeat logit falls and the clean logit

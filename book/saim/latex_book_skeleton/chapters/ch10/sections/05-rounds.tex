@@ -2,11 +2,11 @@
 \section{What if the next judge is the new policy?}
 \label{sec:feedback-rounds}
 
-A single preference fit changes the distribution of replies.
-If the fitted policy also judges the next batch, two things
-change together. The judge sees a different sample and it
-can apply a different standard to the same pair. We can
-separate these effects on our menu.
+In the previous fit we could change how often a pair
+appeared while keeping its label fixed. Now let the updated
+policy generate \emph{and} judge the next batch. It can
+change both the frequency of a comparison and the verdict
+on that same pair.
 
 \input{shared/figures/ch10/loops}
 
@@ -88,17 +88,17 @@ The echo wins over $M$ precisely when
  \log\frac{p_t(D)}{p_t(M)}
  =\log\frac{q_D}{q_M}+a_t\log 6>0 .
 \]
-The threshold is about $1.915$. The fixed path reaches
-$2$ in round four. The self path reaches $2.375$ in round
-three. Both paths make the same first update.
+Both judges give the same first update. The coefficient must
+exceed about $1.915$ for the echo to lead. With a fixed judge
+it reaches $2$ in round four. With a judge that rewards the
+policy's own gains, it reaches $2.375$ in round three.
 
 \transcript[firstline=1,lastline=11]{05_rounds}
 
-The last column evaluates the same two strings every round
-with that round's judge. By round four the self judge prefers
-$D$ with probability $0.999885$. This increase in confidence
-coincides with the collapse of the passing probability to
-$0.020870$. Neither the checker nor the question has changed.
+The last column holds the pair fixed and varies the judge.
+By round four the self-rewarding judge favors $D$ with
+probability $0.999885$ while the policy's chance of passing
+has fallen to $0.020870$. The question and checker are unchanged.
 
 \clearpage
 \subsection*{How the published self-rewarding loop differs}
@@ -233,12 +233,11 @@ repeated retraining will approach it.
 
 \input{shared/figures/ch10/paths}
 
-The SPIN path uses $\lambda=2$ and moves toward a target favoring
-$M$. The fixed and self paths propagate a preference for
-$D$. Their different outcomes cannot isolate an advantage
-of one optimizer. The source of the positive examples has
-changed. The comparison of fixed with self does isolate the
-added log-ratio term in this model.
+With $\lambda=2$, SPIN approaches a target favoring $M$.
+Both count judges favor $D$. Comparing SPIN to either changes
+the source of supervision along with the update rule. Comparing
+the two judges to each other isolates the effect of adding the
+policy's log ratio to the count score.
 
 In the Zephyr-7B-SFT-full experiment of
 \citet[Sec.~6, Fig.~3 and Table~4]{spin}, the corpus was UltraChat200k,

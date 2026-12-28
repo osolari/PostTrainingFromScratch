@@ -2,7 +2,8 @@
 \section{From comparisons to a ranking}
 \label{sec:rm-choices}
 
-Fix a prompt $x$ including its reader tag. Give each candidate $i$
+Can one score per answer reproduce all three vote fractions? Fix
+a prompt $x$ including the reader tag. Give each candidate $i$
 a positive strength $\lambda_i=\exp r_i$, where $r_i=r(x,y_i)$ is
 a real score. Suppose the odds of choosing $i$ over $j$ are
 $\lambda_i/\lambda_j$. Solving $p_{ij}/(1-p_{ij})=\lambda_i/\lambda_j$
@@ -18,19 +19,17 @@ supplies no population odds.
 
 \input{shared/figures/ch03/triangle}
 
-For $M$ against $O$ the observed odds are $3$. For $O$ against $I$
-they are $2$. Can the three sets of votes come from a single vector
-of scores without any discrepancy in the fitted fractions? A necessary
-condition is
+The decisive odds are $3$ for $M$ over $O$ and $2$ for $O$ over
+$I$. Multiplying the two odds must eliminate the middle answer,
 \[
  \frac{p_{MO}}{1-p_{MO}}\frac{p_{OI}}{1-p_{OI}}
  = e^{r_M-r_O} e^{r_O-r_I}
  = \frac{p_{MI}}{1-p_{MI}} .
 \]
-Here $3\cdot2=6$, exactly the observed third odds. Set $r_I=0$
-and take $(r_M,r_O)=(\log 6,\log 2)$. This supplies a solution.
-With five wins instead of six on the third edge, the majority ordering
-would survive but the three empirical log odds could no longer all fit.
+Indeed $3\cdot2=6$, the observed odds on the third edge. Setting
+$r_I=0$ gives $(r_M,r_O)=(\log 6,\log 2)$. Change the $M/I$ count
+from six wins and one loss to five wins and one loss. All majorities
+survive, yet no three scores can reproduce the new fractions.
 
 \begin{keyidea}
 Adding $c(x)$ to every score leaves all pair probabilities unchanged.
@@ -99,9 +98,9 @@ Continuity gives a finite minimum. A singleton needs only its anchor.
 \clearpage
 \subsection*{One ranking from three clocks}
 
-Suppose the response form asks for a strict ordering of all three
-replies. A construction explains exactly which new assumption we
-are making. Start independent exponential clocks $T_i$ of rates
+A judge who ranks all three answers supplies a different kind of
+observation. To predict the probability of a complete ordering we
+need a joint model. Start independent exponential clocks $T_i$ of rates
 $\lambda_i$. Rank the replies by arrival time. For a remaining set
 $S$ the probability that $i$ arrives first is
 \[
@@ -145,10 +144,11 @@ probability stayed fixed.
 \clearpage
 \subsection*{Six permutations, three correlated pairs}
 
-The program takes scores in the proposed order. At each choice it
-subtracts the largest remaining score before exponentiation. This
-common shift cancels in the fraction and keeps the exponentials at
-most one.
+With three replies, six strict rankings exhaust the possible
+outcomes. Check that their probabilities sum to one. The program
+takes scores in the proposed order and subtracts the largest remaining
+score at each choice. This keeps exponentials at most one without
+changing the ratio.
 
 \sourcepart{02_choices}{14}{23}{Log probability of one complete ordering, with one normalizer per choice.}{rm-pl}
 \transcript{02_choices}
@@ -176,6 +176,6 @@ prompts, each of which can supply several comparisons. API prompts
 were split by user ID~\citep[Secs.~3.2 and 3.5, Table~6]{ouyang2022training}.
 \end{notebox}
 
-Our counts were specified pair by pair. No underlying rankings have
-been observed. The clock calculation is a prediction under a proposed
-joint model, even when all three pair fractions fit perfectly.
+Our six rows contain pairwise votes. The ranking probabilities
+depend on the additional clock assumption. Even a perfect fit to
+all three edges still leaves the isolated vertex $D$ unscored.

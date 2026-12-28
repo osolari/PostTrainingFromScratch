@@ -29,12 +29,12 @@ Mix & 512 & 4 & 256 & Add likelihood term\\
 \end{tabular*}
 \end{table}
 
-For each learned policy we can average over all four replies.
-This removes evaluation noise conditional on its parameters.
-Different training samples still lead to different policies. Each
-plotted point averages sixteen \emph{metrics}, each calculated
-under a single policy. In particular, a divergence of the average
-policy is no larger since $t\log t$ is convex.
+We enumerate all four replies for each trained policy. This
+removes evaluation noise conditional on the parameters. Variation
+across seeds comes from training. Average each metric across the
+sixteen policies. Evaluating their average policy instead would
+give a divergence no larger than the mean divergence, by convexity
+of $t\log t$.
 
 \sourcepart{06_pipeline}{21}{25}{Evaluate the trained policy directly. The first metric always uses the original head.}{ppo-evaluate}
 
@@ -57,12 +57,11 @@ mean count reward rises from $1.6572$ to $1.8333$, while the exact
 hit rate falls from $77.65\%$ to $70.12\%$. The extra length has
 a precise source. Only $D$ takes a seventh prediction.
 
-The conditional check $p_M/(p_M+p_D)$ takes the side of $M$ in
-Chapter~\ref{ch:reward}'s separate echo comparison. All four
-constructed decisive votes per tag favored $M$. This check says
-nothing about $O$ or $I$. Its gain in specificity costs us coverage.
-A model that almost never reaches $H$ could do very well conditional
-on getting there.
+The conditional check $p_M/(p_M+p_D)$ asks how often a correct
+opening leads to $M$. All four constructed decisive votes per tag
+in Chapter~\ref{ch:reward}'s separate echo comparison favored $M$.
+A policy could do well on this check while almost always producing
+$O$ or $I$. Read it alongside the unconditional hit rate.
 
 \clearpage
 \subsection*{How much reuse helped?}
@@ -115,9 +114,9 @@ The predicted change is
 \[
  \Delta g_D=\frac{-2\log6}{32}(1-d_0)\simeq-0.108475 .
 \]
-Even its sign would be hard to diagnose from the mean score alone.
-This test catches a pipeline that displays the new score while
-training on cached advantages from the old one.
+The mean score alone would miss a collector that reports the
+new score but trains on cached advantages. Checking the predicted
+gradient change exposes that error.
 
 \input{shared/figures/ch05/swap}
 
@@ -212,7 +211,7 @@ of reuse change different parts of training. Test the scoring
 path on a shared batch before interpreting differences between runs.
 \end{keyidea}
 
-Keep the original reference, the six comparison rows and the saved
-PPO policy. In Chapter~6 we will return to the same pairs and ask
-how much of this policy change we can obtain directly from their
-likelihood ratios.
+Keep the PPO policy and the supervised reference. The count
+model and the guard ranked $D$ differently, yet agreed on every
+reply in the six training comparisons. How much of the policy
+change can we recover from those comparisons alone?

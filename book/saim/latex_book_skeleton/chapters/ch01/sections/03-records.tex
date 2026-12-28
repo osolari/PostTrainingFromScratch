@@ -2,12 +2,11 @@
 \section{What does each training record say?}
 \label{sec:records}
 
-The calculation so far used no information about the two audiences.
-We now have to decide what a teacher will supply. Let us take the
-teacher's judgment as given for this experiment. The plain text is
-preferred for the child, the technical text for the student. These are
-two editorial choices about the examples. No human preference study
-was conducted to establish~them.
+Our starting model gives $P$ and $T$ equal probability under either
+tag. To break the tie we stipulate two preferences for the experiment.
+The child should receive $P$ and the physics student $T$. These
+judgments are editorial choices. What information reaches the model
+depends on how we record them.
 
 \input{shared/tables/audiences}
 
@@ -23,15 +22,16 @@ Bradley--Terry model~\citep[Sec.~2]{bt}. Then
 \[
  \Pr(P\succ T\mid c)=\frac{1}{1+\exp(-1.6)}\simeq 0.832 .
 \]
-Adding a constant to both rewards leaves this probability unchanged.
-One observed win cannot establish a win rate of $0.832$. And even if
-judges preferred $P$ that often, its generation probability could still
-be $0.011240$. The two experiments have different sample spaces.
+Only the reward difference enters, so a common shift cancels.
+The $0.832$ predicts how often a judge will choose $P$ over $T$.
+A single win cannot establish that rate. The earlier $0.011240$
+measures how often the starting model generates $P$ when it can
+produce any string.
 
 \sourcepart{03_records}{4}{10}{Constructing a demonstration from a pair in \texttt{step\_03\_records.py}.}{records}
 \transcript{03_records}
 
-A five-word check gives both answers full credit. It would also accept
-\tok{Ice melts in warm water}. A perfectly implemented rule can provide
-zero information about the distinction we need. For the first update
-we keep only \texttt{DEMO}. The student record stays out of training.
+The five-word rule accepts $P$, $T$ and even \tok{Ice melts in warm water}.
+It cannot tell us which explanation suits the child. For the first
+update we keep only \texttt{DEMO}. This leaves the student's response
+as a test of what the child's demonstration changes elsewhere.

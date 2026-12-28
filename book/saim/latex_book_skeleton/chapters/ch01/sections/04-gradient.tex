@@ -2,19 +2,18 @@
 \section{Following one gradient through the model}
 \label{sec:gradient}
 
-We want to increase the probability of the demonstration. Maximizing
-that probability is equivalent to minimizing its negative logarithm,
-since the logarithm is strictly increasing. From \eqref{eq:score}, the
-loss for our record is
+The demonstration $(c,P)$ specifies six targets. Increasing the
+probability of the full reply is equivalent to decreasing its negative
+logarithm. By \eqref{eq:score}, one record contributes
 \begin{equation}
  \mathcal L(\theta;c,P)=-S_c(P)
  =\sum_{t=1}^{6}\ell_t,\qquad
  \ell_t=-\log p_\theta(y_t\mid y_{t-1},c).
  \label{eq:tokenloss}
 \end{equation}
-All six errors contribute, including the error in predicting when to
-stop. We use a sum over positions. If we took a mean, all the gradients
-in this section would be six times smaller.
+The sixth term rewards stopping after \tok{around}. We sum over
+positions here. Averaging would divide every gradient in this section
+by six.
 
 \subsection*{First differentiate one prediction}
 
@@ -36,10 +35,10 @@ $e^{z_j}/\sum_v e^{z_v}=p_j$. Adding the two terms gives the result.
 \end{proof}
 
 \begin{workedbox}
-At the first prediction, $k$ is \tok{Air}. Its derivative is
-$17/64-1=-47/64$. The derivative for \tok{Rayleigh} is $17/64$,
-and the derivative for \tok{Ice} is also $17/64$. Each of the other
-thirteen tokens receives $1/64$. Check the row sum,
+At the first prediction the target is \tok{Air}. The loss derivative
+with respect to its logit is $17/64-1=-47/64$. The logits for
+\tok{Rayleigh} and \tok{Ice} each contribute $17/64$ to the gradient,
+and the other thirteen entries are $1/64$ each. Their sum is
 \[
                \frac{-47+17+17+13}{64}=0.
 \]
@@ -86,10 +85,10 @@ Compute $[\mathcal L(b+h)-\mathcal L(b-h)]/(2h)$ with all other entries fixed.
 
 \transcript[lastline=4]{04_gradient}
 
-The student row has zero gradient. Now examine the shared start row.
-At learning rate one, its \tok{Air} entry increases by $47/64$ and its
-\tok{Rayleigh} entry decreases by $17/64$. The difference increases by
-exactly one. Even the student will see a change in the first word's odds.
-We still have five more predictions to account for.
+The student's own row has zero gradient. Yet a unit step raises
+the shared start weight for \tok{Air} by $47/64$ and lowers that for
+\tok{Rayleigh} by $17/64$. For the student the log odds of these two
+openers rise by exactly one. To understand the whole reply we must
+also follow the errors at the other five positions.
 
 \input{chapters/ch01/sections/curvature}
