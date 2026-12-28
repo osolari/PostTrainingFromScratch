@@ -77,7 +77,11 @@
 
 
 
+<a href="../../ch12/2/index.html#evaluation-audit">Evaluation audit</a>
+
+
 </div>
+
 
 
 <section id="p399" class="sheet">
@@ -385,7 +389,7 @@
 </svg> Enlarge</button></div>
 <div class="paper">
 <img width="1371" height="2184" alt="Typeset page 376. Text follows below." src="../../sheets/p402.webp" loading="lazy">
-<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:15.8028%;top:11.7515%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:29.5807%;top:51.736%;width:2.8232%;height:1.256%"></a>
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:15.8028%;top:11.7515%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:29.5807%;top:71.428%;width:2.8232%;height:1.256%"></a>
 </div>
 <div class="inline under">
 <button data-zoom="../../plates/figure-12.9.webp" data-title="Figure 12.9 · Differences and an equivalence band"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
@@ -453,6 +457,18 @@ Would hard imitation be interchangeable with soft imitation? With an illustrativ
 one percentage point, the interval on the exact difference still extends beyond both limits. An
 observed tie on the sampled test cannot establish equivalence. A prospective equivalence test
 would set its tolerance and error rates before looking at these results.
+
+Optional check. Bootstrap the middle row. In outcomes.csv, require one row per seed, trial
+and arm. Average first over 64 trials per seed and arm. For filtering minus direct RL, treat
+the 16 differences ¯Di as iid. Draw 16 of them uniformly with replacement and average them.
+Why keep the arms paired?
+
+  python3 book/saim/tools/audit_evaluation.py
+
+
+Resampling the arms separately would erase the covariance induced by shared uniforms. With
+seed 1729, sort 2,000 bootstrap means and trim 50 per tail. Ranks 51 and 1,950 give [3.03, 5.37]
+percentage points for the sampled gain, without a guarantee of 95% coverage.
 
 To see the cost of a conservative guarantee, assume the differences are independent and lie in
 [−1, 1]. Apply Hoeffding [17, Thm. 2] to both tails and add the bounds.
@@ -762,6 +778,9 @@ filter-parent  +0.282111 +0.001264 +0.279297 +0.015019
 filter-rl      +0.047636 +0.002421 +0.041016 +0.006197
 hard-soft      +0.000180 +0.005564 +0.000000 +0.007812
 </code></pre></div>
+<h2 id="evaluation-audit">Audit the evaluation</h2>
+<p>From the extracted <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a>, check for prompt overlap and repeat the <a href="../../ch12/2/index.html#output">Section 12.2 comparison</a> of filtering with direct RL. Resample paired training seeds while keeping the child’s sky question fixed.</p>
+<div class="code"><button data-copy="audit-cmd">Copy</button><pre tabindex="0"><code id="audit-cmd">python3 book/saim/tools/audit_evaluation.py</code></pre></div>
 </section>
 
 <nav class="pager" aria-label="Reading order">
