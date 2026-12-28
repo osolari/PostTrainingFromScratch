@@ -40,6 +40,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-science texlive-fonts-recommended texlive-pictures cm-super
       - run: make sources verify
+      # Page destinations must be checked with the matching TeX auxiliary file.
+      - run: python -m pip install -r website/requirements.txt
+      - run: python reports/C024/check.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tested-downloads
@@ -53,7 +56,7 @@ jobs:
   reader:
     needs: book
     # The reader requires an exact full replay on the reference math platform.
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -66,7 +69,7 @@ jobs:
         with:
           name: tested-downloads
       - run: python -m pip install -r website/requirements.txt
-      - run: python reports/C024/check.py && make reader-site
+      - run: make reader-site
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: offline-reader
@@ -76,7 +79,7 @@ jobs:
 
   webkit:
     needs: reader
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

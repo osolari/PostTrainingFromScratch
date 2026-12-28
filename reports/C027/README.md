@@ -41,7 +41,7 @@ The [checks workflow](../../.github/workflows/checks.yml) separates the experime
 
 The five revised PDF pages are 304, 344, 384, 396 and 402, printed pages 278, 318, 358, 370 and 376. The other 433 pages match the preceding proof pixel for pixel. The outline, 1,149 internal links, 286 figures, 22 numbered tables, 154 numbered listings and 180 exercise pairs retain their positions. The small four-draw calculation in Section 9.6 is unnumbered.
 
-The 416 Python tests cover the existing experiment, overlap and pairing errors, abstention, failed runs, changed parents, missing outputs, unlisted files and incomplete publication records. The 193-file companion was extracted independently, checked across all twelve chapters and used for the bootstrap calculation. The citation file passed CFF 1.2 validation.
+Independent tensor checks in Chapters 9–12 verified the search distribution, judge fits, policy updates and evaluation calculations. The 416 Python tests cover the existing experiment, overlap and pairing errors, abstention, failed runs, changed parents, missing outputs, unlisted files and incomplete publication records. The 193-file companion was extracted independently, checked across all twelve chapters and used for the bootstrap calculation. The citation file passed CFF 1.2 validation.
 
 ## Before retiring the old repository
 
@@ -57,4 +57,4 @@ Overleaf revision `9770ab4` includes the five edited sources. A fresh checkout m
 
 ### Reproducing the reference on different systems
 
-The [first Linux check](https://github.com/osolari/PostTrainingFromScratch/actions/runs/52402499088) passed the tests and transcript comparisons, then stopped when the regenerated full-precision PPO checkpoint differed in bytes. The [diagnostic](check_ppo.py) checks equal parents and metadata, requires byte-identical restarts within one platform, and reports the maximum absolute and floating-point spacing differences for logits and critic values. This check cannot authorize publication. The reader job runs the full byte-for-byte replay on macOS before MkDocs builds.
+The [first Linux check](https://github.com/osolari/PostTrainingFromScratch/actions/runs/52402499088) passed the tests and transcript comparisons, then stopped when the regenerated full-precision PPO checkpoint differed in bytes. The [diagnostic](check_ppo.py) checks equal parents and metadata, requires byte-identical restarts within one platform, and reports the maximum absolute and floating-point spacing differences for logits and critic values. On the [Linux run](https://github.com/osolari/PostTrainingFromScratch/actions/runs/52402995509/job/162095911922), the maximum logit error was 1.11 × 10⁻¹⁶, or two units in the last place of the corresponding reference value. The critic matched exactly. All 416 tests passed. This check cannot authorize publication. The reader job runs the full byte-for-byte replay on macOS before MkDocs builds.
