@@ -36,6 +36,9 @@ static BOOL check(NSString *file, NSString *checks, NSString *out, int width, BO
     NSURL *url = live ? [NSURL URLWithString:file] : [NSURL fileURLWithPath:file];
     NSString *chapter = live ? [[url.path substringFromIndex:1] stringByReplacingOccurrencesOfString:@"/" withString:@"-"]
                              : url.URLByDeletingLastPathComponent.lastPathComponent;
+    NSString *parent = url.URLByDeletingLastPathComponent.URLByDeletingLastPathComponent.lastPathComponent;
+    if (!live && reader && [parent hasPrefix:@"ch"])
+        chapter = [NSString stringWithFormat:@"%@-%@", parent, chapter];
     NSString *name = [out stringByAppendingPathComponent:
                       [NSString stringWithFormat:@"%@-%d", chapter, width]];
     WebView *view = [[WebView alloc] initWithFrame:NSMakeRect(0, 0, width, 840)

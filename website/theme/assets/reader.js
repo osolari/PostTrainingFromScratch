@@ -224,3 +224,107 @@
     }
   });
 })();
+
+// Both views use ordered records embedded in the page for offline use.
+(() => {
+  'use strict';
+  const panel = document.querySelector('[data-walk]');
+  if (!panel) return;
+  const {lists, traces} = JSON.parse(panel.dataset.walk);
+  const by = name => panel.querySelector('#walk-' + name);
+  const rows = [...panel.querySelectorAll('tbody tr')];
+  const filter = by('filter');
+  const rule = by('rule');
+  let visible = lists, pos = 0;
+
+  const decimal = x => Number(x.toFixed(3)).toString().replace('-', '−');
+  const thirds = n => n % 3 ? decimal(n) + '/3' : decimal(n / 3);
+  const rewards = row => row.draws.map(code => traces[code].V);
+  const sum = values => values.reduce((a, b) => a + b, 0);
+
+  function pair() {
+    const {draws} = visible[pos];
+    const a = Number(by('a').value), b = Number(by('b').value);
+    const left = traces[draws[a - 1]], right = traces[draws[b - 1]];
+    let answer;
+    if (left.words === right.words) answer = 'Abstain · identical text';
+    else if (left.V === right.V) answer = 'Abstain · equal rewards';
+    else answer = left.V ? 'Prefer ' + a + ' over ' + b : 'Prefer ' + b + ' over ' + a;
+    by('pair').textContent = answer;
+  }
+
+  function training(row) {
+    const r = rewards(row), total = sum(r);
+    const mu = total / 4, sd = Math.sqrt(mu * (1 - mu));
+    const pick = r.indexOf(Math.max(...r));
+    const target = traces[row.draws[pick]].words;
+    by('choice').textContent = 'First maximum · draw ' + (pick + 1) + '. ' + (total
+      ? 'Imitate “' + target + '” and stop.'
+      : 'Every draw fails. Withhold the imitation target.');
+    by('moments').textContent = 'This group has R̄ = ' + decimal(mu) + ' and S ' +
+      (sd === 0 || sd === 0.5 ? '= ' : '≈ ') + decimal(sd) + '.';
+    rows.forEach((tr, i) => {
+      tr.classList.toggle('chosen', i === pick);
+      tr.querySelector('.walk-loo').textContent = thirds(4 * r[i] - total);
+      tr.querySelector('.walk-std').textContent = decimal(sd ? (r[i] - mu) / sd : 0);
+    });
+    pair();
+  }
+
+  function audit(row) {
+    const key = rule.value, pick = row[key];
+    const name = key === 'fit' ? 'Fitted BT' : 'Count';
+    by('score').textContent = key === 'fit' ? 'BT' : name;
+    rows.forEach((tr, i) => {
+      const trace = traces[row.draws[i]];
+      tr.classList.toggle('chosen', i + 1 === pick);
+      tr.querySelector('.walk-steps').textContent = trace.steps;
+      tr.querySelector('.walk-all').textContent = trace.all;
+      tr.querySelector('.walk-value').textContent = decimal(trace[key]);
+    });
+    const code = row.draws[pick - 1], chosen = traces[code];
+    by('choice').textContent = name + ' picks draw ' + pick + ' (' + code + '). Final answer ' +
+      (chosen.V ? 'passes' : 'fails') + '. Process ' + (chosen.all ? 'passes.' : 'fails.');
+    by('why').textContent = key === 'count'
+      ? 'Repeating “Air” doubles the count score but breaks the word inventory. The fitted scorer takes draw ' + row.fit + '.'
+      : 'The fitted scorer ranks the plain reply above the echo on draw ' + row.count + '. ' +
+        (chosen.all ? 'Its inventory note correctly says four words remain.' :
+          'Its note says three words remain. Four do.');
+  }
+
+  function show() {
+    const row = visible[pos];
+    by('prev').disabled = pos === 0;
+    by('next').disabled = pos === visible.length - 1;
+    by('index').value = pos + 1;
+    by('index').max = visible.length;
+    by('size').textContent = visible.length;
+    by('source').textContent = 'SFT · child · seed ' + row.seed + ' · trial ' + row.trial;
+    rows.forEach((tr, i) => {
+      const code = row.draws[i];
+      tr.querySelector('.walk-code').textContent = code;
+      tr.querySelector('.walk-words').textContent = traces[code].words;
+      tr.querySelector('.walk-v').textContent = traces[code].V;
+    });
+    if (rule) audit(row);
+    else training(row);
+  }
+  by('prev').onclick = () => { pos--; show(); };
+  by('next').onclick = () => { pos++; show(); };
+  by('index').onchange = e => {
+    const n = e.target.valueAsNumber;
+    if (Number.isInteger(n) && n >= 1 && n <= visible.length) pos = n - 1;
+    show();
+  };
+  by('index').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+  if (rule) rule.onchange = show;
+  else {
+    by('a').onchange = by('b').onchange = pair;
+    filter.onchange = () => {
+      pos = 0;
+      visible = lists.filter(row => !filter.value || sum(rewards(row)) === Number(filter.value));
+      show();
+    };
+  }
+  show();
+})();

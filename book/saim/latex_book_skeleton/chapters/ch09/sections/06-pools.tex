@@ -12,23 +12,39 @@ only the search budget.
 
 \sourcepart{06_pools}{24}{34}{Separate the fresh draw from the list. Reuse the random streams across policies.}{search-study}
 
-For each seed and family, generate 128 trials. Each contains
-a fresh draw independent of an ordered list of sixteen attempts.
-We share uniforms across policies, so the words may differ.
-Within a trial for one policy, every selector gets the same
-ordered list. Smaller budgets use prefixes of that list.
-Seed and trial identify a row within a family.
+For each seed and family, generate 128 trials. Each has a fresh
+draw independent of an ordered list of sixteen attempts. We
+share uniforms across policies. Within a trial, selectors see
+the same list from a given policy. Smaller budgets use prefixes.
 
 \begin{lstlisting}[style=console]
 python3 book/saim/ch09/01_main-chapter-code/step_06_pools.py --csv run.csv
 \end{lstlisting}
 
-Compare the new file to \tok{reference/ch09/pools.csv}.
-The 6,144 rows contain 104,448 traces including the fresh
-draws. This is the cost in records of constructing the
-experiment. A deployed selector pays for the part it uses.
-The fresh draw and unseen suffix of a list never enter its
-decision.
+Compare with \tok{book/saim/reference/ch09/pools.csv}. Its 6,144
+rows cost $6{,}144\times17=104{,}448$ traces to construct. A selector
+pays only for its prefix. It cannot use the fresh draw.
+
+\paragraph{What else can we learn from four draws?}
+Take draws 1--4 of SFT seed 0, trial 0. Under the word check
+$V$, draws 1 and 2 tie. Keeping the first winner gives $M$ for
+imitation. Comparing draws 1 and 3 gives the constructed
+preference $M\succ I$. Both copies of $M$ count in the group.
+
+{\small\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Trace in draw order & $M_4$ & $M_4$ & $I_3$ & $O_3$\\
+\midrule
+Reward $R_i=V(Y_i)$ & $1$ & $1$ & $0$ & $0$\\
+RLOO $R_i-\bar R_{-i}$ & $2/3$ & $2/3$ & $-2/3$ & $-2/3$\\
+GRPO $(R_i-\bar R)/S$ & $1$ & $1$ & $-1$ & $-1$\\
+\bottomrule
+\end{tabular}\par}
+
+Here $\bar R=S=1/2$ with divisor four. These weights describe
+one batch from $q$. After an update, draw again for an on-policy
+estimate. \href{https://solari.stat.berkeley.edu/PostTrainingFromScratch/ch09/6/index.html\#candidate-replay}{\textcolor{Secondary}{Replay this list in the reader.}}
 
 \clearpage
 \subsection*{How often did each rule find the answer?}

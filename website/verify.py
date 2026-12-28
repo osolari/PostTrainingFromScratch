@@ -17,6 +17,11 @@ import pymupdf
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.pack_companion import companion_files
+from scripts.release_evidence import require, site_inputs
+from website.walkthrough import walkthroughs
+
 BOOK = ROOT / "book/saim"
 PDF = "downloads/Post-Training-from-Scratch.pdf"
 ZIP = "downloads/Chapters-1-12-Tiny-Lab.zip"
@@ -57,6 +62,7 @@ class Page(HTMLParser):
         super().__init__()
         self.path, self.section, self.capture = path, "", ""
         self.ids, self.links, self.code = set(), [], defaultdict(str)
+        self.walks = {}
         self.feed(html)
         self.close()
 
@@ -68,6 +74,9 @@ class Page(HTMLParser):
             self.ids.add(key)
         if tag == "section":
             self.section = key
+        if "data-walk" in a:
+            check(tag == "section" and key, f"anonymous walkthrough in {self.path}")
+            self.walks[key] = json.loads(a["data-walk"])
         if tag == "code":
             self.capture = key
         for attr in ("href", "src", "data-zoom"):
@@ -122,6 +131,7 @@ def verify(site):
             files.add(name)
     check(not expected - files, f"missing {sorted(expected - files)[:10]}")
     check(not files - expected, f"unexpected publication files {sorted(files - expected)[:10]}")
+    require("site", site_inputs(), (site / path for path in files), site)
 
     sitemap = read("sitemap.xml")
     check(gzip.decompress((site / "sitemap.xml.gz").read_bytes()).decode() == sitemap, "compressed sitemap")
@@ -148,6 +158,13 @@ def verify(site):
     index = json.loads(read("assets/index.js").removeprefix("window.bookIndex=").strip().removesuffix(";"))
     search = {target("index.html", url) for _, _, url, _ in index}
     links.update(search)
+    walks = walkthroughs(BOOK / "reference")
+    panels = {"ch09/6": "candidate-replay", "ch10/6": "failure-explorer"}
+    expected_walks = {f"{route}/index.html": {key: walks[route]} for route, key in panels.items()}
+    check({path: p.walks for path, p in pages.items() if p.walks} == expected_walks,
+          "walkthrough data disagrees with the reviewed lists")
+    for route, key in (panels | {"ch12/2": "evaluation-audit"}).items():
+        check(f"{route}/index.html#{key}" in search, f"unindexed {key}")
     pdf_pages = {f"page={n}" for n in range(1, 439)}
     for url in links:
         path, _, anchor = url.partition("#")
@@ -168,7 +185,9 @@ def verify(site):
             for page in doc:
                 public(path, page.get_text())
     with ZipFile(site / ZIP) as archive:
-        check(len(archive.namelist()) == len(set(archive.namelist())) == 191, "companion inventory")
+        members = {f.relative_to(ROOT).as_posix() for f in companion_files()}
+        check(len(archive.namelist()) == len(members) and set(archive.namelist()) == members,
+              "companion inventory")
         for name in archive.namelist():
             check(name.startswith("book/saim/") and ".." not in Path(name).parts, name)
             data = archive.read(name)

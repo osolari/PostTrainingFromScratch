@@ -260,10 +260,10 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 9.4,Which attempts should we keep exploring?,Unnumbered display,,,,ch09/sections/04-search.tex,110,ch09.md
 9.5,What can we buy with another prediction?,Unnumbered display,,,,ch09/sections/05-limits.tex,24,ch09.md
 9.5,What can we buy with another prediction?,Unnumbered display,,,,ch09/sections/05-limits.tex,49,ch09.md
-9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,84,ch09.md
-9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,95,ch09.md
+9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,100,ch09.md
 9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,111,ch09.md
-9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,237,ch09.md
+9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,127,ch09.md
+9.6,"Did the policy improve, or did search help?",Unnumbered display,,,,ch09/sections/06-pools.tex,253,ch09.md
 10.1,What information came from the judge?,Unnumbered display,,,,ch10/sections/01-records.tex,87,ch10.md
 10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,27,ch10.md
 10.2,What does one good edit teach?,Unnumbered display,,,,ch10/sections/02-revise.tex,52,ch10.md
@@ -290,9 +290,9 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 10.5,What if the next judge is the new policy?,Equation,10.5,315,eq:feedback-geometric,ch10/sections/05-rounds.tex,181,ch10.md
 10.5,What if the next judge is the new policy?,Unnumbered display,,,,ch10/sections/05-rounds.tex,197,ch10.md
 10.5,What if the next judge is the new policy?,Unnumbered display,,,,ch10/sections/05-rounds.tex,207,ch10.md
-10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,60,ch10.md
-10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,107,ch10.md
-10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,125,ch10.md
+10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,75,ch10.md
+10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,122,ch10.md
+10.6,Who checks the judge?,Unnumbered display,,,,ch10/sections/06-audit.tex,140,ch10.md
 11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,56,ch11.md
 11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,67,ch11.md
 11.1,Which checkpoint taught the student?,Unnumbered display,,,,ch11/sections/01-lineage.tex,90,ch11.md
@@ -317,14 +317,14 @@ Intro,Introduction,Unnumbered display,,,,00-introduction.tex,344,intro.md
 11.5,How do we read a production recipe?,Section,,,,ch11/sections/05-recipes.tex,1,ch11.md
 11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,41,ch11.md
 11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,53,ch11.md
-11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,131,ch11.md
-11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,144,ch11.md
+11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,137,ch11.md
+11.6,What can the student do alone?,Unnumbered display,,,,ch11/sections/06-train.tex,150,ch11.md
 12.1,What exactly should improve?,Equation,12.1,369,eq:eval-risk,ch12/sections/01-protocol.tex,26,ch12.md
-12.1,What exactly should improve?,Unnumbered display,,,,ch12/sections/01-protocol.tex,131,ch12.md
+12.1,What exactly should improve?,Unnumbered display,,,,ch12/sections/01-protocol.tex,133,ch12.md
 12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,36,ch12.md
 12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,69,ch12.md
-12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,114,ch12.md
-12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,169,ch12.md
+12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,131,ch12.md
+12.2,How certain is a four-point gain?,Unnumbered display,,,,ch12/sections/02-paired.tex,186,ch12.md
 12.3,When does a better policy give a worse answer?,Unnumbered display,,,,ch12/sections/03-pressure.tex,17,ch12.md
 12.3,When does a better policy give a worse answer?,Equation,12.2,380,eq:eval-pass,ch12/sections/03-pressure.tex,38,ch12.md
 12.3,When does a better policy give a worse answer?,Unnumbered display,,,,ch12/sections/03-pressure.tex,68,ch12.md

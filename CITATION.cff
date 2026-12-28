@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the book when using the text, companion programs or interactive labs."
+title: "Post-Training from Scratch"
+type: software
+authors:
+  - family-names: "Shams Solari"
+    given-names: "Omid"
+    affiliation: "sAIm Labs"
+version: "Chapters 1–12"
+repository-code: "https://github.com/osolari/PostTrainingFromScratch"
+url: "https://solari.stat.berkeley.edu/PostTrainingFromScratch/"
+preferred-citation:
+  type: book
+  title: "Post-Training from Scratch"
+  authors:
+    - family-names: "Shams Solari"
+      given-names: "Omid"
+  year: 2026
+  month: 12
+  url: "https://solari.stat.berkeley.edu/PostTrainingFromScratch/"

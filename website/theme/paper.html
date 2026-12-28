@@ -27,9 +27,13 @@
 {% if ch %}<a href="{{ root }}{{ ch.lab }}">Lab {{ ch.chapter }} ↗</a>{% endif %}
 {% if article.step %}<a href="#program">Python</a><a href="#output">Transcript</a>{% endif %}
 {% if article == ch %}<a href="{{ root }}{{ ch.parts[0].url }}">Section {{ ch.chapter }}.1 {{ icon('next') }}</a>{% endif %}
+{% if route in ['ch09','ch09/6','ch10'] %}<a href="{{ root }}ch09/6/index.html#candidate-replay">Candidate replay</a>{% endif %}
+{% if route in ['ch10','ch10/6'] %}<a href="{{ root }}ch10/6/index.html#failure-explorer">Failure explorer</a>{% endif %}
+{% if route in ['ch12','ch12/2'] %}<a href="{{ root }}ch12/2/index.html#evaluation-audit">Evaluation audit</a>{% endif %}
 {% if route=='illustrations' %}<a href="{{ root }}figures/index.html">Search the gallery</a>{% endif %}
 {% if route=='introduction' %}<a href="#p7">Methods map</a><a href="#p15">Checkpoints</a><a href="#p16">Notation</a>{% endif %}
 </div>
+{% if article.walk %}{% include "walkthrough.html" %}{% endif %}
 {% if article.title in ['Exercises','Worked solutions'] %}
 <details class="jump"><summary>Find an exercise</summary>
 {% for r in ch.questions %}<div class="line"><a href="{{ root }}{{ r['Question link'] }}">{{ r.Number }} · {{ r.Title|e }}</a><a href="{{ root }}{{ r['Solution link'] }}">Solution</a></div>{% endfor %}</details>
@@ -61,6 +65,7 @@
 <details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python">{{ article.code }}</code></pre></div></details>
 <h2 id="output">Recorded output</h2>
 <div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">{{ article.stdout|e }}</code></pre></div>
+{% if route=='ch12/2' %}{% include "evaluation.html" %}{% endif %}
 </section>
 {% endif %}
 <nav class="pager" aria-label="Reading order">

@@ -1,0 +1,283 @@
+PTFS path at da41a4f,Disposition,Plan,Destination or reason,SHA-256
+.github/workflows/ci.yml,Adapt idea or test,E,Build checks and attribution,498d262c43254e83115211ba21cccd84c6866752385d5df528b41022fc21b9a6
+.gitignore,Archive only,Archive,Project-specific support or historical documentation,777b0fdb3658676188473cd365f48db40d850dc51ca8bbef9df378a65bb03088
+.pre-commit-config.yaml,Archive only,Archive,Project-specific support or historical documentation,31fb4d0df8a67c52caaefc25da6cbd7e843bc93281e40af550223d08f8ca2ccf
+AGENTS.md,Archive only,Archive,Project-specific support or historical documentation,85a0999ecd94bc32059c547afc61b58d5069e60e30145648bca0a5ee7d8584fc
+CITATION.cff,Adapt idea or test,E,Build checks and attribution,f5d36d4aac5a360d93118ca7929661d401e4f586ae7a311d69517a984f14622d
+LICENSE,Retained,Existing,src/ptfs/LICENSE,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+Makefile,Archive only,Archive,Project-specific support or historical documentation,7c5e28f3ec2e4d96c5a95fb101b60655077bb4379b2af86bd4341f54aa3743f6
+NOTICE.md,Retained,Existing,src/ptfs/NOTICE.md,fcbcacb594bcd313c1c41a8981b6444a09a35996b8b2523ea0a40760e60dc6b2
+README.md,Archive only,Archive,Project-specific support or historical documentation,ef61a2eddf7f350be676cbd356475d7cdcccfacdc39564fc7d8b268909d71e49
+archive/.gitkeep,Archive only,Archive,Empty directory marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+archive/README.md,Archive only,Archive,Project-specific support or historical documentation,1d6356054ea9d738116d4ec63f6f5db045b0ddd4b0d8bd849f411600d90aad61
+book/Makefile,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,a32cd2b4caca9efeacb499c50633582a5327f8b37123ca36183d0bf94e54b02f
+book/README.md,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,a0717c64764534431696d6c06e98c030f3a6e74161ce5f36afbb56e345fb210d
+book/TEMPLATE_GUIDE.md,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,5a5ff9ede77f26d0234e9618495462cb9cc82b34d8e8a021cffc4d6773ca5486
+book/appendices/appendix-a-objective-reference.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,c4fc10e09a2e9f2450917fba19b6c48d1d53c12436487d40458af71593ab42c7
+book/appendices/appendix-b-worked-examples.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,269795480c00ac46bde663bb426b7ea04757d4f75480fe6e37d9a2d09cf6ecbd
+book/appendices/appendix-c-production-systems.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,7745ac3942038068be74df5c95c56dee78e726826117ebfe1171816d520a0e78
+book/appendices/appendix-d-evaluation.tex,Adapt idea or test,C,Split and uncertainty checks,de5859fe064bb78d804bda27fd7935d583b2d29d2fc68cbffd171bd12f5ff0a8
+book/assets/cerebras_logo.png,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,b075c4872cac3291063e22d83252d7b8aca9e3f376e3578ce60c4c578a6e4ca1
+book/assets/cerebras_logo_knockout.pdf,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,2548e46fc6eafb5e41bc5b0eac7c93b49f304c2bc598e7052a07c3e1ef7ff672
+book/chapters/00-abstract.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,d5ce6fd393fca01e7c0036aac7edf8384a583e1051725cfbaf2bb548b788ffc8
+book/chapters/00-frontmatter.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,6c997dc00e8a565791aae8b0a23051bdec122d4eea1dd0b789fb543683150c9c
+book/chapters/01-introduction.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,15befa31245968940ff0b4ad2e7892579530489aa6f651405d2c6e52abce8f5b
+book/chapters/02-framework.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,4adb0c81d8aba371f142e0bf1ce00c295d5b6bb8f0d396c21b54d00b6d3e7cf1
+book/chapters/03-comparison-primer.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,0bb5aa1081443f15d09fa98dfa6be77b126cf771da6161b2fedda2d3a3a3bd6b
+book/chapters/04-cpt-sft.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,6fb0574fd4d412c6f4378fbeff21d1fcc41c551a53f0c2cd16c6308343ab4b33
+book/chapters/05-distillation.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,67171b37ca535e16738f2470d2ffec2fc936a0614804289b09472e9e93cc902d
+book/chapters/06-evaluators.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,89ff0503fdda5be86b978aedc72cafc2e1d4fd239105a9ebe8f0cf0fea8164bb
+book/chapters/07-synthetic-selection.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,d5473cf032675ca53600454920db7894b26656095c5c1b8ce827c2e0af1a56b6
+book/chapters/08-rlhf-ppo.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,0827a6f22fee10675645ce3c2e55d77dbdf56caf8e16786473e44c76d4f08d28
+book/chapters/09-direct-preference.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,dadc5adf790dcbf31f84bf8b0ac66c66354cca5c64576b973a1059eaafadd1a8
+book/chapters/10-online-preference.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,47b8e8b82baca90728f88c218bf2bb42ab437effb13904933f662af0128396f0
+book/chapters/11-critic-free-rl.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,493596dba4d89d2d22d81ac47e6844256c09dc079838d19cfbe35782bb5eabcf
+book/chapters/12-rlvr.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,5e637cab245cf094f3ea618857060074fb940193530594541b9f14da9cd9223d
+book/chapters/13-ai-feedback.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,e6aa20d253a47f39ac2b68061510e23d5a3bf8231f98d07fb2a61c10ba62d528
+book/chapters/14-reasoning-search.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,5882786c610a1fee09d942f244e0da0f039325e7786390a23cba56f96393866b
+book/chapters/15-agentic.tex,Defer,Later,Optional trajectory exercise,1512753c1a2a15fe36f711520f5b8638379da516cdb17045e5b2b59481ad157b
+book/chapters/16-systems.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,a79778edec7030d896a59bc3f446473728f8125a5ebdcef93f983f7274df67ca
+book/chapters/17-comparison.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,7b7b8b93f901ecf4bac1b60d9c4633b8477be941a7d9f93504c481718cd60c16
+book/chapters/18-failures.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,b36a6b63786265d03d6365b0173baabc9d80d79afbb26473d2c123582a647be1
+book/chapters/19-theory.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,5de2672d582f6f99291e706f3a9ca8d0f377335689a1a25dc6f3907781bc330a
+book/chapters/20-evidence-guidance.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,398682289e52fc02021c30213e12b595eb57e4a29a6a3cc38385e4f192064e13
+book/chapters/21-conclusion.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,70e94936182aecf7d242f60d031d37f0115669918b8dd54f5c313edd2e96bbaa
+book/chapters/22-hands-on-overview.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,8f69a5d19e45336f86f5a8d347b4c593f8c0117eb4d7fe2528b0a06b8e9349a6
+book/chapters/23-environment-data.tex,Adapt idea or test,C,Split and uncertainty checks,1477866190ff1379e3e0eb966ac60b8b7325a353973815092b0bc36eb9a72de8
+book/chapters/24-hands-on-cpt-sft.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,34e775166dbaf605c794fe8b40b040f92389304a86b0f7837fe6fa5023d6ccf0
+book/chapters/25-hands-on-distillation.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,020becc2726122912fcbb6e2932935e7557ba0a21fc9d8242e3569fceec6ea56
+book/chapters/26-preferences-reward-models.tex,Adapt idea or test,A,Saved-list walkthrough,d9db13afb7221b0364e500bd624b7cfdb6c4d328ef0cd014c54f4a9b990c0513
+book/chapters/27-selection-rlvr.tex,Adapt idea or test,A,Saved-list walkthrough,81999309bfc872bc2ea93ad693e7b21fe33c2cb4c73cc01c0daae844d7fa5c32
+book/chapters/28-self-improvement.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,9fe94270e74a261d1aeddf1c438410e534ccae94939e91ee66f5cc5371863c69
+book/chapters/29-results-reporting.tex,Adapt idea or test,B,Deterministic failure example,14eb343d0537e3e8b8c3e20492af3c3c41c780cd033fea9330d19b2fa946a275
+book/chapters/30-reproducibility.tex,Adapt idea or test,D,Run records and export checks,03d80f2d9bc2ce881622478f573fe6ff708c8708db7a7d26d2907667ac7316a7
+book/chapters/99-references.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,878de2fb0599be7f5c5b45f88c79d59df2fa2d1f6fda38c22fdc3dd9e8267e9d
+book/figures/PLANNED_FIGURES.md,Adapt idea or test,B,Deterministic failure example,240b51a5360acbe8b369f6ab020ed5377270979c3329fbdf3aa10960420fcf86
+book/figures/h1_branch_dag.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,7a5f345c5fc64f9062fa393cde213aa7dc39250dbc7f034529c03ffcbf57f9e5
+book/figures/h2_candidate_encodings.tex,Adapt idea or test,A,Saved-list walkthrough,f10c56f4efa694ed42cbdbcc723b30f4d4127f3d74efc713d47d5d0020b69be9
+book/latex_preamble.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,6500e23282730c3da109fae4708cea914c73a67c049b9171313fbff1e1985231
+book/main.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,8edc4f53986a41975f8466b9ea486fde04274b894dd755c4ebe162363613a2de
+book/math_commands.tex,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,d51405e26bc545f461d2d24ff223902701bbc2c4c25582114529698a0856321f
+book/reference/references.bib,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,ba8065373ea6a097a78674f3560325dfb13ce8a6add8de50b3640154e6fd31c6
+book/report.md,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,8aa0392ad6446fe8f6d7cae00dc092e25c8590f15b793d844e17bc2214573f8e
+book/tables/PLANNED_TABLES.md,Archive only,Archive,Keep the survey-based SAIM edition and its reviewed content,c688cf0f2b40c82e34bee019be0ee2e8aae387e3815176dd415865f7dd08ac61
+code/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,8fd1947180f5e5f5104fa17e23878b9e140c2db687ea07dc7268ffc374930a04
+code/_template/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,fe2dff4e9807491146555411d68e9f95b2066853597df2cd244aed39b402a3da
+code/_template/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,dd4f909f5f9cc7bd5713d526d6c10cd874d63869e32398861c17e1550a4d6c31
+code/_template/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,c66c8b364fdddb12a8fb8862c381772bf926beabc00a7a1dd84d4034a6bd4189
+code/chapter_01_introduction/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,87df495f6fafd7a231648f4197be0f7aa9cf4290f4f05eaf699e18855867429c
+code/chapter_01_introduction/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,4995a4fef8cbcb8bb3bbc42553ba1dba62fa2aaf51e5220028617a3910ea5dde
+code/chapter_01_introduction/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,6c3651727122b3244ac4d451e675e07d860ae747190640f47e05a5a050034692
+code/chapter_02_framework/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,4cde7f9a9827c7f987dd77532069720ed6843976d325922166c82a63d3d2c463
+code/chapter_02_framework/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,1a8d1fcb17738f849652562848a2478ba34506c6ba9bf8280fadb4460e50157f
+code/chapter_02_framework/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,6fde8cc5ae2cc97af3815d4b1de9fe414024d004c6297a9d20ba98f885228339
+code/chapter_03_comparison_primer/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,a6bb789f299929bfc3c0f1e01a68b8e61b551c5caf6472651c22085f1742db04
+code/chapter_03_comparison_primer/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,391911bbd3e1849974817392f7dffffc4e1604f90db53be30d6eb8d1ac31be6b
+code/chapter_03_comparison_primer/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,7613ebfe496482d05bbd330fe2dc8e9c4f1897a20fd308ba5992a432609d5e34
+code/chapter_04_cpt_sft/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,48cfa613b1ff779367ab84cd050bcbfef6414be219603dd91264ff57f54e5a46
+code/chapter_04_cpt_sft/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,01745d9ed48ae447ab77d074315c62c546b0d374110b6f9f88d4ac9f86411679
+code/chapter_04_cpt_sft/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,2e6e5c050ffa272f40e2725778d373737ae7a7ddeac84a0a8714ae4809bd98a7
+code/chapter_05_distillation/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,8e06a027ab24664643ef6a12e56dd8654237ef0552c7a0fd7a2b7f61506ec13f
+code/chapter_05_distillation/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,4b181d4b2a01d965dc3c047f78e19dc5385c6a2af5fe1e115c0dc4144913347a
+code/chapter_05_distillation/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,cd8b98937932ce35e858c415b16fde58e40e9726aab9ff6cea99756a650de0d9
+code/chapter_06_evaluators/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,1b2fbcd3ec655011a317bfeca2a791dbd6695e1944ada7d747717211321b65fc
+code/chapter_06_evaluators/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,d37a8599c41e9b430637ce27d0e4a9c466f41ac64671a13bcd53ee7b7f1b0284
+code/chapter_06_evaluators/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,d3b7e784c3305b6e6ebdc0ff72e8ca2ea469bbfd87b349b4e0ec16ac33db6aa1
+code/chapter_07_synthetic_selection/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,559127f80410a114f773bf9748654c76990ff944738fe2a1d4787d6e400d7339
+code/chapter_07_synthetic_selection/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,d8fa65a9ef4cb2ae568fff9923be90f0a4182ea1cdae751c1d75d77b3704f372
+code/chapter_07_synthetic_selection/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,972850f78daa6ada2fe85de2c41a3b1217c4e6de9c39feb53b90f675b20b7820
+code/chapter_08_rlhf_ppo/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,2cda6b8957111f3a8fdc7eca541d5bcc41e2d850d87dc2d0e1c8f42b995c0700
+code/chapter_08_rlhf_ppo/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,195f211f2d97c9b7e4c8903ebf4a47d50617102a11af7856c725774dbe75dafc
+code/chapter_08_rlhf_ppo/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,e4a1e61a1f4e8ac55d0c63162a428acc1ab7eb97fa76573e60d0d2da0f894a2a
+code/chapter_09_direct_preference/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,5fce6b2ac909e1f449f5f65788bb866c47a6793b496b19ee2bfd5be29c6ac2ad
+code/chapter_09_direct_preference/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,f21b14068daaf755f4e0b6fcc5e9b32c215c10eb1497905d60853f90cbe997b4
+code/chapter_09_direct_preference/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,d426003390b97d0c5e260926c002d8d64cde9e5468354f21cc107367487395dd
+code/chapter_10_online_preference/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,bbf95e9f470bde0458840b038aea139229c6cf0238b7b4e4d47e4d35da5bb5a5
+code/chapter_10_online_preference/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,58cb1fe9978118ad2aa99aacc47da4ffabf4574d42ca8388da0e44cc9be5cb20
+code/chapter_10_online_preference/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,5639756b46aecee79c01b4922f7562b58a9c25796164934476eb00de1646ae04
+code/chapter_11_critic_free_rl/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,54f589d1c2bbb1bccb7721774878aa4975db30d7c5deda1649f574281b4b352d
+code/chapter_11_critic_free_rl/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,085f3e1ccbb97d166cb8f0530b38036fd7323a3d0e5320760b6ef812546ad4bd
+code/chapter_11_critic_free_rl/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,8188f21ffc59e3749a8a393531beeac9c18203cd48eec6c8d891ad583ef3ed90
+code/chapter_12_rlvr/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,b2e7ce437ee6494fd6a088d4e86936e62ad8087339a84287c4f569786fb75050
+code/chapter_12_rlvr/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,b83a921faf0e2a3a6d39799c9ffb577abe6941862f8705f7cc9fd87ea8931121
+code/chapter_12_rlvr/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,f0487181b31a130791b205046414fd862f481f7230d76cc13f6b77a6792c36aa
+code/chapter_13_ai_feedback/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,b20d8ebb3c2b4e1b6540518bb139b5fb6bd14bbf74f21f31d7f81d57f2234bb0
+code/chapter_13_ai_feedback/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,ab23741e76230744796c17ed064a1bf17c0b04f7bb1d75faf51442094742d015
+code/chapter_13_ai_feedback/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,cf3b760f3e6e736f540e37e093b82cd46a72c6f3cb2ce4dfa2dbd79cbf5d0dc9
+code/chapter_14_reasoning_search/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,93d68a482650187d63a9cc3340700130985f17f18badf85b7ca08e8aa8dbffa1
+code/chapter_14_reasoning_search/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,f7d878dfc0d59f1917bd03b600d89cfeec49f8967b0c5f126dc961ec333afc61
+code/chapter_14_reasoning_search/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,c176f56dbdb44db2b2f147eeec98549f51fc9bf24eefdf59ad525264213fc842
+code/chapter_15_agentic/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,1fbb7e6956d7fe162abb2134f236e75037b32c3ddf49849fdc73c83e3ecdd171
+code/chapter_15_agentic/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,f99b5385757d27dcb4b940b1ea28b0ba0eb353943ad6c18771c5dfaf921a5886
+code/chapter_15_agentic/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,5b42fc01440a5b9c041d8a88d4c983ce130adaae23829330af64cd94ed334317
+code/chapter_16_systems/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,c5e127a2cd4b870ef537baeeedd3a0e9c710725f79fff2ed55b6aad637f71848
+code/chapter_16_systems/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,5bb6359b7ca9dc330bc03ab93676db582d0189f61c6a0eb6cab58b0a9c2cea3d
+code/chapter_16_systems/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,4f34cc554d712b116b10d0e70af3a48885d08b972be0bdc713d02a20383c246a
+code/chapter_17_comparison/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,31ebb9ec002165af96de9b6a6d7004543fecc791021a756d0d7975649d23ade8
+code/chapter_17_comparison/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,42a6d03ae958c6f7b41d41a52edbf9066051ce3cc533d85546edd2c48f942784
+code/chapter_17_comparison/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,1a6f634ee31705e9dc7f94392167442cc8f8ad1edc18d04a23eedfcdfb071096
+code/chapter_18_failures/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,b32ba5428d24bcbdfbbf1cc69830d51cf42124993e830cc109081f672cbd323b
+code/chapter_18_failures/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,7c22ef1d68466d9a370f15216670e2f9a53dd523c5f5b9610d0d8ee99db5da46
+code/chapter_18_failures/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,72a6bee6eb865ec92deb79fa4c712f8ba508c7c253e2c124b3940e6bc80ed663
+code/chapter_19_theory/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,ec1cad40cb3efb787226cf40e98fb7bcfe46d6383beea4450764693aeb35cc3b
+code/chapter_19_theory/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,3118c462cedd3f312dae7a61671e1685a0a4d0349501f39f33e297eabb26fe3e
+code/chapter_19_theory/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,5e28ea3f9b0796cab2917fc4a1cfacc56ae6860c534b694783a819cbb51a378f
+code/chapter_20_evidence_guidance/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,1c90afe7214c0b080f298c477bda1572a2787c0a231453ac87d83c52881e1aee
+code/chapter_20_evidence_guidance/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,79df2ee6b4c089957d90f1091cf32ee7043166d5efae7aaf9b9f1b67a699b420
+code/chapter_20_evidence_guidance/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,91807e285355f299ad93a9761070243d759e7a04b3b048fc95d18db0160de3ac
+code/chapter_21_conclusion/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,0473c0643f12bf01f30b101e038e5de4fdc048d9be0eaebb4fd46744ce0c4c59
+code/chapter_21_conclusion/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,3c375552a1090d4b10325d18b8c824607a4674df52e592f121b9788d91a12131
+code/chapter_21_conclusion/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,d9b7d50ca856e4d306f0708995e365d7750b2263a38155fa44aacecb41d2efc2
+code/chapter_22_hands_on_overview/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,85358b591776bf9fdc25760fe85fdca3b92a1507cfeb49e3639ea6a678029b70
+code/chapter_22_hands_on_overview/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,b6d9b977000c326724d40838fb8f2df1aa73310b3e31137443d2b38ddbf3ee50
+code/chapter_22_hands_on_overview/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,18af362d8ed4c518b24035a9e943f4e6e0f7982356da2efc2b480a0c4fe718d7
+code/chapter_23_environment_data/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,cbb68e7b6cf9b5167ccc4cf47f1b582adfd1a90e642bf32620992c51a521e366
+code/chapter_23_environment_data/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,1e980e13959eca2af6ad586dda2325836cbffce13c2b151fbbf692c56aa2830f
+code/chapter_23_environment_data/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,ed394b954dfdaae9f4bd99ade032eb521f430a713b99019be2131b6c82356d82
+code/chapter_24_cpt_sft/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,0e8d536f8807e94c36bd0ea05a8fc1c0cf2f43dd23d9871d1460f17771a1e945
+code/chapter_24_cpt_sft/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,01526bfa11218d27cbfb1aaf7191c0bb5d6e28a4038b744e086a75fbf426346e
+code/chapter_24_cpt_sft/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,b500fe32b69375417499c893d3d4f973b6725deb51109d9b873136b2220a6c22
+code/chapter_25_distillation/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,1b29addba406b359a64abe8b6b6c73e8dffc93631342077c2c8e8e5077b8a5cb
+code/chapter_25_distillation/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,3c06d2f6a0910327ce284e2c24671b12814cce9c75ef3e7d1c1e0ee3965b8bb3
+code/chapter_25_distillation/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,59c54961dab470bbecffd4909c03ce1ab41b23f94a968aaa29d4f5c6a11b6056
+code/chapter_26_preferences_reward_models/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,4136fa723e8da427ad6908c4221e22c577a7214bad06085bf76f07ceb66f53dd
+code/chapter_26_preferences_reward_models/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,0f8118b526224bc3e560380c444c46df625f8e584f22a701b73a5a97e6b480c7
+code/chapter_26_preferences_reward_models/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,5f36d05289dac924121d35f9331a283602f1a1c9b42d0b33553253689a0762c6
+code/chapter_27_selection_rlvr/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,516a5e2cbebdcf3c972f81584d9234c67914f7bb646c89f851e98c672e55e6a8
+code/chapter_27_selection_rlvr/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,f0bc074b3bb0b6b88d06d613e359ebdb217715798b8c30b44bc70f534db5dd83
+code/chapter_27_selection_rlvr/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,d7472e5f5f4333ac0a78dfe8dfb589331fc7cb11efb955fbd0d17e6736b62554
+code/chapter_28_self_improvement/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,2ccac4ed46fbc7f0c562abdbec12767a130f13aa21d91f559fcd5fc2a156ee39
+code/chapter_28_self_improvement/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,32c02c37e734d89a7199fa69b8f1246442a1ee79b2c066e066e5a591dd9d592a
+code/chapter_28_self_improvement/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,557599634812570df15cf33f61b87cb0e725a53ebc6eb9e5010413a63187663d
+code/chapter_29_results_reporting/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,c238a6b17172335a72d7c295947de2da6ca7dd66eec22a2a217b9f9ff7403366
+code/chapter_29_results_reporting/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,eb79ce5d2c754990557f76a8c8694afed6eaa38000ede0e383a1627dd2bdff2f
+code/chapter_29_results_reporting/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,d6ba39f363725e1ee56b23e0b99783271c98b2e6ac6ec717b34cc42b45e20dc1
+code/chapter_30_reproducibility/README.md,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,65fac72d246195c5e25724d6ca9a999541f0e89fac2d4e4b98d12f576d7ecaf1
+code/chapter_30_reproducibility/notebook.ipynb,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,9c3202350badfde745d7eaacc41b472c7e1d5b33a2016210f13e02cda0ac0973
+code/chapter_30_reproducibility/run.py,Archive only,Archive,Current runner and twelve labs replace the legacy wrappers,dbc31bdb64e4445f2fe6ff09ada118a474e4f65a65d1fde30b564e24ff16f3f9
+configs/data/book.yaml,Adapt idea or test,C,Split and uncertainty checks,9073d68b10fc18811a7477ac4f0baf506799276b8c6d57abe7a7a02192d6899a
+configs/data/smoke.yaml,Adapt idea or test,C,Split and uncertainty checks,94a88baff33a311b3684e8784cbe2a522223c5796d0d9e962a7a34815c658fc4
+configs/experiments/cpu_full.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",78cf7e7b4761f810688a2caf1a7140b79ac0bf230777f0423885b79bb4c667a4
+configs/experiments/cpu_smoke.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",09d1abe7a0c37ce569fe2717670bb01d2de40eb90cf32670e8b875ecb84a1dbe
+configs/experiments/gpu_full.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",12a33cb1ed4aeb43914ef4d86894003f2daafdfd7ee37c69c28386e672cb7e94
+configs/profiles/cpu_smoke_smol135.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",4252eb272a5160ba2a59d3c374b0db79678f74677b9ebae6038e82808282500f
+configs/profiles/cpu_smol360.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",3b40e944bf1c24d3b734cdd3b99447101ad737434598ed57a45b20b37c23115d
+configs/profiles/gpu_qwen06b.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",6053a0d3243ef53705d0cc7ea3aed667cf69b478b96bc565959a0ee008b304c7
+configs/profiles/gpu_smol360.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",b209cd99e0844cf2e417605d8e135e8e769a26aa963b2c16ebeddd3c7b6f020b
+configs/stages/baseline.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",15e68cb16644e11af5ecf8049273cc763f4f4b8e18b89a28b0d7e72faa3a4c9b
+configs/stages/candidate_cache.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",9cde78d8a255cfa29f6de0de241a8d990a4e195a3e336f3e5569516e41af103f
+configs/stages/compare.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",28faaf4e3dbcb9d23675d9357f41df9cd6502ba5836346ac8776c76f2a86611f
+configs/stages/cpt.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",f5048e653066da479c0433c322015688e8a1b8b38f6540f251c76fa3e73bae87
+configs/stages/dpo.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",6f995d8a3957866462a4af005e85efa8fcf7fdb64a9370acbfdfe073fbbd95d8
+configs/stages/evaluate.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",ac7b61c0e9b4242cb544a7187dd16c9900bd8f1d8ed90c722a2a5422a110b55d
+configs/stages/hard_kd.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",f371b39405496334a60549a3c477f52f888f8f3594e39e12c596f690471abea4
+configs/stages/prepare_data.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",8935da9bc8f0c26337e89392f3be858a77934305e34212193a695ffba86496e6
+configs/stages/reward_model.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",fc15dcf23c16afa3d1b2072785912f3f63a55745774d0cd95a1c38e43fcc96ec
+configs/stages/rlvr.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",004ad33017b4edab2f0ebc6b534672d42544cf0e68366f4ef07777b889ee6969
+configs/stages/rsft.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",ec50973aad459d75ca935025cf1f832ed7ebc7eefd372fddfe6b8bcd5c93782c
+configs/stages/self_distill.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",f06776656acc72ae4284e9a7c181ebb78ad23612434c15093c8022032cc0e35d
+configs/stages/sft.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",dd5bbe8c7f5c1db6314b86cf20e52f799774dee5e168862ace0b792253f183e8
+configs/stages/soft_kd.yaml,Archive only,Archive,"Old model, pipeline or stage configuration",4afb5cac543bb2e7f903be2117ca521b172ae80738895384ed75c1185e515b78
+data/generated/.gitkeep,Archive only,Archive,Empty directory marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+data/processed/.gitkeep,Archive only,Archive,Empty directory marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+data/raw/.gitkeep,Archive only,Archive,Empty directory marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+docs/00_OVERVIEW.md,Archive only,Archive,Project-specific support or historical documentation,546489768d52253e079e0834228d3a5a04bbef92dcdad972b7dd29599e342ff3
+docs/01_ARCHITECTURE.md,Archive only,Archive,Project-specific support or historical documentation,70c01dd99ce2979a1df931d572736a8a5ca91e5c79445e4a809e982c56caa77c
+docs/02_EXPERIMENT_PROTOCOL.md,Adapt idea or test,D,Run records and export checks,37724bf481d5e8b897ee155a32964f79429a0b200864e49371dd26a12fb8bd87
+docs/03_HARDWARE_PROFILES.md,Archive only,Archive,Project-specific support or historical documentation,c5c1e8304226064a69561bd7ceb107e0da5669fceeee909ba45b24dd1bdb51cf
+docs/04_DATA_AND_TASKS.md,Adapt idea or test,C,Split and uncertainty checks,9449bf79f35bfe7a85817d07e20b24c3cf614bbc1a41b8864ba6c663a6d50b10
+docs/05_METRICS_AND_PLOTS.md,Archive only,Archive,Project-specific support or historical documentation,d3f8e9b1d2f8bc840ed5ef99a578af629f8fb433b15f876f661d884103132e66
+docs/06_BOOK_INTEGRATION.md,Archive only,Archive,Project-specific support or historical documentation,2735c9bf210faf6d0c3088494c57febccee8438b939213ef432ae99775954416
+docs/07_REPRODUCIBILITY.md,Adapt idea or test,D,Run records and export checks,46bf7904d79d7aad28bb67513889c488ec7c33bfdab9be59358d98fa5339b52c
+docs/08_RISK_REGISTER.md,Adapt idea or test,D,Run records and export checks,0b7b00632645a6bc58142431bb8fdd1e6cf30b65fa1c27d7542eefba5dd52aaa
+docs/CODING_AGENT_HANDOFF.md,Archive only,Archive,Project-specific support or historical documentation,d7fbca03a08b22d8c22f4111084497c79836d4201c278f123c3f88e5313009f0
+docs/EXPERIMENT_MANIFEST.md,Adapt idea or test,D,Run records and export checks,dfcaddd79009e927bbb27eb36be633218ebf3bfe20b3eb90e328b90a97b7e067
+docs/ISSUE_BACKLOG.md,Archive only,Archive,Project-specific support or historical documentation,899be6bd97ff55f7215510b9cb7bb9f1c992c878f7ebdac70375576ee540b696
+docs/MODEL_MATRIX.md,Archive only,Archive,Project-specific support or historical documentation,3cb07120ff2a1fc9f4f72ec1735b3183c2414d58495bfbf132d2cf970e96e555
+docs/history/Companion_Implementation_Status.md,Archive only,Archive,Project-specific support or historical documentation,f87e1d4664c2e4455fb86271e9bea55dcad10ed060f9ae141bf206329d23ca57
+docs/history/DELIVERY_NOTES.md,Archive only,Archive,Project-specific support or historical documentation,f87e1d4664c2e4455fb86271e9bea55dcad10ed060f9ae141bf206329d23ca57
+docs/history/Hands_On_Integrated_PDF_Technical_QA.md,Archive only,Archive,Project-specific support or historical documentation,03cb6ca2d034e53939928987c99fc5119893a30067a6fd7a4a85f03b69ee6971
+examples/example_metrics.csv,Archive only,Archive,Demonstration data only,49a5c57ef3aa5322dc745938d4eafd376601671fbf9480abaec7dfbad242ed44
+examples/example_predictions.jsonl,Archive only,Archive,Demonstration data only,197e3f7432a49f20fa8b6127af7032fd2d13498701e178a313ce140c46d7c0ba
+listings/01_verifier.py,Archive only,Archive,Existing source excerpts are checked against the running programs,bd6f28bbc01a733034a7e7cea85dd5887d3b152e4c4b0024c22d7b55104fa749
+listings/02_sft.py,Archive only,Archive,Existing source excerpts are checked against the running programs,4713c0e36d267793350bf50d59d80c8f2eac00082a755829cf888c0e897aa0c0
+listings/03_sparse_kd.py,Archive only,Archive,Existing source excerpts are checked against the running programs,4fddef6bcfc1997831ceead9987ccfa45c815305958d0a8ae3a66f7f7e988f8c
+listings/04_candidate_views.py,Adapt idea or test,A,Saved-list walkthrough,4481921395bbd32c1085163deb91f3f112904b21cb0761e5582d6ca38f6154c4
+listings/05_grpo_reward.py,Archive only,Archive,Existing source excerpts are checked against the running programs,b32e578e404774ed276ed576e745942fc6fc5d38c1984a323ef0816f073173ab
+listings/06_micro_rloo.py,Archive only,Archive,Existing source excerpts are checked against the running programs,e54d88b952fa29eaccac7eecbf4bed94d76c2a039f3f1cda89004f4815a5c3b2
+listings/07_plot_export.py,Archive only,Archive,Existing source excerpts are checked against the running programs,f9c2c21c2747794ca7e7785806b46aa00e7e673166b3fd85ba3c5c29d888d3ae
+listings/README.md,Archive only,Archive,Existing source excerpts are checked against the running programs,1f2a1432d8b5aded6392176ff806b8ef7185d6e4bf7143f20df87726772c0347
+listings/snippet_manifest.json,Archive only,Archive,Existing source excerpts are checked against the running programs,e94a342e2810a7a398b50e881bc70cb9f4b3e29bfb2831f3bed9a37d97d818c6
+outputs/.gitkeep,Archive only,Archive,Empty directory marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+pyproject.toml,Archive only,Archive,Project-specific support or historical documentation,f266d3b003fc5d33a6a3d42e29c0ddce21f1926d1c05b03335d99024029327b1
+reports/README.md,Archive only,Archive,Project-specific support or historical documentation,2af4ee0ae6e8f659aa43f605447b4a0a35bfe0e7686ddaaee870cdfc77b748c2
+reports/figures/.gitkeep,Archive only,Archive,Empty directory marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+reports/tables/.gitkeep,Archive only,Archive,Empty directory marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+scripts/bootstrap_cpu.sh,Archive only,Archive,Project-specific support or historical documentation,d85c0a9cdbd3637db2e44b364ca88e921b86f0b2d52e47f4d9d5d2931b51d9a2
+scripts/bootstrap_gpu.sh,Archive only,Archive,Project-specific support or historical documentation,24bdab29c00fc726016c07e8088cc96ccdb53d1cf00e6d903de81212cd2ea429
+scripts/download_models.py,Archive only,Archive,Project-specific support or historical documentation,efeaa173a3ad1cd358bb4aa16cab4144b00a7597faa1ec660b97a0c5dae80ed8
+scripts/export_report_assets.py,Adapt idea or test,D,Run records and export checks,67140a26eac4231f391545cf1b8bae4d362ce98263e3420181dd976c08776545
+scripts/generate_book_assets.py,Archive only,Archive,Project-specific support or historical documentation,e1df7f65d22f3c8dacf352b43f7a93a9322d4ef86fd7f562bdc3f910a4e55ce8
+scripts/generate_teacher_cache.py,Archive only,Archive,Project-specific support or historical documentation,9ed6ad599619d57c72184191373ca5afe732f7bd2cb7f325bd2ac78933415976
+scripts/run_full_cpu.sh,Archive only,Archive,Project-specific support or historical documentation,ed87f760a3654da5bd7528de3d506bce19f20da4bd49b54dab20d874365d7f55
+scripts/run_full_gpu.sh,Archive only,Archive,Project-specific support or historical documentation,6469f9432706ea3176f605a33426033f9f4a371143554afbe11bf258617e372b
+scripts/verify_environment.py,Archive only,Archive,Project-specific support or historical documentation,69789011dc5f49be79ff3f4dba8ee70893edf7597bc5aa270447e5d571fcf7b3
+setup_env.sh,Archive only,Archive,Project-specific support or historical documentation,46c52316a55efdf2f6b62345b077d79d0451770d133ca715fd2bfa971904a66f
+src/ptfs/__init__.py,Retained,Existing,src/ptfs/__init__.py,b925f5343db80dfbe4e721cebe2d4fa0a9d8e6c12def118b5750d6518064f8f5
+src/ptfs/__main__.py,Archive only,Archive,Keep the finite-model implementations and reference tests,41df9ff33d90dafa6210fdb1e8f045b09ae900258357114a424f36d0c845987a
+src/ptfs/chapter_env.py,Archive only,Archive,Keep the finite-model implementations and reference tests,b8085e614e02431db50b90fd60e23119619506fa48ec0f5897b81c689b133cda
+src/ptfs/cli.py,Archive only,Archive,Keep the finite-model implementations and reference tests,883522d749035846d960d0f22e0ef3db10d58da0f7da3a3a8dda82a3cb9f6bb2
+src/ptfs/config.py,Archive only,Archive,Keep the finite-model implementations and reference tests,4127b64c46bcbb3ff8f66f61c148eb2bc1497430f4e2fb99195fea6a5dfee1ca
+src/ptfs/data/__init__.py,Archive only,Archive,Keep the finite-model implementations and reference tests,53efa18234ca9f6a109bd8c2afbe380cfdbddd476a0f437ac9257f0fdcbe7770
+src/ptfs/data/candidates.py,Adapt idea or test,A,Saved-list walkthrough,197029c8dd0e0a6b6920d1431704e3c72e8088e56065e9823fca0f1f4fd9f073
+src/ptfs/data/generate.py,Adapt idea or test,C,Split and uncertainty checks,32ffb243167d9fe85c9864135ab58a29c8a4a3aca00db6ae4846cd71a7cd45dc
+src/ptfs/data/views.py,Adapt idea or test,A,Saved-list walkthrough,cd96a10274581d61cd04569b82a57691a56b0bfb8d96265fb1a29a1a735b3238
+src/ptfs/eval/__init__.py,Archive only,Archive,Keep the finite-model implementations and reference tests,51b8806e3445bff60b994ad1f583fd91e736fd6c0ed0dca53c5c5370ad1a4a58
+src/ptfs/eval/harness.py,Adapt idea or test,B,Deterministic failure example,edb365c7e95d5068fb07e6326ff81d233a64bea8299211959e2f09c2a75b0ee9
+src/ptfs/eval/metrics.py,Adapt idea or test,C,Split and uncertainty checks,23d135565ff0adb8d9b41dc0b0999a5c4d3242af8692910d385a28f67ca247e0
+src/ptfs/io.py,Retained,Existing,src/ptfs/io.py,cdfbdc61b9d98d7bc1014dbe7a5c5094793e475edc604ff894d0252596af78a5
+src/ptfs/manifest.py,Adapt idea or test,D,Run records and export checks,2ea9acadbae82e4b98112fed385a474a17130fcdbf838323114bbc8290ce218a
+src/ptfs/models/__init__.py,Archive only,Archive,Keep the finite-model implementations and reference tests,27f087414b4ab1e90f8872d61107ba6851d91cb6b010e86109cc0dee2ddc88a4
+src/ptfs/models/checkpoints.py,Archive only,Archive,Keep the finite-model implementations and reference tests,ddb4fdf0372221efb207e97135cf594d8294cdcb35efbcb5b68dbfdd9497a021
+src/ptfs/models/distillation.py,Archive only,Archive,Keep the finite-model implementations and reference tests,5eef9cec4e659fedfeaaa0fe63f519d36ef6a41ef4b2409a21391ab65e46bb36
+src/ptfs/models/formatting.py,Archive only,Archive,Keep the finite-model implementations and reference tests,fd03e84e04e389c3770a917acfd71b302358541dcf2a3ebb3fec3a89fb5b056a
+src/ptfs/models/generation.py,Archive only,Archive,Keep the finite-model implementations and reference tests,1254dffe0ad8acba9bd7454af8f5eaafbadc0b83f773cd7be8114d4199ae5b58
+src/ptfs/models/loading.py,Archive only,Archive,Keep the finite-model implementations and reference tests,fb45e5f9a268a3c3337cca2b4967906960e4ce5dc86f5277cb033217312eb888
+src/ptfs/models/logprobs.py,Archive only,Archive,Keep the finite-model implementations and reference tests,c94ea6dec8b4a310afec06b8d28f4b64daea836d13eec9d1e67937b4db571b7d
+src/ptfs/models/optional.py,Archive only,Archive,Keep the finite-model implementations and reference tests,c58e5ac2613f342cd19783c7479b3e2eaee62ce0ba43b92a40223529bf38b995
+src/ptfs/models/peft_utils.py,Archive only,Archive,Keep the finite-model implementations and reference tests,89b75acf407014208bbb3d93dd849edcf2e9b00bc0cc6642b9fcfb9acbceca12
+src/ptfs/paths.py,Archive only,Archive,Keep the finite-model implementations and reference tests,201dd7ab6ac5a7c8704a11300a4a03e8af045641c4ca4e5398d766a564123c16
+src/ptfs/pipeline.py,Adapt idea or test,D,Run records and export checks,62c468cca8710125ac7ed1f39fc7c27db7458cbc43f59df245820be0b35954fb
+src/ptfs/plots/__init__.py,Archive only,Archive,Keep the finite-model implementations and reference tests,3e7dbf4e019c135d7fa05ab6ff2557dfaf8b0de97e9b7ff38675c44de79eebc9
+src/ptfs/plots/common.py,Archive only,Archive,Keep the finite-model implementations and reference tests,5c6fdddadec2b761ff9e1fe40e373656a81d5036e65cdcb566ffdce11e31ce5c
+src/ptfs/plots/generate.py,Archive only,Archive,Keep the finite-model implementations and reference tests,8537a74d67d6a5749cba4fc0676aafa701a1cfd2847803352e2ca32f8d5eea52
+src/ptfs/report/__init__.py,Archive only,Archive,Keep the finite-model implementations and reference tests,08a98c0fec6bbee9396471f8ece8aef833af17a025196f674a5a93636714072b
+src/ptfs/report/tables.py,Adapt idea or test,D,Run records and export checks,1eca9f176f3dcf7fd0aa06ad278a0624914e72876a2840f495a55d4f45ff84ff
+src/ptfs/schemas.py,Retained,Existing,src/ptfs/schemas.py,65995c54b23e87466918150597796da6f4cf2cb54adde294427ca03ea26736e9
+src/ptfs/seed.py,Archive only,Archive,Keep the finite-model implementations and reference tests,dbbc3139a474183822c63df0440771d1b27d1e9754def2ed39b9e650c021d4ad
+src/ptfs/stages/__init__.py,Archive only,Archive,Keep the finite-model implementations and reference tests,a80d83d948d411f14c48fcd9d7e081dfe474dc460e57d4574d0d19a44f4e7613
+src/ptfs/stages/baseline.py,Archive only,Archive,Keep the finite-model implementations and reference tests,2875b9a781a9d886a5ce8238fadff25c6f23e5eedf6a056dbb8a7e49e139df20
+src/ptfs/stages/common.py,Archive only,Archive,Keep the finite-model implementations and reference tests,e6899cbd9c790b6824264f7bda4d4d878000cfa740248c0f965584219f32cbec
+src/ptfs/stages/compare.py,Adapt idea or test,D,Run records and export checks,6a3b013bcb0aeac7e0f48ed97cb7d7e55567653dd9c24f888eb0561223640c1c
+src/ptfs/stages/cpt_sft.py,Archive only,Archive,Keep the finite-model implementations and reference tests,b4da04bb803e01cbc6cb9a08bb31938e4542ffc5b483d5cf857cb8cff1b6a306
+src/ptfs/stages/distill.py,Archive only,Archive,Keep the finite-model implementations and reference tests,bf85a2b262ec6ed04552c0c069b042fb30f6f5c13b374d8821b5abf5f88a57e9
+src/ptfs/stages/dpo.py,Archive only,Archive,Keep the finite-model implementations and reference tests,8c57c2cd020d9762f37c93506130cb8c0614ced905e147e23409be913bf08a33
+src/ptfs/stages/evaluate.py,Adapt idea or test,D,Run records and export checks,bd63bc1b66295c4a3d924948895d83ec97f704099a1fe081aeb53f10dd2a3c66
+src/ptfs/stages/prepare_data.py,Archive only,Archive,Keep the finite-model implementations and reference tests,8b1093a455fb05adba6e538e6412bed0011c5d65d0eb0ca9a11374fa40ae25a5
+src/ptfs/stages/reward_model.py,Archive only,Archive,Keep the finite-model implementations and reference tests,c463fdc923d35cc74a8ba2b519420c8a4c6e45af8fbfd91bd00f514ec8d30152
+src/ptfs/stages/rlvr.py,Archive only,Archive,Keep the finite-model implementations and reference tests,0240d617855c0ce95dec079398526d3c9a8b0aad5e9c573ec3c327d3d02f2afb
+src/ptfs/stages/selection.py,Adapt idea or test,A,Saved-list walkthrough,900ad00f32a8eec9db732b58755b9d39c7658f4305fbf75691784c7f61545356
+src/ptfs/stages/self_distill.py,Archive only,Archive,Keep the finite-model implementations and reference tests,853e4987ede94e48dcced87860e81f81bce70f9257f26b8eb9d8ab4d3637409b
+src/ptfs/tasks/__init__.py,Retained,Existing,src/ptfs/tasks/__init__.py,bf27feb570feda3a62f2ab561f9e5c62498590ecee907970feb82b206aed0674
+src/ptfs/tasks/generate.py,Retained,Existing,src/ptfs/tasks/generate.py,69775f2281e69a0fef8a188a23aa50f415bc0833dacb6ab35e1da27a8b9a463d
+src/ptfs/tasks/verifier.py,Retained,Existing,src/ptfs/tasks/verifier.py,83e160947a5925fee9672df3f84a7a3c79d9e390edbe3075c64f07f671f66b7d
+tests/test_chapters.py,Archive only,Archive,Specific to legacy components or covered by current checks,b1ecd014db3621a11da0d62f8b6272fd7773ce8b4ad7dcebae3c5d974515f67b
+tests/test_config.py,Archive only,Archive,Specific to legacy components or covered by current checks,b6daa78af8538c2315b72c04e3a12357ebc8c7af51b43ca974d16eef33805854
+tests/test_data.py,Adapt idea or test,C,Split and uncertainty checks,59c84498e8b3a349174d8173a28a705453f730f45a221c64956db29d34bb4529
+tests/test_distillation.py,Archive only,Archive,Specific to legacy components or covered by current checks,1f2ab001388402f593d283df3b2b1eae5243048ec27446a70189f90c2699175c
+tests/test_import_boundary.py,Adapt idea or test,E,Build checks and attribution,2503ac29a33c6198959922dcae8ba9d95055dcf1d2b0440d5829af2a21f32935
+tests/test_metrics.py,Adapt idea or test,C,Split and uncertainty checks,ff5e2fe5a60e11632ca3704b1f6851ca3377b17d1f6e717878711da14853659e
+tests/test_reporting.py,Adapt idea or test,D,Run records and export checks,f199974d899d5332464c5a62efed07a0fabac8726378901ef4fdd6c042248dd8
+tests/test_rloo.py,Archive only,Archive,Specific to legacy components or covered by current checks,09f05d6415aae70deab632212350f17f3261465c45dd0d201605f621469fae6c
+tests/test_tasks.py,Archive only,Archive,Specific to legacy components or covered by current checks,f1037bec9df599f3297aa1ad2335c4ded267cf40d87816b7ad2646c04495418b
+tests/test_verifier.py,Archive only,Archive,Specific to legacy components or covered by current checks,ca96d8c4ac6ebfbe3c3de546a7ac194c344106e454375ebe4ff64bb6d57185df

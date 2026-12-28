@@ -1,6 +1,8 @@
 # Book status
 
-**C025 · Browser review, Overleaf and [online edition](https://solari.stat.berkeley.edu/PostTrainingFromScratch/)**
+**C027 · Candidate replay, failure analysis, paired evaluation and [online edition](https://solari.stat.berkeley.edu/PostTrainingFromScratch/)**
+
+The [integration review](reports/C027/README.md) connects the [five proposed additions](reports/C026/README.md) to Chapters 9–12. The reader now replays saved lists and separates selection errors from process errors. The companion includes the paired bootstrap and optional run records. The publication checks trace the downloads and reader files back to their reviewed inputs.
 
 The reading edition contains 438 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C024/README.md) and [current page inventory](reports/C024/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
 

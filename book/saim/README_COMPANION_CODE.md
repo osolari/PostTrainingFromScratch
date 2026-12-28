@@ -332,6 +332,19 @@ Group [outcomes.csv](reference/ch12/outcomes.csv) by seed and trial. Each of the
 
 In [audit.csv](reference/ch12/audit.csv), `hit` is the chance of the requested reply on the four-string menu, `raw` is the probability of the same stopped reply under the unrestricted word model and `brier` sums squared probability errors across the four menu events. The summary weights the first four cases equally. The paraphrase, leading question and two visitor cases stay separate. These are controlled evaluations of a model that cannot read the question words.
 
+## Check a saved result
+
+Run these commands from the directory containing `book/` after extracting the companion.
+
+```sh
+python3 book/saim/tools/run_chapter.py 11 --check --record build/ch11
+python3 book/saim/tools/audit_evaluation.py
+```
+
+The first command reruns six pipeline steps and compares their transcripts. Inspect `build/ch11/manifest.json` for each step’s inputs, policy and outputs. Timing and interpreter details live in `environment.json`. These runs condition on the same recorded feedback.
+
+The second command checks for overlapping inputs and aligns Chapter 12 outcomes by seed, trial and arm. It averages 64 trials per arm within each seed, then resamples the 16 paired differences. Filtering gains 4.10 percentage points over direct RL on the sampled first draw. The exact policy contrast is 4.76 points. Both refer to the child’s sky question.
+
 ## Optional tensor comparison
 
 All twelve offline exercises and 72 reader programs work without PyTorch. If PyTorch is installed, use the commands below to check the calculations independently.

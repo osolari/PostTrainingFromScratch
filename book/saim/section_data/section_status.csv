@@ -52,21 +52,21 @@ chapter,step,reader_task,status,program,editorial_review
 09,03,Fit a process scorer and compare aggregation rules,draft,ch09/01_main-chapter-code/step_03_marks.py,C024
 09,04,"Count calls in voting, reranking and bounded search",draft,ch09/01_main-chapter-code/step_04_search.py,C024
 09,05,Measure response length and the cost of budget forcing,draft,ch09/01_main-chapter-code/step_05_limits.py,C024
-09,06,"Compare candidate coverage, selection and single-draw accuracy",draft,ch09/01_main-chapter-code/step_06_pools.py,C024
+09,06,"Compare candidate coverage, selection and single-draw accuracy",draft,ch09/01_main-chapter-code/step_06_pools.py,C027
 10,01,"Trace the provenance of critiques, demonstrations and scores",draft,ch10/01_main-chapter-code/step_01_records.py,C024
 10,02,Run critique and revision and map the two Constitutional AI stages,draft,ch10/01_main-chapter-code/step_02_revise.py,C024
 10,03,Normalize the coworker judgments and reverse candidate positions,draft,ch10/01_main-chapter-code/step_03_judge.py,C024
 10,04,Route common AI judgments to reward learning and DPO,draft,ch10/01_main-chapter-code/step_04_fit.py,C024
 10,05,Compare iterative self-reward with previous-policy self-play,draft,ch10/01_main-chapter-code/step_05_rounds.py,C024
-10,06,Audit human agreement and independent quality over rounds,draft,ch10/01_main-chapter-code/step_06_audit.py,C024
+10,06,Audit human agreement and independent quality over rounds,draft,ch10/01_main-chapter-code/step_06_audit.py,C027
 11,01,"Record checkpoint ancestry, dataset versions and stage budgets",draft,ch11/01_main-chapter-code/step_01_lineage.py,C024
 11,02,Filter trajectories and trace STaR and ReST iterations,draft,ch11/01_main-chapter-code/step_02_filter.py,C024
 11,03,Compare response imitation and teacher distribution matching,draft,ch11/01_main-chapter-code/step_03_distill.py,C024
 11,04,Measure each stage of a mixed reasoning and supervision recipe,draft,ch11/01_main-chapter-code/step_04_mixed.py,C024
 11,05,Map public training recipes and flag unknown details,draft,ch11/01_main-chapter-code/step_05_recipes.py,C024
-11,06,Replay the pipeline and evaluate students without search,draft,ch11/01_main-chapter-code/step_06_train.py,C024
-12,01,Freeze an evaluation suite and test for leakage,draft,ch12/01_main-chapter-code/step_01_protocol.py,C024
-12,02,Pair outcomes by prompt and seed and estimate uncertainty,draft,ch12/01_main-chapter-code/step_02_paired.py,C024
+11,06,Replay the pipeline and evaluate students without search,draft,ch11/01_main-chapter-code/step_06_train.py,C027
+12,01,Freeze an evaluation suite and test for leakage,draft,ch12/01_main-chapter-code/step_01_protocol.py,C027
+12,02,Pair outcomes by prompt and seed and estimate uncertainty,draft,ch12/01_main-chapter-code/step_02_paired.py,C027
 12,03,Trace proxy reward and independent quality under optimization,draft,ch12/01_main-chapter-code/step_03_pressure.py,C024
 12,04,"Account for training, teacher and inference costs",draft,ch12/01_main-chapter-code/step_04_costs.py,C024
 12,05,Design a test of capability elicitation and acquisition,draft,ch12/01_main-chapter-code/step_05_transfer.py,C024

@@ -20,6 +20,9 @@
       ['DPO', 'ch06/index.html'],
       ['GRPO', 'ch07/index.html'],
       ['RLVR', 'ch08/index.html'],
+      ['Candidate replay', 'ch09/6/index.html#candidate-replay'],
+      ['Failure explorer', 'ch10/6/index.html#failure-explorer'],
+      ['Evaluation audit', 'ch12/2/index.html#evaluation-audit'],
       ['Figure 3.13', 'figures/index.html#figure-3.13'],
       ['Solution 7.2', 'ch07/solutions/index.html#p242'],
       ['Exercise 7.2', 'ch07/exercises/index.html#p239']
@@ -50,6 +53,73 @@
       expect('Number and title', by('plate-count').textContent === '1 result' && !by('figure-3.13').hidden);
       by('reset').click();
       expect('Gallery reset', by('plate-count').textContent === '308 results');
+    }
+    const route = document.querySelector('[data-reading]')?.dataset.reading;
+    if (route === 'ch09/6/index.html' || route === 'ch10/6/index.html') {
+      const walk = name => by('walk-' + name);
+      const change = (name, value) => {
+        walk(name).value = value;
+        walk(name).dispatchEvent(new Event('change'));
+      };
+      const column = name => [...document.querySelectorAll('td.walk-' + name + ',strong.walk-' + name)]
+        .map(el => el.textContent).join(',');
+      const chosen = () => document.querySelector('.walk tr.chosen').rowIndex;
+      const choice = () => walk('choice').textContent;
+      const range = () => walk('index').value + '/' + walk('size').textContent;
+      const detail = document.querySelector('.walk details');
+      detail.open = true;
+      expect('Readable explanation', fits() && detail.innerText.length > 200);
+      detail.open = false;
+      expect('First list', walk('prev').disabled);
+      if (route === 'ch09/6/index.html') {
+        expect('Duplicate draws', range() === '1/1024' && column('code') === 'M4,M4,I3,O3' &&
+               column('v') === '1,1,0,0' && chosen() === 1 && choice().includes('Air spreads blue light around'));
+        expect('Exact advantages', column('loo') === '2/3,2/3,−2/3,−2/3' && column('std') === '1,1,−1,−1');
+        expect('Decisive pair', walk('pair').textContent === 'Prefer 1 over 3');
+        change('b', 2);
+        expect('Duplicate replies', walk('pair').textContent.includes('Abstain'));
+        change('a', 4);
+        expect('Reversed preference', walk('pair').textContent === 'Prefer 2 over 4');
+        change('a', 1);
+        change('b', 3);
+        change('filter', 0);
+        expect('Identical invalid replies', column('code') === 'O4,D4,O4,O4' &&
+               walk('pair').textContent.includes('identical text'));
+        change('b', 2);
+        expect('Unequal text, tied rewards', walk('pair').textContent.includes('equal rewards'));
+        expect('No positive target', choice().includes('Withhold') && chosen() === 1 &&
+               column('loo') === '0,0,0,0' && column('std') === '0,0,0,0');
+        change('filter', 4);
+        expect('All pass', choice().includes('Imitate') && chosen() === 1 &&
+               column('loo') === '0,0,0,0' && column('std') === '0,0,0,0');
+        change('filter', 1);
+        expect('One success', chosen() === 2 && column('loo') === '−1/3,1,−1/3,−1/3' &&
+               column('std') === '−0.577,1.732,−0.577,−0.577' && fits());
+        change('filter', '');
+        change('index', 1024);
+        expect('End of training split', walk('next').disabled && walk('source').textContent.endsWith('seed 15 · trial 63'));
+        change('index', 0);
+        expect('Reject invalid index', range() === '1024/1024');
+        change('index', 1);
+        change('b', 3);
+      } else {
+        expect('First miss', range() === '1/64' && walk('source').textContent.endsWith('seed 0 · trial 112') &&
+               column('code') === 'M3,O4,D3,M3' && chosen() === 3 && column('v') === '1,0,0,1');
+        expect('Separate checks', column('steps') === '011,000,001,011' && column('all') === '0,0,0,0');
+        expect('Count scores', column('value') === '1.792,0.693,3.584,1.792' && choice().includes('Final answer fails'));
+        change('rule', 'fit');
+        expect('BT picks first maximum', chosen() === 1 && column('value') === '1.103,−0.257,0.282,1.103' &&
+               choice().includes('Final answer passes. Process fails.') && fits());
+        walk('next').click();
+        expect('Next miss', range() === '2/64');
+        walk('prev').click();
+        expect('Return to first', range() === '1/64' && chosen() === 1);
+        change('index', 64);
+        expect('Last miss', walk('next').disabled && walk('source').textContent.endsWith('seed 15 · trial 110') && chosen() === 2);
+        change('rule', 'count');
+        expect('Restore count', chosen() === 4);
+        change('index', 1);
+      }
     }
     const first = document.querySelector('[data-zoom]');
     if (first) {

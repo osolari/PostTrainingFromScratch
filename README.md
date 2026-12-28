@@ -16,6 +16,12 @@ In the [reviewed edition](reports/C015/README.md), pages xiv–xv show [which ch
 
 Every chapter ends with 15 exercises followed by their worked solutions. Each exercise links to its answer and gives the printed page number. The answer heading links back to the question.
 
+## Follow a saved answer through the pipeline
+
+[Replay four draws](https://solari.stat.berkeley.edu/PostTrainingFromScratch/ch09/6/index.html#candidate-replay) and compare selection, imitation, preference construction, RLOO and GRPO. In the [failure explorer](https://solari.stat.berkeley.edu/PostTrainingFromScratch/ch10/6/index.html#failure-explorer), switch judges on the same list and inspect the difference between a good reply and a correct inventory note. Then [repeat the paired evaluation](https://solari.stat.berkeley.edu/PostTrainingFromScratch/ch12/2/index.html#evaluation-audit) over sixteen training seeds.
+
+The [integration review](reports/C027/README.md) explains the additions to Chapters 9–12. The [citation file](CITATION.cff) identifies the book and companion.
+
 ## Try the experiment
 
 Open `book/saim/ch01/sky.html` in a browser. At learning rate 1, switch from **Child** to **Both**. Look for the sign change in the student's column. Each setting starts from the same three sentences.
@@ -112,6 +118,8 @@ Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11
 | --- | --- |
 | `make chapter` | Run each of the 72 steps and compare its transcript. |
 | `make replay` | Start with the programs and the recorded AI ballots in a temporary directory. Rebuild and compare all 72 transcripts and 20 generated files. |
+| `make replay-record` | Rebuild the full experiment and save a [verifiable record](docs/REPLAY.md) in `build/replay/`. |
+| `make audit-evaluation` | Check split overlap, the complete evaluation grid and a paired bootstrap over seeds. |
 | `make sources` | Verify the three preserved archives. Expand the selected survey and the prior PTFS project separately. |
 | `make check` | Check transcripts, source files, import coverage, mathematical results, listing copies, exercise links and template identity. |
 | `make check-labs` | Compare all twelve lab calculations to independent checks and the chapter records using Node.js. |

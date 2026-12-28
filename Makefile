@@ -4,7 +4,7 @@ LAB_ROOT ?= book/saim
 BROWSER_OUT ?= build/browser
 
 .PHONY: all chapter replay check check-labs check-browser book map survey-figure sources overleaf companion verify reader reader-site check-reader-browser
-.PHONY: check-reader-live overleaf-status overleaf-preview overleaf-sync
+.PHONY: check-reader-live overleaf-status overleaf-preview overleaf-sync replay-record audit-evaluation
 all: book
 
 chapter:
@@ -23,6 +23,12 @@ chapter:
 
 replay:
 	$(PYTHON) reports/C022/replay.py
+
+replay-record:
+	$(PYTHON) reports/C022/replay.py --record build/replay
+
+audit-evaluation:
+	$(PYTHON) book/saim/tools/audit_evaluation.py
 
 check: chapter
 	$(PYTHON) book/saim/tools/sync_listings.py
@@ -52,8 +58,8 @@ reader: book companion map
 	$(MAKE) reader-site
 
 # Build against the reviewed PDF and companion without changing their bytes.
-reader-site:
-	$(PYTHON) -m mkdocs build --strict
+reader-site: replay-record audit-evaluation
+	BOOK_RELEASE=1 $(PYTHON) -m mkdocs build --strict
 	$(PYTHON) website/verify.py
 	$(PYTHON) -m zipfile -c output/sources/Post-Training-from-Scratch-Reader.zip output/site
 
@@ -62,6 +68,7 @@ check-reader-browser:
 	clang -Wno-deprecated-declarations -fobjc-arc -framework WebKit -framework AppKit tests/browser/webkit.m -o "$(BROWSER_OUT)/reader/webkit"
 	"$(BROWSER_OUT)/reader/webkit" "$(BROWSER_OUT)/reader" tests/browser/reader.js \
 		output/site/index.html output/site/ch01/1/index.html output/site/ch07/solutions/index.html \
+		output/site/ch09/6/index.html output/site/ch10/6/index.html \
 		output/site/figures/index.html output/site/labs/index.html output/site/programs/index.html output/site/downloads/index.html
 
 map:

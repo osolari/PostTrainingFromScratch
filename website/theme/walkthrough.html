@@ -1,0 +1,67 @@
+{% set audit = route=='ch10/6' %}
+{% set data = article.walk %}
+<section id="{{ 'failure-explorer' if audit else 'candidate-replay' }}" class="walk" aria-labelledby="walk-title" data-walk="{{ data|tojson|forceescape }}">
+<div class="eyebrow">Replay {{ '2 of 2 · Held-out lists' if audit else '1 of 2 · Training lists' }}</div>
+<h2 id="walk-title">{{ 'Why did the scorer miss a correct reply?' if audit else 'What can four draws teach us?' }}</h2>
+{% if audit %}
+<p>Of {{ '{:,}'.format(data.total) }} held-out SFT lists, <strong>{{ data.eligible }}</strong> contain a passing reply. The count model misses <strong>{{ data.lists|length }}</strong> of those {{ data.eligible }}. Switch scorers on the same four draws.</p>
+{% else %}
+<p>A child asks, “Why is the sky blue?” The strict verifier gives <b>V = 1</b> for using each word in “Air spreads blue light around” exactly once and stopping. Any order works.</p>
+{% endif %}
+<noscript>Enable JavaScript to explore these saved lists. The book and program follow below.</noscript>
+<div class="walk-controls">
+{% if audit %}
+<label>Scorer <select id="walk-rule"><option value="count">Count</option><option value="fit">Fitted BT</option></select></label>
+{% else %}
+<label>Show <select id="walk-filter"><option value="">All lists</option><option value="0">All fail</option><option value="1">One passes</option><option value="2">Two pass</option><option value="3">Three pass</option><option value="4">All pass</option></select></label>
+{% endif %}
+<div class="walk-nav">
+<button id="walk-prev" aria-label="Previous list">{{ icon('prev') }}</button>
+<label><input type="number" id="walk-index" aria-label="List number" inputmode="numeric" min="1" value="1"> / <span id="walk-size"></span></label>
+<button id="walk-next" aria-label="Next list">{{ icon('next') }}</button>
+</div></div>
+<p class="walk-source" id="walk-source" role="status"></p>
+<table aria-label="Four saved replies and {{ 'verdicts' if audit else 'advantages' }}">
+<thead><tr><th scope="col">Draw · Reply</th><th scope="col">V</th>
+{% if audit %}<th scope="col">Steps</th><th scope="col">All</th><th scope="col" id="walk-score">Count</th>
+{% else %}<th scope="col">RLOO</th><th scope="col">GRPO</th>{% endif %}
+</tr></thead>
+<tbody>
+{% for i in range(1,5) %}
+<tr><th scope="row">{{ i }} · <strong class="walk-code"></strong><span class="walk-words"></span></th>
+<td class="walk-v"></td>
+{% if audit %}<td class="walk-steps"></td><td class="walk-all"></td><td class="walk-value"></td>
+{% else %}<td class="walk-loo"></td><td class="walk-std"></td>{% endif %}
+</tr>
+{% endfor %}
+</tbody></table>
+<p class="walk-key">The letter names the reply. The digit is the claimed number of cards left after the first word. V ignores this note.</p>
+{% if audit %}
+<p id="walk-choice" role="status"></p>
+<p id="walk-why"></p>
+<details><summary>How the checks and scores work</summary>
+<p>The child’s sky question uses the five words “Air spreads blue light around”. V checks their exact multiplicities and a stop. Read the three step flags left to right.</p>
+<ol><li>Use a card word and report four left.</li><li>Use a different card word.</li><li>Use exactly the remaining words and stop.</li></ol>
+<p>All = 1 requires all three flags. The Chapter 3 count model weights each “Air” by ln 6 and each “Rayleigh” by ln 2. The <a href="{{ root }}ch10/4/index.html#output">Bradley–Terry fit</a> scores whole reply types from the training comparisons. Both ignore notes and take the first maximum. Scores are rounded for display.</p>
+<p>Read draws 1–4 from Chapter 9’s SFT pools. Keep trials 64–127 where the <a href="#output">Chapter 10 audit</a> records any = 1 and V = 0 for count. Browse in seed and trial order. These are held-out lists for this same question. They never supply training targets.</p>
+</details>
+<a class="walk-link" href="{{ root }}ch09/6/index.html#candidate-replay">← Replay the training draws</a>
+{% else %}
+<p id="walk-choice" role="status"></p>
+<div class="walk-pair">
+<label>Compare <select id="walk-a" aria-label="First draw">{% for i in range(1,5) %}<option>{{ i }}</option>{% endfor %}</select></label>
+<label>with <select id="walk-b" aria-label="Second draw">{% for i in range(1,5) %}<option{% if i==3 %} selected{% endif %}>{{ i }}</option>{% endfor %}</select></label>
+<strong role="status" id="walk-pair"></strong>
+</div>
+<p class="walk-key">This constructed preference uses V alone. Chapter 3’s votes and Chapter 10’s AI ballots are separate data.</p>
+<details><summary>Derive the two advantages</summary>
+<p id="walk-moments"></p>
+<p>Set R<sub>i</sub> = V<sub>i</sub> and R̄ = (Σ R<sub>j</sub>)/4. Keep repeated draws. Each contributes once.</p>
+<p><b>RLOO.</b> Subtract the mean of the other three rewards. The result is R<sub>i</sub> − (4R̄ − R<sub>i</sub>)/3 = 4(R<sub>i</sub> − R̄)/3.</p>
+<p><b>GRPO.</b> Divide R<sub>i</sub> − R̄ by the population standard deviation S = √(R̄(1 − R̄)) for these binary rewards. When S = 0, set every advantage to zero. Values are rounded to three decimals where needed.</p>
+<p>These are the reward advantages for one update at the generating SFT policy. A later on-policy step needs fresh draws. See <a href="{{ root }}ch07/4/index.html#program">Section 7.4</a> for the full token objective.</p>
+<p>Use draws 1–4 of the <a href="#program">Chapter 9 pools</a> and trials 0–63 of each seed. The column <code>fresh</code> holds a separate draw. Check the codes in <a href="{{ root }}ch09/1/index.html#output">Section 9.1</a>.</p>
+</details>
+<a class="walk-link" href="{{ root }}ch10/6/index.html#failure-explorer">Explore the held-out misses →</a>
+{% endif %}
+</section>

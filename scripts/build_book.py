@@ -7,6 +7,11 @@ from subprocess import run, STDOUT
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZIP_DEFLATED
 
+if __package__:
+    from .release_evidence import record
+else:
+    from release_evidence import record
+
 ROOT = Path(__file__).resolve().parents[1]
 TEX = ROOT / "book/saim/latex_book_skeleton"
 BUILD = ROOT / "build"
@@ -54,15 +59,23 @@ def publish_pdf(pdf, name):
     output = OUTPUT / "pdf" / (name + ".pdf")
     output.parent.mkdir(parents=True, exist_ok=True)
     copyfile(pdf, output)
+    if name == NAME:
+        record("book", publication_files(), [output])
+    else:
+        record("map", map_files(), [output])
     print("Built", output)
+
+
+def map_files():
+    return TEX / "post-training-methods.tex", TEX / "shared/figures/post-training-map.tex"
 
 
 def package(*, method_map=False):
     (OUTPUT / "sources").mkdir(parents=True, exist_ok=True)
     if method_map:
         archive = OUTPUT / "sources" / (MAP_NAME + "-TeX.zip")
-        figure = "shared/figures/post-training-map.tex"
-        files = [(TEX / "post-training-methods.tex", "main.tex"), (TEX / figure, figure)]
+        wrapper, figure = map_files()
+        files = [(wrapper, "main.tex"), (figure, figure.relative_to(TEX))]
     else:
         archive = OUTPUT / "sources" / (NAME + "-Overleaf.zip")
         files = [(file, file.relative_to(TEX)) for file in publication_files()]

@@ -11,7 +11,8 @@ from xml.etree.ElementTree import fromstring
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "tests/browser"
-SAMPLE = {"", "ch01/1/", "ch07/solutions/", "figures/", "labs/", "programs/", "downloads/"}
+SAMPLE = {"", "ch01/1/", "ch07/solutions/", "ch09/6/", "ch10/6/",
+          "figures/", "labs/", "programs/", "downloads/"}
 WIDTHS = (1024, 1280, 390, 320, 360, 768)
 
 

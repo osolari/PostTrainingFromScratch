@@ -201,7 +201,7 @@ Figure 9.24,280,306,A finite sample can reverse the comparison,fig:search-check,
 Figure 9.25,282,308,"More attempts, different winners",fig:search-curves,shared/figures/ch09/curves.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,no
 Figure 9.26,283,309,How many answers fit in the wallet?,fig:search-cost,shared/figures/ch09/cost.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,yes
 Figure 9.27,284,310,How many of the 500 MATH problems were solved?,fig:search-lightman,shared/figures/ch09/lightman.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,no
-Table 9.1,285,311,Two stages of aggregation on MATH500,tab:search-math,chapters/ch09/sections/06-pools.tex,246,chapters/ch09/sections/06-pools.tex,ch09.md,yes
+Table 9.1,285,311,Two stages of aggregation on MATH500,tab:search-math,chapters/ch09/sections/06-pools.tex,262,chapters/ch09/sections/06-pools.tex,ch09.md,yes
 Figure 9.28,286,312,Averaging accuracy and voting on the same draws,fig:search-axes,shared/figures/ch09/axes.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,no
 Figure 10.1,293,319,Two judges disagree about the extra word,fig:feedback-pencil,shared/figures/ch10/pencil.tex,1,chapters/ch10/chapter.tex,ch10.md,no
 Figure 10.2,294,320,What the judge and the auditor see,fig:feedback-windows,shared/figures/ch10/windows.tex,1,chapters/ch10/sections/01-records.tex,ch10.md,no
@@ -274,7 +274,7 @@ Figure 12.1,368,394,The missing audience,fig:eval-seat,shared/figures/ch12/seat.
 Figure 12.2,369,395,One logged decision,fig:eval-records,shared/figures/ch12/records.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,no
 Figure 12.3,370,396,Two tasks reach the same input,fig:eval-collapse,shared/figures/ch12/collapse.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,no
 Figure 12.4,371,397,Which signal rewards the repeated word?,fig:eval-graders,shared/figures/ch12/graders.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,no
-Table 12.1,371,397,What the seven checks establish,tab:eval-checks,chapters/ch12/sections/01-protocol.tex,90,chapters/ch12/sections/01-protocol.tex,ch12.md,yes
+Table 12.1,371,397,What the seven checks establish,tab:eval-checks,chapters/ch12/sections/01-protocol.tex,92,chapters/ch12/sections/01-protocol.tex,ch12.md,yes
 Figure 12.5,372,398,Two forecasts with equal accuracy,fig:eval-calibration,shared/figures/ch12/calibration.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,yes
 Figure 12.6,373,399,A new test after an exact replay,fig:eval-replay,shared/figures/ch12/replay.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,no
 Figure 12.7,374,400,A coupling that makes passes nested,fig:eval-ruler,shared/figures/ch12/ruler.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,no

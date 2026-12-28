@@ -69,10 +69,8 @@ is no fitted value function or momentum to restore.
 \clearpage
 \subsection*{Interrupt the run at round two}
 
-From the repository root enter the folder containing the sixth
-program. On a machine with Python 3.10 or later, run all four
-rounds, run two again and continue from that second run. Use
-the same interpreter and source files throughout.
+From the repository root, run all four rounds. Then run two
+and resume. Keep the interpreter and sources fixed throughout.
 
 \begin{lstlisting}[style=console]
 cd book/saim/ch11/01_main-chapter-code
@@ -98,9 +96,17 @@ agree byte for byte in the reference run. The separate mixed
 experiment is regenerated at export. Its agreement checks
 deterministic replay. Only the four students resume training.
 
-Changing a draw breaks the digest check. A match cannot tell
-us how the batch was drawn. Chapter~12 regenerates
+Changing a draw breaks the digest check. Matching bytes alone
+cannot tell us how a batch was drawn. Chapter~12 regenerates
 the draws, winners and updates to verify the record.
+
+To trace the inputs from the repository root, run
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/run_chapter.py 11 --check --record build/ch11
+\end{lstlisting}
+Inspect the recorded parents. Replaying the same ballots checks
+the calculation conditional on that feedback. A fresh judgment
+would change the experiment.
 
 \clearpage
 \subsection*{Choose a metric before ranking the students}

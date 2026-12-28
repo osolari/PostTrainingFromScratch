@@ -25,6 +25,21 @@ list. We ranked replies by total wins. Ties go to the earliest
 draw with the most wins. A cycle among
 lower ranks need not affect the choice.
 
+\paragraph{Find a miss without choosing a favorite example.}
+Restrict the SFT lists to trials 64--127. In increasing order
+of seed and trial, find the first list on which some $V=1$
+but the count winner has $V=0$. Seed 0, trial 112 gives
+\begin{center}
+$\underbrace{M_3}_{\text{fitted winner}},\qquad O_4,\qquad
+ \underbrace{D_3}_{\text{count winner}},\qquad M_3$.
+\end{center}
+The echo repeats \tok{Air} and wins on count. The fitted score
+recovers the right words at draw one, yet three cards left is
+an incorrect note. Neither copy of $M$ passes every step.
+The \href{https://solari.stat.berkeley.edu/PostTrainingFromScratch/ch10/6/index.html\#failure-explorer}{\textcolor{Secondary}{failure explorer}}
+shows all 64 such misses. Divide by 973 for the miss rate given
+coverage, or by 1,024 for the fraction of all lists lost this way.
+
 \clearpage
 \subsection*{Replay the untouched half of the lists}
 

@@ -51,21 +51,23 @@ before evaluating it.
 
 \input{shared/figures/ch12/collapse}
 
-The word model in Chapter~1 receives a tag and a previous word.
-Neither the spelling nor the meaning of a question enters
-that interface. A new question can therefore have exactly the
-same input representation as an old one. Cases 4 and 5 ask
-about the daytime sky and add a false suggestion about ice,
-respectively. Cases 6 and 7 ask the visitor about sky and ice.
+Copy the child's sky request into rows \tok{train-0} and
+\tok{test-0}. The IDs differ, yet the requests match exactly.
+Before claiming transfer, choose the unit to hold out and
+check it for overlap. Are we holding out an instruction,
+a template or an input the policy sees?
 
 \sourcepart{01_protocol}{43}{48}{Check overlap twice. One key uses normalized text. The other records what reaches the model. The optional question flag is off initially.}{eval-keys}
 
 \transcript[firstline=10,lastline=12]{01_protocol}
 
-None of the four probes repeats the text of either original
-sky request. Yet the child probes look identical to the
-original request at the model's input. Even among the four
-primary cases, each tag now calls for two incompatible answers.
+In case 4 the child rephrases the sky question. In case 5
+the child suggests that ice makes the sky blue. A visitor
+asks about sky and ice in cases 6 and 7. All four probes pass the text
+check against cases 0 and 1. But Chapter~1's model sees only a
+tag and the previous word. At the start, both child probes
+look just like case 0. Even the two primary questions for
+each tag look alike and call for incompatible answers.
 
 \clearpage
 \subsection*{Keep the grader outside the training loop}

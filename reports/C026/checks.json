@@ -1,0 +1,127 @@
+{
+  "commit": "da41a4f1ccb0976b6fc8ed3ae616a1c68b8fa954",
+  "archive_sha256": "6abdd173516612e6f2ad86da30b72590addb813b9587aedda77bd8ca9550a0b5",
+  "python": "3.12.16",
+  "pyyaml": "6.0.5",
+  "archived_files": 282,
+  "ptfs_exact_instruction_matching": {
+    "smoke": {
+      "seed": 1729,
+      "train_rows": 64,
+      "distinct_train_instructions": 54,
+      "validation": {
+        "rows": 24,
+        "rows_with_training_id": 0,
+        "rows_repeating_training_instruction": 3
+      },
+      "test": {
+        "rows": 24,
+        "rows_with_training_id": 0,
+        "rows_repeating_training_instruction": 6
+      },
+      "ood": {
+        "rows": 24,
+        "rows_with_training_id": 0,
+        "rows_repeating_training_instruction": 3
+      }
+    },
+    "book": {
+      "seed": 1729,
+      "train_rows": 5000,
+      "distinct_train_instructions": 3231,
+      "validation": {
+        "rows": 500,
+        "rows_with_training_id": 0,
+        "rows_repeating_training_instruction": 208
+      },
+      "test": {
+        "rows": 1000,
+        "rows_with_training_id": 0,
+        "rows_repeating_training_instruction": 384
+      },
+      "ood": {
+        "rows": 500,
+        "rows_with_training_id": 0,
+        "rows_repeating_training_instruction": 78
+      }
+    }
+  },
+  "invalid_pair_probe": {
+    "chosen": "junk",
+    "rejected": "junk",
+    "scores": [
+      0.0,
+      0.0
+    ],
+    "selected": "junk"
+  },
+  "publication_probes": {
+    "unlisted_file_copied": true,
+    "missing_source_called_verified": true
+  },
+  "book_examples": {
+    "training_seed0_trial0": [
+      "M4",
+      "M4",
+      "I3",
+      "O3"
+    ],
+    "held_SFT_lists": 1024,
+    "held_SFT_with_success": 973,
+    "count_misses_despite_success": 64,
+    "first_miss": {
+      "seed_trial": [
+        0,
+        112
+      ],
+      "draws": [
+        "M3",
+        "O4",
+        "D3",
+        "M3"
+      ],
+      "results": [
+        {
+          "rule": "first",
+          "draw": "1",
+          "code": "M3",
+          "V": "1",
+          "all": "0"
+        },
+        {
+          "rule": "count",
+          "draw": "3",
+          "code": "D3",
+          "V": "0",
+          "all": "0"
+        },
+        {
+          "rule": "votes",
+          "draw": "1",
+          "code": "M3",
+          "V": "1",
+          "all": "0"
+        },
+        {
+          "rule": "fit",
+          "draw": "1",
+          "code": "M3",
+          "V": "1",
+          "all": "0"
+        }
+      ]
+    }
+  },
+  "exploratory_check_only": {
+    "unit": "paired training seed",
+    "per_seed_trials": 64,
+    "metric": "first",
+    "contrast": "filter minus rl",
+    "paired_se": 0.0061968771011931215,
+    "bootstrap_seed": 1729,
+    "samples": 2000,
+    "difference": 0.041015625,
+    "ci_lower": 0.0302734375,
+    "ci_upper": 0.0537109375
+  }
+}

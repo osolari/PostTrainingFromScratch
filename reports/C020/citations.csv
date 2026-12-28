@@ -115,18 +115,18 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 105,9,263,289,26,prm,App. D,chapters/ch09/sections/03-marks.tex,14,ch09.md
 106,9,276,302,32,s1,Secs. 3–4,chapters/ch09/sections/05-limits.tex,109,ch09.md
 107,9,276,302,32,s1,Table 5,shared/figures/ch09/wait.tex,20,ch09.md
-108,9,284,310,26,prm,"Fig. 3, App. C",chapters/ch09/sections/06-pools.tex,199,ch09.md
+108,9,284,310,26,prm,"Fig. 3, App. C",chapters/ch09/sections/06-pools.tex,215,ch09.md
 109,9,284,310,26,prm,Fig. 3,shared/figures/ch09/lightman.tex,12,ch09.md
-110,9,284,310,26,prm,"Apps. B, D",chapters/ch09/sections/06-pools.tex,210,ch09.md
-111,9,284,310,26,prm,"App. F, Table 4",chapters/ch09/sections/06-pools.tex,213,ch09.md
-112,9,284,310,26,prm,Fig. 4a,chapters/ch09/sections/06-pools.tex,219,ch09.md
-113,9,284,310,26,prm,Sec. 3,chapters/ch09/sections/06-pools.tex,221,ch09.md
-114,9,285,311,52,mathshepherd,"Secs. 3.4, 4, Table 1",chapters/ch09/sections/06-pools.tex,250,ch09.md
-115,9,285,311,30,omegaprm,"Sec. 4, Table 1",chapters/ch09/sections/06-pools.tex,251,ch09.md
-116,9,285,311,52,mathshepherd,Table 2,chapters/ch09/sections/06-pools.tex,273,ch09.md
-117,9,285,311,47,snell,"Sec. 5.1, App. E",chapters/ch09/sections/06-pools.tex,278,ch09.md
+110,9,284,310,26,prm,"Apps. B, D",chapters/ch09/sections/06-pools.tex,226,ch09.md
+111,9,284,310,26,prm,"App. F, Table 4",chapters/ch09/sections/06-pools.tex,229,ch09.md
+112,9,284,310,26,prm,Fig. 4a,chapters/ch09/sections/06-pools.tex,235,ch09.md
+113,9,284,310,26,prm,Sec. 3,chapters/ch09/sections/06-pools.tex,237,ch09.md
+114,9,285,311,52,mathshepherd,"Secs. 3.4, 4, Table 1",chapters/ch09/sections/06-pools.tex,266,ch09.md
+115,9,285,311,30,omegaprm,"Sec. 4, Table 1",chapters/ch09/sections/06-pools.tex,267,ch09.md
+116,9,285,311,52,mathshepherd,Table 2,chapters/ch09/sections/06-pools.tex,289,ch09.md
+117,9,285,311,47,snell,"Sec. 5.1, App. E",chapters/ch09/sections/06-pools.tex,294,ch09.md
 118,9,286,312,8,deepseek2025r1,Fig. 2,shared/figures/ch09/axes.tex,11,ch09.md
-119,9,286,312,8,deepseek2025r1,"Sec. 2.2.4, Fig. 2 and Table 2",chapters/ch09/sections/06-pools.tex,300,ch09.md
+119,9,286,312,8,deepseek2025r1,"Sec. 2.2.4, Fig. 2 and Table 2",chapters/ch09/sections/06-pools.tex,316,ch09.md
 120,10,294,320,24,rlaif,Sec. 2.2,chapters/ch10/sections/01-records.tex,36,ch10.md
 121,10,300,326,44,survey,App. E.7,chapters/ch10/sections/02-revise.tex,111,ch10.md
 122,10,300,326,2,bai2022constitutional,Secs. 3–4,shared/figures/ch10/constitution.tex,22,ch10.md
@@ -141,11 +141,11 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 131,10,314,340,59,selfreward,Sec. 3.1 and Tables 1 and 4,chapters/ch10/sections/05-rounds.tex,129,ch10.md
 132,10,315,341,7,spin,Thm. 5.4,chapters/ch10/sections/05-rounds.tex,185,ch10.md
 133,10,317,343,7,spin,"Sec. 6, Fig. 3 and Table 4",chapters/ch10/sections/05-rounds.tex,243,ch10.md
-134,10,322,348,63,mtbench,Table 3,chapters/ch10/sections/06-audit.tex,140,ch10.md
-135,10,322,348,53,selfpreference,Def. 4.1,chapters/ch10/sections/06-audit.tex,144,ch10.md
+134,10,322,348,63,mtbench,Table 3,chapters/ch10/sections/06-audit.tex,155,ch10.md
+135,10,322,348,53,selfpreference,Def. 4.1,chapters/ch10/sections/06-audit.tex,159,ch10.md
 136,10,323,349,24,rlaif,"Tables 1, 2 and 5",shared/figures/ch10/lee.tex,9,ch10.md
-137,10,323,349,24,rlaif,"Tables 1, 2 and 5",chapters/ch10/sections/06-audit.tex,165,ch10.md
-138,10,323,349,24,rlaif,Secs. 3.1–3.4,chapters/ch10/sections/06-audit.tex,179,ch10.md
+137,10,323,349,24,rlaif,"Tables 1, 2 and 5",chapters/ch10/sections/06-audit.tex,180,ch10.md
+138,10,323,349,24,rlaif,Secs. 3.1–3.4,chapters/ch10/sections/06-audit.tex,194,ch10.md
 139,11,339,365,62,star,Algorithm 1,chapters/ch11/sections/02-filter.tex,117,ch11.md
 140,11,339,365,62,star,,shared/figures/ch11/hint.tex,17,ch11.md
 141,11,339,365,62,star,Table 1,chapters/ch11/sections/02-filter.tex,130,ch11.md
@@ -169,13 +169,13 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 158,11,354,380,36,qwen3,Table 21,shared/figures/ch11/qwen.tex,13,ch11.md
 159,11,354,380,36,qwen3,"Secs. 4.6–4.7, Table 21",chapters/ch11/sections/05-recipes.tex,125,ch11.md
 160,12,376,402,49,studentt,"Sec. III, rescaled",chapters/ch12/sections/02-paired.tex,99,ch12.md
-161,12,376,402,17,hoeffding,Thm. 2,chapters/ch12/sections/02-paired.tex,113,ch12.md
+161,12,376,402,17,hoeffding,Thm. 2,chapters/ch12/sections/02-paired.tex,130,ch12.md
 162,12,377,403,37,rafailov2023direct,,shared/figures/ch12/panels.tex,15,ch12.md
-163,12,377,403,37,rafailov2023direct,,chapters/ch12/sections/02-paired.tex,140,ch12.md
-164,12,377,403,57,xu2024dpovsppo,Table 2,chapters/ch12/sections/02-paired.tex,149,ch12.md
+163,12,377,403,37,rafailov2023direct,,chapters/ch12/sections/02-paired.tex,157,ch12.md
+164,12,377,403,57,xu2024dpovsppo,Table 2,chapters/ch12/sections/02-paired.tex,166,ch12.md
 165,12,378,404,63,mtbench,,shared/figures/ch12/ties.tex,11,ch12.md
-166,12,378,404,63,mtbench,Table 5(a),chapters/ch12/sections/02-paired.tex,179,ch12.md
-167,12,378,404,63,mtbench,Table 2,chapters/ch12/sections/02-paired.tex,184,ch12.md
+166,12,378,404,63,mtbench,Table 5(a),chapters/ch12/sections/02-paired.tex,196,ch12.md
+167,12,378,404,63,mtbench,Table 2,chapters/ch12/sections/02-paired.tex,201,ch12.md
 168,12,383,409,11,bon,Fig. 2,shared/figures/ch12/axes.tex,11,ch12.md
 169,12,383,409,11,bon,"ICML, Fig. 2",chapters/ch12/sections/03-pressure.tex,149,ch12.md
 170,12,383,409,11,bon,Sec. 2.1,chapters/ch12/sections/03-pressure.tex,152,ch12.md

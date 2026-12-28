@@ -7,6 +7,7 @@ from hashlib import sha256
 from html import unescape
 import json
 from math import exp
+import os
 from pathlib import Path
 import re
 
@@ -17,6 +18,8 @@ from mkdocs.structure.files import File
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import PythonLexer
+
+from website.walkthrough import walkthroughs
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book/saim"
@@ -65,7 +68,7 @@ def records(name):
 
 def webp(page, box, path, scale=3):
     """Rasterize the typeset mathematics once per edition, even during mkdocs serve."""
-    if not path.exists():
+    if os.environ.get("BOOK_RELEASE") == "1" or not path.exists():
         pix = page.get_pixmap(matrix=pdf.Matrix(scale, scale), clip=box, alpha=False)
         image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
         image.save(path, format="WEBP", lossless=True, method=2)
@@ -203,6 +206,14 @@ def assemble(config, files, doc):
     for a in paths.values():
         aliases = ACRONYMS.get(a["chapter"], "") if "parts" in a else ""
         search(a.get("label", "Library"), a["title"], a["url"], aliases)
+    for route, data in walkthroughs(BOOK / "reference").items():
+        paths[route]["walk"] = data
+    search("Section 9.6", "Candidate replay", "ch09/6/index.html#candidate-replay",
+           "Four draws SFT selection imitation preference RLOO GRPO")
+    search("Section 10.6", "Failure explorer", "ch10/6/index.html#failure-explorer",
+           "Held-out lists count selector fitted Bradley Terry outcome process")
+    search("Section 12.2", "Evaluation audit", "ch12/2/index.html#evaluation-audit",
+           "audit_evaluation.py overlap resampling")
     asset("downloads/" + NAME, FILE)
     asset("downloads/" + ZIP, OUT / "sources" / ZIP)
     asset("downloads/methods.pdf", OUT / "pdf/Post-Training-Methods.pdf")
@@ -266,6 +277,9 @@ def assemble(config, files, doc):
                 if not link["uri"].startswith(("https://", "http://")):
                     continue
                 href, label = link["uri"], "Open cited work"
+                if href.startswith(config.site_url):
+                    href = href.removeprefix(config.site_url)
+                    label = href.split("#")[-1].replace("-", " ").capitalize()
             else:
                 target = link["page"] + 1
                 href = destination(target)
@@ -316,4 +330,8 @@ def on_page_context(context, page, **kwargs):
 
 
 def on_post_build(config):
-    (Path(config.site_dir) / ".nojekyll").touch()
+    site = Path(config.site_dir)
+    (site / ".nojekyll").touch()
+    if os.environ.get("BOOK_RELEASE") == "1":
+        from scripts.release_evidence import record_site
+        record_site(site)

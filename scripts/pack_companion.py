@@ -5,14 +5,19 @@ import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
+if __package__:
+    from .release_evidence import record
+else:
+    from release_evidence import record
+
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book/saim"
 OUT = ROOT / "output/sources"
 
 
-def pack():
-    OUT.mkdir(parents=True, exist_ok=True)
+def companion_files():
     files = [BOOK / "README_COMPANION_CODE.md", BOOK / "tools/run_chapter.py",
+             BOOK / "tools/run_record.py", BOOK / "tools/audit_evaluation.py",
              BOOK / "reference/ch02/sft_parent.json", BOOK / "reference/ch03/reward.json",
              BOOK / "reference/ch04/control.json", BOOK / "reference/ch05/ppo.json",
              BOOK / "reference/ch05/study.csv", BOOK / "reference/ch06/dpo.json",
@@ -35,8 +40,15 @@ def pack():
         if len(programs) != 6:
             raise SystemExit(f"Expected six reader programs in {chapter}.")
         files.extend(programs)
-        files.extend(sorted((BOOK / "reference" / chapter).glob("step_*.txt")))
+        files.extend(BOOK / "reference" / chapter / program.with_suffix(".txt").name
+                     for program in programs)
         files.extend([folder / exercise, folder / "check_with_torch.py"])
+    return files
+
+
+def pack():
+    OUT.mkdir(parents=True, exist_ok=True)
+    files = companion_files()
     with TemporaryDirectory(dir=OUT) as temp:
         archive = Path(temp) / "Chapters-1-12-Tiny-Lab.zip"
         with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
@@ -44,10 +56,14 @@ def pack():
                 bundle.write(file, file.relative_to(ROOT))
         with ZipFile(archive) as bundle:
             bundle.extractall(temp)
-        for number in chapters:
+        for number in range(1, 13):
             subprocess.run([sys.executable, "-B", "book/saim/tools/run_chapter.py",
-                            str(number), "--check"], check=True, cwd=temp, stdout=subprocess.DEVNULL)
+                            str(number), "--check", "--record", f"build/ch{number:02}"],
+                           check=True, cwd=temp, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, "-B", "book/saim/tools/audit_evaluation.py"],
+                       check=True, cwd=temp)
         archive.replace(OUT / archive.name)
+        record("companion", files, [OUT / archive.name])
         print("Checked all twelve chapters from", OUT / archive.name)
 
 

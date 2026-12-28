@@ -108,6 +108,23 @@ limits. An observed tie on the sampled test cannot establish
 equivalence. A prospective equivalence test would set its
 tolerance and error rates before looking at these results.
 
+\textbf{Optional check.} Bootstrap the middle row. In \tok{outcomes.csv},
+require one row per seed, trial and arm. Average \tok{first} over
+64 trials per seed and arm. For filtering minus direct RL,
+treat the 16 differences $\bar D_i$ as iid. Draw 16 of them
+uniformly with replacement and average them. Why keep the
+arms paired?
+
+\begin{lstlisting}[style=console]
+python3 book/saim/tools/audit_evaluation.py
+\end{lstlisting}
+
+Resampling the arms separately would erase the covariance
+induced by shared uniforms. With seed 1729, sort 2,000 bootstrap
+means and trim 50 per tail. Ranks 51 and 1,950 give
+$[3.03,5.37]$ percentage points for the sampled gain, without
+a guarantee of 95\% coverage.
+
 To see the cost of a conservative guarantee, assume the
 differences are independent and lie in $[-1,1]$. Apply
 \citet[Thm.~2]{hoeffding} to both tails and add the bounds.
