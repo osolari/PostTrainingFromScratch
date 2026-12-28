@@ -42,15 +42,21 @@
       $('.experiment p').textContent = 'Chance of each complete reply ' + (i ? 'after one step' : 'before training');
       $('.insight').textContent = notes[i];
     });
-    try {
-      const [url, title] = JSON.parse(localStorage.getItem('pt-last') || '[]');
-      if (/^[a-z0-9/]+\/index\.html#p\d+$/.test(url)) {
-        const a = $('#resume');
+    function updateResume() {
+      const a = $('#resume');
+      a.hidden = true;
+      try {
+        const [url, title] = JSON.parse(localStorage.getItem('pt-last') || '[]');
+        if (!/^(?:[a-z0-9]+\/)+index\.html#p\d+$/.test(url)) return;
         a.href = url;
         a.textContent = 'Continue reading · ' + title + ' →';
         a.hidden = false;
-      }
-    } catch {}
+      } catch {}
+    }
+    // A cached homepage can be restored after visiting a later chapter.
+    updateResume();
+    addEventListener('pageshow', updateResume);
+    addEventListener('storage', updateResume);
   }
   if ($('article') && window.IntersectionObserver) {
     const observer = new IntersectionObserver(entries => {
@@ -63,14 +69,23 @@
     }, {rootMargin: '-20% 0px -30%'});
     all('.sheet').forEach(p => observer.observe(p));
   }
-  const zoom = $('#zoom'), full = $('#full'), search = $('#search');
+  const zoom = $('#zoom'), full = $('#full'), viewer = $('.viewer'), search = $('#search');
   let scale = 1;
   function resize(amount) {
     scale = !amount ? 1 : Math.max(1, Math.min(6, scale * amount));
+    const w = viewer.clientWidth, h = viewer.clientHeight;
+    const x = full.width > w ? (viewer.scrollLeft + w/2) / full.width : 0.5;
+    const y = full.height > h ? (viewer.scrollTop + h/2) / full.height : 0.5;
+    if (!full.naturalWidth || !w || !h) return;
+    // Fit a portrait page by height and a wide figure by width, then zoom
+    // relative to that fit while keeping the point under the centre in view.
+    const fit = Math.min(full.naturalWidth, w, h * full.naturalWidth / full.naturalHeight);
     full.style.maxHeight = full.style.maxWidth = scale > 1 ? 'none' : '100%';
-    full.style.width = scale === 1 ? 'auto' : (scale * 100) + '%';
-    if (scale === 1) $('.viewer').scrollTo(0,0);
+    full.style.width = scale === 1 ? 'auto' : (scale * fit) + 'px';
+    viewer.scrollTo(full.width * x - w/2, full.height * y - h/2);
   }
+  full.onload = () => resize(1);
+  addEventListener('resize', () => { if (zoom.open) resize(1); });
   all('[data-zoom]').forEach(btn => btn.onclick = () => {
     full.src = btn.dataset.zoom;
     full.alt = $('#image-title').textContent = btn.dataset.title;
@@ -99,12 +114,14 @@
   const norm = t => t.normalize('NFKC').toLowerCase().trim().replace(/[-‐‑–\s]+/g,' ');
   if ($('#plate-query')) {
     const controls = [$('#plate-query'), $('#kind-filter'), $('#chapter-filter')];
-    const plates = all('.plate').map(node => [node, norm(node.textContent)]);
+    const plates = all('.plate').map(node =>
+      [node, norm(node.querySelector('button').dataset.title + ' ' + node.querySelector('a').textContent)]);
     function filter() {
       const [q, kind, chapter] = controls.map(c => norm(c.value));
+      const terms = q.split(' ');
       let n = 0;
       for (const [plate, text] of plates) {
-        plate.hidden = !text.includes(q) || !!(kind && !plate.id.startsWith(kind)) ||
+        plate.hidden = !terms.every(term => text.includes(term)) || !!(kind && !plate.id.startsWith(kind)) ||
           !!(chapter && plate.dataset.ch !== chapter);
         if (!plate.hidden) n++;
       }
@@ -120,6 +137,10 @@
     controls.forEach(c => c.oninput = filter);
     $('#reset').onclick = reset;
     addEventListener('hashchange', followHash);
+    // Re-selecting the current deep link will not trigger a hashchange.
+    $('#matches').addEventListener('click', e => {
+      if (location.hash && e.target.closest('a')?.hash === location.hash) followHash();
+    });
     followHash();
   }
   const query = $('#query'), matches = $('#matches'), count = $('#count');
@@ -138,7 +159,9 @@
     const tokens = key.split(' ');
     const hits = index.filter(row => tokens.every(word => row.search.includes(word)))
       .sort((x, y) => rank(x) - rank(y));
-    function rank({name, label, heading}) {
+    function rank({name, label, heading, url, words}) {
+      if (label === 'Library' && (norm(name) === key || norm(name).split(' and ').includes(key))) return -1;
+      if (/^ch\d+\/index\.html$/.test(url) && norm(words).split(' ').includes(key)) return -1;
       if (norm(label) === key || norm(name) === key) return 0;
       if (heading.includes(key)) return 1;
       return tokens.every(t => heading.includes(t)) ? 2 : 3;
