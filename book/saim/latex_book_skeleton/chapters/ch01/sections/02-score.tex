@@ -53,7 +53,8 @@ The last two columns record $p$ and $\log p$.
 \sourcepart{02_score}{6}{13}{Teacher-forced scoring in \texttt{step\_02\_score.py}.}{score}
 \transcript{02_score}
 
-The product in \eqref{eq:chain} shrinks rapidly with length. Its logarithm
+Each factor here is at most $17/32$, so the product in \eqref{eq:chain}
+decays at least geometrically at initialization. Its logarithm
 is a sum that remains convenient to differentiate and represent in floating
 point. We measure it in \emph{nats}, since the logarithm has base $e$.
 Negating the total gives a loss of $4.488283$ nats for one response.
@@ -78,8 +79,10 @@ the mean does not recover the probability of the sentence.
 With finite logits and just sixteen contexts,
 $\varepsilon_a=\min_u p_\theta(\mathrm{end}\mid u,a)>0$.
 At every live prefix, the chance of another visible word is at most
-$1-\varepsilon_a$. Iterating the conditional bound gives
-$\Pr(L\ge n\mid a)\le(1-\varepsilon_a)^n\to0$. Thus uncapped random
+$1-\varepsilon_a$. Averaging over the surviving prefixes gives
+$\Pr(L\ge n+1\mid a)\le(1-\varepsilon_a)\Pr(L\ge n\mid a)$.
+Starting at $\Pr(L\ge0\mid a)=1$ yields the bound
+$(1-\varepsilon_a)^n\to0$ at length $n$. Thus uncapped random
 sampling assigns total mass one to finite responses, including the
 empty one. A greedy decoder can cycle even when this bound holds.
 The program's twelve-step cap guards against that possibility.

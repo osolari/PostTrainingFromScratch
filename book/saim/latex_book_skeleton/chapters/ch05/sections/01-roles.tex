@@ -14,7 +14,7 @@ choose \tok{spreads} or another \tok{Air}.
 
 The reference $q$ comes from the four balanced supervised steps of
 Chapter~\ref{ch:sft}, conditioned on the menu $\mathcal C$.
-Its mass is $c_{\mathcal C}=\pi_4(\mathcal C\mid x)\simeq0.04956$.
+The raw menu mass is $c_{\mathcal C}=\pi_4(\mathcal C\mid x)\simeq0.04956$.
 Thus $q_y=\pi_4(y\mid x)/c_{\mathcal C}$ for $y\in\mathcal C$. We train the five free logits of
 Chapter~\ref{ch:control} on this support. Our target remains
 \begin{equation}\label{eq:ppo-goal}
@@ -41,8 +41,8 @@ fixed across rounds.
 
 \input{shared/figures/ch05/time}
 
-Two log ratios answer different questions at a visited prefix $s$.
-For an action $a$ sampled from $b(\cdot\mid s)$, define
+All three laws are positive on the same allowed actions. At a visited
+prefix $s$ with $a\sim b(\cdot\mid s)$, define two log ratios
 \begin{align}
  k(s,a)&=\log b(a\mid s)-\log q(a\mid s),
                     \label{eq:ppo-charge}\\

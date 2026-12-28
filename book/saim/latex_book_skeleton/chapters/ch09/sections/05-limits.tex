@@ -18,8 +18,9 @@ remaining $D$ paths finish too. They already failed on the
 second word. The last unit of capacity increases the chance
 of a complete submission without changing success.
 
-Let $T$ include the stop and let the note cost one additional
-unit. With a limit $L\ge1$, expected generation cost is
+Let $T$ include the stop and charge one unit for the note.
+For an integer cap $L\ge1$, count one indicator for each
+prediction reached, $\min(T,L)=\sum_{j=1}^L\mathbf1\{T\ge j\}$. Thus
 \[
  1+\E[\min(T,L)]=1+\sum_{j=1}^L P(T\ge j).
 \]
@@ -44,7 +45,7 @@ Attempt $i$ is reached with probability $(1-m)^{i-1}$ for
 $m=p_M$. Attempt $i$ costs
 $B_i=8+\mathbf1\{Y_i=D\}$. Success and cost
 on that attempt are dependent. But the decision to start it
-uses only earlier attempts. Consequently
+uses only earlier attempts. For $m>0$,
 \begin{align*}
  \E[J]&=\sum_{i=1}^N(1-m)^{i-1}
        =\frac{1-(1-m)^N}{m},\\
@@ -52,7 +53,7 @@ uses only earlier attempts. Consequently
       &=\sum_{i=1}^N \E[\mathbf1\{J\ge i\}B_i]
        =(8+p_D)\E[J].
 \end{align*}
-For $m=0$ the sum is $N$. For $m=1$ it is one.
+At $m=0$ we pay for all $N$ attempts. At $m=1$ we pay for one.
 
 \transcript[firstline=9,lastline=13]{05_limits}
 

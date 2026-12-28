@@ -15,8 +15,8 @@ could have a different inventory note.
 
 The kept set contains $992/1024=96.875\%$ demonstrations.
 It also contains four repetitions. To explain both numbers,
-let $Y_1,\ldots,Y_k$ be independent draws from a common law
-$p$. Write $B_i=\sum_{j:u_j<u_i}p_j$. Since different replies
+take $k\ge1$ independent draws $Y_1,\ldots,Y_k$ from a common
+law $p$. Write $B_i=\sum_{j:u_j<u_i}p_j$. Since different replies
 have distinct scores, the winning reply has law
 \begin{equation}\label{eq:pipe-max}
  W_k(p)_i=(B_i+p_i)^k-B_i^k.
@@ -37,7 +37,9 @@ lists. In the next experiment we change the generator to $s$.
 Suppose we could collect infinitely many winners from $s$ and
 fit by maximum likelihood. For a target law $w$ the only part
 of the negative log likelihood that depends on the root is
-$-\sum_g \mathcal R(w)_g\log \omega_g$. Its minimizer is $\omega=\mathcal R(w)$.
+$-\sum_g \mathcal R(w)_g\log \omega_g$. Subtracting its value at
+$\omega=\mathcal R(w)$ leaves $\DKL(\mathcal R(w)\Vert\omega)\ge0$,
+with equality only at that root.
 Plug in $w=W_k(s)$ and evaluate the resulting student once.
 
 \input{shared/figures/ch11/ceiling}
@@ -48,22 +50,23 @@ Plug in $w=W_k(s)$ and evaluate the resulting student once.
 
 At $k=4$ the student loses 2.40 percentage points relative to
 search. Yet it has room to match the search \emph{pass rate}.
-Setting $\omega_A=0.963066/(1-e)$ would suffice. That would change
+Setting $\omega_A=W_4(s)_M/(1-e)$ would suffice. That would change
 the balance between the openings relative to the training set.
 
 At $k=5$ the gap becomes unavoidable even with a different loss.
-The first impossible budget is the smallest integer strictly
-greater than $\log e/\log(1-s_M)$. As $k$ grows,
+Search beats the ceiling $1-e$ when $(1-s_M)^k<e$. Since
+$\log(1-s_M)<0$, this requires $k>\log e/\log(1-s_M)\simeq4.231$.
+As $k$ grows,
 $W_k(s)$ concentrates on $M$, while the fitted student's echo
 probability tends to $e$.
 
 \clearpage
 \subsection*{When does keeping successes improve a policy?}
 
-Replace ranking by an independent acceptance coin with
+Replace ranking by a fixed acceptance rule with
 $P(C=1\mid Y=i)=a_i$. For a current policy $p$ write
 $A(p)=\sum_i p_i a_i>0$. A successful draw has law
-$h_i=p_i a_i/A(p)$. A batch of $k$ draws is empty after
+$h_i=p_i a_i/A(p)$. With independent draws and coins, a batch of $k$ is empty after
 filtering with probability $(1-A(p))^k$.
 
 \input{shared/figures/ch11/accept}
@@ -74,11 +77,11 @@ For a positive candidate policy $p'$ and positive $p$,
  =\log\E_{i\sim h}\frac{p'_i}{p_i}
  \ \ge\ \E_{i\sim h}[\log p'_i-\log p_i].
 \]
-This is the expectation--maximization (EM) argument in miniature.
-The bound is tight at the old parameters. Any step that increases
-the exact expected log likelihood on the right improves the log
-acceptance probability. With the strict word rule $h$ puts unit
-mass on $M$. Even a constrained step can improve the bound.
+Jensen's inequality is tight when $p'_i/p_i$ is constant wherever
+$h_i>0$, in particular at $p'=p$. This is an expectation--maximization
+(EM) argument. Improving the exact expected log likelihood improves
+log acceptance. A finite sample need not preserve the sign.
+For the strict word rule only $M$ survives, giving equality.
 
 Two details narrow the claim. First, with many prompts the bound
 for the mean log pass rate averages one conditional expectation
@@ -131,8 +134,8 @@ progressively stricter thresholds \cite[Algorithm~1]{rest}.
 In ReST-EM each fit restarts from the pretrained model.
 Of 32 proposals per MATH problem or 64 per introductory APPS
 problem, at most ten correct solutions per problem survive
-\cite[Sec.~5]{restem}. If $C$ are correct, the expected weight
-is $\E[\min(C,10)]$. A cap reduces the influence of easy problems
+\cite[Sec.~5]{restem}. If $C$ are correct, the expected number kept
+is $\E[\min(C,10)]$. The cap limits the influence of easy problems
 but leaves missing problems missing.
 
 In the sky game a perfect deletion can repair $D$. No such
@@ -152,7 +155,7 @@ of four. Average the log likelihood of their winners, including
 the stop. Keep the current weights for the next step. Our loop
 uses neither a hint nor a restart.
 
-For a histogram $\hat w$ of winners and logits $z$,
+For a normalized histogram $\hat w$ of winners and logits $z$,
 $\nabla_z\log \omega_g=\mathbf e_g-\omega$, where $\mathbf e_g$ is a
 coordinate vector. The frozen split contributes zero derivative.
 One ascent step of size one therefore gives

@@ -125,7 +125,9 @@ as the repeat gains. A count score alone would conceal that change.
 \subsection*{Which differences are stable across seeds?}
 
 For the same seed $j$ form $\Delta_j=p_M^{(A,j)}-p_M^{(B,j)}$.
-We compare sample means with paired standard errors
+For 16 independent seed pairs, divide the sample standard
+deviation of the differences by $\sqrt{16}$ to estimate the
+standard error of their mean.
 \[
  \bar\Delta=\frac1{16}\sum_j\Delta_j,\qquad
  \widehat{\rm SE}=\sqrt{\frac{\sum_j(\Delta_j-\bar\Delta)^2}{16\cdot15}} .
@@ -140,7 +142,7 @@ value from each online observation.
 \input{shared/figures/ch07/paired}
 
 At equal response budgets, the GRPO advantage over RLOO is
-$2.62$ percentage points with a paired standard error of $0.35$
+$2.62$ percentage points with a paired standard error of $0.36$
 points. With immediate refresh for both, the difference shrinks to
 $0.62$ points with standard error $0.30$ points. The schedule
 changes collection frequency, reuse and update count together.
@@ -199,8 +201,10 @@ At fixed step size $\eta>0$, minimize the expected square of
 With positive support, a connected comparison graph and a
 realizable zero residual, $\log(p/b)-\eta R$ is constant over
 leaves. Normalization gives $p_y\propto b_y\exp(\eta R_y)$.
-This is one mirror ascent step with KL cost to the previous
-iterate. Starting at $q$ and taking $\eta=1$ would yield $u$.
+Call this law $v$, with normalizer $Z$. Substitution gives
+$\eta\E_p R-\DKL(p\Vert b)=\log Z-\DKL(p\Vert v)$.
+Thus $v$ is the KL mirror ascent step from $b$.
+Starting at $q$ and taking $\eta=1$ would yield $u$.
 Dropping $b$ would lose the dependence on the starting policy.
 
 We did not train this regression model. Its algebra explains why

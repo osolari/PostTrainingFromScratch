@@ -51,9 +51,11 @@ parent proportions. Fit the root exactly by maximizing
  \sum_g(c_g+\lambda a_g)\log \omega_g,\qquad
  \omega_g^+=\frac{c_g+\lambda a_g}{16+\lambda}.
 \]
-The stationary equations follow by enforcing $\sum_g \omega_g=1$.
-This is also a posterior mean under a Dirichlet prior of
-concentration $\lambda$ and mean $a$ for a multinomial root.
+All coefficients are positive. At the maximum their ratios to
+$\omega_g$ equal a common multiplier, necessarily $16+\lambda$.
+The objective is strictly concave. A multinomial model for the
+\emph{winners} with Dirichlet prior $\lambda a$ gives the same
+estimate as its posterior mean.
 
 \sourcepart{04_mixed}{10}{17}{Keep the parent's conditional branch. The prior also lets the parent influence the~opening.}{pipe-prior}
 

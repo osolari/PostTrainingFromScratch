@@ -46,9 +46,9 @@ has probability $\sigma(-g)$. An average of $\sigma(f)$ and
 $\sigma(g)$ would describe choosing the first slot. It would
 credit two different people with the same vote.
 
-Assume swapping the candidates preserves a content gap
-$\delta$ and adds a common bonus $b$ to the first slot.
-Then
+Assume finite log odds in both orders. Model a fixed content
+gap $\delta$ in favor of $u$ and a bonus $b$ for whichever
+reply appears first. Then
 \begin{equation}\label{eq:feedback-swap}
  \begin{pmatrix}f\\g\end{pmatrix}
  =\begin{pmatrix}1&1\\-1&1\end{pmatrix}
@@ -72,16 +72,16 @@ identity of the answer.
 \clearpage
 \subsection*{Two sensible averages answer different questions}
 
-What probability would $u$ receive under a fair coin toss
-for the order? What probability would it receive with the
-fitted position bonus removed? Respectively these are
+Condition on A or B \emph{within each order}. Compare a fair
+mixture of these two laws with the law obtained by removing
+the fitted position bonus. The two probabilities for $u$ are
 \[
  m=\tfrac12\{\sigma(\delta+b)+\sigma(\delta-b)\},\qquad
  a=\sigma(\delta).
 \]
 For the coworker example they are $0.6836$ and $0.6900$.
-The first marginalizes a random intervention. The second
-sets one fitted coefficient to zero. In the transcript
+Pooling before conditioning would weight each order by its
+total A and B mass (Exercise~\ref{ex:feedback-mass}). In the transcript
 \tok{pooled} averages aligned log odds before applying $\sigma$.
 
 \input{shared/figures/ch10/shrink}
@@ -92,11 +92,12 @@ a common denominator gives
  m-a=\frac{z(1-z)(k-1)^2}{2(1+z)(z+k)(1+zk)}.
 \]
 For $\delta>0$ the difference is negative whenever $b\ne0$.
-For $\delta<0$ and $b\ne0$ it is positive. Both rules put $u$ above
+For $\delta<0$ and $b\ne0$ it is positive. At $\delta=0$ or $b=0$ we have $m=a$.
+Both rules put $u$ above
 one half exactly when $\delta>0$, since
-$\sigma(\delta+b)>\sigma(-\delta+b)$ then. Thus they agree
-on the hard decision while producing different gradients for
-a learner trained on the soft~label.
+$\sigma(\delta+b)>\sigma(-\delta+b)$ then. They agree on
+the hard decision, but unequal soft labels give different
+cross-entropy gradients in a free logit.
 
 \citet[Sec.~2.1]{rlaif} averaged distributions after reversing
 the order. One variant in \citet[Sec.~4]{bai2022constitutional}
@@ -168,7 +169,8 @@ as a training convention. It supplies neither a measured token
 probability nor a guarantee of calibration.
 
 A final distinction matters for Chapter~6's loss. With
-unanimous hard choices and a consistent ranking, multiplying
-all score differences by larger positive numbers drives the
-loss toward zero. There is no finite minimizing score table.
+unanimous hard choices on distinct replies, take any score
+table that ranks every winner strictly higher. Scaling it by
+$c\to\infty$ drives every loss $\log(1+e^{-c\,\mathrm{gap}})$
+to zero. There is no finite minimizing score table.
 Every smoothed target here is strictly interior.

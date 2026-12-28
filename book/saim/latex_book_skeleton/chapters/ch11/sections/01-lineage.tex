@@ -57,7 +57,8 @@ fitted centered Bradley--Terry scores $u$ by minimizing
  \sum_{i<j}\frac{n_{ij}}{627}
  \left[\log(1+\exp(u_i-u_j))-t_{ij}(u_i-u_j)\right].
 \]
-Here $i<j$ uses menu order and $t_{ij}$ favors the winner.
+Here $i<j$ uses menu order. The target $t_{ij}$ is $5/6$ if
+$i$ wins and $1/6$ otherwise.
 The 627 pairs weight six comparisons. We make no new calls to a judge.
 
 \input{shared/figures/ch11/tilt}
@@ -79,10 +80,10 @@ The \tok{reward} row holds scores. Exponentiating them alone assumes a uniform r
 
 In Chapter~4 the only ambiguous continuation after \tok{Air}
 was whether to write it again. Keep the conditional probability
-$e=s_D/(s_M+s_D)$. Give the student three trainable first-word
+$e=s_D/(s_M+s_D)\in(0,1)$. Give the student three trainable first-word
 logits $z$, and write $\omega=\operatorname{softmax}(z)$, indexed by
 $A,O,I$. As in Chapter~7, $h=\omega_A$ is the probability of
-opening with \tok{Air}. Here we fix $d=p(D\mid H)$ at $e$.
+opening with \tok{Air}. Whenever $h>0$, we fix $p_D/h=e$.
 The map $\mathcal R$ pools by opening and $P_e$ splits the first branch.
 \[
  \mathcal R(p)=(p_M+p_D,p_O,p_I),\qquad
@@ -101,7 +102,7 @@ reach only its interior. Zero masses describe limits.
 
 Use Chapter~8's strict rule $V$. Play each of the five word
 cards exactly once and stop. On $\mathcal C$ only $M$ passes.
-Thus $P(V=1)=(1-e)\omega_A$ and $p_D=e \omega_A$. For every update,
+Thus $P(V=1)=(1-e)\omega_A$ and $p_D=e \omega_A$. Holding $e$ fixed gives
 \[
  \Delta p_D=\frac{e}{1-e}\Delta P(V=1).
 \]

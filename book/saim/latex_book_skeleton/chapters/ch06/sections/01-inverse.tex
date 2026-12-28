@@ -35,7 +35,7 @@ optimum. We can recover that offset here because we know the scores.
 \clearpage
 \subsection*{A reward for every positive policy}
 
-Pick a candidate policy $p$ before asking how it was trained. Define
+Pick a positive candidate policy $p$ on the same menu. Define
 its \emph{implicit reward}~\citep[Sec.~4]{rafailov2023direct} by
 \begin{equation}\label{eq:dpo-implicit}
  r_p(i)=\beta\log(p_i/q_i).
@@ -49,8 +49,8 @@ It need not give a reward of mean zero. In fact
 \]
 
 \begin{proposition}[Inverting the optimum]\label{prop:dpo-inverse}
-On a finite common support with positive $p,q$, the rewards for
-which $p$ is optimal are exactly $r_p+c(x)$ for arbitrary finite
+Fix $\beta>0$ and positive $p,q$ on the same finite menu. The
+rewards for which $p$ is optimal are exactly $r_p+c(x)$ for finite
 $c(x)$.
 \end{proposition}
 \begin{proof}

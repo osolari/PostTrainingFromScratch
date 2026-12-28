@@ -47,10 +47,11 @@ log likelihood and its first two derivatives are
  \ell'(z)&=(n+2)u-(s+1),\\
  \ell''(z)&=(n+2)u(1-u)>0.
 \end{align*}
-The unique solution is $\hat u=(s+1)/(n+2)$. Without
-smoothing, all-positive cells have no finite maximizing logit.
-The same fraction is the posterior predictive probability
-under an independent uniform prior per Bernoulli cell.
+Thus $\hat u=(s+1)/(n+2)$ uniquely minimizes the loss.
+Without smoothing a nonempty single-class cell has no finite
+maximizer of likelihood. With iid Bernoulli labels per cell
+and a uniform prior, the posterior density is proportional to
+$u^s(1-u)^{n-s}$. Its beta mean gives the same prediction.
 
 \transcript[firstline=1,lastline=5]{03_marks}
 
@@ -82,8 +83,8 @@ summed loss yields
 The columns have disjoint support. Their weighted Gram
 matrix is diagonal with strictly positive entries at finite
 $z$. That proves the cellwise solution solves the joint
-optimization problem. A shared encoder would lose this
-diagonal structure.
+optimization problem. A shared encoder need not preserve
+this diagonal structure.
 
 If $m_{ij}$ marks an observed label, a more general empirical
 loss sums $m_{ij}\ell_{ij}$ over plays $i$ and steps $j$.
@@ -129,9 +130,9 @@ feature map has merged.
 \subsection*{When does multiplication have a probabilistic meaning?}
 
 Suppose $E$ is all the evidence available to a judge.
-For each step the chain rule uses a particular conditional
-probability. Whenever the conditioning events have positive
-probability,
+Since $A_j=A_{j-1} C_j$, each conditional factor below is
+$P(A_j=1\mid E)/P(A_{j-1}=1\mid E)$ for positive denominators.
+The product telescopes.
 \begin{equation}\label{eq:search-chain}
  P(A_J=1\mid E)=\prod_{j=1}^J
  P(C_j=1\mid A_{j-1}=1,E),\qquad A_0=1 .

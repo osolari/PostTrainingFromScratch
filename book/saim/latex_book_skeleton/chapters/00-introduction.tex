@@ -144,8 +144,9 @@ $b_i=(G-1)^{-1}\sum_{j\ne i}R_j$. Conditional independence gives
  \mathbb E[b_i s_i\mid x]
  =\mathbb E[b_i\mid x]\,\nabla_\theta\sum_y\pi_\theta(y\mid x)=0,
 \]
-so $G^{-1}\sum_i(R_i-b_i)s_i$ remains an unbiased on-policy
-gradient estimator~\citep{rloo}. For $G=3$ in Figure~\ref{fig:intro-uses},
+so $G^{-1}\sum_i(R_i-b_i)s_i$ is unbiased for the on-policy
+gradient~\citep{rloo}. The rewards and baselines multiplying each
+log-probability gradient are held fixed. For $G=3$ in Figure~\ref{fig:intro-uses},
 the centered rewards are $1/2,-1,1/2$. Compare the usual group mean
 $\bar R$. Since $R_i-\bar R=(1-1/G)(R_i-b_i)$, centering on the full
 group alone shrinks the expected gradient by a factor of $1-1/G$.
@@ -258,7 +259,9 @@ indicator that any answer was correct.
 With three successes in eight draws the estimate for two attempts is
 $1-\binom{5}{2}/\binom{8}{2}=9/14$. Plugging $3/8$ into the population
 formula gives $39/64$ instead. The plug-in calculation permits drawing
-the same recorded attempt twice.
+the same recorded attempt twice. In general, $u\mapsto1-(1-u)^m$
+is concave, so Jensen's inequality puts the expected plug-in estimate
+at or below the true coverage.
 \end{workedbox}
 
 \clearpage
@@ -295,11 +298,16 @@ Substituting the log of $\pi^\star$ into the divergence gives
  \beta D_{\mathrm{KL}}(\pi\,\|\,\pi^\star)
  =\beta D_{\mathrm{KL}}(\pi\,\|\,q)-\mathbb E_\pi[r]+\beta\log Z .
 \]
-Thus the objective gap $J(\pi^\star)-J(\pi)$ is exactly $\beta$
-times a nonnegative divergence that vanishes only at $\pi^\star$.
-As $\beta$ decreases, the odds of any maximizer against any suboptimal response increase.
-For tied maxima the limiting distribution as $\beta\downarrow0$ is
-$q$ conditioned on the maximizing set. For a countable space,
+Taking $\pi=\pi^\star$ gives $J(\pi^\star)=\beta\log Z$. Thus the gap
+$J(\pi^\star)-J(\pi)$ equals $\beta\DKL(\pi\Vert\pi^\star)$.
+Indeed $t\log t\ge t-1$ for $t\ge0$, with equality only at one.
+Averaging this inequality under $\pi^\star$ at $t=\pi/\pi^\star$
+shows that the gap is nonnegative and identifies the unique optimum.
+
+For $r_{\max}=\max_y r(y)$ write the weights as
+$q(y)\exp[(r(y)-r_{\max})/\beta]$. As $\beta\downarrow0$ each
+suboptimal weight tends to zero and every maximizing weight stays at
+$q(y)$. Normalizing gives $q$ conditioned on the maximizing set. For a countable space,
 Section~\ref{sec:rl-gibbs} gives sufficient integrability conditions.
 
 \subsection*{Why a pair can dispense with the partition function}
@@ -318,20 +326,21 @@ Let $A$ denote the set of responses that pass, $q(A)=a\in(0,1)$ and
 $\pi(A)=p$. The reward is $\mathbf 1_A$. There are many ways to assign
 mass $p$ to $A$. Which costs the least divergence?
 
-Write $\pi_+,q_+$ for the conditional distributions on $A$ and
-$\pi_-,q_-$ for those on $A^c$. For $y\in A$,
+For $0<p<1$, write $\pi_+,q_+$ for the laws conditional on $A$
+and $\pi_-,q_-$ for those on $A^c$. On $A$ where $\pi(y)>0$,
 $\log(\pi(y)/q(y))=\log(p/a)+\log(\pi_+(y)/q_+(y))$.
-Splitting the KL sum over the two sets gives, for $0<p<1$,
+Splitting the KL sum over the two sets gives
 \begin{align*}
  D_{\mathrm{KL}}(\pi\,\|\,q)
  &= d(p\,\|\,a)+pD_{\mathrm{KL}}(\pi_+\,\|\,q_+)
        +(1-p)D_{\mathrm{KL}}(\pi_-\,\|\,q_-),\\
  d(p\,\|\,a)&=p\log\frac{p}{a}+(1-p)\log\frac{1-p}{1-a}.
 \end{align*}
-At fixed $p$, preserving the reference distribution inside each set
-minimizes the cost. This reduces \eqref{eq:intro-kl} exactly to maximizing
-$p-\beta d(p\,\|\,a)$. Its second derivative is $-\beta/[p(1-p)]<0$.
-Setting the first derivative to zero yields
+At $p=0$ or $1$ omit the conditional term on the zero-mass side of the
+split. At fixed $p$ the cost is smallest when the occupied sets retain
+their reference conditionals. The resulting $p-\beta d(p\,\|\,a)$ has
+derivative $1-\beta\log[p(1-a)/(a(1-p))]$ in the interior. This decreases
+from $+\infty$ to $-\infty$, so the unique maximum satisfies
 \[
  \frac{p^\star}{1-p^\star}=\frac{a}{1-a}\exp(1/\beta).
 \]

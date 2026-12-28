@@ -34,7 +34,7 @@ This removes evaluation noise conditional on its parameters.
 Different training samples still lead to different policies. Each
 plotted point averages sixteen \emph{metrics}, each calculated
 under a single policy. In particular, a divergence of the average
-policy would generally be smaller by convexity.
+policy is no larger since $t\log t$ is convex.
 
 \sourcepart{06_pipeline}{21}{25}{Evaluate the trained policy directly. The first metric always uses the original head.}{ppo-evaluate}
 
@@ -85,7 +85,8 @@ reduce the gap to $6.38\times10^{-6}$ on this tree.
 Each line subtracts the four-epoch baseline at round 16. We pair
 by seed, using the same random numbers for sampling and a separate
 stream for shuffling. Identical uniforms can select different leaves
-once the policies diverge. For paired differences $D_i$, the standard error is
+once policies diverge. Treating seed pairs as independent, divide the
+sample variance of their differences $D_i$ by 16 and take its root,
 \[
  \widehat{\mathrm{SE}}(\bar D)
  =\sqrt{\frac{1}{16\cdot15}\sum_{i=1}^{16}(D_i-\bar D)^2}.
@@ -101,7 +102,8 @@ Before comparing entire training runs, change just the terminal
 payment. Use Chapter~\ref{ch:reward}'s guarded scorer. It keeps
 the original values on $M,O,I$ and lowers $R(D)$ from $2\log6$
 to zero. We want a batch containing $D$, so use a fresh batch of
-32 draws with seed zero. It contains one repeat. Both passes use
+32 draws with integer seed zero, distinct from the training stream.
+It contains one repeat. Both passes use
 the same records and predictions with $\lambda=1$.
 
 \sourcepart{06_pipeline}{37}{44}{Hold the paths, old probabilities and critic fixed while changing the terminal rule.}{ppo-swap}
@@ -146,8 +148,8 @@ for each original sentence with weight $1/3$,
 \]
 This is a small analogue of mixing pretraining gradients. We use
 complete paths on the conditioned child tree. All three sentences
-are evaluated at every step. The corresponding auxiliary gradient
-is exact.
+are evaluated at every step. The added gradient is exactly
+$\alpha(S_z(M)+S_z(O)+S_z(I))/3$.
 
 \sourcepart{04_clip}{56}{62}{Add the mean of three likelihood scores after reducing the PPO batch.}{ppo-mix}
 \input{shared/figures/ch05/ice}

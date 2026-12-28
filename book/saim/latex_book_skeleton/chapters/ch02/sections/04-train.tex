@@ -18,8 +18,10 @@ the mean loss in group $k$. To recover the token gradient we need
  g=\frac1N\sum_k\sum_{j\in G_k}\nabla_\theta\ell_j
    =\sum_k\frac{N_k}{N}g_k,\qquad N=\sum_k N_k.
 \end{equation}
-This is an identity at a \emph{single} value of $\theta$. Updating
-parameters between rows violates it. So does dividing a sum of
+Expanding $N_k g_k$ recovers the sum of the gradients in group $k$.
+All terms must use the same $\theta$, contexts, masks and any random
+choices in the forward pass. Updating parameters between rows
+generally changes the sum. So does dividing a sum of
 microbatch means by $K$ in general. The long and short replies would
 then receive the record weighting of Figure~\ref{fig:weights}.
 
@@ -49,7 +51,9 @@ A change of $0.06526$ nats per token on ice looks small. What does it
 mean for an entire sentence? If $L$ is the loss per target for one
 six-target answer, its probability is $\exp(-6L)$. Here the two tags
 give the same ice score by the exchange symmetry of
-Section~\ref{sec:update}. The ratio of the endpoint probabilities is
+Section~\ref{sec:update}. Each full step preserves this symmetry since
+the balanced loss is invariant under the exchange and the permutation
+is orthogonal. The ratio of the endpoint probabilities is
 \[
  \frac{\pi_4(I\mid c)}{\pi_0(I\mid c)}
  \simeq \exp[-6(0.81331-0.74805)]\simeq 0.676 .

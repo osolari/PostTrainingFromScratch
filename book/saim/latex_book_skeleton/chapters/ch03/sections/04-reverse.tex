@@ -10,17 +10,17 @@ of $1.6$. Our fitted head instead gives $\log 6-\log 2=\log 3$.
 \input{shared/figures/ch03/logistic}
 
 \begin{workedbox}
-With $d=1.6$ the model gives the observed choice probability
+At $d=1.6$ the model assigns the chosen text probability
 $\sigma(d)\simeq0.832018$. The loss on this one vote is
 $-\log\sigma(d)\simeq0.183901$ nats. The derivatives with respect
 to the two scores are $\sigma(d)-1\simeq-0.167982$ and its opposite.
-Increasing both scores by one has directional derivative zero.
-Increasing the left and decreasing the right by one has directional
-derivative $2(\sigma(d)-1)$.
+Indeed the gap changes by $h_L-h_R$ in direction $(h_L,h_R)$,
+so the loss derivative is $(\sigma(d)-1)(h_L-h_R)$. It is zero
+along $(1,1)$ and $2(\sigma(d)-1)$ along $(1,-1)$.
 \end{workedbox}
 
-Here are three different probabilities for the same child and
-the same two sentences. Sampling freely from $\pi_4$ returns $M$
+Here are three probabilities for the same child and two sentences.
+Evaluate $S_c$ at the SFT weights. Sampling freely from $\pi_4$ returns $M$
 with probability $0.026509$. Conditioning a single draw on
 $\{M,O\}$ raises this to
 \[

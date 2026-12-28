@@ -34,7 +34,7 @@ even before we draw a continuation.
 \subsection*{A fraction and an existence test}
 
 Freeze $h$ and the decoder, including its temperature, stop
-rule and length cap. Finish $h$ independently $K$ times.
+rule and length cap. Finish $h$ independently $K\ge1$ times.
 For the resulting binary verdicts $X_i$ define
 \[
  \widehat v_K=\frac1K\sum_i X_i,\qquad
@@ -50,10 +50,10 @@ With $v=v_p(h)$ the sum is binomial. Hence
 
 At $v=0.1$, eight attempts give an expected fraction of
 $0.1$ and a probability $0.56953$ of seeing at least one
-pass. For any fixed $v>0$, $B_K$ converges almost surely
-to one along a growing iid sequence. The empirical fraction
-converges to $v$. Taking more samples makes the two targets
-easier to distinguish.
+pass. For fixed $v>0$, the chance of never passing is
+$\lim_{K\to\infty}(1-v)^K=0$. Thus $B_K$ eventually stays
+at one almost surely. The strong law gives $\widehat v_K\to v$.
+At $v=0$ both labels are always zero.
 
 If we observe no success in eight attempts, then solving
 $(1-v)^8=0.05$ gives a one-sided exact $95\%$ upper
@@ -100,9 +100,10 @@ that a finite number of samples found a pass.
 
 \input{shared/figures/ch09/boundary}
 
-For a known feasible start and infeasible end, an exact
-feasibility oracle can locate the transition in at most
-$\lceil\log_2 J\rceil$ midpoint queries for $J$ moves.
+With known feasible start and infeasible end, each exact
+midpoint query leaves at most $\lceil j/2\rceil$ of $j$
+possible transition positions. Starting from $J$ moves needs
+at most $\lceil\log_2 J\rceil$ queries.
 At a feasible midpoint with value $v$, $K$ completions can
 report a false zero with probability $(1-v)^K$. Suppose every
 queried feasible point has $v\ge v_{\min}>0$ and each query

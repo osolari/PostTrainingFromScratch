@@ -72,8 +72,10 @@ distribution on records,
 \]
 \end{proposition}
 \begin{proof}
-Expand $\mathbb E[n_i\bar\ell_i]=\bar n\mathbb E[\bar\ell_i]+
-\operatorname{Cov}(n_i,\bar\ell_i)$ and divide by $\bar n$. The same
+Here each of the $B$ records has mass $1/B$. Substitute
+$\E[n_i\bar\ell_i]=\bar n\bar L+\Cov(n_i,\bar\ell_i)$, where
+$\bar L=\E[\bar\ell_i]=L_{\rm rec}$, into
+$L_{\rm tok}=\E[n_i\bar\ell_i]/\bar n$. The same
 identity holds coordinate by coordinate for gradients when the mask
 and lengths are fixed.
 \end{proof}
@@ -98,7 +100,9 @@ and $p$. Hence
  \frac{\partial L_{\rm rec}}{\partial w}
  =\frac12\left(\frac{p-1}{6}+\frac{p}{5}\right)=\frac{11p-5}{60}.
 \end{equation}
-At the original $p=17/32$, both derivatives are positive. Now vary
+Opposite signs require $2p-1<0<11p-5$, or $5/11<p<1/2$.
+At either endpoint one derivative vanishes. At the original $p=17/32$
+both are positive. Now vary
 only $w$. The other fifteen unnormalized weights are one each.
 Choosing $w=\log(15\cdot12/13)$ gives $p=12/25=0.48$.
 

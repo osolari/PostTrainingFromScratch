@@ -2,8 +2,8 @@
 \section{Fitting a two-parameter reward model}
 \label{sec:rm-fit}
 
-Comparisons alone leave the score of $D$ free. To give $D$ a
-score we need to share parameters across texts. Return to the three
+The observed pairs leave the score of $D$ free. To extrapolate
+to $D$ we will share parameters across texts. Return to the three
 original sentences. A quick way to distinguish them is to look for
 \tok{Air} and \tok{Rayleigh}. Each appears once in one sentence and
 nowhere in the others. This economical representation has a cost.
@@ -58,8 +58,12 @@ one vote on the $O,I$ edge more weight than one on the $M,I$ edge.
 
 \input{shared/figures/ch03/design}
 
-Stack $v_e^\top$ to form $X$. Since $A'=\sigma$ and
-$A''(d)=\sigma(d)\sigma(-d)$,
+Stack $v_e^\top$ to form the $6\times2$ contrast matrix $X$.
+Here $X$ has a different role from the token design in Chapter~1.
+Write $n,k,p$ for the vectors of vote totals, left wins and probabilities.
+Since $A'=\sigma$ and $A''(d)=\sigma(d)\sigma(-d)$, the first two
+derivatives of row $e$ before division by $m$ are
+$(n_e p_e-k_e)v_e$ and $n_e p_e(1-p_e)v_ev_e^\top$. Summing gives
 \begin{equation}\label{eq:rm-curvature}
  \nabla L=\frac1m X^\top(n\odot p-k),\qquad
  H=\nabla^2 L=\frac1m X^\top \Omega X,
@@ -89,9 +93,10 @@ For free scores, use a separate graph for each prompt and stack
 the incidence blocks in $E$. The weighted graph Laplacian is $E^\top \Omega E/m$.
 The proof recovers the missing directions in
 Proposition~\ref{prop:rm-graph}. For a feature matrix $F$ with one
-row per candidate, the design becomes $EF$. Restricting the score
-class removes the freedom to choose $r_D$ independently.
-The count model imposes $r_D=2r_M$ for \emph{every} $w$.
+row per candidate, the design becomes $EF$. In general a weight perturbation $z$ is invisible exactly
+when $Fz$ is constant within each component, since $EFz=0$.
+Here $X$ has full column rank and $f(x,D)=2f(x,M)$, forcing
+$r_D=2r_M$ for \emph{every} $w$.
 
 \sourcepart{03_head}{25}{45}{One pass returns a scalar, two first derivatives and a symmetric two-by-two matrix.}{rm-obj}
 
@@ -111,8 +116,9 @@ From \eqref{eq:rm-curvature},
  H_0=\frac1{56}\begin{pmatrix}11&-4\\-4&7\end{pmatrix}.
 \]
 The Newton step minimizes the local quadratic
-$g_0^\top h+h^\top H_0h/2$. Solving $H_0h=-g_0$ gives
-$h=(90,34)^\top/61$. The second gradient component is positive, yet
+$g_0^\top h+h^\top H_0h/2$. Multiplying $H_0h=-g_0$ by 56 gives
+$11h_1-4h_2=14$ and $-4h_1+7h_2=-2$. The determinant is
+$77-16=61$, giving $h=(90,34)^\top/61$. The second gradient component is positive, yet
 the second coordinate \emph{increases}. The off-diagonal term couples
 the two updates because $M$ and $O$ compete directly.
 

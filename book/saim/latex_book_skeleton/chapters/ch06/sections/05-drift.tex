@@ -127,7 +127,8 @@ $A$ adds only $0.01567$ to the log odds of continuing cleanly.
 The relative sizes follow from the choice of coordinates.
 
 For a sharper diagnostic define $F=B+e^B-2A$. Under continuous
-gradient flow, $(1+e^B)\dot B=2\dot A$, so $F$ is conserved.
+gradient flow, $d=1/(1+e^B)$ gives $(1+e^B)\dot B=2\dot A$, so
+$F$ is conserved.
 For one discrete step use \eqref{eq:dpo-tree-step} to obtain
 \[
  \Delta F=e^B\big(e^{\Delta B}-1-\Delta B\big)\ge0.
@@ -149,7 +150,8 @@ two cues from Chapter~\ref{ch:reward}. Use
 At $\beta=1$ the DPO logit is exactly $w^\top(f_i-f_j)$.
 Consequently the empirical loss as a function of $w$ is identical
 to the Chapter 3 reward fit. No learned coefficient is copied.
-The architecture alone forces twice the matched increment on $D$.
+Since $f_D=2f_M$ and $f_I=0$, the reference-relative margins
+satisfy $m_{DI}=2m_{MI}$.
 
 \sourcepart{05_drift}{19}{25}{Start at zero offsets with leaf indicators (flat) or cue counts (tied).}{dpo-tied}
 \input{shared/figures/ch06/paths}

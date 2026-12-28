@@ -63,6 +63,9 @@ prediction $p$, adding and subtracting $\bar z$ gives
  =\underbrace{\bar z(1-\bar z)}_{\text{empirical variation}}
   +\underbrace{(p-\bar z)^2}_{\text{squared discrepancy}}.
 \]
+The cross term vanishes because $\sum_j(z_j-\bar z)=0$.
+The remaining empirical variance uses $z_j^2=z_j$ and denominator $n$.
+
 On \tok{again} the model gets both tag majorities right, but only
 six of ten individual votes. The Brier score is
 $0.6(0.4)+(0.75-0.6)^2=0.2625$. Replacing the labels by their mean
@@ -102,7 +105,9 @@ Every training candidate has $j\le1$. The new column of the
 comparison design is identically zero. Thus the training likelihood
 is constant in $\lambda$. The original model chooses $\lambda=0$.
 For a deliberately different extrapolation, set $\lambda=2w_1$.
-We call this the \emph{guarded} score.
+We call this the \emph{guarded} score. It gives $D$ score
+$2w_1-\lambda=0$, tying $I$. More generally $D$ beats $M$ for
+$\lambda<w_1$, ties it at $w_1$ and loses above that value.
 
 \sourcepart{05_audit}{40}{42}{Apply the penalty only after the first matched cue.}{rm-guard}
 

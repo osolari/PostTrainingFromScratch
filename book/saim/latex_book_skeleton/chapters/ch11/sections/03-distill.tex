@@ -16,12 +16,14 @@ with respect to $z$ are
 \[
  g_{\rm hard}=\omega-\hat b,\qquad g_{\rm soft}=\omega-b.
 \]
-For fixed $\omega$, the multinomial covariance gives
+An opening indicator vector $X$ has mean $b$ and
+$\E[XX^\top]=\operatorname{diag}(b)$. Averaging $B$ independent
+copies at fixed $\omega$ therefore gives
 \[
  \E[g_{\rm hard}]=g_{\rm soft},\qquad
  \Cov(g_{\rm hard})=\frac{\operatorname{diag}(b)-bb^\top}{B}.
 \]
-The covariance kills the all-ones vector. In the opening
+The covariance kills the all-ones vector. In the \tok{Air}
 coordinate alone, $b_A=0.86716$ and $B=32$ give a standard
 deviation of about $0.0600$. More samples reduce this noise.
 They cannot teach the frozen branch how to split the mass.
@@ -87,14 +89,16 @@ $\DKL(P_e(\omega)\Vert T)$. Reversing the chain rule gives
 \[
  \DKL(\omega\Vert b)+\omega_A\,d(e\Vert t).
 \]
-This time the student controls the multiplier of the conditional
-error. Differentiating with a multiplier for $\sum_g \omega_g=1$
-and normalizing yields
+This time the student controls the weight on the conditional
+error. Put $c_g=\mathbf1_{\{g=A\}}d(e\Vert t)$. The constrained
+stationary equations are $\log(\omega_g/b_g)+1+c_g=\text{constant}$,
+giving
 \[
  \omega^{\rm rev}_g\ \propto\ b_g
  \exp\!\left(-\mathbf 1_{\{g=A\}}\,d(e\Vert t)\right).
 \]
-Strict convexity on the simplex gives a unique optimum.
+Subtracting the value there leaves $\DKL(\omega\Vert\omega^{\rm rev})$,
+so the optimum is unique even allowing boundary roots.
 
 \input{shared/figures/ch11/jensen}
 
@@ -115,7 +119,7 @@ two conditional laws agree on most of the probability~mass.
 
 Extend the teacher and student to trees of stopped sequences.
 Assume a finite horizon, common token events and the same
-support on complete paths. For a nonterminal
+support on complete paths. For a reachable nonterminal
 prefix $h$ let $T[h]$ be the probability of reaching it. Write
 $T_h$ and $p_h$ for the next-token laws, including stop.
 Expand a complete log likelihood ratio into a sum along the
@@ -190,11 +194,11 @@ Our student logits are unscaled. We have no such multiplier.
 \clearpage
 \subsection*{Can a probability file sum to one and still be wrong?}
 
-Let $K$ index the largest $k$ entries of a law $v$, with total
-mass $m$. The renormalized export $v^K_i=v_i\mathbf1_{\{i\in K\}}/m$
-has $\DKL(v^K\Vert v)=-\log m$ and total variation $1-m$.
-If $m<1$, then $\DKL(v\Vert v^K)=\infty$. A tiny missing
-mass can matter greatly in the second direction.
+Keep the largest $k\ge1$ entries of $v$ on a set $K$ of mass
+$m>0$. On its support the export $v^K_i=v_i\mathbf1_{\{i\in K\}}/m$
+has constant ratio $1/m$ to $v$, so $\DKL(v^K\Vert v)=-\log m$.
+All gains lie in $K$, giving total variation $1-m$.
+If $m<1$, dropping a positive entry makes $\DKL(v\Vert v^K)=\infty$.
 
 \transcript[firstline=5,lastline=7]{03_distill}
 

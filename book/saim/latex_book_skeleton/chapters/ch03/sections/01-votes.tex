@@ -21,8 +21,10 @@ will first condition on the list to make the selection calculation
 transparent. Then we will lift that restriction.
 
 \begin{workedbox}
-Let $u$ be the first word of $M$. Cancel the common transitions in
-Figure~\ref{fig:rm-echo}. At a fixed reader tag $a$,
+Let $u$ be the first word of $M$. Both paths in
+Figure~\ref{fig:rm-echo} start with $u$ and have the same suffix
+probability given $u$, including the stop. The echo takes one extra
+transition $u\to u$. Canceling the common factors at fixed tag $a$ gives
 \begin{equation}\label{eq:rm-echo}
  \frac{\pi_4(D\mid a)}{\pi_4(M\mid a)}
  =p_4(u\mid u,a)\simeq 0.032361 .

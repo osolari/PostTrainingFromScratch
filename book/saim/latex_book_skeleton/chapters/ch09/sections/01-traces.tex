@@ -103,9 +103,9 @@ For the SFT policy the last probability is $0.13372$.
 
 \input{shared/figures/ch09/mass}
 
-Suppose the only training records available are $(Y,V)$.
-Replace $3/4$ by an unknown note reliability $\eta$. For
-every $\eta\in[0,1]$ the likelihood of the observed records is
+Suppose we observe iid pairs $(Y,V)$ alone. Keep $p$ fixed
+and replace $3/4$ by an unknown note reliability $\eta$.
+For every $\eta\in[0,1]$ the likelihood is
 \[
  \prod_i p_{y_i}\,\mathbf 1\{v_i=V(y_i)\}
                   \underbrace{\sum_r \nu_r(\eta)}_{1}.

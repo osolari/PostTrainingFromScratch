@@ -34,13 +34,13 @@ for comparison.
 \clearpage
 \subsection*{How often can an action earn credit?}
 
-Let $U_t=\nabla_\theta\log p_\theta(a_t\mid s_t)$ for a visited state.
-Conditioning on the prefix gives
+Let $U_t=\nabla_\theta\log p_\theta(a_t\mid s_t)$ on a visit and zero
+after termination. At a live prefix
 \[
  \E[U_t\mid s_t]=\sum_a\nabla_\theta p_\theta(a\mid s_t)=0 .
 \]
-Hence all payments before $t$ disappear in expectation when multiplied
-by $U_t$. For a finite tree we can sum over visits, condition again
+Past payments are known at the prefix, so their products with $U_t$
+average to zero. For a finite tree we can sum over visits, condition again
 on the action, and subtract $V$ using the same cancellation. This
 gives the episodic policy gradient~\citep{policygradient}
 \begin{equation}\label{eq:rl-pg}
@@ -49,10 +49,9 @@ gives the episodic policy gradient~\citep{policygradient}
  =\E\sum_{t=1}^T U_tQ(s_t,a_t)
  =\E\sum_{t=1}^T U_t A(s_t,a_t).
 \end{equation}
-Here $F=\E_{p_\theta}\sum_t r_t$ for fixed transition and reward laws.
-Earlier payments are known at the current prefix. Each sample
-contributes a sum over actions. Dividing by that reply's length would give
-different weights to $M$ and $D$.
+Here $F=\E_{p_\theta}\sum_t r_t$ with fixed rewards and transitions.
+Hold $Q$ and $A$ fixed as multipliers of $U_t$. Dividing each
+sample sum by its own length would reweight $M$ and $D$ differently.
 
 For a free logit $z_{s,a}$ used at only one prefix $s$, write
 $w_p(s)$ for its reach probability. In its row,

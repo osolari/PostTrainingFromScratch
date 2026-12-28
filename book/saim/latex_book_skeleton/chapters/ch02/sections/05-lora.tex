@@ -59,7 +59,8 @@ factors start at zero, both gradients vanish and this training loop
 never moves.
 
 \begin{proposition}[First effective update]\label{prop:first-lora}
-One simultaneous gradient step of size $\eta$ from $B_0=0$ gives
+For a loss depending on the factors only through $M$, simultaneous
+gradient descent on both factors with step size $\eta$ from $B_0=0$ gives
 \begin{equation}\label{eq:project}
  M_1-M_0=-\eta\gamma^2G_0 A_0^\top A_0 .
 \end{equation}
@@ -80,8 +81,9 @@ $G$, as in Chapter~\ref{ch:audience}.
 
 A common implementation error is to update $b$ first and immediately
 use the new value when computing the gradient of $a$. That would
-move $a$ on the very step on which the proposition says it must stay
-fixed.
+give $a_1-a_0=\eta^2\gamma^2G_0^\top G_0a_0$ if the code reuses
+$G_0$. This is nonzero when $\eta\gamma\ne0$ and $G_0a_0\ne0$, since
+$a_0^\top G_0^\top G_0a_0=\norm{G_0a_0}^2$.
 
 \clearpage
 \subsection*{Choosing the direction of the first step}
@@ -97,7 +99,8 @@ predictions at initialization. Let $u$ be the derivative of $S_c(P)$
 with respect to the child column of $M$ at the starting model, and
 $v$ the analogous derivative of $S_s(T)$ in the student column.
 The token mean gives columns $-u/12$ and $-v/12$ in $G_0$.
-Equation~\eqref{eq:project} now gives
+Thus $G_0a_\pm=-(u\pm v)/(12\sqrt2)$. Multiplying by the same
+signed row $a_\pm^\top$ in \eqref{eq:project} yields
 \begin{equation}\label{eq:tagfilter}
  M_1-M_0=\frac{\eta\gamma^2}{24}
         (u\mathbin{\pm}v)(e_c\mathbin{\pm}e_s)^\top.
@@ -117,9 +120,12 @@ cancel. In the output basis,
 Only the audience columns move on the first step. At the base the
 child margin has derivative $d$ in its audience column. Thus its
 slope along the contrast step is $\gamma^2\|d\|^2/24=2/3$.
-The full step gives $1/6$ by Table~\ref{tab:slopes} and the change
-of denominator. With $\gamma=1$ these initial margin slopes agree.
-That equality need not persist at a finite step.
+For the common step the slope vanishes, because
+$d^\top(u+v)=\norm u^2-\norm v^2=0$ by word exchange.
+For full fine-tuning the initial slope is $1/6$, from
+Table~\ref{tab:slopes} and the change of denominator.
+With $\gamma=1$ the contrast and full slopes agree at zero.
+Their margins need not agree at a finite step.
 
 \clearpage
 \subsection*{Can a lower loss conceal a perfect tie?}
@@ -138,7 +144,8 @@ no progress on either ranking. Is the printed zero just rounding?
 For the balanced batch there is an exact reason. Interchange the
 readers and exchange each word in $P$ with its counterpart in $T$.
 The loss sees the same two demonstrations in the opposite order.
-Only the common initialization forces identical predictions throughout training.
+The common initialization also forces the two readers' predictions
+to agree on every shared prefix throughout training.
 
 \clearpage
 \subsection*{A symmetry that training cannot break}
@@ -158,8 +165,9 @@ The common initialization gives $m_c=m_s=0$ at every step.
 For $\epsilon=+1$ or $-1$, let $F(a,b)=(\epsilon Ra,\epsilon Qb)$.
 The resulting effective matrix is $QMR^\top$. Applying the same
 permutation to contexts and targets exchanges the two training
-records, hence $L(Fx)=L(x)$ for $x=(a,b)$. Differentiation and
-orthogonality give $\nabla L(Fx)=F\nabla L(x)$. A gradient step
+records, hence $L(Fx)=L(x)$ for $x=(a,b)$. Differentiation gives
+$F^\top\nabla L(Fx)=\nabla L(x)$. Multiplying by $F$ yields
+$\nabla L(Fx)=F\nabla L(x)$ by orthogonality. A gradient step
 therefore maps any fixed point of $F$ to another fixed point. The
 chosen initialization is fixed for its own sign.
 
@@ -175,7 +183,10 @@ force both margins to vanish.
 For the minus sign, $a$ is zero on the start and ice coordinates,
 while $b$ is zero on ice words and end. On the ice path the target
 logit never changes. At each of its contexts the base distribution
-$p$ is symmetric under $Q$. Thus $\mathbb E_p b_J=0$ and
+$p$ is symmetric under $Q$ since the input is fixed by $R$ apart
+from the tag and the two base tag columns agree. Therefore
+$p^\top b=(Qp)^\top Qb=-p^\top b=0$. The logit shift is
+$\gamma a_{\rm tag} b$ at every such context, so
 \[
  \frac{Z_{\rm adapted}}{Z_{\rm base}}
  =\mathbb E_{J\sim p}\exp(\gamma a_{\rm tag}b_J)

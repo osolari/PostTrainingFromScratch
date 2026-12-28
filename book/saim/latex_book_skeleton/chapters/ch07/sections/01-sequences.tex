@@ -70,13 +70,13 @@ to an unfinished prefix.
 \clearpage
 \subsection*{Differentiate the regularized objective once}
 
-For $\beta>0$ and a fixed positive reference let
+For fixed $R$, $\beta>0$ and a fixed positive reference $q$, let
 \[
  F_p(y)=R(y)-\beta\log\frac{p(y)}{q(y)},\qquad
  J(p)=\E_p F_p(Y).
 \]
-The payoff depends on the very distribution we want to change.
-Differentiating both factors of the expectation yields
+Since $\nabla_z F_p(y)=-\beta s(y)$ for $s(y)=S_z(y)$,
+differentiating both factors in $\sum_y p_y F_p(y)$ gives
 \begin{equation}\label{eq:group-true}
  \nabla_z J=\E_p[F_p(Y)s(Y)]-\beta\,\E_p s(Y)
            =\E_p[F_p(Y)s(Y)].

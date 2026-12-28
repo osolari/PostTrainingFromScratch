@@ -109,13 +109,13 @@ Fix one reader. Conditioning the bigram with arbitrary finite weights
 on $\mathcal C$ gives exactly the positive laws $p$ with $p_D<p_M$.
 \end{proposition}
 \begin{proof}
-By \eqref{eq:rm-echo}, $p_D/p_M$ is the raw probability of repeating
-the opening word. It lies strictly between zero and one.
+The start, common suffix, stop and menu normalizer cancel in
+$p_D/p_M$, leaving the raw self-transition probability in $(0,1)$.
 Conversely, set that probability to $p_D/p_M$ by adjusting the
 self-transition in $W$ while fixing $B$.
 For $j=M,O,I$ let $t_j>0$ be the probability of completing $j$,
-including the stop, given its first word. Set the three distinct
-opening logits to $\log(p_j/t_j)$, leaving other opening logits finite.
+including the stop, given its first word. Set the combined start logit
+$W_{{\rm start},v_j}+B_{a,v_j}$ for reader $a$ and first word $v_j$ to $\log(p_j/t_j)$.
 The start row never recurs, so these changes preserve the $t_j$.
 The four raw probabilities are proportional to the desired masses.
 Conditioning on the menu cancels the common factor.

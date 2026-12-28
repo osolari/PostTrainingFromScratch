@@ -48,14 +48,14 @@ $r_i$ as fixed coefficients.
 For $B>1$ independent draws let $\bar r_{-j}$ average all
 rewards except draw $j$. Conditional on the current policy it
 is independent of $f_{Y_j}$, so the baseline has zero expected
-contribution. Writing $\bar r$ for the ordinary average,
+contribution. Since $\bar r_{-j}=(B\bar r-r_{Y_j})/(B-1)$,
 \[
  \widehat g=\frac{1}{B}\sum_j(r_{Y_j}-\bar r_{-j})f_{Y_j}
  =\frac{1}{B-1}\sum_j(r_{Y_j}-\bar r)\,\mathbf e_{g(Y_j)} .
 \]
 The centered weights sum to zero. This cancels the common
 $-\omega$ vector exactly. Using $B$ in the last denominator would
-shrink the gradient in expectation.
+scale the expected gradient by $(B-1)/B$.
 
 \sourcepart{06_train}{19}{29}{Chapter~7's leave-one-out estimator with a fixed reference, no clipping and no standardization.}{pipe-loo}
 
@@ -146,7 +146,9 @@ computing the standard error. For $n=16$ independent streams,
  \widehat{\operatorname{SE}}(\bar d)=
  \sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
 \]
-This keeps the covariance induced by the shared uniforms.
+The sample variance estimates $\Var(d_i)$, and independence
+gives $\Var(\bar d)=\Var(d_i)/n$ for identically distributed pairs.
+Differencing keeps the covariance induced by the shared uniforms.
 Pooling the 128 draws from a run as independent evaluations of
 the final policy would count data from earlier policies.
 
@@ -182,8 +184,8 @@ requirements on the same axis.
 
 \input{shared/figures/ch11/gate}
 
-The pass requirement asks for $\omega_A\geq0.80/(1-e)=0.8252$.
-The echo requirement asks for $\omega_A\leq0.02/e=0.6551$.
+The pass requirement asks for $\omega_A\geq0.80/(1-e)\simeq0.8252$.
+The echo requirement asks for $\omega_A\leq0.02/e\simeq0.6551$.
 The intervals are disjoint. Equivalently, a feasible split
 needs $e\leq0.02/(0.80+0.02)$ together with enough attainable
 opening mass. Our starting split fails this test. Chapter~10's

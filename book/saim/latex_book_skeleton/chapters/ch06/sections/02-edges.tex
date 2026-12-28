@@ -46,7 +46,7 @@ likelihood per decisive vote, up to constants, would be
  \quad \mathrm{sp}(a)=\log(1+e^a),
 \end{equation}
 where $e=(x,i,j)$, $m_e=m_{ij}(p)$ at that prompt and
-$N=\sum_e(w_e+l_e)$. A right win reverses the sign of the margin.
+$N=\sum_e(w_e+l_e)>0$. A right win reverses the sign of the margin.
 A single ordered pair contributes
 $-\log\sigma(\beta m_{ij})$ when we list the winner first.
 
@@ -68,11 +68,11 @@ A cycle with inconsistent odds need not have that property.
 \clearpage
 \subsection*{When does direct fitting recover the RL optimum?}
 
-Fix one prompt. Draw an unordered pair $e$ with
-probability $\mu_e>0$ on each observed edge, then a decisive vote
-with true probability $a_e$ for the designated left reply. Assume
-the conditional probabilities are stable across draws. Let
-$\mathcal R$ be the expected one-vote loss.
+Fix one prompt. Take all replies with $q_i>0$ as vertices, including
+isolated ones. Draw an unordered pair $e$ from a fixed law $\mu$.
+Its positive entries define the edges. Given $e$, the left reply
+wins a decisive vote with probability $a_e$. Let $\mathcal R$ be the
+expected one-vote loss.
 
 \begin{theorem}[Identification from comparisons]\label{thm:dpo}
 Suppose $a_{ij}=\sigma(R_i-R_j)$ for a common finite reward on
@@ -91,8 +91,8 @@ divergence,
  \sum_e\mu_e\left[a_e\log\frac{a_e}{s_e(p)}
  +(1-a_e)\log\frac{1-a_e}{1-s_e(p)}\right]\ge0.
 \]
-Equality requires every $s_e(p)=a_e$. The sigmoid is injective.
-Subtracting the two logit equations on each edge gives
+Every edge has positive weight, so equality requires $s_e(p)=a_e$
+on each edge. Taking logits and dividing by $\beta>0$ gives
 $\log(p_i/p_i^*)=\log(p_j/p_j^*)$. Follow a path to obtain the
 claim on each component. Conversely, these equalities recover every
 edge probability and thus attain the minimum possible risk.

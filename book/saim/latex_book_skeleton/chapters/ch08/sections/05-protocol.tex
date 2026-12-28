@@ -40,8 +40,9 @@ In block two, look at draws 27 and 31.
 
 \input{shared/figures/ch08/streams}
 
-For $U$ uniform on $[0,1)$ the draw is
-$\min\{j:\sum_{i\le j}b_i>U\}$. Change a boundary and the
+For $U$ uniform on $[0,1)$ take the first $j$ with
+$\sum_{i\le j}b_i>U$. Its interval has length $b_j$.
+Change a boundary and the
 same $U$ can produce a different reply. Each policy still
 gets its own correct sampling law. Recycling the count run's
 texts would silently replace the strict behavior distribution

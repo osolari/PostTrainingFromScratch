@@ -29,8 +29,9 @@ of $Y^\star$ given $Z$, its success cannot exceed
 \[
  \E_Z\max_y P(Y^\star=y\mid Z).
 \]
-For each $Z$ the success probability is a convex combination
-of the target probabilities. Choosing a most likely label
+For each $Z$ success has probability
+$\sum_y p(y\mid Z)P(Y^\star=y\mid Z)$, a convex combination.
+Choosing a most likely label
 attains the bound when the policy class permits it.
 
 A larger model with the same missing input would face the
@@ -52,7 +53,8 @@ is
 \[
  p'_I=\frac{p_I\exp(fz)}{1-p_I+p_I\exp(fz)}.
 \]
-Train on just the child ice case. The derivative of
+Train on just the child ice case using the \emph{conditional}
+menu likelihood. The derivative of
 $\log p'_I$ with respect to $z$ is $f(1-p'_I)$. One step of
 size four gives $z=4(1-p_I)$. We choose that rate for a
 visible finite change. No search over the other reader's
@@ -109,8 +111,9 @@ must not be presented as held-out accuracy.
 The extra audience is a museum visitor who asks for a plain
 explanation. There is no visitor row in the original model.
 Construct one by averaging the two audience \emph{logit}
-rows. For each previous word this gives a normalized geometric
-mean of the original next-token laws before any routing changes.
+rows. At each previous word, exponentiating the mean logit
+gives a weight proportional to $\sqrt{p_{\rm child}(w)p_{\rm student}(w)}$.
+Normalize over next tokens before any routing changes.
 It supplies an explicit assumption we can vary. We have no
 judgments from actual visitors.
 

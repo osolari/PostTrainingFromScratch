@@ -62,9 +62,10 @@ and is unique.
 \sourcepart{04_fit}{22}{28}{The two increments sum to zero on each edge, preserving the mean score.}{feedback-gradient}
 
 Because $\|b_e\|^2=2$, $v_e(1-v_e)\le 1/4$ and the weights
-sum to one, the Hessian norm is at most $1/2$. A step of
-size three is below twice the reciprocal of this bound.
-The descent lemma guarantees a decrease away from stationarity.
+sum to one, the Hessian norm is at most $1/2$. Taylor's bound
+gives $L(u-3g)\le L(u)-(3-9/4)\|g\|^2$ for $g=\nabla L(u)$.
+Thus $g\to0$. Coercivity keeps the centered iterates bounded,
+and their only possible limit point is the minimizer.
 
 \clearpage
 \subsection*{Read the residuals at the optimum}
@@ -92,7 +93,8 @@ Chapter~4. For $\beta>0$ and a reference $s_i>0$,
    =p(u),\qquad
  p_i(u)=\frac{s_i e^{u_i/\beta}}{\sum_j s_j e^{u_j/\beta}} .
 \]
-The additive ambiguity in $u$ cancels. In a larger model we
+Indeed the objective is $\beta\log\sum_j s_j e^{u_j/\beta}
+-\beta\DKL(p\|p(u))$. A shift in $u$ cancels. In a larger model we
 might sample replies, obtain a terminal score and use Chapter~5's
 PPO. Here we can solve the regularized control problem exactly.
 This removes rollout noise and finite policy optimization error

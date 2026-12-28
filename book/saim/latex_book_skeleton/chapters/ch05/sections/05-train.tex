@@ -120,8 +120,8 @@ because all three logits enter the root softmax. In four steps all
 three ratios have crossed their respective thresholds, even though
 none of those steps required norm clipping.
 
-For a single logit row $\norm{\nabla\log p(a)}=\norm{e_a-p}\le
-\sqrt2$. Integrating along a step gives
+For one row $\norm{\nabla\log p(a)}^2=\norm{e_a-p}^2
+=1-2p(a)+\norm{p}^2\le2$. Integrating along a step gives
 $|\Delta\log p(a)|\le\sqrt2\,\eta C$.
 After four steps this bound on cumulative log movement is four
 times as large. No fixed per-step norm cap enforces the same

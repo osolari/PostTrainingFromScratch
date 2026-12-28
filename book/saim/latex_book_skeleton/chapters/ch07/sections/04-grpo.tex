@@ -53,8 +53,9 @@ Adding a fixed stabilizer $\delta$ to $S$ breaks exact scale
 invariance. Using sample standard deviation instead multiplies
 all nonconstant weights by $\sqrt{(G-1)/G}$.
 
-For a fixed prompt with positive reward variance $\sigma_R^2$,
-the law of large numbers on our finite menu gives
+For independent draws at $p=b$ with $\Var_b R=\sigma_R^2>0$,
+the strong law gives $\bar s\to0$ and $S\to\sigma_R$.
+Thus eventually $S>0$ and
 \[
  \widehat g_Z
  =\frac{\overline{R s}-\bar R\,\bar s}{S}
@@ -187,9 +188,10 @@ zero derivative.
 
 \input{shared/figures/ch07/slopes}
 
-PPO and RLOO agree in expectation here. The exact initial values
-make each future TD residual conditionally mean zero before its
-action, so it contributes zero in expectation to an earlier score.
+PPO and RLOO agree in expectation here. With exact values each
+future TD residual has mean zero given its prefix, which fixes
+the earlier score. The current residual has conditional mean
+$Q-V$ given prefix and action, and the $V$ baseline cancels.
 PPO has smaller covariance trace on this tree. A learned value
 with prediction error would need its own check.
 

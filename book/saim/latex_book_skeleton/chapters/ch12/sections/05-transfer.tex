@@ -11,12 +11,12 @@ in the book. Could the model ever write it?
 
 \input{shared/figures/ch12/rare}
 
-Every transition in Chapter~1 has positive probability. The
-product over this path, including the stop, is about
-$2.29\times10^{-6}$ before supervised training. It would take
-about $1.31$ million independent draws for a $95\%$ chance of
-seeing it at least once. On the Chapter~11 menu its probability
-is exactly zero by construction.
+The unseen opening costs $1/64$. Three observed transitions
+and two unseen ones, including the final stop after \tok{spreads},
+give $p=(17/32)^3(1/32)^2/64\simeq2.29\times10^{-6}$.
+For a $95\%$ chance of at least one hit, $(1-p)^n\le0.05$
+requires $n\ge\lceil\log(0.05)/\log(1-p)\rceil=1{,}309{,}440$
+independent draws. The Chapter~11 menu excludes this string.
 
 \sourcepart{05_transfer}{47}{54}{Evaluate $1-(1-p)^n$ without subtracting nearly equal floating-point numbers. Include the endpoints.}{eval-detect}
 
@@ -36,7 +36,7 @@ change its behavior with that information.
 \clearpage
 \subsection*{Can a pass curve diagnose acquisition?}
 
-Generate $n$ independent replies for one question and count
+Generate $n$ iid replies at fixed success probability $p$ and count
 $c$ successes. Draw a uniform subset of $k$ distinct indices
 from the pool. The fraction of subsets with a success is
 \[
@@ -107,8 +107,9 @@ It cannot be read as oracle coverage over 1,000 attempts.
 
 Suppose a positive policy $p$ exactly optimizes reward minus
 $\beta\DKL(p\Vert s)$ on the full simplex, with known positive
-reference $s$ and $\beta>0$. Inverting the stationary equations
-gives
+reference $s$ and $\beta>0$. The partial derivatives
+$r_j-\beta[1+\log(p_j/s_j)]$ must all equal the same
+normalization multiplier. Thus
 \[
  r_j=\beta\log(p_j/s_j)+c .
 \]
@@ -120,19 +121,19 @@ feasible policy because $p_M=(1-e)\omega_A$ and $p_D=e\omega_A$.
 \input{shared/figures/ch12/null}
 
 In matrix form write $p=B\omega$ for the four-by-three map from
-openings to leaves. The objective sees $B^\top r$ alone.
-Adding a vector in $\ker B^\top$ to $r$ cannot change any
-policy comparison. This inverse reinforcement learning problem
+openings to leaves. Since $p^\top r=\omega^\top B^\top r$ and
+the columns have disjoint supports, $\operatorname{rank} B=3$.
+Thus $\delta r$ spans $\ker B^\top$. Inverse reinforcement learning
 has an extra ambiguity beyond a common offset. Removing it
 requires information such as comparisons within the branch
 or interventions that change the split.
 
 There is a related distinction about convergence. For the
 fixed positive teacher $T$, forward imitation in opening
-logits has Hessian $\operatorname{diag}(\omega)-\omega\omega^\top$. It is
-positive definite on the sum-zero subspace at every interior
-point, but its smallest restricted eigenvalue can approach
-zero near the boundary. The exact optimum is unique in
+logits has Hessian $\operatorname{diag}(\omega)-\omega\omega^\top$.
+Its quadratic form on a direction $d$ is $\Var_{g\sim\omega}(d_g)$,
+positive for any nonzero centered $d$ in the interior and
+tending to zero as $\omega$ approaches a vertex. The optimum is unique in
 probabilities. Four updates do not certify convergence. In
 filtered training the target itself moves after each step,
 so even descent for a fixed loss would require a separate
@@ -194,8 +195,9 @@ Add three offsets to the revised model's start row,
 Set $\delta_w=0$ for all other initial tokens, including stop.
 Keep every later logit fixed. The start symbol occurs once.
 The probability of any stopped reply $y$ with first word $w$
-is multiplied by $\exp(\delta_w)/Z_a$ where $Z_a$ is the
-start-row normalizer ratio for audience $a$.
+is multiplied by $\exp(\delta_w)/Z_a$, where
+$Z_a=\sum_v P_{\rm old}(v\mid\text{start},a)\exp(\delta_v)$
+sums over the entire vocabulary.
 
 \input{shared/figures/ch12/lift}
 

@@ -54,10 +54,10 @@ the fitted ranker selected the right words every time. The
 selected note was wrong on 231 lists. Would training a more
 accurate judge of the words fix that?
 
-Let $J$ select an index using the entire vector of words
-$Y_{1:N}$ and optional randomness independent of the notes.
-If each $N_{{\rm left},i}$ is independent of those inputs and has the
-Chapter~9 distribution, then
+Let $J$ select an index from the words $Y_{1:N}$ and a random
+seed $U$. Assume each note is independent of $(Y_{1:N},U)$
+and reports four with probability $3/4$. Full validity requires
+both $M$ and a four, so conditioning on $J,Y_{1:N}$ gives
 \begin{align*}
  P(A_3(T_J)=1)
  &=\sum_i \E\!\left[
@@ -71,10 +71,11 @@ observed fraction $742/973$ need not be exactly $3/4$.
 
 \input{shared/figures/ch10/ceiling}
 
-For iid draws with $P(Y=M)=m$, even a perfect word selector
-is bounded above in full validity by
-$\tfrac34[1-(1-m)^N]$. A selector allowed to inspect every
-note and recognize $M_4$ reaches $1-(1-3m/4)^N$. At
+For iid records with $P(Y=M)=m$, some $M$ appears with
+probability $1-(1-m)^N$. Always taking one when available
+attains the word-only maximum $\tfrac34[1-(1-m)^N]$.
+With visible notes, success needs any $M_4$, so the maximum
+is $1-(1-3m/4)^N$. At
 $N=4$ and $m=q_M$ these are $0.71489$ and $0.87139$.
 Chapter~9's minimum step score achieved the second value.
 An information restriction can matter more than better

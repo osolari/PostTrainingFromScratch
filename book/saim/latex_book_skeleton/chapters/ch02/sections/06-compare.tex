@@ -56,8 +56,10 @@ size one and 48 supervised targets.
 \textbf{What changed with the labels?} The swap run scores better
 than the base on sky loss. It also gets both rankings wrong. A model
 can increase the probability of both sky texts while learning the
-wrong association with the reader. Rewording gives the same 288
-weights as balanced training.
+wrong association with the reader. Indeed the swap just permutes
+the two trained tag rows, since both started at zero and the same
+texts train the shared rows. Rewording gives the same 288 weights
+as balanced training.
 The program checks equality before rounding.
 
 \textbf{What changed with the optimizer's coordinates?} The first

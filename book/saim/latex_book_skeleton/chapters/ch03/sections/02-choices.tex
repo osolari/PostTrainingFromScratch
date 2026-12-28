@@ -35,9 +35,10 @@ would survive but the three empirical log odds could no longer all fit.
 \begin{keyidea}
 Adding $c(x)$ to every score leaves all pair probabilities unchanged.
 Multiplying the scores by two squares the odds. If we introduce a free
-temperature $\tau>0$ in $\sigma((r_i-r_j)/\tau)$, only a simultaneous
-rescaling of the gaps and temperature preserves the probabilities.
-We use $\tau=1$ throughout.
+temperature $\tau>0$ in $\sigma((r_i-r_j)/\tau)$, the observations
+identify only the ratios of observed score gaps to $\tau$. Rescaling
+all scores and $\tau$ by the same positive factor preserves the law.
+We use $\tau=1$ throughout this fit.
 \end{keyidea}
 
 \clearpage
@@ -80,6 +81,20 @@ all scores in a subset that wins every comparison across its boundary
 strictly improves the likelihood when at least one such vote exists.
 Removing the common offset cannot repair this separation.
 
+For free scores this gives an exact existence test. Draw an arrow from
+winner to loser for each decisive vote. Within each connected component
+of the undirected graph, every vertex must reach every other by arrows.
+Otherwise, choose a vertex that cannot reach all others. The set it
+can reach, including itself, has no outgoing wins and at least one
+incoming loss. Raising its complement improves the fit.
+
+Conversely, in a component of $k>1$ mutually reachable vertices, take
+a simple directed path from a lowest to a highest score. Some edge
+climbs at least the score range divided by $k-1$. The loss on that win,
+$\log(1+e^{r_{\rm loser}-r_{\rm winner}})$, is at least this climb.
+Fixing one score per component now bounds every loss sublevel set.
+Continuity gives a finite minimum. A singleton needs only its anchor.
+
 \clearpage
 \subsection*{One ranking from three clocks}
 
@@ -93,8 +108,11 @@ $S$ the probability that $i$ arrives first is
        \prod_{j\in S\setminus\{i\}} e^{-\lambda_j t}\,dt
  =\frac{\lambda_i}{\sum_{j\in S}\lambda_j}.
 \]
-Conditional on the first arrival and its time, the other clocks have
-independent exponential residual times with their original rates.
+For a surviving clock,
+$\Pr(T_j>t+u\mid T_j>t)=e^{-\lambda_j u}$ for $u,t\ge0$.
+Given the first arrival and its time $t$, the remaining clocks are
+conditioned only on their separate events $T_j>t$. Their residual
+times are therefore independent exponentials with the original rates.
 Repeating gives the Plackett--Luce law~\citep{luce,plackett} for
 a permutation $\rho$ of $K$ distinct items,
 \begin{equation}\label{eq:rm-pl}
@@ -135,7 +153,7 @@ most one.
 
 Why not multiply the three pair probabilities? For three equal
 strengths the joint event $A\succ B\succ C$ has probability $1/6$.
-Multiplying three halves gives $1/8$. In fact
+Multiplying three factors of $1/2$ gives $1/8$. In fact
 \[
  \Cov(\mathbf1_{\{A\succ B\}},\mathbf1_{\{A\succ C\}})
  =\Pr(A\text{ is first})-\tfrac14

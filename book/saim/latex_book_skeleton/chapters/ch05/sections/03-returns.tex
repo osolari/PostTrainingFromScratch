@@ -43,10 +43,10 @@ recursion from Chapter~\ref{ch:control},
  \widehat A_t&=\delta_t+\lambda\widehat A_{t+1},\qquad
  u_t=v^-(s_t)+\widehat A_t .\label{eq:ppo-target}
 \end{align}
-Stop the trace at the end of the stored segment. Use zero as the
-successor value on a true stop. At a cut, keep the prediction for
-the successor. The program adds it to the last payment in a
-temporary copy so the original terminal-zero routine still applies.
+For $T$ recorded actions set $\widehat A_{T+1}=0$. On a true stop
+use $v^-(s_{T+1})=0$. At a cut, keep the successor prediction.
+The program adds it to a copy of the last payment so the original
+terminal-zero routine still applies.
 
 \sourcepart{03_returns}{18}{28}{Compute the actor's advantage and the critic's return target once.}{ppo-gae}
 \transcript[firstline=1,lastline=4]{03_returns}
@@ -54,7 +54,7 @@ temporary copy so the original terminal-zero routine still applies.
 At initialization on $M$, the first two residuals are $+0.623399$
 and $-0.056165$. The rest vanish. For our choice $\lambda=0.95$,
 \[
- \widehat A_1(M)=0.623399-0.95(0.056165)\simeq0.570042 .
+ \widehat A_1(M)\simeq0.623399-0.95(0.056165)\simeq0.570042 .
 \]
 On $D$ the second residual becomes $+1.735594$. The same first
 action now receives $2.272214$. Why do the two estimates still

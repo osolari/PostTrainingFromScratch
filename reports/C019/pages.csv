@@ -1,0 +1,438 @@
+PDF page,Printed page,Section,Figures,Tables,Equations,Listings,Exercises,Solutions,Internal links
+1,cover,Cover,,,,,,,0
+2,i,Contents,,,,,,,36
+3,ii,Contents,,,,,,,45
+4,iii,Contents,,,,,,,37
+5,iv,Preface,,,,,,,1
+6,v,Introduction,,,,,,,0
+7,vi,A map of post-training methods,I.1,,,,,,1
+8,vii,A map of post-training methods,,,,,,,14
+9,viii,A map of post-training methods,I.2,,,,,,8
+10,ix,Two experiments and two meanings of improvement,I.3,,,,,,3
+11,x,Two experiments and two meanings of improvement,,,I.1 | I.2,,,,2
+12,xi,How much should the policy change?,,,I.3 | I.4,,,,2
+13,xii,How much should the policy change?,I.4,,,,,,1
+14,xiii,Which model supplies the next training set?,I.5,,,,,,2
+15,xiv,Which model are we using?,I.6,,,,,,5
+16,xv,"One answer, three probabilities",I.7,,,,,,4
+17,xvi,Figures and tables,,,,,,,25
+18,xvii,Figures and tables,,,,,,,36
+19,xviii,Figures and tables,,,,,,,45
+20,xix,Figures and tables,,,,,,,27
+21,xx,Figures and tables,,,,,,,27
+22,xxi,Figures and tables,,,,,,,28
+23,xxii,Figures and tables,,,,,,,32
+24,xxiii,Figures and tables,,,,,,,31
+25,xxiv,Figures and tables,,,,,,,35
+26,xxv,Figures and tables,,,,,,,22
+27,1,What changes when we post-train a language model?,,,,,,,1
+28,2,From completion to instruction following,1.1,1.1,1.1,,,,0
+29,3,From completion to instruction following,,,1.2,1.1 | 1.2,,,0
+30,4,From completion to instruction following,1.2,,,,,,1
+31,5,How likely is a complete answer?,1.3,,1.3 | 1.4,,,,0
+32,6,How likely is a complete answer?,,,,1.3,,,1
+33,7,What does each training record say?,,1.2,,1.4,,,1
+34,8,Following one gradient through the model,,,1.5,,,,1
+35,9,Following one gradient through the model,,,1.6,1.5,,,1
+36,10,Following one gradient through the model,1.4,,1.7,,,,2
+37,11,Following one gradient through the model,,,1.8,,,,1
+38,12,Measuring sensitivity to the audience,,,1.9,1.6,,,1
+39,13,Measuring sensitivity to the audience,,1.3,1.10,,,,2
+40,14,One update on one or two demonstrations,,,1.11,1.7,,,0
+41,15,One update on one or two demonstrations,1.5,,,,,,0
+42,16,One update on one or two demonstrations,1.6,,,,,,1
+43,17,One update on one or two demonstrations,,,,1.8,,,0
+44,18,Exercises,,,,,1.1 | 1.2 | 1.3 | 1.4 | 1.5,,6
+45,19,Exercises,,,,,1.6 | 1.7 | 1.8 | 1.9 | 1.10,,5
+46,20,Exercises,,,,,1.11 | 1.12 | 1.13 | 1.14 | 1.15,,5
+47,21,Worked solutions,,,,,,1.1 | 1.2 | 1.3 | 1.4 | 1.5,5
+48,22,Worked solutions,,,,,,1.6 | 1.7 | 1.8 | 1.9 | 1.10,5
+49,23,Worked solutions,,,,,,1.11 | 1.12 | 1.13 | 1.14 | 1.15,6
+50,24,Supervised fine-tuning from scratch,2.1,,,,,,2
+51,25,What counts as a new example?,2.2,,,,,,0
+52,26,What counts as a new example?,,,,2.1 | 2.2,,,2
+53,27,Which token supplies the label?,,2.1,2.1,2.3,,,1
+54,28,Which token supplies the label?,2.3,,,2.4,,,2
+55,29,Which token supplies the label?,2.4,,,,,,1
+56,30,Who gets equal weight?,,,2.2 | 2.3,,,,3
+57,31,Who gets equal weight?,2.5,,,,,,1
+58,32,Who gets equal weight?,2.6,,2.4,,,,1
+59,33,Who gets equal weight?,,,,2.5,,,1
+60,34,Training a policy we can recover,,,2.5,2.6,,,1
+61,35,Training a policy we can recover,2.7,,,,,,1
+62,36,Training a policy we can recover,,,,2.7,,,0
+63,37,Which changes can a low-rank adapter learn?,2.8,,2.6,,,,1
+64,38,Which changes can a low-rank adapter learn?,,,2.7,2.8,,,2
+65,39,Which changes can a low-rank adapter learn?,2.9,,2.8,,,,2
+66,40,Which changes can a low-rank adapter learn?,2.10,,,,,,0
+67,41,Which changes can a low-rank adapter learn?,,,,,,,0
+68,42,Which changes can a low-rank adapter learn?,,,,2.9 | 2.10,,,2
+69,43,How much did the demonstrations teach?,,2.2,,2.11,,,0
+70,44,How much did the demonstrations teach?,2.11,,,,,,0
+71,45,How much did the demonstrations teach?,,,,,,,3
+72,46,How much did the demonstrations teach?,2.12,,,,,,1
+73,47,Exercises,,,,,2.1 | 2.2 | 2.3 | 2.4 | 2.5,,5
+74,48,Exercises,,,,,2.6 | 2.7 | 2.8 | 2.9 | 2.10,,7
+75,49,Exercises,,,,,2.11 | 2.12 | 2.13 | 2.14 | 2.15,,6
+76,50,Worked solutions,,,,,,2.1 | 2.2 | 2.3 | 2.4 | 2.5,5
+77,51,Worked solutions,,,,,,2.6 | 2.7 | 2.8 | 2.9 | 2.10,5
+78,52,Worked solutions,,,,,,2.11 | 2.12 | 2.13 | 2.14 | 2.15,5
+79,53,Learning a reward function,3.1,,,,,,1
+80,54,What did the reader choose?,,,3.1,3.1,,,2
+81,55,What did the reader choose?,3.2,,,3.2,,,0
+82,56,From comparisons to a ranking,3.3,,3.2,,,,1
+83,57,From comparisons to a ranking,3.4,,,,,,0
+84,58,From comparisons to a ranking,3.5,,3.3,,,,3
+85,59,From comparisons to a ranking,,,,3.3,,,1
+86,60,Fitting a two-parameter reward model,3.6,,,3.4,,,0
+87,61,Fitting a two-parameter reward model,3.7,,3.4 | 3.5,,,,0
+88,62,Fitting a two-parameter reward model,,,,3.5,,,1
+89,63,Fitting a two-parameter reward model,,,,3.6,,,1
+90,64,What changes when we reverse a pair?,3.8,,,,,,1
+91,65,What changes when we reverse a pair?,,,,3.7,,,0
+92,66,Does the scorer generalize to new pairs?,,3.1,,3.8,,,0
+93,67,Does the scorer generalize to new pairs?,3.9,,,,,,0
+94,68,Does the scorer generalize to new pairs?,3.10,,,3.9,,,0
+95,69,How many candidates should we draw?,3.11,,,3.10,,,0
+96,70,How many candidates should we draw?,3.12,,3.6,3.11,,,0
+97,71,How many candidates should we draw?,3.13,,3.7,,,,1
+98,72,How many candidates should we draw?,3.14,,,,,,1
+99,73,How many candidates should we draw?,3.15,,,,,,2
+100,74,How many candidates should we draw?,3.16,,,,,,0
+101,75,How many candidates should we draw?,,,,3.12,,,0
+102,76,How many candidates should we draw?,3.17,,,,,,1
+103,77,How many candidates should we draw?,3.18,,,3.13,,,0
+104,78,How many candidates should we draw?,,3.2,,,,,2
+105,79,Exercises,,,,,3.1 | 3.2 | 3.3 | 3.4 | 3.5,,5
+106,80,Exercises,,,,,3.6 | 3.7 | 3.8 | 3.9 | 3.10,,5
+107,81,Exercises,,,,,3.11 | 3.12 | 3.13 | 3.14 | 3.15,,5
+108,82,Worked solutions,,,,,,3.1 | 3.2 | 3.3 | 3.4 | 3.5,5
+109,83,Worked solutions,,,,,,3.6 | 3.7 | 3.8 | 3.9 | 3.10,5
+110,84,Worked solutions,,,,,,3.11 | 3.12 | 3.13 | 3.14 | 3.15,5
+111,85,Reinforcement learning for language models,4.1,,,,,,2
+112,86,Two decisions inside one reply,4.2,4.1,,,,,1
+113,87,Two decisions inside one reply,4.3,,4.1,4.1,,,1
+114,88,Two decisions inside one reply,4.4,,4.2,4.2,,,1
+115,89,Differentiating an expectation over words,4.5,,4.3,,,,3
+116,90,Differentiating an expectation over words,4.6,,,4.3,,,0
+117,91,Differentiating an expectation over words,,,,4.4,,,0
+118,92,Credit relative to the alternatives,4.7,,,,,,0
+119,93,Credit relative to the alternatives,,,4.4 | 4.5,4.5,,,1
+120,94,Credit relative to the alternatives,4.8,,,,,,2
+121,95,Credit relative to the alternatives,4.9,,4.6,,,,2
+122,96,How far should credit travel?,4.10,,4.7,,,,1
+123,97,How far should credit travel?,4.11,,4.8,,,,1
+124,98,How far should credit travel?,4.12,,4.9,,,,0
+125,99,How far should credit travel?,,,,4.6,,,0
+126,100,The price of changing a policy,4.13,,4.10,,,,2
+127,101,The price of changing a policy,4.14,,4.11,,,,1
+128,102,The price of changing a policy,,,4.12,,,,1
+129,103,The price of changing a policy,4.15,,4.13,,,,2
+130,104,The price of changing a policy,4.16,,,4.7,,,1
+131,105,Two tests against exact answers,,,,4.8,,,2
+132,106,Two tests against exact answers,4.17,,,,,,0
+133,107,Two tests against exact answers,,,,4.9,,,0
+134,108,Two tests against exact answers,4.18,,,,,,1
+135,109,Exercises,,,,,4.1 | 4.2 | 4.3 | 4.4 | 4.5,,5
+136,110,Exercises,,,,,4.6 | 4.7 | 4.8 | 4.9 | 4.10,,5
+137,111,Exercises,,,,,4.11 | 4.12 | 4.13 | 4.14 | 4.15,,5
+138,112,Worked solutions,,,,,,4.1 | 4.2 | 4.3 | 4.4 | 4.5,5
+139,113,Worked solutions,,,,,,4.6 | 4.7 | 4.8 | 4.9 | 4.10,5
+140,114,Worked solutions,,,,,,4.11 | 4.12 | 4.13 | 4.14 | 4.15,5
+141,115,Reinforcement learning from human feedback with PPO,5.1,,,,,,1
+142,116,Which policy generated the data?,5.2,,5.1,,,,3
+143,117,Which policy generated the data?,5.3,,5.2 | 5.3,,,,0
+144,118,Which policy generated the data?,,,,5.1,,,1
+145,119,What must a rollout remember?,5.4,,,5.2,,,0
+146,120,What must a rollout remember?,,,,5.3 | 5.4,,,1
+147,121,What must a rollout remember?,5.5,,,,,,0
+148,122,What should the critic predict?,5.6,,5.4,,,,1
+149,123,What should the critic predict?,,,5.5,5.5,,,1
+150,124,What should the critic predict?,5.7,,,,,,1
+151,125,What clipping can guarantee,5.8,,5.6,,,,2
+152,126,What clipping can guarantee,5.9,,5.7 | 5.8,,,,1
+153,127,What clipping can guarantee,5.10,,5.9,,,,2
+154,128,What clipping can guarantee,5.11,,,5.6,,,0
+155,129,What clipping can guarantee,5.12,,,,,,2
+156,130,Training on a batch more than once,5.13,,5.10,,,,2
+157,131,Training on a batch more than once,,,,5.7,,,2
+158,132,Training on a batch more than once,5.14,,,,,,0
+159,133,Training on a batch more than once,5.15,,,5.8,,,0
+160,134,Training on a batch more than once,,,,5.9,,,1
+161,135,Training on a batch more than once,5.16,,,5.10,,,0
+162,136,What did the child gain?,,5.1,,5.11,,,1
+163,137,What did the child gain?,5.17,,,,,,1
+164,138,What did the child gain?,5.18,,,,,,0
+165,139,What did the child gain?,5.19,,,5.12,,,1
+166,140,What did the child gain?,5.20,,,5.13,,,1
+167,141,What did the child gain?,,5.2,,,,,3
+168,142,Exercises,,,,,5.1 | 5.2 | 5.3 | 5.4 | 5.5,,5
+169,143,Exercises,,,,,5.6 | 5.7 | 5.8 | 5.9 | 5.10,,5
+170,144,Exercises,,,,,5.11 | 5.12 | 5.13 | 5.14 | 5.15,,5
+171,145,Worked solutions,,,,,,5.1 | 5.2 | 5.3 | 5.4 | 5.5,5
+172,146,Worked solutions,,,,,,5.6 | 5.7 | 5.8 | 5.9 | 5.10,5
+173,147,Worked solutions,,,,,,5.11 | 5.12 | 5.13 | 5.14 | 5.15,5
+174,148,Direct preference optimization,6.1,,,,,,1
+175,149,What reward would make this policy optimal?,6.2,,6.1,,,,3
+176,150,What reward would make this policy optimal?,,,6.2,6.1,,,2
+177,151,What reward would make this policy optimal?,6.3,,,6.2,,,2
+178,152,Which comparisons determine a policy?,6.4,,6.3 | 6.4,,,,2
+179,153,Which comparisons determine a policy?,,,6.5,6.3,,,0
+180,154,Which comparisons determine a policy?,6.5,,,,,,1
+181,155,Which comparisons determine a policy?,6.6,,6.6,6.4,,,3
+182,156,How much does one vote move the logits?,6.7,,,6.5,,,0
+183,157,How much does one vote move the logits?,6.8,,6.7,,,,1
+184,158,How much does one vote move the logits?,6.9,,,6.6,,,0
+185,159,How much does one vote move the logits?,6.10,,6.8,,,,1
+186,160,How do we train from the stored pairs?,6.11,,,,,,2
+187,161,How do we train from the stored pairs?,6.12,,,6.7,,,1
+188,162,How do we train from the stored pairs?,6.13,,,6.8,,,0
+189,163,How do we train from the stored pairs?,,,,6.9,,,1
+190,164,How do we train from the stored pairs?,6.14,,,6.10,,,0
+191,165,Can a winning answer lose probability?,6.15,,,,,,1
+192,166,Can a winning answer lose probability?,6.16,,,,,,0
+193,167,Can a winning answer lose probability?,6.17,,6.9,,,,1
+194,168,Can a winning answer lose probability?,6.18,,6.10,,,,1
+195,169,Can a winning answer lose probability?,6.19,,,6.11,,,2
+196,170,What explains the difference from PPO?,6.20,6.1,,,,,1
+197,171,What explains the difference from PPO?,,,,6.12 | 6.13,,,2
+198,172,What explains the difference from PPO?,6.21,,,,,,0
+199,173,What explains the difference from PPO?,6.22,,6.11,,,,2
+200,174,What explains the difference from PPO?,6.23,,,,,,1
+201,175,What explains the difference from PPO?,6.24,,,,,,2
+202,176,What explains the difference from PPO?,6.25,,,,,,2
+203,177,What explains the difference from PPO?,,6.2,,,,,1
+204,178,Exercises,,,,,6.1 | 6.2 | 6.3 | 6.4 | 6.5,,5
+205,179,Exercises,,,,,6.6 | 6.7 | 6.8 | 6.9 | 6.10,,5
+206,180,Exercises,,,,,6.11 | 6.12 | 6.13 | 6.14 | 6.15,,5
+207,181,Worked solutions,,,,,,6.1 | 6.2 | 6.3 | 6.4 | 6.5,5
+208,182,Worked solutions,,,,,,6.6 | 6.7 | 6.8 | 6.9 | 6.10,5
+209,183,Worked solutions,,,,,,6.11 | 6.12 | 6.13 | 6.14 | 6.15,5
+210,184,Reinforcement learning without a critic,7.1,,,,,,2
+211,185,What is the score of a whole answer?,7.2,,,,,,0
+212,186,What is the score of a whole answer?,7.3,,7.1,7.1,,,0
+213,187,What is the score of a whole answer?,7.4,,7.2,7.2,,,0
+214,188,Where can we get a baseline?,7.5,,,7.3,,,0
+215,189,Where can we get a baseline?,7.6,,,7.4,,,1
+216,190,Where can we get a baseline?,7.7,,,7.5,,,0
+217,191,Can seven replies judge the eighth?,7.8,,7.3,7.6,,,3
+218,192,Can seven replies judge the eighth?,7.9,,,,,,2
+219,193,Can seven replies judge the eighth?,7.10,,7.4,,,,1
+220,194,Can seven replies judge the eighth?,7.11,,,7.7,,,0
+221,195,Can seven replies judge the eighth?,7.12,,,,,,1
+222,196,What changes when we standardize a group?,7.13,,7.5,7.8,,,1
+223,197,What changes when we standardize a group?,7.14,,,,,,0
+224,198,What changes when we standardize a group?,7.15,,7.6,,,,3
+225,199,What changes when we standardize a group?,7.16,,7.7,,,,3
+226,200,What changes when we standardize a group?,,,,7.9,,,0
+227,201,What changes when we standardize a group?,7.17,,,,,,0
+228,202,What do six correct radii teach us?,7.18,,,7.10,,,0
+229,203,What do six correct radii teach us?,7.19,,,,,,1
+230,204,What do six correct radii teach us?,7.20,,,7.11,,,0
+231,205,What do 512 new replies buy us?,7.21,7.1,,,,,0
+232,206,What do 512 new replies buy us?,,,,7.12 | 7.13,,,0
+233,207,What do 512 new replies buy us?,7.22,,,,,,0
+234,208,What do 512 new replies buy us?,7.23 | 7.24,,,,,,0
+235,209,What do 512 new replies buy us?,7.25,,,,,,0
+236,210,What do 512 new replies buy us?,7.26,,,7.14,,,0
+237,211,What do 512 new replies buy us?,7.27,,,,,,1
+238,212,What do 512 new replies buy us?,,7.2,,,,,2
+239,213,Exercises,,,,,7.1 | 7.2 | 7.3 | 7.4 | 7.5,,5
+240,214,Exercises,,,,,7.6 | 7.7 | 7.8 | 7.9 | 7.10,,5
+241,215,Exercises,,,,,7.11 | 7.12 | 7.13 | 7.14 | 7.15,,5
+242,216,Worked solutions,,,,,,7.1 | 7.2 | 7.3 | 7.4 | 7.5,5
+243,217,Worked solutions,,,,,,7.6 | 7.7 | 7.8 | 7.9 | 7.10,5
+244,218,Worked solutions,,,,,,7.11 | 7.12 | 7.13 | 7.14 | 7.15,5
+245,219,Reinforcement learning with verifiable rewards,8.1,,,,,,1
+246,220,What can we certify about the sky answer?,8.2,,,8.1,,,0
+247,221,What can we certify about the sky answer?,8.3,,,8.2,,,1
+248,222,What can we certify about the sky answer?,8.4,,8.1,,,,0
+249,223,What can we certify about the sky answer?,8.5,,8.2,,,,0
+250,224,Which number counts as the answer?,8.6,,,8.3,,,0
+251,225,Which number counts as the answer?,,,,8.4,,,0
+252,226,Which number counts as the answer?,,8.1,,8.5,,,0
+253,227,How small is a format bonus?,8.7,,,8.6,,,1
+254,228,How small is a format bonus?,8.8,,,8.7,,,0
+255,229,How small is a format bonus?,8.9,,,,,,0
+256,230,When does a group teach us anything?,8.10,,,,,,0
+257,231,When does a group teach us anything?,8.11,,,8.8,,,0
+258,232,When does a group teach us anything?,8.12,,8.3,,,,2
+259,233,When does a group teach us anything?,8.13,,,8.9,,,1
+260,234,When does a group teach us anything?,8.14,,,8.10,,,0
+261,235,How do we change just the scorer?,8.15,,,8.11,,,1
+262,236,How do we change just the scorer?,8.16,,,,,,0
+263,237,How do we change just the scorer?,8.17,,,8.12,,,0
+264,238,How do we change just the scorer?,8.18,,,8.13,,,0
+265,239,Which policy would we choose?,,,,8.14,,,0
+266,240,Which policy would we choose?,8.19,,,,,,0
+267,241,Which policy would we choose?,8.20,,,8.15,,,0
+268,242,Which policy would we choose?,8.21,,,,,,1
+269,243,Which policy would we choose?,8.22,,,,,,0
+270,244,Which policy would we choose?,8.23,,,,,,0
+271,245,Which policy would we choose?,8.24,,,8.16,,,1
+272,246,Which policy would we choose?,8.25,,,,,,3
+273,247,Which policy would we choose?,8.26,,,,,,2
+274,248,Which policy would we choose?,8.27,,,,,,1
+275,249,Exercises,,,,,8.1 | 8.2 | 8.3 | 8.4 | 8.5,,5
+276,250,Exercises,,,,,8.6 | 8.7 | 8.8 | 8.9 | 8.10,,5
+277,251,Exercises,,,,,8.11 | 8.12 | 8.13 | 8.14 | 8.15,,5
+278,252,Worked solutions,,,,,,8.1 | 8.2 | 8.3 | 8.4 | 8.5,5
+279,253,Worked solutions,,,,,,8.6 | 8.7 | 8.8 | 8.9 | 8.10,5
+280,254,Worked solutions,,,,,,8.11 | 8.12 | 8.13 | 8.14 | 8.15,5
+281,255,"Process supervision, search and inference-time compute",9.1,,,,,,1
+282,256,Where was the first mistake?,9.2,,,,,,0
+283,257,Where was the first mistake?,9.3,,,9.1,,,0
+284,258,Where was the first mistake?,9.4,,,,,,0
+285,259,Can a good ending certify an earlier step?,9.5,,9.1,9.2,,,0
+286,260,Can a good ending certify an earlier step?,9.6,,,,,,0
+287,261,Can a good ending certify an earlier step?,,,,9.3,,,0
+288,262,Can a good ending certify an earlier step?,9.7,,,,,,2
+289,263,How do three local scores become one ranking?,9.8,,,9.4,,,0
+290,264,How do three local scores become one ranking?,,,,9.5,,,0
+291,265,How do three local scores become one ranking?,9.9,,,,,,0
+292,266,How do three local scores become one ranking?,9.10,,,,,,0
+293,267,How do three local scores become one ranking?,9.11,,9.2,,,,0
+294,268,Which attempts should we keep exploring?,9.12,,,9.6,,,0
+295,269,Which attempts should we keep exploring?,9.13,,,,,,0
+296,270,Which attempts should we keep exploring?,9.14,,9.3,9.7,,,0
+297,271,Which attempts should we keep exploring?,9.15,,,9.8,,,0
+298,272,Which attempts should we keep exploring?,9.16,,,9.9,,,0
+299,273,What can we buy with another prediction?,9.17,,,9.10,,,0
+300,274,What can we buy with another prediction?,9.18,,,,,,0
+301,275,What can we buy with another prediction?,9.19,,,9.11,,,0
+302,276,What can we buy with another prediction?,9.20,,,,,,2
+303,277,What can we buy with another prediction?,9.21,,,9.12,,,0
+304,278,"Did the policy improve, or did search help?",9.22,,,9.13,,,0
+305,279,"Did the policy improve, or did search help?",9.23,,,,,,0
+306,280,"Did the policy improve, or did search help?",9.24,,,,,,0
+307,281,"Did the policy improve, or did search help?",,,,9.14,,,0
+308,282,"Did the policy improve, or did search help?",9.25,,,,,,0
+309,283,"Did the policy improve, or did search help?",9.26,,,,,,0
+310,284,"Did the policy improve, or did search help?",9.27,,,,,,4
+311,285,"Did the policy improve, or did search help?",,9.1,,,,,5
+312,286,"Did the policy improve, or did search help?",9.28,,,,,,2
+313,287,Exercises,,,,,9.1 | 9.2 | 9.3 | 9.4 | 9.5,,5
+314,288,Exercises,,,,,9.6 | 9.7 | 9.8 | 9.9 | 9.10,,5
+315,289,Exercises,,,,,9.11 | 9.12 | 9.13 | 9.14 | 9.15,,5
+316,290,Worked solutions,,,,,,9.1 | 9.2 | 9.3 | 9.4 | 9.5,5
+317,291,Worked solutions,,,,,,9.6 | 9.7 | 9.8 | 9.9 | 9.10,5
+318,292,Worked solutions,,,,,,9.11 | 9.12 | 9.13 | 9.14 | 9.15,5
+319,293,"AI feedback, Constitutional AI and self-play",10.1,,,,,,1
+320,294,What information came from the judge?,10.2,10.1,,,,,0
+321,295,What information came from the judge?,10.3,,,10.1,,,0
+322,296,What information came from the judge?,10.4,,,,,,0
+323,297,What does one good edit teach?,10.5,,,10.2,,,0
+324,298,What does one good edit teach?,10.6,,,10.3,,,0
+325,299,What does one good edit teach?,10.7,,,,,,0
+326,300,What does one good edit teach?,10.8,,,,,,2
+327,301,Does the judge prefer the answer or its position?,10.9,,,10.4,,,0
+328,302,Does the judge prefer the answer or its position?,10.10,,10.1,10.5,,,0
+329,303,Does the judge prefer the answer or its position?,10.11,,,,,,3
+330,304,Does the judge prefer the answer or its position?,10.12,,,,,,1
+331,305,Does the judge prefer the answer or its position?,10.13,,,10.6,,,0
+332,306,Can one set of votes train two different learners?,10.14,,,10.7,,,0
+333,307,Can one set of votes train two different learners?,10.15,,,10.8,,,0
+334,308,Can one set of votes train two different learners?,10.16,,,,,,0
+335,309,Can one set of votes train two different learners?,10.17,,10.2,10.9,,,0
+336,310,Can one set of votes train two different learners?,10.18,,,,,,0
+337,311,What if the next judge is the new policy?,10.19,,,,,,0
+338,312,What if the next judge is the new policy?,10.20,,10.3,10.10,,,1
+339,313,What if the next judge is the new policy?,10.21,,,,,,1
+340,314,What if the next judge is the new policy?,10.22,10.2,,,,,2
+341,315,What if the next judge is the new policy?,10.23,,10.4 | 10.5,,,,1
+342,316,What if the next judge is the new policy?,10.24,,,10.11,,,1
+343,317,What if the next judge is the new policy?,10.25,,,10.12,,,1
+344,318,Who checks the judge?,10.26,,,10.13,,,0
+345,319,Who checks the judge?,10.27,,,10.14,,,0
+346,320,Who checks the judge?,10.28,,,,,,0
+347,321,Who checks the judge?,10.29,,,,,,0
+348,322,Who checks the judge?,10.30,,,10.15,,,2
+349,323,Who checks the judge?,10.31,,,,,,2
+350,324,Who checks the judge?,10.32,,,,,,0
+351,325,Exercises,,,,,10.1 | 10.2 | 10.3 | 10.4 | 10.5,,5
+352,326,Exercises,,,,,10.6 | 10.7 | 10.8 | 10.9 | 10.10,,5
+353,327,Exercises,,,,,10.11 | 10.12 | 10.13 | 10.14 | 10.15,,5
+354,328,Worked solutions,,,,,,10.1 | 10.2 | 10.3 | 10.4 | 10.5,5
+355,329,Worked solutions,,,,,,10.6 | 10.7 | 10.8 | 10.9 | 10.10,5
+356,330,Worked solutions,,,,,,10.11 | 10.12 | 10.13 | 10.14 | 10.15,5
+357,331,Building a complete post-training pipeline,11.1,,,,,,1
+358,332,Which checkpoint taught the student?,11.2,11.1,,,,,0
+359,333,Which checkpoint taught the student?,11.3,,,11.1,,,0
+360,334,Which checkpoint taught the student?,11.4,,,11.2,,,0
+361,335,Which checkpoint taught the student?,11.5,,,,,,0
+362,336,What does a filter teach?,11.6,,11.1,11.3,,,1
+363,337,What does a filter teach?,11.7,,,11.4,,,0
+364,338,What does a filter teach?,11.8,,,,,,0
+365,339,What does a filter teach?,11.9,,,,,,5
+366,340,What does a filter teach?,11.10,,,11.5,,,0
+367,341,What can a teacher transfer?,11.11,,,,,,1
+368,342,What can a teacher transfer?,11.12,,11.2,11.6,,,0
+369,343,What can a teacher transfer?,11.13,,,11.7,,,1
+370,344,What can a teacher transfer?,11.14,,,,,,0
+371,345,What can a teacher transfer?,11.15,,,11.8,,,1
+372,346,What can a teacher transfer?,11.16,,,11.9,,,0
+373,347,Which gains survive a change of parent?,11.17,,,11.10,,,1
+374,348,Which gains survive a change of parent?,11.18,,,11.11,,,0
+375,349,Which gains survive a change of parent?,11.19,,,,,,0
+376,350,Which gains survive a change of parent?,11.20,,,11.12,,,1
+377,351,How do we read a production recipe?,11.21,,,,,,3
+378,352,How do we read a production recipe?,11.22,,,,,,4
+379,353,How do we read a production recipe?,11.23,,,,,,4
+380,354,How do we read a production recipe?,11.24,11.2,,,,,3
+381,355,How do we read a production recipe?,11.25,,,11.13,,,0
+382,356,What can the student do alone?,11.26,,,11.14,,,0
+383,357,What can the student do alone?,11.27,,,11.15,,,0
+384,358,What can the student do alone?,11.28,,,11.16,,,0
+385,359,What can the student do alone?,11.29,,,,,,0
+386,360,What can the student do alone?,11.30,,,,,,0
+387,361,What can the student do alone?,11.31,,,,,,0
+388,362,Exercises,,,,,11.1 | 11.2 | 11.3 | 11.4 | 11.5,,5
+389,363,Exercises,,,,,11.6 | 11.7 | 11.8 | 11.9 | 11.10,,5
+390,364,Exercises,,,,,11.11 | 11.12 | 11.13 | 11.14 | 11.15,,5
+391,365,Worked solutions,,,,,,11.1 | 11.2 | 11.3 | 11.4 | 11.5,5
+392,366,Worked solutions,,,,,,11.6 | 11.7 | 11.8 | 11.9 | 11.10,5
+393,367,Worked solutions,,,,,,11.11 | 11.12 | 11.13 | 11.14 | 11.15,5
+394,368,What actually improves a language model?,12.1,,,,,,1
+395,369,What exactly should improve?,12.2,,12.1,,,,0
+396,370,What exactly should improve?,12.3,,,12.1,,,0
+397,371,What exactly should improve?,12.4,12.1,,,,,0
+398,372,What exactly should improve?,12.5,,,12.2,,,0
+399,373,How certain is a four-point gain?,12.6,,,12.3,,,0
+400,374,How certain is a four-point gain?,12.7,,,12.4,,,0
+401,375,How certain is a four-point gain?,12.8,,,12.5,,,0
+402,376,How certain is a four-point gain?,12.9,,,,,,0
+403,377,How certain is a four-point gain?,12.10,,,,,,3
+404,378,How certain is a four-point gain?,12.11,,,,,,3
+405,379,When does a better policy give a worse answer?,12.12,,,,,,0
+406,380,When does a better policy give a worse answer?,12.13,,12.2,12.6,,,0
+407,381,When does a better policy give a worse answer?,12.14,,,,,,1
+408,382,When does a better policy give a worse answer?,12.15,,,,,,0
+409,383,When does a better policy give a worse answer?,12.16,,,,,,3
+410,384,When does a better policy give a worse answer?,12.17,,,,,,0
+411,385,When is it worth training?,12.18,,,12.7,,,0
+412,386,When is it worth training?,12.19,,,12.8,,,0
+413,387,When is it worth training?,12.20,,,,,,0
+414,388,When is it worth training?,12.21,,,,,,0
+415,389,Did the model learn something new?,12.22,,,12.9,,,0
+416,390,Did the model learn something new?,12.23,,,,,,1
+417,391,Did the model learn something new?,12.24,,,,,,3
+418,392,Did the model learn something new?,12.25,,,,,,0
+419,393,Did the model learn something new?,12.26,,,,,,2
+420,394,Did the model learn something new?,12.27,,,12.10,,,1
+421,395,Did the model learn something new?,12.28,,,,,,1
+422,396,Which change would we keep?,12.29,,,,,,1
+423,397,Which change would we keep?,12.30,,,12.11,,,0
+424,398,Which change would we keep?,12.31,,,,,,0
+425,399,Which change would we keep?,12.32,,,,,,0
+426,400,Which change would we keep?,12.33,,,12.12,,,0
+427,401,Which change would we keep?,12.34,12.2,,,,,1
+428,402,Which change would we keep?,12.35,,,,,,0
+429,403,Exercises,,,,,12.1 | 12.2 | 12.3 | 12.4 | 12.5,,5
+430,404,Exercises,,,,,12.6 | 12.7 | 12.8 | 12.9 | 12.10,,5
+431,405,Exercises,,,,,12.11 | 12.12 | 12.13 | 12.14 | 12.15,,5
+432,406,Worked solutions,,,,,,12.1 | 12.2 | 12.3 | 12.4 | 12.5,5
+433,407,Worked solutions,,,,,,12.6 | 12.7 | 12.8 | 12.9 | 12.10,5
+434,408,Worked solutions,,,,,,12.11 | 12.12 | 12.13 | 12.14 | 12.15,5
+435,409,References,,,,,,,0
+436,410,References,,,,,,,0
+437,411,References,,,,,,,0

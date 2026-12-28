@@ -38,10 +38,11 @@ The filter gives one-draw success $f=0.843725$ on average.
 Take $p=s_M=0.561614$ and let $h_k=1-(1-p)^k$. The AI
 selector always returns $M$ if present. Two independent
 attempts give $h_2=0.807818$ and three give $h_3\simeq0.91575$.
-To match the student's mean, flip a coin \emph{before} drawing
-a list. Use three proposals with probability
+Since $0<p<1$ and $h_2\le f\le h_3$, solve
+$f=(1-\rho)h_2+\rho h_3$. Independently of the draws, choose
+three proposals with probability
 \[
- \rho=\frac{f-h_2}{h_3-h_2}=0.33268
+ \rho=\frac{f-h_2}{h_3-h_2}\simeq0.33268
 \]
 and two otherwise. This matches the mean success over trained
 students. Individual checkpoints need not match it.
@@ -52,8 +53,9 @@ students. Individual checkpoints need not match it.
 
 Now launch attempts sequentially and stop at the first $M$ or
 the chosen cap $K$. Keeping the same coin leaves the success
-event unchanged. The expected number of attempts drops from
-$2+\rho$ to
+event unchanged. Summing reach probabilities and taking the
+finite geometric sum for each cap reduces the expected number
+of attempts from $2+\rho$ to
 \[
  \E L=\sum_{j\ge1}P(K\ge j)(1-p)^{j-1}
  =\frac{\E h_K}{p}=\frac{f}{p}\simeq1.5023 .

@@ -2,7 +2,7 @@
 \section{Which number counts as the answer?}
 \label{sec:rlvr-extract}
 
-At what $x$ does $f(x)=x^2-4x+7$ attain its minimum?
+At what real $x$ does $f(x)=x^2-4x+7$ attain its minimum?
 A student writes $f(x)=(x-2)^2+3$, followed by $f(2)=3$.
 A grader that keeps the last integer extracts 3. A grader
 that searches anywhere for 2 could accept the question itself.
@@ -39,7 +39,7 @@ preferred form. A single bit conceals which claim failed.
 
 Write $(P,C,B)$ for valid parse, correct answer and preferred
 format. Require $P=1$ for either subsequent bit. The exact test
-compares fractions. A tolerance $\tau$ admits both endpoints
+compares fractions. A tolerance $\tau\ge0$ admits both endpoints
 of $[x^\star-\tau,x^\star+\tau]$ in the requested unit.
 
 \sourcepart{02_extract}{17}{31}{Check the whole field. A zero denominator fails the parse.}{rlvr-parse}

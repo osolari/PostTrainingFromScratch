@@ -96,7 +96,8 @@ once we freeze the checker and the task, so
  |e(p)-e(q)|\le\sup_B |p(B)-q(B)|
        =\tfrac12\sum_y|p_y-q_y|.
 \]
-An audit under $q$ travels only as far as this bound permits.
+The positive and negative parts of $p-q$ have equal mass.
+Taking $B=\{y:p_y>q_y\}$ attains this bound.
 Re-evaluate under the policy that will actually produce replies.
 
 For $W=L$ and $A=\{V=1\}$ on the menu, the gap is exactly $p_D$.
@@ -111,7 +112,8 @@ single-reply audit answer different questions.
 Suppose we could optimize the sequence objective from
 Chapter~4 exactly. Pay $W\in\{0,1\}$ and charge $\beta>0$ per
 nat of $\DKL(p\Vert q)$. Put $t=e^{1/\beta}-1$ and $w=\E_q W$.
-Under the Gibbs solution, reply $y$ has probability
+On the support of $q$, $e^{W_y/\beta}=1+tW_y$.
+The Gibbs solution therefore gives
 \[
  u_y=\frac{q_y(1+tW_y)}{1+tw}.
 \]

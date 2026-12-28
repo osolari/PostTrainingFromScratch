@@ -22,7 +22,8 @@ $(x,i,Y_{1:k},J,v,c)$. The request $x$ includes the audience
 and question. Seed $i$ identifies a trained policy $p_i$.
 We store the ordered proposals, the index $J$ returned by a
 specified decision rule, an evaluator $v$ and a cost $c$.
-For request weights $\mu$ our target is
+For request probabilities $\mu(x)$ and a training seed drawn
+independently of the request, our target is
 \begin{equation}\label{eq:eval-risk}
  F=\sum_x\mu(x)\,\E_i\,\E_{Y_{1:k}\sim p_i(\cdot\mid x)^{\otimes k}}
              [v(x,Y_J)] .
@@ -126,8 +127,9 @@ confidence.
 
 \sourcepart{01_protocol}{68}{69}{Use the sum over classes. There is no additional division by four.}{eval-brier}
 
-Let $p^\star$ be the conditional distribution of $Y^\star$ among
-requests with the same forecast. Expanding the square gives
+Let $p^\star=\E[\mathbf e_{Y^\star}\mid\hat p]$ be the target law
+among requests with the same forecast. Each indicator vector
+has squared norm one, so expanding and completing the square gives
 \[
  \E[\|\hat p-\mathbf e_{Y^\star}\|^2\mid\hat p]
  =1-\|p^\star\|^2+\|\hat p-p^\star\|^2 .

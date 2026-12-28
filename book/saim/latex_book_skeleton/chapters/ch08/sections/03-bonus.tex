@@ -43,8 +43,9 @@ that ranking. It need not preserve the sign of the raw score.
 \input{shared/figures/ch08/bonus}
 
 For example, put one correct bare answer beside fifteen correct
-formatted answers. For every $\lambda>0$, the bare answer
-receives $-\sqrt{15}$. When all correctness bits agree, a
+formatted answers. For $\lambda>0$ the bare answer's deviation
+is $-15\lambda/16$ and $S=\sqrt{15}\lambda/16$, giving
+$-\sqrt{15}$. When all correctness bits agree, a
 format bonus can supply the entire relative signal.
 
 Return to the sky. Use $L$ in the role of the answer check and
@@ -96,7 +97,7 @@ $2.0000$ & $3.0000$ & $2.0000$ & $2.0000$ & $1.0000$ & $+0.37796$ & $-2.64575$\\
 \end{center}
 
 At $\lambda=0$ the group is constant. The zero-weight convention
-makes the update discontinuous at the origin. Adding a fixed
+makes these weights discontinuous at the origin. Adding a fixed
 $\delta>0$ to $S$ would multiply each nonzero weight above
 by $S/(S+\delta)$. That choice restores continuity and introduces
 a reward scale. With floating point, a sufficiently small bonus

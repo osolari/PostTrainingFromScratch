@@ -56,11 +56,10 @@ only about $7.73\%$ of groups have a contrast. At $v=0.99$
 the scarcity is identical. In the first case we need a success,
 in the second a mistake.
 
-For multiple prompts, average this probability over prompts.
-Inserting the mean pass rate instead underestimates ties by
-convexity for $G\ge2$. A mixture of always-right and always-wrong
-prompts could have overall accuracy $1/2$ and no informative
-group at all.
+For $G\ge2$ both powers are strictly convex in $v$. By Jensen's
+inequality the tie rate at the average $v$ is a lower bound,
+strict if $v$ varies across prompts. Equal shares of always-right
+and always-wrong prompts give accuracy $1/2$ but every group ties.
 
 \clearpage
 \subsection*{An exact mean for a binary verifier}
@@ -73,7 +72,7 @@ $\widehat g=G^{-1}\sum_i Z_i X_i$ with $X_i=s(Y_i)/T_i$.
 All verdicts and sampled words are held fixed in differentiation.
 
 \begin{theorem}[Conditional contrast]\label{thm:rlvr-mean}
-Let $(X_i,W_i)$ be iid, with integrable $X_i$, binary verdict
+For $G\ge2$ let $(X_i,W_i)$ be iid, with integrable $X_i$, binary verdict
 $W_i$ and $0<v=\Pr(W_i=1)<1$. Write
 $\mu_j=\E[X_i\mid W_i=j]$. With population standardization,
 zero weights on ties and no stabilizer,
@@ -97,7 +96,8 @@ law of $k$.
 \input{shared/figures/ch08/balance}
 
 If $v=0$ or $1$ we set the mean gradient to zero directly.
-For interior $v$, $\mu_1-\mu_0=\Cov(X,W)/[v(1-v)]$.
+Otherwise $\E[XW]=v\mu_1$ and $\E X=v\mu_1+(1-v)\mu_0$,
+so $\mu_1-\mu_0=\Cov(X,W)/[v(1-v)]$.
 For a fixed verifier and a common divisor $T$,
 $\E X=0$ and $\E[XW]=\nabla_z v/T$ by \eqref{eq:rl-reinforce}. The mean uncapped gradient is then a
 positive rescaling of the success gradient. A variable divisor

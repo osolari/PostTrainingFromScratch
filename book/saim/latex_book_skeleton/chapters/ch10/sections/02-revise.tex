@@ -20,10 +20,12 @@ $D$. The editor never received $I$ for revision.
 
 \sourcepart{02_revise}{10}{16}{Limit the scope of the edit. Refuse a missing critique or a different revision.}{feedback-edit}
 
-Formally let $k(c\mid x,y)$ choose a principle, let
+For a draft $y$ drawn from the SFT menu law $q$, let
+$k(c\mid x,y)$ choose a principle, let
 $g(z\mid x,y,c)$ generate a critique and let
 $e(y'\mid x,y,c,z)$ generate a revision. The distribution of
-targets given a fixed question is
+targets given a fixed question follows by marginalizing the draft,
+principle and critique,
 \[
  d'(y')=\sum_{y,c,z}q_y\, k(c\mid x,y)\,
                   g(z\mid x,y,c)\,e(y'\mid x,y,c,z).

@@ -99,18 +99,20 @@ records can bias the training distribution toward short replies.
 
 \subsection*{Does a masked token receive a gradient?}
 
-At an ignored position the derivative with respect to that position's
-output logits is zero. In a model with attention, a hidden state $h_i$
-at that same position can still influence later scored logits $z_j$.
-For a causal network, writing $J_{ji}$ for the total Jacobian of $z_j$
-with respect to $h_i$, the contribution is
+With teacher forcing, the recorded inputs are fixed and the output
+logits feed only their own loss terms. At an ignored prediction the
+logit gradient is therefore zero. An intermediate hidden state $h_i$
+can still affect later logits through attention. With column vectors
+and total Jacobians $J_{ji}=\partial z_j/\partial h_i$, the chain
+rule for this causal network gives
 \[
  \nabla_{h_i}\mathcal L
  =\sum_{j\ge i:\,m_{j+1}=1} J_{ji}^{\top}
        (p_j-e_{t_{j+1}}).
 \]
 Here $0\le j<K-1$ indexes predictions, $p_j$ is the softmax
-of $z_j$ and the loss is a sum. A loss mask selects terms. An attention
+of $z_j$ and the loss is a sum. Causality makes $J_{ji}=0$ for $j<i$.
+A loss mask selects terms. An attention
 mask controls access to context. To reproduce separate runs in a packed
 stream, preserve each record's context, position encoding and target
 alignment. Our bigram resets explicitly at each reply.

@@ -3,7 +3,7 @@
 \label{sec:rl-gibbs}
 
 Among all leaf laws, only a point mass on $D$ maximizes mean
-count reward. Finite softmax logits can approach this limit.
+count reward. Finite tree logits can approach this limit.
 Chapter~\ref{ch:reward} found no training comparison involving that
 reply. How far should we let an extrapolation move the policy?
 
@@ -110,8 +110,9 @@ On the support of $p$, substitute
 $\log p_\beta(y)=\log q_y+R(y)/\beta-\log Z_\beta$
 into the divergence. This gives
 $\beta\DKL(p\Vert p_\beta)=\beta\log Z_\beta-J_\beta(p)$.
-Set $p=p_\beta$ to evaluate the maximum, then use nonnegativity
-and the equality condition for KL divergence.
+At $p=p_\beta$ the divergence vanishes. Elsewhere $-\log t\ge1-t$
+with $t=p_\beta(y)/p_y$ gives $\DKL(p\Vert p_\beta)\ge
+1-\sum_{p_y>0}p_\beta(y)\ge0$, with equality only at $p=p_\beta$.
 \end{proof}
 
 For a countable set, sufficient extra conditions are $0<Z_\beta<\infty$
@@ -120,7 +121,7 @@ with finite absolute reward moment and finite KL cost. These make
 the substitution legitimate. Normalizing an infinite series alone
 does not rule out subtracting two infinities.
 
-The five free logits can realize $p_\beta$ for every $\beta>0$.
+On our positive menu the five logits realize every $p_\beta$, $\beta>0$.
 Proposition~\ref{prop:rl-bigram} gives a different answer for the
 conditioned bigram. How large can its unavoidable shortfall be?
 
@@ -137,7 +138,8 @@ For any positive law $p$ with $p_D<p_M$, expanding the log ratio gives
 Both variable terms are nonnegative. Move an arbitrarily small mass
 from $D$ to $M$ in $v$ and the bigram can realize the result.
 Thus the infimum objective gap is $-\beta\log K>0$. It is approached
-as the two probabilities meet, but finite bigram logits never tie them.
+as the two masses meet. For $u_D=u_M$ the same limit gives zero
+gap, still unattained by finite bigram logits.
 
 \clearpage
 \subsection*{How the optimum chooses the first word}
@@ -152,7 +154,7 @@ The chance of starting with \tok{Air} rises to $0.83773$. But the
 first payment is still zero. How could we compute that choice
 without assigning an immediate reward to the word?
 
-For each prefix $s$ define
+For each prefix $s$ reached under $q$, define
 $Z(s)=\E_q[\exp(R(Y)/\beta)\mid s]$. At a terminal leaf use its
 known exponential reward. Averaging over descendants gives
 \begin{equation}\label{eq:rl-backup}

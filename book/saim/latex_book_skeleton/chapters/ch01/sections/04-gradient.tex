@@ -23,7 +23,7 @@ and $p$ the vector of probabilities. Expanding the log of the softmax
 separates a term for the correct token from a term involving every token.
 
 \begin{proposition}[Cross-entropy gradient]\label{prop:gradient}
-For the loss $\ell=-\log p_k$ and any index $j$,
+For finite logits, a fixed target $k$ and $\ell=-\log p_k$,
 \[
                   \frac{\partial\ell}{\partial z_j}
                         =p_j-\mathbf{1}[j=k].
@@ -81,7 +81,7 @@ the six recorded prefixes and its observed count of one.
 
 The two \texttt{+=} operations are essential. An assignment would keep
 only the contribution of the last occurrence of a row. For an independent
-check, perturb $B_{c,\mathrm{Air}}$ by $h=10^{-5}$ in both directions.
+check, perturb $b=B_{c,\mathrm{Air}}$ by $h=10^{-5}$ in both directions.
 Compute $[\mathcal L(b+h)-\mathcal L(b-h)]/(2h)$ with all other entries fixed.
 
 \transcript[lastline=4]{04_gradient}

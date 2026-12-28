@@ -1,8 +1,8 @@
 # Book status
 
-**C018 · Review of all 180 exercises and worked solutions**
+**C019 · Mathematical review of the introduction and all twelve chapters**
 
-The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C017/README.md) and [page inventory](reports/C017/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
+The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C017/README.md) and [current page inventory](reports/C019/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
 
 | Area | Reviewed in this edition | Further work |
 | --- | --- | --- |
@@ -10,6 +10,8 @@ The reading edition contains 437 PDF pages in the supplied SAIM Technical Book v
 | Companion | All 72 section programs and transcripts, twelve offline experiments and twelve tensor checks | Other browser engines and physical devices |
 | Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Bibliographic and rights review before publication |
 | Evidence | Reconstructed probabilities, optimizer comparisons, revision targets and paired evaluation | New tasks, human evaluation and measured production costs |
+
+The [derivation review](reports/C019/README.md) covers all 72 sections and the introduction. The [result index](reports/C019/results.csv) locates 86 numbered equations, 13 propositions, three theorems and 237 unnumbered displays. Fifty new tests check the mathematical claims against independent calculations and the saved experiments.
 
 The [exercise review](reports/C018/README.md) gives an independent result for every problem. Its [index](reports/C018/exercises.csv) lists the question and solution pages, link keys and which entries were revised. The review preserves all 12 sets and the existing pagination.
 

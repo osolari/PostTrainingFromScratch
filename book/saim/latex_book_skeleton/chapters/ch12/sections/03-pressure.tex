@@ -42,8 +42,9 @@ For $a=\log(1-p_D)$ and $b=\log(1-p_D-m)$, extend the right
 side to real $k>0$. Its derivative is $a\exp(ak)-b\exp(bk)$.
 Since $b<a<0$, this changes sign from positive to negative
 exactly once, at $k_*=\log(b/a)/(a-b)$. Check the neighboring
-positive integers. If $p_D=0$ the optimum instead moves to the
-largest allowed budget.
+positive integers. If $m=0$ every budget fails. For $m>0$
+and $p_D=0$, take the largest allowed budget. If $0<m<1$
+and $p_D+m=1$, success has probability $m^k$, best at one.
 
 \input{shared/figures/ch12/peak}
 
@@ -67,7 +68,9 @@ Equation~\eqref{eq:eval-pass} and differentiating gives
 \[
  \frac{dP(B_k)}{dh}=k\big[(1-h)^{k-1}-e(1-eh)^{k-1}\big].
 \]
-At $k=1$ the slope is $1-e$. At $k=4$ the slope switches
+At $k=1$ the slope is $1-e$. For $0<e<1$ the ratio
+$(1-h)/(1-eh)$ falls from one to zero, so for $k>1$ the
+slope changes sign once. At $k=4$ it switches
 sign at $h=(1-e^{1/3})/(1-e^{4/3})$, about $0.694$.
 Over sixteen seeds $h$ ranges from $0.7947$ to $0.8332$ for
 direct RL and from $0.8603$ to $0.8736$ for filtering.
@@ -102,17 +105,18 @@ training budget is implied by $t$.
 
 \input{shared/figures/ch12/frontier}
 
-For a fixed statistic $f$, differentiating each normalized mass
-gives $p'_t(j)=p_t(j)(r_j-\E_{p_t}r)$ and hence
+Since $(\log Z)'=\E_{p_t}r$, we have
+$p'_t(j)=p_t(j)(r_j-\E_{p_t}r)$. Differentiating the mean of
+a fixed $f$ and the divergence $t\E_{p_t}r-\log Z$ gives
 \[
  \frac{d}{dt}\E_{p_t} f=\Cov_{p_t}(f,r),\qquad
  \frac{d}{dt}\DKL(p_t\Vert s)=t\Var_{p_t}(r).
 \]
 Proxy reward rises whenever its variance is positive. But the
 derivative of the strict pass rate is
-$p_t(M)(r_M-\E_{p_t}r)$. It changes sign precisely when the
-average proxy reaches $\log 6$. At $t=1$ the policy already
-lies beyond this point.
+$p_t(M)(r_M-\E_{p_t}r)$. The proxy mean rises strictly from
+$1.26475$ to a limit of $2\log 6$ since $D$ uniquely maximizes
+$r$. It crosses $\log 6$ once, before $t=1$.
 
 Search also raises expected proxy reward. Couple the first $k$
 attempts to the first $k$ of $k+1$. Their maximum cannot go
@@ -133,9 +137,11 @@ On a finite support with $p\ll s$,
 \]
 Subtract the minimum of $g$ before summing against $p-s$.
 The positive and negative parts each have mass
-$\operatorname{TV}(p,s)$. The second step is Pinsker's
-inequality. A small proxy gain can fit entirely inside the
-error allowance.
+$\operatorname{TV}(p,s)$. For Pinsker's inequality, group on
+$\{p>s\}$ and its complement. By the log-sum inequality, KL
+dominates the binary KL, whose first-argument curvature
+$1/[x(1-x)]\ge4$ gives at least twice the squared mass gap.
+Use continuity at endpoints and handle $p=s$ directly.
 
 \input{shared/figures/ch12/axes}
 
@@ -148,10 +154,11 @@ The comparison does not directly measure human satisfaction.
 
 In our example the winner distribution has an exact KL to $s$
 because we know all four masses. At five draws it is $0.5203$
-nats. The usual continuous-score formula
-$\log k-(k-1)/k$ gives $0.8094$ at five. Ties make this an
-upper bound here \cite{beirami}. A search budget, a number
-of gradient steps and a KL distance are three different axes.
+nats. The maximum of $k$ iid uniforms on $[0,1]$ has CDF $x^k$.
+Integrating $\log(k x^{k-1})$ against density $k x^{k-1}$ gives
+$\log k-(k-1)/k$, or $0.8094$ at five. Mapping each interval
+of length $s_j$ in increasing score order to reply $j$ gives
+the winner law. This grouping can only lower KL \cite{beirami}.
 
 \clearpage
 \subsection*{Which failure have we actually demonstrated?}

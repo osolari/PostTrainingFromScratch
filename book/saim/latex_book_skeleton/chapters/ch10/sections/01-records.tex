@@ -57,9 +57,9 @@ new questions or unseen comparisons.
 
 Out of 1,024 training pairs, 397 have identical words.
 We retain both drafts for the editing experiment. For
-preference fitting, the difference in scores on each of
-those pairs is identically zero. The other 627 pairs give
-six distinct comparisons.
+preference fitting, identical texts give a score difference
+of zero, hence constant logistic loss $\log 2$ and zero
+gradient. The other 627 pairs give six distinct comparisons.
 
 \clearpage
 \subsection*{Two calls, twelve decisions}

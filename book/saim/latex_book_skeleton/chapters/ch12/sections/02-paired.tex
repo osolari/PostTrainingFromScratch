@@ -30,14 +30,15 @@ observations.
 \clearpage
 \subsection*{Pair the randomness, then subtract}
 
-Suppose the probability of $M$ under two checkpoints is $a$
-and $b$, with $a\ge b$. Put $M$ first in each cumulative
-distribution. A shared uniform $U_0$ gives
+Let two checkpoints assign $M$ probabilities $a$ and $b$,
+with $a\ge b$. Put $M$ first in each cumulative distribution.
+For shared $U_0\sim\operatorname{Uniform}[0,1)$ the pass difference is
 \[
- D=\mathbf1\{U_0<a\}-\mathbf1\{U_0<b\}
+ D_{it}=\mathbf1\{U_0<a\}-\mathbf1\{U_0<b\}
   =\mathbf1\{b\le U_0<a\}.
 \]
-Thus $\Var(D)=(a-b)(1-a+b)$. Independent uniforms would
+At fixed seed $i$, $\Var(D_{it}\mid i)=(a-b)(1-a+b)$.
+Independent uniforms would
 give variance $a(1-a)+b(1-b)$. The reduction is $2b(1-a)$.
 This is an exact variance calculation for the nested success
 events. The same coupling need not improve precision for every
@@ -52,7 +53,8 @@ other statistic.
 All five policies have the same most likely reply on every
 seed. Greedy evaluation is saturated. With one sample the hard
 and soft students both pass 787 times, although their exact
-means differ. They disagree on 20 trials, ten in each direction.
+means differ. Their first replies differ on 25 trials. Only 20
+change the pass verdict, ten in each direction.
 
 \clearpage
 \subsection*{Which observations are independent?}
@@ -61,8 +63,9 @@ Let $\delta_i$ be the difference in exact pass probabilities
 at training seed $i$. Write $D_{it}$ for the paired first-draw
 difference on test trial $t$ under that seed. Average $m$
 trials to obtain $\bar D_i$, then average the $n$ seed means.
-Under iid training runs with fresh, conditionally iid test
-trials within each run, the variance is
+For iid runs with independent test streams and conditionally
+iid trials within each, $\E[\bar D_i\mid i]=\delta_i$ and
+$\Var(\bar D_i\mid i)=\Var(D_{it}\mid i)/m$. Thus
 \[
  \Var(\hat\Delta)=
  \frac{\Var_i(\delta_i)}{n}
@@ -161,8 +164,8 @@ those ingredients caused the change.
 \clearpage
 \subsection*{Which pairs did the judge keep?}
 
-Suppose $A$ denotes agreement and $K$ says a pair was retained
-for analysis. Then
+Fix an agreement rule $A$. Let $K$ mean a pair was retained,
+with $0<P(K)<1$. Partitioning the sample space gives
 \[
  P(A)=P(K)P(A\mid K)+P(K^c)P(A\mid K^c).
 \]

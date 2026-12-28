@@ -26,7 +26,7 @@ The [new lists](../../book/saim/reference/ch12/outcomes.csv) cover five policies
 
 The paired filter minus RL first-draw difference is +4.76 points with standard error 0.24. Under count selection the exact difference is −0.48 points with standard error 0.023. In the filtered lists, 1,023 contain M and 927 return it. The pressure curve starts again from the revised parent. [Its rows](../../book/saim/reference/ch12/pressure.csv) compare selection with exact free-leaf KL control. They share a reward and a starting law. Their horizontal coordinates do not represent a common compute budget. The independent word check does not measure human preference.
 
-The [paired test](../../book/saim/reference/ch12/step_02_paired.txt) holds the request and judge fixed. The 16 streams estimate variation across training runs. Sampled differences also include test draws. Both imitation methods have 787 sampled passes and disagree on 20 cases. Their exact difference is 0.018 points with standard error 0.556 points. The illustrative interval assumes independent seed differences, with an approximate normal model. It cannot establish equivalence.
+The [paired test](../../book/saim/reference/ch12/step_02_paired.txt) holds the request and judge fixed. The 16 streams estimate variation across training runs. Sampled differences also include test draws. Both imitation methods have 787 sampled passes. Their [first replies differ on 25 trials](../C019/ch12.md), changing the pass verdict on 20 of them. Their exact difference is 0.018 points with standard error 0.556 points. The illustrative interval assumes independent seed differences, with an approximate normal model. It cannot establish equivalence.
 
 ## What the budget counts
 

@@ -276,11 +276,11 @@ is $Z$. Its lower boundary remains $0.8$. This does nothing
 for the flat negative repeat gain in our temperature example.
 
 \textbf{Sample.} Keep prompts with both outcomes and collect
-until the buffer is full. For a fixed policy and fresh iid
-prompts the accepted prompt law is proportional to
+until the buffer is full. For fresh iid prompts and independent
+draws given each prompt under a fixed policy, the accepted law is proportional to
 $P(x)[1-v(x)^G-(1-v(x))^G]$. If the average acceptance
-probability is $\alpha>0$, collecting $N$ accepted groups
-costs $N/\alpha$ attempts in expectation, counted in groups.
+probability is $\alpha>0$, each geometric wait averages $1/\alpha$
+groups. Thus $N$ acceptances cost $N/\alpha$ groups on average.
 Our mixed run pays a fixed budget and never refills.
 
 \textbf{Reduce.} Average token gains over all generated targets.
@@ -313,8 +313,8 @@ uses $\lambda=1$. The latter uses the length-dependent
 $\lambda_{\rm policy}=1-1/(0.05\,T)$. They also add a
 language-modeling loss on positive examples
 \citep[Secs.~4--5]{vapo}. At $T=400$ the formula gives
-$0.95$. At six tokens it gives a negative number outside the
-usual GAE interpolation range. Copying the setting into this
+$0.95$. It requires $T\ge20$ to stay nonnegative.
+At six tokens it gives $-7/3$. Copying the setting into this
 book would lose its intended interpretation.
 
 \begin{keyidea}

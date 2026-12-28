@@ -32,7 +32,7 @@ on the other candidates in the list.
 \clearpage
 \subsection*{How often does a selector miss an available answer?}
 
-For a fixed prompt $x$ let $Y_1,\ldots,Y_N$ be iid attempts,
+For a fixed prompt $x$ take $N\ge1$ iid attempts,
 each with final success probability $m$. Denote candidate
 coverage by $h_N$, returned-answer accuracy by $S_N$ and
 the probability of selecting a correct answer conditional
@@ -68,7 +68,7 @@ $1/4$ as $N$ grows.
 \clearpage
 \subsection*{The law of a returned record}
 
-Sort the distinct score levels of a pointwise selector.
+On $N$ iid traces take the first maximum of a fixed score.
 For a level $s$, let $F_s$ be the mass at or below it,
 $F_{s^-}$ the mass strictly below, and $w_s=F_s-F_{s^-}$.
 For a trace $t$ of positive mass $\pi_t$ at that level,
@@ -120,7 +120,7 @@ rises to $1-(1-p_M)^2$.
 A strict mode $p_M>\max_{y\ne M}p_y$ implies that the vote
 selects $M$ with probability tending to one, by the strong law
 applied to all four fractions. Even $p_M<1/2$ would suffice
-under that condition. If the mode is a wrong answer,
+under that condition. If the unique mode is a wrong answer,
 more votes make that error increasingly reliable.
 
 \clearpage

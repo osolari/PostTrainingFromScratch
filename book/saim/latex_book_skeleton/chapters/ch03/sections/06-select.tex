@@ -17,8 +17,9 @@ $q$ by conditioning $\pi_4$ on membership in $\mathcal C$,
  q_y=\frac{\pi_4(y\mid a)}{c_{\mathcal C}}\quad (y\in\mathcal C).
 \]
 We sample directly from these four probabilities. Drawing freely
-until we saw a menu item would take $1/c_{\mathcal C}\simeq20.18$ attempts on
-average. In this calculation $N$ counts draws from $q$.
+until a menu item appears gives a geometric waiting time under
+independent sampling. Its mean, including the accepted draw, is
+$1/c_{\mathcal C}\simeq20.18$. Here $N$ counts draws from $q$.
 
 \sourcepart{06_select}{14}{16}{Condition on four complete paths, including their end markers.}{rm-q}
 
@@ -47,8 +48,8 @@ $p_s=F(s)-F_-(s)$. Denote the distribution of the reply returned
 by best-of-$N$ selection by $q_N$.
 
 \begin{proposition}[Selection with a discrete score]\label{prop:rm-select}
-For $N\ge1$ and $q_y>0$, let $s=r_w(x,y)$. Under the first-maximum
-rule,
+Take $N\ge1$ i.i.d.\ draws from $q$. For $q_y>0$, let $s=r_w(x,y)$.
+Under the first-maximum rule,
 \begin{equation}\label{eq:rm-select}
  q_N(y)=\frac{q_y}{p_s}\bigl[F(s)^N-F_-(s)^N\bigr].
 \end{equation}
@@ -89,12 +90,14 @@ draw is $O$ or $I$. The probability $S_N=q_N(M)$ of returning $M$ satisfies
  S_N&=a^N-b^N,\label{eq:rm-hit}\\
  S_{N+1}-S_N&=(1-b)b^N-(1-a)a^N.\notag
 \end{align}
-Here $0<b<a<1$. The gain is positive exactly when
+Here $0<b<a<1$. Dividing the gain by $(1-b)a^N>0$ shows that it is
+positive when $(b/a)^N>(1-a)/(1-b)$, equivalently
 \[
  N < \frac{\log((1-b)/(1-a))}{\log(a/b)}
     \simeq4.406 .
 \]
 Thus the fifth draw helps and the sixth hurts. The optimum is unique.
+If the threshold were an integer $k$, budgets $k$ and $k+1$ would tie.
 The chance that $M$ appears anywhere in the pool is its
 \emph{coverage}, $h_N=1-(1-q_M)^N$. The guarded score ranks $M$
 first, so it achieves this bound. The count head loses $h_N-S_N$,
@@ -170,14 +173,20 @@ For the finite menu and the selection rule above,
 \begin{proof}
 The average density on $J_s$ is $m_s/p_s$. Apply Jensen's inequality
 to $t\log t$ on each interval with the uniform probability measure
-there, then multiply by $p_s$ and sum. The integral follows from
-$\int_0^1 Nu^{N-1}\log u\,du=-1/N$.
+there, then multiply by $p_s$ and sum. To evaluate the integral, write
+$\log g(u)=\log N+(N-1)\log u$ for $u>0$. Integration by parts gives
+\[
+ \int_0^1 Nu^{N-1}\log u\,du
+ = [u^N\log u]_0^1-\int_0^1 u^{N-1}\,du=-1/N,
+\]
+since $u^N\log u\to0$ as $u\downarrow0$.
 \end{proof}
 
 At five draws the bound gives $0.80944$ and the actual divergence
 is $0.54673$. For $N>1$ the density varies inside every interval
 of positive width, so the inequality is strict. As $N$ grows,
-the winner concentrates on $D$ and the divergence tends to
+$q_N(D)=1-(1-q_D)^N\to1$. Since $q$ is positive on this finite
+menu and $x\log x\to0$ at zero, the divergence tends to
 $-\log q_D\simeq4.057$. The upper bound keeps growing.
 
 \clearpage
@@ -238,8 +247,9 @@ therefore gives exactly the same result as following them separately.
 Each live state needs the previous word for the next-token law and the
 capped strength for scoring. Its time is the loop index. At most
 $16\cdot5=80$ states suffice per layer. A stop transfers mass out
-of the live states. Remaining mass after seven steps is the cut
-probability. As a conservation check, partition one draw into four
+of the live states. At step $t+1$ add
+$\sum_u L_t(u,s)p_4(\mathrm{end}\mid u)$ to the stopped mass at
+strength $s$. Only mass still live after seven steps counts as cut. As a conservation check, partition one draw into four
 mutually exclusive events,
 \[
  \underbrace{0.370855}_{\text{lower, stopped}}+
@@ -264,7 +274,9 @@ Substitute into \eqref{eq:rm-select} to obtain
 \[
  S_N^{\rm raw}=\frac{\pi_4(M)}{p_{\rm tie}}\big[(\ell+p_{\rm tie})^N-\ell^N\big].
 \]
-The previous gain calculation now uses $a=\ell+p_{\rm tie}$, $b=\ell$. The threshold
+Even a pool of all cuts contributes zero, because it has no draw at
+the target level. The positive prefactor leaves the maximizing budget
+unchanged for $a=\ell+p_{\rm tie}$, $b=\ell$. The threshold
 is $9.110$, so the tenth candidate is the last one with a positive
 increment. The peak hit probability is about $9.13\%$.
 
@@ -348,9 +360,12 @@ ratio is
  =\Delta W_{\rm Air,Air}+\Delta B_{c,\rm Air}-\Delta\log Z_{\rm Air}.
 \]
 \transcript[firstline=33]{06_select}
-The previous-word contribution is negative. The reader contribution
-more than offsets it, even after subtracting the change in the
-log normalizer.
+For the guarded batch, each of the four child paths uses the
+\tok{Air} row once and predicts \tok{spreads} there. Thus
+$\Delta W_{\rm Air,Air}=-4p_4(\mathrm{Air}\mid\mathrm{Air},c)/48$.
+The reader term is the observed minus expected count of \tok{Air}
+across the 24 child targets, also divided by 48. It more than offsets
+both the negative row term and the increased log normalizer.
 
 \begin{keyidea}
 The comparison data fix the fitted odds on three edges. The

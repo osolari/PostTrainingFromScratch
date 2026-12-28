@@ -66,6 +66,6 @@ $a(H)=a(H')$, then
  \nabla_\theta\log\pi_\theta(y\mid H)=
  \nabla_\theta\log\pi_\theta(y\mid H').
 \]
-The equality holds for every parameter value. A change of wording
-alone cannot change even one update. We will use this limitation as
-a control in Section~\ref{sec:sft-compare}.
+The first identity holds for every $\theta$, so we can differentiate
+its logarithm. With fixed masks, weights and batch order, rewording
+leaves each update unchanged. Section~\ref{sec:sft-compare} tests this.

@@ -89,8 +89,8 @@ the PPO-Clip contribution~\citep[Eq.~7]{ppo}
  A\max(\rho,1-\epsilon),& A<0 .
  \end{cases}\label{eq:ppo-clip}
 \end{align}
-Multiplication by a negative number reverses order. That small
-piece of algebra determines which side goes flat.
+A negative $A$ reverses order. Near $p=b$ every ratio lies inside
+the band on this finite tree, so clipping preserves the local gradient.
 
 \input{shared/figures/ch05/signs}
 
@@ -158,8 +158,8 @@ Take the population expectation of the clipped terms under $q$,
  h\big[d_0 C_\epsilon(\rho_D,A_D)
       +(1-d_0)C_\epsilon(\rho_M,A_M)\big].
 \]
-The expected root term vanishes. On the other hand the exact gain
-from \eqref{eq:ppo-gap} is
+At the unchanged root each ratio is one and the mean advantage
+is zero. By \eqref{eq:rl-chain} and \eqref{eq:ppo-gap} the true gain is
 \[
  J(p)-J(q)=h\big[(d-d_0)\Delta-\beta\,\mathrm{kl}(d\Vert d_0)\big],
 \]
@@ -173,5 +173,5 @@ It decreases strictly on $(0,1)$ and vanishes at $d\simeq0.16259$.
 At $d=0.23$ and $0.60$ the clipped derivative in $d$ is zero.
 The root could still move. With the root fixed, the true gain
 crosses zero again at $d\simeq0.33560$ (bisect between $0.23$
-and $0.60$). The clipped gain stays at $0.012016$ on both sides
-of that crossing. Even an infinite batch would leave this discrepancy.
+and $0.60$). Once both terms flatten, their sum is
+$2h\epsilon d_0(1-d_0)\Delta\simeq0.012016$. Even an infinite batch would leave this discrepancy.

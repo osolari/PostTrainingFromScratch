@@ -151,9 +151,9 @@ does not guarantee a gain on every task.
 \clearpage
 \subsection*{SPIN learns to distinguish two sources}
 
-Now take the scores away. Let $h$ be a distribution of
-demonstrations, and sample independently $i\sim h$ and
-$j\sim p_t$. Keep $p_t$ frozen and define
+Now take the scores away. On a common finite menu let $h$
+be the demonstration law and draw $i\sim h$, $j\sim p_t$
+independently. Freeze $p_t>0$. For any positive law $p$ set
 $z_i=\lambda\log(p_i/p_t(i))$, where $\lambda>0$.
 The logistic version of the SPIN objective is
 \begin{equation}\label{eq:feedback-spin}
@@ -165,14 +165,14 @@ that its text is better.
 
 \input{shared/figures/ch10/sources}
 
-Assume $h$ and $p_t$ have common finite positive support.
+Assume also $h>0$. Diagonal pairs cost a constant $\log 2$ each.
 Combine terms $(i,j)$ and $(j,i)$ for $i\ne j$. Put
 $A=h_i p_t(j)$, $B=h_j p_t(i)$ and $d=z_i-z_j$.
 The derivative of those two terms with respect to $d$ is
 \[
  -A\sigma(-d)+B\sigma(d)=(A+B)\sigma(d)-A .
 \]
-The second derivative is positive. The minimizing difference
+The curvature is $(A+B)\sigma(d)\sigma(-d)>0$. The minimizing difference
 is
 \[
  \log(A/B)=\log(h_i/p_t(i))-\log(h_j/p_t(j)).
@@ -234,7 +234,7 @@ repeated retraining will approach it.
 
 \input{shared/figures/ch10/paths}
 
-The SPIN path moves toward a target that explicitly favors
+The SPIN path uses $\lambda=2$ and moves toward a target favoring
 $M$. The fixed and self paths propagate a preference for
 $D$. Their different outcomes cannot isolate an advantage
 of one optimizer. The source of the positive examples has

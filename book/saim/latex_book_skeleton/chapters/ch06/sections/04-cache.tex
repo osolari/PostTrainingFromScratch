@@ -95,8 +95,8 @@ $(1,-1,0,d,-d)$. For $O$ versus $I$ the result is
 $(0,1,-1,0,0)$. These differences retain every nonzero gradient
 of the complete strings because all remaining actions are forced.
 
-At $p=q$, $d=0.031346$. For one $M$ win over $O$ the loss
-gradient is $-1/2$ times the first difference. Swapping which text
+At $p=q$, $d\simeq0.031346$. For $\beta=1$ and one $M$ win over $O$ the
+loss gradient is $-1/2$ times the first difference. Swapping which text
 won must reverse that gradient at zero margin. Swapping the display
 \emph{and moving the votes with the texts} must preserve the
 gradient at every policy.
@@ -123,7 +123,8 @@ for one reader are
 For the first coordinate only the $M/O$ and $M/I$ rows contribute,
 so $g_H=(-1-5/2)/14=-1/4$. For the second,
 $g_O=(1-1/2)/14=1/28$. The third is $g_I=3/14$.
-The final two are $d g_H$ and $-d g_H$. The two readers give
+The final two are $d g_H$ and $-d g_H$ since $S_M$ alone
+includes the fork among the three compared scores. The two readers give
 the same arithmetic here. Combining them doubles both the
 numerator and the denominator.
 

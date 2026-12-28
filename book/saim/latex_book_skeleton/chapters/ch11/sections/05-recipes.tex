@@ -15,8 +15,8 @@ original units.
 
 \ExternalTag\quad InstructGPT's prompt counts come from
 Table~6 of Ouyang et al.\ \cite{ouyang2022training}. With
-four to nine responses per ranked set, one ranking can supply
-six to 36 pair terms. The terms share responses and a labeler.
+$k=4$ to $9$ responses, a ranking supplies $\binom{k}{2}=k(k-1)/2$
+pair terms, six to 36. They share responses and a labeler.
 The final 6B reward model started from GPT-3 tuned on public
 NLP tasks, a detail in Appendix~C.2. It initializes the value
 function as well as providing the reward. The supervised policy
@@ -146,8 +146,8 @@ unchanged coverage is entirely possible.
 \transcript[firstline=14,lastline=16]{05_recipes}
 
 The ratio $17{,}920/1{,}800$ compares the continuations.
-Adding a shared cost $c>0$ to both reduces the ratio toward
-one. These observations describe a particular 8B starting
+Including a shared cost $c>0$ gives $1+16{,}120/(1{,}800+c)$,
+closer to one. These observations describe a particular 8B starting
 point and task mix. They do not identify a parameter count
 at which one should switch training methods.
 

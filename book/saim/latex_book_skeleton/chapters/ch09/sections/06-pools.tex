@@ -107,8 +107,8 @@ under SFT need not travel to the trained policy.
 For a selector $s$ let $U_{it}(s)$ be the indicator of
 a successful return in trial $t$ of seed $i$. Choose either
 $V$ or $A_3$ as the target before comparing $s$ to $s'$.
-Average the differences within each seed, then average
-those sixteen quantities.
+Treat seeds as independent blocks. Average within each seed,
+then divide the sample deviation of block means by four for the SE.
 \[
  D_i=\frac1{128}\sum_t [U_{it}(s)-U_{it}(s')],\quad
  \widehat\Delta=\frac1{16}\sum_i D_i,\quad
@@ -137,8 +137,8 @@ do not constitute independent repetitions of training.
 
 With several prompts, coverage is the fraction with at least
 one correct candidate. Average the prompt-specific
-$1-(1-m_x)^N$. Applying this concave function to the overall
-mean success rate would generally overestimate coverage.
+$1-(1-m_x)^N$. For $N>1$ its slope $N(1-m_x)^{N-1}$ decreases
+strictly. Using the overall mean overstates coverage if rates vary.
 
 \clearpage
 \subsection*{When more candidates hurt}
@@ -153,10 +153,10 @@ acceptable answer from the ability to recognize one.
 
 At sixteen draws the strict probability rounds to one at five
 decimals. It is still possible to miss $M$ every time. The
-count head has passed its maximum at five draws and is
-losing ground to voting. Increasing $N$ changes both the
-chance of seeing the desired answer and the chance of seeing
-a mistake that the selector likes even more.
+count head peaks at five draws. Write $a=1-q_D$ and
+$b=a-q_M$. The gain from $N$ to $N+1$ is
+$(1-b)b^N-(1-a)a^N$. It changes sign between $N=4$ and
+$N=5$ and stays negative since $b/a<1$.
 
 A useful diagnostic takes two limits. If $p$ has a unique mode,
 the vote converges to it as $N$ grows. A pointwise selector
