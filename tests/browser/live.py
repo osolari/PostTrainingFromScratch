@@ -67,6 +67,8 @@ def main():
                         errors.append("Incorrect viewport width")
                     if kind == "reader":
                         errors.extend(k for k, ok in result["results"].items() if ok is not True)
+                        if errors:
+                            print(url, width, errors, result.get("zoom"), flush=True)
                     else:
                         errors.extend(result["errors"])
                         if result["chapter"] != labs[url]:

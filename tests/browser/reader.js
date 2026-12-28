@@ -1,5 +1,6 @@
 (() => {
   const results = {};
+  const zoom = {};
   const expect = (label, value) => { results[label] = !!value; };
   const by = id => document.getElementById(id);
   const fits = () => document.documentElement.scrollWidth <= innerWidth + 1;
@@ -125,13 +126,16 @@
     if (first) {
       first.click();
       expect('Zoom', by('zoom').open);
-      const fit = by('full').width;
+      const imageWidth = () => by('full').getBoundingClientRect().width;
+      const fit = zoom.fit = imageWidth();
       document.querySelector('[data-scale="+"]').click();
-      expect('Magnification', fit > 0 && Math.abs(by('full').width - 1.25 * fit) < 2);
+      zoom.button = imageWidth();
+      expect('Magnification', fit > 0 && Math.abs(zoom.button - 1.25 * fit) < 2);
       press(by('zoom'), '+');
-      expect('Keyboard zoom', Math.abs(by('full').width - 1.25 ** 2 * fit) < 2);
+      zoom.keyboard = imageWidth();
+      expect('Keyboard zoom', Math.abs(zoom.keyboard - 1.25 ** 2 * fit) < 2);
       press(by('zoom'), '0');
-      expect('Fit', by('full').width === fit);
+      expect('Fit', imageWidth() === fit);
       by('zoom').close();
     }
     const oldMode = document.documentElement.dataset.mode;
@@ -154,5 +158,5 @@
     results.error = error.message;
   }
   document.documentElement.dataset.passed = Object.values(results).every(v => v === true);
-  return JSON.stringify({results, width: innerWidth, scroll: document.documentElement.scrollWidth});
+  return JSON.stringify({results, zoom, width: innerWidth, scroll: document.documentElement.scrollWidth});
 })()

@@ -74,15 +74,19 @@
   function resize(amount) {
     scale = !amount ? 1 : Math.max(1, Math.min(6, scale * amount));
     const w = viewer.clientWidth, h = viewer.clientHeight;
-    const x = full.width > w ? (viewer.scrollLeft + w/2) / full.width : 0.5;
-    const y = full.height > h ? (viewer.scrollTop + h/2) / full.height : 0.5;
+    const image = full.getBoundingClientRect();
+    const x = image.width > w ? (viewer.scrollLeft + w/2) / image.width : 0.5;
+    const y = image.height > h ? (viewer.scrollTop + h/2) / image.height : 0.5;
     if (!full.naturalWidth || !w || !h) return;
-    // Fit a portrait page by height and a wide figure by width, then zoom
-    // relative to that fit while keeping the point under the centre in view.
-    const fit = Math.min(full.naturalWidth, w, h * full.naturalWidth / full.naturalHeight);
+    // Scrollbars can shrink the visible area after the first zoom. Keep the
+    // original fit independent of them and use the visible area for centring.
+    const frame = viewer.getBoundingClientRect();
+    const fit = Math.min(full.naturalWidth, frame.width,
+                         frame.height * full.naturalWidth / full.naturalHeight);
     full.style.maxHeight = full.style.maxWidth = scale > 1 ? 'none' : '100%';
     full.style.width = scale === 1 ? 'auto' : (scale * fit) + 'px';
-    viewer.scrollTo(full.width * x - w/2, full.height * y - h/2);
+    const next = full.getBoundingClientRect();
+    viewer.scrollTo(next.width * x - viewer.clientWidth/2, next.height * y - viewer.clientHeight/2);
   }
   full.onload = () => resize(1);
   addEventListener('resize', () => { if (zoom.open) resize(1); });
