@@ -1,0 +1,309 @@
+Item,Printed page,PDF page,Title in visual index,Label,Source relative to LaTeX root,Line,Read in context,Review,Revised in C021
+Figure I.1,vi,7,How post-training methods share data and rewards,fig:intro-families,shared/figures/intro-families.tex,1,chapters/00-introduction.tex,intro.md,yes
+Figure I.2,viii,9,Three uses of the same scored samples,fig:intro-uses,shared/figures/intro-uses.tex,1,chapters/00-introduction.tex,intro.md,yes
+Figure I.3,ix,10,"Single-draw accuracy, coverage and voting",fig:votes,shared/figures/intro-votes.tex,1,chapters/00-introduction.tex,intro.md,no
+Figure I.4,xii,13,Reweighting the passing set,fig:tilt,shared/figures/intro-tilt.tex,1,chapters/00-introduction.tex,intro.md,yes
+Figure I.5,xiii,14,Weight and data flow in DeepSeek-R1,fig:intro-lineage,shared/figures/intro-lineage.tex,1,chapters/00-introduction.tex,intro.md,no
+Figure I.6,xiv,15,Which experiments start from the same checkpoint?,fig:intro-branches,shared/figures/intro-branches.tex,1,chapters/00-experiment.tex,intro.md,yes
+Figure I.7,xv,16,The denominator changes before the model does,fig:intro-mass,shared/figures/intro-mass.tex,1,chapters/00-experiment.tex,intro.md,yes
+Table 1.1,2,28,The entire pretraining corpus,tab:corpus,chapters/ch01/sections/01-model.tex,11,chapters/ch01/sections/01-model.tex,ch01.md,no
+Figure 1.1,2,28,Two rows predict the next word,fig:rows,shared/figures/transitions.tex,1,chapters/ch01/sections/01-model.tex,ch01.md,yes
+Figure 1.2,4,30,An audience effect shared across contexts,fig:tag-odds,shared/figures/tag-odds.tex,1,chapters/ch01/sections/identifiability.tex,ch01.md,no
+Figure 1.3,5,31,Six predictions for five words,fig:shift,shared/figures/shift.tex,1,chapters/ch01/sections/02-score.tex,ch01.md,no
+Table 1.2,7,33,Supervision on the same two sentences,tab:records,shared/tables/audiences.tex,1,chapters/ch01/sections/03-records.tex,ch01.md,no
+Figure 1.4,10,36,One audience column collects all six errors,fig:design,shared/figures/design.tex,1,chapters/ch01/sections/curvature.tex,ch01.md,yes
+Table 1.3,13,39,Score slopes for two training directions,tab:slopes,chapters/ch01/sections/alignment.tex,17,chapters/ch01/sections/alignment.tex,ch01.md,yes
+Figure 1.5,15,41,Response margins after one step,fig:margins,shared/figures/margins.tex,1,chapters/ch01/sections/06-update.tex,ch01.md,yes
+Figure 1.6,16,42,Two ways to change the audience gap,fig:plane,shared/figures/margin-plane.tex,1,chapters/ch01/sections/step-size.tex,ch01.md,yes
+Figure 2.1,24,50,Three endings to one prefix,fig:cut,shared/figures/ch02/cut.tex,1,chapters/ch02/chapter.tex,ch02.md,yes
+Figure 2.2,25,51,Keeping prompt variants together,fig:split,shared/figures/ch02/split.tex,1,chapters/ch02/sections/01-records.tex,ch02.md,no
+Table 2.1,27,53,The chat encoding,tab:fields,chapters/ch02/sections/02-masks.tex,10,chapters/ch02/sections/02-masks.tex,ch02.md,no
+Figure 2.3,28,54,The assistant marker predicts the first word,fig:mask,shared/figures/ch02/mask.tex,1,chapters/ch02/sections/02-masks.tex,ch02.md,yes
+Figure 2.4,29,55,Stopping and running out of space,fig:branch,shared/figures/ch02/branch.tex,1,chapters/ch02/sections/02-masks.tex,ch02.md,no
+Figure 2.5,31,57,How much does each target count?,fig:weights,shared/figures/ch02/weights.tex,1,chapters/ch02/sections/03-objective.tex,ch02.md,yes
+Figure 2.6,32,58,The interval of opposite updates,fig:sign,shared/figures/ch02/sign.tex,1,chapters/ch02/sections/03-objective.tex,ch02.md,yes
+Figure 2.7,35,61,Training and retention over four steps,fig:retention,shared/figures/ch02/retention.tex,1,chapters/ch02/sections/04-train.tex,ch02.md,no
+Figure 2.8,37,63,Two paths from the context to the logits,fig:lora,shared/figures/ch02/lora.tex,1,chapters/ch02/sections/05-lora.tex,ch02.md,yes
+Figure 2.9,39,65,One sign changes two columns,fig:project,shared/figures/ch02/contrast.tex,1,chapters/ch02/sections/05-lora.tex,ch02.md,yes
+Figure 2.10,40,66,Loss can fall with both rankings tied,fig:two-lora,shared/figures/ch02/adapter-curves.tex,1,chapters/ch02/sections/05-lora.tex,ch02.md,no
+Table 2.2,43,69,"Eight presentations, different evidence",tab:mix,chapters/ch02/sections/06-compare.tex,19,chapters/ch02/sections/06-compare.tex,ch02.md,yes
+Figure 2.11,44,70,Coverage and label reversal,fig:compare,shared/figures/ch02/compare.tex,1,chapters/ch02/sections/06-compare.tex,ch02.md,yes
+Figure 2.12,46,72,What passes to the next stage?,fig:sftparent,shared/figures/ch02/parent.tex,1,chapters/ch02/sections/06-compare.tex,ch02.md,no
+Figure 3.1,53,79,One extra word,fig:rm-echo,shared/figures/ch03/echo.tex,1,chapters/ch03/chapter.tex,ch03.md,no
+Figure 3.2,55,81,Votes and ties for one reader tag,fig:rm-votes,shared/figures/ch03/votes.tex,1,chapters/ch03/sections/01-votes.tex,ch03.md,yes
+Figure 3.3,56,82,Odds along two paths,fig:rm-odds,shared/figures/ch03/triangle.tex,1,chapters/ch03/sections/02-choices.tex,ch03.md,no
+Figure 3.4,57,83,The answer without a comparison,fig:rm-graph,shared/figures/ch03/graph.tex,1,chapters/ch03/sections/02-choices.tex,ch03.md,yes
+Figure 3.5,58,84,Two rankings that start with the same answer,fig:rm-race,shared/figures/ch03/race.tex,1,chapters/ch03/sections/02-choices.tex,ch03.md,no
+Figure 3.6,60,86,What reaches the reward head?,fig:rm-head,shared/figures/ch03/head.tex,1,chapters/ch03/sections/03-head.tex,ch03.md,yes
+Figure 3.7,61,87,How a vote reaches the parameters,fig:rm-design,shared/figures/ch03/design.tex,1,chapters/ch03/sections/03-head.tex,ch03.md,yes
+Figure 3.8,64,90,Two ways of displaying the same judgment,fig:rm-logistic,shared/figures/ch03/logistic.tex,1,chapters/ch03/sections/04-reverse.tex,ch03.md,no
+Table 3.1,66,92,Three tests of a frozen reward model,tab:rm-audit,chapters/ch03/sections/05-audit.tex,10,chapters/ch03/sections/05-audit.tex,ch03.md,no
+Figure 3.9,67,93,Predicted and observed fractions,fig:rm-calibration,shared/figures/ch03/calibration.tex,1,chapters/ch03/sections/05-audit.tex,ch03.md,yes
+Figure 3.10,68,94,"Same fit, opposite extrapolations",fig:rm-extension,shared/figures/ch03/extension.tex,1,chapters/ch03/sections/05-audit.tex,ch03.md,yes
+Figure 3.11,69,95,The rarest answer earns the highest score,fig:rm-menu,shared/figures/ch03/menu.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,no
+Figure 3.12,70,96,Which side may tie?,fig:rm-ties,shared/figures/ch03/ties.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,no
+Figure 3.13,71,97,Two ways to miss the target,fig:rm-budget,shared/figures/ch03/budget.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,yes
+Figure 3.14,72,98,Improving a score while losing the answer,fig:rm-proxy,shared/figures/ch03/proxy.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,yes
+Figure 3.15,73,99,What is lost when a continuous draw becomes a reply?,fig:rm-quantile,shared/figures/ch03/quantile.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,yes
+Figure 3.16,74,100,Keeping only the state needed for the test,fig:rm-states,shared/figures/ch03/states.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,yes
+Figure 3.17,76,102,Selection with the full vocabulary,fig:rm-raw,shared/figures/ch03/raw.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,yes
+Figure 3.18,77,103,Where the first policy update happens,fig:rm-filter,shared/figures/ch03/filter.tex,1,chapters/ch03/sections/06-select.tex,ch03.md,yes
+Table 3.2,78,104,The echo ratio after one filtered update,tab:rm-replay,chapters/ch03/sections/06-select.tex,332,chapters/ch03/sections/06-select.tex,ch03.md,yes
+Figure 4.1,85,111,One reward for six actions,fig:rl-opening,shared/figures/ch04/opening.tex,1,chapters/ch04/chapter.tex,ch04.md,no
+Table 4.1,86,112,Four terminal rewards,tab:rl-leaves,chapters/ch04/sections/01-tree.tex,10,chapters/ch04/sections/01-tree.tex,ch04.md,no
+Figure 4.2,86,112,The only two forks,fig:rl-tree,shared/figures/ch04/tree.tex,1,chapters/ch04/sections/01-tree.tex,ch04.md,yes
+Figure 4.3,87,113,Two ways to restrict the next word,fig:rl-condition,shared/figures/ch04/condition.tex,1,chapters/ch04/sections/01-tree.tex,ch04.md,no
+Figure 4.4,88,114,Two independent normalizers,fig:rl-blocks,shared/figures/ch04/blocks.tex,1,chapters/ch04/sections/01-tree.tex,ch04.md,yes
+Figure 4.5,89,115,Where the derivative goes,fig:rl-flow,shared/figures/ch04/flow.tex,1,chapters/ch04/sections/02-scores.tex,ch04.md,yes
+Figure 4.6,90,116,Contributions to one derivative,fig:rl-sum,shared/figures/ch04/sum.tex,1,chapters/ch04/sections/02-scores.tex,ch04.md,no
+Figure 4.7,92,118,Work backward to value a prefix,fig:rl-values,shared/figures/ch04/values.tex,1,chapters/ch04/sections/03-values.tex,ch04.md,no
+Figure 4.8,94,120,The cost of including your own reply,fig:rl-batch,shared/figures/ch04/batch.tex,1,chapters/ch04/sections/03-values.tex,ch04.md,yes
+Figure 4.9,95,121,Why the rare action dominates,fig:rl-weights,shared/figures/ch04/weights.tex,1,chapters/ch04/sections/03-values.tex,ch04.md,no
+Figure 4.10,96,122,What changed after each word?,fig:rl-td,shared/figures/ch04/td.tex,1,chapters/ch04/sections/04-gae.tex,ch04.md,yes
+Figure 4.11,97,123,Which horizons include each residual?,fig:rl-horizons,shared/figures/ch04/horizons.tex,1,chapters/ch04/sections/04-gae.tex,ch04.md,yes
+Figure 4.12,98,124,A residual arrives one step late,fig:rl-alias,shared/figures/ch04/alias.tex,1,chapters/ch04/sections/04-gae.tex,ch04.md,no
+Figure 4.13,100,126,The cost of entering the menu,fig:rl-support,shared/figures/ch04/support.tex,1,chapters/ch04/sections/05-gibbs.tex,ch04.md,yes
+Figure 4.14,101,127,The chain rule as a bill for two decisions,fig:rl-charges,shared/figures/ch04/charges.tex,1,chapters/ch04/sections/05-gibbs.tex,ch04.md,no
+Figure 4.15,103,129,The same tree with exponential payoffs,fig:rl-backup,shared/figures/ch04/backup.tex,1,chapters/ch04/sections/05-gibbs.tex,ch04.md,yes
+Figure 4.16,104,130,The demonstration and the echo,fig:rl-crossing,shared/figures/ch04/crossing.tex,1,chapters/ch04/sections/05-gibbs.tex,ch04.md,yes
+Figure 4.17,106,132,Predicted and observed gradient error,fig:rl-errors,shared/figures/ch04/errors.tex,1,chapters/ch04/sections/06-control.tex,ch04.md,no
+Figure 4.18,108,134,One word improves as a whole reply declines,fig:rl-path,shared/figures/ch04/path.tex,1,chapters/ch04/sections/06-control.tex,ch04.md,yes
+Figure 5.1,115,141,The missing repeat,fig:ppo-batch,shared/figures/ch05/empty.tex,1,chapters/ch05/chapter.tex,ch05.md,no
+Figure 5.2,116,142,The models behind one batch,fig:ppo-roles,shared/figures/ch05/roles.tex,1,chapters/ch05/sections/01-roles.tex,ch05.md,yes
+Figure 5.3,117,143,When the denominator changes,fig:ppo-time,shared/figures/ch05/time.tex,1,chapters/ch05/sections/01-roles.tex,ch05.md,no
+Figure 5.4,119,145,"Two identical masks, two different endings",fig:ppo-tape,shared/figures/ch05/tape.tex,1,chapters/ch05/sections/02-rollouts.tex,ch05.md,yes
+Figure 5.5,121,147,Changing the split without changing who arrives,fig:ppo-reach,shared/figures/ch05/reach.tex,1,chapters/ch05/sections/02-rollouts.tex,ch05.md,yes
+Figure 5.6,122,148,Payments on the repeated reply,fig:ppo-pay,shared/figures/ch05/return.tex,1,chapters/ch05/sections/03-returns.tex,ch05.md,no
+Figure 5.7,124,150,"Unequal rewards, equal returns",fig:ppo-balance,shared/figures/ch05/balance.tex,1,chapters/ch05/sections/03-returns.tex,ch05.md,no
+Figure 5.8,125,151,Values that cancel along a sampled path,fig:ppo-telescope,shared/figures/ch05/telescope.tex,1,chapters/ch05/sections/04-clip.tex,ch05.md,yes
+Figure 5.9,126,152,Three pieces of the actual gain,fig:ppo-gap,shared/figures/ch05/gap.tex,1,chapters/ch05/sections/04-clip.tex,ch05.md,no
+Figure 5.10,127,153,"Two signs, two different plateaus",fig:ppo-signs,shared/figures/ch05/signs.tex,1,chapters/ch05/sections/04-clip.tex,ch05.md,no
+Figure 5.11,128,154,Two gradients on a shared logit,fig:ppo-split,shared/figures/ch05/split.tex,1,chapters/ch05/sections/04-clip.tex,ch05.md,yes
+Figure 5.12,129,155,"Equal surrogate, opposite outcomes",fig:ppo-plateau,shared/figures/ch05/plateau.tex,1,chapters/ch05/sections/04-clip.tex,ch05.md,yes
+Figure 5.13,130,156,Two gradients from the same visit,fig:ppo-grad,shared/figures/ch05/grad.tex,1,chapters/ch05/sections/05-train.tex,ch05.md,no
+Figure 5.14,132,158,The gradient of an unobserved action,fig:ppo-mini,shared/figures/ch05/minibatch.tex,1,chapters/ch05/sections/05-train.tex,ch05.md,yes
+Figure 5.15,133,159,Crossing the band in a single epoch,fig:ppo-ratios,shared/figures/ch05/ratios.tex,1,chapters/ch05/sections/05-train.tex,ch05.md,yes
+Figure 5.16,135,161,Replay from a round boundary,fig:ppo-restart,shared/figures/ch05/restart.tex,1,chapters/ch05/sections/05-train.tex,ch05.md,no
+Table 5.1,136,162,Budgets for the six PPO runs,tab:ppo-budget,chapters/ch05/sections/06-pipeline.tex,11,chapters/ch05/sections/06-pipeline.tex,ch05.md,yes
+Figure 5.17,137,163,Six measurements across training seeds,fig:ppo-dashboard,shared/figures/ch05/dashboard.tex,1,chapters/ch05/sections/06-pipeline.tex,ch05.md,yes
+Figure 5.18,138,164,Mean gap to the analytical optimum,fig:ppo-gaps,shared/figures/ch05/gaps.tex,1,chapters/ch05/sections/06-pipeline.tex,ch05.md,yes
+Figure 5.19,139,165,Reverse one gradient without resampling,fig:ppo-swap,shared/figures/ch05/swap.tex,1,chapters/ch05/sections/06-pipeline.tex,ch05.md,yes
+Figure 5.20,140,166,Probability retained on the ice sentence,fig:ppo-ice,shared/figures/ch05/ice.tex,1,chapters/ch05/sections/06-pipeline.tex,ch05.md,yes
+Table 5.2,141,167,Two measures of retention in InstructGPT,tab:ppo-ptx,chapters/ch05/sections/06-pipeline.tex,178,chapters/ch05/sections/06-pipeline.tex,ch05.md,no
+Figure 6.1,148,174,The reply outside the comparisons,fig:dpo-triangle,shared/figures/ch06/triangle.tex,1,chapters/ch06/chapter.tex,ch06.md,yes
+Figure 6.2,149,175,One offset for all four scores,fig:dpo-inverse,shared/figures/ch06/inverse.tex,1,chapters/ch06/sections/01-inverse.tex,ch06.md,no
+Figure 6.3,151,177,Two uses of the same votes,fig:dpo-routes,shared/figures/ch06/routes.tex,1,chapters/ch06/sections/01-inverse.tex,ch06.md,no
+Figure 6.4,152,178,The normalizer drops out,fig:dpo-cancel,shared/figures/ch06/cancel.tex,1,chapters/ch06/sections/02-edges.tex,ch06.md,no
+Figure 6.5,154,180,Connecting a fourth reply,fig:dpo-connect,shared/figures/ch06/connect.tex,1,chapters/ch06/sections/02-edges.tex,ch06.md,no
+Figure 6.6,155,181,Changing the mass of an isolated reply,fig:dpo-mass,shared/figures/ch06/mass.tex,1,chapters/ch06/sections/02-edges.tex,ch06.md,no
+Figure 6.7,156,182,Four log probabilities for one vote,fig:dpo-ledger,shared/figures/ch06/ledger.tex,1,chapters/ch06/sections/03-margin.tex,ch06.md,no
+Figure 6.8,157,183,The multiplier on the score difference,fig:dpo-weight,shared/figures/ch06/weight.tex,1,chapters/ch06/sections/03-margin.tex,ch06.md,no
+Figure 6.9,158,184,Opposing votes balance at the fitted margin,fig:dpo-opposed,shared/figures/ch06/opposed.tex,1,chapters/ch06/sections/03-margin.tex,ch06.md,yes
+Figure 6.10,159,185,Two directions of zero curvature,fig:dpo-hessian,shared/figures/ch06/hessian.tex,1,chapters/ch06/sections/03-margin.tex,ch06.md,no
+Figure 6.11,160,186,Which slots score a complete reply?,fig:dpo-mask,shared/figures/ch06/mask.tex,1,chapters/ch06/sections/04-cache.tex,ch06.md,yes
+Figure 6.12,161,187,The fixed and trainable log probabilities,fig:dpo-cache,shared/figures/ch06/cache.tex,1,chapters/ch06/sections/04-cache.tex,ch06.md,yes
+Figure 6.13,162,188,A score row per complete reply,fig:dpo-jacobian,shared/figures/ch06/jacobian.tex,1,chapters/ch06/sections/04-cache.tex,ch06.md,no
+Figure 6.14,164,190,A falling factor in a rising product,fig:dpo-first,shared/figures/ch06/first.tex,1,chapters/ch06/sections/04-cache.tex,ch06.md,no
+Figure 6.15,165,191,How a reply gains ground while losing probability,fig:dpo-drift,shared/figures/ch06/drift.tex,1,chapters/ch06/sections/05-drift.tex,ch06.md,no
+Figure 6.16,166,192,One dissenting vote changes the minimum,fig:dpo-separation,shared/figures/ch06/separation.tex,1,chapters/ch06/sections/05-drift.tex,ch06.md,yes
+Figure 6.17,167,193,The unseen logit stays fixed,fig:dpo-flat,shared/figures/ch06/flat.tex,1,chapters/ch06/sections/05-drift.tex,ch06.md,no
+Figure 6.18,168,194,How the two fork logits move together,fig:dpo-coupling,shared/figures/ch06/coupling.tex,1,chapters/ch06/sections/05-drift.tex,ch06.md,no
+Figure 6.19,169,195,Three trajectories for the echo,fig:dpo-paths,shared/figures/ch06/paths.tex,1,chapters/ch06/sections/05-drift.tex,ch06.md,no
+Table 6.1,170,196,What the two pipelines consume,tab:dpo-budget,chapters/ch06/sections/06-pipelines.tex,11,chapters/ch06/sections/06-pipelines.tex,ch06.md,yes
+Figure 6.20,170,196,The cost of 256 updates,fig:dpo-budget,shared/figures/ch06/budget.tex,1,chapters/ch06/sections/06-pipelines.tex,ch06.md,no
+Figure 6.21,172,198,Match and echo probabilities across pipelines,fig:dpo-outcomes,shared/figures/ch06/outcomes.tex,1,chapters/ch06/sections/06-pipelines.tex,ch06.md,no
+Figure 6.22,173,199,How a missing edge costs reward,fig:dpo-gap,shared/figures/ch06/gap.tex,1,chapters/ch06/sections/06-pipelines.tex,ch06.md,no
+Figure 6.23,174,200,A win probability and a generation probability,fig:dpo-judge,shared/figures/ch06/judge.tex,1,chapters/ch06/sections/06-pipelines.tex,ch06.md,yes
+Figure 6.24,175,201,Opposite directions at the same margin,fig:dpo-ipo,shared/figures/ch06/ipo.tex,1,chapters/ch06/sections/06-pipelines.tex,ch06.md,yes
+Figure 6.25,176,202,A reversal after dividing by length,fig:dpo-length,shared/figures/ch06/length.tex,1,chapters/ch06/sections/06-pipelines.tex,ch06.md,no
+Table 6.2,177,203,Two experiments in the DPO study,tab:dpo-paper,chapters/ch06/sections/06-pipelines.tex,266,chapters/ch06/sections/06-pipelines.tex,ch06.md,yes
+Figure 7.1,184,210,Eight replies from the PPO sampler,fig:group-first,shared/figures/ch07/first.tex,1,chapters/ch07/chapter.tex,ch07.md,yes
+Figure 7.2,185,211,The two decisions and the count reward,fig:group-tree,shared/figures/ch07/tree.tex,1,chapters/ch07/sections/01-sequences.tex,ch07.md,no
+Figure 7.3,186,212,How one draw updates two softmax rows,fig:group-paths,shared/figures/ch07/paths.tex,1,chapters/ch07/sections/01-sequences.tex,ch07.md,no
+Figure 7.4,187,213,What the log ratio pays back,fig:group-equal,shared/figures/ch07/equal.tex,1,chapters/ch07/sections/01-sequences.tex,ch07.md,no
+Figure 7.5,188,214,When a moving average is safe,fig:group-time,shared/figures/ch07/time.tex,1,chapters/ch07/sections/02-anchors.tex,ch07.md,yes
+Figure 7.6,189,215,Greedy decoding can miss the modal reply,fig:group-greedy,shared/figures/ch07/greedy.tex,1,chapters/ch07/sections/02-anchors.tex,ch07.md,no
+Figure 7.7,190,216,Variance as a function of the baseline,fig:group-parabola,shared/figures/ch07/parabola.tex,1,chapters/ch07/sections/02-anchors.tex,ch07.md,no
+Figure 7.8,191,217,Leaving out a win and a loss,fig:group-loo,shared/figures/ch07/loo.tex,1,chapters/ch07/sections/03-rloo.tex,ch07.md,no
+Figure 7.9,192,218,A baseline can use every other draw,fig:group-independent,shared/figures/ch07/independent.tex,1,chapters/ch07/sections/03-rloo.tex,ch07.md,no
+Figure 7.10,193,219,Which ordered pairs survive in the covariance?,fig:group-covariance,shared/figures/ch07/covariance.tex,1,chapters/ch07/sections/03-rloo.tex,ch07.md,yes
+Figure 7.11,194,220,Missing the repeat and opposing its gradient,fig:group-missing,shared/figures/ch07/missing.tex,1,chapters/ch07/sections/03-rloo.tex,ch07.md,no
+Figure 7.12,195,221,How an unbiased update can usually have the wrong sign,fig:group-rare,shared/figures/ch07/rare.tex,1,chapters/ch07/sections/03-rloo.tex,ch07.md,no
+Figure 7.13,196,222,One replacement changes the weights of six other replies,fig:group-company,shared/figures/ch07/company.tex,1,chapters/ch07/sections/04-grpo.tex,ch07.md,yes
+Figure 7.14,197,223,Two gaps collapse to the same pair of signs,fig:group-pairs,shared/figures/ch07/pairs.tex,1,chapters/ch07/sections/04-grpo.tex,ch07.md,yes
+Figure 7.15,198,224,Two ratios for the same sampled token,fig:group-ratios,shared/figures/ch07/ratios.tex,1,chapters/ch07/sections/04-grpo.tex,ch07.md,yes
+Figure 7.16,199,225,Two orders of sampling and differentiation,fig:group-kl,shared/figures/ch07/kl.tex,1,chapters/ch07/sections/04-grpo.tex,ch07.md,no
+Figure 7.17,201,227,Direction after removing the overall scale,fig:group-slopes,shared/figures/ch07/slopes.tex,1,chapters/ch07/sections/04-grpo.tex,ch07.md,no
+Figure 7.18,202,228,From ice sentences to wrong radii,fig:group-bridge,shared/figures/ch07/bridge.tex,1,chapters/ch07/sections/05-radii.tex,ch07.md,no
+Figure 7.19,203,229,The two ways a binary group can tie,fig:group-ties,shared/figures/ch07/ties.tex,1,chapters/ch07/sections/05-radii.tex,ch07.md,no
+Figure 7.20,204,230,Two gradient magnitudes for the same eight actions,fig:group-binary,shared/figures/ch07/binary.tex,1,chapters/ch07/sections/05-radii.tex,ch07.md,yes
+Table 7.1,205,231,Resources for one child policy,tab:group-cost,chapters/ch07/sections/06-groups.tex,11,chapters/ch07/sections/06-groups.tex,ch07.md,no
+Figure 7.21,205,231,Two ways to spend 32 draws,fig:group-budget,shared/figures/ch07/budget.tex,1,chapters/ch07/sections/06-groups.tex,ch07.md,no
+Figure 7.22,207,233,Clean openings and complete matches,fig:group-results,shared/figures/ch07/results.tex,1,chapters/ch07/sections/06-groups.tex,ch07.md,no
+Figure 7.23,208,234,Exact matches over a fixed generation budget,fig:group-hit,shared/figures/ch07/hit.tex,1,chapters/ch07/sections/06-groups.tex,ch07.md,no
+Figure 7.24,208,234,Where the doubled opening gains probability,fig:group-echo,shared/figures/ch07/echo.tex,1,chapters/ch07/sections/06-groups.tex,ch07.md,no
+Figure 7.25,209,235,Subtract within seed before averaging,fig:group-paired,shared/figures/ch07/paired.tex,1,chapters/ch07/sections/06-groups.tex,ch07.md,yes
+Figure 7.26,210,236,Separating relative weight from step size,fig:group-divisor,shared/figures/ch07/divisor.tex,1,chapters/ch07/sections/06-groups.tex,ch07.md,no
+Figure 7.27,211,237,Where each method gets its learning signal,fig:group-routes,shared/figures/ch07/routes.tex,1,chapters/ch07/sections/06-groups.tex,ch07.md,yes
+Table 7.2,212,238,Two different evaluations of critic-free training,tab:group-papers,chapters/ch07/sections/06-groups.tex,219,chapters/ch07/sections/06-groups.tex,ch07.md,yes
+Figure 8.1,219,245,An extra word changes the verdict,fig:rlvr-air,shared/figures/ch08/air.tex,1,chapters/ch08/chapter.tex,ch08.md,no
+Figure 8.2,220,246,Two paths into one group update,fig:rlvr-route,shared/figures/ch08/route.tex,1,chapters/ch08/sections/01-contract.tex,ch08.md,no
+Figure 8.3,221,247,Which accepted replies survive conditioning?,fig:rlvr-support,shared/figures/ch08/support.tex,1,chapters/ch08/sections/01-contract.tex,ch08.md,no
+Figure 8.4,222,248,Where two implementations disagree,fig:rlvr-errors,shared/figures/ch08/errors.tex,1,chapters/ch08/sections/01-contract.tex,ch08.md,yes
+Figure 8.5,223,249,Three changes in log odds at the fork,fig:rlvr-tilt,shared/figures/ch08/tilt.tex,1,chapters/ch08/sections/01-contract.tex,ch08.md,yes
+Figure 8.6,224,250,The point has two coordinates,fig:rlvr-vertex,shared/figures/ch08/vertex.tex,1,chapters/ch08/sections/02-extract.tex,ch08.md,no
+Table 8.1,226,252,Replaying the original sorting verifier,tab:rlvr-old,chapters/ch08/sections/02-extract.tex,91,chapters/ch08/sections/02-extract.tex,ch08.md,no
+Figure 8.7,227,253,The missing kind of answer,fig:rlvr-cells,shared/figures/ch08/cells.tex,1,chapters/ch08/sections/03-bonus.tex,ch08.md,no
+Figure 8.8,228,254,One threshold for two kinds of answer,fig:rlvr-bonus,shared/figures/ch08/bonus.tex,1,chapters/ch08/sections/03-bonus.tex,ch08.md,no
+Figure 8.9,229,255,Raw gap and standardized gap,fig:rlvr-jump,shared/figures/ch08/jump.tex,1,chapters/ch08/sections/03-bonus.tex,ch08.md,no
+Figure 8.10,230,256,Replace one ice reply with an echo,fig:rlvr-probe,shared/figures/ch08/probe.tex,1,chapters/ch08/sections/04-signal.tex,ch08.md,yes
+Figure 8.11,231,257,Easy and hard prompts both lose their signal,fig:rlvr-ties,shared/figures/ch08/ties.tex,1,chapters/ch08/sections/04-signal.tex,ch08.md,no
+Figure 8.12,232,258,Total weight on each side of a binary group,fig:rlvr-balance,shared/figures/ch08/balance.tex,1,chapters/ch08/sections/04-signal.tex,ch08.md,yes
+Figure 8.13,233,259,Why a loose check can move the repeat logit,fig:rlvr-fork,shared/figures/ch08/fork.tex,1,chapters/ch08/sections/04-signal.tex,ch08.md,no
+Figure 8.14,234,260,Five gradients at the same fork,fig:rlvr-signs,shared/figures/ch08/signs.tex,1,chapters/ch08/sections/04-signal.tex,ch08.md,no
+Figure 8.15,235,261,A single block of the unchanged GRPO trainer,fig:rlvr-loop,shared/figures/ch08/loop.tex,1,chapters/ch08/sections/05-protocol.tex,ch08.md,no
+Figure 8.16,236,262,One uniform draw can give two answers,fig:rlvr-streams,shared/figures/ch08/streams.tex,1,chapters/ch08/sections/05-protocol.tex,ch08.md,yes
+Figure 8.17,237,263,The cost of one missing stop,fig:rlvr-cut,shared/figures/ch08/cut.tex,1,chapters/ch08/sections/05-protocol.tex,ch08.md,no
+Figure 8.18,238,264,"Thirty-two attempts, three ways to group them",fig:rlvr-blocks,shared/figures/ch08/blocks.tex,1,chapters/ch08/sections/05-protocol.tex,ch08.md,no
+Figure 8.19,240,266,Hits turn down as echoes take off,fig:rlvr-paths,shared/figures/ch08/paths.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,no
+Figure 8.20,241,267,Differences for all sixteen training seeds,fig:rlvr-paired,shared/figures/ch08/paired.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,no
+Figure 8.21,242,268,What the loose test counts as success,fig:rlvr-split,shared/figures/ch08/split.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,yes
+Figure 8.22,243,269,Larger groups at the same sampling budget,fig:rlvr-size,shared/figures/ch08/size.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,yes
+Figure 8.23,244,270,The cost of discarding a group,fig:rlvr-drop,shared/figures/ch08/drop.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,no
+Figure 8.24,245,271,"One policy, two different requests",fig:rlvr-alias,shared/figures/ch08/alias.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,no
+Figure 8.25,246,272,Two distinct paths from DeepSeek-V3-Base,fig:rlvr-systems,shared/figures/ch08/systems.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,no
+Figure 8.26,247,273,Four decisions in DAPO,fig:rlvr-dapo,shared/figures/ch08/dapo.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,no
+Figure 8.27,248,274,"One outcome, two ways to estimate an advantage",fig:rlvr-critic,shared/figures/ch08/critic.tex,1,chapters/ch08/sections/06-swap.tex,ch08.md,no
+Figure 9.1,255,281,"One answer, two records of the work",fig:search-desk,shared/figures/ch09/desk.tex,1,chapters/ch09/chapter.tex,ch09.md,no
+Figure 9.2,256,282,An auxiliary observation leaves the words unchanged,fig:search-fork,shared/figures/ch09/fork.tex,1,chapters/ch09/sections/01-traces.tex,ch09.md,no
+Figure 9.3,257,283,Local validity can recover after a mistake,fig:search-marks,shared/figures/ch09/marks.tex,1,chapters/ch09/sections/01-traces.tex,ch09.md,no
+Figure 9.4,258,284,What the verifier misses under SFT,fig:search-mass,shared/figures/ch09/mass.tex,1,chapters/ch09/sections/01-traces.tex,ch09.md,yes
+Figure 9.5,259,285,"After Air, which completions can still pass?",fig:search-value,shared/figures/ch09/value.tex,1,chapters/ch09/sections/02-futures.tex,ch09.md,yes
+Figure 9.6,260,286,An average and an any-pass label,fig:search-any,shared/figures/ch09/any.tex,1,chapters/ch09/sections/02-futures.tex,ch09.md,no
+Figure 9.7,262,288,The boundary a search can find,fig:search-boundary,shared/figures/ch09/boundary.tex,1,chapters/ch09/sections/02-futures.tex,ch09.md,yes
+Figure 9.8,263,289,Learning from four labels on the same play,fig:search-heads,shared/figures/ch09/heads.tex,1,chapters/ch09/sections/03-marks.tex,ch09.md,no
+Figure 9.9,265,291,Which parameter receives a gradient?,fig:search-matrix,shared/figures/ch09/matrix.tex,1,chapters/ch09/sections/03-marks.tex,ch09.md,yes
+Figure 9.10,266,292,A correct note can hide an illegal move,fig:search-cross,shared/figures/ch09/cross.tex,1,chapters/ch09/sections/03-marks.tex,ch09.md,no
+Figure 9.11,267,293,"Identical marginals, three joint probabilities",fig:search-depend,shared/figures/ch09/depend.tex,1,chapters/ch09/sections/03-marks.tex,ch09.md,no
+Figure 9.12,268,294,Voting and ranking read the same records,fig:search-pool,shared/figures/ch09/pool.tex,1,chapters/ch09/sections/04-search.tex,ch09.md,no
+Figure 9.13,269,295,Separate misses from absent solutions,fig:search-loss,shared/figures/ch09/loss.tex,1,chapters/ch09/sections/04-search.tex,ch09.md,no
+Figure 9.14,270,296,Two distinct ways to reward the echo,fig:search-levels,shared/figures/ch09/levels.tex,1,chapters/ch09/sections/04-search.tex,ch09.md,yes
+Figure 9.15,271,297,Who comes first in a tied plurality?,fig:search-vote,shared/figures/ch09/vote.tex,1,chapters/ch09/sections/04-search.tex,ch09.md,no
+Figure 9.16,272,298,A partial product bounds all its descendants,fig:search-prune,shared/figures/ch09/prune.tex,1,chapters/ch09/sections/04-search.tex,ch09.md,no
+Figure 9.17,273,299,"Five, six or seven predictions?",fig:search-limits,shared/figures/ch09/limits.tex,1,chapters/ch09/sections/05-limits.tex,ch09.md,no
+Figure 9.18,274,300,Which strict-check attempts do we reach?,fig:search-survive,shared/figures/ch09/survive.tex,1,chapters/ch09/sections/05-limits.tex,ch09.md,no
+Figure 9.19,275,301,Keep the last count or check each report?,fig:search-recount,shared/figures/ch09/recount.tex,1,chapters/ch09/sections/05-limits.tex,ch09.md,no
+Figure 9.20,276,302,"One checkpoint, four thinking budgets",fig:search-wait,shared/figures/ch09/wait.tex,1,chapters/ch09/sections/05-limits.tex,ch09.md,no
+Figure 9.21,277,303,What is inside a 32-unit allowance?,fig:search-wallet,shared/figures/ch09/wallet.tex,1,chapters/ch09/sections/05-limits.tex,ch09.md,yes
+Figure 9.22,278,304,A separate fresh draw and a shared list,fig:search-replay,shared/figures/ch09/replay.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,yes
+Figure 9.23,279,305,Which correct answer was returned?,fig:search-hits,shared/figures/ch09/hits.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,yes
+Figure 9.24,280,306,A finite sample can reverse the comparison,fig:search-check,shared/figures/ch09/check.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,yes
+Figure 9.25,282,308,"More attempts, different winners",fig:search-curves,shared/figures/ch09/curves.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,no
+Figure 9.26,283,309,How many answers fit in the wallet?,fig:search-cost,shared/figures/ch09/cost.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,yes
+Figure 9.27,284,310,How many of the 500 MATH problems were solved?,fig:search-lightman,shared/figures/ch09/lightman.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,no
+Table 9.1,285,311,Two stages of aggregation on MATH500,tab:search-math,chapters/ch09/sections/06-pools.tex,247,chapters/ch09/sections/06-pools.tex,ch09.md,yes
+Figure 9.28,286,312,Averaging accuracy and voting on the same draws,fig:search-axes,shared/figures/ch09/axes.tex,1,chapters/ch09/sections/06-pools.tex,ch09.md,no
+Figure 10.1,293,319,Two judges disagree about the extra word,fig:feedback-pencil,shared/figures/ch10/pencil.tex,1,chapters/ch10/chapter.tex,ch10.md,no
+Figure 10.2,294,320,What the judge and the auditor see,fig:feedback-windows,shared/figures/ch10/windows.tex,1,chapters/ch10/sections/01-records.tex,ch10.md,no
+Table 10.1,294,320,Four uses of a model response,tab:feedback-use,chapters/ch10/sections/01-records.tex,18,chapters/ch10/sections/01-records.tex,ch10.md,yes
+Figure 10.3,295,321,How often each comparison occurs,fig:feedback-frequencies,shared/figures/ch10/frequencies.tex,1,chapters/ch10/sections/01-records.tex,ch10.md,yes
+Figure 10.4,296,322,Moving the reply between seats,fig:feedback-ballots,shared/figures/ch10/ballots.tex,1,chapters/ch10/sections/01-records.tex,ch10.md,no
+Figure 10.5,297,323,Which part of a critique becomes a target?,fig:feedback-erase,shared/figures/ch10/erase.tex,1,chapters/ch10/sections/02-revise.tex,ch10.md,yes
+Figure 10.6,298,324,The echo adds a single transition,fig:feedback-transition,shared/figures/ch10/transition.tex,1,chapters/ch10/sections/02-revise.tex,ch10.md,no
+Figure 10.7,299,325,The same edit moves two probabilities in opposite directions,fig:feedback-odds,shared/figures/ch10/odds.tex,1,chapters/ch10/sections/02-revise.tex,ch10.md,no
+Figure 10.8,300,326,The two stages of Constitutional AI,fig:feedback-constitution,shared/figures/ch10/constitution.tex,1,chapters/ch10/sections/02-revise.tex,ch10.md,no
+Figure 10.9,301,327,Conditioning on the two label tokens,fig:feedback-mass,shared/figures/ch10/mass.tex,1,chapters/ch10/sections/03-judge.tex,ch10.md,no
+Figure 10.10,302,328,Track one identity through two orders,fig:feedback-swap,shared/figures/ch10/swap.tex,1,chapters/ch10/sections/03-judge.tex,ch10.md,no
+Figure 10.11,303,329,Average probabilities or average log odds?,fig:feedback-shrink,shared/figures/ch10/shrink.tex,1,chapters/ch10/sections/03-judge.tex,ch10.md,no
+Figure 10.12,304,330,When a judge switches to the first slot,fig:feedback-threshold,shared/figures/ch10/threshold.tex,1,chapters/ch10/sections/03-judge.tex,ch10.md,no
+Figure 10.13,305,331,Converting decisions into training targets,fig:feedback-smooth,shared/figures/ch10/smooth.tex,1,chapters/ch10/sections/03-judge.tex,ch10.md,no
+Figure 10.14,306,332,A consistent order with inconsistent odds,fig:feedback-triangle,shared/figures/ch10/triangle.tex,1,chapters/ch10/sections/04-fit.tex,ch10.md,yes
+Figure 10.15,307,333,One comparison moves two coordinates,fig:feedback-flow,shared/figures/ch10/flow.tex,1,chapters/ch10/sections/04-fit.tex,ch10.md,no
+Figure 10.16,308,334,Where the score table misses the ballots,fig:feedback-residuals,shared/figures/ch10/residuals.tex,1,chapters/ch10/sections/04-fit.tex,ch10.md,no
+Figure 10.17,309,335,Two training paths with the same probabilities,fig:feedback-routes,shared/figures/ch10/routes.tex,1,chapters/ch10/sections/04-fit.tex,ch10.md,no
+Figure 10.18,310,336,"Changing the reference, weight or reward",fig:feedback-policies,shared/figures/ch10/policies.tex,1,chapters/ch10/sections/04-fit.tex,ch10.md,yes
+Figure 10.19,311,337,What determines which answer comes first?,fig:feedback-loops,shared/figures/ch10/loops.tex,1,chapters/ch10/sections/05-rounds.tex,ch10.md,yes
+Figure 10.20,312,338,One checkpoint plays three roles,fig:feedback-boost,shared/figures/ch10/boost.tex,1,chapters/ch10/sections/05-rounds.tex,ch10.md,no
+Figure 10.21,313,339,The round when the echo overtakes the answer,fig:feedback-crossing,shared/figures/ch10/crossing.tex,1,chapters/ch10/sections/05-rounds.tex,ch10.md,yes
+Figure 10.22,314,340,Which samples become a preference pair?,fig:feedback-extremes,shared/figures/ch10/extremes.tex,1,chapters/ch10/sections/05-rounds.tex,ch10.md,no
+Table 10.2,314,340,Answering and judging across two DPO rounds,tab:feedback-yuan,chapters/ch10/sections/05-rounds.tex,126,chapters/ch10/sections/05-rounds.tex,ch10.md,yes
+Figure 10.23,315,341,Where the logistic SPIN target comes from,fig:feedback-sources,shared/figures/ch10/sources.tex,1,chapters/ch10/sections/05-rounds.tex,ch10.md,no
+Figure 10.24,316,342,When the SPIN update contracts,fig:feedback-stability,shared/figures/ch10/stability.tex,1,chapters/ch10/sections/05-rounds.tex,ch10.md,no
+Figure 10.25,317,343,Three paths for the same passing probability,fig:feedback-paths,shared/figures/ch10/paths.tex,1,chapters/ch10/sections/05-rounds.tex,ch10.md,no
+Figure 10.26,318,344,Three tests on a single decision,fig:feedback-checks,shared/figures/ch10/checks.tex,1,chapters/ch10/sections/06-audit.tex,ch10.md,no
+Figure 10.27,319,345,How many legal answers did the ranker miss?,fig:feedback-gains,shared/figures/ch10/gains.tex,1,chapters/ch10/sections/06-audit.tex,ch10.md,no
+Figure 10.28,320,346,The cost of hiding the note,fig:feedback-ceiling,shared/figures/ch10/ceiling.tex,1,chapters/ch10/sections/06-audit.tex,ch10.md,no
+Figure 10.29,321,347,Which mistakes survive reversal?,fig:feedback-errors,shared/figures/ch10/errors.tex,1,chapters/ch10/sections/06-audit.tex,ch10.md,no
+Figure 10.30,322,348,Three separate interventions on a tied pair,fig:feedback-probes,shared/figures/ch10/probes.tex,1,chapters/ch10/sections/06-audit.tex,ch10.md,no
+Figure 10.31,323,349,Three human comparisons with different denominators,fig:feedback-lee,shared/figures/ch10/lee.tex,1,chapters/ch10/sections/06-audit.tex,ch10.md,yes
+Figure 10.32,324,350,More confidence and less useful diversity,fig:feedback-drift,shared/figures/ch10/drift.tex,1,chapters/ch10/sections/06-audit.tex,ch10.md,yes
+Figure 11.1,331,357,Eight perfect worksheets,fig:pipe-sheets,shared/figures/ch11/sheets.tex,1,chapters/ch11/chapter.tex,ch11.md,no
+Figure 11.2,332,358,Two paths out of the SFT checkpoint,fig:pipe-parents,shared/figures/ch11/parents.tex,1,chapters/ch11/sections/01-lineage.tex,ch11.md,yes
+Table 11.1,332,358,The first six draws of a training list,tab:pipe-lists,chapters/ch11/sections/01-lineage.tex,20,chapters/ch11/sections/01-lineage.tex,ch11.md,yes
+Figure 11.3,333,359,Why the runner-up loses probability,fig:pipe-tilt,shared/figures/ch11/tilt.tex,1,chapters/ch11/sections/01-lineage.tex,ch11.md,no
+Figure 11.4,334,360,One conditional distribution stays fixed,fig:pipe-fork,shared/figures/ch11/fork.tex,1,chapters/ch11/sections/01-lineage.tex,ch11.md,no
+Figure 11.5,335,361,What crosses a training boundary,fig:pipe-ledger,shared/figures/ch11/ledger.tex,1,chapters/ch11/sections/01-lineage.tex,ch11.md,no
+Figure 11.6,336,362,The best reply can still fail,fig:pipe-miss,shared/figures/ch11/miss.tex,1,chapters/ch11/sections/02-filter.tex,ch11.md,yes
+Figure 11.7,337,363,Search crosses the one-draw ceiling,fig:pipe-ceiling,shared/figures/ch11/ceiling.tex,1,chapters/ch11/sections/02-filter.tex,ch11.md,no
+Figure 11.8,338,364,A fixed acceptance coin,fig:pipe-accept,shared/figures/ch11/accept.tex,1,chapters/ch11/sections/02-filter.tex,ch11.md,yes
+Figure 11.9,339,365,Remove the hint before fitting,fig:pipe-hint,shared/figures/ch11/hint.tex,1,chapters/ch11/sections/02-filter.tex,ch11.md,no
+Figure 11.10,340,366,What one perfect minibatch changes,fig:pipe-step,shared/figures/ch11/step.tex,1,chapters/ch11/sections/02-filter.tex,ch11.md,no
+Figure 11.11,341,367,A sample and its expectation,fig:pipe-packet,shared/figures/ch11/packet.tex,1,chapters/ch11/sections/03-distill.tex,ch11.md,no
+Figure 11.12,342,368,The error left after fitting the opening,fig:pipe-floor,shared/figures/ch11/floor.tex,1,chapters/ch11/sections/03-distill.tex,ch11.md,no
+Figure 11.13,343,369,Two ways to average the continuation,fig:pipe-jensen,shared/figures/ch11/jensen.tex,1,chapters/ch11/sections/03-distill.tex,ch11.md,yes
+Figure 11.14,344,370,The hidden weight of a local loss,fig:pipe-prefix,shared/figures/ch11/prefix.tex,1,chapters/ch11/sections/03-distill.tex,ch11.md,no
+Figure 11.15,345,371,Temperature changes the target,fig:pipe-temperature,shared/figures/ch11/temperature.tex,1,chapters/ch11/sections/03-distill.tex,ch11.md,yes
+Figure 11.16,346,372,The part a sparse teacher hides,fig:pipe-tail,shared/figures/ch11/tail.tex,1,chapters/ch11/sections/03-distill.tex,ch11.md,yes
+Figure 11.17,347,373,Where the generator's weights go,fig:pipe-reset,shared/figures/ch11/reset.tex,1,chapters/ch11/sections/04-mixed.tex,ch11.md,no
+Figure 11.18,348,374,From sixteen replies to three counts,fig:pipe-counts,shared/figures/ch11/counts.tex,1,chapters/ch11/sections/04-mixed.tex,ch11.md,no
+Figure 11.19,349,375,A controlled path from reset to warm,fig:pipe-bridge,shared/figures/ch11/bridge.tex,1,chapters/ch11/sections/04-mixed.tex,ch11.md,no
+Figure 11.20,350,376,A score for the frozen branch,fig:pipe-mix,shared/figures/ch11/mix.tex,1,chapters/ch11/sections/04-mixed.tex,ch11.md,no
+Figure 11.21,351,377,The actor and the critic have different parents,fig:pipe-instruct,shared/figures/ch11/instruct.tex,1,chapters/ch11/sections/05-recipes.tex,ch11.md,no
+Figure 11.22,352,378,Selected text enters before SFT,fig:pipe-llama,shared/figures/ch11/llama.tex,1,chapters/ch11/sections/05-recipes.tex,ch11.md,no
+Figure 11.23,353,379,An upstream policy writes data for two fits,fig:pipe-rone,shared/figures/ch11/rone.tex,1,chapters/ch11/sections/05-recipes.tex,ch11.md,yes
+Figure 11.24,354,380,One parent and two extra budgets,fig:pipe-qwen,shared/figures/ch11/qwen.tex,1,chapters/ch11/sections/05-recipes.tex,ch11.md,no
+Table 11.2,354,380,Two continuations of an 8B checkpoint,tab:pipe-qwen,chapters/ch11/sections/05-recipes.tex,124,chapters/ch11/sections/05-recipes.tex,ch11.md,yes
+Figure 11.25,355,381,A valid file in the wrong role,fig:pipe-check,shared/figures/ch11/check.tex,1,chapters/ch11/sections/05-recipes.tex,ch11.md,no
+Figure 11.26,356,382,Four ways to spend an update,fig:pipe-desks,shared/figures/ch11/desks.tex,1,chapters/ch11/sections/06-train.tex,ch11.md,no
+Figure 11.27,357,383,Why the denominator loses one,fig:pipe-gradient,shared/figures/ch11/gradient.tex,1,chapters/ch11/sections/06-train.tex,ch11.md,no
+Figure 11.28,358,384,A replay with the same next draw,fig:pipe-restart,shared/figures/ch11/restart.tex,1,chapters/ch11/sections/06-train.tex,ch11.md,no
+Figure 11.29,359,385,One-draw success over four rounds,fig:pipe-race,shared/figures/ch11/race.tex,1,chapters/ch11/sections/06-train.tex,ch11.md,no
+Figure 11.30,360,386,Sixteen paired differences,fig:pipe-paired,shared/figures/ch11/paired.tex,1,chapters/ch11/sections/06-train.tex,ch11.md,no
+Figure 11.31,361,387,Two requirements with no common solution,fig:pipe-gate,shared/figures/ch11/gate.tex,1,chapters/ch11/sections/06-train.tex,ch11.md,yes
+Figure 12.1,368,394,The missing audience,fig:eval-seat,shared/figures/ch12/seat.tex,1,chapters/ch12/chapter.tex,ch12.md,no
+Figure 12.2,369,395,One logged decision,fig:eval-records,shared/figures/ch12/records.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,no
+Figure 12.3,370,396,Two tasks reach the same input,fig:eval-collapse,shared/figures/ch12/collapse.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,no
+Figure 12.4,371,397,Which signal rewards the repeated word?,fig:eval-graders,shared/figures/ch12/graders.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,no
+Table 12.1,371,397,What the seven checks establish,tab:eval-checks,chapters/ch12/sections/01-protocol.tex,92,chapters/ch12/sections/01-protocol.tex,ch12.md,yes
+Figure 12.5,372,398,Two forecasts with equal accuracy,fig:eval-calibration,shared/figures/ch12/calibration.tex,1,chapters/ch12/sections/01-protocol.tex,ch12.md,yes
+Figure 12.6,373,399,A new test after an exact replay,fig:eval-replay,shared/figures/ch12/replay.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,no
+Figure 12.7,374,400,A coupling that makes passes nested,fig:eval-ruler,shared/figures/ch12/ruler.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,no
+Figure 12.8,375,401,Where an extra trial helps,fig:eval-levels,shared/figures/ch12/levels.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,yes
+Figure 12.9,376,402,Differences and an equivalence band,fig:eval-interval,shared/figures/ch12/interval.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,no
+Figure 12.10,377,403,Two panels with different questions,fig:eval-panels,shared/figures/ch12/panels.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,no
+Figure 12.11,378,404,Agreement depends on the retained votes,fig:eval-ties,shared/figures/ch12/ties.tex,1,chapters/ch12/sections/02-paired.tex,ch12.md,no
+Figure 12.12,379,405,A reversal at the selector,fig:eval-cross,shared/figures/ch12/cross.tex,1,chapters/ch12/sections/03-pressure.tex,ch12.md,yes
+Figure 12.13,380,406,An extra proposal can lose the contest,fig:eval-peak,shared/figures/ch12/peak.tex,1,chapters/ch12/sections/03-pressure.tex,ch12.md,yes
+Figure 12.14,381,407,The same opening helps and hurts,fig:eval-hump,shared/figures/ch12/hump.tex,1,chapters/ch12/sections/03-pressure.tex,ch12.md,yes
+Figure 12.15,382,408,Independent quality against proxy reward,fig:eval-frontier,shared/figures/ch12/frontier.tex,1,chapters/ch12/sections/03-pressure.tex,ch12.md,no
+Figure 12.16,383,409,Read the two KL scales separately,fig:eval-axes,shared/figures/ch12/axes.tex,1,chapters/ch12/sections/03-pressure.tex,ch12.md,no
+Figure 12.17,384,410,Separate length from a counted word,fig:eval-probes,shared/figures/ch12/probes.tex,1,chapters/ch12/sections/03-pressure.tex,ch12.md,no
+Figure 12.18,385,411,A proposal can be charged twice,fig:eval-charges,shared/figures/ch12/charges.tex,1,chapters/ch12/sections/04-costs.tex,ch12.md,yes
+Figure 12.19,386,412,When can the next attempt be skipped?,fig:eval-stop,shared/figures/ch12/stop.tex,1,chapters/ch12/sections/04-costs.tex,ch12.md,no
+Figure 12.20,387,413,When repeated search costs more than training,fig:eval-pay,shared/figures/ch12/pay.tex,1,chapters/ch12/sections/04-costs.tex,ch12.md,yes
+Figure 12.21,388,414,Concurrent work and peak memory,fig:eval-memory,shared/figures/ch12/memory.tex,1,chapters/ch12/sections/04-costs.tex,ch12.md,no
+Figure 12.22,389,415,Possible but unlikely to be observed,fig:eval-rare,shared/figures/ch12/rare.tex,1,chapters/ch12/sections/05-transfer.tex,ch12.md,no
+Figure 12.23,390,416,A crossover with unchanged support,fig:eval-crossover,shared/figures/ch12/crossover.tex,1,chapters/ch12/sections/05-transfer.tex,ch12.md,yes
+Figure 12.24,391,417,Does the selector see the intermediate step?,fig:eval-certify,shared/figures/ch12/certify.tex,1,chapters/ch12/sections/05-transfer.tex,ch12.md,no
+Figure 12.25,392,418,A reward direction invisible to the optimizer,fig:eval-null,shared/figures/ch12/null.tex,1,chapters/ch12/sections/05-transfer.tex,ch12.md,yes
+Figure 12.26,393,419,How much of the gap was recovered?,fig:eval-weak,shared/figures/ch12/weak.tex,1,chapters/ch12/sections/05-transfer.tex,ch12.md,no
+Figure 12.27,394,420,Two implementations of one child policy,fig:eval-lift,shared/figures/ch12/lift.tex,1,chapters/ch12/sections/05-transfer.tex,ch12.md,no
+Figure 12.28,395,421,Filling in the missing cell,fig:eval-answer,shared/figures/ch12/answer.tex,1,chapters/ch12/sections/05-transfer.tex,ch12.md,no
+Figure 12.29,396,422,One input cannot request two different answers,fig:eval-ceiling,shared/figures/ch12/ceiling.tex,1,chapters/ch12/sections/06-decide.tex,ch12.md,no
+Figure 12.30,397,423,"One new parameter, one supplied bit",fig:eval-bit,shared/figures/ch12/bit.tex,1,chapters/ch12/sections/06-decide.tex,ch12.md,no
+Figure 12.31,398,424,The four cells before and after the extra bit,fig:eval-grid,shared/figures/ch12/grid.tex,1,chapters/ch12/sections/06-decide.tex,ch12.md,no
+Figure 12.32,399,425,Two denominators for the same reply,fig:eval-raw,shared/figures/ch12/raw.tex,1,chapters/ch12/sections/06-decide.tex,ch12.md,no
+Figure 12.33,400,426,What the audit files preserve,fig:eval-saved,shared/figures/ch12/saved.tex,1,chapters/ch12/sections/06-decide.tex,ch12.md,yes
+Table 12.2,401,427,Choosing among the four saved students,tab:eval-choice,chapters/ch12/sections/06-decide.tex,187,chapters/ch12/sections/06-decide.tex,ch12.md,yes
+Figure 12.34,401,427,The decision changes with the loss,fig:eval-choice,shared/figures/ch12/choice.tex,1,chapters/ch12/sections/06-decide.tex,ch12.md,yes
+Figure 12.35,402,428,Three questions to take to another model,fig:eval-close,shared/figures/ch12/close.tex,1,chapters/ch12/sections/06-decide.tex,ch12.md,no

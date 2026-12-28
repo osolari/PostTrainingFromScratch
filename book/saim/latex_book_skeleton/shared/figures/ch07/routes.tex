@@ -4,16 +4,14 @@
 \node[draw=Rule,minimum width=22mm] (v) at (0,12) {Votes};
 \node[draw=Secondary,align=center] (r) at (31,0) {Count\\head};
 \node[draw=Rule,align=center] (draw) at (31,-19) {Draws};
-\draw[->,Secondary] (v)|-(r);
+\draw[->,Secondary,dashed] (v)|-(r);
 \draw[->,Secondary] (draw)--(r);
-\foreach \y/\txt/\name in {24/Pair margins/DPO,10/Critic and GAE/PPO,-4/Other returns/RLOO,-18/Group weights/GRPO}{
+\foreach \y/\txt/\name in {24/Pair margins/DPO,10/Critic and GAE/PPO,-4/Other draws as baseline/RLOO,-18/Group weights/GRPO}{
 \node[fill=SAIMLavenderLight,minimum width=35mm,minimum height=9mm] (a) at (77,\y) {\txt};
 \node[draw=Primary,minimum width=20mm,minimum height=9mm] (b) at (117,\y) {\name};
 \draw[->,Primary] (a)--(b);
 \ifnum\y=24\draw[->,Primary] (v)|-(a);\else\draw[->,Secondary] (r.east)--(a.west);\fi}
 \end{tikzpicture}
-\caption[Where each method gets its learning signal]{The constructed votes are the only fitted
-supervision. The top route uses stored comparisons. The other
-three draw from the evolving policy and use the fixed count head.}
+\caption[Where each method gets its learning signal]{DPO uses the votes directly. The dashed arrow fits the count head once. The three online methods use it to score new draws from the evolving policy.}
 \label{fig:group-routes}
 \end{figure}

@@ -26,7 +26,7 @@
 \draw[Primary,very thick] plot coordinates {(0.000,0.000) (2.875,2.226) (5.750,10.281) (8.625,12.258) (11.500,14.064) (14.375,15.000) (17.250,16.485) (20.125,17.930) (23.000,19.902) (25.875,21.806) (28.750,23.189) (31.625,23.905) (34.500,24.050) (37.375,24.207) (40.250,24.283) (43.125,24.291) (46.000,24.240)};
 \end{scope}
 \begin{scope}[shift={(0,54)}]
-\node[font=\small\bfseries] at (23,38) {Predictions};
+\node[font=\small\bfseries] at (23,38) {Length with stop};
 \foreach \x/\t in {0/0,23/8,46/16}{
  \draw[Rule] (\x,0)--(\x,31);
  \node[below] at (\x,0) {$\t$};
@@ -38,7 +38,7 @@
 \draw[Primary,very thick] plot coordinates {(0.000,2.683) (2.875,3.565) (5.750,5.109) (8.625,6.110) (11.500,7.833) (14.375,9.705) (17.250,11.653) (20.125,13.979) (23.000,16.556) (25.875,18.649) (28.750,20.054) (31.625,20.871) (34.500,20.983) (37.375,21.095) (40.250,21.120) (43.125,21.116) (46.000,21.104)};
 \end{scope}
 \begin{scope}[shift={(71,54)}]
-\node[font=\small\bfseries] at (23,38) {Exact hit};
+\node[font=\small\bfseries] at (23,38) {Exact hit $p_M$};
 \foreach \x/\t in {0/0,23/8,46/16}{
  \draw[Rule] (\x,0)--(\x,31);
  \node[below] at (\x,0) {$\t$};
@@ -62,7 +62,7 @@
 \draw[Secondary,very thick] plot coordinates {(0.000,26.141) (2.875,25.674) (5.750,24.590) (8.625,23.501) (11.500,21.524) (14.375,19.289) (17.250,16.997) (20.125,14.188) (23.000,11.108) (25.875,8.647) (28.750,7.033) (31.625,6.062) (34.500,5.940) (37.375,5.816) (40.250,5.796) (43.125,5.800) (46.000,5.797)};
 \end{scope}
 \begin{scope}[shift={(71,0)}]
-\node[font=\small\bfseries] at (23,38) {Ice mass};
+\node[font=\small\bfseries] at (23,38) {Ice mass $p_I$};
 \foreach \x/\t in {0/0,23/8,46/16}{
  \draw[Rule] (\x,0)--(\x,31);
  \node[below] at (\x,0) {$\t$};
@@ -82,7 +82,7 @@
  }
 }
 \end{tikzpicture}
-\caption[Six readings of one training run]{\MeasuredTag\quad Four
+\caption[Six measurements across training seeds]{\MeasuredTag\quad Four
 epochs per round. Horizontal axes give completed rounds, with 32
 draws in each. Lines connect the mean of the exact readings at every
 round over 16 seeds. Circles mark round four, the peak in mean hits.

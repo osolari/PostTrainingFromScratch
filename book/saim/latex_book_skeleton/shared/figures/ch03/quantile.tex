@@ -16,11 +16,14 @@
 \draw[arrPrimary] (26,20)--(64,14);
 \node[anchor=east] at (-1,0) {$0$};
 \node[anchor=east] at (-1,40) {$5$};
+\node[anchor=north] at (0,-1) {$0$};
+\node[anchor=north] at (125,-1) {$1$};
+\draw[Ink] (120,0)--(120,-.8)--(123,-2);
 \draw[Ink] (0,40)--(0,0)--(120,0);
 \end{tikzpicture}
 \caption[What is lost when a continuous draw becomes a reply?]{For
-$N=5$ the curve is $5u^4$ on $[0,1]$. Each interval has width $q_y$
-in score order. Replacing the curve by its average preserves the
-mass of each interval.}
+$N=5$ the curve is $5u^4$ on $[0,1]$. In score order, each interval has width $q_y$
+and mean height $q_5(y)/q_y$. The area of the rectangle is exactly
+the probability of returning $y$.}
 \label{fig:rm-quantile}
 \end{figure}

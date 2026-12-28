@@ -15,8 +15,10 @@
 \node[anchor=east,Secondary] at (87,6) {RL};
 \node[anchor=west,Primary] at (96.4,6) {Filter};
 \node[anchor=west] at (0,51) {Pass probability};
-\node[Primary] at (70,51) {Count winner of four};
+\node[Primary] at (93,51) {Count winner of four};
 \node[Secondary] at (91,17) {One draw};
+\draw[->,Secondary] (91,20)--(91,34.5);
+\draw[->,Primary] (93,48.5)--(93,40.5);
 \node at (55,-10) {Opening probability $h$};
 \end{tikzpicture}
 \caption[The same opening helps and hurts]{\MeasuredTag\quad The curves hold $e$ fixed. The short bars show the ranges of $h$ across the sixteen final checkpoints per method. Past the dot a higher $h$ helps one draw and hurts selection by~count.}

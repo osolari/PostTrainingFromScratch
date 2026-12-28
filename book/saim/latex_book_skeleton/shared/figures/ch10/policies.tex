@@ -2,7 +2,7 @@
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
 \foreach \x/\s in {0/0,50/{0.5},100/1}{\draw[Rule](\x,3)--(\x,-43);\node[above] at (\x,3){\s};}
-\foreach \y/\n/\a/\b/\c in {0/Revised/56.1614/1.7685/Primary,-10/{BT and DPO}/85.5313/1.185/Primary,-20/Uniform/89.4844/1.1281/Primary,-30/{SFT ref}/84.2881/1.2001/Primary,-40/{Old count}/71.566/13.5212/Primary}{
+\foreach \y/\n/\a/\b/\c in {0/Revised/56.1614/1.7685/Primary,-10/{BT and DPO}/85.5313/1.185/Primary,-20/{Equal edge weights}/89.4844/1.1281/Primary,-30/{SFT ref}/84.2881/1.2001/Primary,-40/{Old count}/71.566/13.5212/Primary}{
 \node[left] at (-1,\y){\n};
 \fill[\c] (0,\y-3) rectangle (\a,\y+3);
 \fill[Negative] (\a,\y-3) rectangle ++(\b,6);

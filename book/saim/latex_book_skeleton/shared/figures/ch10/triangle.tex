@@ -5,7 +5,7 @@
 \node[draw=Primary,circle,minimum size=10mm,fill=PrimaryWash] (\id) at (\x,\y) {$\id$};}
 \draw[thick,->,Primary] (M)--node[above,sloped]{Odds $5:1$}(D);
 \draw[thick,->,Primary] (D)--node[above,sloped]{Odds $5:1$}(O);
-\draw[thick,->,Negative] (M)--node[above] {Direct vote $5:1$}(O);
+\draw[thick,->,Negative] (M)--node[above] {Smoothed odds $5:1$}(O);
 \node[Muted] at (51,-7) {Via $D$ the implied odds are $25:1$};
 \end{tikzpicture}
 \caption[A consistent order with inconsistent odds]{\IllustrativeTag\quad Arrows point from winner to loser. A Bradley--Terry model multiplies odds along a path. Smoothing each judgment separately need not respect that constraint.}

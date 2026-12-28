@@ -2,11 +2,11 @@
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
 \draw[->] (0,0)--(118,0);
-\foreach \x/\a in {0/0,73.37/0.655,92.42/0.825,112/1}{
+\foreach \x/\a in {0/0,73.38/0.655,92.42/0.825,112/1}{
 \draw (\x,1)--(\x,-1) node[below] {$\a$};}
-\draw[Secondary,line width=2.2mm] (0,12)--(73.37,12);
+\draw[Secondary,line width=2.2mm] (0,12)--(73.38,12);
 \draw[Primary,line width=2.2mm] (92.42,12)--(112,12);
-\foreach \x in {73.37,92.42}{\draw[Muted,dashed] (\x,1)--(\x,11);}
+\foreach \x in {73.38,92.42}{\draw[Muted,dashed] (\x,1)--(\x,11);}
 \node[Secondary] at (36,20) {Echo at most $2\%$};
 \node[Primary] at (103,20) {Pass at least $80\%$};
 \node at (56,-11) {Probability $\omega_A$ of opening with \tok{Air}};

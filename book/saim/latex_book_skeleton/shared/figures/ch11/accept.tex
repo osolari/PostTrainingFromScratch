@@ -4,10 +4,10 @@
 \node[draw=Primary] (g) at (8,0) {$Y\sim p$};
 \node[draw=Primary] (c) at (48,0) {Coin $a_Y$};
 \draw[->] (g)--(c);
-\foreach \y/\a/\b in {10/{A(p)}/{Keep from $h$},-10/{1-A(p)}/{Discard}}{
+\foreach \y/\a/\b in {10/{a_Y}/{Keep $Y$},-10/{1-a_Y}/{Discard}}{
 \node[draw=Secondary,minimum width=31mm] (b) at (112,\y) {\b};
 \draw[->] (c)--node[midway,sloped,above] {$\a$} (b);}
 \end{tikzpicture}
-\caption[A fixed acceptance coin]{\IllustrativeTag\quad The coin depends only on the current reply. Expected log likelihood gain under the old accepted law bounds the change in log acceptance from below.}
+\caption[A fixed acceptance coin]{\IllustrativeTag\quad Given $Y$, keep it with probability $a_Y$. Averaging over draws gives $A(p)=\sum_i p_i a_i$. For $A(p)>0$ the kept replies have law $h_i=p_i a_i/A(p)$.}
 \label{fig:pipe-accept}
 \end{figure}

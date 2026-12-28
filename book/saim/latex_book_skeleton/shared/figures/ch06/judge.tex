@@ -11,12 +11,13 @@
  \node[below] at (\x,0) {$\v$};
 }
 \fill[Secondary] (1,41) rectangle ++(6,3);
-\node[right] at (9,42.5) {Win over $D$};
+\node[right] at (9,42.5) {$M$ beats $D$};
 \fill[Primary] (51,41) rectangle ++(6,3);
 \node[right] at (59,42.5) {Generate $M$ given $H$};
 \end{tikzpicture}
 \caption[A win probability and a generation probability]{\MeasuredTag\quad
-Read both bars on the same scale. The upper bar compares
-reference-relative odds. The lower bar describes generation.}
+The upper bar shows the implicit judge's probability of preferring
+$M$ to $D$. The lower bar shows how often the policy chooses $M$
+after the opening $H$.}
 \label{fig:dpo-judge}
 \end{figure}

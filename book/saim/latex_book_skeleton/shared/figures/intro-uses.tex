@@ -13,12 +13,12 @@
 \node[pathlabel] at (51,12) {Return};
 \node[pathlabel] at (51,0) {Imitate};
 \node[pathlabel] at (51,-12) {Use RL};
-\node[labeltext] at (70,12) {Return $Y_1$ on a tie. Keep the policy fixed.};
+\node[labeltext] at (70,12) {Choose $Y_1$ over $Y_3$ by order of arrival.};
 \node[labeltext] at (70,0) {Fit the tokens of $Y_1$ and $Y_3$ by SFT.};
 \node[labeltext] at (70,-12) {Weight $\nabla_\theta\log\pi_\theta(Y_i\mid x)$ by $R_i-b_i$.};
 \end{tikzpicture}
 \caption[Three uses of the same scored samples]{The three rewards are
-$(1,0,1)$. The return rule breaks ties by generation order. Only the
-last two procedures change the weights.}
+$(1,0,1)$. The return rule breaks ties by generation order. Only imitation and RL update
+the policy. Leave-one-out weights here are $(1/2,-1,1/2)$.}
 \label{fig:intro-uses}
 \end{figure}

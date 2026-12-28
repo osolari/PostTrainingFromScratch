@@ -3,8 +3,8 @@
 \input{shared/figures/post-training-map}
 \caption[How post-training methods share data and rewards]{Solid arrows follow records to their uses. Dashed arrows show
 where models can supply examples or judgments. People can supply both.
-The same score can select a reply, create a training example or weight
-a policy gradient. Only the last use implements RL. Numbers identify
-the families on the next page.}
+From scored samples, trace four paths. Select a reply, filter targets for
+SFT, form new preferences or weight an RL update. The numbers identify
+the five families on the next page.}
 \label{fig:intro-families}
 \end{figure}

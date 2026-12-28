@@ -1,18 +1,25 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \x in {75,77,79,81,83,85}{
- \draw[Rule] ({(\x-75)*10},-5)--++(0,40);
- \node[below] at ({(\x-75)*10},-5) {$\x$};
+\foreach \x in {0,25,50,75,100}{
+ \draw[Rule] (.73*\x,-4)--++(0,40);
+ \node[below] at (.73*\x,-4) {$\x$};
 }
-\foreach \y/\s/\v/\u in {30/strict/81.74617/83.20814,20/loose/81.27872/83.94068,10/bonus/81.77872/83.91888,0/count/76.11283/82.31409}{
-\node[anchor=east] at (-2,\y) {\tok{\s}};
-\fill[Primary] (0,\y-3.2) rectangle ({10*(\v-75)},\y+3.2);
-\fill[Negative] ({10*(\v-75)},\y-3.2) rectangle ({10*(\u-75)},\y+3.2);
+\foreach \y/\s/\v/\u in {32/strict/81.74617/83.20814,24/loose/81.27872/83.94068,16/bonus/81.77872/83.91888,8/count/76.11283/82.31409,0/length/52.74667/53.69714}{
+ \node[anchor=east] at (-2,\y) {\tok{\s}};
+ \fill[Primary] (0,\y-2.6) rectangle (.73*\v,\y+2.6);
+ \fill[Negative] (.73*\v,\y-2.6) rectangle (.73*\u,\y+2.6);
+ \pgfmathsetmacro{\echoPct}{\u-\v}
+ \foreach \x/\n/\col in {84/\v/Primary,101/\echoPct/Negative,118/\u/Ink}{
+  \node[\col] at (\x,\y) {$\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\n}$};
+ }
 }
-\node[Primary] at (29,42) {Original $M$};
-\node[Negative] at (73,42) {Echo $D$};
+\node[Muted] at (36.5,40) {Accepted by $L$ (\%)};
+\node[Primary] at (84,40) {$p_M$};
+\node[Negative] at (101,40) {$p_D$};
+\node at (118,40) {$p_M+p_D$};
 \end{tikzpicture}
-\caption[What the loose test counts as success]{\MeasuredTag\quad Mean percentage accepted by $L$ at 512 attempts. The axis begins at $75\%$ to show the difference. Each red segment is the probability of an extra \tok{Air}.}
+\caption[What the loose test counts as success]{\MeasuredTag\quad
+Mean percentages after 512 attempts per seed. Each red segment adds false positives $D$ to true passes $M$. Totals are rounded independently.}
 \label{fig:rlvr-split}
 \end{figure}

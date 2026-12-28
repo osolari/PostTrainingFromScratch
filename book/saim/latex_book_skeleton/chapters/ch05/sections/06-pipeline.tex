@@ -17,14 +17,14 @@ for.}
 \label{tab:ppo-budget}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
 \toprule
-Setting & Draws & Epochs & Steps & Change from four\\
+Setting & Draws & Epochs per round & Steps & Change from four\\
 \midrule
 One & 512 & 1 & 64 & Less reuse\\
 Four & 512 & 4 & 256 & Baseline\\
 Sixteen & 512 & 16 & 1,024 & More reuse\\
 Unclipped & 512 & 4 & 256 & No ratio clipping\\
 Guard & 512 & 4 & 256 & Change the score of $D$\\
-Mix & 512 & 4 & 256 & Add likelihood updates\\
+Mix & 512 & 4 & 256 & Add likelihood term\\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -48,7 +48,7 @@ Guard and to Chapter~\ref{ch:control}'s count optimum for all other
 runs, including~Mix.
 
 \clearpage
-\subsection*{Follow the same run in six measurements}
+\subsection*{Follow six measurements across training seeds}
 
 \input{shared/figures/ch05/dashboard}
 

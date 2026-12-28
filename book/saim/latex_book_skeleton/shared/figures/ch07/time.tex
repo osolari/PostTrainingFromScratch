@@ -1,7 +1,7 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \x/\y/\id/\s in {0/24/past/Past mean,48/24/draw/Current group,103/24/grad/Gradient,48/0/new/Updated mean,103/0/future/Next group}{
+\foreach \x/\y/\id/\s in {0/24/past/Past mean,48/24/draw/Current group,103/24/grad/This gradient,48/0/new/Updated mean,103/0/future/Next gradient}{
 \node[draw=Rule,fill=SAIMLavenderLight,minimum width=31mm,minimum height=9mm] (\id) at (\x,\y) {\s};}
 \draw[->,Primary] (draw)--(grad);
 \draw[->,Primary] (past.north)--++(0,6)-|(grad.north);

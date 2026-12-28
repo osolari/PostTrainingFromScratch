@@ -3,7 +3,7 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
 \foreach \x/\s/\lab/\col in {0/b/Old/Muted,53/p/Current/Primary,106/q/Reference/Muted}{
 \node[draw=\col,minimum width=28mm,minimum height=9mm] (\s) at (\x,22) {\lab\quad $\s_{it}$};}
-\node[fill=SAIMLavenderLight,minimum width=43mm,minimum height=10mm] (C) at (25,1) {Clip $p_{it}/b_{it}$};
+\node[fill=SAIMLavenderLight,minimum width=43mm,minimum height=10mm] (C) at (25,1) {Gain via $p_{it}/b_{it}$};
 \node[fill=SAIMLavenderLight,minimum width=43mm,minimum height=10mm] (K) at (81,1) {Penalize via $q_{it}/p_{it}$};
 \draw[->,Muted] (b)--(C);\draw[->,Muted] (q)--(K);
 \draw[->,Primary,thick] (p)--(C);\draw[->,Primary,thick] (p)--(K);

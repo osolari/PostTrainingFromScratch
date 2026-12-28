@@ -52,7 +52,7 @@ class PlottedStudy(unittest.TestCase):
             self.assertAlmostEqual(float(diff), 100*(strict[int(i)]-count[int(i)]),
                                    delta=5.01e-6)
         bars = re.findall(r"\d+/([a-z]+)/([\d.]+)/([\d.]+)", source("split"))
-        self.assertEqual(len(bars), 4)
+        self.assertCountEqual([a for a, _, _ in bars], ["strict", "loose", "bonus", "count", "length"])
         for a, m, l in bars:
             hit = self.mean(a, "M")
             self.assertAlmostEqual(float(m), 100*hit, delta=5.01e-6)

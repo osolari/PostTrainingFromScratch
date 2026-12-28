@@ -10,10 +10,10 @@
  \fill[Secondary] (\x,{12*(\y-75)}) circle(1.5mm);
  \fill[Primary] (\x+33,{12*(\v-75)}) circle(1.5mm);
  \node[Secondary,below] at (\x,-2) {One};
- \node[Primary,below] at (\x+33,-2) {Best of 4};}
+ \node[Primary,below] at (\x+33,-2) {Count, 4 draws};}
 \node at (26,43) {Sampled};
 \node at (95,43) {Exact};
 \end{tikzpicture}
-\caption[A finite sample can reverse the comparison]{\MeasuredTag\quad Count-trained policies. The left panel uses fresh samples and four-draw lists. The right panel sums the exact laws of the same 16 frozen policies. The shared vertical scale shows percent correct.}
+\caption[A finite sample can reverse the comparison]{\MeasuredTag\quad Count-trained policies. Compare one draw with the highest count score among four. The sampled percent correct falls, but the exact mean over the same 16 policies rises.}
 \label{fig:search-check}
 \end{figure}

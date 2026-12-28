@@ -1,11 +1,11 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \x/\s/\v/\c in {0/{Labeler}/{78.0\%}/{Same pairs},47/{Reward model}/{74.2\%}/{Held pairs},94/{RL policy}/{50.0\%}/{New replies}}{
+\foreach \x/\s/\v/\c in {0/{Labeler}/{78.0\%}/{Training subset},47/{Reward model}/{74.2\%}/{Held-out pairs},94/{RL policy}/{50.0\%}/{New replies}}{
 \node[Muted] at (\x,15){\s};
 \node[draw=Primary,minimum width=37mm,minimum height=14mm,fill=PrimaryWash] at (\x,0){\large\textbf{\v}};
 \node at (\x,-13){\c};}
 \end{tikzpicture}
-\caption[Three human comparisons with different denominators]{\ExternalTag\quad Summarization in \citet[Tables~1, 2 and 5]{rlaif}. The first two percentages are agreement rates with human preferences. The third is a human win rate against the RLHF policy.}
+\caption[Three human comparisons with different denominators]{\ExternalTag\quad Summarization in \citet[Tables~1, 2 and 5]{rlaif}. The first two percentages are agreement rates with human preferences. The third is the fraction of human votes for the RLAIF policy over RLHF.}
 \label{fig:feedback-lee}
 \end{figure}

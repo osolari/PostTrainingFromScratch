@@ -1,7 +1,7 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\small]
-\foreach \x/\labeltext/\a/\b in {19/A_1/x/H,65/A_2/H/s_3,111/{A_{3:T}}/s_3/{\rm end}}{
+\foreach \x/\labeltext/\a/\b in {19/A^b_1/x/H,65/A^b_2/H/s_3,111/{\sum_{t=3}^T A^b_t}/s_3/{\rm end}}{
  \node[text=Primary] at (\x,16) {$\labeltext$};
  \node[rounded corners,fill=SAIMLavenderLight,minimum width=42mm,minimum height=10mm] at (\x,6) {$-V^b(\a)+V^b(\b)$};
 }

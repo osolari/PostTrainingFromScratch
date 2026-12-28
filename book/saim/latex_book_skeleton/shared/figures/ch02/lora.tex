@@ -17,8 +17,8 @@
 \draw[arr] (add)--(z);
 \node[dim] at (66,-25) {Trainable branch};
 \end{tikzpicture}
-\caption[Two paths from the context to the logits]{The frozen path
-retains its original prediction. At rank one the lower path sends just
-one scalar between the two factors. The paths add before the softmax.}
+\caption[Two paths from the context to the logits]{The two paths give
+$z=M_0h+\gamma BAh$ before softmax. At rank one a single scalar $Ah$
+controls the size and sign of the correction along $B$.}
 \label{fig:lora}
 \end{figure}

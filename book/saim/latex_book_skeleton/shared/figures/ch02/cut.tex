@@ -7,10 +7,12 @@
 \node[block,fill=PositivePale,text=Positive!75!black] (e) at (95,11) {End of turn};
 \node[block,fill=SecondaryPale,text=Secondary] (w) at (95,0) {\texttt{around}};
 \node[block,fill=LightPanel,text=Ink] (a) at (95,-11) {Unobserved};
-\foreach \y/\n/\t in {11/e/Short reply,0/w/Long reply,-11/a/Cut file}{
+\foreach \y/\n/\t in {11/e/Short reply,0/w/Long reply}{
  \draw[arrPrimary,rounded corners=2pt] (p.east) -- (63,0) |- (\n.west);
  \node[anchor=west] at (111,\y) {\t};
 }
+\draw[Negative,rounded corners=2pt] (63,0) |- (77,-11);
+\node[anchor=west] at (111,-11) {Cut file};
 \draw[Negative,dashed,line width=.8pt] (77,-15)--(77,-7);
 \end{tikzpicture}
 \caption[Three endings to one prefix]{The first two records give

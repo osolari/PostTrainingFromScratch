@@ -8,11 +8,12 @@
 \foreach \y/\v/\col/\lab in {27/.15330/Muted/Reference,17/.03431/Primary/PPO,7/.08598/Secondary/Mix}{
  \node[anchor=east] at (-1,\y) {\lab};
  \fill[\col] (0,\y-3) rectangle (687.5*\v,\y+3);
+ \node[text=white,anchor=east,inner xsep=2mm] at (687.5*\v,\y) {$\v$};
 }
 \end{tikzpicture}
 \caption[Probability retained on the ice sentence]{\MeasuredTag\quad
-The lower two bars give seed means after 512 child replies and 256
-updates. The mixed run also uses the original three sentences in
-every update.}
+Ice probability $p_I$ on the child menu. The lower bars average 16
+seeds after 512 draws and 256 updates. Mix also uses the three
+original sentences at every step.}
 \label{fig:ppo-ice}
 \end{figure}

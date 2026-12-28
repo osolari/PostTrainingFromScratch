@@ -24,7 +24,7 @@ Fresh replies & 0 & $16\times32=512$\\
 Policy inputs per update & 6 counted pairs & 8 sampled replies\\
 Policy variables & 5 offsets & 5 logits\\
 Fitted critic entries & 0 & 2\\
-Step size & 1 & 0.25 with norm cap\\
+Step size & 1 & 0.25, norm cap 0.5\\
 \bottomrule
 \end{tabular*}
 \end{table}
@@ -276,7 +276,7 @@ use different models, evaluators and horizontal axes.}
 Task & IMDb continuation & Reddit summarization\\
 Base & GPT-2 large & GPT-J, 6B\\
 Horizontal & KL to SFT & Sampling temperature\\
-Vertical & Sentiment reward & Wins against reference\\
+Vertical & Mean sentiment reward & Win rate vs. human summary\\
 Evaluator & Sentiment classifier & GPT-4\\
 \bottomrule
 \end{tabular*}

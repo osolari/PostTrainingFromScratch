@@ -7,11 +7,11 @@
 \draw[Primary,thick] (0,15.26525)--(96,40.577) node[right]{Fit};
 \draw[Secondary,thick,dashed] (0,0)--(96,44.28) node[right]{Early};
 \draw[Muted,thick] (0,0)--(76.8,55.0) node[right]{Batch};
-\foreach \x/\y in {33.735/24.17,77.26/35.64}{
+\foreach \x/\y in {33.733/24.159,77.259/35.635}{
 \draw[Muted,dotted] (\x,0)--(\x,\y);\fill[Primary] (\x,\y) circle(1.1);}
 \node[anchor=west] at (0,63) {Total work (assumed units)};
 \node at (48,-10) {Requests};
 \end{tikzpicture}
-\caption[When repeated search costs more than training]{\IllustrativeTag\quad Match mean success first. The two intersections use identical training costs. Full batches spend more per request and reach the crossover sooner. The batch line stops near 4,000 units.}
+\caption[When repeated search costs more than training]{\IllustrativeTag\quad Equal mean success and unit prices. The dots mark cost equality. Fitting first becomes strictly cheaper at 106 requests against full batches and 242 against early stopping.}
 \label{fig:eval-pay}
 \end{figure}

@@ -4,10 +4,10 @@
 \foreach \x/\y/\id/\s in {4/0/X/{Start\\$.53487$},58/11/H/{Air\\$.96865$},58/-13/O/{Rayleigh or Ice\\$0$},117/22/M/{spreads\\$1$},117/0/D/{Air again\\$0$}}{
  \node[align=center,draw=Primary,minimum width=24mm,minimum height=12mm,rounded corners=2pt] (\id) at (\x,\y) {\s};}
 \draw[->,Primary,thick] (X)--node[above,sloped] {$ .55217$}(H);
-\draw[->,Muted] (X)--(O);
+\draw[->,Muted] (X)--node[below,sloped] {$ .44783$}(O);
 \draw[->,Primary,thick] (H)--node[above,sloped] {$ .96865$}(M);
 \draw[->,Negative] (H)--node[below,sloped] {$ .03135$}(D);
 \end{tikzpicture}
-\caption[After Air, which completions can still pass?]{Exact SFT continuation values. The same edge probabilities apply after either note. A terminal one in this diagram concerns the words alone.}
+\caption[After Air, which completions can still pass?]{Edges give transition probabilities. Boxes give the chance of passing the word check under SFT. Neither depends on the note.}
 \label{fig:search-value}
 \end{figure}

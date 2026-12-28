@@ -131,6 +131,7 @@ With PyTorch installed, run `python3 book/saim/ch08/check_with_torch.py` to chec
 - The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
 - The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
 - The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
+- The [figure and table review](reports/C021/README.md) includes a [page and source index](reports/C021/visuals.csv) and instructions for generating the offline viewer. Each of the 286 figures and 22 tables has a separate note.
 - The [citation review](reports/C020/README.md) checks the claims in each chapter against the sources. Use the [citation index](reports/C020/citations.csv) to look up a passage by page and the [source register](reports/C020/sources.csv) to find the edition cited.
 - The [mathematical review](reports/C019/README.md) derives the results in the introduction and all 72 sections. The [index](reports/C019/results.csv) links each numbered equation and formal result to its source, printed page and review.
 - The [exercise review](reports/C018/README.md) covers all 180 questions and worked solutions. The [exercise index](reports/C018/exercises.csv) gives page numbers and revision status for each pair.

@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Figures and tables · Post-Training from Scratch</title>
+<style>
+:root{color-scheme:light;--purple:#341474;--ink:#1c1532;--muted:#58536d;--teal:#1b6049;--line:#dcd9e8}
+*{box-sizing:border-box}body{margin:0;background:#f6f5fa;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1430px;margin:auto;padding:24px clamp(14px,4vw,56px) 36px}
+header,nav,.bar,.buttons{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brand{color:var(--purple);font-weight:700;letter-spacing:.01em}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(30px,3.5vw,48px)/1.14 Georgia,serif;letter-spacing:-.035em;margin:7px 0}
+h2{font-size:clamp(20px,2.4vw,30px);line-height:1.2;letter-spacing:-.02em;margin:9px 0 16px}
+h3{font-size:15px;color:var(--purple);margin:0 0 6px}p{line-height:1.57}small{color:var(--muted);font-size:14px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr 1.45fr auto;gap:11px;padding:20px 0 16px}
+select,input,button{font:inherit;color:var(--ink);background:white;border:1px solid #c6c2d6;padding:9px 12px;border-radius:7px;max-width:100%;min-width:0}
+button{cursor:pointer;font-weight:600}button:hover:not(:disabled),select:hover{border-color:var(--purple);background:#eeebf9}
+button:disabled{opacity:.4;cursor:default}input:focus,select:focus,button:focus-visible{outline:3px solid #805ed2;outline-offset:2px}
+#next,#old[aria-pressed=true]{color:white;background:var(--purple);border-color:var(--purple)}
+#next:hover:not(:disabled){background:#4b249b}nav{padding-bottom:16px}#jump{flex:1;width:0}
+.buttons{gap:7px}#counter{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+article{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+aside{padding:clamp(18px,2vw,30px);border-left:1px solid var(--line);min-width:0;overflow-wrap:anywhere}
+figure{margin:0;padding:clamp(12px,2vw,24px);min-width:0}
+img{width:100%;height:auto;display:block;cursor:zoom-in}
+#plate{overflow:auto;margin-top:16px;max-width:100%;outline-offset:2px}
+#plate.zoom img{width:1093px;cursor:zoom-out}
+#zoom{font-size:14px;padding:6px 10px;color:var(--purple)}
+#edition{margin-right:auto}
+#edition[data-old=true]{color:#8e3825}
+.bar{min-height:36px;gap:7px}.bar b{font-size:14px;color:var(--purple)}#old{font-size:14px;padding:6px 10px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.07em}
+#status{font-size:13px;font-weight:650;letter-spacing:0;border-radius:4px;background:#e5f4ef;color:var(--teal);padding:4px 8px}
+#status.revised{background:#f0ecfa;color:var(--purple)}section{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+footer{color:var(--muted);font-size:14px;margin-top:16px}#empty{padding:32px;background:white;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:920px){article{display:block}aside{border-left:0;border-top:1px solid var(--line)}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}input{grid-column:span 2}#jump{flex-basis:100%;width:100%}header{gap:2px}}
+@media(max-width:570px){body{font-size:15px}main{padding-top:15px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:14px}#q{grid-row:1}#reset{grid-area:3/2}#state{grid-area:3/1}button,input,select{font-size:14px;padding:9px 8px}nav{gap:8px}.bar{min-height:24px}#old{font-size:13px}figure{padding:10px 6px}.bar{padding:0 6px}#counter,small{font-size:13px}}
+</style></head><body><main>
+<header><div><div class="brand">Post-Training from Scratch</div><h1>Figures and tables</h1></div>
+<small>286 figures · 22 tables · 12 chapters and introduction</small></header>
+<div class="filters">
+<select id="chapter" aria-label="Chapter"><option value="">All chapters</option><option value="I">Introduction</option></select>
+<select id="kind" aria-label="Type"><option value="">All types</option><option value="Figure">Figures</option><option value="Table">Tables</option></select>
+<select id="state" aria-label="Revision"><option value="">All items</option><option value="yes">Revised only</option><option value="no">Unchanged only</option></select>
+<input id="q" type="search" placeholder="Search by number, topic or metric" aria-label="Search the review">
+<button id="reset">Reset</button></div>
+<nav aria-label="Browse results">
+<select id="jump" aria-label="Choose a figure or table"></select>
+<span id="counter" aria-live="polite"></span>
+<div class="buttons"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</nav>
+<div id="empty" hidden>No matching items. Clear the search or reset the filters.</div>
+<article id="detail"><figure><div class="bar"><b id="edition"></b><button id="zoom" aria-pressed="false" aria-controls="plate">Enlarge</button><button id="old" aria-pressed="false">View previous</button></div>
+<div id="plate" tabindex="0" role="region" aria-label="Selected figure or table"><img id="picture" alt=""></div></figure>
+<aside><div class="bar"><span id="label" class="eyebrow"></span><span id="status"></span></div>
+<h2 id="title"></h2><small id="pages"></small>
+<section><h3>Evidence</h3><p id="check"></p></section>
+<section><h3>How to read it</h3><p id="reading"></p></section>
+</aside></article>
+<footer>Use ← and → to browse. Select a graphic to enlarge it. The notes refer to the current edition. PDF pages count from the cover.</footer>
+</main>
+<script>
+const all=/*VISUALS*/[];
+const el=id=>document.getElementById(id);
+const controls=['chapter','kind','state','q'];
+for(let i=1;i<=12;i++) el('chapter').add(new Option('Chapter '+i,i));
+let list=[],pos=0;
+function zoom(active){
+ el('plate').classList.toggle('zoom',active);
+ el('zoom').setAttribute('aria-pressed',String(active));
+ el('zoom').textContent=active?'Fit to width':'Enlarge';
+ if(!active)el('plate').scrollLeft=0;
+}
+el('picture').onclick=el('zoom').onclick=()=>zoom(!el('plate').classList.contains('zoom'));
+function picture(previous){
+ el('edition').dataset.old=String(previous);
+ const row=list[pos];
+ el('picture').src=previous?row.old:row.pic;
+ el('picture').alt=row.name+' · '+row.title;
+ el('edition').textContent=previous?'Previous edition':'Current edition';
+ el('old').textContent=previous?'View current':'View previous';
+ el('old').setAttribute('aria-pressed',String(previous));
+}
+function show(i){
+ pos=i; const row=list[pos]; el('jump').selectedIndex=i;
+ el('detail').hidden=!row; el('empty').hidden=!!row;
+ el('prev').disabled=i<=0; el('next').disabled=i>=list.length-1;
+ el('counter').textContent=row?(i+1)+' of '+list.length:'0 items';
+ el('jump').disabled=!row;
+ if(!row)return;
+ el('label').textContent=row.name;
+ for(const prop of ['title','check','reading'])el(prop).textContent=row[prop];
+ el('status').textContent=row.changed?'Revised':'Checked';
+ el('status').className=row.changed?'revised':'';
+ el('pages').textContent='Printed page '+row.page+' · PDF page '+row.pdf;
+ el('old').hidden=!row.old; zoom(false); picture(false);
+}
+function filter(){
+ const [chapter,kind,state,q]=controls.map(id=>el(id).value.trim());
+ const terms=q.toLowerCase().split(/\s+/);
+ list=all.filter(r=>{
+   const [k,n]=r.name.split(' ');
+   if((chapter&&n.split('.')[0]!==chapter)||(kind&&kind!==k)||(state&&r.changed!==(state==='yes')))return false;
+   const text=[r.name,r.title,r.check,r.reading].join(' ').toLowerCase();
+   return terms.every(t=>text.includes(t));
+ });
+ el('jump').replaceChildren(...list.map((r,i)=>new Option(r.name+' · '+r.title,i)));
+ show(0);
+}
+for(const id of controls)el(id).addEventListener(id==='q'?'input':'change',filter);
+el('jump').onchange=()=>show(el('jump').selectedIndex);
+el('reset').onclick=()=>{for(const id of controls)el(id).value='';filter()};
+el('prev').onclick=()=>show(pos-1);el('next').onclick=()=>show(pos+1);
+el('old').onclick=()=>picture(el('old').getAttribute('aria-pressed')!=='true');
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='plate'||['SELECT','INPUT'].includes(e.target.tagName)||e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft')el('prev').click();
+ if(e.key==='ArrowRight')el('next').click();
+});
+filter();
+</script></body></html>

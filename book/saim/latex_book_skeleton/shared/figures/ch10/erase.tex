@@ -1,16 +1,16 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
-\foreach \x/\w in {0/Air,21/Air,42/spreads,66/blue,86/light,108/around}{
-\node[draw=Rule,minimum height=8mm,minimum width=20mm] at (\x,8) {\w};
+\foreach \x/\w in {0/Air,18/Air,36/spreads,54/blue,72/light,90/around,108/{\texttt{stop}}}{
+\node[draw=Rule,minimum height=8mm,minimum width=17mm] at (\x,8) {\w};
 \ifnum\x=0
 \draw[thick,Negative] (-7,5)--(7,11);
 \else
 \draw[->,Secondary] (\x,3)--(\x,-5);
-\node[fill=PrimaryWash,minimum height=8mm,minimum width=20mm] at (\x,-10) {\w};\fi}
+\node[fill=PrimaryWash,minimum height=8mm,minimum width=17mm] at (\x,-10) {\w};\fi}
 \node[Muted,right] at (119,8) {Draft};
 \node[Primary,right] at (119,-10) {Target};
 \end{tikzpicture}
-\caption[Which part of a critique becomes a target?]{\IllustrativeTag\quad The critic locates a duplicate. Only the edited text and its stop are predicted. Both copies of the word have the same spelling.}
+\caption[Which part of a critique becomes a target?]{\IllustrativeTag\quad The critique guides the deletion. The six targets are the five retained words and the stop. Deleting either copy of \texttt{Air} gives the same targets.}
 \label{fig:feedback-erase}
 \end{figure}

@@ -3,12 +3,12 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\small,
  h/.style={font=\footnotesize\bfseries,text=Muted},
  pair/.style={rounded corners=1.5pt,minimum height=9mm,minimum width=29mm,inner sep=0pt}]
-\node[h] at (37,32) {Input direction};
+\node[h] at (42,32) {Input direction};
 \node[h] at (85,32) {Child column};
 \node[h] at (121,32) {Student column};
 \foreach \y/\sgn/\tone/\name/\expr in {20/-/Primary/Contrast/{u-v},3/+/Secondary/Common/{u+v}}{
  \node[anchor=east,font=\footnotesize\bfseries,text=\tone] at (23,\y) {\name};
- \node[draw=\tone,pair,text=\tone] (vec) at (42,\y) {$e_c\sgn e_s$};
+ \node[draw=\tone,pair,text=\tone] (vec) at (42,\y) {$(e_c\sgn e_s)/\sqrt{2}$};
  \draw[arr] (vec.east) -- (67,\y);
  \node[pair,fill=\tone!9,text=\tone] at (85,\y) {$+(\expr)$};
  \node[pair,fill=\tone!9,text=\tone] at (121,\y) {$\sgn(\expr)$};
@@ -16,7 +16,7 @@
 \end{tikzpicture}
 \caption[One sign changes two columns]{The drawing omits the
 common factor $\eta\gamma^2/24$ from the first update to $M$.
-Each input direction is normalized before training. The other sixteen
+Only the contrast moves the two reader columns apart. The other sixteen
 columns are unchanged on this step.}
 \label{fig:project}
 \end{figure}

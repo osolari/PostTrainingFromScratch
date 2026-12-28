@@ -9,12 +9,13 @@
 \draw[arrSecondary] (q)--(c);
 \draw[arrSecondary,dashed] (c.east)--++(7,0)|-([yshift=2mm]m.west);
 \draw[arrPrimary] (z)--(p);
+\draw[arrSecondary,dashed] (c)--node[right] {base logits} (p);
 \draw[arrPrimary] (p.east)--++(7,0)|-([yshift=-2mm]m.west);
 \node[above] at (69,29) {Compute once};
 \node[below] at (69,-6) {Recompute each step};
 \end{tikzpicture}
-\caption[The fixed and trainable log probabilities]{The dashed
-arrow supplies constants. Differentiate only through the lower
-row. Both routes must agree on the identities of the replies.}
+\caption[The fixed and trainable log probabilities]{Dashed
+arrows supply constants. The reference sets both the initial tree
+logits and the comparison baseline. Only the five offsets train.}
 \label{fig:dpo-cache}
 \end{figure}

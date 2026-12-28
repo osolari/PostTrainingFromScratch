@@ -14,7 +14,7 @@
 \foreach \x/\v in {0/0,38/.2,63.763/.3356,76/.4,114/.6}{
  \node[below] at (\x,-39) {$\v$};
 }
-\foreach \x/\y in {43.7/6.973,114/-37.4}{
+\foreach \x/\y in {43.7/6.973,114/-37.401}{
  \fill[Primary] (\x,\y) circle(1mm);
  \fill[Secondary] (\x,2.043) circle(1mm);
 }
@@ -27,9 +27,8 @@
 \draw[RuleDark,densely dotted] (43.7,2.043)--(43.7,6.973) (114,2.043)--(114,-37.4);
 \node at (57,-50) {Repeat probability $d$};
 \end{tikzpicture}
-\caption[Equal surrogate, opposite outcomes]{The root stays fixed.
-The clipped gain is flat throughout both shaded regions. The true gain
-changes sign at $d\simeq0.3356$. Dots compare $d=0.23$ and $0.60$
-at $\epsilon=0.2$, $\beta=1$.}
+\caption[Equal surrogate, opposite outcomes]{Fix the root at $q$, $\epsilon=0.2$,
+$\beta=1$. Both shaded regions share one clipped gain. True gain
+crosses zero again at $d\simeq0.3356$. Dots compare $d=0.23$ and $0.60$.}
 \label{fig:ppo-plateau}
 \end{figure}

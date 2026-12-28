@@ -3,7 +3,7 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,
  cell/.style={minimum width=9.8mm,minimum height=7mm,rounded corners=1pt,inner sep=0pt},
  head/.style={anchor=east,text=Muted,font=\footnotesize\bfseries}]
-\foreach \y/\n in {31/Field,19/ID,0/Label,-11/Score}
+\foreach \y/\n in {31/Field,19/Raw ID,0/{$\lambda_i$},-11/{$m_{i+1}$}}
  \node[head] at (17,\y) {\n};
 \foreach \i/\n/\id in {0/sys/16,1/user/17,2/child/18,3/ask/22,4/asst/20,5/Air/0,6/spreads/1,7/blue/2,8/light/3,9/around/4,10/end/15}{
  \node[font=\scriptsize,inner sep=.5pt] at (24+11.55*\i,31) {\n};

@@ -3,8 +3,8 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
 \foreach \x in {0,...,4}{\node[below=1.5mm] at (24*\x,0) {\x};}
 \foreach \y in {0,1,2,3,4}{\draw[Rule](0,9*\y)--(96,9*\y);\node[left=1.5mm] at (0,9*\y){\y};}
-\draw[Negative,dashed,thick] (0,17.24)--(96,17.24);
-\node[Negative,above] at (25,17.24) {Crossover};
+\draw[Negative,dashed,thick] (0,17.233)--(96,17.233);
+\node[Negative,above] at (25,17.233) {Crossover at $1.915$};
 \draw[thick,Primary] (0,0)--(96,18) node[right=2mm] {Fixed};
 \draw[thick,Secondary] (0,0)--(24,4.5)--(48,11.25)--(72,21.375)--(96,36.5625) node[right=2mm] {Self};
 \foreach \x/\v in {0/0,1/.5,2/1.25,3/2.375,4/4.0625}{

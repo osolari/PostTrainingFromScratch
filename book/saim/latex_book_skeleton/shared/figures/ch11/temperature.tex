@@ -8,9 +8,11 @@
 \node at (\x+19,0.32*\b+4) {\b};
 \node at (\x+12,-5) {$\tau=\t$};}
 \draw (-5,0)--(113,0);
-\node[Primary] at (15,43) {Target $M$ (\%)};
-\node[Secondary] at (81,43) {Fitted $M$ (\%)};
+\fill[Primary] (-3,41) rectangle +(5,4);
+\fill[Secondary!70] (63,41) rectangle +(5,4);
+\node[Primary] at (19,43) {Target $M$ (\%)};
+\node[Secondary] at (85,43) {Fitted $M$ (\%)};
 \end{tikzpicture}
-\caption[Temperature changes the target]{\MeasuredTag\quad Keep all four leaves. At temperature two the target repeats more often than the frozen split allows. Projection now increases the pass rate.}
+\caption[Temperature changes the target]{\MeasuredTag\quad Read target at left and fit at right in each pair. At temperature two the target repeats more often than the frozen split allows. Projection now increases the pass rate.}
 \label{fig:pipe-temperature}
 \end{figure}

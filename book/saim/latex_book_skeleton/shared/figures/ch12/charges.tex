@@ -3,13 +3,13 @@
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize,>=stealth]
 \node[draw=Primary,minimum width=32mm] (a) at (7,0) {32 proposals};
 \node[draw=Secondary,minimum width=34mm] (b) at (58,0) {32 scores};
-\node[draw=Primary,minimum width=33mm] (c) at (110,0) {8 targets};
+\node[draw=Primary,minimum width=33mm] (c) at (110,0) {8 replies};
 \draw[->] (a)--(b);\draw[->] (b)--(c);
-\draw[->,Secondary] (c)--(110,-13)--(58,-13) node[left]{predict retained words again};
+\draw[->,Secondary] (c)--(110,-13)--(58,-13) node[left]{predict retained tokens again};
 \node[Muted] at (7,10) {Generate};
 \node[Muted] at (58,10) {Choose};
 \node[Muted] at (110,10) {Train};
 \end{tikzpicture}
-\caption[A proposal can be charged twice]{\IllustrativeTag\quad One filter round. A retained token was generated once and enters the supervised loss once. The other proposals still consumed work.}
+\caption[A proposal can be charged twice]{\IllustrativeTag\quad One filter round. Each group of four supplies a winning reply. Every token of the eight winners, including each stop, incurs a generation cost and a training cost.}
 \label{fig:eval-charges}
 \end{figure}

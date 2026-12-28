@@ -1,7 +1,7 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \x/\h in {11/Pair,57/Judgments,114/Decisive wins}{
+\foreach \x/\h in {11/Pair,57/Judgments,118/Left win rate}{
  \node[font=\footnotesize\bfseries,text=Muted] at (\x,32) {\h};
 }
 \foreach \y/\p/\a/\b/\n in {22/{M,O}/3/5/4,11/{M,I}/6/7/7,0/{O,I}/2/3/3}{
@@ -10,12 +10,12 @@
    \node[fill=Primary,text=white,minimum width=8mm,minimum height=7mm,rounded corners=1.5pt] at (17+10*\j,\y) {L};
  }
  \node[fill=Secondary,text=white,minimum width=8mm,minimum height=7mm,rounded corners=1.5pt] at (27+10*\a,\y) {R};
- \node at (114,\y) {$\a/\n$};
+ \node at (118,\y) {$\a/\n$};
 }
 \node[fill=WarningPale,draw=Warning,minimum width=8mm,minimum height=7mm,rounded corners=1.5pt] at (67,22) {tie};
 \end{tikzpicture}
 \caption[Votes and ties for one reader tag]{\SyntheticTag\quad
-Each tile is a left win, a right win or a tie. We use the same counts
-for the other tag, where $M$ and $O$ exchange texts.}
+Divide left wins by decisive votes, omitting the tie. The other
+reader has the same counts with $M$ and $O$ exchanging texts.}
 \label{fig:rm-votes}
 \end{figure}

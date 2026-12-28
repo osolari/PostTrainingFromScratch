@@ -1,7 +1,7 @@
 \begin{figure}[!ht]
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
-\foreach \dx/\title in {0/Exact match,75/Mean count score}{
+\foreach \dx/\title in {0/{$\Pr(M\text{ wins})$},75/Mean winning score}{
  \begin{scope}[shift={(\dx,0)}]
  \node[font=\bfseries\small] at (28,50) {\title};
  \foreach \x/\n in {0/1,9/2,18/4,27/8,36/16,45/32,54/64}{
@@ -26,10 +26,12 @@
  \fill[Secondary] (75+\x,20*\s-20) circle (1.9pt);
 }
 \draw[arr] (21,22)--(20.897,35);
+\draw[arr] (96,33)--(95.897,21);
+\node[above] at (96,33) {$N=5$};
 \node[below] at (21,22) {$N=5$};
 \end{tikzpicture}
-\caption[Improving a score while losing the answer]{The same count
-selector on the same four strings. Adjacent ticks double the budget.
-Dots give the exact menu calculation at the listed budgets.}
+\caption[Improving a score while losing the answer]{Adjacent ticks double
+the draw budget. From $N=5$ to $64$ the mean winning score rises from
+$1.92$ to $3.00$ while the chance of selecting $M$ falls from $90\%$ to $33\%$.}
 \label{fig:rm-proxy}
 \end{figure}

@@ -6,8 +6,8 @@
  \node[\c] at ({4*\x+2*\w},5.5) {$\s$};}
 \foreach \x in {0,9,17,25,32}{\draw[Muted] (4*\x,0)--(4*\x,-2);\node[below] at (4*\x,-2) {$\x$};}
 \draw[Primary,thick,->] (68,20)--(68,11);
-\node[Primary,above] at (68,20) {First pass};
+\node[Primary,above] at (68,20) {Early stop};
 \end{tikzpicture}
-\caption[What is inside a 32-unit allowance?]{\IllustrativeTag\quad A strict check after every attempt costs one extra unit. The echo spends nine. The first correct answer arrives after seventeen.}
+\caption[What is inside a 32-unit allowance?]{\IllustrativeTag\quad Each strict check costs one unit. Early exit spends 17 through the first pass. Continuing spends 25 and leaves too little for another nine-unit reserve.}
 \label{fig:search-wallet}
 \end{figure}

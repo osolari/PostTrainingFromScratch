@@ -2,18 +2,17 @@
 \centering
 \begin{tikzpicture}[font=\small, x=1cm,y=1cm]
 \node[primarybox,minimum width=34mm,minimum height=8mm] (w) at (1.8,0.54)
-{Previous word $W_{u,:}$};
+{Context $W_{u,:}$};
 \node[secondarybox,minimum width=34mm,minimum height=8mm] (b) at (1.8,-0.54)
 {Audience $B_{a,:}$};
 \node[circle,draw=Primary,line width=.7pt,inner sep=2pt] (plus) at (4.6,0) {$+$};
 \node[neutralbox,minimum width=25mm] (z) at (7.15,0) {16 logits};
-\node[successbox,minimum width=31mm] (p) at (11.55,0) {Next word\\probabilities};
+\node[successbox,minimum width=31mm] (p) at (11.55,0) {Next-token\\probabilities};
 \draw[arrPrimary] (w.east) -- (plus);
 \draw[arrSecondary] (b.east) -- (plus);
 \draw[arr] (plus) -- (z);
 \draw[arr] (z) -- node[above,font=\footnotesize]{softmax} (p);
 \end{tikzpicture}
-\caption[Two rows predict the next word]{Both readers share the upper
-row. Changing the audience selects a different lower row.}
+\caption[Two rows predict the next word]{For a fixed context $u$, changing the reader swaps only the lower row.}
 \label{fig:rows}
 \end{figure}

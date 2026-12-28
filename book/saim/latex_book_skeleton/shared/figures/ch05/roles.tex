@@ -17,7 +17,7 @@
 \draw[arrSecondary] (r)--node[right] {score} (b);
 \draw[arrPrimary] (p)--node[above] {$b$} (b);
 \draw[arrPrimary] (c)--node[above] {predict} (b);
-\draw[arrSecondary] (q.east)-|([xshift=-12mm]b.north);
+\draw[arrSecondary] (q.east)-|node[pos=.75,left] {$\log q_t$} ([xshift=-12mm]b.north);
 \end{tikzpicture}
 \caption[The models behind one batch]{Blue boxes are fixed inputs.
 Purple boxes are trainable. The actor supplies a snapshot $b$ for

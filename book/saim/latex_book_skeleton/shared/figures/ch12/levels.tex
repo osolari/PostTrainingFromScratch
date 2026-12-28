@@ -7,8 +7,8 @@
 \draw[->,Muted] (\x,11)--(\x+\j,3);
 \node at (\x+\j,0) {$D_{\i,\ifnum\j<0 0\else\ifnum\j=0 1\else 63\fi\fi}$};}}
 \node[Muted] at (69,14) {$\cdots$};
-\node at (46,-11) {Shared weights within each seed};
+\node at (46,-11) {One fixed pair of checkpoints per seed};
 \end{tikzpicture}
-\caption[Where an extra trial helps]{\IllustrativeTag\quad More trials resolve each seed's success rate. More training runs resolve variation between seeds. The prompt and recorded teacher remain fixed throughout.}
+\caption[Where an extra trial helps]{\IllustrativeTag\quad More trials refine the difference for a given pair. More training runs resolve variation between seeds. The prompt and recorded teacher remain fixed throughout.}
 \label{fig:eval-levels}
 \end{figure}

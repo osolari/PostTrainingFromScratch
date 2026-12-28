@@ -4,13 +4,15 @@
 \node[anchor=west,text=PrimaryDark] at (0,54) {\textbf{All stopped replies} under $\pi_4$};
 \node[anchor=east] at (144,54) {$\pi_4(M\mid x)\simeq0.026509$};
 \fill[SAIMCoolGray] (0,39) rectangle (144,49);
-\fill[Primary] (0,39) rectangle (3.81734,49);
-\fill[Secondary] (3.81734,39) rectangle (7.13701,49);
+\fill[Primary] (0,39) rectangle (3.81735,49);
+\fill[Secondary] (3.81735,39) rectangle (5.91936,49);
+\fill[Positive] (5.91936,39) rectangle (7.01348,49);
+\fill[Negative] (7.01348,39) rectangle (7.13701,49);
 \draw[Primary,thin] (0,39) rectangle (7.13701,49);
 \node at (78,44) {Outside the menu\quad $95.04\%$};
 \fill[SAIMLavenderLight] (0,39)--(7.13701,39)--(144,18)--(0,18)--cycle;
 \draw[Primary,densely dashed] (0,39)--(0,18) (7.13701,39)--(144,18);
-\draw[Secondary] (3.81734,39)--(77.0207,18);
+\draw[Primary] (3.81735,39)--(77.0207,18);
 \node[anchor=east,text=PrimaryDark] at (144,34) {Keep $\mathcal C=\{M,O,I,D\}$};
 \node[anchor=east] at (144,28) {$c_{\mathcal C}=\pi_4(\mathcal C\mid x)\simeq0.049563$};
 \foreach \a/\b/\col in {0/77.0207/Primary,77.0207/119.432/Secondary,
@@ -24,7 +26,7 @@
 \draw[Negative,thin] (142.75,7)--(142.75,3);
 \end{tikzpicture}
 \caption[The denominator changes before the model does]{\MeasuredTag\quad
-The first bar covers all replies. The second expands just the four
+The top bar covers all replies to the child. The lower bar expands four
 selected strings. A third probability, $q_M/(q_M+q_D)\simeq0.968654$,
 asks how often the reply is $M$ given that it starts with \tok{Air}
 \emph{on the menu}. Every number uses the same weights.}

@@ -21,11 +21,10 @@
 \draw[Rule] (0,15)--(4.433928,15);\fill[Primary] (4.433928,15) circle (.84mm);
 \draw[Rule] (0,16)--(2.686161,16);\fill[Primary] (2.686161,16) circle (.84mm);
 \node[left] at (-2,1) {Seed 0};
+\node[left] at (-2,5) {Seed 4};
 \node[left] at (-2,16) {Seed 15};
 \node[below] at (2,-2.5) {GRPO minus RLOO, percentage points};
 \end{tikzpicture}
-\caption[Subtract within seed before averaging]{\MeasuredTag\quad Every point compares GRPO with RLOO
-at 512 draws for one common seed. The vertical line at $2.62$ marks
-the mean in percentage points.}
+\caption[Subtract within seed before averaging]{\MeasuredTag\quad Each point compares $p_M$ after 512 draws for one seed. The dashed line marks the mean gain of $2.62$ percentage points. Only seed 4 favors RLOO.}
 \label{fig:group-paired}
 \end{figure}

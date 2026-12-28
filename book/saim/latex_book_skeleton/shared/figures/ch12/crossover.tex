@@ -9,9 +9,11 @@
 \node[anchor=east] at (0,40) {100};
 \node[anchor=east] at (0,20) {50};
 \node[anchor=east] at (0,0) {0};
+\fill[Primary] (5,46) rectangle +(5,4);
+\fill[Secondary!70] (62,46) rectangle +(5,4);
 \node[Primary] at (26,48) {A, uneven};
 \node[Secondary] at (85,48) {B, balanced};
 \end{tikzpicture}
-\caption[A crossover with unchanged support]{\IllustrativeTag\quad Mean pass@$k$ in percent on two invented problems. A spends much of its additional budget solving the easier problem again.}
+\caption[A crossover with unchanged support]{\IllustrativeTag\quad Mean pass@$k$ in percent over two equally likely problems. A (left) leads on one draw. With two draws B (right) already leads $64$ to $54.75$.}
 \label{fig:eval-crossover}
 \end{figure}

@@ -13,7 +13,8 @@
 \foreach \x in {97,127}{
  \fill[Negative] (\x,-15) circle (3.5mm);
  \node[white] at (\x,-15) {$0$};}
-\node[Negative] at (67,-7) {Bad note};
+\draw[Negative,thick] (67,0) circle (4.4mm);
+\node[Negative,left] at (62,4) {Bad note};
 \draw[Negative,dashed,thick] (82,-10)--(82,-21);
 \node[Muted] at (80,-26) {Can any continuation pass?};
 \end{tikzpicture}

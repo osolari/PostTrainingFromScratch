@@ -2,7 +2,7 @@
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
 \node[secondarybox] (base) at (14,27) {Frozen $\pi_4$};
-\node[neutralbox] (pool) at (53,27) {Five draws\\from $q$};
+\node[neutralbox] (pool) at (53,27) {Condition on $\mathcal C$\\draw five from $q$};
 \node[primarybox] (pick) at (104,27) {Frozen scorer\\first maximum};
 \node[successbox] (keep) at (104,0) {Keep if score\\$\ge w_1$};
 \node[neutralbox] (fit) at (53,0) {Train a copy\\one SFT step};
@@ -14,9 +14,8 @@
 \draw[arrPrimary] (base.south)--(14,13)-|(fit.north);
 \draw[arrPrimary] (fit)--(new);
 \end{tikzpicture}
-\caption[Where the first policy update happens]{Dashed arrows carry
-samples or selected texts. Solid arrows carry policy weights. The
-scorer sees complete replies and stays frozen. The training step
-combines all accepted winners.}
+\caption[Where the first policy update happens]{Solid arrows carry
+weights, dashed arrows data. Repeat the selection for four pools per
+reader. Only the copy changes, in one update on all accepted winners.}
 \label{fig:rm-filter}
 \end{figure}

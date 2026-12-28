@@ -15,10 +15,11 @@
 \fill[Secondary] (99,-1) rectangle ++(2,2);
 \node[anchor=west,text=Primary] at (105,32) {Count};
 \node[anchor=west,text=Secondary] at (105,0) {Guarded};
-\node[anchor=west,font=\footnotesize\bfseries,text=Muted] at (18,34) {Seen in training};
+\node[anchor=west,font=\footnotesize\bfseries,text=Muted] at (18,34) {Training counts};
+\node[anchor=west,font=\footnotesize\bfseries,text=Muted] at (62,34) {Unseen};
 \end{tikzpicture}
-\caption[Same fit, opposite extrapolations]{Hold the other cue count
-at zero. Parentheses show the number of matched cues. The two rules
-give identical scores in the shaded region. They disagree on $D$.}
+\caption[Same fit, opposite extrapolations]{The other cue count is
+zero. The two scores agree at zero and one matched cue. A second cue
+takes $D$ above $M$ for the count rule and down to $I$ for the guard.}
 \label{fig:rm-extension}
 \end{figure}

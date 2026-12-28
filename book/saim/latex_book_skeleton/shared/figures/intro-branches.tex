@@ -24,16 +24,17 @@
 \draw[Primary,line width=.85pt] (24,33)--(120,33);
 \foreach \x/\name/\head/\line in {
   24/ppo/{4, 5\quad Values, PPO}/{Count reward},
-  72/dpo/{6\quad DPO}/{Votes directly},
-  120/grpo/{7, 8\quad RLOO, GRPO}/{Count or rule}}{
+  72/dpo/{6\quad DPO}/{Decisive pairs},
+  120/grpo/{7, 8\quad RLOO, GRPO}/{Count or verifier}}{
   \node[stage,minimum width=42mm] (\name) at (\x,47)
       {\textbf{\head}\\\line};
   \draw[start] (\x,33)--(\name.north);
 }
 % All three comparisons share q. Keep the evidence labels on the nodes.
 \node[font=\footnotesize,text=Primary,anchor=west,inner sep=0pt]
-   at (75,29) {Condition on four replies};
-\draw[use] (votes.east)--(147,17)--(147,61)--(24,61)--(ppo.south);
+   at (75,29) {Condition on $\{M,O,I,D\}$};
+\draw[use,-] (votes.east)--(147,17)--(147,61)--(135,61);
+\draw[use] (131,61)--(24,61)--(ppo.south);
 \foreach \x/\nodeid in {72/dpo,120/grpo}
   \draw[use] (\x,61)--(\nodeid.south);
 \node[record,minimum width=47mm] (lists) at (120,82)
@@ -41,7 +42,7 @@
 \node[record,minimum width=50mm] (edits) at (62,82)
   {\textbf{10\quad AI feedback}\\Revisions and judgments};
 \draw[use] (lists)--(edits);
-\draw[use,preaction={draw=white,line width=3pt,solid,-}] ([xshift=13mm]grpo.south)--(133,74.5);
+\draw[use] ([xshift=13mm]grpo.south)--(133,74.5);
 \node[key,anchor=east,text=Secondary] at (131,68) {Fixed generators};
 \node[stage,minimum width=50mm] (revised) at (62,109)
   {\textbf{10\quad Revised SFT}\\One step on edited drafts};
@@ -59,8 +60,8 @@
 \end{tikzpicture}
 \caption[Which experiments start from the same checkpoint?]{The
 main comparisons in the tiny lab. Read the three middle branches
-in parallel. The count reward comes from the votes. Chapter~8 also
-runs with a rule. Chapter~9 samples each of its three policies
+in parallel. Chapter~3 fits a count reward to votes. Chapter~6
+uses the pairs. Chapter~8 also tries a verifier. Chapter~9 samples each of its three policies
 separately. Only the original SFT lists supply the drafts for revision.}
 \label{fig:intro-branches}
 \end{figure}

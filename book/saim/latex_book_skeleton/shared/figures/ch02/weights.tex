@@ -5,12 +5,12 @@
 \node[font=\small\bfseries,text=Secondary] at (116,35) {Short reply};
 \foreach \y/\n/\s in {23/Token/54,4/Record/49.5}{
  \node[anchor=east,font=\small\bfseries] at (37,\y) {\n};
- \foreach \i in {0,...,5}{
-  \fill[Primary] ({39+\i*\s/6},\y-4) rectangle ({39+(\i+1)*\s/6-.6},\y+4);
- }
- \foreach \i in {0,...,4}{
-  \fill[Secondary] ({42+\s+\i*(99-\s)/5},\y-4) rectangle ({42+\s+(\i+1)*(99-\s)/5-.6},\y+4);
- }
+ \fill[Primary] (39,\y-4) rectangle (39+\s,\y+4);
+ \fill[Secondary] (42+\s,\y-4) rectangle (141,\y+4);
+ \foreach \i in {1,...,5}
+  \draw[white,thick] ({39+\i*\s/6},\y-4)--++(0,8);
+ \foreach \i in {1,...,4}
+  \draw[white,thick] ({42+\s+\i*(99-\s)/5},\y-4)--++(0,8);
 }
 \foreach \x/\y/\f in {66/14/6,118.5/14/5}{
  \node at (\x,\y) {$\f/11$};
@@ -19,8 +19,8 @@
 \node at (116.25,-5) {$1/2$};
 \end{tikzpicture}
 \caption[How much does each target count?]{Each cell represents one
-target, including the stop. Cell width encodes its weight up to a
-uniform gutter. Fractions give the total weight of a reply.
+target, including the stop. Width gives the weight of a target.
+Fractions give the total weight of a reply.
 The bottom row gives each short-reply token $1/10$ and each long-reply
 token $1/12$.}
 \label{fig:weights}

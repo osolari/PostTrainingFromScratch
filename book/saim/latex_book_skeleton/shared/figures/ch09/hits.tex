@@ -8,8 +8,11 @@
  \node[anchor=east] at (-2,\y) {\s};
  \fill[Secondary!35] (0,\y-3.1) rectangle (.044*\b,\y+3.1);
  \fill[Primary] (0,\y-3.1) rectangle (.044*\a,\y+3.1);
- \node[anchor=west] at (93,\y) {\b};}
+ \node[anchor=east,Primary] at (106,\y) {\a};
+ \node[anchor=east] at (126,\y) {\b};}
+\node[Primary] at (100,51) {All valid};
+\node at (120,51) {Words};
 \end{tikzpicture}
-\caption[Which correct answer was returned?]{\MeasuredTag\quad SFT, the same four attempts on each of 2,048 lists. Dark segments are fully valid plays. Lighter extensions are correct words with a bad note. Totals on the right count correct answers.}
+\caption[Which correct answer was returned?]{\MeasuredTag\quad Same four SFT attempts on each of 2,048 lists. Dark segments count fully valid plays. Light extensions add correct words with a bad note.}
 \label{fig:search-hits}
 \end{figure}

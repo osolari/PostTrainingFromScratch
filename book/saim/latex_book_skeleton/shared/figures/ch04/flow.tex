@@ -15,7 +15,7 @@
 \draw[arrPrimary] (s)-- node[below] {$\nabla_\theta$} (g);
 \end{tikzpicture}
 \caption[Where the derivative goes]{One draw supplies both inputs.
-The lower path differentiates a likelihood. The upper path can run
-an arbitrary test of the text.}
+The lower path differentiates the log likelihood at fixed $Y$.
+The upper path can use a nondifferentiable test of the text.}
 \label{fig:rl-flow}
 \end{figure}

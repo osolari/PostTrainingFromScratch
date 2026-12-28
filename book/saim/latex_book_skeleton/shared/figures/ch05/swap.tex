@@ -11,7 +11,7 @@
 \node at (64,-9) {Derivative in $z_D$};
 \end{tikzpicture}
 \caption[Reverse one gradient without resampling]{\MeasuredTag\quad
-Both gradients use the same 32 draws before any parameter update.
-Changing the payment on a single path reverses the sign.}
+A separate batch of 32 draws includes one $D$. Changing only its
+terminal payment from $2\log 6$ to zero reverses the gradient sign.}
 \label{fig:ppo-swap}
 \end{figure}

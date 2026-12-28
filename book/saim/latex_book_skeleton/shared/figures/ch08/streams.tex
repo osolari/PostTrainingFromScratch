@@ -2,7 +2,7 @@
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
 % Zoom to U in [0.620,0.630]. Positions are 11000 times (U-0.620).
-\foreach \y/\m/\r/\val in {0/28.712/Count/.62261,-13/81.046/Strict/.62737}{
+\foreach \y/\m/\r/\val in {0/28.711/Count/.62261,-13/81.046/Strict/.62737}{
  \node[anchor=east] at (-2,\y) {\r};
  \fill[Primary] (0,\y-4.5) rectangle (\m,\y+4.5);
  \fill[Secondary] (\m,\y-4.5) rectangle (110,\y+4.5);
@@ -10,12 +10,12 @@
  \node[white] at (99,\y) {$O$};
  \draw[white,line width=.75pt] (\m,\y-4.5)--(\m,\y+4.5);
 }
-\foreach \x/\labeltext in {47.51/27,79.097/31}{
+\foreach \x/\labeltext in {47.511/27,79.097/31}{
  \draw[white,thick] (\x,5)--(\x,-18);
  \draw[Ink,densely dashed] (\x,7)--(\x,-18);
  \node[above] at (\x,7) {$U_{\labeltext}$};
 }
-\foreach \x/\val in {0/.620,28.712/.62261,81.046/.62737,110/.630}{
+\foreach \x/\val in {0/.620,28.711/.62261,81.046/.62737,110/.630}{
  \draw[RuleDark] (\x,-18)--(\x,-20);
  \node[below] at (\x,-20) {$\val$};
 }

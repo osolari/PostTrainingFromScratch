@@ -12,11 +12,13 @@
 \fill[Primary] (25,15) rectangle (39.215,25);
 \fill[Secondary] (25,-3) rectangle (103.118,7);
 \fill[Primary] (103.118,-3) rectangle (117.333,7);
-\node[text=white] at (64.059,2) {Condition on four replies \quad $3.005$};
-\node[anchor=west,text=Primary] at (39.8,20) {$0.547$};
-\node[anchor=west,text=Primary] at (118,2) {$3.551$};
+\node[text=white] at (64.059,2) {Condition on four replies \quad $3.00452$};
+\foreach \x/\y in {32.108/20,110.226/2}{
+ \node[text=white,inner sep=0pt] at (\x,\y) {$0.54673$};
+}
+\node[anchor=west,text=Primary,fill=white,inner sep=1pt] at (118.35,2) {$3.55125$};
 \draw[Negative,densely dashed,thick] (51,14)--(51,26);
-\draw[Negative,densely dashed,thick] (51,9)--(51,14);
+\draw[Negative,densely dashed,thick] (51,7)--(51,14);
 \node[anchor=west,text=Negative] at (52,20) {One-nat budget};
 \end{tikzpicture}
 \caption[The cost of entering the menu]{Both bars describe the

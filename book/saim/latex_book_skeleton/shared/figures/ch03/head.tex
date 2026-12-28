@@ -2,14 +2,14 @@
 \centering
 \begin{tikzpicture}[x=1mm,y=1mm,font=\footnotesize]
 \node[anchor=west,text=Muted] at (0,26) {Child tag};
-\foreach \x/\word/\state in {8/start/{0,0},30/Air/{1,0},52/Air/{2,0},76/spreads/{2,0},101/{\ldots}/{2,0},124/around/{2,0}}{
+\foreach \x/\word/\state in {8/start/{0,0},29/Air/{1,0},50/Air/{2,0},71/spreads/{2,0},92/blue/{2,0},113/light/{2,0},134/around/{2,0}}{
  \node[text=Ink] at (\x,15) {\word};
  \node[rounded corners=1pt,minimum width=14mm,minimum height=7mm,fill=SecondaryPale] at (\x,4) {$(\state)$};
 }
-\foreach \x/\z in {16/22,38/44,60/68,84/93,109/116}{\draw[arrSecondary] (\x,4)--(\z,4);}
-\draw[Primary,very thick] (124,0)--(124,-6)--(93,-6);
-\node[anchor=east,text=Primary] at (93,-6) {terminal score $w^\top(2,0)^\top=2w_1$};
-\draw[Negative,thick] (45,21)--(45,23)--(59,23)--(59,21);
+\foreach \x in {8,29,...,113}{\draw[arrSecondary] (\x+7.5,4)--(\x+13.5,4);}
+\draw[Primary,very thick] (134,0)--(134,-6)--(93,-6);
+\node[anchor=east,text=Primary] at (93,-6) {pool before the stop\quad $w^\top f_6=2w_1$};
+\draw[Negative,thick] (43,21)--(43,23)--(57,23)--(57,21);
 \node[anchor=west,text=Negative] at (62,23) {second occurrence};
 \end{tikzpicture}
 \caption[What reaches the reward head?]{The counter reads $D$.

@@ -8,7 +8,7 @@
 \node[box] (m) at (93,23) {Edited drafts};
 \draw[->,thick,Primary] (q)--node[below]{initial weights} (s);
 \draw[->,dashed,Secondary] (q)--(l);
-\draw[->,dashed,Secondary] (l)--node[above]{delete} (m);
+\draw[->,dashed,Secondary] (l)--node[above]{edit $D$} (m);
 \draw[->,dashed,Secondary] (m)--(s);
 \end{tikzpicture}
 \caption[Two paths out of the SFT checkpoint]{\IllustrativeTag\quad Follow the solid line to initialize the fit. Follow the dashed lines to make its examples. The editor changes the examples before any parameters move.}
