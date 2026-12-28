@@ -86,17 +86,15 @@ Estimate the mean contrast and its Monte Carlo standard error by
 
 \input{shared/figures/ch08/paired}
 
-\sourcepart{06_swap}{55}{59}{Pair by seed before estimating uncertainty.}{rlvr-pair}
+\sourcepart{06_swap}{55}{64}{Pair by seed before estimating uncertainty.}{rlvr-pair}
 \transcript[firstline=8,lastline=11]{06_swap}
 
-The gain over the count model is $5.63$ percentage points
-with estimated standard error $0.42$ points. Subtract the
-unrounded rates before rounding the difference. The corresponding
-echo change is $-4.74$ points with standard error $0.33$.
-The variance of a paired difference includes minus twice the
-covariance. Matching streams helps when that covariance is
-positive. The sample variance above estimates the variance
-of the differences directly.
+Check the block numbers as well as the seeds. A missing last
+block would compare 480 attempts with 512. Subtracting unrounded
+rates gives a gain of $5.63$ percentage points (SE $0.42$)
+and an echo change of $-4.74$ points (SE $0.33$).
+Matching streams helps when the covariance is positive because
+the variance of a difference includes minus twice that covariance.
 
 A fresh drawing of the preference labels, a new question or
 a different verifier would require other replications.
@@ -201,7 +199,7 @@ Keep the child tag and the same four possible replies. This
 time $I$ alone passes. Freeze the policies and change only
 the requested card in the evaluator.
 
-\sourcepart{06_swap}{62}{68}{Evaluate two instructions without changing a logit or drawing more replies.}{rlvr-transfer}
+\sourcepart{06_swap}{67}{73}{Evaluate two instructions without changing a logit or drawing more replies.}{rlvr-transfer}
 \transcript[firstline=36,lastline=39]{06_swap}
 
 \input{shared/figures/ch08/alias}

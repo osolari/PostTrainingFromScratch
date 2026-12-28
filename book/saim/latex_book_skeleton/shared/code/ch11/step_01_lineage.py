@@ -56,9 +56,9 @@ def dot(x,y):
     return fsum(a*b for a,b in zip(x,y,strict=True))
 
 
-def valid(p,n=4):
+def valid(p,n=4,tol=1e-12):
     if (len(p)!=n or any(x<0 or not isfinite(x) for x in p)
-            or abs(fsum(p)-1)>1e-12):
+            or abs(fsum(p)-1)>tol):
         raise ValueError("invalid distribution")
     return tuple(p)
 
@@ -68,7 +68,7 @@ def kl(p,q):
     valid(q,len(q))
     if any(x and not y for x,y in zip(p,q)):
         return float("inf")
-    return fsum(x*log(x/y) for x,y in zip(p,q) if x)
+    return fsum(x*(log(x)-log(y)) for x,y in zip(p,q) if x)
 
 
 if __name__ == "__main__":

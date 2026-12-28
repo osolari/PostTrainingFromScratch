@@ -1,7 +1,8 @@
 """Compare three selectors and two ways of optimizing the count reward."""
-from math import fsum, log
+from math import fsum, isfinite, log, log1p
 from statistics import fmean
-from step_01_protocol import LABELS, POLICIES, R, S, U, dot, kl
+from step_01_protocol import LABELS, POLICIES, R, S, U, dot, kl, valid
+from step_06_select import level_mass
 from step_02_paired import by_seed, contrast
 from step_04_fit import tilt
 
@@ -11,14 +12,21 @@ def pick(d,scores):
 
 
 def best_of(p,n,scores):
-    if type(n)!=int or n<1 or len(scores)!=4 or len(set(scores))!=4:
-        raise ValueError("positive budget and strict ranking required")
+    check_inputs(p,n,scores)
     w = []
     for i,r in enumerate(scores):
         below = fsum(q for q,v in zip(p,scores,strict=True) if v<r)
-        upper = 1. if r==max(scores) else below+p[i]
-        w.append(upper**n-below**n)
+        above = fsum(q for q,v in zip(p,scores,strict=True) if v>r)
+        w.append(level_mass(below,p[i],above,n))
     return tuple(w)
+
+
+def check_inputs(p,n,scores):
+    valid(p)
+    if type(n)!=int or n<1:
+        raise ValueError("positive integer budget required")
+    if len(scores)!=4 or len(set(scores))!=4 or not all(map(isfinite,scores)):
+        raise ValueError("finite strict ranking required")
 
 
 def rates(arm,n,scores):
@@ -39,8 +47,15 @@ def frontier():
 
 def stationary(p):
     # Continuous optimum in n for a count selector. Inspect both neighbors.
-    a,b = log(1-p[3]),log(1-p[3]-p[0])
-    return log(b/a)/(a-b)
+    m,o,i,d = valid(p)
+    if min(d,m,o+i)<=0 or d>=1:
+        raise ValueError("need positive echo, pass and residual masses")
+    # a-b = log(1+m/(o+i)) can be tiny even when both logs are large.
+    a = log1p(-d)
+    gap = log1p(m/(o+i)) if m<=o+i else a-log(o+i)
+    ratio = gap/(-a)
+    numerator = log1p(ratio) if isfinite(ratio) else log(gap-a)-log(-a)
+    return numerator/gap
 
 
 if __name__ == "__main__":

@@ -13,7 +13,8 @@ def align(keys,values):
 def soften(p,temp):
     if not isfinite(temp) or temp<=0 or min(valid(p))<=0:
         raise ValueError("positive temperature and masses required")
-    return softmax([log(v)/temp for v in p])
+    peak = log(max(p))
+    return softmax([(log(v)-peak)/temp for v in p])
 
 
 def truncate(p,k):
@@ -37,6 +38,8 @@ def control(s,reward,beta=1.):
 
 def chain(p,q):
     a,b = root(p)[0],root(q)[0]
+    if not a or not b:
+        return kl(p,q)  # One conditional law is undefined.
     cond = kl((p[0]/a,p[3]/a),(q[0]/b,q[3]/b))
     return kl(root(p),root(q))+a*cond
 

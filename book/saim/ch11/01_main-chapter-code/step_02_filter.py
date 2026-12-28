@@ -1,7 +1,8 @@
 """Generate once, select by the frozen AI reward, refit only the root."""
 from math import fsum, log
 from random import Random
-from step_01_lineage import LABELS, S, U, WORDS, root, softmax, split, student
+from step_01_lineage import LABELS, S, U, WORDS, root, softmax, split, student, valid
+from step_06_select import level_mass
 
 SCORE = dict(zip(LABELS,U))
 
@@ -16,7 +17,7 @@ def cost(letters):
 
 
 def winners(letters,k=4):
-    if k<1 or not letters or len(letters)%k:
+    if type(k)!=int or k<1 or not letters or len(letters)%k:
         raise ValueError("need complete groups")
     return tuple(max(range(i,i+k),key=lambda j:SCORE[letters[j]])
                  for i in range(0,len(letters),k))
@@ -35,10 +36,12 @@ def frequency(letters):
 def best(p,k):
     if type(k)!=int or k<1 or len(set(U))!=4:
         raise ValueError("need positive k and a strict ranking")
+    valid(p)
     out = [0.]*4
     for i,u in enumerate(U):
         below = fsum(q for q,r in zip(p,U) if r<u)
-        out[i] = (below+p[i])**k-below**k
+        above = fsum(q for q,r in zip(p,U) if r>u)
+        out[i] = level_mass(below,p[i],above,k)
     return tuple(out)
 
 

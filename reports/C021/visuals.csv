@@ -152,7 +152,7 @@ Figure 8.3,221,247,Which accepted replies survive conditioning?,fig:rlvr-support
 Figure 8.4,222,248,Where two implementations disagree,fig:rlvr-errors,shared/figures/ch08/errors.tex,1,chapters/ch08/sections/01-contract.tex,ch08.md,yes
 Figure 8.5,223,249,Three changes in log odds at the fork,fig:rlvr-tilt,shared/figures/ch08/tilt.tex,1,chapters/ch08/sections/01-contract.tex,ch08.md,yes
 Figure 8.6,224,250,The point has two coordinates,fig:rlvr-vertex,shared/figures/ch08/vertex.tex,1,chapters/ch08/sections/02-extract.tex,ch08.md,no
-Table 8.1,226,252,Replaying the original sorting verifier,tab:rlvr-old,chapters/ch08/sections/02-extract.tex,91,chapters/ch08/sections/02-extract.tex,ch08.md,no
+Table 8.1,226,252,Replaying the original sorting verifier,tab:rlvr-old,chapters/ch08/sections/02-extract.tex,90,chapters/ch08/sections/02-extract.tex,ch08.md,no
 Figure 8.7,227,253,The missing kind of answer,fig:rlvr-cells,shared/figures/ch08/cells.tex,1,chapters/ch08/sections/03-bonus.tex,ch08.md,no
 Figure 8.8,228,254,One threshold for two kinds of answer,fig:rlvr-bonus,shared/figures/ch08/bonus.tex,1,chapters/ch08/sections/03-bonus.tex,ch08.md,no
 Figure 8.9,229,255,Raw gap and standardized gap,fig:rlvr-jump,shared/figures/ch08/jump.tex,1,chapters/ch08/sections/03-bonus.tex,ch08.md,no

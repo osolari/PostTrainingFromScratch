@@ -1,21 +1,25 @@
 """Exact expectations over the four replies, with frozen round targets."""
-from math import fsum, log
+from math import fsum, isfinite, log
 from step_01_records import Q, R
 from step_03_judge import sigmoid
-from step_04_fit import tilt
+from step_04_fit import check_reference, tilt
 
 
 H = tuple(.75*(i==0)+.25*q for i,q in enumerate(Q))
 
 
 def judge(p,rho):
-    return tuple(r+rho*log(x/q) for r,x,q in zip(R,p,Q,strict=True))
+    if not isfinite(rho) or rho<0:
+        raise ValueError("need a finite nonnegative coefficient")
+    check_reference(p)
+    return tuple(r+rho*(log(x)-log(q))
+                 for r,x,q in zip(R,p,Q,strict=True))
 
 
 def spin(p,h=H,scale=2.):
-    if min(h)<=0 or min(p)<=0:
-        raise ValueError("need common positive support")
-    gap = [log(y/x) for x,y in zip(p,h,strict=True)]
+    check_reference(h,scale)
+    check_reference(p)
+    gap = [log(y)-log(x) for x,y in zip(p,h,strict=True)]
     return tilt(p,gap,scale)
 
 

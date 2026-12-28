@@ -39,11 +39,12 @@ preferred form. A single bit conceals which claim failed.
 \subsection*{A decimal is a rational number here}
 
 Write $(P,C,B)$ for valid parse, correct answer and preferred
-format. Require $P=1$ for either subsequent bit. The exact test
-compares fractions. A tolerance $\tau\ge0$ admits both endpoints
+format. Require $P=1$ for the last two bits. Read the target and
+tolerance as fractions of their printed values. A tolerance
+$\tau\ge0$ admits both endpoints
 of $[x^\star-\tau,x^\star+\tau]$ in the requested unit.
 
-\sourcepart{02_extract}{17}{31}{Check the whole field. A zero denominator fails the parse.}{rlvr-parse}
+\sourcepart{02_extract}{17}{32}{Check the whole field. A zero denominator fails the parse.}{rlvr-parse}
 % Aligned output from shared/code/ch08/step_02_extract.txt, lines 1--9.
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -63,11 +64,9 @@ Response & Valid & Correct & Format\\
 \end{center}
 \transcript[firstline=10,lastline=11]{02_extract}
 
-The quadratic asks for a dimensionless value. A perfect number
-with a stray \tok{m} fails. For a length question whose target
-is two metres the identical string can pass. We have specified
-no conversion from centimetres. Giving credit for one would
-change the contract.
+The quadratic asks for a dimensionless value. The string
+\tok{2 m} fails here but passes for a target of two metres.
+The contract includes no conversion from centimetres.
 
 \subsubsection*{Four unseen spellings of the same answer}
 
@@ -106,7 +105,7 @@ Insert \tok{"answer":[],} first & 1 & 1.00 & 0\\
 \end{tabular*}
 \end{table}
 
-\sourcepart{02_extract}{40}{51}{Require one object, one field and integer entries, preserving multiplicities.}{rlvr-sort}
+\sourcepart{02_extract}{41}{52}{Require one object, one field and integer entries, preserving multiplicities.}{rlvr-sort}
 
 The hook \tok{unique} receives key--value pairs before a dictionary
 can collapse duplicate keys. Without it, the last answer can

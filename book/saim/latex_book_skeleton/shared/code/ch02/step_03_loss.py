@@ -3,6 +3,7 @@ from math import log
 from step_02_masks import IGNORE, batch
 from step_01_dialogues import CHILD, SHORT
 from step_01_model import ROWS, VOCAB, distribution, pretrain
+from step_02_score import log_target
 
 
 def count(row):
@@ -10,6 +11,7 @@ def count(row):
 
 
 def objective(model, rows, reduction="token"):
+    rows = tuple(map(tuple, rows))
     sizes = [count(row) for row in rows]
     if not sizes or min(sizes) == 0:
         raise ValueError("no targets")
@@ -25,7 +27,7 @@ def objective(model, rows, reduction="token"):
                 continue
             p = distribution(model, s.audience, s.prev)
             y = VOCAB[s.label]
-            loss -= log(p[y]) / denom
+            loss -= log_target(model, s.audience, s.prev, y, p) / denom
             for v in VOCAB:
                 error = (p[v] - int(v == y)) / denom
                 g[s.prev][v] += error

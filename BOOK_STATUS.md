@@ -1,6 +1,6 @@
 # Book status
 
-**C021 · Figures and tables across all twelve chapters**
+**C022 · Code listings and reproducible experiments**
 
 The reading edition contains 438 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C017/README.md) and [current page inventory](reports/C020/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
 
@@ -10,6 +10,8 @@ The reading edition contains 438 PDF pages in the supplied SAIM Technical Book v
 | Companion | All 72 section programs and transcripts, twelve offline experiments and twelve tensor checks | Other browser engines and physical devices |
 | Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Rights and permissions review before publication |
 | Evidence | Reconstructed probabilities, optimizer comparisons, revision targets and paired evaluation | New tasks, human evaluation and measured production costs |
+
+The [code review](reports/C022/README.md) connects all [154 numbered listings](reports/C022/listings.csv) to the [72 programs](reports/C022/programs.csv) and [158 output excerpts](reports/C022/outputs.csv). Use `make replay` to rebuild the chain of checkpoints and studies using the two recorded Chapter 10 ballots. The revised code preserves every saved transcript and all 20 generated files.
 
 The [figure and table review](reports/C021/README.md) covers all 308 numbered displays on 297 pages. It includes individual notes and a [searchable index](reports/C021/visuals.csv) with the page, source location and revision status of each item. Revisions to 110 figures and 14 tables preserve all page numbers. The experiment and recorded results are unchanged.
 

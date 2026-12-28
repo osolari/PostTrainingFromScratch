@@ -2,7 +2,7 @@
 from math import fsum
 from typing import NamedTuple
 from step_01_roles import LABELS, agrees, branches, control, game
-from step_02_rollouts import Rollout, record
+from step_02_rollouts import WIDTH, Rollout, record
 from step_02_scores import dot
 from step_04_gae import gae
 from step_05_gibbs import kl
@@ -15,8 +15,20 @@ class Example(NamedTuple):
     targets: tuple
 
 
-def prepare(task, row, lam, beta=1.):
+def checked_length(task, row):
     n = sum(row.mask)
+    path = task.tokens[row.leaf]
+    done = n == len(path)
+    if (not 1 <= n <= len(path) or row.tokens[:n] != path[:n]
+            or row.mask != (1,)*n + (0,)*(WIDTH-n)
+            or row.terminal != done or row.truncated == done
+            or len(row.values) != n+1 or (done and row.values[n] != 0)):
+        raise ValueError("inconsistent stop, mask or bootstrap")
+    return n
+
+
+def prepare(task, row, lam, beta=1.):
+    n = checked_length(task, row)
     pay = [-beta*(row.old[t]-row.ref[t]) for t in range(n)]
     if row.terminal:
         pay[-1] += task.r[row.leaf]

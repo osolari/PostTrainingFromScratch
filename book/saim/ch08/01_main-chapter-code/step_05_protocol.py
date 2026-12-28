@@ -34,6 +34,8 @@ PLANS.update(small=Plan(size=4), large=Plan(size=16),
 
 def setup(base, name, k):
     plan = PLANS[name]
+    if plan.limit < 1:
+        raise ValueError("generate at least one prediction")
     rule = "loose" if name == "stages" and k < 8 else plan.rule
     r = payments(base)[rule]
     cut = tuple(len(y)>plan.limit for y in base.tokens)

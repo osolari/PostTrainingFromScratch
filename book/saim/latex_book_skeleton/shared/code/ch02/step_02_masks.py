@@ -17,6 +17,7 @@ class Slot(NamedTuple):
 
 
 def serialize(dialogue):
+    dialogue = tuple(dialogue)
     partition(dialogue)
     ids, owners = [SYS], [None]
     for tag, question, answer in dialogue:

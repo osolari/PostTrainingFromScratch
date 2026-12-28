@@ -8,7 +8,7 @@ winner must be one of the records on the desk.
 
 \input{shared/figures/ch09/pool}
 
-\sourcepart{04_search}{26}{32}{Vote on words or take the first maximum of the specified score.}{search-pick}
+\sourcepart{04_search}{27}{34}{Vote on words or take the first maximum of the specified score.}{search-pick}
 
 Vote by the most frequent answer, also called plurality voting.
 A strict majority would require more than half the votes.
@@ -81,8 +81,11 @@ equals $s$. Conditional on all sampled levels, the first
 index attaining the maximum is fixed. Its trace has the
 original law conditional on that level. This recovers the
 selection formula of Chapter~3 with the note included.
+For a rare level of mass $w$ above cumulative mass $b>w$,
+factor the difference as $(b+w)^N[1-\exp(-N\log(1+w/b))]$.
+The functions \tok{log1p} and \tok{expm1} preserve the small gap.
 
-\sourcepart{04_search}{42}{53}{Restore the original proportions inside each tied level.}{search-law}
+\sourcepart{04_search}{47}{59}{Restore the original proportions inside each tied level.}{search-law}
 
 \input{shared/figures/ch09/levels}
 
@@ -140,7 +143,7 @@ $\max_h U(h)<s^\star$ every unvisited candidate is worse.
 The strict inequality leaves tied candidates available.
 Our code breaks terminal ties by completion order.
 
-\sourcepart{04_search}{80}{89}{Stop only when the best unfinished bound loses to a completed play.}{search-tree}
+\sourcepart{04_search}{86}{95}{Stop only when the best unfinished bound loses to a completed play.}{search-tree}
 % Aligned output from shared/code/ch09/step_04_search.txt, lines 10--13.
 \begin{center}\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}

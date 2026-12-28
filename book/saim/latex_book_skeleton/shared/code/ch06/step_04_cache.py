@@ -50,6 +50,7 @@ def tree(c, delta):
 
 
 def objective(delta, saved, rows, beta=1., policy=tree):
+    rows = tuple(rows)
     g = [0.]*len(delta)
     total = 0
     loss = 0.
@@ -70,6 +71,7 @@ def objective(delta, saved, rows, beta=1., policy=tree):
 
 
 def fit(saved, rows, steps=256, rate=1., policy=tree, size=5):
+    rows = tuple(rows)
     delta = (0.,)*size
     history = []
     for k in range(steps+1):

@@ -70,8 +70,10 @@ def decode(batch):
     out = {}
     if len(lines)!=7 or not set(letters.split()) <= {"A","B","T"}:
         raise ValueError("need six rows and valid verdicts")
-    for line,v in zip(lines[1:],letters.split(),strict=True):
-        _,body = line.split(". ",1)
+    for n,(line,v) in enumerate(zip(lines[1:],letters.split(),strict=True),1):
+        number,body = line.split(". ",1)
+        if number!=str(n):
+            raise ValueError("out-of-order comparison")
         a,b = body.split(" | ")
         if a not in ids or b not in ids:
             raise ValueError("unknown reply")
@@ -85,6 +87,8 @@ def decode(batch):
 def judgments(path=REFS/"ch10/judges.json"):
     one,two = json.loads(path.read_text())["batches"]
     a,b = map(decode,(one,two))
+    if one["prompt"].splitlines()[0] != two["prompt"].splitlines()[0]:
+        raise ValueError("comparison instructions changed")
     if list(a[0]) != [k[::-1] for k in b[0]]:
         raise ValueError("not reversed")
     return a,b

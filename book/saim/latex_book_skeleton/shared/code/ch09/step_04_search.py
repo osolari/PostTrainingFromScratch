@@ -2,9 +2,10 @@
 from collections import Counter
 from fractions import Fraction
 from functools import cache
-from math import fsum
+from math import fsum, isfinite
 from step_01_traces import CODES, LABELS, Q, game, outcome, steps, trace
 from step_03_marks import HEAD, marks, orm, reduce_scores
+from step_06_select import level_mass
 
 COUNT = dict(zip(LABELS,game().r))
 CALLS = dict(vote=0, count=1, strict=1, orm=1, last=3, least=3, product=3)
@@ -24,6 +25,7 @@ def score(rule, code):
 
 
 def choose(pool, rule):
+    pool = tuple(pool)
     if not pool or any(c not in CODES for c in pool):
         raise ValueError("need known candidates")
     if rule == "vote":
@@ -37,8 +39,11 @@ def generation(c):
 
 
 def law(p, rule, n):
-    if n < 1 or rule == "vote":
-        raise ValueError("need positive n and a pointwise score")
+    if type(n) is not int or n < 1 or rule == "vote":
+        raise ValueError("need positive integer n and a pointwise score")
+    if (len(p) != 4 or not all(isfinite(x) and x >= 0 for x in p)
+            or abs(fsum(p)-1) > 1e-12):
+        raise ValueError("need a probability for each reply")
     mass = {c: p[LABELS.index(c[0])]*(.75 if c[1]=="4" else .25)
             for c in CODES}
     levels = sorted({score(rule,c) for c in CODES})
@@ -46,9 +51,10 @@ def law(p, rule, n):
     for level in levels:
         tied = [c for c in CODES if score(rule,c) == level]
         w = fsum(mass[c] for c in tied)
-        top = (lower+w)**n-lower**n
+        higher = fsum(mass[c] for c in CODES if score(rule,c) > level)
+        top = level_mass(lower, w, higher, n)
         for c in tied:
-            out[c] = top*mass[c]/w if w else 0.
+            out[c] = top*(mass[c]/w) if w else 0.
         lower += w
     return out
 

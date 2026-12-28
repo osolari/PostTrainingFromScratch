@@ -16,7 +16,7 @@ Each response contributes a sum over six positions. The second copy
 averages the two gradients at the starting point. Taking two consecutive
 steps would evaluate the second gradient at different weights.
 
-\sourcepart{06_update}{9}{21}{Independent updates from one starting model in \texttt{step\_06\_update.py}.}{update}
+\sourcepart{06_update}{9}{22}{Independent updates from one starting model in \texttt{step\_06\_update.py}.}{update}
 
 In the first block, read the margins across a row. In the second block
 the batch size identifies the run, with zero denoting the original model.
@@ -74,7 +74,7 @@ Did the shared weights cause the change in the student's margin?
 Take the child-only update. Restore the child's audience row to zero.
 Then do the converse, keeping only the new child~row.
 
-\sourcepart{06_update}{34}{40}{Isolating the two parameter updates.}{restore}
+\sourcepart{06_update}{35}{41}{Isolating the two parameter updates.}{restore}
 \transcript[firstline=12,lastline=15]{06_update}
 
 The first row gives the same margin for both readers. The entire

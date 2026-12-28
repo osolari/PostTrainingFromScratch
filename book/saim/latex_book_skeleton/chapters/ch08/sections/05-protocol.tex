@@ -11,7 +11,7 @@ the reference even after the first update.
 
 \input{shared/figures/ch08/loop}
 
-\sourcepart{05_protocol}{83}{93}{The five reward comparisons all call the original online trainer.}{rlvr-run}
+\sourcepart{05_protocol}{85}{95}{The five reward comparisons all call the original online trainer.}{rlvr-run}
 
 For a main run the object \tok{t} holds the same $q$, the same
 stopped paths and one of the five reward vectors. Computing all
@@ -70,7 +70,7 @@ record never reaches an update.
 
 \input{shared/figures/ch08/cut}
 
-\sourcepart{05_protocol}{35}{42}{Keep the path actually generated. An unfinished reply earns zero.}{rlvr-cuts}
+\sourcepart{05_protocol}{35}{44}{Keep the path actually generated. An unfinished reply earns zero.}{rlvr-cuts}
 
 With $V$, the echo already earns zero. Cutting off its forced
 stop changes $T_D$ from seven to six, so the gradient can
@@ -110,7 +110,7 @@ Use this actual law in the token denominator. Evaluate the
 current and reference policies at temperature one. Freeze
 $b_\tau$ through the four passes.
 
-\sourcepart{05_protocol}{62}{66}{Temper the two rows before drawing. Save the law that generated the batch.}{rlvr-warm}
+\sourcepart{05_protocol}{64}{68}{Temper the two rows before drawing. Save the law that generated the batch.}{rlvr-warm}
 
 At SFT the chance of the echo rises from $0.01731$ to
 $0.03350$ under the warmer sampler. Conditional on \tok{Air},

@@ -1,10 +1,9 @@
 """Differentiate the frozen-batch, outcome-supervised token objective."""
-from math import expm1, fsum, log, sqrt
-from statistics import fmean
+from math import expm1, hypot, log, sqrt
 from typing import NamedTuple
 from step_01_sequences import (ROUTES, branches, dot, estimate, first,
                                game, leaves, logits, scores)
-from step_03_rloo import histograms, moments, rloo
+from step_03_rloo import centered, histograms, moments, rloo
 from step_04_clip import loss, term
 from step_02_rollouts import record
 from step_03_returns import prepare
@@ -13,11 +12,11 @@ from step_03_returns import prepare
 def standard(values):
     if len(values) < 2:
         raise ValueError("need at least two draws")
-    if min(values) == max(values):
+    delta = centered(values)
+    sd = hypot(*delta)/sqrt(len(delta))
+    if sd == 0:
         return (0.,)*len(values)
-    mean = fmean(values)
-    sd = sqrt(fmean((x-mean)**2 for x in values))
-    return tuple((x-mean)/sd for x in values)
+    return tuple(x/sd for x in delta)
 
 
 class Item(NamedTuple):
@@ -39,8 +38,10 @@ def grpo(task, b, p, batch, eps=.2, beta=1., divide=True):
         length = len(task.tokens[i])
         weight = 1/(len(batch)*(length if divide else 1))
         # A forced token has ratio one and zero KL and derivative.
-        value += weight*(length-1-int(i in (0, 3)))*a
-        for t, k in enumerate(ROUTES[i]):
+        route = ROUTES[i][:length]
+        forced = length-sum(k is not None for k in route)
+        value += weight*forced*a
+        for t, k in enumerate(route):
             if k is None:
                 continue
             rho = now[t][k]/old[t][k]

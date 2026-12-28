@@ -50,14 +50,14 @@ The second program makes the chain rule visible. The iterator
 column of the trace is the context used to predict the second column.
 The last two columns record $p$ and $\log p$.
 
-\sourcepart{02_score}{6}{13}{Teacher-forced scoring in \texttt{step\_02\_score.py}.}{score}
+\sourcepart{02_score}{7}{15}{Teacher-forced scoring in \texttt{step\_02\_score.py}.}{score}
 \transcript{02_score}
 
-Each factor here is at most $17/32$, so the product in \eqref{eq:chain}
-decays at least geometrically at initialization. Its logarithm
-is a sum that remains convenient to differentiate and represent in floating
-point. We measure it in \emph{nats}, since the logarithm has base $e$.
-Negating the total gives a loss of $4.488283$ nats for one response.
+A tiny probability can round to zero. In that case \tok{log\_target}
+uses the most probable word $m$ and the logits $z$ to recover
+$\log p_v=\log p_m+(z_v-z_m)$. Taking the natural log of
+\eqref{eq:chain} gives the score in \emph{nats}. Negating the score gives
+a loss of $4.488283$ nats for this response.
 Dividing this by six gives $0.748047$ nats per predicted token.
 
 \subsection*{Which event did we measure?}

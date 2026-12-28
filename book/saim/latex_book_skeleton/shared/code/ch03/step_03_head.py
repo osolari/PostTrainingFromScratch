@@ -31,12 +31,13 @@ def objective(w, rows):
         right = features(row.tag, row.right)
         x = (left[0]-right[0], left[1]-right[1])
         d = dot(w, x)
-        n = row.wins + row.losses
+        n = decisive(row)
         total += n
         loss += row.wins*softplus(-d) + row.losses*softplus(d)
         p = sigmoid(d)
+        err = n*p - row.wins if row.losses else -n*sigmoid(-d)
         for i in range(2):
-            g[i] += (n*p - row.wins)*x[i]
+            g[i] += err*x[i]
             for j in range(2):
                 h[i][j] += n*p*sigmoid(-d)*x[i]*x[j]
     if not total:
@@ -54,10 +55,18 @@ def newton(w, rows):
 
 
 def fit(rows=TRAIN, steps=6):
+    rows = tuple(rows)
     w = (0., 0.)
     for _ in range(steps):
         w = newton(w, rows)
     return w
+
+
+def decisive(row):
+    counts = row.wins, row.losses, row.ties
+    if any(type(n) is not int or n < 0 for n in counts):
+        raise ValueError("expected nonnegative integer counts")
+    return row.wins + row.losses
 
 
 def snapshot(w):

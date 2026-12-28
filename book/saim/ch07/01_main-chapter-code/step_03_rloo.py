@@ -1,17 +1,26 @@
 """Leave one observation out, retaining duplicates and all ties."""
 from itertools import combinations_with_replacement
-from math import factorial, fsum, prod
+from math import factorial, fsum, isfinite, prod
 from statistics import fmean
 from step_01_sequences import (average, dot, estimate, first, game,
                                reinforce, shaped)
+
+
+def centered(values):
+    if not all(map(isfinite, values)):
+        raise ValueError("need finite rewards")
+    # Subtract a common offset before forming the group mean.
+    low = min(values)
+    shift = [x-low for x in values]
+    mean = fmean(shift)
+    return tuple(x-mean for x in shift)
 
 
 def loo(values):
     n = len(values)
     if n < 2:
         raise ValueError("leave-one-out needs at least two draws")
-    mean = fmean(values)
-    return tuple(n*(x-mean)/(n-1) for x in values)
+    return tuple(n*x/(n-1) for x in centered(values))
 
 
 def rloo(task, b, ids):

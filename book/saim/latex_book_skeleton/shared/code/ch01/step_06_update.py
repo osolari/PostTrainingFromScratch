@@ -7,6 +7,7 @@ from step_05_audience import margins, report
 
 
 def train(base, examples, rate=1.0):
+    examples = tuple(examples)
     if not examples:
         raise ValueError("Empty demonstration batch")
     grads = [gradient(base, *record) for record in examples]

@@ -55,6 +55,8 @@ def audit(stages):
         raise ValueError("wrong on-policy distillation input")
     if rows["Q3-RL"].weights != rows["Q3-on"].weights:
         raise ValueError("unmatched starting policies")
+    if (rows["Q3-RL"].data, rows["Q3-RL"].signal) != ("student", "reward"):
+        raise ValueError("wrong on-policy RL input")
 
 
 if __name__ == "__main__":

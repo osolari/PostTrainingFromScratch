@@ -1,6 +1,6 @@
 """Keep the identity of a reply across two presentations."""
-from math import exp, log
-from step_01_records import LABELS, PAIRS, R, judgments, training
+from math import exp, isfinite
+from step_01_records import LABELS, PAIRS, R, canonical, judgments, training
 
 
 def sigmoid(z):
@@ -15,15 +15,17 @@ def conditional(a,b):
 
 
 def swap(first,reverse):
-    d = (first-reverse)/2
-    b = (first+reverse)/2
+    if not (isfinite(first) and isfinite(reverse)):
+        raise ValueError("need finite log odds in both orders")
+    d = first/2-reverse/2
+    b = first/2+reverse/2
     mean = (sigmoid(first)+sigmoid(-reverse))/2
     return d,b,mean,sigmoid(d)
 
 
 def labels(records=None):
-    if records is None:
-        records = judgments()
+    records = judgments() if records is None else tuple(records)
+    check_ballots(records)
     scores = {}
     for batch,_,_ in records:
         for key,winner in batch.items():
@@ -31,6 +33,16 @@ def labels(records=None):
             credit = .5 if winner=="T" else float(winner==i)
             scores[i+j] = scores.get(i+j,0.)+credit
     return {k:(v+.5)/(len(records)+1) for k,v in scores.items()}
+
+
+def check_ballots(records):
+    if not records:
+        raise ValueError("no ballots")
+    for batch,_,_ in records:
+        if len(batch)!=len(PAIRS) or set(map(canonical,batch))!=set(PAIRS):
+            raise ValueError("each ballot must cover every edge once")
+        if any(v not in (i,j,"T") for (i,j),v in batch.items()):
+            raise ValueError("winner outside this comparison")
 
 
 if __name__ == "__main__":

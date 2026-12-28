@@ -4,7 +4,7 @@ import csv
 from math import inf, sqrt
 from pathlib import Path
 from statistics import fmean, stdev
-from step_01_roles import game, leaves
+from step_01_roles import game, leaves, logits
 from step_02_rollouts import collect
 from step_03_returns import dot, prepare
 from step_04_clip import loss
@@ -19,7 +19,7 @@ FIELDS = ("count", "kl", "length", "hit", "clean", "ice", "gap")
 
 
 def evaluate(task, count, state):
-    p = leaves(state.z) if state.k else task.q
+    p = task.q if state.z == logits(task.q) else leaves(state.z)
     m, _, i, d = p
     return (dot(p, count.r), kl(p, task.q), 6+d, m, m/(m+d), i,
             kl(p, task.star))

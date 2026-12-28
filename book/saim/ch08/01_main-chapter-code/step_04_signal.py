@@ -35,12 +35,14 @@ def difficulty(p, n=8, groups=4096):
 def binary_mean(b, paths, values, n=8):
     from step_05_radii import slope
     from step_02_scores import scores
-    mass = fsum(p*v for p,v in zip(b,values))
+    if n < 2 or any(v not in (0,1) for v in values):
+        raise ValueError("need a group and binary verdicts")
+    mass = fsum(p*v for p,v in zip(b,values,strict=True))
     if mass in (0.,1.):
         return (0.,)*5
     c = slope(mass,n)
     return tuple(c*fsum(prob*x*(v-mass)/len(y)
-                        for prob,x,v,y in zip(b,col,values,paths))
+                        for prob,x,v,y in zip(b,col,values,paths,strict=True))
                  /(mass*(1-mass)) for col in zip(*scores(b)))
 
 

@@ -1,7 +1,7 @@
 """Evaluate three direct fits and the saved Chapter 5 PPO runs."""
 import argparse
 import csv
-from math import exp, fsum, log1p, sqrt
+from math import exp, fsum, isclose, log1p, sqrt
 from pathlib import Path
 from statistics import fmean, stdev
 import sys
@@ -11,7 +11,7 @@ from step_04_cache import caches, leaves
 from step_05_drift import runs
 
 sys.path.insert(0, chapter(5))
-from step_05_train import restore
+from step_05_train import Config, restore
 
 
 def variants():
@@ -47,11 +47,12 @@ def ppo(task, state, child):
             if seed in trials:
                 raise ValueError("duplicate seed")
             metrics = measures(p, task, child)
-            for k,j in [("kl", 4), ("count", 5), ("gap", 6)]:
-                if abs(metrics[j]-float(r[k])) > 1e-10:
+            for k, expected in [("kl", metrics[4]), ("count", metrics[5]),
+                                ("gap", metrics[6]), ("clean", m/(m+d))]:
+                if not isclose(expected, float(r[k]), rel_tol=0., abs_tol=1e-10):
                     raise ValueError("inconsistent PPO measurements")
-            if seed == 0:
-                assert max(abs(a-b) for a,b in zip(p, leaves(state.z))) < 1e-10
+            if seed == 0 and max(abs(a-b) for a,b in zip(p, leaves(state.z))) >= 1e-10:
+                raise ValueError("seed zero disagrees with the saved policy")
             trials[seed] = metrics
     if set(trials) != set(range(16)):
         raise ValueError("incomplete PPO study")
@@ -60,8 +61,10 @@ def ppo(task, state, child):
 
 def report(results, saved, rows):
     task, state, cfg = restore(REFS / "ch05/ppo.json")
-    assert (state.k, cfg.epochs, cfg.size, cfg.seed) == (16, 4, 32, 0)
-    assert max(abs(a-b) for a,b in zip(saved["child"].q, task.q)) < 1e-12
+    if (task.tag, task.rule, state.k, cfg) != ("child", "count", 16, Config()):
+        raise ValueError("expected the four-pass child PPO checkpoint")
+    if max(abs(a-b) for a,b in zip(saved["child"].q, task.q)) >= 1e-12:
+        raise ValueError("different reference policies")
     child = [e for e in rows if e.tag == "child"]
     trials = ppo(task, state, child)
     print("policy      loss      hit       D      ice      KL   count     gap")

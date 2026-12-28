@@ -21,7 +21,7 @@ until a menu item appears gives a geometric waiting time under
 independent sampling. Its mean, including the accepted draw, is
 $1/c_{\mathcal C}\simeq20.18$. Here $N$ counts draws from $q$.
 
-\sourcepart{06_select}{14}{16}{Condition on four complete paths, including their end markers.}{rm-q}
+\sourcepart{06_select}{14}{18}{Condition on four complete paths, including their end markers.}{rm-q}
 
 \input{shared/figures/ch03/menu}
 
@@ -67,13 +67,13 @@ Multiply the sum by $F(s)-F_-(s)$ and cancel adjacent terms.
 
 \input{shared/figures/ch03/ties}
 
-\sourcepart{06_select}{19}{30}{Group equal scores before taking differences of powers.}{rm-select}
+\sourcepart{06_select}{21}{37}{Group ties and evaluate the difference of powers in factored form.}{rm-select}
 
-The probabilities sum to one by telescoping across score levels.
-If every reply ties, $q_N=q$. Sorting tied strings alphabetically
-before picking the first changes the experiment. In large pools,
-powers near one can be close enough to lose precision on subtraction.
-The finite sum in the proof provides a separate numerical check.
+The masses telescope to one. If all scores tie, $q_N=q$.
+To retain a rare win, factor out $F^N$. For $F_->0$, the remaining
+factor is $1-\exp[-N\log(1+p_s/F_-)]$. The functions \tok{log1p}
+and \tok{expm1} preserve small changes near zero. For $F_-=0$
+the factor is one.
 
 \clearpage
 \subsection*{A maximum at five draws}
@@ -241,7 +241,7 @@ All paths in a state have the same next-word law and the same
 strength update. Summing their probabilities before propagation
 therefore gives exactly the same result as following them separately.
 
-\sourcepart{06_select}{60}{76}{Propagate prefix probability, merging paths that share a state at the same time.}{rm-dp}
+\sourcepart{06_select}{74}{90}{Propagate prefix probability, merging paths that share a state at the same time.}{rm-dp}
 
 Each live state needs the previous word for the next-token law and the
 capped strength for scoring. Its time is the loop index. At most
@@ -307,7 +307,7 @@ it if its score is at least $w_1$, the score of $M$ in both rules.
 
 \input{shared/figures/ch03/filter}
 
-\sourcepart{06_select}{47}{57}{Make one supervised update on a copy of the policy using only the accepted texts.}{rm-filter}
+\sourcepart{06_select}{61}{71}{Make one supervised update on a copy of the policy using only the accepted texts.}{rm-filter}
 
 \transcript[firstline=17,lastline=26]{06_select}
 

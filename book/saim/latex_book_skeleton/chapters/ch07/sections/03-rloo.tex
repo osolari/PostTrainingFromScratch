@@ -16,11 +16,12 @@ estimator of \citet[App.~B]{koolbaseline}. For $G\ge2$,
  A_i=F_i-B_{-i}=\frac{G}{G-1}(F_i-\bar F),\qquad
  \widehat g_L=\frac1G\sum_i A_i s_i.
 \end{equation}
-The last expression for $A_i$ needs just one mean. Each text
-retains its multiplicity. Leaving out every copy of the selected
-text would make the baseline depend on that selection.
+Compute one mean after subtracting the smallest return.
+This common shift cancels in $F_i-\bar F$ and preserves tiny
+gaps near a large offset. Keep duplicates. Leaving out every
+copy of a text would make the baseline depend on its identity.
 
-\sourcepart{03_rloo}{9}{19}{Center the shaped returns and correct for including the focal draw.}{groups-loo}
+\sourcepart{03_rloo}{9}{28}{Center the shaped returns and correct for including the focal draw.}{groups-loo}
 \transcript[firstline=1,lastline=2]{03_rloo}
 
 For example, only $M$ visits $H$ in this group. Since $\sum_i A_i=0$,
@@ -131,7 +132,7 @@ identical $M$ replies has a single ordering. The group we drew
 has $\binom82=28$. Counting each histogram once with equal
 probability would simulate a different experiment.
 
-\sourcepart{03_rloo}{22}{35}{Sum over multisets with their actual sampling probabilities.}{groups-hist}
+\sourcepart{03_rloo}{31}{44}{Sum over multisets with their actual sampling probabilities.}{groups-hist}
 \transcript[firstline=3,lastline=7]{03_rloo}
 
 \input{shared/figures/ch07/missing}

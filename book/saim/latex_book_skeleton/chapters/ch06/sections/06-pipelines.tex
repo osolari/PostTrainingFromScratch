@@ -64,7 +64,7 @@ if two unmeasured replies could add the extra word.
 \sourcepart{06_pipelines}{37}{49}{Read the final four-pass rows and recover each distribution separately.}{dpo-ppo}
 
 We compare the reconstructed seed-zero distribution with the
-saved logits and check count score, divergence and objective gap
+saved logits and check the count score, clean rate, KL and objective gap
 for all seeds to $10^{-10}$. The stored columns have twelve decimal
 places. For every policy, including PPO, we use its implicit reward
 to compute the pair loss~\eqref{eq:dpo-loss} on the child votes.

@@ -30,8 +30,7 @@ def replay(path=SOURCE):
             raise ValueError("wrong bill")
         p = student(x)
         fields = (*LABELS,"V","reward","kl_parent","kl_from_teacher")
-        if not all(abs(float(row[k])-float(v))<1.1e-10
-                   for k,v in zip(fields,metrics(p),strict=True)):
+        if [row[k] for k in fields]!=metrics(p):
             raise ValueError("student changed")
         if t==ROUNDS:
             laws[a,i] = p

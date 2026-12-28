@@ -1,5 +1,5 @@
 """Exact best-of-N, fresh draws and one filtered SFT step."""
-from math import exp, fsum, isclose, isfinite, log
+from math import exp, expm1, fsum, isclose, isfinite, log, log1p
 from random import Random
 from step_01_votes import TAGS, menu, parent, score
 from step_03_head import reward
@@ -12,22 +12,36 @@ from step_04_train import sample, train
 
 
 def proposal(model, tag):
-    mass = [exp(score(model, tag, y)) for y in menu(tag)]
+    logs = [score(model, tag, y) for y in menu(tag)]
+    peak = max(logs)
+    mass = [exp(v - peak) for v in logs]
     return tuple(p / fsum(mass) for p in mass)
 
 
+def level_mass(lower, level, upper, n):
+    if not level or n == 1:
+        return level
+    log_f = log1p(-upper) if upper < .5 else log(lower + level)
+    hit = -expm1(-n * log1p(level/lower)) if lower else 1.
+    return exp(n * log_f) * hit
+
+
 def selected(q, scores, n):
-    if (type(n) is not int or n < 1 or len(q) != len(scores)
-            or not all(map(isfinite, scores))
-            or not isclose(fsum(q), 1.) or min(q) <= 0):
-        raise ValueError("invalid menu or budget")
+    check_menu(q, scores, n)
     out = []
     for p, s in zip(q, scores):
         lower = fsum(v for v, t in zip(q, scores) if t < s)
         level = fsum(v for v, t in zip(q, scores) if t == s)
-        mass = (lower + level)**n - lower**n
-        out.append(p * mass / level)
+        upper = fsum(v for v, t in zip(q, scores) if t > s)
+        out.append((p / level) * level_mass(lower, level, upper, n))
     return tuple(out)
+
+
+def check_menu(q, scores, n):
+    if (type(n) is not int or n < 1 or len(q) != len(scores)
+            or not all(map(isfinite, scores))
+            or not isclose(fsum(q), 1., rel_tol=1e-12) or min(q) <= 0):
+        raise ValueError("invalid menu or budget")
 
 
 def best(pool, key):

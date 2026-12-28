@@ -20,7 +20,7 @@ def capped(p, length):
 def recount(m, k):
     if k < 1:
         raise ValueError("need a note")
-    # Force k reports, then keep the last or the first four if any.
+    # Keep the last report or the first report of four, if any.
     blind = m*.75
     checked = m*(1-.25**k)
     return blind,checked
@@ -31,8 +31,11 @@ def take(pool, rule, budget, early=False):
         raise ValueError("early exit requires a paid verdict")
     spent = 0
     keep = []
-    for c in pool:
-        if spent+8+CALLS[rule] > budget:
+    stream = iter(pool)
+    while spent+8+CALLS[rule] <= budget:
+        try:
+            c = next(stream)
+        except StopIteration:
             break
         spent += generation(c)+CALLS[rule]
         keep.append(c)

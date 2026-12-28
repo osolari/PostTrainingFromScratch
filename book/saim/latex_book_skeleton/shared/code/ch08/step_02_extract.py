@@ -15,6 +15,7 @@ class Grade(NamedTuple):
 
 
 def grade(text, target=2, unit="", tol=Fraction(0)):
+    target, tol = Fraction(str(target)), Fraction(str(tol))
     if tol < 0:
         raise ValueError("negative tolerance")
     if not isinstance(text, str) or len(text) > 80:

@@ -31,9 +31,10 @@ training records and the later candidate lists separate.
 \subsection*{Fit four pairs of Bernoulli parameters}
 
 Let $X_1$ indicate that the note says four, $X_2$ that
-the first two words differ and $X_3$ that the reply ends
-in \tok{around} before the stop. The outcome head also uses
-$X_3$. None of these features reads a verdict.
+the first two words differ and $X_3$ that the last word
+is \tok{around}. The outcome head also uses $X_3$. Neither
+head sees the stop flag. Cutting off only the stop changes
+the verdict while preserving every feature.
 
 \sourcepart{03_marks}{19}{32}{Count positives and totals in two cells per head, initialized to one of each class.}{search-fit}
 

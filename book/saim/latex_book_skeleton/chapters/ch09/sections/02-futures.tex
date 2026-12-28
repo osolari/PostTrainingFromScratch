@@ -22,7 +22,7 @@ law with a known failure.
 
 \input{shared/figures/ch09/value}
 
-\sourcepart{02_futures}{26}{35}{Keep every compatible stopped path and renormalize its probability.}{search-prefix}
+\sourcepart{02_futures}{26}{37}{Keep every compatible stopped path and renormalize its probability.}{search-prefix}
 The code uses the same placeholder note for every completion
 because the grader never reads it. At \tok{Air} the quotient
 is $q_M/(q_M+q_D)=0.968654$. After the second \tok{Air} the
@@ -70,10 +70,12 @@ the last block from the count and strict runs of Chapter~8.
 Here we use training seed zero. Each row starts 1,024 groups
 of eight fresh continuations from a specified prefix.
 
-\sourcepart{02_futures}{38}{52}{Use the same completions to estimate two different targets.}{search-probe}
+\sourcepart{02_futures}{40}{55}{Use the same completions to estimate two different targets.}{search-probe}
 \transcript{02_futures}
 
 \tok{value} and \tok{P(any)} are exact up to display precision.
+For $v<1$, \tok{log1p} and \tok{expm1} evaluate the complement
+without losing tiny positive probabilities to rounding.
 \tok{mean8} and \tok{any8} are the two sample averages.
 The simulation resets its stream for each row. Each row costs
 8,192 checks. The final column counts generated suffix targets

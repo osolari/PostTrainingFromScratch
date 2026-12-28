@@ -1,7 +1,7 @@
 """Collect, freeze, reuse, refresh. Save only between rollout batches."""
 import argparse
 import json
-from math import isfinite, sqrt
+from math import inf, isfinite, sqrt
 from pathlib import Path
 from random import Random
 from typing import NamedTuple
@@ -58,8 +58,8 @@ def rollout(task, state, cfg):
 
 
 def train_round(task, state, cfg, trace=False):
-    if min(cfg.size, cfg.mini, cfg.epochs) < 1 or cfg.size % cfg.mini:
-        raise ValueError("use nonempty equal minibatches")
+    validate_config(cfg)
+
     b = leaves(state.z)
     batch = rollout(task, state, cfg)
     order = list(range(cfg.size))
@@ -86,23 +86,48 @@ def train_round(task, state, cfg, trace=False):
     return state._replace(k=state.k+1), history
 
 
+def validate_config(cfg):
+    if (any(type(n) is not int for n in (cfg.seed, cfg.size, cfg.mini, cfg.epochs))
+            or min(cfg.size, cfg.mini, cfg.epochs) < 1 or cfg.size % cfg.mini):
+        raise ValueError("use an integer seed and nonempty equal minibatches")
+    finite = (cfg.rate, cfg.cap, cfg.lam, cfg.entropy, cfg.replay)
+    if (any(type(x) not in (float, int) for x in (*finite, cfg.eps))
+            or not all(map(isfinite, finite))
+            or min(cfg.rate, cfg.cap) <= 0 or not 0 <= cfg.lam <= 1
+            or not (0 < cfg.eps < 1 or cfg.eps == inf)):
+        raise ValueError("invalid PPO settings")
+
+
 def save(path, task, state, cfg):
+    validate_config(cfg)
+    config = cfg._asdict()
+    if cfg.eps == inf:
+        config["eps"] = "off"  # JSON has no infinity literal.
     data = dict(version=1, tag=task.tag, rule=task.rule, q=task.q,
-                r=task.r, config=cfg._asdict(), state=state._asdict())
-    path.write_text(json.dumps(data, indent=2) + "\n")
+                r=task.r, config=config, state=state._asdict())
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
 def restore(path):
     data = json.loads(path.read_text())
     task = game(data["tag"], data["rule"])
     s = data["state"]
-    if (data["version"] != 1 or tuple(data["q"]) != task.q
+    if (type(data["version"]) is not int or data["version"] != 1
+            or tuple(data["q"]) != task.q
             or tuple(data["r"]) != task.r or type(s["k"]) is not int
             or s["k"] < 0 or len(s["z"]) != 5 or len(s["v"]) != 2
-            or not all(map(isfinite, s["z"]+s["v"]))):
+            or not all(type(x) in (float, int) and isfinite(x)
+                       for x in s["z"]+s["v"])):
         raise ValueError("incompatible checkpoint")
     state = State(s["k"], tuple(s["z"]), tuple(s["v"]))
-    return task, state, Config(**data["config"])
+    config = data["config"]
+    if not isinstance(config, dict) or set(config) != set(Config._fields):
+        raise ValueError("incomplete or unknown training settings")
+    if config["eps"] == "off":
+        config["eps"] = inf
+    cfg = Config(**config)
+    validate_config(cfg)
+    return task, state, cfg
 
 
 if __name__ == "__main__":

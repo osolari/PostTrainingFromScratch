@@ -1,15 +1,17 @@
 """Two extensions of a four-reply law to the original word model."""
 from copy import deepcopy
-from math import exp, fsum, log, log1p
+from math import exp, fsum, isfinite, log, log1p
 from statistics import fmean
 from step_01_protocol import (CORE, LABELS, S, START, VOCAB, WORDS, brier,
-                              parent, pretrain, revised, score)
+                              parent, pretrain, revised, score, valid)
 from step_02_paired import by_seed
-
+READERS = ("child","student","visitor")
 
 def transport(p,tag,route="shared",ice_shift=0.):
-    if route not in ("shared","gated") or tag not in ("child","student","visitor"):
+    if route not in ("shared","gated") or tag not in READERS:
         raise ValueError("unknown extension")
+    if min(valid(p))<=0 or not isfinite(ice_shift):
+        raise ValueError("positive menu law and finite shift required")
     m = deepcopy(revised())
     if tag=="visitor":
         m[tag] = {v:(m["child"][v]+m["student"][v])/2 for v in VOCAB}

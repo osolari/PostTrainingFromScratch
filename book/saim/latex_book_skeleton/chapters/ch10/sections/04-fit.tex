@@ -59,7 +59,7 @@ extremes alone contributes at least $(\min_e w_e)d/6$, since
 both label shares are at least $1/6$. Thus $L$ is coercive. The centered minimizer exists
 and is unique.
 
-\sourcepart{04_fit}{22}{28}{The two increments sum to zero on each edge, preserving the mean score.}{feedback-gradient}
+\sourcepart{04_fit}{33}{39}{The two increments sum to zero on each edge, preserving the mean score.}{feedback-gradient}
 
 Because $\|b_e\|^2=2$, $v_e(1-v_e)\le 1/4$ and the weights
 sum to one, the Hessian norm is at most $1/2$. Taylor's bound
@@ -125,10 +125,11 @@ $\eta/\beta^2$ for $z$. Then
  \beta(z_{k+1}-\log s)=u_k-\eta\nabla L(u_k)=u_{k+1}.
 \]
 By induction the two probability vectors agree after every
-full step. The program computes the policy probabilities
-explicitly in the direct branch.
+full step. The program forms $\beta(z-\log s)$ directly. This
+avoids taking the log of a probability rounded to zero. The
+factor $\beta$ in the gradient reduces the multiplier to $3/\beta$.
 
-\sourcepart{04_fit}{31}{46}{Use exactly one of the two update paths in each run. The reference remains frozen.}{feedback-fit}
+\sourcepart{04_fit}{42}{58}{Use exactly one of the two update paths in each run. The reference remains frozen.}{feedback-fit}
 
 \clearpage
 \subsection*{Change one ingredient at a time}

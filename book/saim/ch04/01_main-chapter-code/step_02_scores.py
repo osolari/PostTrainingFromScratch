@@ -7,11 +7,11 @@ from step_04_gradient import gradient
 
 
 def dot(a, b):
-    return fsum(u*v for u, v in zip(a, b))
+    return fsum(u*v for u, v in zip(a, b, strict=True))
 
 
 def average(p, vectors):
-    return tuple(dot(p, column) for column in zip(*vectors))
+    return tuple(dot(p, column) for column in zip(*vectors, strict=True))
 
 
 def scores(p):
@@ -27,7 +27,7 @@ def scores(p):
 
 def reinforce(p, r):
     return average(p, [[v*s for s in row]
-                       for v, row in zip(r, scores(p))])
+                       for v, row in zip(r, scores(p), strict=True)])
 
 
 def table_gradient(model, tag, p, r):

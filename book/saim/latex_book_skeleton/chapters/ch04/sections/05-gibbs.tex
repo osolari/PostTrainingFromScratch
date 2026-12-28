@@ -192,15 +192,13 @@ trade places at $\beta=\log6/\log(q_M/q_D)\simeq0.52226$.
 
 \input{shared/figures/ch04/crossing}
 
-\sourcepart{05_gibbs}{31}{37}{Subtract the highest supported reward. The common factor cancels.}{rl-gibbs}
+\sourcepart{05_gibbs}{41}{49}{Subtract the highest supported reward. For tiny weights, normalize in log space.}{rl-gibbs}
 \transcript[firstline=1,lastline=7]{05_gibbs}
 
 Each price changes the objective. At $\beta=0.5$, the optimum needs
 $p_D/p_M\simeq1.165$. The infimum gap in $J_\beta$ for the
 bigram is about $0.001411$ reward units.
 
-As $\beta\to\infty$, all factors approach one. As $\beta\downarrow0$,
-subtract the largest supported reward as in the code. Only maximizers
-retain positive factors. Ties preserve their relative reference odds.
-At $\beta=0$ itself every law on the supported maximizers is optimal
-if we retain the same domain.
+As $\beta\to\infty$ all factors approach one. As $\beta\downarrow0$ only
+maximizers retain positive limiting mass, in their reference proportions.
+At $\beta=0$ every law on the supported maximizers is optimal.

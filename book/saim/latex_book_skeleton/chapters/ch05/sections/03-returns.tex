@@ -48,7 +48,7 @@ use $v^-(s_{T+1})=0$. At a cut, keep the successor prediction.
 The program adds it to a copy of the last payment so the original
 terminal-zero routine still applies.
 
-\sourcepart{03_returns}{18}{28}{Compute the actor's advantage and the critic's return target once.}{ppo-gae}
+\sourcepart{03_returns}{30}{40}{Check the stop and mask before computing the frozen advantages and targets.}{ppo-gae}
 \transcript[firstline=1,lastline=4]{03_returns}
 
 At initialization on $M$, the first two residuals are $+0.623399$

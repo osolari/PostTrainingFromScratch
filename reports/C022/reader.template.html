@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and results · Post-Training from Scratch</title>
+<style>
+:root{color-scheme:light;--ink:#201c33;--muted:#645e77;--purple:#391580;--green:#12604c;--rule:#d6d1e1;--page:#f6f5fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1450px;margin:auto;padding:24px clamp(14px,4vw,58px) 42px}
+header,nav,.label,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p,pre{margin:0}
+h1{font:600 clamp(32px,3.8vw,50px)/1.15 Georgia,serif;letter-spacing:-.04em}
+h2{font:600 clamp(23px,2.2vw,31px)/1.21 Georgia,serif;letter-spacing:-.015em;margin:7px 0 20px;overflow-wrap:anywhere}
+h3,.label,header b{font-size:15px;color:var(--purple);font-weight:650}
+h3{margin:0 0 5px}
+small,#position,.label span{font-size:14px;font-weight:400;color:var(--muted)}
+button,select,input{font:inherit;background:white;color:var(--ink);border:1px solid #c6c1d4;border-radius:7px;min-width:0;max-width:100%;padding:9px 12px}
+button,select{cursor:pointer}select{min-height:42px}
+button{font-weight:600;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled),select:hover{background:#f1eef8;border-color:var(--purple)}
+button:focus-visible,select:focus,input:focus,pre:focus-visible{outline:3px solid #9275c8;outline-offset:2px}
+#next,button[aria-pressed=true]{color:white;background:var(--purple);border-color:var(--purple)}
+#next:hover:not(:disabled),button[aria-pressed=true]:hover{background:#50279a}
+.controls{display:grid;grid-template-columns:1fr 1.3fr auto;gap:10px;margin-top:22px}
+nav{padding:12px 0 18px}
+#jump{flex:1;min-width:140px;text-overflow:ellipsis}
+article{background:white;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.top,aside{padding:clamp(16px,2.1vw,32px)}
+.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(335px,1fr)}
+aside{border-left:1px solid var(--rule);overflow-wrap:anywhere}
+aside p{margin-bottom:23px}
+aside p:last-child{margin-bottom:0}
+aside h3:nth-of-type(2){color:var(--green)}
+.formula{font:1.09em Georgia,serif}
+.formula sub,.formula sup{font-size:.75em;line-height:0}
+.bar{padding:11px 0;border-top:1px solid var(--rule)}
+.bar div{display:flex;gap:5px;flex-wrap:wrap}
+.bar button{font-size:13px;padding:7px 10px}
+#filename{font-size:13px;overflow-wrap:anywhere;color:var(--muted)}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+pre{overflow:auto;max-width:100%;max-height:570px;font-size:13px;line-height:1.65;background:var(--page);border-radius:6px;tab-size:4}
+pre code{display:block;min-width:max-content;padding:14px 18px 14px 0}
+#listing code>span{display:block;padding-right:16px}
+#listing code>span::before{content:attr(data-n);display:inline-block;width:3.7em;text-align:right;user-select:none;color:#716b87;padding-right:14px;margin-right:13px;border-right:1px solid var(--rule)}
+.highlight{background:#e6dff8}
+#out{background:#f0f7f5;padding:16px}
+#tip{display:block;margin-top:10px;font-size:13px}
+#empty{padding:28px 0}
+[hidden]{display:none!important}
+@media(max-width:990px){.columns{grid-template-columns:minmax(0,1fr)}aside{border-top:1px solid var(--rule);border-left:0}}
+@media(max-width:670px){main{padding-top:15px}.controls{grid-template-columns:minmax(0,1fr) auto}#chapter{grid-column:1/-1}#jump{flex-basis:100%}#position{margin-right:auto}.bar button{padding:7px;font-size:12px}pre{font-size:12px}.bar div{gap:4px}aside p{margin-bottom:14px}.label{gap:4px}}
+</style></head>
+<body><main>
+<header><div><b>Post-Training from Scratch</b><h1>Code and results</h1></div>
+<small>12 chapters · 154 listings · 72 programs</small></header>
+<div class="controls">
+<select id="chapter" aria-label="Chapter"><option value="">All chapters</option></select>
+<input id="search" type="search" aria-label="Search listings" placeholder="Search by number, topic or function">
+<button id="clear">Reset</button></div>
+<nav aria-label="Listing navigation"><select id="jump" aria-label="Listing"></select>
+<span id="position" aria-live="polite"></span><button id="prev">Previous</button><button id="next">Next</button></nav>
+<p hidden id="empty">No listings match this search. Try another phrase or reset the filters.</p>
+<article id="entry"><div class="columns">
+<section class="top">
+<div class="label"><strong id="name"></strong><span id="page"></span></div>
+<h2 id="title"></h2>
+<div class="bar"><div role="group" aria-label="View"><button id="excerpt" aria-pressed="true">Listing</button>
+<button id="full" aria-pressed="false">Full program</button><button id="result" aria-pressed="false">Output</button></div>
+<code id="filename"></code></div>
+<pre tabindex="0" id="listing" aria-label="Python code"><code id="code"></code></pre>
+<pre tabindex="0" id="out" aria-label="Reproduced output" hidden></pre>
+<small id="tip"></small>
+</section>
+<aside>
+<h3 id="checkHeading">Mathematical check</h3><p id="check"></p>
+<h3 id="findingHeading">Result</h3><p id="finding"></p>
+<h3 id="related"></h3><p id="detail"></p>
+</aside>
+</div></article>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id);
+const names=["Counting and scores","Supervised fine-tuning","Reward models","Credit assignment","PPO","DPO","RLOO and GRPO","Verifiable rewards","Search and compute","AI feedback","Training pipelines","Evaluation"];
+names.forEach((name,i)=>$("chapter").add(new Option((i+1)+" · "+name,i+1)));
+const views=["excerpt","full","result"];
+let view="excerpt", items=[], current=0;
+function show(i){
+  if(i<0||i>=items.length)return;
+  current=i;
+  const x=items[i],p=data.programs[x.program],snippet=view==="excerpt";
+  $("jump").selectedIndex=i;
+  $("position").textContent=(i+1)+" of "+items.length;
+  $("prev").disabled=i===0;$("next").disabled=i===items.length-1;
+  $("name").textContent="Listing "+x.id+"  ·  Program "+x.program;
+  $("title").textContent=x.title;
+  $("page").textContent="Book p. "+x.page+"  ·  PDF p. "+x.pdf;
+  $("filename").textContent=view==="result"?p.file.replace(".py",".txt"):p.file;
+  views.forEach(v=>$(v).setAttribute("aria-pressed",String(view===v)));
+  const review=snippet?x.review:p.review;
+  $("checkHeading").textContent=snippet?"Mathematical check":"Program check";
+  $("findingHeading").textContent=snippet?"What the listing shows":"Reproduced result";
+  $("check").innerHTML=review[0];$("finding").innerHTML=review[1];
+  $("related").textContent=snippet?"Program "+x.program:"Listing "+x.id;
+  $("detail").innerHTML=snippet?p.review[1]:x.review[1];
+  $("out").hidden=view!=="result";$("listing").hidden=view==="result";
+  $("out").textContent=p.output;
+  $("code").textContent="";
+  let start=snippet?x.first:1,end=snippet?x.last:p.code.length;
+  for(let j=start;j<=end;j++){
+    const row=document.createElement("span");
+    row.dataset.n=j;row.textContent=p.code[j-1]||" ";
+    if(!snippet&&j>=x.first&&j<=x.last)row.className="highlight";
+    $("code").append(row);
+  }
+  $("out").scrollTop=$("out").scrollLeft=$("listing").scrollLeft=0;
+  $("listing").scrollTop=0;
+  if(view==="full"){
+    const line=$("code").querySelector(".highlight");
+    $("listing").scrollTop=Math.max(0,line.offsetTop-$("code").firstChild.offsetTop-65);
+  }
+  $("tip").textContent=snippet?"Lines "+x.first+"–"+x.last+" of "+p.code.length+". "+p.task+".":view==="full"?"The shaded lines appear in Listing "+x.id+".":"Complete recorded output from the reproduced program. The book prints selected lines.";
+}
+function filter(){
+  const ch=$("chapter").value,q=$("search").value.toLowerCase().trim();
+  items=data.items.filter(x=>{
+    if(ch&&x.id.split(".")[0]!==ch)return false;
+    if(/^\d+\.\d+$/.test(q))return x.id===q;
+    const p=data.programs[x.program];
+    return [x.id,"Listing "+x.id,x.title,p.file,p.task,...x.review,...p.review,
+            ...p.code.slice(x.first-1,x.last)].join(" ").toLowerCase().includes(q);
+  });
+  $("jump").textContent="";
+  items.forEach(x=>$("jump").add(new Option(x.id+"  ·  "+x.title,x.id)));
+  $("empty").hidden=!!items.length;$("entry").hidden=!items.length;
+  $("jump").disabled=$("next").disabled=$("prev").disabled=!items.length;
+  $("position").textContent="0 of 0";show(0);
+}
+$("search").oninput=filter;$("chapter").onchange=filter;
+$("jump").onchange=()=>show($("jump").selectedIndex);
+$("next").onclick=()=>show(current+1);$("prev").onclick=()=>show(current-1);
+$("clear").onclick=()=>{$("chapter").value=$("search").value="";view="excerpt";filter()};
+views.forEach(v=>$(v).onclick=()=>{view=v;show(current)});
+filter();
+</script></body></html>

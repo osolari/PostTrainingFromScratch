@@ -20,9 +20,10 @@ standard deviation has divisor $G$. We set
  Z_i=\begin{cases}(R_i-\bar R)/S&S>0,\\0&S=0.\end{cases}
 \end{equation}
 In this section $Z_i$ is a weight, distinct from the Gibbs
-normalizer $Z$. We check for a constant group before division.
+normalizer $Z$. The function \tok{hypot} takes the Euclidean norm
+of the centered rewards. Dividing by $\sqrt G$ gives $S$.
 
-\sourcepart{04_grpo}{13}{20}{Use a population standard deviation and return zeros on ties.}{groups-std}
+\sourcepart{04_grpo}{12}{19}{Use a population standard deviation and return zeros on ties.}{groups-std}
 
 The three groups above have final pairs of indices $(2,2)$,
 $(2,3)$ and $(3,3)$ in the program. Open \tok{ch07/groups.html}
@@ -154,7 +155,7 @@ A forced action contributes $Z_i$ to the inner sum because
 $\rho=1$ and $\ell=0$. Its derivative vanishes. Only the root
 and, sometimes, the fork need a softmax derivative.
 
-\sourcepart{04_grpo}{36}{54}{Accumulate the objective and its five derivatives without padding.}{groups-token}
+\sourcepart{04_grpo}{35}{55}{Accumulate the objective and its five derivatives without padding.}{groups-token}
 
 At an active decision $\nabla\rho=\rho s$ and $\nabla\ell=-s$.
 The coefficient of $s$ before averaging is
@@ -163,7 +164,9 @@ The coefficient of $s$ before averaging is
 \]
 The function \tok{expm1} computes the exponential minus one near
 zero. The flat counter increments only for a nonzero weight on the
-clipped side. Forced actions never increment it.
+clipped side. Forced actions never increment it. Truncate the
+route to the observed length first. A reply cut after one word
+has no decision at the fork.
 
 \transcript[firstline=9,lastline=10]{04_grpo}
 

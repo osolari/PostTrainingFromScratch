@@ -18,7 +18,7 @@ For a $95\%$ chance of at least one hit, $(1-p)^n\le0.05$
 requires $n\ge\lceil\log(0.05)/\log(1-p)\rceil=1{,}309{,}440$
 independent draws. The Chapter~11 menu excludes this string.
 
-\sourcepart{05_transfer}{47}{54}{Evaluate $1-(1-p)^n$ without subtracting nearly equal floating-point numbers. Include the endpoints.}{eval-detect}
+\sourcepart{05_transfer}{49}{56}{Evaluate $1-(1-p)^n$ without subtracting nearly equal floating-point numbers. Include the endpoints.}{eval-detect}
 
 With zero successes in $n$ independent draws, invert the
 probability of that observation to form a one-sided $95\%$
@@ -201,7 +201,7 @@ sums over the entire vocabulary.
 
 \input{shared/figures/ch12/lift}
 
-\sourcepart{05_transfer}{13}{23}{Make a copy for each query. A shared update changes the start row for both audiences. A gated update uses the changed row only for the child.}{eval-lift}
+\sourcepart{05_transfer}{10}{25}{Make a copy for each query. A shared update changes the start row for both audiences. A gated update uses the changed row only for the child.}{eval-lift}
 
 On conditioning again, $Z_a$ cancels. For the child the reweighted
 conditional menu masses are $s_j(p_j/s_j)=p_j$, already

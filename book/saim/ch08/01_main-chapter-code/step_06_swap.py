@@ -55,6 +55,11 @@ def study():
 def paired(left, right, key="M"):
     if set(left) != set(right) or len(left)<2:
         raise ValueError("need matched seeds")
+    for runs in (left, right):
+        for i, rows in runs.items():
+            ids = [(r["seed"], r["block"]) for r in rows]
+            if ids != [(i,k) for k in range(1,17)]:
+                raise ValueError("need all 16 blocks in order")
     diff = [left[i][-1][key]-right[i][-1][key] for i in left]
     return fmean(diff), stdev(diff)/sqrt(len(diff))
 

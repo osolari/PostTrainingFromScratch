@@ -3,7 +3,7 @@ PYTHON ?= python3
 LAB_ROOT ?= book/saim
 BROWSER_OUT ?= build/browser
 
-.PHONY: all chapter check check-labs check-browser book map survey-figure sources overleaf companion verify
+.PHONY: all chapter replay check check-labs check-browser book map survey-figure sources overleaf companion verify
 all: book
 
 chapter:
@@ -19,6 +19,9 @@ chapter:
 	$(PYTHON) book/saim/tools/run_chapter.py 10 --check
 	$(PYTHON) book/saim/tools/run_chapter.py 11 --check
 	$(PYTHON) book/saim/tools/run_chapter.py 12 --check
+
+replay:
+	$(PYTHON) reports/C022/replay.py
 
 check: chapter
 	$(PYTHON) book/saim/tools/sync_listings.py

@@ -44,10 +44,22 @@ def table(rows):
         key = row[:5]
         if key in out or key not in expected:
             raise ValueError("duplicate or unexpected evaluation cell")
+        check_cell(row)
         out[key] = row[-3:]
     if out.keys()!=expected:
         raise ValueError("incomplete evaluation")
     return out
+
+
+def check_cell(row):
+    arm,seed,route,bit,j,tag,topic,target,*q,hit,raw,loss = row
+    if any(type(k)!=int for k in (seed,bit,j)):
+        raise ValueError("integer coordinates required")
+    case = (CORE+PROBES)[j]
+    if (tag,topic,target)!=(case.tag,case.topic,case.target):
+        raise ValueError("wrong request or target")
+    if loss!=brier(q,target) or hit!=q[LABELS.index(target)] or not 0<=raw<=hit:
+        raise ValueError("inconsistent evaluation metrics")
 
 
 def means(data,a,r,b,items=range(4),metric=0):

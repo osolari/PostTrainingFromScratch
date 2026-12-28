@@ -1,5 +1,5 @@
 """Keep the forced tokens and stop. Test one mistaken prefix value."""
-from math import sqrt
+from math import isfinite, sqrt
 from step_01_tree import TAGS, frozen, inputs, parent, paths
 from step_02_scores import average, scores
 from step_03_values import error, exact, values
@@ -10,6 +10,8 @@ def gae(rewards, critic, lam, gamma=1.):
         raise ValueError("invalid trace decay or discount")
     if len(critic) != len(rewards)+1 or critic[-1] != 0:
         raise ValueError("need one final zero at a true terminal")
+    if not all(map(isfinite, rewards)) or not all(map(isfinite, critic)):
+        raise ValueError("nonfinite payment or prediction")
     out = [0.] * len(rewards)
     tail = 0.
     for t in reversed(range(len(rewards))):

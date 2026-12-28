@@ -25,7 +25,7 @@ generally changes the sum. So does dividing a sum of
 microbatch means by $K$ in general. The long and short replies would
 then receive the record weighting of Figure~\ref{fig:weights}.
 
-\sourcepart{04_train}{18}{37}{Accumulate derivatives at fixed weights, then update once.}{accumulate}
+\sourcepart{04_train}{18}{39}{Accumulate derivatives at fixed weights, then update once.}{accumulate}
 
 In our balanced batch the weights are $6/12$ and $6/12$. The error
 from an unweighted average would be invisible. We test the function
@@ -72,7 +72,7 @@ output tokens, a format version and the number of completed updates.
 Resume from that file for two more steps. For this test we can demand
 equality of all 288 floating-point entries in the same environment.
 
-\sourcepart{04_train}{83}{97}{Compare the resumed and uninterrupted paths.}{replay}
+\sourcepart{04_train}{87}{101}{Compare the resumed and uninterrupted paths.}{replay}
 \transcript[firstline=7]{04_train}
 
 The loader checks the vocabulary, row order, shape, step count and

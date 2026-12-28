@@ -89,7 +89,7 @@ equivalent logits by taking logs. Each random stream is keyed
 by seed and round. A stateful sampler would also need its
 internal state or a reproducible route to it.
 
-\sourcepart[breakatwhitespace=true,breakindent=4em]{06_train}{85}{93}{Check the digest, input specification and ordered update coordinates before extending a saved run.}{pipe-restore}
+\sourcepart[breakatwhitespace=true,breakindent=4em]{06_train}{85}{97}{Check the digest, inputs, update order, root probabilities and retained replies.}{pipe-restore}
 
 Compare \tok{students.csv}, \tok{mixed.csv} and
 \tok{checkpoint.json} in \tok{full} and \tok{end}. The files
@@ -97,10 +97,9 @@ agree byte for byte in the reference run. The separate mixed
 experiment is regenerated at export. Its agreement checks
 deterministic replay. Only the four students resume training.
 
-Try changing a saved draw without updating the digest. The
-loader refuses the file. A digest catches accidental edits.
-The independent check is to reconstruct the draws, winners and
-updates from the recorded inputs and compare the entire history.
+Change a saved draw and the digest check fails. A matching digest
+alone cannot establish how a batch was drawn. Chapter~12 also
+regenerates the draws, winners and updates to check the history.
 
 \clearpage
 \subsection*{Choose a metric before ranking the students}

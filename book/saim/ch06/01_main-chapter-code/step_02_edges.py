@@ -20,8 +20,8 @@ def edges(rows=TRAIN):
             raise ValueError("expected two different sky replies")
         y = menu(row.tag)
         i, j = y.index(row.left), y.index(row.right)
-        if min(row.wins, row.losses, row.ties) < 0:
-            raise ValueError("negative count")
+        if any(type(n) is not int or n < 0 for n in (row.wins, row.losses, row.ties)):
+            raise ValueError("use nonnegative integer vote counts")
         if row.wins + row.losses:
             result.append(Edge(row.tag, i, j, row.wins, row.losses))
     if not result:
@@ -34,10 +34,14 @@ def cross_entropy(u, w, l):
 
 
 def risk(p, q, rows, beta=1.):
+    rows = tuple(rows)
+    n = sum(e.w+e.l for e in rows)
+    if not n or len({e.tag for e in rows}) != 1:
+        raise ValueError("need decisive votes for one reader")
     u = implicit(p, q, beta)
     loss = fsum(cross_entropy(u[e.i]-u[e.j], e.w, e.l)
                 for e in rows)
-    return loss / sum(e.w+e.l for e in rows)
+    return loss / n
 
 
 def family(q, t):

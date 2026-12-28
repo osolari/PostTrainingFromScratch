@@ -1,6 +1,7 @@
 """The KL-regularized solution, including zero reference mass."""
 from math import exp, fsum, inf, isclose, isfinite, log
-from step_01_tree import TAGS, frozen, inputs, parent
+from sys import float_info
+from step_01_tree import TAGS, frozen, inputs, parent, softmax
 from step_02_scores import dot
 
 
@@ -28,11 +29,22 @@ def validate(q, r, beta):
         raise ValueError("beta must be positive and finite")
 
 
+def log_weight(a, v, peak, beta):
+    if not a:
+        return -inf
+    gap = v-peak
+    # Opposite finite rewards can overflow when subtracted before scaling.
+    tilt = gap/beta if isfinite(gap) else v/beta - peak/beta
+    return log(a) + tilt
+
+
 def gibbs(q, r, beta):
     validate(q, r, beta)
     peak = max(v for a, v in zip(q, r) if a)
     w = [a*exp((v-peak)/beta) if a else 0.
          for a, v in zip(q, r)]
+    if any(a and u < float_info.min for a, u in zip(q, w)):
+        return softmax([log_weight(a, v, peak, beta) for a, v in zip(q, r)])
     z = fsum(w)
     return tuple(v/z for v in w)
 

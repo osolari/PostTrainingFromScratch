@@ -1,5 +1,5 @@
 """Fit the same soft comparisons through a score table and through DPO."""
-from math import exp, fsum, log
+from math import exp, fsum, isfinite, log, log1p
 from step_01_records import LABELS, PAIRS, Q, R, counts, softmax, split
 from step_02_revise import reference
 from step_03_judge import labels, sigmoid
@@ -13,9 +13,20 @@ def edges(weighted=True):
              (freq[i+j] if weighted else 1)/n) for i,j in PAIRS]
 
 
+def check_reference(ref,beta=1.):
+    if not isfinite(beta) or beta<=0:
+        raise ValueError("positive finite beta required")
+    if ref is not None and (not all(0<x<=1 for x in ref) or abs(fsum(ref)-1)>1e-12):
+        raise ValueError("positive normalized reference required")
+
+
 def tilt(ref,u,beta=1.):
-    if beta<=0 or min(ref)<=0:
-        raise ValueError("positive temperature and reference required")
+    check_reference(ref,beta)
+    if not all(isfinite(a) for a in u):
+        raise ValueError("finite scores required")
+    if not isfinite(max(map(abs,u))/beta):
+        peak = max(u)
+        u = [a-peak for a in u]
     return softmax([log(x)+a/beta for x,a in zip(ref,u,strict=True)])
 
 
@@ -29,25 +40,26 @@ def gradient(score,rows):
 
 
 def fit(rows,ref=None,beta=1.,steps=4096):
-    # With a reference, optimize four policy logits directly.
-    if beta<=0:
-        raise ValueError("positive beta required")
-    z = [0.]*4 if ref is None else list(map(log,ref))
+    check_reference(ref,beta)
+    if ref is not None and (len(ref)!=4 or not isfinite(3./beta)):
+        raise ValueError("need four masses and a finite step")
+    rows = tuple(rows)
+    start = [0.]*4 if ref is None else list(map(log,ref))
+    z = start
     for _ in range(steps):
         if ref is None:
             g = gradient(z,rows)
             rate = 3.
         else:
-            p = softmax(z)
-            u = [beta*log(x/q) for x,q in zip(p,ref,strict=True)]
-            g = [beta*v for v in gradient(u,rows)]
-            rate = 3./beta**2
+            u = [beta*(a-b) for a,b in zip(z,start)]
+            g = gradient(u,rows)
+            rate = 3./beta  # (3/beta**2) times beta
         z = [a-rate*b for a,b in zip(z,g)]
     return tuple(z) if ref is None else softmax(z)
 
 
 def loss(u,rows):
-    return fsum(w*(max(z,0)+log(1+exp(-abs(z)))-t*z)
+    return fsum(w*((1-t)*max(z,0)+t*max(-z,0)+log1p(exp(-abs(z))))
                 for i,j,t,w in rows for z in [u[i]-u[j]])
 
 

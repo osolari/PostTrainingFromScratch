@@ -1,6 +1,6 @@
 """A rank-one branch on the transpose of the 18 by 16 table."""
 from math import sqrt
-from step_04_train import TRAIN
+from step_04_train import TRAIN, checked_step
 from step_03_loss import objective
 from step_01_model import ROWS, VOCAB, pretrain
 from step_05_audience import margins
@@ -29,8 +29,9 @@ def update(state, g, rate, scale=2.0):
 
 
 def adapt(base, rows, steps=4, rate=1.0, sign=-1, scale=2.0):
+    rows = tuple(map(tuple, rows))
     state = init(sign)
-    for _ in range(steps):
+    for _ in range(checked_step(steps)):
         model = merge(base, state, scale)
         _, g = objective(model, rows)
         state = update(state, g, rate, scale)

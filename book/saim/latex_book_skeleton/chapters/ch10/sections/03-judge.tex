@@ -62,7 +62,7 @@ no residual with which to test the model. A common position
 effect across pairs imposes the testable restriction that
 $f_{ij}+g_{ij}$ is the same for every pair.
 
-\sourcepart{03_judge}{17}{21}{The second argument is still a first-slot logit. Change its sign to track the original~answer.}{feedback-swap}
+\sourcepart{03_judge}{17}{23}{The second argument is still a first-slot logit. Change its sign to track the original~answer.}{feedback-swap}
 
 If the judge reads an answer differently in the second slot,
 the antisymmetric part can include that interaction. Averaging
@@ -153,13 +153,13 @@ one half of a vote on each side. With $n=2$ use
 
 \input{shared/figures/ch10/smooth}
 
-\sourcepart{03_judge}{24}{33}{Accumulate by reply identity in menu order. Add the two half votes once per edge.}{feedback-label}
+\sourcepart{03_judge}{26}{35}{Accumulate by reply identity in menu order. Add the two half votes once per edge.}{feedback-label}
 
 For $M$ against $D$, the two AI responses give $w_{MD}=2$
 and $t_{MD}=5/6$. An even split or two ties gives $1/2$.
-Those cases can have different meanings, so the raw records
-survive. A missing vote would require its own missing-data
-rule.
+Keep the raw records to distinguish these cases. The program
+checks that each ballot covers all six pairs exactly once.
+A missing vote would invalidate the common denominator.
 
 A beta prior with parameters $(1/2,1/2)$ and two independent
 Bernoulli observations would give the same posterior mean in

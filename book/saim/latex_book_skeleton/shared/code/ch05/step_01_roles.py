@@ -32,12 +32,14 @@ class Game(NamedTuple):
 
 def agrees(a, b):
     if isinstance(b, dict):
-        return a.keys() == b.keys() and all(agrees(a[k], b[k]) for k in b)
+        return (isinstance(a, dict) and a.keys() == b.keys()
+                and all(agrees(a[k], b[k]) for k in b))
     if isinstance(b, (tuple, list)):
-        return len(a) == len(b) and all(map(agrees, a, b))
+        return (isinstance(a, (tuple, list)) and len(a) == len(b)
+                and all(map(agrees, a, b)))
     if isinstance(b, float):
-        return isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
-    return a == b
+        return type(a) in (int, float) and isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
+    return type(a) is type(b) and a == b
 
 
 def control():

@@ -19,7 +19,7 @@ At the survey price $\beta=0.1$,
  \ell=\log(1+e^{-0.68})\simeq0.409867.
 \]
 
-\sourcepart{03_margin}{6}{9}{Supply four log probabilities. Return the margin, logit, loss and derivative in the margin.}{dpo-one}
+\sourcepart{03_margin}{6}{15}{Supply four log probabilities. Return the margin, logit, loss and derivative in the margin.}{dpo-one}
 \transcript[firstline=1,lastline=3]{03_margin}
 
 The first line of numbers uses $p=q$. Any pair has loss $\log2$
@@ -77,7 +77,7 @@ The implementation evaluates the slope as a difference of two
 terms. For a unanimous left win this avoids subtracting two nearly
 equal numbers when the prediction is close to one.
 
-\sourcepart{03_margin}{12}{18}{Keep summed derivatives here. Divide once after aggregating the rows.}{dpo-counted}
+\sourcepart{03_margin}{18}{24}{Keep summed derivatives here. Divide once after aggregating the rows.}{dpo-counted}
 \transcript[firstline=4]{03_margin}
 
 \input{shared/figures/ch06/opposed}

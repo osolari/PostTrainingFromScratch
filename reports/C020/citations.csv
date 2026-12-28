@@ -94,7 +94,7 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 84,7,191,217,1,rloo,Sec. 2.3,chapters/ch07/sections/03-rloo.tex,12,ch07.md
 85,7,191,217,22,koolbaseline,App. B,chapters/ch07/sections/03-rloo.tex,13,ch07.md
 86,7,196,222,45,shao2024deepseekmath,Sec. 4.1.2,chapters/ch07/sections/04-grpo.tex,14,ch07.md
-87,7,198,224,45,shao2024deepseekmath,Eqs. 3–4,chapters/ch07/sections/04-grpo.tex,91,ch07.md
+87,7,198,224,45,shao2024deepseekmath,Eqs. 3–4,chapters/ch07/sections/04-grpo.tex,92,ch07.md
 88,7,202,228,44,survey,App. E.6,chapters/ch07/sections/05-radii.tex,5,ch07.md
 89,7,204,230,44,survey,App. E.6,chapters/ch07/sections/05-radii.tex,91,ch07.md
 90,7,211,237,12,rebel,Alg. 1,chapters/ch07/sections/06-groups.tex,193,ch07.md
@@ -104,14 +104,14 @@ Site,Chapter,Printed page,PDF page,Ref,Key,Locator in text,Source relative to La
 94,8,224,250,44,survey,App. E.8,chapters/ch08/sections/02-extract.tex,5,ch08.md
 95,8,227,253,44,survey,App. E.8,chapters/ch08/sections/03-bonus.tex,6,ch08.md
 96,8,246,272,8,deepseek2025r1,Secs. 2.2–2.3,shared/figures/ch08/systems.tex,22,ch08.md
-97,8,246,272,8,deepseek2025r1,"Sec. 2.2, Fig. 2 and Table 2",chapters/ch08/sections/06-swap.tex,245,ch08.md
-98,8,246,272,8,deepseek2025r1,Sec. 2.3,chapters/ch08/sections/06-swap.tex,253,ch08.md
-99,8,246,272,44,survey,App. E.8,chapters/ch08/sections/06-swap.tex,258,ch08.md
-100,8,247,273,58,dapo,"Secs. 2.3–3.4, 4.1",chapters/ch08/sections/06-swap.tex,265,ch08.md
+97,8,246,272,8,deepseek2025r1,"Sec. 2.2, Fig. 2 and Table 2",chapters/ch08/sections/06-swap.tex,243,ch08.md
+98,8,246,272,8,deepseek2025r1,Sec. 2.3,chapters/ch08/sections/06-swap.tex,251,ch08.md
+99,8,246,272,44,survey,App. E.8,chapters/ch08/sections/06-swap.tex,256,ch08.md
+100,8,247,273,58,dapo,"Secs. 2.3–3.4, 4.1",chapters/ch08/sections/06-swap.tex,263,ch08.md
 101,8,247,273,58,dapo,"Sec. 3, Alg. 1",shared/figures/ch08/dapo.tex,10,ch08.md
-102,8,248,274,61,vapo,"Secs. 4, 5.1",chapters/ch08/sections/06-swap.tex,314,ch08.md
-103,9,262,288,52,mathshepherd,"Secs. 3.3, 4",chapters/ch09/sections/02-futures.tex,115,ch09.md
-104,9,262,288,30,omegaprm,Sec. 3,chapters/ch09/sections/02-futures.tex,118,ch09.md
+102,8,248,274,61,vapo,"Secs. 4, 5.1",chapters/ch08/sections/06-swap.tex,312,ch08.md
+103,9,262,288,52,mathshepherd,"Secs. 3.3, 4",chapters/ch09/sections/02-futures.tex,117,ch09.md
+104,9,262,288,30,omegaprm,Sec. 3,chapters/ch09/sections/02-futures.tex,120,ch09.md
 105,9,263,289,26,prm,App. D,chapters/ch09/sections/03-marks.tex,13,ch09.md
 106,9,276,302,32,s1,Secs. 3–4,chapters/ch09/sections/05-limits.tex,111,ch09.md
 107,9,276,302,32,s1,Table 5,shared/figures/ch09/wait.tex,20,ch09.md

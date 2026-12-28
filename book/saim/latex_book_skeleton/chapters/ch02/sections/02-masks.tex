@@ -31,7 +31,7 @@ elsewhere. This second array is training metadata. Its tag is copied
 from the preceding request, so the model never needs the future answer
 to determine the reader.
 
-\sourcepart{02_masks}{19}{29}{Append the end marker to every answer before shifting.}{serialize}
+\sourcepart{02_masks}{19}{30}{Append the end marker to every answer before shifting.}{serialize}
 
 \subsection*{A mask belongs to the predicted token}
 
@@ -60,7 +60,7 @@ The raw row has eleven IDs. The program below needs ten prediction slots.
 
 \input{shared/figures/ch02/mask}
 
-\sourcepart{02_masks}{32}{45}{Align roles, targets and contexts in \texttt{step\_02\_masks.py}.}{shift-two}
+\sourcepart{02_masks}{33}{46}{Align roles, targets and contexts in \texttt{step\_02\_masks.py}.}{shift-two}
 
 We shift each record separately, then pad the short rows on the right.
 A padding slot has input 21 and label $\bot$. At every active position

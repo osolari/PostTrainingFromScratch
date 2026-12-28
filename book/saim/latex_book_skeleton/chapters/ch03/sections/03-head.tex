@@ -98,11 +98,11 @@ when $Fz$ is constant within each component, since $EFz=0$.
 Here $X$ has full column rank and $f(x,D)=2f(x,M)$, forcing
 $r_D=2r_M$ for \emph{every} $w$.
 
-\sourcepart{03_head}{25}{45}{One pass returns a scalar, two first derivatives and a symmetric two-by-two matrix.}{rm-obj}
+\sourcepart{03_head}{25}{46}{One pass returns a scalar, two first derivatives and a symmetric two-by-two matrix.}{rm-obj}
 
-The objective refuses an all-tie batch. Dividing by the number of
-stored rows would turn the absence of decisive evidence into an
-apparently successful loss of zero.
+The objective rejects a batch with no decisive votes. When the left
+reply wins every decisive vote in a row, $n_ep_e-k_e=-n_e\sigma(-d_e)$.
+This form retains the small derivative even when $p_e$ rounds to one.
 
 \clearpage
 \subsection*{A complete Newton step by hand}
@@ -122,7 +122,7 @@ $77-16=61$, giving $h=(90,34)^\top/61$. The second gradient component is positiv
 the second coordinate \emph{increases}. The off-diagonal term couples
 the two updates because $M$ and $O$ compete directly.
 
-\sourcepart{03_head}{48}{60}{Solve the two-by-two system and repeat from the new point.}{rm-newton}
+\sourcepart{03_head}{49}{62}{Solve the two-by-two system and repeat from the new point.}{rm-newton}
 \transcript{03_head}
 
 Six undamped steps suffice here. We know the optimum independently,

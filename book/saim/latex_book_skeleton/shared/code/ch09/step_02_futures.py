@@ -1,6 +1,6 @@
 """Estimate success under the named policy that finishes a prefix."""
 import csv
-from math import fsum, isfinite
+from math import expm1, fsum, isfinite, log1p
 from random import Random
 from step_01_traces import LABELS, Q, REFS, outcome, steps, trace
 
@@ -26,6 +26,8 @@ def policies(path=REFS/"ch08/swap.csv"):
 def suffixes(p, prefix):
     rows = []
     for y, mass in zip(LABELS,p,strict=True):
+        if not isfinite(mass) or mass < 0:
+            raise ValueError("invalid prefix mass")
         t = trace(y+"4")
         if t.words[:len(prefix)] == prefix and mass > 0:
             rows.append((t,mass))
@@ -49,7 +51,8 @@ def probe(p, prefix, k=8, trials=1024):
         hits += n
         any_hit += int(n > 0)
         tokens += sum(len(t.words)+1-len(prefix) for t in sample)
-    return v, hits/(k*trials), 1-(1-v)**k, any_hit/trials, tokens
+    coverage = -expm1(k*log1p(-v)) if v < 1 else 1.
+    return v, hits/(k*trials), coverage, any_hit/trials, tokens
 
 
 if __name__ == "__main__":

@@ -1,16 +1,22 @@
 """Differentiate the ordered pair and its count-weighted version."""
-from math import log
+from math import isfinite, log
 from step_02_edges import cross_entropy, edges, sigmoid
+
+
+def logit(m, beta):
+    if not isfinite(beta) or beta <= 0 or not isfinite(m):
+        raise ValueError("use a finite margin and a positive finite price")
+    return beta*m
 
 
 def pair(left, right, ref_left, ref_right, beta):
     m = (left - ref_left) - (right - ref_right)
-    u = beta*m
+    u = logit(m, beta)
     return m, u, cross_entropy(u, 1, 0), -beta*sigmoid(-u)
 
 
 def terms(m, beta, w, l):
-    u = beta*m
+    u = logit(m, beta)
     a, b = sigmoid(u), sigmoid(-u)
     loss = cross_entropy(u, w, l)
     slope = beta*(l*a - w*b)

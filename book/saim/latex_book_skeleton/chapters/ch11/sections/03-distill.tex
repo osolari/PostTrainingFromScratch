@@ -61,7 +61,7 @@ choice of root can remove.
 
 \input{shared/figures/ch11/floor}
 
-\sourcepart{03_distill}{38}{41}{On positive inputs compare the full divergence with the sum over the two decisions.}{pipe-chain}
+\sourcepart{03_distill}{39}{44}{Weight the conditional divergence by the teacher's opening mass. If either opening mass vanishes, compute KL on the leaves.}{pipe-chain}
 
 \transcript[firstline=14,lastline=14]{03_distill}
 
@@ -106,7 +106,7 @@ An equivalent derivation starts from $s=P_e(\mathcal R(s))$. The
 conditional KL to $s$ vanishes. Average $u$ within each branch,
 then tilt $\mathcal R(s)$ by those averages.
 
-\sourcepart{03_distill}{27}{35}{Solve the restricted control problem at any positive penalty using the parent split.}{pipe-reverse}
+\sourcepart{03_distill}{28}{36}{Solve the restricted control problem at any positive penalty using the parent split.}{pipe-reverse}
 
 \transcript[firstline=11,lastline=13]{03_distill}
 
@@ -181,7 +181,7 @@ the same unnormalized weights under the two rules. A branch
 with many continuations can therefore gain mass even before
 the student is fitted.
 
-\sourcepart{03_distill}{13}{24}{Temper the complete law first. Rank, measure retained mass and renormalize second.}{pipe-temp}
+\sourcepart{03_distill}{13}{25}{Temper the complete law first. Rank, measure retained mass and renormalize second.}{pipe-temp}
 
 In conventional soft-label distillation both sets of logits can
 be divided by $\tau$ \cite[Sec.~2]{hinton}. For free student logits over four replies the

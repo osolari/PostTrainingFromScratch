@@ -62,7 +62,7 @@ would become sensitive to missing edges if we sampled only
 a handful of pairs. In particular, a missing $D$ would leave
 the very comparison we need unidentified.
 
-\sourcepart{05_rounds}{11}{12}{The judge reads the current policy and a separate fixed baseline.}{feedback-judge}
+\sourcepart{05_rounds}{11}{16}{The judge reads the current policy and a separate fixed baseline.}{feedback-judge}
 
 \clearpage
 \subsection*{Predict the first round won by the echo}
@@ -217,7 +217,7 @@ sign forever. Below $1/2$ its magnitude grows.
 
 \transcript[firstline=17]{05_rounds}
 
-\sourcepart{05_rounds}{15}{19}{Implement the geometric update. Reject a target on the boundary.}{feedback-spin}
+\sourcepart{05_rounds}{19}{23}{Implement the geometric update. Reject a target on the boundary.}{feedback-spin}
 
 The fixed point remains the same in every row. The table gives
 the $D$ versus $M$ error starting from $q$. In particular,
@@ -227,7 +227,7 @@ repeated retraining will approach it.
 \clearpage
 \subsection*{Run the three paths from the same checkpoint}
 
-\sourcepart[breakatwhitespace=true,breakindent=8em]{05_rounds}{22}{29}{Each update takes the previous policy as reference.}{feedback-rounds}
+\sourcepart[breakatwhitespace=true,breakindent=8em]{05_rounds}{26}{33}{Each update takes the previous policy as reference.}{feedback-rounds}
 
 \transcript[firstline=12,lastline=16]{05_rounds}
 

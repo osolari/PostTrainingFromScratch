@@ -1,5 +1,6 @@
 """The generator supplies examples. An explicitly chosen parent supplies weights."""
-from step_01_lineage import E, S, U, V, dot, root, student, tilt
+from math import isfinite
+from step_01_lineage import S, U, V, dot, root, student, tilt, valid
 from step_02_filter import cost, draw, frequency, select
 from step_03_distill import control
 
@@ -8,8 +9,8 @@ MIX = tuple(.5*(u+v) for u,v in zip(U,V))
 
 
 def retrain(base,kept,strength=4.):
-    if strength<0:
-        raise ValueError("negative prior weight")
+    if not isfinite(strength) or strength<0 or min(valid(base))<=0:
+        raise ValueError("invalid parent law or prior weight")
     before = root(base)
     data = root(frequency(kept))
     n = len(kept)

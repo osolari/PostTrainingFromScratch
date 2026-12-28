@@ -87,10 +87,29 @@ def restore(path):
     s = obj["state"]
     if obj["sha256"]!=digest(s) or s["spec"]!=spec():
         raise ValueError("checkpoint or inputs changed")
-    expected = [(t,a,i) for t in range(1,s["round"]+1) for a in ARMS for i in SEEDS]
-    if not 0<=s["round"]<=ROUNDS or [tuple(r[:3]) for r in s["history"]]!=expected:
+    n = s["round"]
+    if type(n)!=int or not 0<=n<=ROUNDS:
+        raise ValueError("bad round number")
+    expected = [(t,a,i) for t in range(1,n+1) for a in ARMS for i in SEEDS]
+    if [tuple(r[:3]) for r in s["history"]]!=expected:
         raise ValueError("missing or misordered updates")
+    check_history(s["history"])
     return s
+
+
+def check_history(history):
+    for t,arm,seed,data,kept,x in history:
+        if type(t)!=int or type(seed)!=int or min(valid(x,3))<=0:
+            raise ValueError("invalid update coordinates or root")
+        width = 0 if arm=="soft" else WIDTH
+        if len(data)!=width or not set(data)<=set(LABELS):
+            raise ValueError("invalid proposal batch")
+        if arm=="filter":
+            target = "".join(data[j] for j in winners(data))
+        else:
+            target = data if arm=="hard" else ""
+        if kept!=target:
+            raise ValueError("wrong retained replies")
 
 
 def metrics(p):

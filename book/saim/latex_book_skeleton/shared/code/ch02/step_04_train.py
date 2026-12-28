@@ -16,6 +16,7 @@ VALID = batch(*ICE_CHECK)
 
 
 def accumulated(model, rows):
+    rows = tuple(map(tuple, rows))
     total = sum(count(r) for r in rows)
     if not total:
         raise ValueError("no targets")
@@ -30,8 +31,9 @@ def accumulated(model, rows):
 
 
 def train(base, rows, steps=4, rate=1.0):
+    rows = tuple(map(tuple, rows))
     model = base
-    for _ in range(steps):
+    for _ in range(checked_step(steps)):
         g = accumulated(model, rows)
         model = apply(model, g, rate)
     return model
@@ -65,13 +67,15 @@ def save(path, model, step):
 
 def load(path):
     state = json.loads(Path(path).read_text())
-    if (state["version"] != 1 or tuple(state["rows"]) != ROWS
+    if (type(state["version"]) is not int or state["version"] != 1
+            or tuple(state["rows"]) != ROWS
             or tuple(state["tokens"]) != VOCAB):
         raise ValueError("incompatible model")
     model = {r: dict(zip(VOCAB, row, strict=True))
              for r, row in zip(ROWS, state["weights"], strict=True)}
-    if not all(isfinite(x) for row in model.values() for x in row.values()):
-        raise ValueError("nonfinite weights")
+    if not all(type(x) in (int, float) and isfinite(x)
+               for row in model.values() for x in row.values()):
+        raise ValueError("expected finite numeric weights")
     return model, checked_step(state["step"])
 
 

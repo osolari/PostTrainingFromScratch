@@ -9,7 +9,7 @@ last = HERE.parent / "ch11"
 if not last.is_dir():
     last = HERE.parents[1] / "ch11/01_main-chapter-code"
 sys.path.insert(0, str(last))
-from step_01_lineage import LABELS, REFS, S, T, U, V, WORDS, dot, kl, root, student
+from step_01_lineage import LABELS, REFS, S, T, U, V, WORDS, dot, kl, root, student, valid
 from step_01_records import R
 from step_01_traces import steps, trace
 from step_01_contract import check
@@ -66,7 +66,9 @@ def revised():
 
 
 def brier(p,target):
-    return sum((q-int(k==target))**2 for k,q in zip(LABELS,p,strict=True))
+    if target not in WORDS:
+        raise ValueError("target outside the four replies")
+    return sum((q-int(k==target))**2 for k,q in zip(LABELS,valid(p)))
 
 
 def suite():

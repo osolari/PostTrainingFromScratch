@@ -29,6 +29,7 @@ MODELS = {"tree": (tree, 5), "flat": (flat, 4), "tied": (tied, 2)}
 
 
 def runs(saved, rows):
+    rows = tuple(rows)
     return {name: fit(saved, rows, policy=f, size=n)
             for name, (f, n) in MODELS.items()}
 
