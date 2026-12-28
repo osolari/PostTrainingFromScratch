@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which comparisons determine a policy? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../../ch06/index.html">Chapter overview</a>
+<a href="../../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../../ch06/exercises/index.html"> Exercises</a><a href="../../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part"  href="../../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part" aria-current="page" href="../../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part"  href="../../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part"  href="../../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part"  href="../../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part"  href="../../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../../ch06/exercises/index.html">Exercises</a><a class="part"  href="../../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/coverage.html">Open lab 6 ↗</a>
+<a href="#program">Program 6.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=178">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/2/index.html">
+<div class="eyebrow">Section 6.2</div>
+<h1>Which comparisons determine a policy?</h1>
+<p class="sub">Derive DPO by canceling the normalization for a shared prompt.</p>
+<div class="inline section-links">
+<a href="../../labs/coverage.html">Lab 6 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p178" class="sheet">
+<div class="line toolbar"><a href="#p178">Page 152</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=178">PDF ↗</a>
+<button data-zoom="../../sheets/p178.webp" data-title="Page 152 · Which comparisons determine a policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 152. Text follows below." src="../../sheets/p178.webp" >
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:44.4724%;top:13.1867%;width:1.6295%;height:1.2562%"></a><a href="../../ch06/1/index.html#p175" aria-label="What reward would make this policy optimal? · PDF page 175" title="What reward would make this policy optimal? · PDF page 175" style="left:4.4164%;top:15.018%;width:3.4862%;height:1.7723%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:36.8427%;top:15.1596%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.4.webp" data-title="Figure 6.4 · The normalizer drops out"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>6.2 Which comparisons determine a policy?
+
+A row names a prompt, a reader tag, two replies, counts w, l of left and right wins, and the
+number of ties. For each fixed prompt, including its tag, orient each pair once as i, j. We
+condition on a decisive outcome, just as we did for the reward fit. Write σ(v) = 1/(1 + e−v).
+
+Suppose a unit-scale Bradley–Terry judge [4] chooses i with probability σ(Ri−Rj). Substituting
+(6.1) eliminates the normalizer [37, Eqs. 4–7]. We now put a trainable p in place of the
+unknown optimum,
+
+                                             pi       pj       pi/pj
+                        mij(p) = log   −log  = log         ,                       (6.3)
+                                                qi        qj        qi/qj
+                             sij(p) = σ(βmij(p)).                                       (6.4)
+
+
+
+          Ri   =           β log(p∗i /qi)        +          β log Z(x)
+
+
+
+         Rj   =           β log(p∗j/qj)        +          β log Z(x)
+
+
+
+                              Difference gives βmij(p∗)                    Difference is zero
+
+Figure 6.4. Subtract the lower row from the upper one. The same prompt supplies the same Z(x).
+The reference probabilities generally differ.
+
+At initialization p = q, so every margin is zero. The implicit judge predicts 1/2 for either side
+of every decisive comparison, even on a 6 : 1 row. The initial odds of generating M versus
+O are already 0.534866/0.294523 ≃1.816. Predicting three wins per loss at β = 1 requires
+tripling those generation odds.
+
+
+
+  THE CONDITION BEHIND THE CANCELLATION
+
+  Comparing answers to different prompts introduces β log Z(x) −β log Z(x′). Even the
+   origin of the reward scale may differ. Keep the reader fixed within a pair. Exchanging
+   the child and student tags changes which answer is appropriate.</div></details>
+</section>
+
+<section id="p179" class="sheet">
+<div class="line toolbar"><a href="#p179">Page 153</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=179">PDF ↗</a>
+<button data-zoom="../../sheets/p179.webp" data-title="Page 153 · Which comparisons determine a policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 153. Text follows below." src="../../sheets/p179.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which observations get the most weight?
+
+ Our votes are constructed.  If we modeled them as conditionally independent Bernoulli trials
+  given each pair, the negative log likelihood per decisive vote, up to constants, would be
+
+                   1
+            L(p) = X [we sp(−βme) + le sp(βme)] ,   sp(a) = log(1 + ea),        (6.5)
+            N
+                               e
+
+ where e = (x, i, j), me = mij(p) at that prompt and N = Pe(we + le) &gt; 0. A right win
+  reverses the sign of the margin. A single ordered pair contributes −log σ(βmij) when we list
+  the winner first.
+
+
+  Listing 6.3. Evaluate one reader’s loss. The arguments of the two softplus terms have opposite signs.
+
+32  def cross_entropy(u, w, l):
+33      return w*softplus(-u) + l*softplus(u)
+34
+
+35
+36  def risk(p, q, rows, beta=1.):
+37      rows = tuple(rows)
+38      n = sum(e.w+e.l for e in rows)
+39      if not n or len({e.tag for e in rows}) != 1:
+40          raise ValueError(&#34;need decisive votes for one reader&#34;)
+41      u = implicit(p, q, beta)
+42      loss = fsum(cross_entropy(u[e.i]-u[e.j], e.w, e.l)
+43                  for e in rows)
+44      return loss / n
+
+
+    6 rows 28 decisions 2 ties excluded
+    child MO 3 1 log odds 1.098612
+    child MI 6 1 log odds 1.791759
+    child OI 2 1 log odds 0.693147
+    student MO 3 1 log odds 1.098612
+    student MI 6 1 log odds 1.791759
+    student OI 2 1 log odds 0.693147
+
+
+ Two of the 30 judgments are ties. Omitting them makes the target a win probability given a
+  decisive vote. Keep wins on both sides. A majority label would erase the difference between a
+ 3 : 1 row and a 6 : 1 row.
+
+ The six rows contribute in proportion to their decisive counts. For each tag, the three weights
+ within the tag are 4/14, 7/14 and 3/14. Giving each row weight 1/3 changes the path of
+  gradient descent. Here the three targets can all be met at once, so any positive row weights
+  give the same set of minimizers. A cycle with inconsistent odds need not have that property.</div></details>
+</section>
+
+<section id="p180" class="sheet">
+<div class="line toolbar"><a href="#p180">Page 154</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=180">PDF ↗</a>
+<button data-zoom="../../sheets/p180.webp" data-title="Page 154 · Which comparisons determine a policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 154. Text follows below." src="../../sheets/p180.webp" loading="lazy">
+<a href="../../ch06/1/index.html#p175" aria-label="What reward would make this policy optimal? · PDF page 175" title="What reward would make this policy optimal? · PDF page 175" style="left:15.3947%;top:25.0298%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.5.webp" data-title="Figure 6.5 · Connecting a fourth reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>When does direct fitting recover the RL optimum?
+
+Fix one prompt. Take all replies with qi &gt; 0 as vertices, including isolated ones. Draw an
+unordered pair e from a fixed law µ. Its positive entries define the edges. Given e, the left
+reply wins a decisive vote with probability ae. Let R be the expected one-vote loss.
+
+  Theorem 6.2 (Identification from comparisons). Suppose aij = σ(Ri −Rj) for a common
+   finite reward on the positive reference support, and take the same β &gt; 0 in DPO and in the
+  regularized objective.  If the policy class contains the Gibbs policy p∗, a positive policy in
+  the class minimizes population risk if and only if pi/p∗i  is constant within each connected
+  component of the comparison graph.
+
+Proof. By (6.1), se(p∗) = ae. Subtract the risk at p∗from the risk at p. Each difference is a
+Bernoulli divergence,
+
+                                           ae                1 −ae
+          R(p) −R(p∗) = X µe  ae log    + (1 −ae) log        ≥0.
+                                           se(p)             1 −se(p)                                    e
+
+Every edge has positive weight, so equality requires se(p) = ae on each edge. Taking logits
+and dividing by β &gt; 0 gives log(pi/p∗i ) = log(pj/p∗j). Follow a path to obtain the claim on
+each component. Conversely, these equalities recover every edge probability and thus attain
+the minimum possible risk.
+
+
+
+
+   M      O           I      D      M      O           I      D
+
+
+             Two components                           One component
+
+Figure 6.5. Edges indicate pairs of positive sampling probability. A single additional edge to D suffices
+for population identification under the theorem. Its outcome probabilities still have to be estimated.
+
+
+A connected graph leaves just one multiplier, which normalization fixes to one. The result
+concerns global optima. It supplies no optimization guarantee. With multiple prompts and
+shared parameters we need simultaneous realizability to attain all the lower bounds. Empirical
+frequencies may also disagree with the population odds.</div></details>
+</section>
+
+<section id="p181" class="sheet">
+<div class="line toolbar"><a href="#p181">Page 155</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=181">PDF ↗</a>
+<button data-zoom="../../sheets/p181.webp" data-title="Page 155 · Which comparisons determine a policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 155. Text follows below." src="../../sheets/p181.webp" loading="lazy">
+<a href="../../ch06/2/index.html#p178" aria-label="Which comparisons determine a policy? · PDF page 178" title="Which comparisons determine a policy? · PDF page 178" style="left:55.9858%;top:9.6371%;width:3.4862%;height:1.7722%"></a><a href="../../ch06/2/index.html#p178" aria-label="Which comparisons determine a policy? · PDF page 178" title="Which comparisons determine a policy? · PDF page 178" style="left:62.086%;top:9.6371%;width:3.4862%;height:1.7722%"></a><a href="../../ch04/2/index.html#p117" aria-label="Differentiating an expectation over words · PDF page 117" title="Differentiating an expectation over words · PDF page 117" style="left:19.028%;top:75.3802%;width:3.535%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.6.webp" data-title="Figure 6.6 · Changing the mass of an isolated reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Solve the six rows by hand
+
+ For our empirical frequencies the same proof works because the three odds are consistent.
+ Walking from M to O and then to I multiplies 3 by 2, giving the observed 6 on the direct
+  edge. Fix I as the origin and set β = 1. Equations (6.3)–(6.4) require
+
+                        pM  pO   pI
+                                                            :       :  = 6 : 2 : 1.
+                         qM  qO   qI
+
+ No observed edge fixes pD/qD. Let t = pD and A = 6qM + 2qO + qI. All positive minimizers
+ on one menu have the form
+
+                                               (6qM, 2qO, qI)
+       p(t) =  (1 −t)cM, (1 −t)cO, (1 −t)cI, t  ,   c =                       ,  0 &lt; t &lt; 1.     (6.6)
+                                   A
+
+
+
+          t = .02             M  79.59%
+
+
+
+
+
+          t = .60    M  32.49%                   D  60%
+
+
+              M          O                   I          D
+
+  Figure 6.6.  ILLUSTRATIVE  Each bar sums to one. Follow the dashed boundaries. All three
+ compared replies keep only 0.40/0.98 of their former mass. Their pairwise odds stay fixed.
+
+
+  Listing 6.4. Select any interior echo probability and normalize the observed component.
+
+47  def family(q, t):
+48      if not 0 &lt; t &lt; 1:
+49          raise ValueError(&#34;use an interior echo mass&#34;)
+50      a = (6*q[0], 2*q[1], q[2])
+51      return tuple((1-t)*x/fsum(a) for x in a) + (t,)
+
+
+    M        O        I        D        loss
+    0.795895 0.146086 0.038020 0.020000 0.502121
+    0.324855 0.059627 0.015518 0.600000 0.502121
+
+
+ The policies with t = 0.02 and t = 0.60 fit every observed fraction. The second repeats thirty
+  times as often. The free tree can realize both. The original bigram requires t &lt; (1 −t)cM
+ by Proposition 4.1, or t &lt; cM/(1 + cM) ≃0.4482. The choice of model rules out 0.60 even
+ though the votes allow it.
+
+  In book/saim/ch06/coverage.html, vary t and then β. At a new price replace 6, 2, 1 by
+  61/β, 21/β, 1 to preserve the observed odds.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 6.2</div>
+<h2>step_02_edges.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch06/01_main-chapter-code/step_02_edges.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""The observed triangle leaves one component mass free."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_inverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">TAGS</span><span class="p">,</span> <span class="n">TRAIN</span><span class="p">,</span> <span class="n">implicit</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="n">reference</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">sigmoid</span><span class="p">,</span> <span class="n">softplus</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Edge</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">i</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">j</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">w</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">l</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">edges</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="n">TRAIN</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">prompt</span> <span class="o">!=</span> <span class="s2">"ask"</span> <span class="ow">or</span> <span class="n">row</span><span class="o">.</span><span class="n">left</span> <span class="o">==</span> <span class="n">row</span><span class="o">.</span><span class="n">right</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expected two different sky replies"</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
+        <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">left</span><span class="p">),</span> <span class="n">y</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">wins</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">losses</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">ties</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"use nonnegative integer vote counts"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">wins</span> <span class="o">+</span> <span class="n">row</span><span class="o">.</span><span class="n">losses</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Edge</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">wins</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">losses</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no decisive votes"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cross_entropy</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">l</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">w</span><span class="o">*</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">l</span><span class="o">*</span><span class="n">softplus</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">risk</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">w</span><span class="o">+</span><span class="n">e</span><span class="o">.</span><span class="n">l</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">n</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">({</span><span class="n">e</span><span class="o">.</span><span class="n">tag</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">})</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need decisive votes for one reader"</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">implicit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">j</span><span class="p">],</span> <span class="n">e</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">l</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">loss</span> <span class="o">/</span> <span class="n">n</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">family</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">t</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"use an interior echo mass"</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">2</span><span class="o">*</span><span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">q</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">t</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="o">/</span><span class="n">fsum</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">t</span><span class="p">,)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">edges</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="s2">"rows"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">w</span><span class="o">+</span><span class="n">e</span><span class="o">.</span><span class="n">l</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">),</span> <span class="s2">"decisions"</span><span class="p">,</span>
+          <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">ties</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">TRAIN</span><span class="p">),</span> <span class="s2">"ties excluded"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">LABELS</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">i</span><span class="p">]</span><span class="o">+</span><span class="n">LABELS</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">j</span><span class="p">],</span> <span class="n">e</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">l</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"log odds </span><span class="si">{</span><span class="n">log</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">w</span><span class="o">/</span><span class="n">e</span><span class="o">.</span><span class="n">l</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">child</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"child"</span><span class="p">]</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">reference</span><span class="p">(</span><span class="s2">"child"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"M        O        I        D        loss"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">.02</span><span class="p">,</span> <span class="mf">.60</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">family</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">,</span> <span class="n">risk</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">child</span><span class="p">))))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">6 rows 28 decisions 2 ties excluded
+child MO 3 1 log odds 1.098612
+child MI 6 1 log odds 1.791759
+child OI 2 1 log odds 0.693147
+student MO 3 1 log odds 1.098612
+student MI 6 1 log odds 1.791759
+student OI 2 1 log odds 0.693147
+M        O        I        D        loss
+0.795895 0.146086 0.038020 0.020000 0.502121
+0.324855 0.059627 0.015518 0.600000 0.502121
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch06/1/index.html"><small>← Section 6.1</small>What reward would make this policy optimal?</a>
+<a href="../../ch06/3/index.html"><small>Section 6.3 →</small>How much does one vote move the logits?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

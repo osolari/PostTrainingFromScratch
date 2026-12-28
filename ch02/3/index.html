@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gets equal weight? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 2 sections</summary>
+<a href="../../ch02/index.html">Chapter overview</a>
+<a href="../../ch02/1/index.html">2.1 What counts as a new example?</a><a href="../../ch02/2/index.html">2.2 Which token supplies the label?</a><a href="../../ch02/3/index.html">2.3 Who gets equal weight?</a><a href="../../ch02/4/index.html">2.4 Training a policy we can recover</a><a href="../../ch02/5/index.html">2.5 Which changes can a low-rank adapter learn?</a><a href="../../ch02/6/index.html">2.6 How much did the demonstrations teach?</a><a href="../../ch02/exercises/index.html"> Exercises</a><a href="../../ch02/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch02/index.html">Chapter 2<br>Supervised fine-tuning</a>
+<a class="part"  href="../../ch02/1/index.html"><b>2.1</b>What counts as a new example?</a><a class="part"  href="../../ch02/2/index.html"><b>2.2</b>Which token supplies the label?</a><a class="part" aria-current="page" href="../../ch02/3/index.html"><b>2.3</b>Who gets equal weight?</a><a class="part"  href="../../ch02/4/index.html"><b>2.4</b>Training a policy we can recover</a><a class="part"  href="../../ch02/5/index.html"><b>2.5</b>Which changes can a low-rank adapter learn?</a><a class="part"  href="../../ch02/6/index.html"><b>2.6</b>How much did the demonstrations teach?</a><a class="part"  href="../../ch02/exercises/index.html">Exercises</a><a class="part"  href="../../ch02/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/masks.html">Open lab 2 ↗</a>
+<a href="#program">Program 2.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=56">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch02/3/index.html">
+<div class="eyebrow">Section 2.3</div>
+<h1>Who gets equal weight?</h1>
+<p class="sub">Compute the Paris token loss and compare batch weightings.</p>
+<div class="inline section-links">
+<a href="../../labs/masks.html">Lab 2 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p56" class="sheet">
+<div class="line toolbar"><a href="#p56">Page 30</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=56">PDF ↗</a>
+<button data-zoom="../../sheets/p56.webp" data-title="Page 30 · Who gets equal weight?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 30. Text follows below." src="../../sheets/p56.webp" >
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:79.0179%;top:16.9396%;width:2.8232%;height:1.256%"></a><a href="../../ch01/4/index.html#p34" aria-label="Following one gradient through the model · PDF page 34" title="Following one gradient through the model · PDF page 34" style="left:69.8444%;top:18.7709%;width:3.5077%;height:1.7721%"></a><a href="../../ch01/5/index.html#p39" aria-label="Measuring sensitivity to the audience · PDF page 39" title="Measuring sensitivity to the audience · PDF page 39" style="left:90.6164%;top:30.6444%;width:4.6799%;height:1.7723%"></a><a href="../../ch01/index.html#p27" aria-label="What changes when we post-train a language model? · PDF page 27" title="What changes when we post-train a language model? · PDF page 27" style="left:11.9293%;top:57.9111%;width:1.6057%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>2.3 Who gets equal weight?
+
+The mask tells us which errors count. How much should each count? Consider a teacher who
+writes The capital of France is Paris. In this larger vocabulary, count the six words, the period
+and the stop as eight separate targets.
+
+
+
+  WO R K E D E X A M P L E
+
+  Take the survey’s probability of 0.42 for Paris at the sixth prediction [44, App. E.2].
+  The loss there is −log(0.42) ≃0.867501 nats. By Proposition 1.1, the derivative with
+   respect to its logit is 0.42 −1 = −0.58. The other derivatives sum to 0.58. The seven
+   remaining target probabilities are unknown. One token probability cannot determine the
+   sentence likelihood.
+
+
+Adding the eight losses or taking their mean only changes the scale of this reply’s gradient.
+Now put a shorter reply in the batch. Its gradient could point a different way, as in (1.10).
+How much influence should we give each reply?
+
+
+Three denominators in common use
+
+Let i index the B records in a fixed batch. Write Ai for record i’s active prediction positions,
+ni = |Ai| &gt; 0, N = Pi ni and Li = −Pj∈Ai log pij(λij). Each end marker counts once.
+Three ways to combine the terms are
+
+                             1
+                     Lsum = X Li,                                             (2.2)
+                   B
+                                                             i
+                             1                  1     Li
+                         Ltok = X Li,     Lrec = X     .                     (2.3)
+                  N           B     ni                                                             i                                  i
+
+Chapter 1 uses Lsum, the mean of the summed losses per record. Its gradient is N/B times that
+of Ltok. For this batch we can absorb that factor into the learning rate of plain gradient descent.
+
+Think of Ltok as the expected loss of a uniformly chosen target. For Lrec choose a record
+uniformly, then a target uniformly within it. This gives equal weight to conversations. Equal
+weight per reply would require grouping by turn.</div></details>
+</section>
+
+<section id="p57" class="sheet">
+<div class="line toolbar"><a href="#p57">Page 31</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=57">PDF ↗</a>
+<button data-zoom="../../sheets/p57.webp" data-title="Page 31 · Who gets equal weight?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 31. Text follows below." src="../../sheets/p57.webp" loading="lazy">
+<a href="../../ch02/2/index.html#p55" aria-label="Which token supplies the label? · PDF page 55" title="Which token supplies the label? · PDF page 55" style="left:44.5166%;top:5.7747%;width:3.5411%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-2.5.webp" data-title="Figure 2.5 · How much does each target count?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 2.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Why five predictions can cost more than six
+
+Take the two complete replies in Figure 2.4. Call the long one P and the deliberately short
+one P −. Their first four predictions coincide, with total loss
+
+           K = −log(17/64) −3 log(17/32) ≃3.223237.
+
+The remaining two transitions in P each have probability 17/32. For P −the teacher stops after
+light. During pretraining that word was always followed by around. Only the pseudocount
+makes a stop possible. Consequently
+
+     LP = K −2 log(17/32) ≃4.488283,    LP −= K −log(1/32) ≃6.688973.
+
+
+
+                       Long reply                     Short reply
+
+
+
+         Token
+
+
+                                  6/11                            5/11
+
+
+         Record
+
+
+                                 1/2                             1/2
+
+Figure 2.5. Each cell represents one target, including the stop. Width gives the weight of a target.
+Fractions give the total weight of a reply. The bottom row gives each short-reply token 1/10 and each
+long-reply token 1/12.
+
+  Proposition 2.1 (Length and prediction difficulty). Let ¯ℓi = Li/ni and ¯n = N/B. Under
+  the uniform empirical distribution on records,
+
+                                           Cov(ni, ¯ℓi)
+                                Ltok −Lrec =                  .
+                                                                          ¯n
+
+Proof. Here each of the B records has mass 1/B. Substitute E[ni¯ℓi] = ¯n¯L + Cov(ni, ¯ℓi),
+where ¯L = E[¯ℓi] = Lrec, into Ltok = E[ni¯ℓi]/¯n. The same identity holds coordinate by
+coordinate for gradients when the mask and lengths are fixed.
+
+
+Here the long reply is easier per token. The covariance is negative, so token averaging gives
+the smaller number. On a random minibatch the denominator N can itself be random. The
+expectation of that batch ratio need not equal the ratio of population expectations. With one
+record per batch both means agree at every step, regardless of the length distribution.</div></details>
+</section>
+
+<section id="p58" class="sheet">
+<div class="line toolbar"><a href="#p58">Page 32</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=58">PDF ↗</a>
+<button data-zoom="../../sheets/p58.webp" data-title="Page 32 · Who gets equal weight?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 32. Text follows below." src="../../sheets/p58.webp" loading="lazy">
+<a href="../../ch02/3/index.html#p58" aria-label="Who gets equal weight? · PDF page 58" title="Who gets equal weight? · PDF page 58" style="left:68.1197%;top:56.7654%;width:3.2217%;height:1.6422%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-2.6.webp" data-title="Figure 2.6 · The interval of opposite updates"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 2.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Finding the exact point of disagreement
+
+After light, P continues with around and P −stops. Each visits the row of w = Wlight,around
+once. Let p = pθ(around | light, c). The derivatives p −1 and p pull in opposite directions.
+Equal weight per record gives the stop more influence because it is one target in five.
+
+               ∂Ltok   2p −1      ∂Lrec   1  p −1   p     11p −5
+             =            ,      =      +   =             .            (2.4)
+            ∂w      11      ∂w    2    6     5       60
+
+Opposite signs require 2p −1 &lt; 0 &lt; 11p −5, or 5/11 &lt; p &lt; 1/2.  At either endpoint
+one derivative vanishes. At the original p = 17/32 both are positive. Now vary only w.
+The other fifteen unnormalized weights are one each. Choosing w = log(15 · 12/13) gives
+p = 12/25 = 0.48.
+
+
+             Derivative with respect to w
+
+       0.02                                                                           Record
+
+
+                                                                                 Token
+
+
+
+         0
+
+
+
+
+
+    −0.02
+           0.40                    5/11        0.48      0.50                         0.56
+
+                                      Probability of around after light
+
+Figure 2.6.  ILLUSTRATIVE   Between 5/11 and 1/2 the gradients in (2.4) have opposite signs. At
+p = 0.48 descent raises w with token averaging and lowers it with record averaging.
+
+
+  Paris (given)  loss=0.867501  dL/dz=-0.58
+  targets=6  total=4.488283
+  targets=5  total=6.688973
+  mean       nats      g[light,around]
+  token   1.016114  +0.00568182
+  record  1.042921  +0.01406250
+  controlled p(around | light) = 0.48
+  token   -0.00363636
+  record  +0.00466667
+
+
+At 0.48 the token objective raises w under gradient descent. The record objective lowers it.
+No positive rescaling of the learning rate can make those two updates agree. This statement
+concerns a single coordinate. The change in the probability also involves the audience row and
+all the other logits in the normalizer.</div></details>
+</section>
+
+<section id="p59" class="sheet">
+<div class="line toolbar"><a href="#p59">Page 33</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=59">PDF ↗</a>
+<button data-zoom="../../sheets/p59.webp" data-title="Page 33 · Who gets equal weight?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 33. Text follows below." src="../../sheets/p59.webp" loading="lazy">
+<a href="../../ch02/3/index.html#p58" aria-label="Who gets equal weight? · PDF page 58" title="Who gets equal weight? · PDF page 58" style="left:20.653%;top:62.9393%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Implementing both objectives
+
+ The third program uses the same loop for both reductions. A target receives reciprocal weight
+ 1/N or 1/(Bni). We apply that weight once to the loss and once to its derivative. In particular
+  the loop skips a masked slot before asking for its context or indexing its label.
+
+
+  Listing 2.5. A masked forward and backward pass over the same slots.
+
+13  def objective(model, rows, reduction=&#34;token&#34;):
+14      rows = tuple(map(tuple, rows))
+15      sizes = [count(row) for row in rows]
+16      if not sizes or min(sizes) == 0:
+17          raise ValueError(&#34;no targets&#34;)
+18      if reduction not in (&#34;token&#34;, &#34;record&#34;):
+19          raise ValueError(&#34;unknown reduction&#34;)
+20      g = {r: dict.fromkeys(VOCAB, 0.0) for r in ROWS}
+21      loss = 0.0
+22      total = sum(sizes)
+23      for row, n in zip(rows, sizes):
+24          denom = total if reduction == &#34;token&#34; else len(rows) * n
+25          for s in row:
+26              if s.label == IGNORE:
+27                  continue
+28              p = distribution(model, s.audience, s.prev)
+29              y = VOCAB[s.label]
+30              loss -= log_target(model, s.audience, s.prev, y, p) / denom
+31              for v in VOCAB:
+32                  error = (p[v] - int(v == y)) / denom
+33                  g[s.prev][v] += error
+34                  g[s.audience][v] += error
+35      return loss, g
+
+
+
+ An independent check of the gradient
+
+ For p = 17/32, (2.4) predicts 1/176 and 9/640. Check these values without differentiating
+  the code. Perturb only w, holding the two records and both masks fixed, and compute
+
+                    L(w + h) −L(w −h)
+                                                                             ,    h = 10−5.
+                              2h
+
+ Use the same check at p = 0.48.  If the derivatives agree at the first setting but fail at the
+  second, check that the perturbed weights are the ones passed to the forward computation.  If
+ both means give the same answer at both settings, inspect the two denominators.
+
+
+
+   TRY THE SHORT REPLY
+
+   Open book/saim/ch02/masks.html in the companion. Find the label following light,
+    then change the averaging rule. Which quantity changes even though the label stays fixed?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 2.3</div>
+<h2>step_03_loss.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch02/01_main-chapter-code/step_03_loss.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Compare two means on the very same masked batch."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_masks</span><span class="w"> </span><span class="kn">import</span> <span class="n">IGNORE</span><span class="p">,</span> <span class="n">batch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_dialogues</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHILD</span><span class="p">,</span> <span class="n">SHORT</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROWS</span><span class="p">,</span> <span class="n">VOCAB</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span> <span class="n">pretrain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_score</span><span class="w"> </span><span class="kn">import</span> <span class="n">log_target</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">label</span> <span class="o">!=</span> <span class="n">IGNORE</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">row</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">objective</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">reduction</span><span class="o">=</span><span class="s2">"token"</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="n">rows</span><span class="p">))</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="n">count</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sizes</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no targets"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reduction</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="s2">"record"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown reduction"</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">VOCAB</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">ROWS</span><span class="p">}</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">sizes</span><span class="p">):</span>
+        <span class="n">denom</span> <span class="o">=</span> <span class="n">total</span> <span class="k">if</span> <span class="n">reduction</span> <span class="o">==</span> <span class="s2">"token"</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="n">IGNORE</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">distribution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">audience</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">prev</span><span class="p">)</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">VOCAB</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">label</span><span class="p">]</span>
+            <span class="n">loss</span> <span class="o">-=</span> <span class="n">log_target</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">audience</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">prev</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="o">/</span> <span class="n">denom</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">VOCAB</span><span class="p">:</span>
+                <span class="n">error</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">v</span> <span class="o">==</span> <span class="n">y</span><span class="p">))</span> <span class="o">/</span> <span class="n">denom</span>
+                <span class="n">g</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">prev</span><span class="p">][</span><span class="n">v</span><span class="p">]</span> <span class="o">+=</span> <span class="n">error</span>
+                <span class="n">g</span><span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">audience</span><span class="p">][</span><span class="n">v</span><span class="p">]</span> <span class="o">+=</span> <span class="n">error</span>
+    <span class="k">return</span> <span class="n">loss</span><span class="p">,</span> <span class="n">g</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Paris (given)  loss=</span><span class="si">{</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="mf">.42</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  dL/dz=</span><span class="si">{</span><span class="mf">.42</span><span class="o">-</span><span class="mi">1</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">pretrain</span><span class="p">()</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">batch</span><span class="p">(</span><span class="n">CHILD</span><span class="p">,</span> <span class="n">SHORT</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">avg</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="p">[</span><span class="n">row</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"targets=</span><span class="si">{</span><span class="n">count</span><span class="p">(</span><span class="n">row</span><span class="p">)</span><span class="si">}</span><span class="s2">  total=</span><span class="si">{</span><span class="n">avg</span><span class="o">*</span><span class="n">count</span><span class="p">(</span><span class="n">row</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"mean       nats      g[light,around]"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="s2">"record"</span><span class="p">):</span>
+        <span class="n">loss</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s1">'light'</span><span class="p">][</span><span class="s1">'around'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># Set the odds of "around" against all 15 rivals to 12:13.</span>
+    <span class="n">base</span><span class="p">[</span><span class="s2">"light"</span><span class="p">][</span><span class="s2">"around"</span><span class="p">]</span> <span class="o">=</span> <span class="n">log</span><span class="p">(</span><span class="mi">15</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">/</span> <span class="mi">13</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"controlled p(around | light) = 0.48"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"token"</span><span class="p">,</span> <span class="s2">"record"</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">method</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="s1">'light'</span><span class="p">][</span><span class="s1">'around'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">Paris (given)  loss=0.867501  dL/dz=-0.58
+targets=6  total=4.488283
+targets=5  total=6.688973
+mean       nats      g[light,around]
+token   1.016114  +0.00568182
+record  1.042921  +0.01406250
+controlled p(around | light) = 0.48
+token   -0.00363636
+record  +0.00466667
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch02/2/index.html"><small>← Section 2.2</small>Which token supplies the label?</a>
+<a href="../../ch02/4/index.html"><small>Section 2.4 →</small>Training a policy we can recover</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

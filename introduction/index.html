@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" >Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" >Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<a href="../ch01/index.html">Chapter 1 →</a>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="part"  href="../front/index.html">Cover and contents</a><a class="part"  href="../preface/index.html">Preface</a><a class="part" aria-current="page" href="../introduction/index.html">Introduction</a><a class="part"  href="../illustrations/index.html">Figures and tables</a><a class="part"  href="../references/index.html">References</a>
+<a class="toc-title" href="../ch01/index.html">Chapter 1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=6">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="introduction/index.html">
+<div class="eyebrow">The experiment</div>
+<h1>Introduction</h1>
+
+<div class="inline section-links">
+
+
+
+
+<a href="#p7">Methods map</a><a href="#p15">Checkpoints</a><a href="#p16">Notation</a>
+</div>
+
+
+<section id="p6" class="sheet">
+<div class="line toolbar"><a href="#p6">Page v</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=6">PDF ↗</a>
+<button data-zoom="../sheets/p6.webp" data-title="Page v · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page v. Text follows below." src="../sheets/p6.webp" >
+<a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:60.2882%;top:22.9198%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>F R O N T M AT T E R
+
+
+Introduction
+
+
+
+
+
+The survey asks where a quadratic attains its minimum [44, App. E.8]. Change the question.
+A student asks for the minimum value of f(u) = u2 −4u + 7 on R. The model completes the
+square,
+                               f(u) = (u −2)2 + 3,
+
+and returns 2 . That is the minimizer. The minimum is 3. Had the question asked where the
+minimum occurs, the same response would have earned full credit. The calculation already
+contains both answers.
+
+Suppose we train on quadratics of the form (u −b)2 + 3 and always ask for the minimum
+value. On a test set with new values of b, a policy that always answers 3 is observationally
+indistinguishable under exact answer scoring from a policy that solves each problem. The two
+policies agree on every possible test item of this form. More items cannot distinguish them.
+
+We can expose the shortcut with a small factorial design. Draw b uniformly from {2, 4} and c
+independently from {3, 5}. Present fb,c(u) = u2 −2bu + b2 + c in expanded form and score
+both questions.
+
+                                 arg minu∈R fb,c(u)  minu∈R fb,c(u)
+                  u2 −4u + 7         {2}              3
+                  u2 −4u + 9         {2}              5
+                  u2 −8u + 19        {4}              3
+                  u2 −8u + 21        {4}              5
+
+We score the unique minimizer as a number. A deterministic policy that ignores the instruction
+gives the same answer twice on each row. Since b ̸= c, it can get at most four of the eight
+questions right. A stochastic policy with the same answer distribution for both questions
+satisfies the same bound in expectation, since Pr(Y = b) + Pr(Y = c) ≤1 on each row.
+
+
+What would teach the distinction?
+
+A pretrained causal language model predicts continuations of text. Post-training starts from
+those weights and uses additional feedback to change the distribution of responses to requests.
+A teacher could demonstrate a solution, rank two answers or provide a checker for the boxed
+number. Each could identify the same mistake. What changes is the information available to
+the learning algorithm.</div></details>
+</section>
+
+<section id="p7" class="sheet">
+<div class="line toolbar"><a href="#p7">Page vi</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=7">PDF ↗</a>
+<button data-zoom="../sheets/p7.webp" data-title="Page vi · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page vi. Text follows below." src="../sheets/p7.webp" loading="lazy">
+<a href="../introduction/index.html#p7" aria-label="Introduction · PDF page 7" title="Introduction · PDF page 7" style="left:50.2683%;top:8.3437%;width:2.981%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-I.1.webp" data-title="Figure I.1 · How post-training methods share data and rewards"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure I.1</button>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A map of post-training methods
+
+Let x be a prompt, y⋆a demonstration, and yw ≻yl a preference between two replies to that
+prompt. Start at Preference records in Figure I.1. Route 3 updates the policy from the pair.
+Route 2 first fits a scorer. Follow the scores down to see where they can guide a reinforcement
+learning (RL) update.
+
+
+   5                AI feedback and self-play                           Task rules
+
+         Constitutional AI revises or ranks. Self-rewarding models judge.               Answer key,
+        SPIN pairs demonstrations with an earlier policy’s responses.                      test suite
+
+
+
+
+
+    Demonstrations                    Preference records                             Verifier
+
+          (x, y⋆)                      Pairs yw ≻yl or individual labels                    v(x, y)
+
+
+          imitate                            fit policy                       fit a scorer                run checks
+
+
+  1      SFT         3       Direct        2      Learned        4    Rule-based
+
+
+     Fit target tokens       DPO, IPO, SimPO        Reward model               Verifier reward
+    Instruction tuning      KTO uses labels              rϕ(x, y)               r(x, y) = v(x, y)
+       Filtered SFT         ORPO adds an            Score fresh              Check fresh
+        STaR                  imitation term              responses                  responses
+
+
+                             compare two replies
+
+                  Filter for imitation                                Scored samples
+
+      Keep selected replies as new targets.                    Replies with outcome or step scores
+
+
+
+
+             Select from a pool                    Update the policy with RL
+
+           Best-of-N returns a top reply.                     PPO, GRPO or RLOO
+          Only the chosen reply is served.                  2 Learned reward in InstructGPT
+         The policy weights stay fixed.                    4 Verifier rewards in R1-Zero
+
+
+
+
+
+Reward granularity       Score a reply or its steps. A process reward model scores steps.
+
+ Trainable weights        Tune all weights or fit adapters with LoRA or QLoRA.
+
+Figure I.1. Solid arrows follow records to their uses. Dashed arrows show where models can supply
+examples or judgments. People can supply both. From scored samples, trace four paths. Select a reply,
+filter targets for SFT, form new preferences or weight an RL update. The numbers identify the five
+families on the next page.</div></details>
+</section>
+
+<section id="p8" class="sheet">
+<div class="line toolbar"><a href="#p8">Page vii</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=8">PDF ↗</a>
+<button data-zoom="../sheets/p8.webp" data-title="Page vii · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page vii. Text follows below." src="../sheets/p8.webp" loading="lazy">
+<a href="../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:40.1289%;top:19.1052%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:60.5834%;top:25.8628%;width:1.6298%;height:1.256%"></a><a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:10.2451%;top:38.9183%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:14.091%;top:38.9183%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:24.4263%;top:47.6486%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:50.942%;top:49.6214%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:54.7983%;top:49.6214%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:58.6547%;top:49.6214%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:20.3374%;top:51.5942%;width:2.823%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:45.8039%;top:72.2464%;width:1.6295%;height:1.256%"></a><a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:48.5486%;top:72.2464%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:52.4869%;top:72.2464%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:14.3295%;top:80.9769%;width:1.6295%;height:1.256%"></a><a href="../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:4.2716%;top:82.9497%;width:2.823%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:28.1825%;top:84.9225%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Reading the five families as training procedures
+
+A useful unit of analysis is one training stage. The first four families describe how a stage uses
+evidence. The fifth describes who supplies it. Write πθ(y | x) for the policy’s probability of
+responding with y to prompt x.
+
+1  Supervised fine-tuning (SFT). Given a recorded solution, maximize its conditional log
+likelihood. The source may be a person, a teacher model or a previous policy. STaR retains
+reasoning traces that yield correct answers, including successful retries conditioned on the
+answer, then fits the retained traces [62, Alg. 1]. The correctness check selects examples. The
+subsequent gradient comes from predicting their tokens.
+
+2  Reinforcement learning with a learned reward. A reward model rϕ predicts a score for
+each (x, y). Under the unit-scale Bradley–Terry model [4], its loss on a winning and losing
+response is
+
+          ℓRM(ϕ) = −log σ(rϕ(x, yw) −rϕ(x, yl)) ,     σ(z) = (1 + e−z)−1.
+
+A second stage samples responses and updates the policy against their scores. InstructGPT
+fits the reward model to human rankings and uses proximal policy optimization (PPO) in this
+stage [34, 42].
+
+3  Direct preference learning. Direct Preference Optimization (DPO) uses the same logistic
+loss with scores sθ(x, y) = β log[πθ(y | x)/q(y | x)] for a fixed reference q, positive policy and
+reference probabilities on the pair, and β &gt; 0. Its derivative acts on policy parameters through
+both log likelihoods [37, Eq. 7]. IPO changes the margin loss, SimPO uses length-normalized
+scores, and ORPO includes an imitation term [13, 18, 31]. KTO can learn from individually
+labeled outputs [10].
+
+A diagnostic at initialization. At πθ = q, the two DPO scores coincide. With gy = ∇θ log πθ(y |
+x), the negative loss gradient for one pair is
+
+                       −∇θℓDPO = β2 (gyw −gyl).
+
+Indeed d log σ(z)/dz = σ(−z) equals 1/2 at zero.  Imitating the winner alone gives gyw.
+Discarding the losing response removes its gradient from the update.
+
+4  Reinforcement learning with verifiable rewards (RLVR). A program can score a fresh
+response using an answer key or tests. The policy update depends on those scores. DeepSeek-
+R1-Zero and DAPO illustrate this route [8, 23, 58]. Checking the boxed answer alone can
+reward an invalid derivation.
+
+5  AI feedback and self-play. Constitutional AI uses critiques to construct revisions for
+SFT, then combines AI harmlessness judgments with human helpfulness judgments for reward
+modeling [2, Sec. 1.2]. Self-rewarding models can judge candidates and run iterative DPO
+[59]. SPIN contrasts examples in a fixed corpus with a previous policy’s samples. A separate
+AI judge is unnecessary [7].</div></details>
+</section>
+
+<section id="p9" class="sheet">
+<div class="line toolbar"><a href="#p9">Page viii</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=9">PDF ↗</a>
+<button data-zoom="../sheets/p9.webp" data-title="Page viii · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page viii. Text follows below." src="../sheets/p9.webp" loading="lazy">
+<a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:63.2481%;top:51.8323%;width:1.6295%;height:1.256%"></a><a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:65.8193%;top:51.8323%;width:2.8232%;height:1.256%"></a><a href="../introduction/index.html#p9" aria-label="Introduction · PDF page 9" title="Introduction · PDF page 9" style="left:79.8048%;top:53.7467%;width:2.9354%;height:1.6058%"></a><a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:66.5827%;top:66.4811%;width:2.823%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:92.698%;top:76.4624%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:61.8201%;top:80.408%;width:2.823%;height:1.256%"></a><a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:70.9243%;top:85.1927%;width:2.823%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:20.0422%;top:91.9504%;width:1.6295%;height:1.256%"></a><a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:22.6947%;top:91.9504%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-I.2.webp" data-title="Figure I.2 · Three uses of the same scored samples"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure I.2</button>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What a scalar score can and cannot tell us
+
+Fix a prompt x and generate a group Y1, . . . , YG independently from πθ(· | x). Suppose a
+fixed verifier assigns scores Ri = v(x, Yi) ∈{0, 1}. Three different uses of these same numbers
+illustrate why the scorer alone cannot identify the training procedure.
+
+
+           One group               Return     Choose Y1 over Y3 by order of arrival.
+
+            Y1     1
+                                      Imitate     Fit the tokens of Y1 and Y3 by SFT.
+            Y2     0
+
+            Y3     1             Use RL    Weight ∇θ log πθ(Yi | x) by Ri −bi.
+
+Figure I.2. The three rewards are (1, 0, 1). The return rule breaks ties by generation order. Only
+imitation and RL update the policy. Leave-one-out weights here are (1/2, −1, 1/2).
+
+Write si = ∇θ log πθ(Yi | x). On a fixed finite support with positive differentiable probabilities,
+
+                ∇θE[Ri | x] = X v(x, y)∇θπθ(y | x) = E[Risi | x].
+                                        y
+
+For G &gt; 1, REINFORCE leave-one-out (RLOO) uses the baseline bi = (G −1)−1 Pj̸=i Rj.
+Conditional independence gives
+
+                          E[bisi | x] = E[bi | x] ∇θ X πθ(y | x) = 0,
+                                                        y
+
+so G−1 Pi(Ri −bi)si is unbiased for the on-policy gradient [1, 22]. The rewards and baselines
+multiplying each log-probability gradient are held fixed. For G = 3 in Figure I.2, the centered
+rewards are 1/2, −1, 1/2. Compare the usual group mean ¯R. Since Ri−¯R = (1−1/G)(Ri−bi),
+centering on the full group alone shrinks the expected gradient by a factor of 1 −1/G.
+
+Group relative policy optimization (GRPO) can instead center and scale rewards within a group,
+then use a clipped policy objective. Its normalizer depends on the samples. The argument
+for the independent baseline does not establish unbiasedness for this update. The original
+GRPO work considered learned outcome and process rewards [45, Secs. 4.1.2–4.1.3]. A rule
+can supply the scores too.
+
+
+Three choices that cut across the map
+
+Selection. Best-of-N changes the distribution of returned answers with fixed weights [11].
+ReST alternates data generation and improvement on filtered samples. Its translation experiments used a learned scorer and several offline objectives [15].
+
+Granularity. A process reward model (PRM) scores intermediate steps. An outcome model
+scores the response as a whole. Either can help select a candidate [26].
+
+Parameterization. One can optimize all weights or constrain the update to low-rank factors.
+LoRA trains low-rank factors with the base weights frozen. QLoRA stores the frozen base in
+quantized form [9, 19].</div></details>
+</section>
+
+<section id="p10" class="sheet">
+<div class="line toolbar"><a href="#p10">Page ix</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=10">PDF ↗</a>
+<button data-zoom="../sheets/p10.webp" data-title="Page ix · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page ix. Text follows below." src="../sheets/p10.webp" loading="lazy">
+<a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:12.8578%;top:12.3475%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:73.1991%;top:19.1052%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:41.9274%;top:33.7541%;width:1.6298%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-I.3.webp" data-title="Figure I.3 · Single-draw accuracy, coverage and voting"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure I.3</button>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Two experiments and two meanings of improvement
+
+Preference on an instruction distribution. A win rate depends on the opponent. On the
+InstructGPT study’s API prompts, the 1.3B PPO-ptx model outperformed 175B GPT-3 in
+human preferences. The plotted rates compare each model to the same 175B supervised
+baseline [34, Fig. 1].
+
+In direct comparisons at 175 billion parameters, evaluators preferred InstructGPT 85% of
+the time against GPT-3 and 71% against few-shot GPT-3. The reported 95% confidence
+intervals have half-widths of 3 and 4 percentage points, respectively [34, Sec. 4.1 and Fig. 1
+caption]. The examples changed the competitor’s prompt while leaving its weights fixed. The
+comparison thus depends on how the competing model is used.
+
+Correctness under a sampling rule. DeepSeek-R1-Zero started from DeepSeek-V3-Base
+and went directly into RL with accuracy and format rewards. The original report describes an
+increase from 15.6% to 71.0% in average single-draw accuracy on AIME 2024. The authors’
+Figure 2 shows the mean and consensus for 16 responses per question. Their Table 2 reports
+86.7% for consensus over 64 responses [8, Sec. 2.2.4, Fig. 2 and Table 2]. The latter comparison
+changes the decoding budget.
+
+
+Three statistics of the same sample
+
+Fix a question with answer 3. We can estimate single-draw accuracy, ask whether a correct
+candidate exists, or return the most frequent answer. These three quantities separate even for
+eight attempts.
+
+               Sampled answers                   Estimate ˆp      Any correct       Vote
+
+
+    3    3    2    3    2    3    3    3          6/8             Yes           3
+
+    3    3    2    3    2    2    2    2          3/8             Yes           2
+
+    3    3    2    3    2    4    4    5          3/8             Yes           3
+
+Figure I.3.  ILLUSTRATIVE  Each shaded 3 is correct. The fraction estimates single-draw accuracy.
+The vote chooses the most frequent value, with ties broken by first occurrence. In the last row a
+plurality of three votes suffices.
+
+
+In the last two rows the correct count is identical. The difference is how the incorrect answers
+cluster. A count of successes cannot in general predict which answer a vote will return.</div></details>
+</section>
+
+<section id="p11" class="sheet">
+<div class="line toolbar"><a href="#p11">Page x</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=11">PDF ↗</a>
+<button data-zoom="../sheets/p11.webp" data-title="Page x · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page x. Text follows below." src="../sheets/p11.webp" loading="lazy">
+<a href="../introduction/index.html#p11" aria-label="Introduction · PDF page 11" title="Introduction · PDF page 11" style="left:27.3799%;top:35.7632%;width:2.9556%;height:1.7722%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:10.6033%;top:51.8044%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Where does uncertainty enter?
+
+Fix a policy, decoding rule and verifier. For prompt xi let pi be the success probability of
+one draw. With k conditionally independent draws per prompt, Ci | xi ∼Binomial(k, pi). A
+natural estimator for the average of the n prompt-specific probabilities is
+
+                        n                             n
+                    1    Ci                    1
+                          bp = n X k ,     Var(bp | x1:n) = n2k X pi(1 −pi).                 (I.1)
+                          i=1                              i=1
+
+Here all draws are independent conditional on the prompts. This is sampling error for a fixed
+test set. To infer a population mean, suppose also that X1, . . . , Xn are i.i.d. prompts and let
+p(X) denote the conditional success probability. Total variance gives
+
+                           VarX[p(X)]   EX[p(X)(1 −p(X))]
+                       Var(bp) =    n   +       nk               .                     (I.2)
+                              |which {zprompts}  |   which completions{z        }
+
+The first term is the variance of the conditional mean. The second is the expectation of the
+conditional variance in (I.1). Generating more completions for the same prompts reduces only
+the second term.  If a task has many paraphrases of a common problem, that problem may be
+the appropriate independent sampling unit.
+
+
+Why pass at several attempts behaves differently
+
+With m independent attempts, the probability of at least one success for a fixed problem is
+1 −(1 −pi)m. For 1 ≤m ≤k, average over all subsets of m distinct draws from the recorded
+batch [6, Sec. 2.1 and App. A].
+
+                                    k−Ci
+    \       m         a
+                 pass@mi = 1 −    k     ,      = 0 if a &lt; m.                         m
+                         m
+
+The fraction counts all-failure subsets. Conditional on xi, each subset fails with probability
+(1−pi)m before we observe the draws. Linearity of expectation proves unbiasedness. At m = 1
+this gives Ci/k. At m = k it reduces to the indicator that any answer was correct.
+
+
+
+  WO R K E D E X A M P L E
+
+   With three successes in eight draws the estimate for two attempts is 1 −  5 / 8 = 9/14.                                                                                 2    2
+   Plugging 3/8 into the population formula gives 39/64 instead. This allows us to draw
+   the same attempt twice. In general, u 7→1−(1−u)m is concave. By Jensen’s inequality
+   the expected plug-in estimate cannot exceed true coverage.</div></details>
+</section>
+
+<section id="p12" class="sheet">
+<div class="line toolbar"><a href="#p12">Page xi</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=12">PDF ↗</a>
+<button data-zoom="../sheets/p12.webp" data-title="Page xi · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page xi. Text follows below." src="../sheets/p12.webp" loading="lazy">
+<a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:67.0751%;top:24.3813%;width:2.8232%;height:1.2562%"></a><a href="../ch04/5/index.html#p126" aria-label="The price of changing a policy · PDF page 126" title="The price of changing a policy · PDF page 126" style="left:77.8214%;top:63.6427%;width:3.4525%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How much should the policy change?
+
+Let a response y = (y1, . . . , yT ) include its stop token.  Its policy probability factors into
+conditional predictions,
+                                         T
+                            πθ(y | x) = Y pθ(yt | x, y&lt;t).                               (I.3)
+                                           t=1
+
+SFT maximizes the log probability of a demonstration. A binary verifier instead rewards the
+total probability mass of all acceptable solutions. Moving mass between accepted solutions
+can change the demonstration loss while leaving expected reward fixed.
+
+Fix x and a finite response space Y. Let q(y) &gt; 0 be the reference policy and r(y) a finite
+reward. Penalizing a change of distribution gives the objective [37, Eq. 3]
+
+                                                  π(y)
+               J(π) = X π(y)r(y) −β X π(y) log        ,    β &gt; 0.                (I.4)
+                                                     q(y)
+                               y                  y
+                                         |   DKL(π{z ∥q)   }
+
+The coefficient β prices a nat of Kullback–Leibler (KL) divergence in reward units. We optimize
+over the probability simplex, with zero-mass terms interpreted by continuity.
+
+
+The unrestricted optimum
+
+Define Z = Py q(y)er(y)/β and π⋆(y) = q(y)er(y)/β/Z. Substituting the log of π⋆into the
+divergence gives
+                βDKL(π ∥π⋆) = βDKL(π ∥q) −Eπ[r] + β log Z.
+
+Taking π = π⋆gives J(π⋆) = β log Z. Thus the gap J(π⋆) −J(π) equals βDKL(π∥π⋆).
+Indeed t log t ≥t −1 for t ≥0, with equality only at one. Averaging this inequality under π⋆
+at t = π/π⋆shows that the gap is nonnegative and identifies the unique optimum.
+
+For rmax = maxy r(y) write the weights as q(y) exp[(r(y) −rmax)/β].  As β ↓0 each
+suboptimal weight tends to zero and every maximizing weight stays at q(y). Normalizing
+gives q conditioned on the maximizing set. For a countable space, Section 4.5 gives sufficient
+integrability conditions.
+
+
+Why a pair can dispense with the partition function
+
+Inverting the optimum gives r(y) = β log(π⋆(y)/q(y)) + β log Z. The last term cancels in a
+reward difference for the same prompt. This explains the score used in DPO. It provides a
+population relationship under a specified preference model. A finite comparison dataset can
+leave some responses entirely unconstrained. A parameterized policy may also be unable to
+realize all promptwise optima simultaneously.</div></details>
+</section>
+
+<section id="p13" class="sheet">
+<div class="line toolbar"><a href="#p13">Page xii</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=13">PDF ↗</a>
+<button data-zoom="../sheets/p13.webp" data-title="Page xii · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page xii. Text follows below." src="../sheets/p13.webp" loading="lazy">
+<a href="../ch08/index.html#p245" aria-label="Reinforcement learning with verifiable rewards · PDF page 245" title="Reinforcement learning with verifiable rewards · PDF page 245" style="left:76.9344%;top:89.9559%;width:1.6295%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-I.4.webp" data-title="Figure I.4 · Reweighting the passing set"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure I.4</button>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What changes under a binary verifier?
+
+Let A denote the set of responses that pass, q(A) = a ∈(0, 1) and π(A) = p. The reward is
+1A. There are many ways to assign mass p to A. Which costs the least divergence?
+
+For 0 &lt; p &lt; 1, write π+, q+ for the laws conditional on A and π−, q−for those on Ac. On A
+where π(y) &gt; 0, log(π(y)/q(y)) = log(p/a) + log(π+(y)/q+(y)). Splitting the KL sum over
+the two sets gives
+
+          DKL(π ∥q) = d(p ∥a) + pDKL(π+ ∥q+) + (1 −p)DKL(π−∥q−),
+                            p            1 −p
+                d(p ∥a) = p log + (1 −p) log                           a            1 −a.
+
+At p = 0 or 1 omit the conditional term on the zero-mass side of the split. At fixed p the cost is
+smallest when the occupied sets retain their reference conditionals. The resulting p −βd(p ∥a)
+has derivative 1 −β log[p(1 −a)/(a(1 −p))] in the interior. This decreases from +∞to −∞,
+so the unique maximum satisfies
+
+                                 p⋆      a
+                                            exp(1/β).                            1 −p⋆= 1 −a
+
+
+
+                          Pass                                 Fail
+
+
+        Reference q    1/9       2/9                        6/9
+
+
+
+                           ×3/2                      ×3/4
+
+
+     Optimum π⋆      1/6            2/6                       3/6
+
+
+Figure I.4. The first two outcomes pass. At β = 1/ log 2 their combined mass rises from 1/3 to 1/2.
+Their ratio stays at 1 : 2. The pass odds double from 1 : 2 to 1 : 1.
+
+
+When the checker rewards the wrong event
+
+Suppose the checker for the minimum value accepts only a boxed 2. Write B for that event
+and b = q(B). At β = 1/ log 2 the new optimum gives B mass 2b/(1 + b). Every answer
+outside B is scaled by 1/(1 + b), including the correct answer 3. An exact optimizer decreases
+true accuracy whenever both events have positive reference mass and correctness requires a
+single unambiguous boxed answer.
+
+
+
+  RETURN TO THE QUADRATICS
+
+   Suppose a checker consistently swaps the two keys, rewarding the minimizer when asked
+   for the minimum and vice versa. Varying the constants exposes a policy that always says
+   3. To expose a swapped key, we also need to verify which quantity the checker rewards.
+  We will make the same distinction with a five-word answer in Chapter 8.</div></details>
+</section>
+
+<section id="p14" class="sheet">
+<div class="line toolbar"><a href="#p14">Page xiii</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=14">PDF ↗</a>
+<button data-zoom="../sheets/p14.webp" data-title="Page xiii · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page xiii. Text follows below." src="../sheets/p14.webp" loading="lazy">
+<a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:63.5497%;top:43.6821%;width:1.526%;height:1.1709%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:33.4188%;top:53.3317%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-I.5.webp" data-title="Figure I.5 · Weight and data flow in DeepSeek-R1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure I.5</button>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which model supplies the next training set?
+
+A training stage can pass on its parameters, its generated data, or both. The distinction
+matters in the full DeepSeek-R1 pipeline. Starting from DeepSeek-V3-Base, the authors first fit
+cold-start demonstrations. The reasoning RL stage rewards accuracy and language consistency.
+Its checkpoint generates candidates for a new supervised dataset.
+
+                 Initial weights                              Training examples
+
+
+      DeepSeek               Cold-start             Reasoning
+       V3-Base             SFT               RL
+
+
+
+
+                                                       Selected
+                       Other tasks
+                                                            solutions
+
+
+
+
+                             SFT on the                  Mixed RL
+                                  combined set                DeepSeek-R1
+
+Figure I.5. The two supervised runs start from the same base weights. The first leads to a model that
+generates solutions for the second. Simplified from DeepSeek-AI [8, Sec. 2.3].
+
+
+The authors retain selected solutions, using rules for some problems and a model judge for
+others. They combine roughly 600,000 reasoning examples with 200,000 other examples. The
+subsequent SFT stage starts again from DeepSeek-V3-Base. The final RL stage uses a mixture
+of rules and learned rewards [8, Sec. 2.3]. Continuing from the reasoning checkpoint would
+give different initial weights even if the demonstrations were identical.
+
+
+A controlled comparison
+
+To estimate the effect of filtering, start two policies from the same base. Give each the same
+prompts and candidate pools. Select solutions in one arm and draw uniformly from the pools
+in the other. Specify how to handle prompts with no acceptable response. Compare at a
+common training budget and record any shift in length or prompt coverage. On fresh prompts,
+pair the evaluation scores by problem before estimating the mean difference. A comparison
+between the finished R1-Zero and R1 systems changes too many stages to identify the effect
+of filtering alone.
+
+
+The smallest useful intervention
+
+Three sentences suffice to study what happens when we add a single demonstration. Two
+describe why the sky is blue. We will hold both texts fixed, change the intended reader, and
+measure how one gradient step affects the probability of each sentence for each reader.</div></details>
+</section>
+
+<section id="p15" class="sheet">
+<div class="line toolbar"><a href="#p15">Page xiv</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=15">PDF ↗</a>
+<button data-zoom="../sheets/p15.webp" data-title="Page xiv · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page xiv. Text follows below." src="../sheets/p15.webp" loading="lazy">
+<a href="../ch06/index.html#p174" aria-label="Direct preference optimization · PDF page 174" title="Direct preference optimization · PDF page 174" style="left:42.5619%;top:6.3709%;width:1.6536%;height:1.6056%"></a><a href="../ch02/index.html#p50" aria-label="Supervised fine-tuning from scratch · PDF page 50" title="Supervised fine-tuning from scratch · PDF page 50" style="left:49.0921%;top:82.5782%;width:1.6236%;height:1.6056%"></a><a href="../ch03/6/index.html#p95" aria-label="How many candidates should we draw? · PDF page 95" title="How many candidates should we draw? · PDF page 95" style="left:44.6654%;top:84.551%;width:3.4252%;height:1.6058%"></a><a href="../ch04/1/index.html#p112" aria-label="Two decisions inside one reply · PDF page 112" title="Two decisions inside one reply · PDF page 112" style="left:52.5626%;top:84.551%;width:3.4252%;height:1.6058%"></a><a href="../ch12/index.html#p394" aria-label="What actually improves a language model? · PDF page 394" title="What actually improves a language model? · PDF page 394" style="left:22.9589%;top:91.3087%;width:2.7945%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-I.6.webp" data-title="Figure I.6 · Which experiments start from the same checkpoint?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure I.6</button>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which model are we using?
+
+Imagine opening the book at Chapter 6. Should you load the PPO policy you just trained?
+Doing so would answer a different question. To compare two ways of learning from the same
+votes, we start both methods from the same supervised policy.
+
+           Starting policy                           Data or scores
+
+
+
+       1  Counts                   2  SFT                    3  Votes
+     Three sentences             Both readers, four steps             28 decisive, 2 ties
+
+
+                                                    Condition on {M, O, I, D}
+
+
+
+       4, 5  Values, PPO             6 DPO                7, 8  RLOO, GRPO
+         Count reward                   Decisive pairs               Count or verifier
+
+
+
+
+
+                                                                            Fixed generators
+
+
+  Reload all
+                          10  AI feedback               9  Candidate lists
+  288 entries
+                              Revisions and judgments          SFT and two GRPO fits  from Ch. 2
+
+
+
+
+
+                         10  Revised SFT               11  Four students
+                      One step on edited drafts                Train the first word
+
+
+
+
+
+                                   12  Evaluate the four students
+                               Change the selector, the audience or the question
+
+
+Figure I.6. The main comparisons in the tiny lab. Read the three middle branches in parallel.
+Chapter 3 fits a count reward to votes. Chapter 6 uses the pairs. Chapter 8 also tries a verifier.
+Chapter 9 samples each of its three policies separately. Only SFT lists supply drafts for revision.
+
+
+How to check a restart
+
+The first experiment takes one step. Chapter 2 goes back to the counts and takes four steps,
+each on twelve predicted tokens. Sections 3.6 and 4.1 condition that checkpoint on four strings.
+Before comparing methods, check the plain answer’s probability on the next page.
+
+The word student has two uses. The physics student is a reader. A student model learns from
+a teacher. Chapter 12 asks what happens when the first one receives a reply from the second.</div></details>
+</section>
+
+<section id="p16" class="sheet">
+<div class="line toolbar"><a href="#p16">Page xv</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=16">PDF ↗</a>
+<button data-zoom="../sheets/p16.webp" data-title="Page xv · Introduction"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page xv. Text follows below." src="../sheets/p16.webp" loading="lazy">
+<a href="../ch01/index.html#p27" aria-label="What changes when we post-train a language model? · PDF page 27" title="What changes when we post-train a language model? · PDF page 27" style="left:15.1044%;top:48.9725%;width:1.6486%;height:1.6056%"></a><a href="../ch03/1/index.html#p80" aria-label="What did the reader choose? · PDF page 80" title="What did the reader choose? · PDF page 80" style="left:92.5608%;top:48.9725%;width:3.535%;height:1.6056%"></a><a href="../ch12/index.html#p394" aria-label="What actually improves a language model? · PDF page 394" title="What actually improves a language model? · PDF page 394" style="left:12.084%;top:55.7301%;width:2.7755%;height:1.6058%"></a><a href="../ch11/index.html#p357" aria-label="Building a complete post-training pipeline · PDF page 357" title="Building a complete post-training pipeline · PDF page 357" style="left:57.9595%;top:70.8617%;width:2.616%;height:2.3103%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-I.7.webp" data-title="Figure I.7 · The denominator changes before the model does"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure I.7</button>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>One answer, three probabilities
+
+Fix the child’s question x. Call the plain answer M and its echo D. Every reply y includes
+a stop, even when we print only the words. Let π4 be the four-step supervised policy.  Its
+probability of a reply is the product of the next-token probabilities pθ along that path.
+
+  All stopped replies under π4                                π4(M | x) ≃0.026509
+
+
+                                      Outside the menu  95.04%
+
+
+                                                             Keep C = {M, O, I, D}
+
+                                                                      cC = π4(C | x) ≃0.049563
+
+
+
+         M  53.49%                O  29.45%          I  15.33%
+
+
+ qM = π4(M | x)/cC ≃0.534866                            D 1.73%
+
+Figure I.7. MEASURED  The top bar covers all replies to the child. The lower bar expands four
+selected strings. A third probability, qM/(qM + qD) ≃0.968654, asks how often the reply is M given
+that it starts with Air on the menu. Every number uses the same weights.
+
+
+Which words do the letters stand for?
+
+In Chapter 1, P and T name the plain and technical texts. For either reader in Section 3.1,
+M matches the reader, O is the other explanation, I is the ice sentence and D doubles the
+first word of M. Thus the echo starts with Rayleigh Rayleigh for the physics student.
+
+Chapter 12 holds the child’s strings fixed while changing the reader. Now M = P and O = T
+for both readers. The target changes from M to O. The echo always starts with Air Air.
+This keeps the conditioning event fixed.
+
+
+Which probability enters the update?
+
+
+Symbol      Role in the sky experiment
+
+qy           Frozen SFT reference on the menu. Chapter 11 starts from the revised reference s.
+by, py        Probability of y under the policy that collected a batch and under the current policy. At
+             a visited prefix st the action ratio is ρt = p(at | st)/b(at | st).
+R(y), V (y)  The learned count reward and the card verdict. The value V p(st) averages future return
+              at a live prefix.
+β             Price per nat in EpR −βDKL(p∥q). Logarithms are natural unless otherwise specified.
+
+For importance sampling, check that the sampling law covers the target support. For a mean,
+check what receives equal weight. A reply, a token, a prompt and a training run give four
+different ways to count an observation.</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../preface/index.html"><small>← Front matter</small>Preface</a>
+<a href="../illustrations/index.html"><small>Printed index →</small>Figures and tables</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitting a two-parameter reward model · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 3 sections</summary>
+<a href="../../ch03/index.html">Chapter overview</a>
+<a href="../../ch03/1/index.html">3.1 What did the reader choose?</a><a href="../../ch03/2/index.html">3.2 From comparisons to a ranking</a><a href="../../ch03/3/index.html">3.3 Fitting a two-parameter reward model</a><a href="../../ch03/4/index.html">3.4 What changes when we reverse a pair?</a><a href="../../ch03/5/index.html">3.5 Does the scorer generalize to new pairs?</a><a href="../../ch03/6/index.html">3.6 How many candidates should we draw?</a><a href="../../ch03/exercises/index.html"> Exercises</a><a href="../../ch03/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch03/index.html">Chapter 3<br>Reward models</a>
+<a class="part"  href="../../ch03/1/index.html"><b>3.1</b>What did the reader choose?</a><a class="part"  href="../../ch03/2/index.html"><b>3.2</b>From comparisons to a ranking</a><a class="part" aria-current="page" href="../../ch03/3/index.html"><b>3.3</b>Fitting a two-parameter reward model</a><a class="part"  href="../../ch03/4/index.html"><b>3.4</b>What changes when we reverse a pair?</a><a class="part"  href="../../ch03/5/index.html"><b>3.5</b>Does the scorer generalize to new pairs?</a><a class="part"  href="../../ch03/6/index.html"><b>3.6</b>How many candidates should we draw?</a><a class="part"  href="../../ch03/exercises/index.html">Exercises</a><a class="part"  href="../../ch03/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/selection.html">Open lab 3 ↗</a>
+<a href="#program">Program 3.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=86">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch03/3/index.html">
+<div class="eyebrow">Section 3.3</div>
+<h1>Fitting a two-parameter reward model</h1>
+<p class="sub">Fit a scalar reward head on training pairs.</p>
+<div class="inline section-links">
+<a href="../../labs/selection.html">Lab 3 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p86" class="sheet">
+<div class="line toolbar"><a href="#p86">Page 60</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=86">PDF ↗</a>
+<button data-zoom="../../sheets/p86.webp" data-title="Page 60 · Fitting a two-parameter reward model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 60. Text follows below." src="../../sheets/p86.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.6.webp" data-title="Figure 3.6 · What reaches the reward head?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>3.3  Fitting a two-parameter reward model
+
+ How could we score D without a single vote about it? Notice that Air identifies P and
+ Rayleigh identifies T among the original sentences.  If we learn a weight for each cue, we can
+  reuse those weights on new replies. We must decide what to do when a cue appears twice.
+
+
+ Which state do we read?
+
+  Start with f0 = (0, 0)⊤. The two cues are the opening words of M and O, respectively. Every
+ time we see the first cue, add (1, 0)⊤. For the second add (0, 1)⊤. All other words add zero.
+ Let ft be the counts after t words. The cues exchange roles with the reader tag. Read the
+  state at the last visible word, using f0 for an empty reply.
+
+
+      Child tag
+                                              second occurrence
+
+         start            Air             Air          spreads          blue             light         around
+
+
+         (0, 0)           (1, 0)           (2, 0)           (2, 0)           (2, 0)           (2, 0)           (2, 0)
+
+
+                                  pool before the stop  w⊤f6 = 2w1
+
+  Figure 3.6. The counter reads D. Neither blue nor light changes its state. The head sees two
+  occurrences of the cue and no information about their positions.
+
+
+  Listing 3.4. Compute the terminal state in one call and take a dot product.
+
+11  def features(tag, text):
+12      m, o, _, _ = menu(tag)
+13      words = text.split()
+14      return words.count(m.split()[0]), words.count(o.split()[0])
+15
+
+16
+17  def dot(w, x):
+18      return w[0]*x[0] + w[1]*x[1]
+19
+
+20
+21  def reward(w, tag, text):
+22      return dot(w, features(tag, text))
+
+
+ Write f(x, y) for the final vector. The scalar output layer, or reward head, is rw(x, y) =
+ w⊤f(x, y). The counter is a separate encoder. It receives the reader tag and the completed
+  reply. The bigram generator still sees only its previous word and tag. No gradient from this fit
+  reaches π4.
+
+ A prompt-only intercept would add the same number to both scores, so it drops out of every
+  pair. We omit it. With our features this also fixes rw(x, I) = 0.</div></details>
+</section>
+
+<section id="p87" class="sheet">
+<div class="line toolbar"><a href="#p87">Page 61</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=87">PDF ↗</a>
+<button data-zoom="../../sheets/p87.webp" data-title="Page 61 · Fitting a two-parameter reward model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 61. Text follows below." src="../../sheets/p87.webp" loading="lazy">
+<a href="../../ch02/index.html#p50" aria-label="Supervised fine-tuning from scratch · PDF page 50" title="Supervised fine-tuning from scratch · PDF page 50" style="left:67.9639%;top:34.0043%;width:1.6534%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.7.webp" data-title="Figure 3.7 · How a vote reaches the parameters"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>From counts to a likelihood
+
+For comparison row e write ke for the left wins and ne for the number of decisive votes. Define
+the feature contrast ve, the logit de and the prediction pe by
+
+                  ve = f(xe, yeL) −f(xe, yeR),   de = v⊤e w,   pe = σ(de).
+
+If the decisive votes are conditionally independent Bernoulli draws with a common probability
+within each row, their likelihood is proportional to Q e pkee (1−pe)ne−ke. Let A(t) = log(1+et)
+and m = Pe ne = 28. Dropping terms independent of w, the mean negative log likelihood is
+
+                           1
+                  L(w) = X {keA(−de) + (ne −ke)A(de)}
+               m
+                                          e
+                           1
+                = X {neA(de) −kede}.                               (3.4)
+               m
+                                          e
+
+We use the first line in code to avoid subtracting two large terms.  The second makes
+differentiation easier. As with the two reply lengths in Chapter 2, the denominator matters.
+We weight each decisive vote equally. Averaging the six row means would give one vote on
+O/I more weight than one on M/I.
+
+
+            Pair                 Contrast                   Logit                Left wins
+
+
+       M, O             1     −1           w1 −w2             3 of 4
+
+
+       M, I              1       0              w1                6 of 7
+
+
+         O, I              0       1              w2                2 of 3
+
+Figure 3.7. The colored columns form one tag’s block of X. The first row couples the two
+coordinates. The last two rows separately compare each cue to the zero vector.
+
+Stack v⊤e  to form the 6 × 2 contrast matrix X. Here X has a different role from the token
+design in Chapter 1. Write n, k, p for the vectors of vote totals, left wins and probabilities.
+Since A′ = σ and A′′(d) = σ(d)σ(−d), the first two derivatives of row e before division by m
+are (nepe −ke)ve and nepe(1 −pe)vev⊤e . Summing gives
+
+           1                              1
+   ∇L = mX⊤(n ⊙p −k),   H = ∇2L = mX⊤ΩX,  Ωee = nepe(1 −pe),     (3.5)
+
+where Ωis diagonal. Each residual is predicted minus observed left wins. The contrast
+determines which weights see that error.</div></details>
+</section>
+
+<section id="p88" class="sheet">
+<div class="line toolbar"><a href="#p88">Page 62</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=88">PDF ↗</a>
+<button data-zoom="../../sheets/p88.webp" data-title="Page 62 · Fitting a two-parameter reward model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 62. Text follows below." src="../../sheets/p88.webp" loading="lazy">
+<a href="../../ch03/2/index.html#p83" aria-label="From comparisons to a ranking · PDF page 83" title="From comparisons to a ranking · PDF page 83" style="left:16.1149%;top:28.7801%;width:3.5473%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Why the solution is unique
+
+
+   Proposition 3.2 (Curvature of a comparison fit). Keep only rows with ne &gt; 0 in X and
+   assume m &gt; 0. At finite weights the Hessian has null space ker X. In this lab L has the
+   unique finite minimizer w∗= (log 6, log 2)⊤.
+
+  Proof. For any z, mz⊤Hz = Pe Ωee(v⊤e z)2. Each Ωee is positive, so the sum vanishes exactly
+ when Xz = 0. The comparisons against ice supply both coordinate directions. Thus L is
+  strictly convex. At w∗the predicted fractions are 3/4, 6/7 and 2/3 for each tag. Every residual
+  vanishes, so w∗is stationary and hence the unique minimizer.
+
+
+ For free scores, use a separate graph for each prompt and stack the incidence blocks in E.
+ The weighted graph Laplacian is E⊤ΩE/m. The proof recovers the missing directions in
+  Proposition 3.1. For a feature matrix F with one row per candidate, the design becomes
+ EF. In general a weight perturbation z is invisible exactly when Fz is constant within each
+ component, since EFz = 0. Here X has full column rank. Within this model the weights are
+  unique. The feature identity f(x, D) = 2f(x, M) forces rD = 2rM for every w, even before
+ we fit a single vote.
+
+
+  Listing 3.5. One pass returns a scalar, two first derivatives and a symmetric two-by-two matrix.
+
+25  def objective(w, rows):
+26      loss = total = 0
+27      g = [0., 0.]
+28      h = [[0., 0.], [0., 0.]]
+29      for row in rows:
+30          left = features(row.tag, row.left)
+31          right = features(row.tag, row.right)
+32          x = (left[0]-right[0], left[1]-right[1])
+33          d = dot(w, x)
+34          n = decisive(row)
+35          total += n
+36          loss += row.wins*softplus(-d) + row.losses*softplus(d)
+37          p = sigmoid(d)
+38          err = n*p - row.wins if row.losses else -n*sigmoid(-d)
+39          for i in range(2):
+40              g[i] += err*x[i]
+41              for j in range(2):
+42                  h[i][j] += n*p*sigmoid(-d)*x[i]*x[j]
+43      if not total:
+44          raise ValueError(&#34;no decisive votes&#34;)
+45      return (loss/total, tuple(v/total for v in g),
+46              tuple(tuple(v/total for v in r) for r in h))
+
+
+ The objective rejects a batch with no decisive votes. When the left reply wins every decisive
+ vote in a row, nepe −ke = −neσ(−de). This form retains the small derivative even when pe
+ rounds to one.</div></details>
+</section>
+
+<section id="p89" class="sheet">
+<div class="line toolbar"><a href="#p89">Page 63</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=89">PDF ↗</a>
+<button data-zoom="../../sheets/p89.webp" data-title="Page 63 · Fitting a two-parameter reward model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 63. Text follows below." src="../../sheets/p89.webp" loading="lazy">
+<a href="../../ch03/3/index.html#p87" aria-label="Fitting a two-parameter reward model · PDF page 87" title="Fitting a two-parameter reward model · PDF page 87" style="left:55.1893%;top:7.6643%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A complete Newton step by hand
+
+ At w0 = 0 each fitted probability is 1/2. Summing one copy of the three rows and dividing by
+ 14 gives the same mean as using both tags. From (3.5),
+
+                           1  −7 !           1   11  −4 !
+                         g0 =                 ,    H0 =                         .
+                          28   1             56  −4   7
+
+ The Newton step minimizes the local quadratic g⊤0 h + h⊤H0h/2. Multiplying H0h = −g0 by
+ 56 gives 11h1 −4h2 = 14 and −4h1 + 7h2 = −2. The determinant is 77 −16 = 61, giving
+ h = (90, 34)⊤/61. The second gradient component is positive, yet the second coordinate
+  increases. The off-diagonal term couples the two updates because M and O compete directly.
+
+
+  Listing 3.6. Solve the two-by-two system and repeat from the new point.
+
+49  def newton(w, rows):
+50      _, (u, v), ((a, b), (_, c)) = objective(w, rows)
+51      det = a*c - b*b
+52      if det &lt;= 0:
+53          raise ValueError(&#34;singular comparison design&#34;)
+54      return w[0] - (c*u-b*v)/det, w[1] - (a*v-b*u)/det
+55
+
+56
+57  def fit(rows=TRAIN, steps=6):
+58      rows = tuple(rows)
+59      w = (0., 0.)
+60      for _ in range(steps):
+61          w = newton(w, rows)
+62      return w
+
+
+    step   matched     other      loss      |g|
+       0   0.000000  0.000000  0.693147 0.2525381
+       1   1.475410  0.557377  0.506766 0.0319270
+       2   1.766480  0.682155  0.502149 0.0023426
+       3   1.791579  0.693069  0.502121 0.0000166
+       4   1.791759  0.693147  0.502121 0.0000000
+       5   1.791759  0.693147  0.502121 0.0000000
+       6   1.791759  0.693147  0.502121 0.0000000
+
+
+  Six undamped steps suffice here. We know the optimum independently, and the stored
+  coordinates agree with it to 10−12. A printed zero in the gradient column means only that
+  the norm rounds to zero. On nearly separated data, the weights in Ωcan become tiny. For a
+  larger fit we would use a numerical linear solver and control the step length. Strict convexity
+  alone does not guarantee that an undamped Newton iteration decreases the loss.
+
+ The file book/saim/reference/ch03/reward.json stores the coefficients, the feature order,
+  all six training rows and the rule for ties. The remaining programs check that record against
+  the fit and freeze the coefficients.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 3.3</div>
+<h2>step_03_head.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch03/01_main-chapter-code/step_03_head.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Fit a two-coordinate terminal reward head on decisive votes."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_votes</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRAIN</span><span class="p">,</span> <span class="n">menu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">softplus</span><span class="p">,</span> <span class="n">sigmoid</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">features</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">words</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">words</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">features</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">objective</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">left</span> <span class="o">=</span> <span class="n">features</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+        <span class="n">right</span> <span class="o">=</span> <span class="n">features</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">right</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">left</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">right</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="n">decisive</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">n</span>
+        <span class="n">loss</span> <span class="o">+=</span> <span class="n">row</span><span class="o">.</span><span class="n">wins</span><span class="o">*</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">)</span> <span class="o">+</span> <span class="n">row</span><span class="o">.</span><span class="n">losses</span><span class="o">*</span><span class="n">softplus</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">sigmoid</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">err</span> <span class="o">=</span> <span class="n">n</span><span class="o">*</span><span class="n">p</span> <span class="o">-</span> <span class="n">row</span><span class="o">.</span><span class="n">wins</span> <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">losses</span> <span class="k">else</span> <span class="o">-</span><span class="n">n</span><span class="o">*</span><span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+            <span class="n">g</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">err</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+                <span class="n">h</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="n">n</span><span class="o">*</span><span class="n">p</span><span class="o">*</span><span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">)</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">*</span><span class="n">x</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">total</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no decisive votes"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">loss</span><span class="o">/</span><span class="n">total</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="o">/</span><span class="n">total</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g</span><span class="p">),</span>
+            <span class="nb">tuple</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="o">/</span><span class="n">total</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">h</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">newton</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+    <span class="n">_</span><span class="p">,</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="n">det</span> <span class="o">=</span> <span class="n">a</span><span class="o">*</span><span class="n">c</span> <span class="o">-</span> <span class="n">b</span><span class="o">*</span><span class="n">b</span>
+    <span class="k">if</span> <span class="n">det</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"singular comparison design"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">c</span><span class="o">*</span><span class="n">u</span><span class="o">-</span><span class="n">b</span><span class="o">*</span><span class="n">v</span><span class="p">)</span><span class="o">/</span><span class="n">det</span><span class="p">,</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">v</span><span class="o">-</span><span class="n">b</span><span class="o">*</span><span class="n">u</span><span class="p">)</span><span class="o">/</span><span class="n">det</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="n">TRAIN</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">6</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">newton</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">w</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">decisive</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">wins</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">losses</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">ties</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expected nonnegative integer counts"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">row</span><span class="o">.</span><span class="n">wins</span> <span class="o">+</span> <span class="n">row</span><span class="o">.</span><span class="n">losses</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span><span class="n">w</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"version"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"matched_count"</span><span class="p">,</span> <span class="s2">"other_count"</span><span class="p">],</span>
+            <span class="s2">"weights"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="s2">"prompt_keys"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ask"</span><span class="p">],</span>
+            <span class="s2">"rows"</span><span class="p">:</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">TRAIN</span><span class="p">],</span>
+            <span class="s2">"ties"</span><span class="p">:</span> <span class="s2">"exclude"</span><span class="p">,</span> <span class="s2">"steps"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]}</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--save"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"step   matched     other      loss      |g|"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">7</span><span class="p">):</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">loss</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">TRAIN</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">))</span><span class="si">:</span><span class="s2">9.7f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">save</span><span class="p">:</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">save</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">snapshot</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">step   matched     other      loss      |g|
+   0   0.000000  0.000000  0.693147 0.2525381
+   1   1.475410  0.557377  0.506766 0.0319270
+   2   1.766480  0.682155  0.502149 0.0023426
+   3   1.791579  0.693069  0.502121 0.0000166
+   4   1.791759  0.693147  0.502121 0.0000000
+   5   1.791759  0.693147  0.502121 0.0000000
+   6   1.791759  0.693147  0.502121 0.0000000
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch03/2/index.html"><small>← Section 3.2</small>From comparisons to a ranking</a>
+<a href="../../ch03/4/index.html"><small>Section 3.4 →</small>What changes when we reverse a pair?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

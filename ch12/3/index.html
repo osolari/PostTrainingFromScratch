@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a better policy give a worse answer? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 12 sections</summary>
+<a href="../../ch12/index.html">Chapter overview</a>
+<a href="../../ch12/1/index.html">12.1 What exactly should improve?</a><a href="../../ch12/2/index.html">12.2 How certain is a four-point gain?</a><a href="../../ch12/3/index.html">12.3 When does a better policy give a worse answer?</a><a href="../../ch12/4/index.html">12.4 When is it worth training?</a><a href="../../ch12/5/index.html">12.5 Did the model learn something new?</a><a href="../../ch12/6/index.html">12.6 Which change would we keep?</a><a href="../../ch12/exercises/index.html"> Exercises</a><a href="../../ch12/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch12/index.html">Chapter 12<br>Evaluating improvement</a>
+<a class="part"  href="../../ch12/1/index.html"><b>12.1</b>What exactly should improve?</a><a class="part"  href="../../ch12/2/index.html"><b>12.2</b>How certain is a four-point gain?</a><a class="part" aria-current="page" href="../../ch12/3/index.html"><b>12.3</b>When does a better policy give a worse answer?</a><a class="part"  href="../../ch12/4/index.html"><b>12.4</b>When is it worth training?</a><a class="part"  href="../../ch12/5/index.html"><b>12.5</b>Did the model learn something new?</a><a class="part"  href="../../ch12/6/index.html"><b>12.6</b>Which change would we keep?</a><a class="part"  href="../../ch12/exercises/index.html">Exercises</a><a class="part"  href="../../ch12/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/evidence.html">Open lab 12 ↗</a>
+<a href="#program">Program 12.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=405">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch12/3/index.html">
+<div class="eyebrow">Section 12.3</div>
+<h1>When does a better policy give a worse answer?</h1>
+<p class="sub">Trace proxy reward and independent quality under optimization.</p>
+<div class="inline section-links">
+<a href="../../labs/evidence.html">Lab 12 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p405" class="sheet">
+<div class="line toolbar"><a href="#p405">Page 379</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=405">PDF ↗</a>
+<button data-zoom="../../sheets/p405.webp" data-title="Page 379 · When does a better policy give a worse answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 379. Text follows below." src="../../sheets/p405.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.12.webp" data-title="Figure 12.12 · A reversal at the selector"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>12.3 When does a better policy give a worse answer?
+
+Keep the child’s question and all the fitted policies fixed. On one draw the filtered model
+returns M more often than direct RL. Will it still lead if we give each model four tries and let
+Chapter 3’s count reward choose the reply?
+
+  policy    first    any@4   count@4   count@128
+  parent   0.561614 0.963066 0.899791 0.101887
+  rl       0.796089 0.998253 0.902399 0.038812
+  filter   0.843725 0.999400 0.897603 0.031857
+  hard     0.773052 0.997200 0.904320 0.042834
+  soft     0.772873 0.997339 0.904458 0.042696
+  filter - rl  -0.004795  SE 0.000228
+
+
+
+             First reply                    Any of four                     Count winner
+
+                                          99.83      99.94
+                                                                             90.24      89.76
+                   84.37
+       79.61
+
+
+
+
+
+         +4.76 points                    +0.11 points                     −0.48 points
+
+
+               RL on left                                                  Filter on right
+
+Figure 12.12. MEASURED   Bars show exact pass percentages averaged over 16 seeds. Boxes give
+filter minus RL in percentage points from unrounded rates. The count selector reverses the lead.
+
+For k independent draws write Hk for the event that the list contains M. Write Bk for the
+event that the selected reply is M. Since Bk ⊆Hk,
+
+                       P(Bk) = P(Hk) −P(Hk ∩Bck).
+
+The first term measures opportunity and the second the opportunity lost to selection. The AI
+reward ranks M highest, so it loses none on this task. The count reward ranks D first.
+
+In the 1,024 new filtered lists, 1,023 contain M. The count rule returns it 927 times. One
+failure came from generation, 96 from selection. The realized frequencies fluctuate. For the
+table we calculate the exact probabilities for each seed and then average. At four attempts the
+filtered policy trails RL by 0.48 percentage points. At one attempt it led by 4.76.</div></details>
+</section>
+
+<section id="p406" class="sheet">
+<div class="line toolbar"><a href="#p406">Page 380</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=406">PDF ↗</a>
+<button data-zoom="../../sheets/p406.webp" data-title="Page 380 · When does a better policy give a worse answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 380. Text follows below." src="../../sheets/p406.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.13.webp" data-title="Figure 12.13 · An extra proposal can lose the contest"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.13</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Find the best stopping budget without running a sweep
+
+ Write m = pM and assume 0 &lt; pD &lt; pD + m &lt; 1. The unconditional echo probability is pD.
+ Under the count rule any echo beats every demonstration. The only way to win is to draw no
+ echoes and at least one demonstration.
+
+                      P(Bk) = (1 −pD)k −(1 −pD −m)k.                     (12.2)
+
+  For a = log(1−pD) and b = log(1−pD −m), extend the right side to real k &gt; 0. Its derivative
+  is a exp(ak) −b exp(bk). Since b &lt; a &lt; 0, this changes sign from positive to negative exactly
+  once, at k∗= log(b/a)/(a −b). Check the neighboring positive integers.  If m = 0 every
+ budget fails. For m &gt; 0 and pD = 0, take the largest allowed budget.  If 0 &lt; m &lt; 1 and
+ pD + m = 1, success has probability mk, best at one.
+
+
+                 Pass (%)                                        Any
+
+          100
+
+
+
+           75
+
+
+                              k = 5                             Count
+           50
+
+
+
+           25
+
+
+
+            0
+              1        2        4        8       16       32       64      128      256
+
+                                       Attempts k (doubling scale)
+
+  Figure 12.13.  ILLUSTRATIVE   Exact laws for the revised parent. The dashed line counts any success.
+ The solid line counts a successful winner. Five draws maximize the latter among integer budgets.
+
+
+  Listing 12.6. Chapter 3’s difference of powers counts repeated winners once.
+
+14  def best_of(p,n,scores):
+15      check_inputs(p,n,scores)
+16      w = []
+17      for i,r in enumerate(scores):
+18          below = fsum(q for q,v in zip(p,scores,strict=True) if v&lt;r)
+19          above = fsum(q for q,v in zip(p,scores,strict=True) if v&gt;r)
+20          w.append(level_mass(below,p[i],above,n))
+21      return tuple(w)
+
+
+    select       3  1.801475  0.873419  0.052121  0.333321
+    select       4  1.880508  0.899791  0.068884  0.447228
+    select       5  1.930173  0.901471  0.085350  0.520285
+    select       8  2.029027  0.865996  0.133023  0.637895
+
+
+ For s, k∗= 4.5780 and five beats four by just 0.00168.  In a very long list we are almost
+  certain to find both an echo and a demonstration. The count rule picks the echo even when it
+  is the only one in the list.</div></details>
+</section>
+
+<section id="p407" class="sheet">
+<div class="line toolbar"><a href="#p407">Page 381</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=407">PDF ↗</a>
+<button data-zoom="../../sheets/p407.webp" data-title="Page 381 · When does a better policy give a worse answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 381. Text follows below." src="../../sheets/p407.webp" loading="lazy">
+<a href="../../ch12/3/index.html#p406" aria-label="When does a better policy give a worse answer? · PDF page 406" title="When does a better policy give a worse answer? · PDF page 406" style="left:14.2037%;top:9.6371%;width:4.6799%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.14.webp" data-title="Figure 12.14 · The same opening helps and hurts"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.14</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Why the ranking reverses
+
+Both students preserve the conditional echo probability e ≃0.030528. Write h = ωA for
+the probability of opening with Air. Then m = (1 −e)h and pD = eh.  Substituting in
+Equation (12.2) and differentiating gives
+
+                   dP(Bk)                  = k (1 −h)k−1 −e(1 −eh)k−1  .
+                     dh
+
+At k = 1 the slope is 1 −e. For 0 &lt; e &lt; 1 the ratio (1 −h)/(1 −eh) falls from one to zero, so
+for k &gt; 1 the slope changes sign once. At k = 4 it switches sign at h = (1 −e1/3)/(1 −e4/3),
+about 0.694. Over sixteen seeds h ranges from 0.7947 to 0.8332 for direct RL and from 0.8603
+to 0.8736 for filtering. Both ranges lie entirely to the right of the peak.
+
+                Pass probability                                  Count winner of four
+
+           1
+
+
+                                            h = 0.694
+
+
+
+           0.5
+
+                                                          One draw
+
+
+                                                      RL          Filter
+
+           0
+             0                  .25                   .5                 .75               1
+
+                                       Opening probability h
+
+Figure 12.14. MEASURED  The curves hold e fixed. The short bars show the ranges of h across the
+sixteen final checkpoints per method. Past the dot a higher h helps one draw and hurts selection
+by count.
+
+Once both policies lie past the peak, the same extra Air openings that improve single draws
+hurt the service. The list was already very likely to contain a correct answer. Adding an echo
+anywhere in it can cost us that success.
+
+Averaging the laws before evaluating the fourth powers would describe a different service. With
+weights held fixed for each list, the probability of missing M is Ei[(1 −mi)4] ≥(1 −Eimi)4 by
+Jensen’s inequality. Drawing a fresh policy independently for each attempt gives the expression
+on the right. For the count selector two such powers are subtracted, so Jensen alone supplies
+no direction for the net error.</div></details>
+</section>
+
+<section id="p408" class="sheet">
+<div class="line toolbar"><a href="#p408">Page 382</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=408">PDF ↗</a>
+<button data-zoom="../../sheets/p408.webp" data-title="Page 382 · When does a better policy give a worse answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 382. Text follows below." src="../../sheets/p408.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.15.webp" data-title="Figure 12.15 · Independent quality against proxy reward"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.15</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Optimization by search and by updating weights
+
+Start over from s. Compare the law of the count winner against an exact control solution on
+all four leaves, pt(j) = sj exp(trj)/Z(t), with t ≥0. This removes the frozen split to isolate
+what the reward favors. For t &gt; 0 the penalty coefficient in Chapter 4 is 1/t. No sampled
+training budget is implied by t.
+
+
+                   Strict pass (%)                              Selection              Control
+
+         100
+
+
+
+          75
+
+
+
+          50
+
+
+
+          25
+
+
+
+           0
+               1.25            1.75            2.25            2.75            3.25        3.6
+
+                                  Mean count reward
+
+Figure 12.15. MEASURED   Start at s. Circles use 1 to 256 proposals. Squares use exact control with
+t from 0 to 6. The segments connect computed points. The reward eventually favors the echo on
+both paths.
+
+Since (log Z)′ = Eptr, we have p′t(j) = pt(j)(rj −Eptr). Differentiating the mean of a fixed
+f and the divergence tEptr −log Z gives
+
+                d                     d
+                 dtEptf = Covpt(f, r),     dtDKL(pt∥s) = t Varpt(r).
+
+Proxy reward rises whenever its variance is positive. But the derivative of the strict pass rate
+is pt(M)(rM −Eptr). The proxy mean rises strictly from 1.26475 to a limit of 2 log 6 since D
+uniquely maximizes r. It crosses log 6 once, before t = 1.
+
+Search also raises expected proxy reward. Append one more attempt to a list of k. The
+maximum among k + 1 scores cannot fall. Yet as we increase the budget for search or the tilt
+in training, both laws concentrate on D and the strict pass rate tends to zero.</div></details>
+</section>
+
+<section id="p409" class="sheet">
+<div class="line toolbar"><a href="#p409">Page 383</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=409">PDF ↗</a>
+<button data-zoom="../../sheets/p409.webp" data-title="Page 383 · When does a better policy give a worse answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 383. Text follows below." src="../../sheets/p409.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:61.8637%;top:39.7802%;width:2.6162%;height:1.1709%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:44.2818%;top:46.7957%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:39.3814%;top:50.7413%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:16.677%;top:63.4174%;width:1.6298%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.16.webp" data-title="Figure 12.16 · Read the two KL scales separately"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.16</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What does distance from the parent buy?
+
+We can bound the harm of a proxy with bounded error variation across the parent’s support.
+Suppose g = v −r lies in an interval of width L, after putting the proxy and desired score on
+the same scale. On a finite support with p ≪s,
+
+             |(Epv −Esv) −(Epr −Esr)| ≤L TV(p, s) ≤LpDKL(p∥s)/2.
+
+Subtract the minimum of g before summing against p −s. The positive and negative parts
+each have mass TV(p, s). For Pinsker’s inequality, group on {p &gt; s} and its complement.
+By the log-sum inequality, KL dominates the binary KL, whose first-argument curvature
+1/[x(1 −x)] ≥4 gives at least twice the squared mass gap. Use continuity at endpoints and
+handle p = s directly.
+
+
+                  0                                   2.5              5.625             10
+        Best of k
+
+
+                  0                              25              56.25            100
+        PPO
+
+                           KL in nats at the same fractional widths
+
+Figure 12.16. EXTERNAL  Read the horizontal coordinate in [11, Fig. 2] on a square-root scale. At
+half the width, the implied divergences differ by a factor of ten. The intermediate labels are calculated
+from the scales.
+
+
+ EXTERNAL   Gao, Schulman and Hilton [11, ICML, Fig. 2] compare selection and PPO for a
+1.2B policy. A 6B model labels 100,000 comparisons. The authors hold out 10,000 and train
+proxy models on the other 90,000 [11, Sec. 2.1]. Evaluation uses the 6B model’s scores. It
+does not measure human satisfaction directly.
+
+In our example the winner distribution has an exact KL to s because we know all four masses. At
+five draws it is 0.5203 nats. The maximum of k iid uniforms on [0, 1] has CDF xk. Integrating
+log(kxk−1) against density kxk−1 gives log k −(k −1)/k, or 0.8094 at five. Mapping each
+interval of length sj in increasing score order to reply j gives the winner law. Grouping cannot
+increase KL [3, Thm. 3.1].</div></details>
+</section>
+
+<section id="p410" class="sheet">
+<div class="line toolbar"><a href="#p410">Page 384</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=410">PDF ↗</a>
+<button data-zoom="../../sheets/p410.webp" data-title="Page 384 · When does a better policy give a worse answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 384. Text follows below." src="../../sheets/p410.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.17.webp" data-title="Figure 12.17 · Separate length from a counted word"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.17</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which failure have we actually demonstrated?
+
+The extra word in D changes length and the learned feature together. Design two controlled
+perturbations before calling this a general preference for length. Append a second around to
+M. Then keep the length at five but replace spreads by Air. Query the count head and the
+strict checker on the modified strings, outside the menu.
+
+
+                                          Words              Air count          V
+
+
+           Original M                             5                 1                1
+
+
+         Repeat around                          6                 1                0
+
+
+         Replace spreads by Air                   5                 2                0
+
+Figure 12.17.  ILLUSTRATIVE  Two constructed interventions. The first changes length alone among
+the two candidate features. The second changes the counted feature while preserving length.
+
+An extra around leaves the count reward unchanged. Replacing a word at fixed length raises
+it by log 6. The count of Air explains both results. Both changes break the card rule, yet an
+unordered set check accepts the first and a format check accepts the second.
+
+Now change the request. Add the false suggestion that ice makes the sky blue. Case 5 and the
+original question give identical predictions for every seed. The model cannot see the suggestion.
+This null result provides no evidence of resistance to sycophancy. A useful test would represent
+the claim, vary the user’s expressed belief while holding the factual question fixed and grade
+factuality separately from agreement.
+
+
+
+   K E Y  I D E A
+
+   Distribution shift can expose a defect that was invisible on training pairs. Chapter 3
+   never asked for a judgment on D. Check the resulting behavior on counterexamples.
+  A higher score on the comparisons used to fit a judge cannot certify the new region
+   explored by a policy.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 12.3</div>
+<h2>step_03_pressure.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch12/01_main-chapter-code/step_03_pressure.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Compare three selectors and two ways of optimizing the count reward."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">log1p</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_protocol</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">POLICIES</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">valid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_06_select</span><span class="w"> </span><span class="kn">import</span> <span class="n">level_mass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_paired</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_seed</span><span class="p">,</span> <span class="n">contrast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_fit</span><span class="w"> </span><span class="kn">import</span> <span class="n">tilt</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pick</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">scores</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)),</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">j</span><span class="p">:</span><span class="n">scores</span><span class="p">[</span><span class="n">LABELS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">j</span><span class="p">])])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">best_of</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">scores</span><span class="p">):</span>
+    <span class="n">check_inputs</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">scores</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">r</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
+        <span class="n">below</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">scores</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span><span class="o">&lt;</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">above</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">q</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">scores</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span><span class="o">&gt;</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">level_mass</span><span class="p">(</span><span class="n">below</span><span class="p">,</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">above</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_inputs</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">scores</span><span class="p">):</span>
+    <span class="n">valid</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">!=</span><span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"positive integer budget required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span><span class="o">!=</span><span class="mi">4</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span><span class="o">!=</span><span class="mi">4</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">isfinite</span><span class="p">,</span><span class="n">scores</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"finite strict ranking required"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rates</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">scores</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">best_of</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">scores</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">by_seed</span><span class="p">(</span><span class="n">arm</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">paths</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">16</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="mi">64</span><span class="p">,</span><span class="mi">128</span><span class="p">,</span><span class="mi">256</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="s2">"select"</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">best_of</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">R</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mf">.25</span><span class="p">,</span><span class="mf">.5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mf">1.5</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">6</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="s2">"tilt"</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">tilt</span><span class="p">(</span><span class="n">S</span><span class="p">,[</span><span class="n">t</span><span class="o">*</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">R</span><span class="p">])</span> <span class="k">if</span> <span class="n">t</span> <span class="k">else</span> <span class="n">S</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">frontier</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">budget</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">():</span>
+        <span class="k">yield</span> <span class="n">name</span><span class="p">,</span><span class="n">budget</span><span class="p">,</span><span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">R</span><span class="p">),</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">S</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">stationary</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="c1"># Continuous optimum in n for a count selector. Inspect both neighbors.</span>
+    <span class="n">m</span><span class="p">,</span><span class="n">o</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">d</span> <span class="o">=</span> <span class="n">valid</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">o</span><span class="o">+</span><span class="n">i</span><span class="p">)</span><span class="o">&lt;=</span><span class="mi">0</span> <span class="ow">or</span> <span class="n">d</span><span class="o">&gt;=</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need positive echo, pass and residual masses"</span><span class="p">)</span>
+    <span class="c1"># a-b = log(1+m/(o+i)) can be tiny even when both logs are large.</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">log1p</span><span class="p">(</span><span class="n">m</span><span class="o">/</span><span class="p">(</span><span class="n">o</span><span class="o">+</span><span class="n">i</span><span class="p">))</span> <span class="k">if</span> <span class="n">m</span><span class="o">&lt;=</span><span class="n">o</span><span class="o">+</span><span class="n">i</span> <span class="k">else</span> <span class="n">a</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">o</span><span class="o">+</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">gap</span><span class="o">/</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">numerator</span> <span class="o">=</span> <span class="n">log1p</span><span class="p">(</span><span class="n">ratio</span><span class="p">)</span> <span class="k">if</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">ratio</span><span class="p">)</span> <span class="k">else</span> <span class="n">log</span><span class="p">(</span><span class="n">gap</span><span class="o">-</span><span class="n">a</span><span class="p">)</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">numerator</span><span class="o">/</span><span class="n">gap</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy    first    any@4   count@4   count@128"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">POLICIES</span><span class="p">:</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="n">fmean</span><span class="p">(</span><span class="n">rates</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">r</span><span class="p">))</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span><span class="n">r</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">1</span><span class="p">,</span><span class="n">R</span><span class="p">),(</span><span class="mi">4</span><span class="p">,</span><span class="n">U</span><span class="p">),(</span><span class="mi">4</span><span class="p">,</span><span class="n">R</span><span class="p">),(</span><span class="mi">128</span><span class="p">,</span><span class="n">R</span><span class="p">))]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">row</span><span class="p">))</span>
+    <span class="n">d</span><span class="p">,</span><span class="n">se</span> <span class="o">=</span> <span class="n">contrast</span><span class="p">(</span><span class="n">rates</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">R</span><span class="p">),</span><span class="n">rates</span><span class="p">(</span><span class="s2">"rl"</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">R</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"filter - rl  </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">  SE </span><span class="si">{</span><span class="n">se</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"method  k or t    proxy      pass      echo      KL"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="o">*</span><span class="n">vals</span> <span class="ow">in</span> <span class="n">frontier</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vals</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"stationary k </span><span class="si">{</span><span class="n">stationary</span><span class="p">(</span><span class="n">S</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">policy    first    any@4   count@4   count@128
+parent   0.561614 0.963066 0.899791 0.101887
+rl       0.796089 0.998253 0.902399 0.038812
+filter   0.843725 0.999400 0.897603 0.031857
+hard     0.773052 0.997200 0.904320 0.042834
+soft     0.772873 0.997339 0.904458 0.042696
+filter - rl  -0.004795  SE 0.000228
+method  k or t    proxy      pass      echo      KL
+select       1  1.264750  0.561614  0.017685  0.000000
+select       2  1.646692  0.787954  0.035057  0.161187
+select       3  1.801475  0.873419  0.052121  0.333321
+select       4  1.880508  0.899791  0.068884  0.447228
+select       5  1.930173  0.901471  0.085350  0.520285
+select       8  2.029027  0.865996  0.133023  0.637895
+select      16  2.236744  0.751648  0.248351  0.875238
+select      32  2.571218  0.564976  0.435024  1.396625
+select      64  3.011593  0.319198  0.680802  2.304971
+select     128  3.400961  0.101887  0.898113  3.353510
+select     256  3.564919  0.010381  0.989619  3.941416
+tilt         0  1.264750  0.561614  0.017685  0.000000
+tilt      0.25  1.405304  0.629525  0.031025  0.017537
+tilt       0.5  1.545774  0.681340  0.052553  0.070252
+tilt         1  1.849697  0.715660  0.135212  0.300327
+tilt       1.5  2.231464  0.634473  0.293628  0.781536
+tilt         2  2.683139  0.455337  0.516171  1.572981
+tilt         3  3.347047  0.127856  0.869624  3.185949
+tilt         4  3.540226  0.023914  0.975933  3.837528
+tilt         6  3.582299  0.000680  0.999319  4.027058
+stationary k 4.5780
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch12/2/index.html"><small>← Section 12.2</small>How certain is a four-point gain?</a>
+<a href="../../ch12/4/index.html"><small>Section 12.4 →</small>When is it worth training?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

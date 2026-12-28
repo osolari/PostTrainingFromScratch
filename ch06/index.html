@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct preference optimization · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" >Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" >Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../ch06/index.html">Chapter overview</a>
+<a href="../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../ch06/exercises/index.html"> Exercises</a><a href="../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part"  href="../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part"  href="../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part"  href="../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part"  href="../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part"  href="../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part"  href="../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../ch06/exercises/index.html">Exercises</a><a class="part"  href="../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../labs/coverage.html">Open lab 6 ↗</a>
+
+
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=174">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/index.html">
+<div class="eyebrow">Chapter 6</div>
+<h1>Direct preference optimization</h1>
+<p class="sub">Fit the votes directly. Find out what they leave undetermined.</p>
+<div class="inline section-links">
+<a href="../labs/coverage.html">Lab 6 ↗</a>
+
+<a href="../ch06/1/index.html">Section 6.1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+
+</div>
+
+
+<section id="p174" class="sheet">
+<div class="line toolbar"><a href="#p174">Page 148</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=174">PDF ↗</a>
+<button data-zoom="../sheets/p174.webp" data-title="Page 148 · Direct preference optimization"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 148. Text follows below." src="../sheets/p174.webp" >
+<a href="../ch05/index.html#p141" aria-label="Reinforcement learning from human feedback with PPO · PDF page 141" title="Reinforcement learning from human feedback with PPO · PDF page 141" style="left:14.9849%;top:61.3648%;width:1.6344%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-6.1.webp" data-title="Figure 6.1 · The reply outside the comparisons"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>CHAPTER 6
+
+
+
+Direct preference optimization
+
+
+
+
+
+  A M I S S I N G C O M PA R I S O N
+
+  Can two policies match all six observed win fractions if one repeats the first word
+  on 2% of replies and the other on 60%?
+
+
+                              Air
+
+                M
+
+
+
+                                              D
+                     3 : 1               6 : 1
+                                                                       Air Air
+
+                                                          No fitted votes
+        O                2 : 1                  I
+
+         Rayleigh                               Ice
+
+Figure 6.1. Child votes in the order M/O, M/I or O/I. The student has the same counts with the
+sky explanations interchanged. Neither reader supplies a vote on D.
+
+In Chapter 5’s main run the count model scored 512 sampled replies. Now read the six rows
+that trained the scorer. The 28 decisive votes cover only three replies per reader. No vote
+mentions the echo, which starts with Air Air for the child.
+
+Start the five logits again at the four-step supervised checkpoint. We will fit the votes directly,
+then repeat the fit with the count model’s assumption about repeated words built into the
+policy. How much of the difference from PPO survives?
+
+
+
+   L E A R N I N G O B J E C T I V E S
+
+   Derive direct preference optimization (DPO) from the regularized optimum. Determine which
+   probabilities the data identify. Train on the six original rows, follow both replies in a pair and
+   compare the result with the saved PPO runs.
+
+
+Run the six steps from the repository root using Python 3.10 or later and its standard library.
+
+  python3 book/saim/tools/run_chapter.py 6 --check</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../ch05/solutions/index.html"><small>← Chapter 5</small>Worked solutions</a>
+<a href="../ch06/1/index.html"><small>Section 6.1 →</small>What reward would make this policy optimal?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

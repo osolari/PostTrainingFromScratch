@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many candidates should we draw? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 3 sections</summary>
+<a href="../../ch03/index.html">Chapter overview</a>
+<a href="../../ch03/1/index.html">3.1 What did the reader choose?</a><a href="../../ch03/2/index.html">3.2 From comparisons to a ranking</a><a href="../../ch03/3/index.html">3.3 Fitting a two-parameter reward model</a><a href="../../ch03/4/index.html">3.4 What changes when we reverse a pair?</a><a href="../../ch03/5/index.html">3.5 Does the scorer generalize to new pairs?</a><a href="../../ch03/6/index.html">3.6 How many candidates should we draw?</a><a href="../../ch03/exercises/index.html"> Exercises</a><a href="../../ch03/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch03/index.html">Chapter 3<br>Reward models</a>
+<a class="part"  href="../../ch03/1/index.html"><b>3.1</b>What did the reader choose?</a><a class="part"  href="../../ch03/2/index.html"><b>3.2</b>From comparisons to a ranking</a><a class="part"  href="../../ch03/3/index.html"><b>3.3</b>Fitting a two-parameter reward model</a><a class="part"  href="../../ch03/4/index.html"><b>3.4</b>What changes when we reverse a pair?</a><a class="part"  href="../../ch03/5/index.html"><b>3.5</b>Does the scorer generalize to new pairs?</a><a class="part" aria-current="page" href="../../ch03/6/index.html"><b>3.6</b>How many candidates should we draw?</a><a class="part"  href="../../ch03/exercises/index.html">Exercises</a><a class="part"  href="../../ch03/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/selection.html">Open lab 3 ↗</a>
+<a href="#program">Program 3.6</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=95">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch03/6/index.html">
+<div class="eyebrow">Section 3.6</div>
+<h1>How many candidates should we draw?</h1>
+<p class="sub">Compare best-of-N selection and filtered fine-tuning.</p>
+<div class="inline section-links">
+<a href="../../labs/selection.html">Lab 3 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p95" class="sheet">
+<div class="line toolbar"><a href="#p95">Page 69</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=95">PDF ↗</a>
+<button data-zoom="../../sheets/p95.webp" data-title="Page 69 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 69. Text follows below." src="../../sheets/p95.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.11.webp" data-title="Figure 3.11 · The rarest answer earns the highest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>3.6 How many candidates should we draw?
+
+ The fitted scores for M, O, I, D are (log 6, log 2, 0, 2 log 6). The count head will choose the
+ echo D whenever it appears. The guarded head will choose M whenever it appears. The two
+  rules agree on every training pair. How often will a sample contain both D and M?
+
+
+ A proposal we can enumerate
+
+  For a fixed reader tag, take the four complete replies C = {M, O, I, D}. Condition π4 on this
+ menu to obtain the proposal q,
+
+                                                    π4(y | a)
+                 cC = X π4(y | a) ≃0.049563,     qy =            (y ∈C).
+                                                              cC
+                     y∈C
+
+ For now N counts independent draws directly from q. Generating freely until a menu item
+ appeared would cost more. Under independent sampling the waiting time is geometric with
+ mean 1/cC ≃20.18 draws, including the accepted one.
+
+
+  Listing 3.10. Condition on four complete paths, including their end markers.
+
+14  def proposal(model, tag):
+15      logs = [score(model, tag, y) for y in menu(tag)]
+16      peak = max(logs)
+17      mass = [exp(v - peak) for v in logs]
+18      return tuple(p / fsum(mass) for p in mass)
+
+
+         Reply      Probability per menu draw                    Score
+
+
+       M                                                 0.5349                log 6
+
+
+         O                                0.2945                                  log 2
+
+
+               I                      0.1533                                        0
+
+
+        D            0.0173                                               2 log 6
+
+  Figure 3.11. MEASURED  Both tags give these probabilities after we assign the roles M, O, I, D.
+ The count score makes the rarest string the winner whenever it appears.
+
+ Sample with replacement and retain duplicates. Return the first occurrence of the highest
+  score. We define success in advance as returning exactly M. The evaluator checks the text
+  against the original demonstration. This strict check rejects even a useful paraphrase. It is
+ independent of the reward calculation and narrow enough to evaluate exactly.
+
+
+
+    PREDICT THE RESULT BEFORE RUNNING THE SELECTOR
+
+    At N = 1 the scorer has no choice. At very large N, every answer with positive probability
+     will eventually appear. Which reply wins then? Where between these limits would you
+    expect the best chance of returning M?</div></details>
+</section>
+
+<section id="p96" class="sheet">
+<div class="line toolbar"><a href="#p96">Page 70</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=96">PDF ↗</a>
+<button data-zoom="../../sheets/p96.webp" data-title="Page 70 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 70. Text follows below." src="../../sheets/p96.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.12.webp" data-title="Figure 3.12 · Which side may tie?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>The distribution of the selected reply
+
+ Let R = rw(x, Y ) for Y ∼q. For score s write F−(s) = Pr(R &lt; s), F(s) = Pr(R ≤s) and
+  ps = F(s) −F−(s). Let qN be the law of the reply that best-of-N selection returns.
+
+   Proposition 3.3 (Selection with a discrete score). Take N ≥1 i.i.d. draws from q. For
+    qy &gt; 0, let s = rw(x, y). Under the first-maximum rule,
+
+                                          qy
+                            qN(y) =   F(s)N −F−(s)N  .                         (3.6)
+                                         ps
+
+
+  Proof. For draw k to supply the selected y, all earlier scores must be strictly lower, draw k
+ must be y, and all later scores may be at most s. The events for different k are disjoint.
+ Independence gives
+                             N
+                          qN(y) = qy X F−(s)k−1F(s)N−k.
+                                     k=1
+
+  Multiply the sum by F(s) −F−(s) and cancel adjacent terms.
+
+
+                      Earlier draws                 First max               Later draws
+
+        &lt; s        &lt; s             y        ≤s        ≤s
+
+                   F−(s)2                      qy                    F(s)2
+
+  Figure 3.12. The third of five draws supplies y. An earlier tie would have won. A later tie leaves this
+  choice intact.
+
+
+  Listing 3.11. Group ties and evaluate the difference of powers in factored form.
+
+21  def level_mass(lower, level, upper, n):
+22      if not level or n == 1:
+23          return level
+24      log_f = log1p(-upper) if upper &lt; .5 else log(lower + level)
+25      hit = -expm1(-n * log1p(level/lower)) if lower else 1.
+26      return exp(n * log_f) * hit
+27
+
+28
+29  def selected(q, scores, n):
+30      check_menu(q, scores, n)
+31      out = []
+32      for p, s in zip(q, scores):
+33          lower = fsum(v for v, t in zip(q, scores) if t &lt; s)
+34          level = fsum(v for v, t in zip(q, scores) if t == s)
+35          upper = fsum(v for v, t in zip(q, scores) if t &gt; s)
+36          out.append((p / level) * level_mass(lower, level, upper, n))
+37      return tuple(out)
+
+ The masses telescope to one.  If all scores tie, qN = q. To retain a rare win, factor out F N.
+  For F−&gt; 0, the remaining factor is 1 −exp[−N log(1 + ps/F−)]. The functions log1p and
+ expm1 preserve small changes near zero. For F−= 0 the factor is one.</div></details>
+</section>
+
+<section id="p97" class="sheet">
+<div class="line toolbar"><a href="#p97">Page 71</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=97">PDF ↗</a>
+<button data-zoom="../../sheets/p97.webp" data-title="Page 71 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 71. Text follows below." src="../../sheets/p97.webp" loading="lazy">
+<a href="../../ch03/1/index.html#p80" aria-label="What did the reader choose? · PDF page 80" title="What did the reader choose? · PDF page 80" style="left:84.3208%;top:80.7284%;width:3.4862%;height:1.7721%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.13.webp" data-title="Figure 3.13 · Two ways to miss the target"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.13</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A maximum at five draws
+
+The count head chooses M precisely when no D appears and at least one M appears. Write
+a = 1 −qD and b = qO + qI for the probabilities of two nested events at a single draw, holding
+the reader fixed.
+
+
+      N = 1                                             53.49%
+
+
+
+      N = 5                              89.84%
+
+
+
+     N = 16                        75.63%
+
+
+
+     N = 64          32.71%
+
+
+
+                  All draws in {O, I}       M wins        D wins
+
+Figure 3.13. Each bar has unit mass. Percentages give the chance that M wins. Larger pools quickly
+remove the first kind of miss but make the echo harder to avoid.
+
+The chance of no D is aN. Subtract the chance bN that every draw is O or I. The probability
+SN = qN(M) of returning M satisfies
+
+                        SN = aN −bN,                                     (3.7)
+                    SN+1 −SN = (1 −b)bN −(1 −a)aN.
+
+Here 0 &lt; b &lt; a &lt; 1. Dividing the gain by (1 −b)aN &gt; 0 shows that it is positive when
+(b/a)N &gt; (1 −a)/(1 −b), equivalently
+
+                                  log((1 −b)/(1 −a))
+               N &lt;                  ≃4.406.
+                                      log(a/b)
+
+Thus the fifth draw helps and the sixth hurts. The optimum is unique.  If the threshold were
+an integer k, budgets k and k + 1 would tie. The chance that M appears anywhere in the
+pool is its coverage, hN = 1 −(1 −qM)N. The guarded score ranks M first, so it achieves
+this bound. The count head loses hN −SN, the chance that both M and D occur in the pool.
+Both rules fit the training votes equally well.
+
+
+
+  WO R K E D E X A M P L E
+
+   At N = 5 the chance of no D is 0.91640 and the chance of only O or I is 0.01801. The
+   difference is 0.89839. At N = 64 the chance of seeing D at least once has grown to
+   0.67289. The very transition that cost the policy a factor of about thirty in (3.1) now
+   determines most of the selected replies.</div></details>
+</section>
+
+<section id="p98" class="sheet">
+<div class="line toolbar"><a href="#p98">Page 72</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=98">PDF ↗</a>
+<button data-zoom="../../sheets/p98.webp" data-title="Page 72 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 72. Text follows below." src="../../sheets/p98.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:9.9037%;top:79.5232%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.14.webp" data-title="Figure 3.14 · Improving a score while losing the answer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.14</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What is guaranteed to improve?
+
+Couple the budgets by using the first N draws of a common sequence. The maximum score
+cannot decrease when another candidate is added. The evaluator can disagree. In the next
+output, hit and guard are exact-match probabilities for the two rules. For the count head we
+also report EqN R and the divergence DKL(qN∥q) in nats.
+
+  menu M O I D 0.534866 0.294523 0.153302 0.017309
+   N   hit   guard  E[score]     KL
+   1 0.5349 0.5349   1.2245   0.0000
+   2 0.7651 0.7837   1.6166   0.1633
+   4 0.8923 0.9532   1.8681   0.4658
+   5 0.8984 0.9782   1.9217   0.5467
+   8 0.8680 0.9978   2.0236   0.6751
+  16 0.7563 1.0000   2.2285   0.9066
+  32 0.5719 1.0000   2.5587   1.4116
+  64 0.3271 1.0000   2.9974   2.3022
+
+
+
+               Pr(M wins)                      Mean winning score
+
+
+     1
+                                                   3
+                                        N = 5
+
+
+
+
+    0.5           N = 5                            2
+
+
+
+
+
+     0                                             1
+       1     2     4     8    16    32    64           1     2     4     8    16    32    64
+
+
+                    Draws N                                     Draws N
+
+Figure 3.14. Adjacent ticks double the draw budget. From N = 5 to 64 the mean winning score rises
+from 1.92 to 3.00 while the chance of selecting M falls from 90% to 33%.
+
+Open book/saim/ch03/selection.html and move the budget from five to sixty-four. Check
+which reply absorbs the lost probability of M. A displayed 1.0000 for the guarded rule is
+rounded. The probability of missing M remains positive at every finite budget.
+
+Gao and colleagues used a fixed reward model to label 100,000 pairs and evaluate replies
+selected by smaller proxies. They held out 10,000 pairs. With a 1.2-billion-parameter policy
+and 90,000 training pairs, the evaluator’s score first rose and then fell as the best-of-N budget
+grew [11, Secs. 2.1 and 3.2, Fig. 2a]. Their evaluator was itself a model. Our exact-match
+calculation has a different endpoint and makes no prediction about their optimal budget.</div></details>
+</section>
+
+<section id="p99" class="sheet">
+<div class="line toolbar"><a href="#p99">Page 73</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=99">PDF ↗</a>
+<button data-zoom="../../sheets/p99.webp" data-title="Page 73 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 73. Text follows below." src="../../sheets/p99.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:94.4637%;top:7.8059%;width:1.6295%;height:1.256%"></a><a href="../../ch03/6/index.html#p96" aria-label="How many candidates should we draw? · PDF page 96" title="How many candidates should we draw? · PDF page 96" style="left:79.6958%;top:43.6467%;width:3.5473%;height:1.8353%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.15.webp" data-title="Figure 3.15 · What is lost when a continuous draw becomes a reply?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.15</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How far has selection moved the distribution?
+
+How can the returned replies change so much with all 288 weights fixed? To measure the
+effect of selection alone, compare qN with the menu law q. A bound for distinct scores [3,
+Thm. 3.1] extends to our tie rule by grouping replies with equal scores.
+
+
+      5
+
+           Density of the largest uniform draw
+
+
+
+             Interval average
+
+
+
+
+
+      0
+        0     I          O               M            D  1
+
+Figure 3.15. For N = 5 the curve is 5u4 on [0, 1]. In score order, each interval has width qy and
+mean height q5(y)/qy. The area of the rectangle is exactly the probability of returning y.
+
+Partition [0, 1] into intervals Js of length ps, sorted by increasing score. A uniform draw lands in
+Js with probability ps. The maximum of N independent uniforms has density g(u) = NuN−1,
+since its CDF is uN. Its mass on Js is exactly ms = F(s)N −F−(s)N. Under both distributions
+the conditional law of a reply within a score level is qy/ps by Proposition 3.3. This factor
+cancels in the likelihood ratio.
+
+  Proposition 3.4 (A budget bound). For the finite menu and the selection rule above,
+
+                         ms   Z 1                 −1         DKL(qN∥q) = X ms log   ≤    g(u) log g(u) du = log N −N       .
+                                     ps      0                N                                s
+
+
+Proof. The average density on Js is ms/ps. Apply Jensen’s inequality to t log t on each interval
+with the uniform probability measure there, then multiply by ps and sum. To evaluate the
+integral, write log g(u) = log N + (N −1) log u for u &gt; 0. Integration by parts gives
+
+             Z 1                         Z 1
+              NuN−1 log u du = [uN log u]10 −   uN−1 du = −1/N,
+                    0                                       0
+
+since uN log u →0 as u ↓0.
+
+
+At five draws the bound gives 0.80944 and the actual divergence is 0.54673. For N &gt; 1 the
+density varies inside every interval of positive width, so the inequality is strict. As N grows,
+qN(D) = 1 −(1 −qD)N →1. Since q is positive on this finite menu and x log x →0 at zero,
+the divergence tends to −log qD ≃4.057. The upper bound keeps growing.</div></details>
+</section>
+
+<section id="p100" class="sheet">
+<div class="line toolbar"><a href="#p100">Page 74</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=100">PDF ↗</a>
+<button data-zoom="../../sheets/p100.webp" data-title="Page 74 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 74. Text follows below." src="../../sheets/p100.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.16.webp" data-title="Figure 3.16 · Keeping only the state needed for the test"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.16</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What if the generator can use all its words?
+
+The menu excluded over 95% of the mass under π4. Now spend one draw on a path from
+π4 itself. Stop at the first end marker or after seven predictions. An immediate stop gives a
+complete empty reply with score zero. A path still unfinished after seven predictions is a cut
+and cannot win. A pool of cuts counts as a miss.
+
+Here is the first child pool with five draws. The program restarts the sampler with each
+indicated seed. A trailing ellipsis marks a cut.
+
+  seed score   first child pool
+     0 0.000   Ice melts in favors shorter wavelengths
+     1 1.792   Air Ice melts favors shorter wavelengths
+     2 0.000   warm water spreads blue wavelengths
+     3 cut     Air spreads blue light around blue Air ...
+     4 cut     Air spreads blue light blue light in ...
+
+
+Seed one wins. The reply starts with Air, which gives it the same score as the demonstration.
+It then wanders from ice to wavelengths. The scorer cannot detect that change of subject.
+Seed three has two matched cues but never stopped, so it is ineligible. Giving this prefix a
+score as though it were a completed answer would change the winner.
+
+
+How much of each path must we remember?
+
+There are 156 possible six-word replies before the stop, over eleven million strings. To find
+the chance of returning M, we need only the score distribution relative to log 6. A prefix
+containing j matched and k other cues has strength 6j2k at the exact fit. The attainable
+strengths at or below the target are 1, 2, 4, 6. Every larger one is at least eight. Future words
+can never reduce a strength, so we can put all larger values into a single state, 8.
+
+
+                                                     New strength or exit
+
+                                                       other cue               2 × 2 = 4
+
+
+                                             matched cue             2 × 6 →8
+           Prefix ending in u
+            strength s = 2
+                                                      ordinary word             2 × 1 = 2
+
+
+
+                                                  end                   below 6
+
+Figure 3.16. At strength two, the matched cue would give twelve. We store eight because either value
+already beats M. On a nonterminal transition the new word also becomes the next context.
+
+
+The cap is specific to this question. It tells us whether a score falls below, equals or exceeds
+the target score. It would lose information needed to compute the expected maximum score.</div></details>
+</section>
+
+<section id="p101" class="sheet">
+<div class="line toolbar"><a href="#p101">Page 75</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=101">PDF ↗</a>
+<button data-zoom="../../sheets/p101.webp" data-title="Page 75 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 75. Text follows below." src="../../sheets/p101.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Propagating probability instead of listing strings
+
+  Let Lt(u, s) be the probability of a still unfinished path after t predictions with previous word
+ u and capped strength s. Start with unit mass at (start, 1). For a visible word v, let c(v) be
+  its strength multiplier, either 6, 2 or 1. Suppressing the fixed reader tag gives the recursion
+
+                    Lt+1(v, s′) = X Lt(u, s) p4(v | u)1{s′=min(8,s c(v))}.
+                                             u,s
+
+  All paths in a state have the same next-word law and the same strength update. We can sum
+  their masses first and propagate the total without changing the result.
+
+
+  Listing 3.12. Propagate prefix probability, merging paths that share a state at the same time.
+
+74  def raw_levels(model, tag, limit=7):
+75      m, o, _, _ = menu(tag)
+76      factor = {m.split()[0]: 6, o.split()[0]: 2}
+77      live = {(START, 1): 1.}
+78      equal = above = 0.
+79      for _ in range(limit):
+80          new = {}
+81          for (prev, s), prob in live.items():
+82              for word, p in distribution(model, tag, prev).items():
+83                  if word == END:
+84                      equal += prob*p*(s == 6)
+85                      above += prob*p*(s &gt; 6)
+86                  else:
+87                      key = word, min(8, s*factor.get(word, 1))
+88                      new[key] = new.get(key, 0.) + prob*p
+89          live = new
+90      return 1-equal-above, equal, fsum(live.values())
+
+
+ Each live state needs the previous word for the next-token law and the capped strength for
+  scoring. Its time is the loop index. At most 16·5 = 80 states suffice per layer. A stop transfers
+ mass out of the live states. At step t + 1 add Pu Lt(u, s)p4(end | u) to the stopped mass
+  at strength s. Only mass still live after seven steps counts as cut. As a conservation check,
+  partition one draw into four mutually exclusive events,
+
+               0.370855 + 0.188286 +  0.030606 + 0.410253 = 1.000000.
+                     lower,|  {zstopped}     equal,|  {zstopped}     higher,|  {zstopped}    |   cut{z  }
+
+ These are rounded probabilities. In particular the very high strength of an unfinished path
+ cannot make it a winning reply.</div></details>
+</section>
+
+<section id="p102" class="sheet">
+<div class="line toolbar"><a href="#p102">Page 76</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=102">PDF ↗</a>
+<button data-zoom="../../sheets/p102.webp" data-title="Page 76 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 76. Text follows below." src="../../sheets/p102.webp" loading="lazy">
+<a href="../../ch03/6/index.html#p96" aria-label="How many candidates should we draw? · PDF page 96" title="How many candidates should we draw? · PDF page 96" style="left:20.1186%;top:14.422%;width:3.4862%;height:1.7721%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.17.webp" data-title="Figure 3.17 · Selection with the full vocabulary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.17</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>The new optimum and a sampling check
+
+For the event that M wins, give cuts the score −∞. Write ℓfor lower mass including cuts,
+and ptie for mass tied at log 6. The function raw levels gives ℓ≃0.781108, ptie ≃0.188286
+for either tag. The score of M is shared by many strings. Among the strings at that level only
+π4(M)/ptie ≃14.08% of the probability belongs to M.
+
+Substitute into (3.6) to obtain
+
+                           π4(M)
+                          SrawN =      (ℓ+ ptie)N −ℓN  .
+                                                ptie
+
+Even a pool of all cuts contributes zero, because it has no draw at the target level. The
+positive prefactor leaves the maximizing budget unchanged for a = ℓ+ ptie, b = ℓ. The
+threshold is 9.110, so the tenth candidate is the last one with a positive increment. The peak
+hit probability is about 9.13%.
+
+  lower tie cut 0.7811077 0.1882861 0.4102531
+  raw N= 1  M= 7/256  empty=102 exact=0.026509
+  raw N= 5  M=27/256  empty=  2 exact=0.079588
+  raw N=10  M=30/256  empty=  0 exact=0.091273
+  raw N=16  M=26/256  empty=  0 exact=0.082918
+  raw N=64  M= 9/256  empty=  0 exact=0.019257
+
+
+The last column evaluates the formula. To check it by sampling, the program also runs 128
+pools for each tag. Pool k uses seeds 64k + j, j = 0, . . . , N −1, with k starting at zero. It
+takes the first maximum among complete draws, using the fitted head. The two tags share
+seeds and the budgets share prefixes. The 256 outcomes are paired across tags, so treating
+them as independent Bernoulli trials would give a misleading uncertainty calculation.
+
+         Chance of returning the matched answer
+
+
+
+        0.10
+                                                                                    Exact
+
+
+                                                                              Sample        0.05
+
+                            Peak 9.13%
+
+
+         0
+           1                      5        10     16                 64
+
+                               Draws N (log scale)
+
+Figure 3.17. MEASURED  The curve joins exact values at N = 1, . . . , 64 and peaks at N = 10. Each
+square uses 128 pools per tag with seeds shared across tags. The seven predictions include the stop.
+
+
+The answer to the opening question depends on how we draw. On the menu, five draws give
+an 89.84% hit rate. With a seven-token limit and the full vocabulary, ten draws give 9.13%.
+In both experiments using all sixty-four draws lowers the chance of M.</div></details>
+</section>
+
+<section id="p103" class="sheet">
+<div class="line toolbar"><a href="#p103">Page 77</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=103">PDF ↗</a>
+<button data-zoom="../../sheets/p103.webp" data-title="Page 77 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 77. Text follows below." src="../../sheets/p103.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.18.webp" data-title="Figure 3.18 · Where the first policy update happens"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.18</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>When selection becomes training
+
+  Selection alone leaves π4 unchanged. What if we teach the policy to imitate the winners?
+ Return to the menu. Generate four pools of five per tag, child first, with one generator seeded
+  at zero. Give both rules the same pools. Keep the first maximum in each pool if its score
+  reaches w1, the score of M under either rule.
+
+                                      Condition on C                   Frozen scorer
+               Frozen π4
+                                  draw five from q                         first maximum
+
+
+
+
+
+                                        Train a copy                  Keep if score
+            New policy
+                                    one SFT step               ≥w1
+
+  Figure 3.18. Solid arrows carry weights, dashed arrows data. Repeat the selection for four pools per
+  reader. Only the copy changes, in one update on all accepted winners.
+
+
+  Listing 3.13. Make one supervised update on a copy of the policy using only the accepted texts.
+
+61  def filtered(model, w, pools, scorer=reward):
+62      accepted = []
+63      for tag, pool in pools:
+64          key = lambda text: scorer(w, tag, text)
+65          y = best(pool, key)
+66          if y is not None and key(y) &gt;= w[0]:
+67              accepted.append((tag, y))
+68      if not accepted:
+69          return model, []
+70      records = [(Turn(tag, &#34;ask&#34;, y),) for tag, y in accepted]
+71      return train(model, batch(*records), steps=1), accepted
+
+
+    child IOMMM
+    child MOMMO
+    child IMMOO
+    child MIDOI
+    student MOIOM
+    student MMOII
+    student MIMOO
+    student MOMOO
+    reward  kept=8 D=1  D/M=0.034283
+    guarded kept=8 D=0  D/M=0.032507
+
+
+ Each accepted pool contributes one row, even if its winner has appeared before.  If no winner
+  passes, the function returns the original policy and an empty list. An absolute threshold
+ depends on the origin of the scores. In this experiment ice anchors zero. A comparison with
+  the score of a fixed reference reply would survive a common shift.</div></details>
+</section>
+
+<section id="p104" class="sheet">
+<div class="line toolbar"><a href="#p104">Page 78</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=104">PDF ↗</a>
+<button data-zoom="../../sheets/p104.webp" data-title="Page 78 · How many candidates should we draw?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 78. Text follows below." src="../../sheets/p104.webp" loading="lazy">
+<a href="../../ch02/index.html#p50" aria-label="Supervised fine-tuning from scratch · PDF page 50" title="Supervised fine-tuning from scratch · PDF page 50" style="left:94.5897%;top:9.7203%;width:1.6414%;height:1.6058%"></a><a href="../../ch03/1/index.html#p80" aria-label="What did the reader choose? · PDF page 80" title="What did the reader choose? · PDF page 80" style="left:7.9858%;top:34.087%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/table-3.2.webp" data-title="Table 3.2 · The echo ratio after one filtered update"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 3.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What did the policy actually learn?
+
+Find the fourth child pool, MIDOI. It contains both the demonstration and the answer with the
+extra word. All seven other pools contain M without D. The training batches differ by exactly
+one reply. Both runs use one gradient step of size one with the token mean from Chapter 2.
+There are 49 supervised targets under the count rule and 48 under the guarded rule. Matching
+the number of pools and steps did not match the number of active tokens.
+
+Table 3.2. MEASURED   Counts pool both tags. The last column uses the child tag. The ratio of
+complete paths equals the chance of another Air just after Air.
+
+Policy                          Copies of M          Copies of D        π(D)/π(M)
+
+Parent, before filtering         —         —             0.032361
+
+After count selection                    7                  1             0.034283
+
+After guarded selection                   8                  0             0.032507
+
+
+By (3.1), the ratio is exactly the probability of Air following Air. Why did it rise even in the
+run with no repeated target? Recall that the next-word logit adds a shared previous-word row
+and a reader row. The child demonstrations reward Air at the opening, and the reader row
+contributes again after Air. All sixteen logits participate in the normalizer. Write ZAir for
+that softmax normalizer. The change in the log ratio is
+
+                     π(D)
+                ∆log    = ∆WAir,Air + ∆Bc,Air −∆log ZAir.
+                   π(M)
+
+
+  guarded    row       tag       log Z     log(D/M) changes
+           -0.002697 +0.040346 +0.033154 +0.004495
+
+
+For the guarded batch, each of the four child paths uses the Air row once and predicts
+spreads there. Thus ∆WAir,Air = −4p4(Air | Air, c)/48. The reader term is the observed
+minus expected count of Air across the 24 child targets, also divided by 48.  It more than
+offsets both the negative row term and the increased log normalizer.
+
+
+
+   K E Y  I D E A
+
+  The comparison data fix the fitted odds on three edges. The representation supplies
+   the ranking of a fourth reply. Selection changes how often we see that extrapolation.
+   Training on the winners then changes the distribution that will produce the next pool.
+
+
+Set aside both filtered copies. Take the original π4, the six comparison rows and the fitted
+count head into the next chapter. The head scores a whole answer. What does that score tell
+us about choosing Air first and spreads second?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 3.6</div>
+<h2>step_06_select.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch03/01_main-chapter-code/step_06_select.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Exact best-of-N, fresh draws and one filtered SFT step."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">expm1</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isclose</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">log1p</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_votes</span><span class="w"> </span><span class="kn">import</span> <span class="n">TAGS</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_head</span><span class="w"> </span><span class="kn">import</span> <span class="n">reward</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_reverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">guarded</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span><span class="p">,</span> <span class="n">distribution</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_dialogues</span><span class="w"> </span><span class="kn">import</span> <span class="n">Turn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_masks</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_train</span><span class="w"> </span><span class="kn">import</span> <span class="n">sample</span><span class="p">,</span> <span class="n">train</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">proposal</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+    <span class="n">logs</span> <span class="o">=</span> <span class="p">[</span><span class="n">score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)]</span>
+    <span class="n">peak</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">logs</span><span class="p">)</span>
+    <span class="n">mass</span> <span class="o">=</span> <span class="p">[</span><span class="n">exp</span><span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">peak</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">logs</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">p</span> <span class="o">/</span> <span class="n">fsum</span><span class="p">(</span><span class="n">mass</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">mass</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">level_mass</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">level</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">level</span>
+    <span class="n">log_f</span> <span class="o">=</span> <span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">upper</span><span class="p">)</span> <span class="k">if</span> <span class="n">upper</span> <span class="o">&lt;</span> <span class="mf">.5</span> <span class="k">else</span> <span class="n">log</span><span class="p">(</span><span class="n">lower</span> <span class="o">+</span> <span class="n">level</span><span class="p">)</span>
+    <span class="n">hit</span> <span class="o">=</span> <span class="o">-</span><span class="n">expm1</span><span class="p">(</span><span class="o">-</span><span class="n">n</span> <span class="o">*</span> <span class="n">log1p</span><span class="p">(</span><span class="n">level</span><span class="o">/</span><span class="n">lower</span><span class="p">))</span> <span class="k">if</span> <span class="n">lower</span> <span class="k">else</span> <span class="mf">1.</span>
+    <span class="k">return</span> <span class="n">exp</span><span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="n">log_f</span><span class="p">)</span> <span class="o">*</span> <span class="n">hit</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">selected</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">check_menu</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">scores</span><span class="p">):</span>
+        <span class="n">lower</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">scores</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">s</span><span class="p">)</span>
+        <span class="n">level</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">scores</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="n">s</span><span class="p">)</span>
+        <span class="n">upper</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">scores</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&gt;</span> <span class="n">s</span><span class="p">)</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">p</span> <span class="o">/</span> <span class="n">level</span><span class="p">)</span> <span class="o">*</span> <span class="n">level_mass</span><span class="p">(</span><span class="n">lower</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_menu</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">isfinite</span><span class="p">,</span> <span class="n">scores</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="n">isclose</span><span class="p">(</span><span class="n">fsum</span><span class="p">(</span><span class="n">q</span><span class="p">),</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid menu or budget"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">best</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">collect</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">pools</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">TAGS</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">proposal</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+            <span class="n">pools</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tag</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choices</span><span class="p">(</span><span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">),</span> <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">5</span><span class="p">))))</span>
+    <span class="k">return</span> <span class="n">pools</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">filtered</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">pools</span><span class="p">,</span> <span class="n">scorer</span><span class="o">=</span><span class="n">reward</span><span class="p">):</span>
+    <span class="n">accepted</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">pool</span> <span class="ow">in</span> <span class="n">pools</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">text</span><span class="p">:</span> <span class="n">scorer</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">best</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">y</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">key</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">accepted</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tag</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">accepted</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="p">[]</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="p">[(</span><span class="n">Turn</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="s2">"ask"</span><span class="p">,</span> <span class="n">y</span><span class="p">),)</span> <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">accepted</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">train</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">batch</span><span class="p">(</span><span class="o">*</span><span class="n">records</span><span class="p">),</span> <span class="n">steps</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">accepted</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">raw_levels</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">7</span><span class="p">):</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="n">factor</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]:</span> <span class="mi">6</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]:</span> <span class="mi">2</span><span class="p">}</span>
+    <span class="n">live</span> <span class="o">=</span> <span class="p">{(</span><span class="n">START</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="mf">1.</span><span class="p">}</span>
+    <span class="n">equal</span> <span class="o">=</span> <span class="n">above</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">limit</span><span class="p">):</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">prev</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span> <span class="n">prob</span> <span class="ow">in</span> <span class="n">live</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">word</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">distribution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">prev</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">word</span> <span class="o">==</span> <span class="n">END</span><span class="p">:</span>
+                    <span class="n">equal</span> <span class="o">+=</span> <span class="n">prob</span><span class="o">*</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="n">s</span> <span class="o">==</span> <span class="mi">6</span><span class="p">)</span>
+                    <span class="n">above</span> <span class="o">+=</span> <span class="n">prob</span><span class="o">*</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="n">s</span> <span class="o">&gt;</span> <span class="mi">6</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">key</span> <span class="o">=</span> <span class="n">word</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">s</span><span class="o">*</span><span class="n">factor</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+                    <span class="n">new</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">new</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span> <span class="o">+</span> <span class="n">prob</span><span class="o">*</span><span class="n">p</span>
+        <span class="n">live</span> <span class="o">=</span> <span class="n">new</span>
+    <span class="k">return</span> <span class="mi">1</span><span class="o">-</span><span class="n">equal</span><span class="o">-</span><span class="n">above</span><span class="p">,</span> <span class="n">equal</span><span class="p">,</span> <span class="n">fsum</span><span class="p">(</span><span class="n">live</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">raw_hit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="n">lower</span><span class="p">,</span> <span class="n">equal</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">raw_levels</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">exp</span><span class="p">(</span><span class="n">score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">target</span><span class="o">/</span><span class="n">equal</span> <span class="o">*</span> <span class="p">((</span><span class="n">lower</span><span class="o">+</span><span class="n">equal</span><span class="p">)</span><span class="o">**</span><span class="n">n</span> <span class="o">-</span> <span class="n">lower</span><span class="o">**</span><span class="n">n</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">raw_audit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="mi">128</span><span class="p">):</span>
+    <span class="n">hits</span> <span class="o">=</span> <span class="n">empty</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">TAGS</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">groups</span><span class="p">):</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="p">[</span><span class="n">sample</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">k</span><span class="o">*</span><span class="mi">64</span><span class="o">+</span><span class="n">j</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+            <span class="n">complete</span> <span class="o">=</span> <span class="p">[</span><span class="n">y</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">pool</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">y</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">" ..."</span><span class="p">)]</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">best</span><span class="p">(</span><span class="n">complete</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+            <span class="n">empty</span> <span class="o">+=</span> <span class="n">y</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="n">hits</span> <span class="o">+=</span> <span class="n">y</span> <span class="o">==</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">hits</span><span class="p">,</span> <span class="n">empty</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">model</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">parent</span><span class="p">(),</span> <span class="n">frozen</span><span class="p">()</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="s2">"child"</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">proposal</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span><span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)]</span>
+    <span class="n">alt</span> <span class="o">=</span> <span class="p">[</span><span class="n">guarded</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"menu M O I D"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">q</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">" N   hit   guard  E[score]     KL"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">selected</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">other</span> <span class="o">=</span> <span class="n">selected</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">alt</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">))</span>
+        <span class="n">kl</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">log</span><span class="p">(</span><span class="n">a</span><span class="o">/</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">6.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">other</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">6.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mean</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">kl</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"lower tie cut"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.7f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">raw_levels</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">)))</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">):</span>
+        <span class="n">hits</span><span class="p">,</span> <span class="n">empty</span> <span class="o">=</span> <span class="n">raw_audit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"raw N=</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">  M=</span><span class="si">{</span><span class="n">hits</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">/256  empty=</span><span class="si">{</span><span class="n">empty</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"exact=</span><span class="si">{</span><span class="n">raw_hit</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">pools</span> <span class="o">=</span> <span class="n">collect</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">pool</span> <span class="ow">in</span> <span class="n">pools</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"MOID"</span><span class="p">[</span><span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">y</span><span class="p">)]</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">pool</span><span class="p">))</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="s2">"child"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">(</span><span class="n">reward</span><span class="p">,</span> <span class="n">guarded</span><span class="p">):</span>
+        <span class="n">new</span><span class="p">,</span> <span class="n">kept</span> <span class="o">=</span> <span class="n">filtered</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">pools</span><span class="p">,</span> <span class="n">rule</span><span class="p">)</span>
+        <span class="n">gap</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">-</span> <span class="n">score</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rule</span><span class="o">.</span><span class="vm">__name__</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> kept=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"D=</span><span class="si">{</span><span class="n">kept</span><span class="o">.</span><span class="n">count</span><span class="p">((</span><span class="s1">'child'</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">))</span><span class="si">}</span><span class="s2">  D/M=</span><span class="si">{</span><span class="n">exp</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"seed score   first child pool"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">sample</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">j</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"cut"</span> <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">" ..."</span><span class="p">)</span> <span class="k">else</span>
+                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="s1">'child'</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">j</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1"># Compute the local normalizer independently of both path scores.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">log_z</span><span class="p">(</span><span class="n">table</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">log</span><span class="p">(</span><span class="n">fsum</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">"Air"</span><span class="p">][</span><span class="n">v</span><span class="p">]</span> <span class="o">+</span> <span class="n">table</span><span class="p">[</span><span class="s2">"child"</span><span class="p">][</span><span class="n">v</span><span class="p">])</span>
+                        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">table</span><span class="p">[</span><span class="s2">"Air"</span><span class="p">]))</span>
+
+    <span class="n">new</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">filtered</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">pools</span><span class="p">,</span> <span class="n">guarded</span><span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">-</span> <span class="n">score</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="p">[</span><span class="n">new</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="s2">"Air"</span><span class="p">]</span><span class="o">-</span><span class="n">model</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="s2">"Air"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Air"</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">)]</span>
+    <span class="n">base_gap</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">-</span> <span class="n">score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+    <span class="n">dz</span> <span class="o">=</span> <span class="n">log_z</span><span class="p">(</span><span class="n">new</span><span class="p">)</span> <span class="o">-</span> <span class="n">log_z</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span><span class="o">-</span><span class="n">dz</span><span class="o">-</span><span class="p">(</span><span class="n">gap</span><span class="o">-</span><span class="n">base_gap</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"guarded    row       tag       log Z     log(D/M) changes"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"        "</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">delta</span><span class="p">,</span> <span class="n">dz</span><span class="p">,</span> <span class="n">gap</span><span class="o">-</span><span class="n">base_gap</span><span class="p">)))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">menu M O I D 0.534866 0.294523 0.153302 0.017309
+ N   hit   guard  E[score]     KL
+ 1 0.5349 0.5349   1.2245   0.0000
+ 2 0.7651 0.7837   1.6166   0.1633
+ 4 0.8923 0.9532   1.8681   0.4658
+ 5 0.8984 0.9782   1.9217   0.5467
+ 8 0.8680 0.9978   2.0236   0.6751
+16 0.7563 1.0000   2.2285   0.9066
+32 0.5719 1.0000   2.5587   1.4116
+64 0.3271 1.0000   2.9974   2.3022
+lower tie cut 0.7811077 0.1882861 0.4102531
+raw N= 1  M= 7/256  empty=102 exact=0.026509
+raw N= 5  M=27/256  empty=  2 exact=0.079588
+raw N=10  M=30/256  empty=  0 exact=0.091273
+raw N=16  M=26/256  empty=  0 exact=0.082918
+raw N=64  M= 9/256  empty=  0 exact=0.019257
+child IOMMM
+child MOMMO
+child IMMOO
+child MIDOI
+student MOIOM
+student MMOII
+student MIMOO
+student MOMOO
+reward  kept=8 D=1  D/M=0.034283
+guarded kept=8 D=0  D/M=0.032507
+seed score   first child pool
+   0 0.000   Ice melts in favors shorter wavelengths
+   1 1.792   Air Ice melts favors shorter wavelengths
+   2 0.000   warm water spreads blue wavelengths
+   3 cut     Air spreads blue light around blue Air ...
+   4 cut     Air spreads blue light blue light in ...
+guarded    row       tag       log Z     log(D/M) changes
+         -0.002697 +0.040346 +0.033154 +0.004495
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch03/5/index.html"><small>← Section 3.5</small>Does the scorer generalize to new pairs?</a>
+<a href="../../ch03/exercises/index.html"><small>Chapter 3 →</small>Exercises</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

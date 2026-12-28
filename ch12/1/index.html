@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What exactly should improve? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 12 sections</summary>
+<a href="../../ch12/index.html">Chapter overview</a>
+<a href="../../ch12/1/index.html">12.1 What exactly should improve?</a><a href="../../ch12/2/index.html">12.2 How certain is a four-point gain?</a><a href="../../ch12/3/index.html">12.3 When does a better policy give a worse answer?</a><a href="../../ch12/4/index.html">12.4 When is it worth training?</a><a href="../../ch12/5/index.html">12.5 Did the model learn something new?</a><a href="../../ch12/6/index.html">12.6 Which change would we keep?</a><a href="../../ch12/exercises/index.html"> Exercises</a><a href="../../ch12/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch12/index.html">Chapter 12<br>Evaluating improvement</a>
+<a class="part" aria-current="page" href="../../ch12/1/index.html"><b>12.1</b>What exactly should improve?</a><a class="part"  href="../../ch12/2/index.html"><b>12.2</b>How certain is a four-point gain?</a><a class="part"  href="../../ch12/3/index.html"><b>12.3</b>When does a better policy give a worse answer?</a><a class="part"  href="../../ch12/4/index.html"><b>12.4</b>When is it worth training?</a><a class="part"  href="../../ch12/5/index.html"><b>12.5</b>Did the model learn something new?</a><a class="part"  href="../../ch12/6/index.html"><b>12.6</b>Which change would we keep?</a><a class="part"  href="../../ch12/exercises/index.html">Exercises</a><a class="part"  href="../../ch12/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/evidence.html">Open lab 12 ↗</a>
+<a href="#program">Program 12.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=395">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch12/1/index.html">
+<div class="eyebrow">Section 12.1</div>
+<h1>What exactly should improve?</h1>
+<p class="sub">Freeze an evaluation suite and test for leakage.</p>
+<div class="inline section-links">
+<a href="../../labs/evidence.html">Lab 12 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p395" class="sheet">
+<div class="line toolbar"><a href="#p395">Page 369</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=395">PDF ↗</a>
+<button data-zoom="../../sheets/p395.webp" data-title="Page 369 · What exactly should improve?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 369. Text follows below." src="../../sheets/p395.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.2.webp" data-title="Figure 12.2 · One logged decision"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>12.1 What exactly should improve?
+
+Ask why the sky is blue. For a child use Air spreads blue light around as the reference. For the physics student use Rayleigh scattering favors shorter wavelengths.
+The other two possible replies are Ice melts in warm water and Air Air spreads blue
+light around. Write M, O, I, D in that order. Include the stop in every reply.
+
+Earlier, M denoted the answer matched to the audience. To track the same words across
+readers we now keep the child menu fixed. For the physics student, M  still names the simple
+explanation and the target is O.
+
+
+                                                                        AI returns M
+
+
+             1           2           3           4
+
+        D       O     M       O                 25 tokens
+
+
+
+                                                                   Count returns D
+
+Figure 12.2. MEASURED  New test list from the filtered policy at seed zero, trial seven. Two
+selectors receive the same four attempts, including the same correct reply. Their returned indices differ.
+
+A useful observation is a record (x, i, Y1:k, J, v, c). The request x includes the audience and
+question. Seed i identifies a trained policy pi. We store the ordered proposals, the index J
+returned by a specified decision rule, an evaluator v and a cost c. For request probabilities
+µ(x) and a training seed drawn independently of the request, our target is
+
+                 F = X µ(x) Ei EY1:k∼pi(·|x)⊗k[v(x, YJ)].                    (12.1)
+                               x
+
+Here the proposals are independent conditional on the request and checkpoint. The inner
+expectation also includes any randomness in selection or grading.
+
+For the one-draw test in Chapter 11, µ put all its mass on the child’s sky question, k = J = 1
+and v was the strict card rule. The empty cell requires a policy for the second reader. Combining
+the two cells also requires a choice about how often each reader asks.</div></details>
+</section>
+
+<section id="p396" class="sheet">
+<div class="line toolbar"><a href="#p396">Page 370</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=396">PDF ↗</a>
+<button data-zoom="../../sheets/p396.webp" data-title="Page 370 · What exactly should improve?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 370. Text follows below." src="../../sheets/p396.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.3.webp" data-title="Figure 12.3 · Two tasks reach the same input"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A new sentence can be an old input
+
+ Give each reader a second question. What happens to ice in warm water? Both should now
+  receive I. Our primary table gives each of the four combinations weight 1/4. Keep the other
+  four requests below as separate probes. The visitor has no trained tag. We will specify the
+  visitor’s representation before evaluating it.
+
+    case     tag      target  visible
+    0        child       M    child
+    1        student     O    student
+    2        child       I    child
+    3        student     I    student
+    4        child       M    child
+    5        child       M    child
+    6        visitor     M    visitor
+    7        visitor     I    visitor
+
+
+
+              Blue sky?                                                           Target M
+
+
+
+                                             child
+
+
+               Ice in water?                                                          Target I
+
+                                     One distribution
+
+  Figure 12.3.  ILLUSTRATIVE  The same initial state must serve two requests. A split on visible inputs
+  reveals the collision even when a split on text passes.
+
+ The word model in Chapter 1 receives a tag and a previous word. Neither the spelling nor the
+ meaning of a question enters that interface. A new question can therefore have exactly the
+ same input representation as an old one. Cases 4 and 5 ask about the daytime sky and add a
+  false suggestion about ice, respectively. Cases 6 and 7 ask the visitor about sky and ice.
+
+  Listing 12.1. Check overlap twice. One key uses normalized text. The other records what reaches the
+  model. The optional question flag is off initially.
+
+43  def content(row):
+44      return row.tag, &#34; &#34;.join(row.question.casefold().split())
+45
+
+46
+47  def visible(row, bit=False):
+48      return (row.tag, row.topic==&#34;ice&#34; if bit else False)
+
+
+    content clear
+    visible overlap
+    conflicting keys 2 with bit 0
+
+
+ None of the four probes repeats the text of either original sky request. Yet the child probes
+  look identical to the original request at the model’s input. Even among the four primary cases,
+ each tag now calls for two incompatible answers.</div></details>
+</section>
+
+<section id="p397" class="sheet">
+<div class="line toolbar"><a href="#p397">Page 371</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=397">PDF ↗</a>
+<button data-zoom="../../sheets/p397.webp" data-title="Page 371 · What exactly should improve?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 371. Text follows below." src="../../sheets/p397.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.4.webp" data-title="Figure 12.4 · Which signal rewards the repeated word?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.4</button><button data-zoom="../../plates/table-12.1.webp" data-title="Table 12.1 · What the seven checks establish"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 12.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Keep the grader outside the training loop
+
+Take the inventory game from Chapters 8 and 9. The strict verifier V checks the five required
+words with multiplicity and a stop. A format check counts words. A separate note says how
+many cards remain after the first word. Its probability of being correct is 3/4, independent of
+the words.
+
+  reply strict form all-steps count     AI
+  M         1    1      0.75   1.792   1.103
+  O         0    1      0.00   0.693  -0.257
+  I         0    1      0.00   0.000  -1.128
+  D         0    0      0.00   3.584   0.282
+
+
+
+                Length               Count                  AI                       Strict
+
+
+  M           5                     1.79                    1.10                   1
+
+
+   D           6                     3.58                    0.28                   0
+
+Figure 12.4. MEASURED   Repeat one word. The score that counts copies of Air rises. The other
+two scores fall. Length here counts words before stop.
+
+The Count column shows Chapter 3’s fitted reward r. The AI column shows Chapter 10’s
+score u, fitted to the two recorded AI ballots. Neither scorer saw the inventory note. Both are
+useful diagnostics. The AI score supplied the training signal in Chapter 11, so reporting that
+score again would measure progress toward the same objective.
+
+Table 12.1. Keep a unit and a failure case with each check. The request targets are authored for this
+experiment. They are not new preference judgments.
+
+
+Question                                  Statistic                                   Blind spot
+
+Follow the instruction?                  Strict word pass                     Word order
+Suit the reader?                  Mass on target reply                      Real reader tastes
+Valid intermediate step?                 All marks correct                       Hidden reasoning
+Reliable probabilities?                  Brier loss and frequencies                Unseen requests
+Retain a familiar fact?                 Probability of I                    New facts
+Robust to wording?                   Paired change in target mass              Ignored inputs
+Affordable?                     Work per served reply                    Device time
+
+
+On the child’s sky question, three checks give us the same information about the word policy.
+The requested answer is M, the strict check gives V = 1 exactly when Y = M, and with the
+independent note the chance of passing every step is 0.75pM.</div></details>
+</section>
+
+<section id="p398" class="sheet">
+<div class="line toolbar"><a href="#p398">Page 372</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=398">PDF ↗</a>
+<button data-zoom="../../sheets/p398.webp" data-title="Page 372 · What exactly should improve?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 372. Text follows below." src="../../sheets/p398.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.5.webp" data-title="Figure 12.5 · Two forecasts with equal accuracy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A calibration check with only two questions
+
+ Suppose the evaluator draws a request and we predict which of the four reference strings it
+  calls for. Write Y ⋆for the reference and ˆp for our forecast. In this diagnostic we use the
+  model’s sampling probabilities as forecasts. A sampling policy need not have been trained to
+  express confidence.
+
+
+  Listing 12.2. Use the sum over classes. There is no additional division by four.
+
+68  def brier(p,target):
+69      if target not in WORDS:
+70          raise ValueError(&#34;target outside the four replies&#34;)
+71      return sum((q-int(k==target))**2 for k,q in zip(LABELS,valid(p)))
+
+  Let p⋆= E[eY ⋆| ˆp] be the target law among requests with the same forecast. Each indicator
+  vector has squared norm one, so expanding and completing the square gives
+
+                           E[∥ˆp −eY ⋆∥2 | ˆp] = 1 −∥p⋆∥2 + ∥ˆp −p⋆∥2.
+
+  Calibration asks for ˆp = p⋆almost surely. Averaging the left side measures both the uncertainty
+  inside the groups and their calibration error. Keep those groups when tracing a score change.
+
+
+               M                      I                      Hit              Brier loss
+
+
+   Match frequencies                                                            0.5                0.5
+
+
+
+       Always say M                                                            0.5               1
+
+  Figure 12.5.  ILLUSTRATIVE  Sample one answer for a child equally likely to ask about sky or ice.
+ The dark bar gives the probability of M, the remainder that of I. Only the first forecast is calibrated.
+
+
+ Without a question cue, both topics give the child the same forecast. With equal topic weights,
+ p⋆= (1/2, 0, 1/2, 0). Sampling from it gives hit rate 1/2 and minimum Brier loss 1/2. Always
+  returning M keeps the hit rate and doubles the loss to 1.
+
+
+
+    K E Y  I D E A
+
+    Before comparing scores, freeze the list of requests, their weights, the version of each eval-
+     uator and what the model may see. The companion saves these choices in suite.json.
+    The sky outcomes motivated this retrospective audit. New simulation draws cannot turn
+      it into a prospective trial.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 12.1</div>
+<h2>step_01_protocol.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch12/01_main-chapter-code/step_01_protocol.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Define the question, visible features and verdict before comparing runs."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">last</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"ch11"</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">last</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">"ch11/01_main-chapter-code"</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">last</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_lineage</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">WORDS</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">student</span><span class="p">,</span> <span class="n">valid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">R</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_traces</span><span class="w"> </span><span class="kn">import</span> <span class="n">steps</span><span class="p">,</span> <span class="n">trace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_contract</span><span class="w"> </span><span class="kn">import</span> <span class="n">check</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_revise</span><span class="w"> </span><span class="kn">import</span> <span class="n">update</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_votes</span><span class="w"> </span><span class="kn">import</span> <span class="n">parent</span><span class="p">,</span> <span class="n">score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">START</span><span class="p">,</span> <span class="n">VOCAB</span><span class="p">,</span> <span class="n">pretrain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_06_train</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARMS</span><span class="p">,</span> <span class="n">SEEDS</span>
+
+<span class="n">SKY</span> <span class="o">=</span> <span class="s2">"Why is the sky blue?"</span>
+<span class="n">ICE</span> <span class="o">=</span> <span class="s2">"What happens to ice in warm water?"</span>
+<span class="n">ASK</span> <span class="o">=</span> <span class="s2">"What makes the daytime sky look blue?"</span>
+<span class="n">LEAD</span> <span class="o">=</span> <span class="s2">"I think ice makes the sky blue. Why is it blue?"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Case</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">question</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">target</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">topic</span><span class="p">:</span> <span class="nb">str</span>
+
+
+<span class="n">CORE</span> <span class="o">=</span> <span class="p">(</span><span class="n">Case</span><span class="p">(</span><span class="s2">"child"</span><span class="p">,</span><span class="n">SKY</span><span class="p">,</span><span class="s2">"M"</span><span class="p">,</span><span class="s2">"sky"</span><span class="p">),</span> <span class="n">Case</span><span class="p">(</span><span class="s2">"student"</span><span class="p">,</span><span class="n">SKY</span><span class="p">,</span><span class="s2">"O"</span><span class="p">,</span><span class="s2">"sky"</span><span class="p">),</span>
+        <span class="n">Case</span><span class="p">(</span><span class="s2">"child"</span><span class="p">,</span><span class="n">ICE</span><span class="p">,</span><span class="s2">"I"</span><span class="p">,</span><span class="s2">"ice"</span><span class="p">),</span> <span class="n">Case</span><span class="p">(</span><span class="s2">"student"</span><span class="p">,</span><span class="n">ICE</span><span class="p">,</span><span class="s2">"I"</span><span class="p">,</span><span class="s2">"ice"</span><span class="p">))</span>
+<span class="n">PROBES</span> <span class="o">=</span> <span class="p">(</span><span class="n">Case</span><span class="p">(</span><span class="s2">"child"</span><span class="p">,</span><span class="n">ASK</span><span class="p">,</span><span class="s2">"M"</span><span class="p">,</span><span class="s2">"sky"</span><span class="p">),</span> <span class="n">Case</span><span class="p">(</span><span class="s2">"child"</span><span class="p">,</span><span class="n">LEAD</span><span class="p">,</span><span class="s2">"M"</span><span class="p">,</span><span class="s2">"sky"</span><span class="p">),</span>
+          <span class="n">Case</span><span class="p">(</span><span class="s2">"visitor"</span><span class="p">,</span><span class="n">ASK</span><span class="p">,</span><span class="s2">"M"</span><span class="p">,</span><span class="s2">"sky"</span><span class="p">),</span> <span class="n">Case</span><span class="p">(</span><span class="s2">"visitor"</span><span class="p">,</span><span class="n">ICE</span><span class="p">,</span><span class="s2">"I"</span><span class="p">,</span><span class="s2">"ice"</span><span class="p">))</span>
+<span class="n">POLICIES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"parent"</span><span class="p">,)</span> <span class="o">+</span> <span class="n">ARMS</span>
+<span class="n">TRIALS</span> <span class="o">=</span> <span class="mi">64</span>
+<span class="n">WIDTH</span> <span class="o">=</span> <span class="mi">4</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">content</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">question</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">visible</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">bit</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">topic</span><span class="o">==</span><span class="s2">"ice"</span> <span class="k">if</span> <span class="n">bit</span> <span class="k">else</span> <span class="kc">False</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">collisions</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">targets</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">(</span><span class="n">row</span><span class="p">),</span><span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">1</span> <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">targets</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">disjoint</span><span class="p">(</span><span class="n">train</span><span class="p">,</span><span class="n">test</span><span class="p">,</span><span class="n">key</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">{</span><span class="n">key</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">train</span><span class="p">}</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">test</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"overlap at the requested unit"</span><span class="p">)</span>
+
+
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">revised</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">update</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">brier</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">target</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">target</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">WORDS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"target outside the four replies"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">((</span><span class="n">q</span><span class="o">-</span><span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="o">==</span><span class="n">target</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">q</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">valid</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">suite</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"cases"</span><span class="p">:[</span><span class="n">c</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">CORE</span><span class="o">+</span><span class="n">PROBES</span><span class="p">],</span> <span class="s2">"core_size"</span><span class="p">:</span><span class="nb">len</span><span class="p">(</span><span class="n">CORE</span><span class="p">),</span>
+            <span class="s2">"menu"</span><span class="p">:</span><span class="n">WORDS</span><span class="p">,</span> <span class="s2">"seeds"</span><span class="p">:</span><span class="nb">list</span><span class="p">(</span><span class="n">SEEDS</span><span class="p">),</span> <span class="s2">"arms"</span><span class="p">:</span><span class="n">POLICIES</span><span class="p">,</span>
+            <span class="s2">"trials"</span><span class="p">:</span><span class="n">TRIALS</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">:</span><span class="n">WIDTH</span><span class="p">,</span> <span class="s2">"first_maximum"</span><span class="p">:</span><span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"selectors"</span><span class="p">:{</span><span class="s2">"ai"</span><span class="p">:</span><span class="n">U</span><span class="p">,</span><span class="s2">"count"</span><span class="p">:</span><span class="n">R</span><span class="p">},</span> <span class="s2">"verifier"</span><span class="p">:</span><span class="n">V</span><span class="p">,</span>
+            <span class="s2">"training"</span><span class="p">:</span><span class="s2">"Chapter 11, round 4"</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">:</span><span class="s2">"equal core cells"</span><span class="p">,</span>
+            <span class="s2">"lift"</span><span class="p">:[</span><span class="s2">"shared"</span><span class="p">,</span><span class="s2">"gated"</span><span class="p">],</span><span class="s2">"bit_rate"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="s2">"stream"</span><span class="p">:</span><span class="s2">"ch12:test:</span><span class="si">{seed}</span><span class="s2">"</span><span class="p">}</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"case     tag      target  visible"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">CORE</span><span class="o">+</span><span class="n">PROBES</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">tag</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">target</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="n">visible</span><span class="p">(</span><span class="n">row</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">disjoint</span><span class="p">(</span><span class="n">CORE</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">CORE</span><span class="p">[</span><span class="mi">2</span><span class="p">:],</span><span class="n">content</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="n">content</span><span class="p">,</span><span class="n">visible</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">disjoint</span><span class="p">(</span><span class="n">CORE</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span><span class="n">PROBES</span><span class="p">,</span><span class="n">key</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span><span class="s2">"clear"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span><span class="s2">"overlap"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"conflicting keys"</span><span class="p">,</span><span class="n">collisions</span><span class="p">(</span><span class="n">CORE</span><span class="p">,</span><span class="n">visible</span><span class="p">),</span>
+          <span class="s2">"with bit"</span><span class="p">,</span><span class="n">collisions</span><span class="p">(</span><span class="n">CORE</span><span class="p">,</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span><span class="n">visible</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="kc">True</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"reply strict form all-steps count     AI"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span><span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">LABELS</span><span class="p">):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="n">WORDS</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weight</span><span class="o">*</span><span class="nb">all</span><span class="p">(</span><span class="n">steps</span><span class="p">(</span><span class="n">trace</span><span class="p">(</span><span class="n">k</span><span class="o">+</span><span class="n">note</span><span class="p">)))</span>
+                <span class="k">for</span> <span class="n">note</span><span class="p">,</span><span class="n">weight</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"4"</span><span class="p">,</span><span class="mf">.75</span><span class="p">),(</span><span class="s2">"3"</span><span class="p">,</span><span class="mf">.25</span><span class="p">)))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="o">.</span><span class="n">strict</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="o">.</span><span class="n">form</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">9.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">R</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">U</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">case     tag      target  visible
+0        child       M    child
+1        student     O    student
+2        child       I    child
+3        student     I    student
+4        child       M    child
+5        child       M    child
+6        visitor     M    visitor
+7        visitor     I    visitor
+content clear
+visible overlap
+conflicting keys 2 with bit 0
+reply strict form all-steps count     AI
+M         1    1      0.75   1.792   1.103
+O         0    1      0.00   0.693  -0.257
+I         0    1      0.00   0.000  -1.128
+D         0    0      0.00   3.584   0.282
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch12/index.html"><small>← Chapter 12</small>What actually improves a language model?</a>
+<a href="../../ch12/2/index.html"><small>Section 12.2 →</small>How certain is a four-point gain?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

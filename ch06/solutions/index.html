@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked solutions · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../../ch06/index.html">Chapter overview</a>
+<a href="../../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../../ch06/exercises/index.html"> Exercises</a><a href="../../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part"  href="../../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part"  href="../../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part"  href="../../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part"  href="../../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part"  href="../../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part"  href="../../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../../ch06/exercises/index.html">Exercises</a><a class="part" aria-current="page" href="../../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/coverage.html">Open lab 6 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=207">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/solutions/index.html">
+<div class="eyebrow">Chapter 6</div>
+<h1>Worked solutions</h1>
+
+<div class="inline section-links">
+<a href="../../labs/coverage.html">Lab 6 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch06/exercises/index.html#p204">6.1 · When the audience disappears</a><a href="../../ch06/solutions/index.html#p207">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p204">6.2 · One comparison connects the menu</a><a href="../../ch06/solutions/index.html#p207">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p204">6.3 · A majority cycle</a><a href="../../ch06/solutions/index.html#p207">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p204">6.4 · A cache that forgets the prompt</a><a href="../../ch06/solutions/index.html#p207">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p204">6.5 · Which reply should face the echo?</a><a href="../../ch06/solutions/index.html#p207">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p205">6.6 · A prefix that no longer cancels</a><a href="../../ch06/solutions/index.html#p208">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p205">6.7 · A minority vote under IPO</a><a href="../../ch06/solutions/index.html#p208">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p205">6.8 · An unseen reply after one vote</a><a href="../../ch06/solutions/index.html#p208">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p205">6.9 · A missing stop on both sides</a><a href="../../ch06/solutions/index.html#p208">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p205">6.10 · Sampling rows instead of votes</a><a href="../../ch06/solutions/index.html#p208">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p206">6.11 · Who chose the target?</a><a href="../../ch06/solutions/index.html#p209">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p206">6.12 · A bill for sixteen runs</a><a href="../../ch06/solutions/index.html#p209">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p206">6.13 · A policy assembled after training</a><a href="../../ch06/solutions/index.html#p209">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p206">6.14 · Two ways to average a conditional rate</a><a href="../../ch06/solutions/index.html#p209">Solution</a></div><div class="line"><a href="../../ch06/exercises/index.html#p206">6.15 · An apparent advantage for direct training</a><a href="../../ch06/solutions/index.html#p209">Solution</a></div></details>
+
+
+<section id="p207" class="sheet">
+<div class="line toolbar"><a href="#p207">Page 181</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=207">PDF ↗</a>
+<button data-zoom="../../sheets/p207.webp" data-title="Page 181 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 181. Text follows below." src="../../sheets/p207.webp" >
+<a href="../../ch06/exercises/index.html#p204" aria-label="Exercises · PDF page 204" title="Exercises · PDF page 204" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.6056%"></a><a href="../../ch06/exercises/index.html#p204" aria-label="Exercises · PDF page 204" title="Exercises · PDF page 204" style="left:3.5812%;top:20.5933%;width:92.8567%;height:1.6058%"></a><a href="../../ch06/exercises/index.html#p204" aria-label="Exercises · PDF page 204" title="Exercises · PDF page 204" style="left:3.5812%;top:34.3253%;width:92.8567%;height:1.6058%"></a><a href="../../ch06/exercises/index.html#p204" aria-label="Exercises · PDF page 204" title="Exercises · PDF page 204" style="left:3.5812%;top:50.0301%;width:92.8567%;height:1.6058%"></a><a href="../../ch06/exercises/index.html#p204" aria-label="Exercises · PDF page 204" title="Exercises · PDF page 204" style="left:3.5812%;top:63.7621%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch06/exercises/index.html#p204">Exercise 6.1</a>
+
+<a href="../../ch06/exercises/index.html#p204">Exercise 6.2</a>
+
+<a href="../../ch06/exercises/index.html#p204">Exercise 6.3</a>
+
+<a href="../../ch06/exercises/index.html#p204">Exercise 6.4</a>
+
+<a href="../../ch06/exercises/index.html#p204">Exercise 6.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Worked solutions
+
+
+
+6.1  When the audience disappears                                        Exercise on p. 178
+
+The plain reply wins three of four for the child and one of four for the student.  Pooling
+gives 4/8 = 1/2. A common prediction of 1/2 fits that aggregate exactly while missing each
+conditional fraction by 1/4 in opposite directions.
+
+
+
+6.2  One comparison connects the menu                                  Exercise on p. 178
+
+Each row’s Bernoulli loss is minimized at its empirical win fraction.  For wi ∝pi/qi the
+predicted odds are wi/wj. Take wI = 1. The two rows against I give wM = 6, wO = 2,
+consistent with wM/wO = 3. The bridge gives wD = wM/3 = 2. Connectivity determines all
+entries up to scale. Thus pi = qiwi/ Pj qjwj uniquely minimizes the loss and pD ≃0.008684.
+
+
+6.3  A majority cycle                                                         Exercise on p. 178
+The oriented margins sum to zero. Each edge contributes f(m) = 3 log(1 + em) −2m to the
+summed loss. Since f′′(m) = 3σ(m)σ(−m) &gt; 0, strict convexity and Jensen’s inequality give
+P f(m) ≥3f(0) with equality only at three zero margins. All three probabilities are then
+σ(0) = 1/2. For any 0 &lt; t &lt; 1 set pD = t and pi = qi(1 −t)/(1 −qD) elsewhere. Thus p = q
+is one of many minima.
+
+
+
+6.4  A cache that forgets the prompt                                      Exercise on p. 178
+
+The student’s M  is the child’s O and conversely. The cache reverses the reference odds.
+Write r = qM/qO in role order, the same for both readers. The student’s erroneous margin is
+log r −log(1/r) = 2 log r ≃1.19332. Score both M/O rows in both reader orders from empty
+caches. Require zero margins on both rows each time. Include the reader tag in the cache key.
+
+
+
+6.5  Which reply should face the echo?                                   Exercise on p. 178
+With a = eR(D) and b = eR(j), D wins with probability s = a/(a + b). The log likelihood
+derivative in R(D) is the win indicator minus s, giving information s(1 −s) = ab/(a + b)2.
+For b = 6, 2, 1 the count head (a = 36) gives 0.1224, 0.0499, 0.0263. The guard (a = 1)
+gives 0.1224, 0.2222, 0.2500. Choose M under count and I under guard. The minima are
+0.1224, 0.0499, 0.0263, so M maximizes the worst-case information.</div></details>
+</section>
+
+<section id="p208" class="sheet">
+<div class="line toolbar"><a href="#p208">Page 182</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=208">PDF ↗</a>
+<button data-zoom="../../sheets/p208.webp" data-title="Page 182 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 182. Text follows below." src="../../sheets/p208.webp" loading="lazy">
+<a href="../../ch06/exercises/index.html#p205" aria-label="Exercises · PDF page 205" title="Exercises · PDF page 205" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.6056%"></a><a href="../../ch06/exercises/index.html#p205" aria-label="Exercises · PDF page 205" title="Exercises · PDF page 205" style="left:3.5812%;top:22.5662%;width:92.8567%;height:1.6056%"></a><a href="../../ch06/exercises/index.html#p205" aria-label="Exercises · PDF page 205" title="Exercises · PDF page 205" style="left:3.5812%;top:34.3253%;width:92.8567%;height:1.6058%"></a><a href="../../ch06/exercises/index.html#p205" aria-label="Exercises · PDF page 205" title="Exercises · PDF page 205" style="left:3.5812%;top:50.0301%;width:92.8567%;height:1.6058%"></a><a href="../../ch06/exercises/index.html#p205" aria-label="Exercises · PDF page 205" title="Exercises · PDF page 205" style="left:3.5812%;top:63.7621%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch06/exercises/index.html#p205">Exercise 6.6</a>
+
+<a href="../../ch06/exercises/index.html#p205">Exercise 6.7</a>
+
+<a href="../../ch06/exercises/index.html#p205">Exercise 6.8</a>
+
+<a href="../../ch06/exercises/index.html#p205">Exercise 6.9</a>
+
+<a href="../../ch06/exercises/index.html#p205">Exercise 6.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which gradient reaches the policy?
+
+
+
+6.6  A prefix that no longer cancels                                        Exercise on p. 179
+
+Both replies begin with H. Its log ratio occurs once with each sign. Only the fork odds remain,
+independent of the root. The two denominators leave 1/6 −1/7 = 1/42 on the opening log
+ratio. An M win now pushes p(H) up since the loss decreases with the margin and its descent
+direction at the root is a positive multiple of ∇log p(H).
+
+
+
+6.7  A minority vote under IPO                                             Exercise on p. 179
+
+DPO fits σ(0.1m) = 3/4, hence m = 10 log 3 ≃10.9861. For IPO the reversed vote targets
+−5 in this orientation. The sum 3(m −5)2 + (m + 5)2 has derivative 8m −20, giving m = 2.5.
+Both objectives are strictly convex in m. At 6.8 DPO still pushes up and IPO pushes down.
+
+
+
+6.8  An unseen reply after one vote                                        Exercise on p. 179
+
+Set h = q(H) and d = q(D | H). At zero margin the loss slope is −1/2. Half the score
+difference in order H, O, I then M, D gives the step direction 12(1, −1, 0, d, −d).  Its inner
+products with the two decision scores on D give (1 −h + qO)/2 for log p(H) and −d(1 −d)
+for log p(D | H). Their sum is +0.34081 to five decimals. For small positive steps, D gains
+mass while the conditional repeat rate falls.
+
+
+
+6.9  A missing stop on both sides                                          Exercise on p. 179
+
+On the conditioned tree every final stop is forced, with log probability zero.  In a test on
+unrestricted M/O scores set the stop probability after around to 1/4 in both models. Raise
+it to 1/2 in p alone, rescaling the other tokens in that row. The correct mMO rises by log 2.
+The broken routine reports no change.
+
+
+
+6.10  Sampling rows instead of votes                                      Exercise on p. 179
+
+For a row with n decisive votes multiply its gradient by 3n/14. Averaging these three vectors
+uniformly gives the expanded vote mean since 4 + 7 + 3 = 14. Compare every coordinate with
+the mean of 14 individual gradients at a perturbed policy. At p = q every vote costs log 2, so any
+normalized weights agree on loss. Yet the correct opening gradient is (−1 −5/2)/14 = −1/4,
+versus (−1/4 −5/14)/3 without weighting.</div></details>
+</section>
+
+<section id="p209" class="sheet">
+<div class="line toolbar"><a href="#p209">Page 183</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=209">PDF ↗</a>
+<button data-zoom="../../sheets/p209.webp" data-title="Page 183 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 183. Text follows below." src="../../sheets/p209.webp" loading="lazy">
+<a href="../../ch06/exercises/index.html#p206" aria-label="Exercises · PDF page 206" title="Exercises · PDF page 206" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.6056%"></a><a href="../../ch06/exercises/index.html#p206" aria-label="Exercises · PDF page 206" title="Exercises · PDF page 206" style="left:3.5812%;top:22.5662%;width:92.8567%;height:1.5803%"></a><a href="../../ch06/exercises/index.html#p206" aria-label="Exercises · PDF page 206" title="Exercises · PDF page 206" style="left:3.5812%;top:36.2981%;width:92.8567%;height:1.6058%"></a><a href="../../ch06/exercises/index.html#p206" aria-label="Exercises · PDF page 206" title="Exercises · PDF page 206" style="left:3.5812%;top:52.003%;width:92.8567%;height:1.6056%"></a><a href="../../ch06/exercises/index.html#p206" aria-label="Exercises · PDF page 206" title="Exercises · PDF page 206" style="left:3.5812%;top:63.7621%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch06/exercises/index.html#p206">Exercise 6.11</a>
+
+<a href="../../ch06/exercises/index.html#p206">Exercise 6.12</a>
+
+<a href="../../ch06/exercises/index.html#p206">Exercise 6.13</a>
+
+<a href="../../ch06/exercises/index.html#p206">Exercise 6.14</a>
+
+<a href="../../ch06/exercises/index.html#p206">Exercise 6.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Comparing complete pipelines
+
+
+
+6.11  Who chose the target?                                                Exercise on p. 180
+
+Yes. Both Gibbs laws have pi/qi proportional to (6, 2, 1) on M, O, I. The fourth strength is
+36 for count and 1 for guard. Their echo masses are 0.13621 and 0.00436, yet both attain
+the same minimum pair loss. A smaller count gap can reflect only closer agreement on the
+unobserved fourth strength.
+
+
+
+6.12  A bill for sixteen runs                                                  Exercise on p. 180
+
+There are 16·16·32 = 8,192 draws, 32,768 reply occurrences and 32,768/8 = 4,096 optimizer
+steps. Generation uses 49,152 to 57,344 tokens. The exact count adds the realized number of
+echoes to the lower bound. Saved lengths are policy expectations. Count the sampled echoes
+or replay the draws.
+
+
+
+6.13  A policy assembled after training                                    Exercise on p. 180
+Writing log gi = K−1 Pk log p(k)i  −log Z, the common normalizer cancels. Thus mij(g) is
+the mean of mij(p(k)). For a win of i the loss log(1 + e−mij) has positive second derivative
+σ(mij)σ(−mij). Apply Jensen’s inequality per vote and sum. Equality holds exactly when
+every observed edge has the same margin across runs. The runs can still differ in pD by
+rescaling the other three probabilities together.
+
+
+
+6.14  Two ways to average a conditional rate                            Exercise on p. 180
+
+Let h = p(H) and c = p(M | H). Chapter 5 gives ¯c = 0.50. Pooling weights runs by visits to
+H and gives hc/¯h = (0.04 + 0.09)/(0.4 + 0.1) = 0.26. The difference is Cov(h, c)/¯h under
+the uniform law on runs. The two agree exactly at zero covariance.
+
+
+
+6.15  An apparent advantage for direct training                         Exercise on p. 180
+
+Fix the tree, q, votes, unit price and hit rule. Let a, b be DPO and count PPO hits. Exact
+count and guard optima give c = 0.70152 and g = 0.80860 by changing only R(D). Write
+a −b = (a −g) + (g −c) + (c −b). The middle term isolates the scorer, the last measures
+PPO’s hit discrepancy and the first compares DPO to the guard. Pair PPO runs by seed with
+512 draws and 256 updates per rule. Report each PPO policy’s KL to its own optimum for
+objective error and score DPO against both. DPO uses 256 updates with no fresh draws.</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch06/exercises/index.html"><small>← Chapter 6</small>Exercises</a>
+<a href="../../ch07/index.html"><small>Chapter 7 →</small>Reinforcement learning without a critic</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

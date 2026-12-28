@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Which reply survives search? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#1a1428; --purple:#34147e; --teal:#006b62; --slate:#595464;
+  --line:#dcd6e8; --wash:#f3f0fb; --red:#a23752; --blue:#145ca5;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#faf9fc; color:var(--ink); font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:1100px; margin:auto; padding:20px 30px 44px }
+header { display:flex; align-items:center; justify-content:space-between; color:var(--purple); font-size:14px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+header b { letter-spacing:.1em; margin-right:12px }
+h1,h2,p { margin:0 }
+h1 { font-size:36px; font-size:clamp(29px,3.5vw,40px); line-height:1.15; letter-spacing:-.035em; margin:20px 0 9px }
+h2 { font-size:20px; letter-spacing:-.015em; line-height:1.3; margin-bottom:6px }
+#intro { max-width:950px }
+section { background:white; border:1px solid var(--line); border-radius:14px; margin-top:16px }
+.pad,.finding { padding:16px 20px }
+.finding { background:var(--wash); border-top:1px solid var(--line); border-radius:0 0 13px 13px }
+.note,thead th { font-size:14px; color:var(--slate) }
+.controls { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:14px 0 }
+button,select { box-sizing:border-box; width:auto; color:var(--purple); background:white; border:1px solid #bcb3d1; border-radius:7px; min-height:38px; font:600 14px system-ui,sans-serif; cursor:pointer; padding:5px 8px; min-width:0 }
+.controls button { width:100% }
+button:hover,select:hover { border-color:var(--purple); background:var(--wash) }
+button[aria-pressed="true"] { color:white; background:var(--purple); border-color:var(--purple) }
+button:disabled { opacity:.48; cursor:default }
+select { font-size:16px }
+:focus-visible { outline:3px solid #006b94; outline-offset:2px }
+.tray { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 0 }
+.tray div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:355px; max-width:100% }
+.tray button { width:100%; padding:5px 2px }
+.tray p { flex-shrink:0 }
+table { width:100%; border-collapse:collapse; font-size:15px; text-align:right }
+th,td { padding:7px 6px; font-weight:400 }
+th:first-child { text-align:left }
+thead th { border-bottom:1px solid var(--line) }
+tbody tr+tr { border-top:1px solid #efecf5 }
+#traces th,#traces td { vertical-align:top }
+#traces th { width:12% }
+#traces th:first-child { padding-left:0 }
+#traces td:nth-child(2),#traces td:nth-child(3) { width:19% }
+#traces td:nth-child(4) { width:33% }
+#steps th,#traces td { text-align:left }
+#traces .move { display:block; font-size:14px; min-height:24px; overflow-wrap:anywhere }
+#traces select { margin:0 0 4px; padding-left:4px; width:100% }
+#traces .nth { color:var(--slate); display:block; font-size:12px }
+.marks { display:flex; gap:8px; align-items:center; margin:3px 0 }
+.score { display:inline-block; position:relative; color:var(--purple); background:#f3f0fb; min-width:62px; padding:2px 6px 6px; font-size:14px; text-align:center; font-weight:600; border-radius:4px; overflow:hidden }
+.score i { display:block; position:absolute; left:0; bottom:0; height:3px; background:var(--purple) }
+.yes,.no { font-weight:600; font-size:14px }
+.yes { color:var(--teal) }
+.no { color:var(--red) }
+#traces .yes,#traces .no { white-space:nowrap }
+#traces td:last-child { vertical-align:middle }
+#traces td:last-child .yes,#traces td:last-child .no { display:block }
+.how { margin-top:9px }
+details { margin-top:12px }
+summary { cursor:pointer; font-weight:600; color:var(--purple) }
+details p { margin-top:9px }
+#rules { margin-top:10px }
+#rules th[scope=row] { font-weight:600; color:var(--purple) }
+#rules tr.focus { background:var(--wash) }
+#rules td { white-space:nowrap }
+#rules td:nth-child(3) { font-weight:600 }
+#rules small { display:block; font-size:12px }
+#rules caption { text-align:left; padding-bottom:7px; font-weight:600 }
+select#method { width:100%; margin-top:5px }
+.knobs { display:grid; grid-template-columns:1fr 1.5fr; align-items:start; gap:24px; margin:15px 0 6px }
+.knobs label { font-weight:600; color:var(--purple); font-size:15px }
+input[type=range] { accent-color:var(--purple); cursor:pointer; width:100%; margin:5px 0 0; height:38px }
+figure { margin:12px 0 0; display:grid; grid-template-columns:minmax(0,2fr) minmax(210px,1fr); gap:20px; align-items:center }
+#chart svg { width:100%; display:block; overflow:visible; font-family:inherit }
+figcaption { display:grid; gap:5px }
+.metric { display:flex; gap:8px; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line) }
+.metric:first-child { color:var(--blue) }
+.metric:nth-child(2) { color:var(--purple) }
+.metric:nth-child(3) { color:var(--teal) }
+.metric span { font-size:14px; font-weight:600 }
+.metric b { font-size:22px; letter-spacing:-.02em }
+#expected { margin-top:5px }
+#menu th,#menu td { text-align:left }
+#menu td:last-child,#menu th:last-child { text-align:right }
+@media(max-width:900px) {
+  main { padding:14px 16px 30px }
+  #traces .move { font-size:13px }
+  .pad,.finding { padding:13px }
+  .marks { gap:6px }
+  figure { grid-template-columns:minmax(0,1fr) 225px; gap:10px }
+  .metric b { font-size:19px }
+}
+@media(max-width:760px) {
+  main { padding:12px 9px 28px }
+  .pad,.finding { padding:13px 11px }
+  .controls { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .tray { flex-wrap:wrap }
+  .tray div { gap:4px }
+  #steps { display:none }
+  #traces,#traces tbody { display:block }
+  #traces tr { display:grid; grid-template-columns:75px minmax(0,1fr); column-gap:12px; row-gap:6px; padding:12px 0 }
+  #traces tr:first-child { padding-top:2px }
+  #traces tr th,#traces tr td:nth-child(n) { width:auto; padding:0 }
+  #traces th { grid-row:1/3; grid-column:1 }
+  #traces td:not(:last-child) { grid-column:2; display:flex; align-items:center; justify-content:space-between; font-size:13px }
+  #traces td:last-child { grid-column:1; grid-row:3; text-align:left }
+  #traces td:nth-child(4) { grid-row:3 }
+  #traces .move { min-height:0; margin-right:5px }
+  #traces .marks { flex-shrink:0 }
+  figure { display:block }
+  figcaption { margin:6px 0 10px }
+  .knobs { gap:12px }
+  #rules { font-size:14px }
+  th,td { padding:6px 4px }
+}
+@media(max-width:530px) {
+  header { font-size:12px }
+  header b { display:none }
+  body { font-size:15px }
+  .note,#menu,thead th,button { font-size:13px }
+  .knobs { grid-template-columns:1fr; gap:7px }
+  #rules,.yes,.no { font-size:12px }
+  #rules td:nth-child(3) small { display:block }
+  #rules td,#rules th { padding:7px 2px }
+  #traces tr { column-gap:9px; grid-template-columns:68px minmax(0,1fr) }
+  #traces td:not(:last-child) { align-items:flex-start; flex-direction:column }
+  #traces .score { font-size:13px; min-width:58px }
+  #traces .move { color:var(--ink); font-weight:500 }
+  #traces .marks { gap:10px }
+  .tray div { width:100% }
+  .tray button { padding:4px 0 }
+  .controls { gap:5px }
+}
+@media(max-width:365px) {
+  #rules,#rules .yes,#rules .no,#rules thead th,#rules small { font-size:12px }
+  #rules td,#rules th { padding-inline:1px }
+  #rules th[scope=row] { width:23% }
+  .tray button { font-size:12px }
+  .pad,.finding { padding:12px 8px }
+}
+select { height:40px }
+</style>
+</head>
+<body>
+<main>
+<header><span><b>SAIM</b> Post-Training from Scratch</span><span>Chapter 9</span></header>
+<h1>Which reply survives search?</h1>
+<p id="intro">Use each word of <b>Air spreads blue light around</b> once, then stop. After the first word, jot down how many cards remain. Can a reply pass Chapter 8’s verifier after a mistake in that note?</p>
+<noscript>Enable JavaScript to run this experiment offline.</noscript>
+<section aria-labelledby="stepTitle">
+  <div class="pad">
+    <h2 id="stepTitle">1. Inspect the three moves</h2>
+    <p class="note">Choose a sample pool or edit a draw. The digit gives the inventory note N<sub>left</sub>. M3 is the original sentence with “3 left.” D4 repeats “Air” after reporting “4 left.” All replies include a stop.</p>
+    <div class="controls" role="group" aria-label="Example candidate pools">
+      <button type="button" id="pair">M3 against D4</button>
+      <button type="button" id="chapter">Chapter 9 pool</button>
+      <button type="button" id="repair">Correct the note</button>
+      <button type="button" id="empty">No legal play</button>
+    </div>
+    <table aria-label="Step predictions and local verdicts for each reply">
+      <thead id="steps"><tr><th scope="col">Draw</th><th scope="col">1 · Open and count</th><th scope="col">2 · Next card</th><th scope="col">3 · Play the remaining cards</th><th scope="col">Final / all steps</th></tr></thead>
+      <tbody id="traces"></tbody>
+    </table>
+    <div class="tray">
+      <p class="note" id="poolCost" role="status"></p>
+      <div><button type="button" id="add">+ Add draw</button><button type="button" id="remove">− Last draw</button><button type="button" id="swap">⇄ Reverse</button></div>
+    </div>
+    <p class="note how">Purple bars show fitted step scores from 0 to 1. Pass and fail are local checks. The final verifier sees only the words and the stop. The whole process passes when all three moves pass.</p>
+    <details>
+      <summary>How can the last move pass after an error?</summary>
+      <p>Move 1 checks that the first word belongs to the card and the note says four remain. Move 2 requires a distinct second word on the card. Remove each of those two words once if available. Move 3 compares the suffix with the remaining cards. In D4, the second “Air” uses up nothing. The suffix can still be exactly right.</p>
+      <p>The process reward model (PRM) sees a simpler cue at each move. It checks whether the note says four, whether the first two words differ and whether the reply ends in “around.” For a true cue its fitted scores are 7/8, 4/7 and 6/7, respectively. False cues receive 1/4, 1/5 and 1/5. A score can be high on an invalid move.</p>
+    </details>
+  </div>
+  <p class="finding" id="pairResult" role="status"></p>
+</section>
+<section aria-labelledby="pickTitle">
+  <div class="pad">
+    <h2 id="pickTitle">2. Keep the pool and change the selector</h2>
+    <p class="note">Each row returns one draw. The earliest top score wins. Plurality counts votes for each distinct string of words, ignoring the notes. It returns the first occurrence of the winning string with its original note.</p>
+    <table id="rules" aria-label="Selections on the edited pool">
+      <thead><tr><th scope="col">Selector</th><th scope="col">Top score</th><th scope="col">Winner</th><th scope="col">Final</th><th scope="col">All steps</th><th scope="col">Cost</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p class="note how">Each generated word, stop, note and scoring call costs one unit. Voting adds no scoring calls. Count, the outcome model (ORM) and verifier V add one per reply. Every PRM row (last, minimum or product) uses all three scores, even when it keeps only the last. Offline audits are free.</p>
+    <details>
+      <summary>What did each selector learn?</summary>
+      <p>Chapter 3’s count head pays log 6 per “Air” and log 2 per “Rayleigh.” The outcome model predicts 4/7 for a reply ending in “around” and 1/5 otherwise. The last PRM score ties the same replies, at different values. V tests the word counts exactly.</p>
+      <p>The PRM minimum uses the lowest step score. The product multiplies all three. It is a ranking heuristic here. To obtain a joint probability by the chain rule, each factor must condition on the earlier successes using consistent evidence.</p>
+    </details>
+  </div>
+  <p class="finding" role="status" id="decision"></p>
+</section>
+<section aria-labelledby="searchTitle">
+  <div class="pad">
+    <h2 id="searchTitle">3. What changes with more attempts?</h2>
+    <p class="note">Now draw a fresh pool independently from the fixed SFT menu. Each note says four with probability ¾, independently of the words. The chart averages over all possible pools. Editing the examples above leaves these probabilities fixed.</p>
+    <div class="knobs">
+      <label for="method">Selector<select id="method"></select></label>
+      <div><label for="draws">Attempts per pool N</label> · <output id="n" for="draws">8</output>
+        <input id="draws" type="range" min="1" max="16" step="1" value="8">
+      </div>
+    </div>
+    <figure>
+      <div id="chart"></div>
+      <figcaption aria-live="polite">
+        <div class="metric"><span>Pool contains M · h<sub>N</sub></span><b id="coverage"></b></div>
+        <div class="metric"><span>Selected M · S<sub>N</sub></span><b id="selected"></b></div>
+        <div class="metric"><span>Selected M4</span><b id="sound"></b></div>
+        <p class="note" id="expected"></p>
+      </figcaption>
+    </figure>
+    <p class="note">Vertical axis · probability of success. Horizontal axis · independent attempts. From top to bottom, the curves show coverage (blue dashed), final success (solid purple) and process success (teal dotted). The blue area shows missed legal replies. The lavender area shows legal selections with a faulty note. Lines coincide when the corresponding gap is zero.</p>
+    <details>
+      <summary>Check the sampling law</summary>
+      <table id="menu" aria-label="Fixed four-reply distribution">
+        <thead><tr><th scope="col">ID</th><th scope="col">Reply before stop</th><th scope="col">SFT probability</th></tr></thead>
+        <tbody id="paths"></tbody>
+      </table>
+      <p>These four replies carry 4.96% of the unrestricted SFT mass. Conditional on this menu only M passes. With N attempts, coverage is 1 − (1 − q<sub>M</sub>)<sup>N</sup>. Count puts every D above every M. Its chance of choosing M is (1 − q<sub>D</sub>)<sup>N</sup> − (1 − q<sub>D</sub> − q<sub>M</sub>)<sup>N</sup>.</p>
+      <p>For any fixed score, a tied tier wins with the probability of drawing no higher score minus the probability of drawing only lower scores. The first member of that tier has the conditional distribution within it. For voting, sum over the four reply counts. Tied leaders have equal counts and each is equally likely to appear first.</p>
+    </details>
+  </div>
+  <p class="finding" role="status" id="gap"></p>
+</section>
+</main>
+<script id="model">
+"use strict";
+const words = {M:"Air spreads blue light around", O:"Rayleigh scattering favors shorter wavelengths",
+               I:"Ice melts in warm water", D:"Air Air spreads blue light around"};
+const q = {M:0.5348662340443653, O:0.29452309805644433, I:0.15330198031268283, D:0.01730868758650756};
+const poolExamples = {pair:["M3","D4"], chapter:["D4","M3","O4","O3"],
+                      repair:["M4","D4"], empty:["O4","I3","D4"]};
+const names = {vote:"Plurality", count:"Count", orm:"ORM", last:"PRM last", least:"PRM min",
+               product:"PRM product", strict:"Verifier V"};
+const calls = {vote:0,count:1,orm:1,last:3,least:3,product:3,strict:1};
+const sum = xs=>xs.reduce((s,x)=>s+x,0);
+const same = (a,b)=>[...a].sort().join(" ")===[...b].sort().join(" ");
+const card = words.M.split(" ");
+function trace(id) {
+  const [leaf,number]=id, note=Number(number);
+  const text=words[leaf].split(" ");
+  const [first,second,...tail]=text;
+  const left=card.slice();
+  function take(word) {
+    const i=left.indexOf(word);
+    if(i<0)return false;
+    left.splice(i,1);
+    return true;
+  }
+  const local=[take(first)&&note===4,take(second),same(tail,left)];
+  const around=text.at(-1)==="around";
+  const values=[note===4 ? 7/8 : 1/4,first!==second ? 4/7 : 1/5,around ? 6/7 : 1/5];
+  // A stop is present on every path. The note costs one extra draw.
+  const cost=text.length+2;
+  const final=same(text,card);
+  const count=sum(text.map(x=>x==="Air" ? 1.7917594692280547 : x==="Rayleigh" ? 0.6931471805599451 : 0));
+  const ratings={count,orm:around ? 4/7 : 1/5,last:values[2],least:Math.min(...values),
+                 product:values.reduce((x,y)=>x*y,1),strict:Number(final)};
+  return {id,leaf,note,cost,parts:[first+" · "+note+" left",second,tail.join(" ")],
+          local,values,ratings,final,sound:local.every(Boolean),p:q[leaf]*(note===4 ? .75 : .25)};
+}
+const menu=Object.keys(q).flatMap(k=>[trace(k+"4"),trace(k+"3")]);
+const records=Object.fromEntries(menu.map(x=>[x.id,x]));
+function select(pool,key) {
+  const scores=pool.map(x=>key==="vote" ? pool.filter(y=>y.leaf===x.leaf).length : x.ratings[key]);
+  const top=Math.max(...scores);
+  const index=scores.indexOf(top);
+  // A second vote for the leading string does not create a second leader.
+  const tied=scores.some((score,i)=>i!==index && score===top &&
+    (key!=="vote" || pool[i].leaf!==pool[index].leaf));
+  return {index,top,winner:pool[index],tied,
+          cost:sum(pool.map(x=>x.cost))+pool.length*calls[key]};
+}
+const fact=[1];
+for(let i=1;i<=16;i++)fact.push(i*fact[i-1]);
+function plurality(n) {
+  // Condition on the histogram. Earliest tied leader is uniform by symmetry.
+  let win=0;
+  for(let m=1;m<=n;m++)for(let o=0;o<=n-m;o++)for(let i=0;i<=n-m-o;i++) {
+    const d=n-m-o-i;
+    const sizes=[m,o,i,d];
+    if(m<Math.max(...sizes))continue;
+    const mass=fact[n]*q.M**m*q.O**o*q.I**i*q.D**d/(fact[m]*fact[o]*fact[i]*fact[d]);
+    win+=mass/sizes.filter(t=>t===m).length;
+  }
+  return win;
+}
+function law(key,n) {
+  const coverage=1-(1-q.M)**n;
+  let hit=0,sound=0;
+  if(key==="vote") {
+    hit=plurality(n);
+    sound=.75*hit;
+  } else {
+    for(const score of new Set(menu.map(x=>x.ratings[key]))) {
+      const tier=menu.filter(x=>x.ratings[key]===score);
+      const mass=sum(tier.map(x=>x.p));
+      const below=sum(menu.filter(x=>x.ratings[key]<score).map(x=>x.p));
+      const wins=(below+mass)**n-below**n;
+      for(const x of tier) {
+        if(x.final)hit+=wins*x.p/mass;
+        if(x.sound)sound+=wins*x.p/mass;
+      }
+    }
+  }
+  return {coverage,hit,sound,cost:n*(7+q.D+calls[key])};
+}
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(3);
+const pct=x=>x>.9999 && x<1?">99.99%":(100*x).toFixed(2)+"%";
+const verdict=(ok,label="")=>'<span class="'+(ok?"yes":"no")+'">'+label+(ok?"Pass":"Fail")+'</span>';
+let ids;
+function drawRow(i) {
+  const t=records[ids[i]];
+  const moves=t.parts.map((part,j)=>
+    '<td><span class="move">'+part+'</span><div class="marks">'+
+    '<span class="score" aria-label="Step '+(j+1)+' score '+fmt(t.values[j])+'">'+fmt(t.values[j])+
+    '<i style="width:'+100*t.values[j]+'%"></i></span>'+verdict(t.local[j])+'</div></td>').join("");
+  el("steps"+i).innerHTML='<th scope="row"><label class="nth" for="draw'+i+'">Draw '+(i+1)+
+    '</label><select id="draw'+i+'">'+menu.map(x=>'<option>'+x.id+'</option>').join("")+
+    '</select></th>'+moves+'<td>'+verdict(t.final,"V · ")+verdict(t.sound,"All · ")+'</td>';
+  const picker=el("draw"+i);
+  picker.value=t.id;
+  picker.addEventListener("change",()=>{
+    ids[i]=picker.value;
+    drawRow(i);
+    el("draw"+i).focus();
+    calculate();
+  });
+}
+function load(codes) {
+  ids=codes.slice();
+  el("traces").innerHTML=ids.map((_,i)=>'<tr id="steps'+i+'"></tr>').join("");
+  ids.forEach((_,i)=>drawRow(i));
+  calculate();
+}
+function calculate() {
+  const pool=ids.map(id=>records[id]);
+  for(const [id,list] of Object.entries(poolExamples))
+    el(id).setAttribute("aria-pressed",String(ids.join()===list.join()));
+  el("add").disabled=ids.length===8;
+  el("remove").disabled=el("swap").disabled=ids.length===1;
+  const valid=pool.filter(x=>x.final).length, sound=pool.filter(x=>x.sound).length;
+  el("poolCost").textContent=ids.length+" of 8 slots · "+sum(pool.map(x=>x.cost))+" generation units";
+  el("pairResult").textContent=!valid ?
+    "No draw passes the final check. Even a perfect selector must return a failing answer." :
+    valid>sound ? "M3 plays the right words after a mistaken count. The verifier accepts "+valid+" of "+ids.length+" draws. "+(sound ? "All three steps pass on "+sound+" of "+ids.length+"." : "No draw passes all three steps.") :
+    "Every legal reply here has a correct note. Change an M4 to M3 to separate final success from valid steps.";
+  const picks={};
+  el("results").innerHTML=Object.entries(names).map(([key,title])=>{
+    const a=picks[key]=select(pool,key);
+    const top=key==="vote"||key==="strict" ? a.top : fmt(a.top);
+    return '<tr'+(key===el("method").value?' class="focus"':'')+'><th scope="row">'+title+
+      '</th><td>'+top+(a.tied?'<small>tied</small>':'')+'</td><td>'+a.winner.id+
+      '<small>draw '+(a.index+1)+'</small></td><td>'+verdict(a.winner.final)+'</td><td>'+
+      verdict(a.winner.sound)+'</td><td>'+a.cost+'</td></tr>';
+  }).join("");
+  const a=picks.least,b=picks.product;
+  const winningScore=s=>s.winner.id+" ("+fmt(s.top)+")";
+  let summary="The minimum picks "+winningScore(a)+". The product picks "+winningScore(b)+". ";
+  if(a.winner.id==="M3" && b.winner.id==="D4")
+    summary+="D4’s higher first score more than offsets its weaker second score under multiplication. Try correcting M3’s note.";
+  else if(!valid)summary+="A new draw could improve coverage. Reranking alone cannot.";
+  else if(a.index===b.index)summary+="They agree on this pool. Try M3 against D4 to separate the two rules.";
+  else summary+="The two reductions reward different combinations of step scores.";
+  el("decision").textContent=summary;
+}
+const curves=Object.fromEntries(Object.keys(names).map(key=>[key,Array.from({length:16},(_,i)=>law(key,i+1))]));
+function chart() {
+  const key=el("method").value,n=Number(el("draws").value);
+  const rows=curves[key],s=rows[n-1];
+  el("n").textContent=n;
+  el("coverage").textContent=pct(s.coverage);
+  el("selected").textContent=pct(s.hit);
+  el("sound").textContent=pct(s.sound);
+  el("expected").textContent="Mean cost "+s.cost.toFixed(2)+" units for "+n+" attempt"+(n===1?"":"s")+".";
+  const small=el("chart").clientWidth<440;
+  const width=small ? 335 : 530, height=small ? 198 : 230;
+  const x=i=>44+(width-58)*i/15, y=p=>height-28-(height-45)*p;
+  const path=k=>rows.map((v,i)=>x(i)+","+y(v[k])).join(" ");
+  let svg='<svg viewBox="0 0 '+width+" "+height+'" role="img" aria-label="'+names[key]+
+    ' from one to sixteen attempts" font-size="'+(small ? 13 : 14)+'" fill="#595464">';
+  for(const p of [0,.25,.5,.75,1]) {
+    svg+='<line x1="44" x2="'+x(15)+'" y1="'+y(p)+'" y2="'+y(p)+'" stroke="#ddd8e9"/>'+
+      '<text text-anchor="end" x="39" y="'+(y(p)+4)+'">'+100*p+'%</text>';
+  }
+  for(const i of [0,3,7,11,15])
+    svg+='<text text-anchor="middle" x="'+x(i)+'" y="'+(height-8)+'">'+(i+1)+'</text>';
+  for(const [upper,lower,color] of [["coverage","hit","#e0f0ff"],["hit","sound","#efebfa"]])
+    svg+='<polygon fill="'+color+'" points="'+path(upper)+" "+path(lower).split(" ").reverse().join(" ")+'"/>';
+  svg+='<line stroke="#595464" stroke-dasharray="3 3" x1="'+x(n-1)+'" x2="'+x(n-1)+
+    '" y1="'+y(0)+'" y2="'+y(1)+'"/>';
+  for(const [k,c,d] of [["hit","#34147e",""],["coverage","#145ca5","7 4"],["sound","#006b62","2 3"]])
+    svg+='<polyline stroke="'+c+'" stroke-width="2.6" stroke-dasharray="'+(d||"none")+
+      '" fill="none" points="'+path(k)+'"/>';
+  for(const [k,c,r] of [["coverage","#145ca5",6],["hit","#34147e",4.5],["sound","#006b62",3]])
+    svg+='<circle cx="'+x(n-1)+'" cy="'+y(s[k])+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1"/>';
+  el("chart").innerHTML=svg+"</svg>";
+  const gap=s.coverage-s.hit;
+  const lost=gap<.00005?"less than 0.005":(100*gap).toFixed(2);
+  el("gap").textContent="One fresh draw passes "+pct(q.M)+" of the time. "+
+    (n===1 ? "Every selector returns that one draw." : key==="count" ?
+      "Count misses "+lost+" percentage points of coverage. A single D outranks every M. Compare five attempts with sixteen." :
+      gap<1e-12 ? names[key]+" returns a legal reply whenever one appears in this menu." :
+      names[key]+" misses "+lost+" percentage points of coverage. Compare the same budget in attempts with verifier V.");
+}
+el("method").innerHTML=Object.entries(names).map(([key,title])=>'<option value="'+key+'">'+title+'</option>').join("");
+el("method").value="count";
+el("method").addEventListener("change",()=>{ calculate();chart(); });
+el("draws").addEventListener("input",chart);
+el("paths").innerHTML=Object.keys(q).map(k=>'<tr><th scope="row">'+k+'</th><td>'+words[k]+'</td><td>'+pct(q[k])+'</td></tr>').join("");
+for(const [id,pool] of Object.entries(poolExamples))el(id).addEventListener("click",()=>load(pool));
+el("add").addEventListener("click",()=>{ if(ids.length<8)load(ids.concat("M4")); });
+el("remove").addEventListener("click",()=>{ if(ids.length>1)load(ids.slice(0,-1)); });
+el("swap").addEventListener("click",()=>load(ids.slice().reverse()));
+window.addEventListener("resize",chart);
+load(poolExamples.pair);
+chart();
+</script>
+</body>
+</html>

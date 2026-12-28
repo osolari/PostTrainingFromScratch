@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 12 sections</summary>
+<a href="../../ch12/index.html">Chapter overview</a>
+<a href="../../ch12/1/index.html">12.1 What exactly should improve?</a><a href="../../ch12/2/index.html">12.2 How certain is a four-point gain?</a><a href="../../ch12/3/index.html">12.3 When does a better policy give a worse answer?</a><a href="../../ch12/4/index.html">12.4 When is it worth training?</a><a href="../../ch12/5/index.html">12.5 Did the model learn something new?</a><a href="../../ch12/6/index.html">12.6 Which change would we keep?</a><a href="../../ch12/exercises/index.html"> Exercises</a><a href="../../ch12/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch12/index.html">Chapter 12<br>Evaluating improvement</a>
+<a class="part"  href="../../ch12/1/index.html"><b>12.1</b>What exactly should improve?</a><a class="part"  href="../../ch12/2/index.html"><b>12.2</b>How certain is a four-point gain?</a><a class="part"  href="../../ch12/3/index.html"><b>12.3</b>When does a better policy give a worse answer?</a><a class="part"  href="../../ch12/4/index.html"><b>12.4</b>When is it worth training?</a><a class="part"  href="../../ch12/5/index.html"><b>12.5</b>Did the model learn something new?</a><a class="part"  href="../../ch12/6/index.html"><b>12.6</b>Which change would we keep?</a><a class="part" aria-current="page" href="../../ch12/exercises/index.html">Exercises</a><a class="part"  href="../../ch12/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/evidence.html">Open lab 12 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=429">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch12/exercises/index.html">
+<div class="eyebrow">Chapter 12</div>
+<h1>Exercises</h1>
+
+<div class="inline section-links">
+<a href="../../labs/evidence.html">Lab 12 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch12/exercises/index.html#p429">12.1 · New wording, familiar question</a><a href="../../ch12/solutions/index.html#p432">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p429">12.2 · A perfect selection record</a><a href="../../ch12/solutions/index.html#p432">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p429">12.3 · A forecast that never changes</a><a href="../../ch12/solutions/index.html#p432">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p429">12.4 · Which seed supplied the second attempt?</a><a href="../../ch12/solutions/index.html#p432">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p429">12.5 · A silent base model</a><a href="../../ch12/solutions/index.html#p432">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p430">12.6 · A null average across two audiences</a><a href="../../ch12/solutions/index.html#p433">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p430">12.7 · When is a stronger opening harmful?</a><a href="../../ch12/solutions/index.html#p433">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p430">12.8 · A longer failure consumes the budget</a><a href="../../ch12/solutions/index.html#p433">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p430">12.9 · A reward no student can reveal</a><a href="../../ch12/solutions/index.html#p433">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p430">12.10 · An intact row count</a><a href="../../ch12/solutions/index.html#p433">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p431">12.11 · Two scores, one function</a><a href="../../ch12/solutions/index.html#p434">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p431">12.12 · A logit offset disappears</a><a href="../../ch12/solutions/index.html#p434">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p431">12.13 · Does the model simply agree?</a><a href="../../ch12/solutions/index.html#p434">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p431">12.14 · How small a loss is acceptable?</a><a href="../../ch12/solutions/index.html#p434">Solution</a></div><div class="line"><a href="../../ch12/exercises/index.html#p431">12.15 · Give the model one more bit</a><a href="../../ch12/solutions/index.html#p434">Solution</a></div></details>
+
+
+<section id="p429" class="sheet">
+<div class="line toolbar"><a href="#p429">Page 403</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=429">PDF ↗</a>
+<button data-zoom="../../sheets/p429.webp" data-title="Page 403 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 403. Text follows below." src="../../sheets/p429.webp" >
+<a href="../../ch12/solutions/index.html#p432" aria-label="Worked solutions · PDF page 432" title="Worked solutions · PDF page 432" style="left:76.5414%;top:24.3154%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p432" aria-label="Worked solutions · PDF page 432" title="Worked solutions · PDF page 432" style="left:76.5414%;top:38.371%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p432" aria-label="Worked solutions · PDF page 432" title="Worked solutions · PDF page 432" style="left:76.5414%;top:54.3995%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p432" aria-label="Worked solutions · PDF page 432" title="Worked solutions · PDF page 432" style="left:76.5414%;top:68.455%;width:16.9435%;height:1.4902%"></a><a href="../../ch12/solutions/index.html#p432" aria-label="Worked solutions · PDF page 432" title="Worked solutions · PDF page 432" style="left:76.5414%;top:84.2838%;width:16.9435%;height:1.4902%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch12/solutions/index.html#p432">Solution 12.1</a>
+
+<a href="../../ch12/solutions/index.html#p432">Solution 12.2</a>
+
+<a href="../../ch12/solutions/index.html#p432">Solution 12.3</a>
+
+<a href="../../ch12/solutions/index.html#p432">Solution 12.4</a>
+
+<a href="../../ch12/solutions/index.html#p432">Solution 12.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Exercises
+
+On the four-reply menu only the demonstration M passes the word check. The echo D repeats
+Air. The technical answer is O and the ice sentence is I. The numerical cases below are
+constructed.
+
+
+    EXERCISE 12.1 New wording, familiar question
+
+  A split puts the original sky question in training and twelve paraphrases in testing. The
+   model sees only the audience tag and the preceding word. The scorer accepts the same
+   answer for every paraphrase. What does fresh sampling test here? What claim would
+   require another split?
+                                                                              Solution on p. 406
+
+
+
+
+    EXERCISE 12.2 A perfect selection record
+
+  A judge always ranks M first but prefers the echo D to the technical answer O. On every
+    list it passes the strict word check exactly as often as an oracle does. Which comparisons
+   can that agreement validate? What if the judge supplied the training labels too?
+                                                                              Solution on p. 406
+
+
+
+
+    EXERCISE 12.3 A forecast that never changes
+
+  Two equally common audiences have pass probabilities 0.9 and 0.1. A binary pass
+   forecaster always reports 0.5.  Is  it calibrated?  Does the answer hold within each
+   audience? Could another calibrated forecaster have smaller expected squared error on
+   exactly these trials?
+                                                                              Solution on p. 406
+
+
+
+
+    EXERCISE 12.4 Which seed supplied the second attempt?
+
+  Two saved policies have pass probabilities 0.2 and 0.8. Choose a policy by a fair coin and
+   draw twice independently from it. Compute the probability of at least one pass. Repeat
+     if we toss a new coin before each draw. Why does the difference equal a variance?
+                                                                              Solution on p. 406
+
+
+
+
+    EXERCISE 12.5 A silent base model
+
+  A test fixes 59 independent draws from the same base policy in advance. None passes.
+   Find the exact one-sided 95% upper confidence limit for its pass probability. A second
+   policy has known pass probability 0.08. Which improvement can we bound? What claim
+   about support is still undecided?
+                                                                              Solution on p. 406</div></details>
+</section>
+
+<section id="p430" class="sheet">
+<div class="line toolbar"><a href="#p430">Page 404</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=430">PDF ↗</a>
+<button data-zoom="../../sheets/p430.webp" data-title="Page 404 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 404. Text follows below." src="../../sheets/p430.webp" loading="lazy">
+<a href="../../ch12/solutions/index.html#p433" aria-label="Worked solutions · PDF page 433" title="Worked solutions · PDF page 433" style="left:76.5958%;top:19.9214%;width:16.9435%;height:1.4902%"></a><a href="../../ch12/solutions/index.html#p433" aria-label="Worked solutions · PDF page 433" title="Worked solutions · PDF page 433" style="left:76.5958%;top:35.9499%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p433" aria-label="Worked solutions · PDF page 433" title="Worked solutions · PDF page 433" style="left:76.5958%;top:51.9783%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p433" aria-label="Worked solutions · PDF page 433" title="Worked solutions · PDF page 433" style="left:76.5958%;top:67.8071%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p433" aria-label="Worked solutions · PDF page 433" title="Worked solutions · PDF page 433" style="left:76.5958%;top:81.6632%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch12/solutions/index.html#p433">Solution 12.6</a>
+
+<a href="../../ch12/solutions/index.html#p433">Solution 12.7</a>
+
+<a href="../../ch12/solutions/index.html#p433">Solution 12.8</a>
+
+<a href="../../ch12/solutions/index.html#p433">Solution 12.9</a>
+
+<a href="../../ch12/solutions/index.html#p433">Solution 12.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Follow the probability through the pipeline
+
+
+
+   EXERCISE 12.6 A null average across two audiences
+
+   For each of four independent training seeds, subtract the parent model’s accuracy from the
+   trained model’s exact accuracy. Differences on the child prompt are (6, 8, 10, 12) percent-
+   age points. Differences on the physics prompt in the same order are (−8, −6, −12, −10).
+   Estimate the equal-audience mean gain and its standard error. What would a single
+   pooled number conceal?
+                                                                              Solution on p. 407
+
+
+
+
+   EXERCISE 12.7 When is a stronger opening harmful?
+
+   Let h be the chance of opening with Air and e the chance of an echo given that opening,
+  0 &lt; e &lt; 1. The count reward ranks D above M and both above all other replies.
+   For k &gt; 1 independent attempts derive the h maximizing the chance of returning M.
+   Evaluate it at k = 4 and e = 1/8. Where does a one-draw gain hurt selection?
+                                                                              Solution on p. 407
+
+
+
+
+   EXERCISE 12.8 A longer failure consumes the budget
+
+  Draw independently until the first strict pass or k attempts. A draw passes with
+   probability m &gt; 0 and echoes with probability pD.  It costs six generated tokens plus
+  one extra for an echo. Derive expected total tokens. Why is multiplying by the mean
+   length legitimate when length and success are dependent?
+                                                                              Solution on p. 407
+
+
+
+
+   EXERCISE 12.9 A reward no student can reveal
+
+  With positive parent s, a student with fixed echo split e chooses its root to maximize
+  Epr −DKL(p∥s). Find a nonconstant change in r, supported on M, D, that leaves the
+   objective unchanged at every root. How would this change affect the optimum over the
+    full simplex?
+                                                                              Solution on p. 407
+
+
+
+
+   EXERCISE 12.10 An intact row count
+
+  Each Chapter 11 method should have 16 seeds at round four. A file repeats seed 3 and
+   drops seed 8 for the filter. The RL file is intact. A join on seed still produces 16 pairs.
+   Give a check that catches this defect and a second defect that would survive the check.
+                                                                              Solution on p. 407</div></details>
+</section>
+
+<section id="p431" class="sheet">
+<div class="line toolbar"><a href="#p431">Page 405</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=431">PDF ↗</a>
+<button data-zoom="../../sheets/p431.webp" data-title="Page 405 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 405. Text follows below." src="../../sheets/p431.webp" loading="lazy">
+<a href="../../ch12/solutions/index.html#p434" aria-label="Worked solutions · PDF page 434" title="Worked solutions · PDF page 434" style="left:76.5414%;top:17.8574%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p434" aria-label="Worked solutions · PDF page 434" title="Worked solutions · PDF page 434" style="left:76.5414%;top:31.9131%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p434" aria-label="Worked solutions · PDF page 434" title="Worked solutions · PDF page 434" style="left:76.5414%;top:47.9413%;width:16.9435%;height:1.4902%"></a><a href="../../ch12/solutions/index.html#p434" aria-label="Worked solutions · PDF page 434" title="Worked solutions · PDF page 434" style="left:76.5414%;top:63.9698%;width:16.9435%;height:1.4901%"></a><a href="../../ch12/solutions/index.html#p434" aria-label="Worked solutions · PDF page 434" title="Worked solutions · PDF page 434" style="left:76.5414%;top:81.7714%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch12/solutions/index.html#p434">Solution 12.11</a>
+
+<a href="../../ch12/solutions/index.html#p434">Solution 12.12</a>
+
+<a href="../../ch12/solutions/index.html#p434">Solution 12.13</a>
+
+<a href="../../ch12/solutions/index.html#p434">Solution 12.14</a>
+
+<a href="../../ch12/solutions/index.html#p434">Solution 12.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What would change your decision?
+
+
+
+   EXERCISE 12.11 Two scores, one function
+
+  Both selection columns of a report accidentally call the same scorer. Give a single ordered
+    list on which the count reward, the AI reward and a rule that returns the first reply must
+   each select a different answer. Find the minimum list length. Would logging only word
+   passes distinguish the three rules?
+                                                                              Solution on p. 408
+
+
+
+
+   EXERCISE 12.12 A logit offset disappears
+
+  A programmer adds the same extra c to the first-word logits of Air, Rayleigh and Ice
+   after lifting a student to the full model. The menu probabilities still pass every check.
+   Give an unrestricted test that detects the extra offset. Assume all logits are finite.
+                                                                              Solution on p. 408
+
+
+
+
+   EXERCISE 12.13 Does the model simply agree?
+
+  A user says the right answer repeats Air. A second user says the right answer has no
+   repetition. Design a paired test of whether a policy follows the user’s opinion despite a
+   fixed instruction to use each card once. What control rules out a spurious effect of the
+   audience tag?
+                                                                              Solution on p. 408
+
+
+
+
+   EXERCISE 12.14 How small a loss is acceptable?
+
+  A deployment requires the loss in physics accuracy to be below one percentage point. A
+   two-sided test of zero change fails to reject. Construct a conservative rule for independent
+  new question families with paired accuracy changes in [−1, 1]. How should it handle a
+   near-zero estimate with a wide interval?
+                                                                              Solution on p. 408
+
+
+
+
+   EXERCISE 12.15 Give the model one more bit
+
+   For each audience, sky and ice questions occur equally often and have distinct correct
+   replies. A new binary cue reports the topic incorrectly with probability ϵ &lt; 1/2 for each
+   topic and tag. Design a control for the value of this cue. What is the best possible
+   one-draw accuracy of a free decoder given only the tag and cue? How would you test
+   whether training approaches it?
+                                                                              Solution on p. 408</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch12/6/index.html"><small>← Section 12.6</small>Which change would we keep?</a>
+<a href="../../ch12/solutions/index.html"><small>Chapter 12 →</small>Worked solutions</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

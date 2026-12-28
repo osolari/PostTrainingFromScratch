@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive labs · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" aria-current="page">Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" >Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="intro">
+<div class="eyebrow">Post-Training from Scratch</div>
+<h1>Interactive labs</h1>
+
+<p class="sub">Change a training decision and follow its effect. Each lab opens as a self-contained experiment in your browser.</p></div>
+<div class="lab-grid">
+<section class="lab">
+<span class="eyebrow">Lab 01 · The first update</span>
+<h2><a href="../labs/sky.html">Who is asking?</a></h2>
+<div class="line"><a class="link" href="../labs/sky.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch01/index.html">Read chapter 1</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 02 · Supervised fine-tuning</span>
+<h2><a href="../labs/masks.html">Should the model stop after “light”?</a></h2>
+<div class="line"><a class="link" href="../labs/masks.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch02/index.html">Read chapter 2</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 03 · Reward models</span>
+<h2><a href="../labs/selection.html">Can more choices make the answer worse?</a></h2>
+<div class="line"><a class="link" href="../labs/selection.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch03/index.html">Read chapter 3</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 04 · Reinforcement learning</span>
+<h2><a href="../labs/control.html">Which first word earns the reward?</a></h2>
+<div class="line"><a class="link" href="../labs/control.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch04/index.html">Read chapter 4</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 05 · PPO</span>
+<h2><a href="../labs/clipping.html">Can a clipped action keep gaining probability?</a></h2>
+<div class="line"><a class="link" href="../labs/clipping.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch05/index.html">Read chapter 5</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 06 · DPO</span>
+<h2><a href="../labs/coverage.html">Can equal losses hide different answers?</a></h2>
+<div class="line"><a class="link" href="../labs/coverage.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch06/index.html">Read chapter 6</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 07 · RLOO and GRPO</span>
+<h2><a href="../labs/groups.html">Can one reply erase six advantages?</a></h2>
+<div class="line"><a class="link" href="../labs/groups.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch07/index.html">Read chapter 7</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 08 · Verifiable rewards</span>
+<h2><a href="../labs/verifier.html">Who rewards the extra word?</a></h2>
+<div class="line"><a class="link" href="../labs/verifier.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch08/index.html">Read chapter 8</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 09 · Search and process supervision</span>
+<h2><a href="../labs/search.html">Which reply survives search?</a></h2>
+<div class="line"><a class="link" href="../labs/search.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch09/index.html">Read chapter 9</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 10 · AI feedback</span>
+<h2><a href="../labs/judge.html">Does the judge follow the answer?</a></h2>
+<div class="line"><a class="link" href="../labs/judge.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch10/index.html">Read chapter 10</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 11 · The training pipeline</span>
+<h2><a href="../labs/pipeline.html">Can one draw replace a search?</a></h2>
+<div class="line"><a class="link" href="../labs/pipeline.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch11/index.html">Read chapter 11</a></div>
+</section><section class="lab">
+<span class="eyebrow">Lab 12 · Evaluating improvement</span>
+<h2><a href="../labs/evidence.html">What actually improved?</a></h2>
+<div class="line"><a class="link" href="../labs/evidence.html">Open lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a href="../ch12/index.html">Read chapter 12</a></div>
+</section></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

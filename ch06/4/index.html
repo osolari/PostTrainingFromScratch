@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do we train from the stored pairs? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../../ch06/index.html">Chapter overview</a>
+<a href="../../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../../ch06/exercises/index.html"> Exercises</a><a href="../../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part"  href="../../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part"  href="../../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part"  href="../../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part" aria-current="page" href="../../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part"  href="../../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part"  href="../../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../../ch06/exercises/index.html">Exercises</a><a class="part"  href="../../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/coverage.html">Open lab 6 ↗</a>
+<a href="#program">Program 6.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=186">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/4/index.html">
+<div class="eyebrow">Section 6.4</div>
+<h1>How do we train from the stored pairs?</h1>
+<p class="sub">Cache reference scores and test equality and pair reversal.</p>
+<div class="inline section-links">
+<a href="../../labs/coverage.html">Lab 6 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p186" class="sheet">
+<div class="line toolbar"><a href="#p186">Page 160</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=186">PDF ↗</a>
+<button data-zoom="../../sheets/p186.webp" data-title="Page 160 · How do we train from the stored pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 160. Text follows below." src="../../sheets/p186.webp" >
+<a href="../../ch02/index.html#p50" aria-label="Supervised fine-tuning from scratch · PDF page 50" title="Supervised fine-tuning from scratch · PDF page 50" style="left:66.4617%;top:10.3165%;width:1.6295%;height:1.6058%"></a><a href="../../ch02/2/index.html#p53" aria-label="Which token supplies the label? · PDF page 53" title="Which token supplies the label? · PDF page 53" style="left:29.0654%;top:13.0452%;width:3.4862%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.11.webp" data-title="Figure 6.11 · Which slots score a complete reply?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>6.4 How do we train from the stored pairs?
+
+Why score D when no vote mentions it? The three compared replies suffice for their pairwise
+reference odds. Initializing the tree requires normalized probabilities for all four replies. That
+gives eight scores across the two reader tags, all from Chapter 2’s four-step checkpoint.
+
+Use the shifted labels of (2.1). A slot s contributes when ms+1 = 1. Write yit for the tth live
+label in reply i after gathering those slots. Its complete score in nats is
+
+                            Ti
+               Li = X log π4(yit | x, yi,&lt;t),     log qi = Li −log X eLj.
+                      t=1                                          j∈C
+
+Here π4 still uses only the previous word and the tag. The masked sum includes the stop. The
+prompt and padding supply no labels. A prompt shared by two replies would cancel under
+identical scoring, but relying on that cancellation can conceal a masking error.
+
+
+                    Ignore prompt                          Score through stop
+
+
+  M                                   Air    spr    blue   light   arnd   stop    pad
+
+
+  D                                   Air    Air    spr    blue   light   arnd   stop
+
+
+Figure 6.11. Two of the four shifted child rows. Only answer tokens and the stop contribute. The
+labels spr and arnd abbreviate spreads and around.
+
+There are four prompt predictions followed by six or seven answer predictions in the shifted
+view. With four rows, the label and mask arrays have shape 4 × 11 per reader. We reduce
+across slots first, then normalize the resulting vector of four sums. Dividing each sum by its
+length changes the pair objective.  It also spoils cancellation of a common prefix when the
+lengths differ.
+
+
+
+   A BUG THAT SURVIVES THE FIRST LOSS CHECK
+
+   Every fitted reply has six predictions. Suppose we accidentally take means on both sides.
+  At p = q the loss still reads log 2. After training, a correct margin log 3 on M/O would
+  now give σ(log(3)/6) ≃0.54565 instead of 0.75 at β = 1. Fitting the same votes with
+  means requires a reference odds multiplier of 36 = 729 instead of three.</div></details>
+</section>
+
+<section id="p187" class="sheet">
+<div class="line toolbar"><a href="#p187">Page 161</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=187">PDF ↗</a>
+<button data-zoom="../../sheets/p187.webp" data-title="Page 161 · How do we train from the stored pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 161. Text follows below." src="../../sheets/p187.webp" loading="lazy">
+<a href="../../ch02/index.html#p50" aria-label="Supervised fine-tuning from scratch · PDF page 50" title="Supervised fine-tuning from scratch · PDF page 50" style="left:17.53%;top:5.7747%;width:1.6534%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.12.webp" data-title="Figure 6.12 · The fixed and trainable log probabilities"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Cache the reference once
+
+ Run Chapter 2’s serializer once per reply and tag. For each shifted label, check the mask
+  before gathering its log probability under the saved weights.
+
+
+  Listing 6.7. Cache raw and conditional log probabilities for four replies under one tag.
+
+25  def cache(model, tag):
+26      texts = menu(tag)
+27      rows = batch(*[(Turn(tag, &#34;ask&#34;, y),) for y in texts])
+28      raw = []
+29      for row in rows:
+30          total = 0.
+31          for slot in row:
+32              if slot.label == IGNORE:
+33                  continue
+34              law = distribution(model, slot.audience, slot.prev)
+35              total += log(law[VOCAB[slot.label]])
+36          raw.append(total)
+37      q = softmax(raw)
+38      return Cache(tag, texts, tuple(raw), q, tuple(map(log, q)))
+
+
+    raw  -3.630258 -4.226917 -4.879865 -7.061066
+    logq -0.625739 -1.222398 -1.875346 -4.056547
+
+
+  All entries of the second row differ from those of the first by the same amount, about 3.00452
+  nats. Subtraction within a pair removes it. To reconstruct the opening probability, however,
+ we need the conditioned probabilities themselves. At initialization p(H) = qM + qD.
+
+
+                                         Compute once
+
+
+              SFT π4                     Cached log q
+
+
+                                                        base logits                   Pair margin
+
+
+                  Five offsets                      Current log p
+
+
+                                        Recompute each step
+
+  Figure 6.12. Dashed arrows supply constants. The reference sets both the initial tree logits and the
+  comparison baseline. Only the five offsets train.
+
+ We rebuild the in-memory cache on each invocation, outside the training loop. A persistent
+ cache should identify the checkpoint, serializer, prompt with its reader, exact answer tokens,
+ mask convention and support. A key containing just the words of the answer would give the
+ two readers the same reference score.
+
+
+   HOW A FORCED STOP CAN HIDE A BUG
+
+   The last token in the conditioned tree has probability one. Removing that term from a
+    log sum changes nothing. Compare the masked scores with the unrestricted Chapter 1
+     scorer as well. The original model pays a nonzero log cost at the stop.</div></details>
+</section>
+
+<section id="p188" class="sheet">
+<div class="line toolbar"><a href="#p188">Page 162</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=188">PDF ↗</a>
+<button data-zoom="../../sheets/p188.webp" data-title="Page 162 · How do we train from the stored pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 162. Text follows below." src="../../sheets/p188.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.13.webp" data-title="Figure 6.13 · A score row per complete reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.13</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>From two softmax rows to a pair gradient
+
+  For each reader use the order (H, O, I) at the root and (M, D) at H. The matched opening
+ H is Air for the child and Rayleigh for the student. Initialize each row with log reference
+  probabilities. Add one shared vector of five offsets δ in this role order, starting at zero. This
+  shares the update across readers. It assumes we know the mapping from words to roles.
+
+
+  Listing 6.8. Reuse the Chapter 4 leaf probabilities and the four rows of the log probability Jacobian.
+
+46  def tree(c, delta):
+47      z = tuple(a+b for a, b in zip(logits(c.q), delta, strict=True))
+48      p = leaves(z)
+49      return p, scores(p)
+
+ With h = p(H) and d = p(D | H) the four leaf probabilities are (h(1 −d), pO, pI, hd). The
+  matrix of score rows S⊤i  has shape 4 × 5. Here z denotes the tree logits, and ∂z/∂δ = I5.
+  Every visited softmax contributes a one-hot vector minus its row probabilities. A skipped fork
+  contributes two zeros.
+
+                  zH            zO                zI          zM           zD
+
+      S⊤M         1 −h        −pO          −pI            d          −d
+
+      S⊤O       −h           1 −pO         −pI             0              0
+
+      S⊤I        −h         −pO          1 −pI            0              0
+
+      S⊤D         1 −h        −pO          −pI           d −1          1 −d
+
+
+                                 Opening                               Continuation
+
+  Figure 6.13. The first and last replies share an opening. Their root blocks cancel in an M/D contrast.
+ Each block sums to zero across its columns.
+
+
+ For M versus O, subtracting score rows gives (1, −1, 0, d, −d). For O versus I the result is
+ (0, 1, −1, 0, 0). These differences retain every nonzero gradient of the complete strings because
+  all remaining actions are forced.
+
+ At p = q, d ≃0.031346. For β = 1 and one M win over O the loss gradient is −1/2 times the
+  first difference. Swapping which text won must reverse that gradient at zero margin. Swapping
+  the display and moving the votes with the texts must preserve the gradient at every policy.</div></details>
+</section>
+
+<section id="p189" class="sheet">
+<div class="line toolbar"><a href="#p189">Page 163</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=189">PDF ↗</a>
+<button data-zoom="../../sheets/p189.webp" data-title="Page 163 · How do we train from the stored pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 163. Text follows below." src="../../sheets/p189.webp" loading="lazy">
+<a href="../../ch06/3/index.html#p183" aria-label="How much does one vote move the logits? · PDF page 183" title="How much does one vote move the logits? · PDF page 183" style="left:35.7475%;top:9.6371%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>One backward pass for all 28 votes
+
+ Compute the current probabilities once per reader. Subtract the cached log q to get four log
+  ratios. Each row picks two of these numbers. Multiplying its scalar slope by the difference of
+ two Jacobian rows implements (6.7) for the grouped counts.
+
+
+  Listing 6.9. Accumulate all row derivatives before dividing by the number of decisive votes.
+
+52  def objective(delta, saved, rows, beta=1., policy=tree):
+53      rows = tuple(rows)
+54      g = [0.]*len(delta)
+55      total = 0
+56      loss = 0.
+57      for tag, c in saved.items():
+58          p, jac = policy(c, delta)
+59          lr = [log(x)-v for x, v in zip(p, c.logq)]
+60          for label, i, j, w, l in rows:
+61              if label != tag:
+62                  continue
+63              value, slope, _ = terms(lr[i]-lr[j], beta, w, l)
+64              total += w+l
+65              loss += value
+66              for k in range(len(g)):
+67                  g[k] += slope*(jac[i][k]-jac[j][k])
+68      if not total or any(e.tag not in saved for e in rows):
+69          raise ValueError(&#34;missing pairs or reference&#34;)
+70      return loss/total, tuple(x/total for x in g)
+
+
+    vote 0 1 0.693147 -0.50000 +0.50000 +0.00000 -0.01567 +0.01567
+    vote 1 0 0.693147 +0.50000 -0.50000 +0.00000 +0.01567 -0.01567
+    all rows  0.693147 -0.25000 +0.03571 +0.21429 -0.00784 +0.00784
+
+
+ The first two tests reverse a single outcome. Now reconstruct the last line. At zero margin,
+ β = 1, the three summed slopes for one reader are
+
+                     12(1 −3) = −1,   12(1 −6) = −5/2,   12(1 −2) = −1/2.
+
+ Only M/O and M/I contribute to the first coordinate, so gH = (−1 −5/2)/14 = −1/4.
+ For the second, gO = (1 −1/2)/14 = 1/28. The third is gI = 3/14. The final two are dgH
+ and −dgH since SM alone includes the fork among the three compared scores. Pooling both
+  readers doubles the numerator and denominator, leaving the gradient unchanged.</div></details>
+</section>
+
+<section id="p190" class="sheet">
+<div class="line toolbar"><a href="#p190">Page 164</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=190">PDF ↗</a>
+<button data-zoom="../../sheets/p190.webp" data-title="Page 164 · How do we train from the stored pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 164. Text follows below." src="../../sheets/p190.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.14.webp" data-title="Figure 6.14 · A falling factor in a rising product"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.14</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Take the step, then score again
+
+ With a unit step, add (1/4, −1/28, −3/14) to the root logits. At the fork the change in log
+ odds for M over D is d/2. In particular the conditional repeat rate goes down. To see what
+ happens to the whole reply, recompute both normalizers.
+
+         Open with H                    Repeat given H                      Generate D
+
+              .55217        ×             .03135        =             .01731
+
+          +14.96%                     −1.51%                      +13.23%
+
+              .63478        ×             .03087        =             .01960
+
+  Figure 6.14. MEASURED   Multiply across each row before rounding. The first row is the supervised
+  reference and the second follows one full DPO step. Arrows report relative changes in probability.
+
+
+  Listing 6.10. Each entry records the policy after the indicated number of updates. Step zero precedes
+  any gradient step.
+
+73  def fit(saved, rows, steps=256, rate=1., policy=tree, size=5):
+74      rows = tuple(rows)
+75      delta = (0.,)*size
+76      history = []
+77      for k in range(steps+1):
+78          loss, g = objective(delta, saved, rows, policy=policy)
+79          p, _ = policy(saved[&#34;child&#34;], delta)
+80          history.append((k, loss, p))
+81          if k &lt; steps:
+82              delta = tuple(a-rate*b for a, b in zip(delta, g))
+83      return delta, history
+
+
+    step   loss       M        O        I        D
+       0 0.693147 0.534866 0.294523 0.153302 0.017309
+       1 0.600481 0.615184 0.254439 0.110779 0.019598
+       4 0.520632 0.721982 0.191980 0.063575 0.022464
+      16 0.502239 0.787490 0.148835 0.039609 0.024066
+      64 0.502121 0.792499 0.145463 0.037858 0.024180
+     256 0.502121 0.792500 0.145463 0.037857 0.024180
+
+
+ The first update moves mass from O and I to the opening H. The increase in p(H) outweighs
+  the fall in p(D | H), so pD rises from 0.017309 to 0.019598. That reply is absent from every
+  training pair.
+
+ We take 256 full-batch steps, one for each optimizer step in the four-pass PPO comparison.
+ The choice matches update counts. The work in an update differs. Repeating an identical full
+ batch adds no new observations.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 6.4</div>
+<h2>step_04_cache.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch06/01_main-chapter-code/step_04_cache.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Mask stopped replies, cache q once and fit shared role logits."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_inverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">TAGS</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">reference</span><span class="p">,</span> <span class="n">softmax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_edges</span><span class="w"> </span><span class="kn">import</span> <span class="n">Edge</span><span class="p">,</span> <span class="n">edges</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_margin</span><span class="w"> </span><span class="kn">import</span> <span class="n">terms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_dialogues</span><span class="w"> </span><span class="kn">import</span> <span class="n">Turn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_masks</span><span class="w"> </span><span class="kn">import</span> <span class="n">IGNORE</span><span class="p">,</span> <span class="n">VOCAB</span><span class="p">,</span> <span class="n">batch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">distribution</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">leaves</span><span class="p">,</span> <span class="n">logits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_scores</span><span class="w"> </span><span class="kn">import</span> <span class="n">scores</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Cache</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">texts</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">raw</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">q</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">logq</span><span class="p">:</span> <span class="nb">tuple</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cache</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+    <span class="n">texts</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">batch</span><span class="p">(</span><span class="o">*</span><span class="p">[(</span><span class="n">Turn</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="s2">"ask"</span><span class="p">,</span> <span class="n">y</span><span class="p">),)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">texts</span><span class="p">])</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="mf">0.</span>
+        <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="n">row</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">slot</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="n">IGNORE</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">law</span> <span class="o">=</span> <span class="n">distribution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">slot</span><span class="o">.</span><span class="n">audience</span><span class="p">,</span> <span class="n">slot</span><span class="o">.</span><span class="n">prev</span><span class="p">)</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="n">log</span><span class="p">(</span><span class="n">law</span><span class="p">[</span><span class="n">VOCAB</span><span class="p">[</span><span class="n">slot</span><span class="o">.</span><span class="n">label</span><span class="p">]])</span>
+        <span class="n">raw</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Cache</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">texts</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span> <span class="n">q</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">q</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">caches</span><span class="p">():</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">parent</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">tag</span><span class="p">:</span> <span class="n">cache</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span> <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">TAGS</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tree</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">delta</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">logits</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">q</span><span class="p">),</span> <span class="n">delta</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">leaves</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">scores</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">objective</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">tree</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">saved</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">jac</span> <span class="o">=</span> <span class="n">policy</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span>
+        <span class="n">lr</span> <span class="o">=</span> <span class="p">[</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">v</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">logq</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">label</span> <span class="o">!=</span> <span class="n">tag</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">value</span><span class="p">,</span> <span class="n">slope</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">terms</span><span class="p">(</span><span class="n">lr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">lr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">beta</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="n">w</span><span class="o">+</span><span class="n">l</span>
+            <span class="n">loss</span> <span class="o">+=</span> <span class="n">value</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">)):</span>
+                <span class="n">g</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+=</span> <span class="n">slope</span><span class="o">*</span><span class="p">(</span><span class="n">jac</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">k</span><span class="p">]</span><span class="o">-</span><span class="n">jac</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">k</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">total</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">saved</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"missing pairs or reference"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">loss</span><span class="o">/</span><span class="n">total</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="n">total</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">g</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">tree</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,)</span><span class="o">*</span><span class="n">size</span>
+    <span class="n">history</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">loss</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">policy</span><span class="p">)</span>
+        <span class="n">p</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">policy</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="s2">"child"</span><span class="p">],</span> <span class="n">delta</span><span class="p">)</span>
+        <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">k</span><span class="p">,</span> <span class="n">loss</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">steps</span><span class="p">:</span>
+            <span class="n">delta</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">rate</span><span class="o">*</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">delta</span><span class="p">,</span> <span class="n">g</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">delta</span><span class="p">,</span> <span class="n">history</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">delta</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">version</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"MOID"</span><span class="p">,</span>
+                <span class="n">rows</span><span class="o">=</span><span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">],</span> <span class="n">ties</span><span class="o">=</span><span class="s2">"exclude"</span><span class="p">,</span>
+                <span class="n">delta</span><span class="o">=</span><span class="n">delta</span><span class="p">,</span> <span class="n">reference</span><span class="o">=</span><span class="p">{</span><span class="n">t</span><span class="p">:</span><span class="n">c</span><span class="o">.</span><span class="n">q</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">c</span> <span class="ow">in</span> <span class="n">saved</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+                <span class="n">policy</span><span class="o">=</span><span class="p">{</span><span class="n">t</span><span class="p">:</span><span class="n">tree</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">delta</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">c</span> <span class="ow">in</span> <span class="n">saved</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--save"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">caches</span><span class="p">(),</span> <span class="n">edges</span><span class="p">()</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"child"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"raw "</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">raw</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"logq"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">logq</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">saved</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">assert</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">reference</span><span class="p">(</span><span class="n">tag</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+    <span class="n">zero</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,)</span><span class="o">*</span><span class="mi">5</span>
+    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Edge</span><span class="p">(</span><span class="s2">"child"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Edge</span><span class="p">(</span><span class="s2">"child"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)):</span>
+        <span class="n">loss</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">zero</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="p">[</span><span class="n">e</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"vote"</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">i</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">j</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">+.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g</span><span class="p">))</span>
+    <span class="n">loss</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">zero</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"all rows "</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">+.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g</span><span class="p">))</span>
+    <span class="n">delta</span><span class="p">,</span> <span class="n">history</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"step   loss       M        O        I        D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">256</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">loss</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">8.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="o">*</span><span class="n">p</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">save</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">delta</span><span class="p">)</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">save</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">+</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">raw  -3.630258 -4.226917 -4.879865 -7.061066
+logq -0.625739 -1.222398 -1.875346 -4.056547
+vote 0 1 0.693147 -0.50000 +0.50000 +0.00000 -0.01567 +0.01567
+vote 1 0 0.693147 +0.50000 -0.50000 +0.00000 +0.01567 -0.01567
+all rows  0.693147 -0.25000 +0.03571 +0.21429 -0.00784 +0.00784
+step   loss       M        O        I        D
+   0 0.693147 0.534866 0.294523 0.153302 0.017309
+   1 0.600481 0.615184 0.254439 0.110779 0.019598
+   4 0.520632 0.721982 0.191980 0.063575 0.022464
+  16 0.502239 0.787490 0.148835 0.039609 0.024066
+  64 0.502121 0.792499 0.145463 0.037858 0.024180
+ 256 0.502121 0.792500 0.145463 0.037857 0.024180
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch06/3/index.html"><small>← Section 6.3</small>How much does one vote move the logits?</a>
+<a href="../../ch06/5/index.html"><small>Section 6.5 →</small>Can a winning answer lose probability?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

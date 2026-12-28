@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can one set of votes train two different learners? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 10 sections</summary>
+<a href="../../ch10/index.html">Chapter overview</a>
+<a href="../../ch10/1/index.html">10.1 What information came from the judge?</a><a href="../../ch10/2/index.html">10.2 What does one good edit teach?</a><a href="../../ch10/3/index.html">10.3 Does the judge prefer the answer or its position?</a><a href="../../ch10/4/index.html">10.4 Can one set of votes train two different learners?</a><a href="../../ch10/5/index.html">10.5 What if the next judge is the new policy?</a><a href="../../ch10/6/index.html">10.6 Who checks the judge?</a><a href="../../ch10/exercises/index.html"> Exercises</a><a href="../../ch10/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch10/index.html">Chapter 10<br>AI feedback</a>
+<a class="part"  href="../../ch10/1/index.html"><b>10.1</b>What information came from the judge?</a><a class="part"  href="../../ch10/2/index.html"><b>10.2</b>What does one good edit teach?</a><a class="part"  href="../../ch10/3/index.html"><b>10.3</b>Does the judge prefer the answer or its position?</a><a class="part" aria-current="page" href="../../ch10/4/index.html"><b>10.4</b>Can one set of votes train two different learners?</a><a class="part"  href="../../ch10/5/index.html"><b>10.5</b>What if the next judge is the new policy?</a><a class="part"  href="../../ch10/6/index.html"><b>10.6</b>Who checks the judge?</a><a class="part"  href="../../ch10/exercises/index.html">Exercises</a><a class="part"  href="../../ch10/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/judge.html">Open lab 10 ↗</a>
+<a href="#program">Program 10.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=332">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch10/4/index.html">
+<div class="eyebrow">Section 10.4</div>
+<h1>Can one set of votes train two different learners?</h1>
+<p class="sub">Route common AI judgments to reward learning and DPO.</p>
+<div class="inline section-links">
+<a href="../../labs/judge.html">Lab 10 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p332" class="sheet">
+<div class="line toolbar"><a href="#p332">Page 306</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=332">PDF ↗</a>
+<button data-zoom="../../sheets/p332.webp" data-title="Page 306 · Can one set of votes train two different learners?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 306. Text follows below." src="../../sheets/p332.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.14.webp" data-title="Figure 10.14 · A consistent order with inconsistent odds"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.14</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>10.4 Can one set of votes train two different learners?
+
+ Take three comparisons. The judge put M above D, D above O and M above O. Smoothing
+  gives each winner probability 5/6. We want a score ui per reply with σ(ui −uj) equal to the
+  target on every comparison.
+
+
+                            D
+
+                       :1                 5                       Odds
+                       Odds                  5                                              :1
+
+
+                                     Smoothed odds 5 : 1
+        M                                        O
+
+                                    Via D the implied odds are 25 : 1
+
+  Figure 10.14.  ILLUSTRATIVE   Arrows point from winner to loser. A Bradley–Terry model multiplies
+  odds along a path. Smoothing each judgment separately need not respect that constraint.
+
+ The first two edges require uM −uD = uD−uO = log 5. Their sum forces P(M ≻O) = 25/26.
+ The third edge asks for 5/6. There is no cycle of winners, yet the log odds cannot come from
+ one score per reply. A fit must decide how much each error matters.
+
+  Orient every edge in the menu order M, O, I, D. Give edge e = (i, j) weight we = ne/627
+ from the unequal training pairs. For instance, MO receives twenty times the weight of MD.
+ This approximates the conditional frequency of encountering each comparison under the original
+ SFT law. It estimates no extra votes.
+
+
+  Listing 10.7. Keep a single smoothed target for each edge. Switch to uniform weights for the control.
+
+ 8  def edges(weighted=True):
+ 9      freq = counts(split())
+10      target = labels()
+11      n = sum(freq[k] for k in PAIRS) if weighted else len(PAIRS)
+12      return [(LABELS.index(i),LABELS.index(j),target[i+j],
+13               (freq[i+j] if weighted else 1)/n) for i,j in PAIRS]
+
+
+ For independent draws from q, the population weight of a distinct unordered pair {i, j}
+  conditional on different answers is 2qiqj/(1 −Pk q2k). The factor two counts the two possible
+  orders. A specified ordered pair has half this probability given unequal draws.</div></details>
+</section>
+
+<section id="p333" class="sheet">
+<div class="line toolbar"><a href="#p333">Page 307</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=333">PDF ↗</a>
+<button data-zoom="../../sheets/p333.webp" data-title="Page 307 · Can one set of votes train two different learners?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 307. Text follows below." src="../../sheets/p333.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.15.webp" data-title="Figure 10.15 · One comparison moves two coordinates"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.15</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Fit the Bradley–Terry reward
+
+ Make one row b⊤e = (ei −ej)⊤per edge of an incidence matrix B ∈R6×4.  Here ei  is
+ a coordinate vector.  Stack the soft targets as t, set W = diag(w) and let v = σ(Bu)
+  elementwise. The mean cross-entropy is
+
+                     L(u) = X we{log(1 + exp(b⊤e u)) −teb⊤e u}.
+                                        e
+
+  Differentiating in the four scores gives
+
+                  ∇L = B⊤W(v −t),
+                    ∇2L = B⊤diag weve(1 −ve) B.
+
+
+
+                                               Residual on MD
+
+
+
+
+       M             O                        I             D
+
+
+        +w(v −t)                 0                     0              −w(v −t)
+
+  Figure 10.15. Components of the loss gradient from a single row.  If the model underestimates M
+  against D, gradient descent raises uM and lowers uD.
+
+ For a direction h, the curvature sums weve(1 −ve)(hi −hj)2. The comparison graph is
+  connected, so only a common shift has zero curvature. Fix Pi ui = 0. All six edges occur.
+ Put d = maxi ui −mini ui. Then d ≥∥u∥∞on this subspace. The edge joining the extremes
+  alone contributes at least (mine we)d/6, since both label shares are at least 1/6. Thus L is
+  coercive. The centered minimizer exists and is unique.
+
+
+  Listing 10.8. The two increments sum to zero on each edge, preserving the mean score.
+
+33  def gradient(score,rows):
+34      g = [0.]*4
+35      for i,j,t,w in rows:
+36          err = w*(sigmoid(score[i]-score[j])-t)
+37          g[i] += err
+38          g[j] -= err
+39      return tuple(g)
+
+ Because ∥be∥2 = 2, ve(1 −ve) ≤1/4 and the weights sum to one, the Hessian norm is at
+ most 1/2. Taylor’s bound gives L(u −3g) ≤L(u) −(3 −9/4)∥g∥2 for g = ∇L(u). Thus
+ g →0. Coercivity keeps the centered iterates bounded, and their only possible limit point is
+  the minimizer.</div></details>
+</section>
+
+<section id="p334" class="sheet">
+<div class="line toolbar"><a href="#p334">Page 308</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=334">PDF ↗</a>
+<button data-zoom="../../sheets/p334.webp" data-title="Page 308 · Can one set of votes train two different learners?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 308. Text follows below." src="../../sheets/p334.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.16.webp" data-title="Figure 10.16 · Where the score table misses the ballots"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.16</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Read the residuals at the optimum
+
+
+  edge    n    target   fitted
+  MO    300   0.83333  0.79572
+  MI    192   0.83333  0.90295
+  MD     15   0.83333  0.69445
+  OI    102   0.83333  0.70490
+  OD      9   0.16667  0.36848
+  ID      9   0.16667  0.19632
+  BT +1.102817 -0.256939 -1.127673 +0.281795
+  loss 0.469754  max gradient 0.000000000000
+
+
+
+                                             Target             Fit
+
+
+                 0                                  0.5                             1
+
+       MO
+
+
+           MI
+
+
+        MD
+
+
+             OI
+
+
+        OD
+
+
+             ID
+
+Figure 10.16. MEASURED   Estimated preference for the first identity on each edge. The fitted scores
+preserve every majority decision while missing all six targets.
+
+The M coordinate of the gradient, multiplied by 627, is approximately
+
+                     300(0.79572 −5/6) + 192(0.90295 −5/6)
+
+                       + 15(0.69445 −5/6) ≃0.
+
+The negative contributions from MO and MD nearly cancel the positive one from MI. After
+4,096 steps the gradient rounds to zero. Yet for O against D, the fitted probability exceeds the
+target by 0.36848 −1/6. The gradient measures the balance of weighted errors at each reply.
+
+With this reward fixed, use the distributional optimum from Chapter 4. For β &gt; 0 and a
+reference si &gt; 0,
+
+                                                                       sieui/β
+             arg max{p⊤u −βDKL(p∥s)} = p(u),     pi(u) =                   .
+               p∈∆4                  Pj sjeuj/β
+
+Indeed the objective is β log Pj sjeuj/β −βDKL(p∥p(u)). A shift in u cancels. In a larger
+model we might sample replies, obtain a terminal score and use Chapter 5’s PPO. Here we
+can solve the regularized control problem exactly. This removes rollout noise and finite policy
+optimization error from the comparison.</div></details>
+</section>
+
+<section id="p335" class="sheet">
+<div class="line toolbar"><a href="#p335">Page 309</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=335">PDF ↗</a>
+<button data-zoom="../../sheets/p335.webp" data-title="Page 309 · Can one set of votes train two different learners?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 309. Text follows below." src="../../sheets/p335.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.17.webp" data-title="Figure 10.17 · Two training paths with the same probabilities"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.17</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Fit the policy directly
+
+  For free policy logits z, put p = softmax(z). Substitute Chapter 6’s implicit reward into the
+ same loss, with the same W and t. The normalizer disappears because B1 = 0.
+
+                          Ldirect(z) = L β log(p/s) = L β(z −log s)  .                 (10.2)
+
+ The ratios and logarithms are componentwise.  Both paths can represent every interior
+  distribution on this menu.
+
+
+                                             Fit u             KL optimum
+
+
+          Six targets
+                                     Same reference s                           Policy p
+        and weights
+
+
+                                             Fit z                   Softmax
+
+
+  Figure 10.17. The upper path fits a reward table and solves for a policy. The lower path differentiates
+  the preference loss in policy coordinates. Only the middle boxes differ.
+
+
+ There is a stronger equality than agreement at the optimum. Start u0 = 0 and z0 = log s.
+ Suppose uk = β(zk −log s). The direct gradient is β∇L(uk). Take learning rates η for u and
+ η/β2 for z. Then
+                       β(zk+1 −log s) = uk −η∇L(uk) = uk+1.
+
+ By induction the two probability vectors agree after every full step. The program forms
+ β(z −log s) directly. This avoids taking the log of a probability rounded to zero. The factor β
+  in the gradient reduces the multiplier to 3/β.
+
+
+  Listing 10.9. Use exactly one of the two update paths in each run. The reference remains frozen.
+
+42  def fit(rows,ref=None,beta=1.,steps=4096):
+43      check_reference(ref,beta)
+44      if ref is not None and (len(ref)!=4 or not isfinite(3./beta)):
+45          raise ValueError(&#34;need four masses and a finite step&#34;)
+46      rows = tuple(rows)
+47      start = [0.]*4 if ref is None else list(map(log,ref))
+48      z = start
+49      for _ in range(steps):
+50          if ref is None:
+51              g = gradient(z,rows)
+52              rate = 3.
+53          else:
+54              u = [beta*(a-b) for a,b in zip(z,start)]
+55              g = gradient(u,rows)
+56              rate = 3./beta  # (3/beta**2) times beta
+57          z = [a-rate*b for a,b in zip(z,g)]
+58      return tuple(z) if ref is None else softmax(z)</div></details>
+</section>
+
+<section id="p336" class="sheet">
+<div class="line toolbar"><a href="#p336">Page 310</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=336">PDF ↗</a>
+<button data-zoom="../../sheets/p336.webp" data-title="Page 310 · Can one set of votes train two different learners?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 310. Text follows below." src="../../sheets/p336.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.18.webp" data-title="Figure 10.18 · Changing the reference, weight or reward"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.18</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Change one ingredient at a time
+
+
+  policy           M        O        I        D
+  SFT        0.534866 0.294523 0.153302 0.017309
+  revised    0.561614 0.281467 0.139233 0.017685
+  BT+KL      0.855313 0.110048 0.022790 0.011850
+  direct     0.855313 0.110048 0.022790 0.011850
+  one/edge   0.894844 0.078357 0.015518 0.011281
+  draft ref  0.855364 0.109928 0.022768 0.011940
+  SFT ref    0.842881 0.119153 0.025964 0.012001
+  old count  0.715660 0.119557 0.029571 0.135212
+
+
+
+                       0                                  0.5                             1
+
+                  Revised
+
+
+        BT and DPO
+
+
+       Equal edge weights
+
+
+             SFT ref
+
+
+              Old count
+
+Figure 10.18. MEASURED   Probability of the demonstration (purple), the echo (red) and the two
+remaining replies (gray). The first row precedes preference fitting. No search is used.
+
+All the policy rows describe one draw on the four-reply menu. BT+KL and direct use s and
+β = 1. They agree to the displayed precision. The revised checkpoint gave M probability
+0.561614. The common update gives 0.855313. The original count reward under the same
+control rule gives 0.715660 and over eleven times as much probability to D as the fitted AI
+reward does.
+
+Read one/edge next.   It uses uniform weights on the six comparisons.  This moves the
+probability of M to 0.894844 using precisely the same votes. The choice of comparison
+distribution matters because the targets conflict.  If all six logits came from a common score
+vector, every positive weighting would fit them exactly.
+
+Finally, fix the reward and change its reference. The unedited supervised copy gives M
+probability 0.855364, almost the revised result. The original SFT reference gives 0.842881.
+Training again on the drafts accounts for most of the gain without a single edit.
+
+
+
+   K E Y  I D E A
+
+  The equality of the two routes uses free logits, identical data and a particular scaling
+   of ordinary gradient descent. Shared neural weights, clipping, another optimizer or a
+   different training distribution can break the argument.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 10.4</div>
+<h2>step_04_fit.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch10/01_main-chapter-code/step_04_fit.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Fit the same soft comparisons through a score table and through DPO."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">log1p</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">PAIRS</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="n">softmax</span><span class="p">,</span> <span class="n">split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_revise</span><span class="w"> </span><span class="kn">import</span> <span class="n">reference</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_judge</span><span class="w"> </span><span class="kn">import</span> <span class="n">labels</span><span class="p">,</span> <span class="n">sigmoid</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">edges</span><span class="p">(</span><span class="n">weighted</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">freq</span> <span class="o">=</span> <span class="n">counts</span><span class="p">(</span><span class="n">split</span><span class="p">())</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">labels</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">PAIRS</span><span class="p">)</span> <span class="k">if</span> <span class="n">weighted</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">PAIRS</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">LABELS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="n">LABELS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">j</span><span class="p">),</span><span class="n">target</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">],</span>
+             <span class="p">(</span><span class="n">freq</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">]</span> <span class="k">if</span> <span class="n">weighted</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="n">PAIRS</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_reference</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span><span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">beta</span><span class="p">)</span> <span class="ow">or</span> <span class="n">beta</span><span class="o">&lt;=</span><span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"positive finite beta required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="mi">0</span><span class="o">&lt;</span><span class="n">x</span><span class="o">&lt;=</span><span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ref</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fsum</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;</span><span class="mf">1e-12</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"positive normalized reference required"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tilt</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="n">check_reference</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span><span class="n">beta</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">isfinite</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">u</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"finite scores required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">abs</span><span class="p">,</span><span class="n">u</span><span class="p">))</span><span class="o">/</span><span class="n">beta</span><span class="p">):</span>
+        <span class="n">peak</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="o">-</span><span class="n">peak</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">u</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">softmax</span><span class="p">([</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="n">a</span><span class="o">/</span><span class="n">beta</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gradient</span><span class="p">(</span><span class="n">score</span><span class="p">,</span><span class="n">rows</span><span class="p">):</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="mi">4</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">w</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">err</span> <span class="o">=</span> <span class="n">w</span><span class="o">*</span><span class="p">(</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">score</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">score</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="o">-</span><span class="n">t</span><span class="p">)</span>
+        <span class="n">g</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">err</span>
+        <span class="n">g</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-=</span> <span class="n">err</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="n">ref</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span><span class="n">steps</span><span class="o">=</span><span class="mi">4096</span><span class="p">):</span>
+    <span class="n">check_reference</span><span class="p">(</span><span class="n">ref</span><span class="p">,</span><span class="n">beta</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ref</span><span class="p">)</span><span class="o">!=</span><span class="mi">4</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="mf">3.</span><span class="o">/</span><span class="n">beta</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need four masses and a finite step"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="mi">4</span> <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">log</span><span class="p">,</span><span class="n">ref</span><span class="p">))</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">start</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="n">gradient</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="n">rows</span><span class="p">)</span>
+            <span class="n">rate</span> <span class="o">=</span> <span class="mf">3.</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">u</span> <span class="o">=</span> <span class="p">[</span><span class="n">beta</span><span class="o">*</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="n">start</span><span class="p">)]</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="n">gradient</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="n">rows</span><span class="p">)</span>
+            <span class="n">rate</span> <span class="o">=</span> <span class="mf">3.</span><span class="o">/</span><span class="n">beta</span>  <span class="c1"># (3/beta**2) times beta</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="o">-</span><span class="n">rate</span><span class="o">*</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="n">g</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">softmax</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="n">rows</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="n">t</span><span class="p">)</span><span class="o">*</span><span class="nb">max</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span><span class="o">+</span><span class="n">t</span><span class="o">*</span><span class="nb">max</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span><span class="o">+</span><span class="n">log1p</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">))))</span>
+                <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">w</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="p">[</span><span class="n">u</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="n">j</span><span class="p">]])</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">edges</span><span class="p">()</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"edge    n    target   fitted"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">w</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">LABELS</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">+</span><span class="n">LABELS</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">counts</span><span class="p">(</span><span class="n">split</span><span class="p">())[</span><span class="n">LABELS</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">+</span><span class="n">LABELS</span><span class="p">[</span><span class="n">j</span><span class="p">]]</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"BT"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">u</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"loss </span><span class="si">{</span><span class="n">loss</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="n">rows</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  max gradient </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">abs</span><span class="p">,</span><span class="n">gradient</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="n">rows</span><span class="p">)))</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy           M        O        I        D"</span><span class="p">)</span>
+    <span class="n">sl</span> <span class="o">=</span> <span class="n">reference</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"SFT"</span><span class="p">,</span><span class="n">Q</span><span class="p">),(</span><span class="s2">"revised"</span><span class="p">,</span><span class="n">sl</span><span class="p">),(</span><span class="s2">"BT+KL"</span><span class="p">,</span><span class="n">tilt</span><span class="p">(</span><span class="n">sl</span><span class="p">,</span><span class="n">u</span><span class="p">)),</span>
+                   <span class="p">(</span><span class="s2">"direct"</span><span class="p">,</span><span class="n">fit</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span><span class="n">sl</span><span class="p">)),(</span><span class="s2">"one/edge"</span><span class="p">,</span><span class="n">tilt</span><span class="p">(</span><span class="n">sl</span><span class="p">,</span><span class="n">fit</span><span class="p">(</span><span class="n">edges</span><span class="p">(</span><span class="kc">False</span><span class="p">)))),</span>
+                   <span class="p">(</span><span class="s2">"draft ref"</span><span class="p">,</span><span class="n">tilt</span><span class="p">(</span><span class="n">reference</span><span class="p">(</span><span class="kc">False</span><span class="p">),</span><span class="n">u</span><span class="p">)),(</span><span class="s2">"SFT ref"</span><span class="p">,</span><span class="n">tilt</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span><span class="n">u</span><span class="p">)),</span>
+                   <span class="p">(</span><span class="s2">"old count"</span><span class="p">,</span><span class="n">tilt</span><span class="p">(</span><span class="n">sl</span><span class="p">,</span><span class="n">R</span><span class="p">))]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">p</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">edge    n    target   fitted
+MO    300   0.83333  0.79572
+MI    192   0.83333  0.90295
+MD     15   0.83333  0.69445
+OI    102   0.83333  0.70490
+OD      9   0.16667  0.36848
+ID      9   0.16667  0.19632
+BT +1.102817 -0.256939 -1.127673 +0.281795
+loss 0.469754  max gradient 0.000000000000
+policy           M        O        I        D
+SFT        0.534866 0.294523 0.153302 0.017309
+revised    0.561614 0.281467 0.139233 0.017685
+BT+KL      0.855313 0.110048 0.022790 0.011850
+direct     0.855313 0.110048 0.022790 0.011850
+one/edge   0.894844 0.078357 0.015518 0.011281
+draft ref  0.855364 0.109928 0.022768 0.011940
+SFT ref    0.842881 0.119153 0.025964 0.012001
+old count  0.715660 0.119557 0.029571 0.135212
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch10/3/index.html"><small>← Section 10.3</small>Does the judge prefer the answer or its position?</a>
+<a href="../../ch10/5/index.html"><small>Section 10.5 →</small>What if the next judge is the new policy?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

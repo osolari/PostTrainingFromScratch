@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="assets/reader.js"></script>
+</head>
+<body data-root="">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="index.html"><img src="assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="index.html#contents" >Contents</a>
+
+<a href="labs/index.html" >Labs</a>
+
+<a href="figures/index.html" >Figures</a>
+
+<a href="programs/index.html" >Code</a>
+
+<a href="practice/index.html" >Exercises</a>
+
+<a href="downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div class="lead">
+<div class="eyebrow">sAIm Research &nbsp; / &nbsp; Technical book</div>
+<h1>Post-Training<br><span>from Scratch</span></h1>
+<div class="sub"><p>Train a language model on three sentences. Show it how to explain the blue sky to a child. What changes when a physics student asks the same question?</p></div>
+<p class="author">Omid Shams Solari <span>·</span> sAIm Labs</p>
+<div class="actions"><a class="primary" href="ch01/index.html">Start reading <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a><a class="secondary" href="downloads/Post-Training-from-Scratch.pdf"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
+</svg> Book PDF <small>438 pages</small></a></div>
+<a id="resume" hidden></a>
+</div>
+<section class="experiment" aria-label="Interactive example">
+<div class="line"><a class="eyebrow" href="ch01/6/index.html">Experiment 1.6</a><span class="mini">288 weights</span></div>
+<h2>Who is asking?</h2>
+<p>Chance of each complete reply after one step</p>
+<div role="group" aria-label="Choose the training examples" class="segmented">
+<button data-state="0" aria-pressed="false">Before training</button><button data-state="1" aria-pressed="true">Child only</button><button data-state="2" aria-pressed="false">Both readers</button>
+</div>
+<div class="chart" data-values="[[[&#34;1.12&#34;, &#34;1.12&#34;], [&#34;1.12&#34;, &#34;1.12&#34;]], [[&#34;12.74&#34;, &#34;0.28&#34;], [&#34;5.59&#34;, &#34;0.74&#34;]], [[&#34;4.14&#34;, &#34;1.64&#34;], [&#34;1.64&#34;, &#34;4.14&#34;]]]">
+
+<div class="subject">Child</div>
+
+<div class="datum"><span>Plain</span><div class="track"><i class="ink1" style="width:84.93333333333334%"></i></div><b>12.74%</b></div>
+
+<div class="datum"><span>Technical</span><div class="track"><i class="ink2" style="width:1.866666666666667%"></i></div><b>0.28%</b></div>
+
+<div class="subject">Physics student</div>
+
+<div class="datum"><span>Plain</span><div class="track"><i class="ink1" style="width:37.266666666666666%"></i></div><b>5.59%</b></div>
+
+<div class="datum"><span>Technical</span><div class="track"><i class="ink2" style="width:4.933333333333334%"></i></div><b>0.74%</b></div>
+
+</div>
+<div class="axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15%</span></div>
+<div class="insight" aria-live="polite">Training on the child alone makes the plain answer more likely for both readers.</div>
+<a class="link" href="labs/sky.html">Try the full lab <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+</section>
+</section>
+<section id="contents" class="contents">
+<div class="line"><h2>Contents</h2><a class="link" href="figures/index.html">Browse all 286 figures <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a></div>
+<div class="inline">
+<a href="front/index.html">Cover and contents</a><a href="preface/index.html">Preface</a>
+<a href="introduction/index.html">Introduction</a><a href="introduction/index.html#p7">Methods map</a><a href="introduction/index.html#p16">Notation</a>
+<a href="references/index.html">References</a></div>
+<div class="parts">
+
+<section><h3><span>Part I</span> From a language model to an assistant</h3>
+
+<a class="chapter" href="ch01/index.html"><b>01</b><div><h4>What changes when we post-train a language model?</h4><p>Trace a single gradient step through two answers and two readers.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a class="chapter" href="ch02/index.html"><b>02</b><div><h4>Supervised fine-tuning from scratch</h4><p>Turn a chat record into supervised targets and save the four-step policy.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+</section>
+
+<section><h3><span>Part II</span> Learning from human preferences</h3>
+
+<a class="chapter" href="ch03/index.html"><b>03</b><div><h4>Learning a reward function</h4><p>Fit a score to 28 decisive votes. See why more samples can make the answer worse.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a class="chapter" href="ch04/index.html"><b>04</b><div><h4>Reinforcement learning for language models</h4><p>Compute exact values and advantages at every choice in a reply.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a class="chapter" href="ch05/index.html"><b>05</b><div><h4>Reinforcement learning from human feedback with PPO</h4><p>Reuse a batch of 32 replies and track an answer that never appeared.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+</section>
+
+<section><h3><span>Part III</span> Direct preferences and alternative policy optimization</h3>
+
+<a class="chapter" href="ch06/index.html"><b>06</b><div><h4>Direct preference optimization</h4><p>Fit the votes directly. Find out what they leave undetermined.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a class="chapter" href="ch07/index.html"><b>07</b><div><h4>Reinforcement learning without a critic</h4><p>Replace the critic with other replies to the same question.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+</section>
+
+<section><h3><span>Part IV</span> Reasoning and verifiable rewards</h3>
+
+<a class="chapter" href="ch08/index.html"><b>08</b><div><h4>Reinforcement learning with verifiable rewards</h4><p>Keep the trainer fixed and replace its learned reward with a rule.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a class="chapter" href="ch09/index.html"><b>09</b><div><h4>Process supervision, search and inference-time compute</h4><p>Check the steps behind an answer and count the cost of every attempt.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+</section>
+
+<section><h3><span>Part V</span> Learning from models</h3>
+
+<a class="chapter" href="ch10/index.html"><b>10</b><div><h4>AI feedback, Constitutional AI and self-play</h4><p>Ask a judge to choose, revise the answer and study repeated feedback.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a class="chapter" href="ch11/index.html"><b>11</b><div><h4>Building a complete post-training pipeline</h4><p>Train a smaller model on selected replies and replay the whole pipeline.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+</section>
+
+<section><h3><span>Part VI</span> Evidence, limitations and open research</h3>
+
+<a class="chapter" href="ch12/index.html"><b>12</b><div><h4>What actually improves a language model?</h4><p>Return to the second reader and test which improvements survive.</p></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+</section>
+
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="references/index.html">References</a><a href="downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

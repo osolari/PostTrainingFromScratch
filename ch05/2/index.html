@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What must a rollout remember? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 5 sections</summary>
+<a href="../../ch05/index.html">Chapter overview</a>
+<a href="../../ch05/1/index.html">5.1 Which policy generated the data?</a><a href="../../ch05/2/index.html">5.2 What must a rollout remember?</a><a href="../../ch05/3/index.html">5.3 What should the critic predict?</a><a href="../../ch05/4/index.html">5.4 What clipping can guarantee</a><a href="../../ch05/5/index.html">5.5 Training on a batch more than once</a><a href="../../ch05/6/index.html">5.6 What did the child gain?</a><a href="../../ch05/exercises/index.html"> Exercises</a><a href="../../ch05/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch05/index.html">Chapter 5<br>PPO</a>
+<a class="part"  href="../../ch05/1/index.html"><b>5.1</b>Which policy generated the data?</a><a class="part" aria-current="page" href="../../ch05/2/index.html"><b>5.2</b>What must a rollout remember?</a><a class="part"  href="../../ch05/3/index.html"><b>5.3</b>What should the critic predict?</a><a class="part"  href="../../ch05/4/index.html"><b>5.4</b>What clipping can guarantee</a><a class="part"  href="../../ch05/5/index.html"><b>5.5</b>Training on a batch more than once</a><a class="part"  href="../../ch05/6/index.html"><b>5.6</b>What did the child gain?</a><a class="part"  href="../../ch05/exercises/index.html">Exercises</a><a class="part"  href="../../ch05/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/clipping.html">Open lab 5 ↗</a>
+<a href="#program">Program 5.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=145">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch05/2/index.html">
+<div class="eyebrow">Section 5.2</div>
+<h1>What must a rollout remember?</h1>
+<p class="sub">Collect rollouts and verify initial policy ratios.</p>
+<div class="inline section-links">
+<a href="../../labs/clipping.html">Lab 5 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p145" class="sheet">
+<div class="line toolbar"><a href="#p145">Page 119</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=145">PDF ↗</a>
+<button data-zoom="../../sheets/p145.webp" data-title="Page 119 · What must a rollout remember?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 119. Text follows below." src="../../sheets/p145.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.4.webp" data-title="Figure 5.4 · Two identical masks, two different endings"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>5.2 What must a rollout remember?
+
+ A rollout begins with a prompt and ends when the policy stops or the collector runs out
+  of space. Use a buffer of seven predictions per reply, including the stop. Store a token, a
+  validity bit, and the two log probabilities log bt and log qt for each position. Here bt abbreviates
+  b(at | st). Store a value prediction before each live action and one at the end.
+
+
+                      1         2         3         4         5         6         7
+
+
+       M        Air      spreads      blue        light     around      stop       pad
+
+
+
+        D        Air         Air      spreads      blue        light     around      stop
+
+
+
+         Cut D        Air         Air      spreads      blue        light     around     pad
+
+
+                                      Predict what remains
+
+  Figure 5.4. The two padded rows share a mask. Both full replies, M and D, earn a terminal score.
+ Cut D needs a value for the remaining stop.
+
+
+  Listing 5.2. An immutable record. The last two flags distinguish stopping from running out of space.
+
+11  class Rollout(NamedTuple):
+12      leaf: int
+13      tokens: tuple
+14      mask: tuple
+15      old: tuple
+16      ref: tuple
+17      values: tuple
+18      terminal: bool
+19      truncated: bool
+
+
+  For a batch of B replies we can stack the token arrays into B × 7 matrices. The value arrays
+ have Ti + 1 live entries in record i. A rectangular implementation can pad them to eight. The
+ row for M has six active predictions and seven values.
+
+ Padding and forced actions both contribute zero actor gradient, but only the latter take time
+  in the advantage recursion. A padding slot has no likelihood. A forced action has probability
+  one. Keep all seven actions of D, even though only two require a choice.</div></details>
+</section>
+
+<section id="p146" class="sheet">
+<div class="line toolbar"><a href="#p146">Page 120</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=146">PDF ↗</a>
+<button data-zoom="../../sheets/p146.webp" data-title="Page 120 · What must a rollout remember?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 120. Text follows below." src="../../sheets/p146.webp" loading="lazy">
+<a href="../../ch04/1/index.html#p114" aria-label="Two decisions inside one reply · PDF page 114" title="Two decisions inside one reply · PDF page 114" style="left:32.3724%;top:9.6371%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Sampling exactly the policy we record
+
+  All three probabilities at the root and both at H are positive. Index the leaves by j = 0, 1, 2, 3
+  in menu order. A single categorical draw from (bM, bO, bI, bD) has the same law as sampling
+  the tree token by token, by (4.2). It also tells us the unique sequence of visited states.
+
+
+  Listing 5.3. Look up the log probabilities of the actual decisions. Forced actions contribute zero.
+
+22  def log_probs(p, j):
+23      first, second = branches(p)
+24      i, k = ROUTES[j]
+25      fork = 0. if k is None else log(second[k])
+26      return (log(first[i]), fork) + (0.,)*(WIDTH-2)
+
+
+  Listing 5.4. Draw with replacement. Recompute ratios only for active predictions.
+
+46  def collect(task, b, critic, size, seed):
+47      ids = Random(seed).choices(range(4), weights=b, k=size)
+48      return tuple(record(task, b, critic, j) for j in ids)
+49
+
+50
+51  def ratios(p, row):
+52      n = sum(row.mask)
+53      now = log_probs(p, row.leaf)
+54      return tuple(exp(now[t]-row.old[t]) for t in range(n))
+
+
+    round one MMMIMMMIMIMOMMOMOMMMOMIMMOMOMOMI
+    path  mask     stop  cut   first two log probabilities
+    M     1111110    1    0    -0.59389 -0.03185
+    D     1111111    1    0    -0.59389 -3.46266
+    D     1111110    0    1    -0.59389 -3.46266
+    all initial ratios equal one
+
+
+  Before shuffling, the 32 independent draws on the first line give twenty M, seven O, five I
+ and no D. We reached H twenty times and chose spreads every time. The next three lines
+  are separate test records, including two versions of D.
+
+  In the third test the collector stopped just before D could emit its stop. The six words identify
+ which reply it would finish. The environment has paid nothing yet. We use this deliberately
+  short buffer only to test the bootstrap. All training draws finish.
+
+
+
+   THE FIRST INVARIANT
+
+    Recompute every sampled log probability with the policy we just copied.  Each ρt
+    should equal one. A mismatch can reveal a shifted target, different temperature or stale
+    checkpoint. The check cannot detect a collector that selected winners and then logged
+    the likelihoods of the unfiltered proposal.</div></details>
+</section>
+
+<section id="p147" class="sheet">
+<div class="line toolbar"><a href="#p147">Page 121</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=147">PDF ↗</a>
+<button data-zoom="../../sheets/p147.webp" data-title="Page 121 · What must a rollout remember?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 121. Text follows below." src="../../sheets/p147.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.5.webp" data-title="Figure 5.5 · Changing the split without changing who arrives"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which distribution does a ratio change?
+
+Fix p and f before sampling. Suppose that at the given prefix s we have p(· | s) ≪b(· | s).
+Reweighting the next action gives
+
+                          Ea∼b(·|s)[ρ(s, a)f(s, a)] = X p(a | s)f(s, a).
+                                                    a
+
+In expectation, summing over the old batch still weights each prefix by its probability under b.
+The local ratio changes what we do there. It leaves the chance of getting there untouched.
+
+
+              Under b                                                       .50 × .10 = .05
+
+
+             Local ratio                                                       .50 × .20 = .10
+
+
+
+              Under p                                                       .75 × .20 = .15
+
+
+                 D      M            Total width gives P(H)
+
+Figure 5.5.  ILLUSTRATIVE  The local correction doubles the fraction of visits ending in D.
+Reweighting the opening raises the probability of reaching H from 0.50 to 0.75.
+
+
+For the indicator of a repeated word at the fork, multiplying by the local ratio alone gives
+
+                         Eb[1{Y =D}ρ(H, D)] = b(H) p(D | H).
+
+We wanted p(H)p(D | H). On this tree, multiplying also by ρ(x, H) supplies exactly the
+missing change of measure. For a complete trajectory the chain rule gives
+
+
+                                      T
+                                               p(Y )
+                   W(Y ) = Y ρ(st, at) =                                                  b(Y ).
+                                        t=1
+
+A fixed terminal statistic f(Y ) therefore satisfies Eb[W(Y )f(Y )] = Epf(Y ).
+For p fixed independently of the batch, EbW = 1 and Varb W = Py p2y/by −1. A rare leaf
+with small by and appreciable py can dominate this second moment.
+
+Why require a fixed target? Draw one leaf Y from uniform b on our four replies. After seeing
+it, give that leaf probability 1/2 in p and each other leaf 1/6. The observed ratio is always
+two, even though the mean ratio on fresh draws is one. Reusing a sample to choose p and
+to evaluate it breaks the fixed-policy argument. Even with p fixed, how does keeping the old
+frequency of visits to H affect our estimate of the gain in J?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 5.2</div>
+<h2>step_02_rollouts.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch05/01_main-chapter-code/step_02_rollouts.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""One immutable record per draw, padded to seven predictions."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">branches</span><span class="p">,</span> <span class="n">game</span>
+
+<span class="n">WIDTH</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="n">ROUTES</span> <span class="o">=</span> <span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Rollout</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">leaf</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">tokens</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">mask</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">old</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">ref</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">values</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">terminal</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">truncated</span><span class="p">:</span> <span class="nb">bool</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">log_probs</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span>
+    <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">ROUTES</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="n">fork</span> <span class="o">=</span> <span class="mf">0.</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">log</span><span class="p">(</span><span class="n">second</span><span class="p">[</span><span class="n">k</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">first</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="n">fork</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,)</span><span class="o">*</span><span class="p">(</span><span class="n">WIDTH</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">critic</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">WIDTH</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">limit</span> <span class="o">&lt;=</span> <span class="n">WIDTH</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid length limit"</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="n">n</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span><span class="o">*</span><span class="n">n</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">,)</span><span class="o">*</span><span class="p">(</span><span class="n">WIDTH</span><span class="o">-</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="p">[</span><span class="n">critic</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+</span> <span class="p">[</span><span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">]]</span><span class="o">*</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">ROUTES</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">critic</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">logs</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">log_probs</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">j</span><span class="p">)[:</span><span class="n">n</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,)</span><span class="o">*</span><span class="p">(</span><span class="n">WIDTH</span><span class="o">-</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">path</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"&lt;pad&gt;"</span><span class="p">,)</span><span class="o">*</span><span class="p">(</span><span class="n">WIDTH</span><span class="o">-</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Rollout</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">tokens</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">logs</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">logs</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">),</span>
+                   <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="p">[:</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">]),</span> <span class="n">done</span><span class="p">,</span> <span class="ow">not</span> <span class="n">done</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">collect</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">critic</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">seed</span><span class="p">):</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">choices</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">critic</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ratios</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span>
+    <span class="n">now</span> <span class="o">=</span> <span class="n">log_probs</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">leaf</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="n">now</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">-</span><span class="n">row</span><span class="o">.</span><span class="n">old</span><span class="p">[</span><span class="n">t</span><span class="p">])</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">collect</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="s2">"ppo:0:0:draw"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="mf">1.</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ratios</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">row</span><span class="p">))</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"round one"</span><span class="p">,</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">LABELS</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">leaf</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"path  mask     stop  cut   first two log probabilities"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]:</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">LABELS</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="o">.</span><span class="n">mask</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">terminal</span><span class="p">)</span><span class="si">}</span><span class="s2">    </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">truncated</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">old</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">old</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">+.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"all initial ratios equal one"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">round one MMMIMMMIMIMOMMOMOMMMOMIMMOMOMOMI
+path  mask     stop  cut   first two log probabilities
+M     1111110    1    0    -0.59389 -0.03185
+D     1111111    1    0    -0.59389 -3.46266
+D     1111110    0    1    -0.59389 -3.46266
+all initial ratios equal one
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch05/1/index.html"><small>← Section 5.1</small>Which policy generated the data?</a>
+<a href="../../ch05/3/index.html"><small>Section 5.3 →</small>What should the critic predict?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

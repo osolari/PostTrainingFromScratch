@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What clipping can guarantee · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 5 sections</summary>
+<a href="../../ch05/index.html">Chapter overview</a>
+<a href="../../ch05/1/index.html">5.1 Which policy generated the data?</a><a href="../../ch05/2/index.html">5.2 What must a rollout remember?</a><a href="../../ch05/3/index.html">5.3 What should the critic predict?</a><a href="../../ch05/4/index.html">5.4 What clipping can guarantee</a><a href="../../ch05/5/index.html">5.5 Training on a batch more than once</a><a href="../../ch05/6/index.html">5.6 What did the child gain?</a><a href="../../ch05/exercises/index.html"> Exercises</a><a href="../../ch05/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch05/index.html">Chapter 5<br>PPO</a>
+<a class="part"  href="../../ch05/1/index.html"><b>5.1</b>Which policy generated the data?</a><a class="part"  href="../../ch05/2/index.html"><b>5.2</b>What must a rollout remember?</a><a class="part"  href="../../ch05/3/index.html"><b>5.3</b>What should the critic predict?</a><a class="part" aria-current="page" href="../../ch05/4/index.html"><b>5.4</b>What clipping can guarantee</a><a class="part"  href="../../ch05/5/index.html"><b>5.5</b>Training on a batch more than once</a><a class="part"  href="../../ch05/6/index.html"><b>5.6</b>What did the child gain?</a><a class="part"  href="../../ch05/exercises/index.html">Exercises</a><a class="part"  href="../../ch05/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/clipping.html">Open lab 5 ↗</a>
+<a href="#program">Program 5.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=151">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch05/4/index.html">
+<div class="eyebrow">Section 5.4</div>
+<h1>What clipping can guarantee</h1>
+<p class="sub">Plot the clipped objective for each advantage sign.</p>
+<div class="inline section-links">
+<a href="../../labs/clipping.html">Lab 5 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p151" class="sheet">
+<div class="line toolbar"><a href="#p151">Page 125</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=151">PDF ↗</a>
+<button data-zoom="../../sheets/p151.webp" data-title="Page 125 · What clipping can guarantee"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 125. Text follows below." src="../../sheets/p151.webp" >
+<a href="../../ch05/3/index.html#p148" aria-label="What should the critic predict? · PDF page 148" title="What should the critic predict? · PDF page 148" style="left:91.8193%;top:10.2332%;width:3.4862%;height:1.7723%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:82.24%;top:41.4036%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.8.webp" data-title="Figure 5.8 · Values that cancel along a sampled path"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>5.4 What clipping can guarantee
+
+Reusing the batch keeps two quantities tied to b. The charges use the behavior policy, and
+the frequency of visits to H reflects the same policy. Separate these effects before clipping.
+Assume positive probabilities on the same finite tree, fixed b and exact values for rb in (5.4).
+Reserve hats for batch estimates.
+
+  Proposition 5.1 (The cost of reusing a reward). Let Ab denote the exact advantage under
+  b for its frozen payments. Then
+
+                   J(p) −J(b) = EY ∼p X Ab(st, at) −βDKL(p∥b).                (5.6)
+                                                                   t
+
+Proof. On this deterministic tree Ab(st, at) = rbt + V b(st+1) −V b(st). Along a complete path
+the values telescope,
+
+       X Ab(st, at) = R(Y ) −β log(bY /qY ) −J(b).
+                                     t
+
+Take the expectation under p and use log(pY /qY ) = log(pY /bY ) + log(bY /qY ).
+
+
+For fixed payments the advantage sum gives the performance difference [cf. 40, Eqs. 1–2].
+Here the payments depend on the policy. Our correction compares p to b, even if b is already
+far from q.
+
+              Ab1                      Ab2              PTt=3 Abt
+
+      −V b(x) + V b(H)        −V b(H) + V b(s3)       −V b(s3) + V b(end)
+
+
+
+                                  cancel                           cancel
+
+Figure 5.8. Only the value part of each advantage is shown, on a path through H. The first
+subtraction survives. The final value is zero. Add the payments to recover the full sum.
+
+For fixed p, averaging W(Y ) Pt Ab(st, at) over draws from b estimates the first term without
+bias. This leaves the KL correction. What changes if we use one ratio per action?</div></details>
+</section>
+
+<section id="p152" class="sheet">
+<div class="line toolbar"><a href="#p152">Page 126</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=152">PDF ↗</a>
+<button data-zoom="../../sheets/p152.webp" data-title="Page 126 · What clipping can guarantee"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 126. Text follows below." src="../../sheets/p152.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:77.3291%;top:7.8059%;width:2.8232%;height:1.256%"></a><a href="../../ch05/4/index.html#p151" aria-label="What clipping can guarantee · PDF page 151" title="What clipping can guarantee · PDF page 151" style="left:39.37%;top:16.1669%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.9.webp" data-title="Figure 5.9 · Three pieces of the actual gain"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A precise account of the approximation
+
+Let ps be the action distribution at s and wp(s) the probability that p reaches s. Define
+ms(p) = Pa p(a | s)Ab(s, a). The unclipped surrogate in ascent units is [42, Eq. 6]
+
+                Lb(p) = EY ∼b X ρ(st, at)Ab(st, at) = X wb(s) ms(p).              (5.7)
+                                                   t                            s
+
+The corresponding expectation in (5.6) uses wp. Our root has reach one and forced states
+have zero advantage. The only discrepancy in the advantage sum is the change in visits to H
+times the mean advantage there,
+
+              J(p) −J(b) = Lb(p) + [p(H) −b(H)]mH(p) −βDKL(p∥b).            (5.8)
+
+
+
+                                        Both corrections start at second order
+
+
+
+         Lb(p)     +         [p(H) −b(H)]mH(p)     −     βDKL(p∥b)
+
+
+        Local ratios                   Change of reach                New log cost
+
+Figure 5.9. Only the first term enters the unclipped local objective. The middle term may have either
+sign. The last term can only subtract.
+
+Why use Lb? At p = b both p(H) −b(H) and mH(p) vanish, so their product has zero first
+derivative. Also, for any simplex tangent u with Py uy = 0,
+
+                                            τ 2    u2y
+                    DKL(b + τu∥b) = X  + O(τ 3).
+                                       2      by                                                       y
+
+This follows by expanding log(1 + τuy/by) at fixed positive b. The true improvement and
+surrogate therefore have the same value and gradient at collection. The coefficients 1/by
+explain why the approximation can deteriorate quickly when a rare reply gains mass.
+
+The agreement concerns exact expectations. A finite batch contains sampling error. With a
+fitted critic and λ &lt; 1, the advantage estimate can introduce bias even before reuse.</div></details>
+</section>
+
+<section id="p153" class="sheet">
+<div class="line toolbar"><a href="#p153">Page 127</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=153">PDF ↗</a>
+<button data-zoom="../../sheets/p153.webp" data-title="Page 127 · What clipping can guarantee"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 127. Text follows below." src="../../sheets/p153.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:86.2403%;top:5.833%;width:2.8232%;height:1.256%"></a><a href="../../ch05/4/index.html#p152" aria-label="What clipping can guarantee · PDF page 152" title="What clipping can guarantee · PDF page 152" style="left:17.1457%;top:76.2757%;width:3.4862%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.10.webp" data-title="Figure 5.10 · Two signs, two different plateaus"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>The smaller of two gains
+
+For a fixed sampled advantage A and 0 &lt; ϵ &lt; 1, define the PPO-Clip contribution [42, Eq. 7]
+
+                       Cϵ(ρ, A) = min{ρA, clip(ρ, 1 −ϵ, 1 + ϵ)A}
+                   (A min(ρ, 1 + ϵ),  A ≥0,
+                  =                                                     (5.9)
+                     A max(ρ, 1 −ϵ), A &lt; 0.
+
+A negative A reverses order. Near p = b every ratio lies inside the band on this finite tree, so
+clipping preserves the local gradient.
+
+
+                   Advantage +1                                 Advantage −1
+
+
+
+
+      1.4                                       −0.6
+
+
+
+                                                  flat                            flat      1                                 −1
+
+
+
+      0.6                                       −1.4
+
+
+        0.4          0.8    1    1.2          1.6          0.4          0.8    1    1.2          1.6
+
+
+                        Ratio ρ                                           Ratio ρ
+
+Figure 5.10. Vertical axes show the contribution to the maximized objective. Dashed extensions give
+the unclipped lines. The shaded band is [0.8, 1.2]. The vertical origins differ between panels.
+
+
+Take ϵ = 0.2. With A = +1 and ρ = 1.4, the two gains are 1.4 and 1.2, so the contribution is
+1.2. With A = −1 at the same ratio, the two gains are −1.4 and −1.2. The smaller is −1.4.
+A bad action has become more likely. The gradient still acts to undo the move.
+
+At ρ = 0.6 a positive action has lost probability. It retains its gradient. For a negative action
+the reduction has already earned all the credit this term allows. Replacing the minimum by a
+clipped ratio alone would erase the corrective gradient in both adverse cases.
+
+
+
+   K E Y  I D E A
+
+   Pointwise, Cϵ(ρ, A) ≤ρA.  This lower bound is relative to the unclipped surrogate.
+   Equation (5.8) shows why this alone cannot certify a gain in J.</div></details>
+</section>
+
+<section id="p154" class="sheet">
+<div class="line toolbar"><a href="#p154">Page 128</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=154">PDF ↗</a>
+<button data-zoom="../../sheets/p154.webp" data-title="Page 128 · What clipping can guarantee"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 128. Text follows below." src="../../sheets/p154.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.11.webp" data-title="Figure 5.11 · Two gradients on a shared logit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Follow the derivative through the softmax
+
+  In a minibatch of B replies sum the contributions over decisions and divide by B. We do not
+  center or rescale the advantages. On an active branch the gradient is
+
+                        ∇zCϵ = bAtρt∇z log p(at | st).
+
+ On a flat branch it is zero. At the kink a derivative need not exist. The program picks the
+  active one-sided slope at equality. For a zero advantage both slopes are zero.
+
+
+  Listing 5.6. Return the contribution and its slope with respect to the ratio.
+
+11  def term(ratio, adv, eps):
+12      flat = ((adv &gt; 0 and ratio &gt; 1+eps) or
+13              (adv &lt; 0 and ratio &lt; 1-eps))
+14      if flat:
+15          return (1+eps if adv &gt; 0 else 1-eps)*adv, 0.
+16      return ratio*adv, adv
+
+  Consider increasing the fork logit zD while holding zM fixed.  Write d = p(D  | H) and
+  d0 = b(D | H). The two ratios are
+
+                                d            1 −d
+                        ρD =     ,   ρM =           .
+                                     d0           1 −d0
+
+ At b = q the exact repeat advantage is positive and the other advantage is negative. When
+ d increases, the repeat term reaches its plateau at (1 + ϵ)d0 ≃0.03762. The demonstration
+ term stays active until d = d0 + ϵ(1 −d0) ≃0.22508.
+
+
+                                          Repeat probability d
+
+
+    D                                                                                                     flat
+
+
+
+   M                                                                                                     flat
+
+          0        .0376                                                .2251                   .30
+
+  Figure 5.11. Dark bars mark active regions at ϵ = 0.2 with exact advantages at q. Once the D term
+  flattens, the M term can still raise the repeat logit.
+
+ While the M term remains active its derivative in zD  is −bAMρMd &gt; 0.  Thus a batch
+  containing only M at this fork can increase the probability of an action it never took. Open
+ book/saim/ch05/clipping.html and increase the repeat logit by one. Check which of the
+ two terms still has a slope.</div></details>
+</section>
+
+<section id="p155" class="sheet">
+<div class="line toolbar"><a href="#p155">Page 129</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=155">PDF ↗</a>
+<button data-zoom="../../sheets/p155.webp" data-title="Page 129 · What clipping can guarantee"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 129. Text follows below." src="../../sheets/p155.webp" loading="lazy">
+<a href="../../ch04/5/index.html#p127" aria-label="The price of changing a policy · PDF page 127" title="The price of changing a policy · PDF page 127" style="left:80.972%;top:16.774%;width:4.6799%;height:1.7723%"></a><a href="../../ch05/4/index.html#p152" aria-label="What clipping can guarantee · PDF page 152" title="What clipping can guarantee · PDF page 152" style="left:92.2094%;top:16.774%;width:3.4862%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.12.webp" data-title="Figure 5.12 · Equal surrogate, opposite outcomes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>An entire interval of equally good surrogates
+
+Keep the root at b = q and vary d only. Write h = q(H), ∆= R(D) −R(M) = log 6. The
+exact fork advantages are AD = (1−d0)∆and AM = −d0∆. Take the population expectation
+of the clipped terms under q,
+
+                      Lclipq  (d) = h d0Cϵ(ρD, AD) + (1 −d0)Cϵ(ρM, AM) .
+
+At the unchanged root each ratio is one and the mean advantage is zero. By (4.11) and (5.8)
+the true gain is
+                      J(p) −J(q) = h (d −d0)∆−β kl(d∥d0) ,
+
+where kl denotes Bernoulli divergence. The slope is h[∆−β(logit(d)−logit(d0))]. It decreases
+strictly on (0, 1) and vanishes at d ≃0.16259.
+
+
+           .05                                                       Clipped gain
+
+           0
+
+
+
+
+        −.10
+                      Actual gain
+
+
+                                      J &gt; J(q)        J &lt; J(q)
+        −.20
+
+            0                            .2              .3356      .4                            .6
+
+
+                                         Repeat probability d
+
+Figure 5.12. Fix the root at q, ϵ = 0.2, β = 1. Both shaded regions share one clipped gain. True gain
+crosses zero again at d ≃0.3356. Dots compare d = 0.23 and 0.60.
+
+
+  d         clipped    slope in d    true change
+  0.03135   0.000000     0.989365      +0.000000
+  0.05000   0.006587     0.031013      +0.015764
+  0.16000   0.009998     0.031013      +0.049369
+  0.23000   0.012016     0.000000      +0.041017
+  0.60000   0.012016     0.000000      -0.220004
+
+
+At d = 0.23 and 0.60 the clipped slope in d vanishes. With the root fixed, the first policy
+improves J and the second makes it worse. Bisection gives a second zero of the true gain at
+d ≃0.33560. Throughout the interval the two flat terms sum to 2hϵd0(1 −d0)∆≃0.012016,
+even with infinite data. This plateau concerns d alone. The root could still move.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 5.4</div>
+<h2>step_04_clip.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch05/01_main-chapter-code/step_04_clip.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""PPO-Clip in two free softmax rows, with an independent critic."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">branches</span><span class="p">,</span> <span class="n">game</span><span class="p">,</span> <span class="n">leaves</span><span class="p">,</span> <span class="n">logits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_rollouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROUTES</span><span class="p">,</span> <span class="n">ratios</span><span class="p">,</span> <span class="n">record</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_returns</span><span class="w"> </span><span class="kn">import</span> <span class="n">prepare</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_scores</span><span class="w"> </span><span class="kn">import</span> <span class="n">scores</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_gibbs</span><span class="w"> </span><span class="kn">import</span> <span class="n">objective</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">term</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="n">adv</span><span class="p">,</span> <span class="n">eps</span><span class="p">):</span>
+    <span class="n">flat</span> <span class="o">=</span> <span class="p">((</span><span class="n">adv</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">ratio</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="o">+</span><span class="n">eps</span><span class="p">)</span> <span class="ow">or</span>
+            <span class="p">(</span><span class="n">adv</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">ratio</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="o">-</span><span class="n">eps</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">flat</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">eps</span> <span class="k">if</span> <span class="n">adv</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span><span class="o">-</span><span class="n">eps</span><span class="p">)</span><span class="o">*</span><span class="n">adv</span><span class="p">,</span> <span class="mf">0.</span>
+    <span class="k">return</span> <span class="n">ratio</span><span class="o">*</span><span class="n">adv</span><span class="p">,</span> <span class="n">adv</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Update</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">objective</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">actor</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">critic</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">outside</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">flat</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">decisions</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">value_loss</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">entropy</span><span class="p">:</span> <span class="nb">float</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">.2</span><span class="p">,</span> <span class="n">entropy</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">replay</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">leaves</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">ent</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="n">fsum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+    <span class="n">g</span><span class="p">,</span> <span class="n">dv</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="mi">5</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="mi">2</span>
+    <span class="n">gain</span> <span class="o">=</span> <span class="n">err</span> <span class="o">=</span> <span class="n">bonus</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="n">outside</span> <span class="o">=</span> <span class="n">flat</span> <span class="o">=</span> <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">ex</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">:</span>
+        <span class="n">rs</span> <span class="o">=</span> <span class="n">ratios</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">ex</span><span class="o">.</span><span class="n">row</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ROUTES</span><span class="p">[</span><span class="n">ex</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">leaf</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">ex</span><span class="o">.</span><span class="n">row</span><span class="o">.</span><span class="n">mask</span><span class="p">[</span><span class="n">t</span><span class="p">]:</span>
+                <span class="k">continue</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">adv</span> <span class="o">=</span> <span class="n">rs</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">ex</span><span class="o">.</span><span class="n">adv</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+            <span class="n">value</span><span class="p">,</span> <span class="n">slope</span> <span class="o">=</span> <span class="n">term</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">adv</span><span class="p">,</span> <span class="n">eps</span><span class="p">)</span>
+            <span class="n">gain</span> <span class="o">+=</span> <span class="n">value</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="n">outside</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="o">-</span><span class="n">eps</span> <span class="ow">or</span> <span class="n">r</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="o">+</span><span class="n">eps</span><span class="p">)</span>
+            <span class="n">flat</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">slope</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">adv</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">residual</span> <span class="o">=</span> <span class="n">ex</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">v</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+            <span class="n">dv</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">+=</span> <span class="n">residual</span>
+            <span class="n">err</span> <span class="o">+=</span> <span class="mf">.5</span><span class="o">*</span><span class="n">residual</span><span class="o">**</span><span class="mi">2</span>
+            <span class="n">bonus</span> <span class="o">+=</span> <span class="n">ent</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+            <span class="n">offset</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">3</span>
+            <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="n">t</span><span class="p">]):</span>
+                <span class="n">g</span><span class="p">[</span><span class="n">offset</span><span class="o">+</span><span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="n">r</span><span class="o">*</span><span class="n">slope</span><span class="o">*</span><span class="p">((</span><span class="n">j</span> <span class="o">==</span> <span class="n">a</span><span class="p">)</span><span class="o">-</span><span class="n">x</span><span class="p">)</span>
+                <span class="n">g</span><span class="p">[</span><span class="n">offset</span><span class="o">+</span><span class="n">j</span><span class="p">]</span> <span class="o">-=</span> <span class="n">entropy</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">+</span><span class="n">ent</span><span class="p">[</span><span class="n">t</span><span class="p">])</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="n">gain</span> <span class="o">-</span> <span class="n">err</span> <span class="o">+</span> <span class="n">entropy</span><span class="o">*</span><span class="n">bonus</span><span class="p">)</span><span class="o">/</span><span class="n">n</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span><span class="o">/</span><span class="n">n</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">g</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">replay</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">+=</span> <span class="n">replay</span><span class="o">*</span><span class="n">fsum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">p</span><span class="p">[:</span><span class="mi">3</span><span class="p">]))</span><span class="o">/</span><span class="mi">3</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">(</span><span class="n">p</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]:</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span> <span class="o">+</span> <span class="n">replay</span><span class="o">*</span><span class="n">a</span><span class="o">/</span><span class="mi">3</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">s</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">Update</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">g</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="n">n</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">dv</span><span class="p">),</span>
+                  <span class="n">outside</span><span class="p">,</span> <span class="n">flat</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">err</span><span class="o">/</span><span class="n">n</span><span class="p">,</span> <span class="n">bonus</span><span class="o">/</span><span class="n">n</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fork_curve</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">.2</span><span class="p">):</span>
+    <span class="n">q</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">r</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">q</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">d</span><span class="p">),</span> <span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">q</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">h</span><span class="o">*</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">gain</span> <span class="o">=</span> <span class="n">slope</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">val</span><span class="p">,</span> <span class="n">grad</span> <span class="o">=</span> <span class="n">term</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">/</span><span class="n">q</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">a</span><span class="p">,</span> <span class="n">eps</span><span class="p">)</span>
+        <span class="n">gain</span> <span class="o">+=</span> <span class="n">q</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">*</span><span class="n">val</span>
+        <span class="n">slope</span> <span class="o">+=</span> <span class="n">h</span><span class="o">*</span><span class="n">grad</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">change</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span> <span class="o">-</span> <span class="n">objective</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="n">branches</span><span class="p">(</span><span class="n">q</span><span class="p">)[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="n">gain</span> <span class="o">=</span> <span class="n">change</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">return</span> <span class="n">gain</span><span class="p">,</span> <span class="n">slope</span><span class="p">,</span> <span class="n">change</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">d0</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">)[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"d         clipped    slope in d    true change"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="n">d0</span><span class="p">,</span> <span class="mf">.05</span><span class="p">,</span> <span class="mf">.16</span><span class="p">,</span> <span class="mf">.23</span><span class="p">,</span> <span class="mf">.60</span><span class="p">):</span>
+        <span class="n">gain</span><span class="p">,</span> <span class="n">slope</span><span class="p">,</span> <span class="n">change</span> <span class="o">=</span> <span class="n">fork_curve</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">gain</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">12.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">change</span><span class="si">:</span><span class="s2">+14.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="mi">5</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+        <span class="n">ex</span> <span class="o">=</span> <span class="n">prepare</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span>
+        <span class="n">update</span> <span class="o">=</span> <span class="n">loss</span><span class="p">(</span><span class="n">logits</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">),</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="p">[</span><span class="n">ex</span><span class="p">])</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span><span class="o">+</span><span class="n">w</span><span class="o">*</span><span class="n">a</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">update</span><span class="o">.</span><span class="n">actor</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"gradient"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">u</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">g</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">d         clipped    slope in d    true change
+0.03135   0.000000     0.989365      +0.000000
+0.05000   0.006587     0.031013      +0.015764
+0.16000   0.009998     0.031013      +0.049369
+0.23000   0.012016     0.000000      +0.041017
+0.60000   0.012016     0.000000      -0.220004
+gradient +0.344225 -0.156503 -0.187722 -0.030041 +0.030041
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch05/3/index.html"><small>← Section 5.3</small>What should the critic predict?</a>
+<a href="../../ch05/5/index.html"><small>Section 5.5 →</small>Training on a batch more than once</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

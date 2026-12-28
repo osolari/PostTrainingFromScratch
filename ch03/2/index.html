@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From comparisons to a ranking · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 3 sections</summary>
+<a href="../../ch03/index.html">Chapter overview</a>
+<a href="../../ch03/1/index.html">3.1 What did the reader choose?</a><a href="../../ch03/2/index.html">3.2 From comparisons to a ranking</a><a href="../../ch03/3/index.html">3.3 Fitting a two-parameter reward model</a><a href="../../ch03/4/index.html">3.4 What changes when we reverse a pair?</a><a href="../../ch03/5/index.html">3.5 Does the scorer generalize to new pairs?</a><a href="../../ch03/6/index.html">3.6 How many candidates should we draw?</a><a href="../../ch03/exercises/index.html"> Exercises</a><a href="../../ch03/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch03/index.html">Chapter 3<br>Reward models</a>
+<a class="part"  href="../../ch03/1/index.html"><b>3.1</b>What did the reader choose?</a><a class="part" aria-current="page" href="../../ch03/2/index.html"><b>3.2</b>From comparisons to a ranking</a><a class="part"  href="../../ch03/3/index.html"><b>3.3</b>Fitting a two-parameter reward model</a><a class="part"  href="../../ch03/4/index.html"><b>3.4</b>What changes when we reverse a pair?</a><a class="part"  href="../../ch03/5/index.html"><b>3.5</b>Does the scorer generalize to new pairs?</a><a class="part"  href="../../ch03/6/index.html"><b>3.6</b>How many candidates should we draw?</a><a class="part"  href="../../ch03/exercises/index.html">Exercises</a><a class="part"  href="../../ch03/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/selection.html">Open lab 3 ↗</a>
+<a href="#program">Program 3.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=82">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch03/2/index.html">
+<div class="eyebrow">Section 3.2</div>
+<h1>From comparisons to a ranking</h1>
+<p class="sub">Derive pair and ranking probabilities and test shift invariance.</p>
+<div class="inline section-links">
+<a href="../../labs/selection.html">Lab 3 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p82" class="sheet">
+<div class="line toolbar"><a href="#p82">Page 56</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=82">PDF ↗</a>
+<button data-zoom="../../sheets/p82.webp" data-title="Page 56 · From comparisons to a ranking"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 56. Text follows below." src="../../sheets/p82.webp" >
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:29.7665%;top:12.3475%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.3.webp" data-title="Figure 3.3 · Odds along two paths"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>3.2 From comparisons to a ranking
+
+Can one score per answer reproduce all three vote fractions? Fix a prompt x including the
+reader tag. Give each candidate i a positive strength λi = exp ri, where ri = r(x, yi) is a real
+score. Suppose the odds of choosing i over j are λi/λj. Solving pij/(1 −pij) = λi/λj gives
+the Bradley–Terry model [4, Sec. 2, p. 325]
+
+                                                       λi
+                     pij = Pr(i ≻j | x, i, j, decisive) =     = σ(ri −rj).              (3.2)
+                                                     λi + λj
+
+Here σ(d) = 1/(1 + e−d). Subtracting scores gives log odds because we chose a model for the
+odds. A single observed ordering supplies no population odds.
+
+
+                                                  directly × 6
+
+
+
+
+
+              × 2                  × 3
+             I               O                  M
+
+        λ = 1                λ = 2                            λ = 6
+
+Figure 3.3. The arrows point toward the stronger answer. The two routes from I to M must give the
+same multiplier. Horizontal distance represents a difference of log strengths.
+
+
+The decisive odds are 3 for M over O and 2 for O over I. Multiplying the two odds must
+eliminate the middle answer,
+
+                pMO    pOI                   pMI                      = erM−rOerO−rI =              .
+                   1 −pMO 1 −pOI                  1 −pMI
+
+Indeed 3 · 2 = 6, the observed odds on the third edge.  Setting rI = 0 gives (rM, rO) =
+(log 6, log 2). Change the M/I count from six wins and one loss to five wins and one loss. All
+majorities survive, yet no three scores can reproduce the new fractions.
+
+
+
+   K E Y  I D E A
+
+   Adding c(x) to every score leaves all pair probabilities unchanged. Multiplying the scores
+   by two squares the odds.  If we introduce a free temperature τ &gt; 0 in σ((ri −rj)/τ),
+   the observations identify only the ratios of observed score gaps to τ. Rescaling all scores
+   and τ by the same positive factor preserves the law. We use τ = 1 throughout this fit.</div></details>
+</section>
+
+<section id="p83" class="sheet">
+<div class="line toolbar"><a href="#p83">Page 57</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=83">PDF ↗</a>
+<button data-zoom="../../sheets/p83.webp" data-title="Page 57 · From comparisons to a ranking"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 57. Text follows below." src="../../sheets/p83.webp" loading="lazy">
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:48.6608%;top:75.5499%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.4.webp" data-title="Figure 3.4 · The answer without a comparison"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What does the comparison graph identify?
+
+For the moment give each candidate its own free score. Draw an edge for each distinct pair
+with at least one decisive vote. Orient it from left to right and put be = ei −ej for its signed
+incidence vector. The incidence matrix E stacks b⊤e as rows. The vector of pair logits is Er.
+
+
+              M
+
+
+                                         D
+
+              I                   O
+
+
+                   One free offset                         One free score
+
+Figure 3.4. Ignore edge orientation when counting free shifts. With two components, two shifts
+survive. A decisive comparison linking D to the triangle would leave one.
+
+
+  Proposition 3.1 (The missing directions). At finite scores and fixed unit temperature, two
+  score vectors give the same probabilities on every observed edge if and only if they differ by
+  a constant on each connected component of the undirected comparison graph.
+
+Proof. The sigmoid is injective. Equality requires E(r −r′) = 0, so the difference agrees at
+the two ends of each edge. Follow a path to obtain equality at any two vertices of the same
+component. Conversely, a componentwise constant vector vanishes under E.
+
+
+For K vertices and C components the identifiable space has dimension K −C. In our graph
+D has never been compared. Even with infinitely many votes on the triangle, the data alone
+give no odds for D against M. A fitted function will nevertheless return a number. We should
+be able to name the assumption supplying it.
+
+
+Identifiability and existence are different questions
+
+Suppose M beats O every time in a two-vertex graph. It is connected. Yet the log likelihood
+for n victories is n log σ(rM −rO), strictly increasing in the gap, with supremum zero at
+infinity. No finite gap attains it. More generally, raising all scores in a subset that wins every
+comparison across its boundary strictly improves the likelihood when at least one such vote
+exists. Removing the common offset cannot repair this separation.
+
+For free scores, apply the connectivity test [20, Assumption 1 and Lemma 1(a)]. Draw an
+arrow from winner to loser for each vote. Within each connected component of the undirected
+graph, every vertex must reach every other by arrows. Otherwise, choose a vertex that cannot
+reach all others. The set it can reach, including itself, has no outgoing wins and at least one
+incoming loss. Raising its complement improves the fit.
+
+Conversely, in a component of k &gt; 1 mutually reachable vertices, take a simple directed
+path from a lowest to a highest score. Some edge climbs at least the score range divided by
+k −1. The loss on that win, log(1 + erloser−rwinner), is at least this climb. Fixing one score per
+component now bounds every loss sublevel set. Continuity gives a finite minimum. A singleton
+needs only its anchor.</div></details>
+</section>
+
+<section id="p84" class="sheet">
+<div class="line toolbar"><a href="#p84">Page 58</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=84">PDF ↗</a>
+<button data-zoom="../../sheets/p84.webp" data-title="Page 58 · From comparisons to a ranking"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 58. Text follows below." src="../../sheets/p84.webp" loading="lazy">
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:23.2891%;top:24.5868%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:27.1359%;top:24.5868%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:85.1965%;top:24.5868%;width:2.8232%;height:1.256%"></a><a href="../../ch03/2/index.html#p82" aria-label="From comparisons to a ranking · PDF page 82" title="From comparisons to a ranking · PDF page 82" style="left:64.0055%;top:57.4879%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.5.webp" data-title="Figure 3.5 · Two rankings that start with the same answer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>One ranking from three clocks
+
+A judge who ranks all three answers supplies a different kind of observation. To predict the
+probability of a complete ordering we need a joint model. Start independent exponential clocks
+Ti of rates λi. Rank the replies by arrival time. For a remaining set S the probability that i
+arrives first is
+                    Z ∞                             λi
+                              λie−λit Y  e−λjt dt =               .
+                              0           Pj∈S λj                                        j∈S\{i}
+
+For a surviving clock, Pr(Tj &gt; t + u | Tj &gt; t) = e−λju for u, t ≥0. Given the first arrival and
+its time t, the remaining clocks are conditioned only on their separate events Tj &gt; t. Their
+residual times are therefore independent exponentials with the original rates. The first choice
+follows Luce’s rule [28, 29]. Applying it successively gives the Plackett–Luce law [35, p. 193]
+for a permutation ρ of K distinct items,
+
+                            K    exp rρ(k)
+                          Pr(ρ | x) = Y                        .                          (3.3)
+                       PKj=k exp rρ(j)                                      k=1
+
+
+
+          First choice                      Second choice                      Order
+
+                                                  2/3     MOI  4/9                          O :
+             M : 6/9
+      M, O, I                         O, I
+
+                                        I :                                                  1/3     MIO  2/9
+         Rates 6, 2, 1                            Rates 2, 1
+
+Figure 3.5. Only the branch with M first is shown. Remove its clock before calculating the second
+choice. The two displayed paths sum to 6/9.
+
+The final factor is one. With two clocks the first factor is (3.2). With many clocks we can
+still compare Ti and Tj directly. Other clocks may intervene but cannot change their relative
+order. A new answer that changes a reader’s interpretation of two earlier ones could violate
+this assumption.
+
+For instance, M beats O with probability 6/8 when only those two compete. With all three
+on the ballot M wins outright with probability 6/9. To count all the ways M can still beat O,
+include the case in which I wins first,
+
+                                                       6   1  6   6
+        Pr(M ≻O) = Pr(M first) + Pr(I first, M second) =  +    ·  =                                                       9   9  8   8.
+
+The chance of winning the whole contest changed. The pairwise probability stayed fixed.</div></details>
+</section>
+
+<section id="p85" class="sheet">
+<div class="line toolbar"><a href="#p85">Page 59</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=85">PDF ↗</a>
+<button data-zoom="../../sheets/p85.webp" data-title="Page 59 · From comparisons to a ranking"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 59. Text follows below." src="../../sheets/p85.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:23.0847%;top:77.3795%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Six permutations, three correlated pairs
+
+ With three replies, six strict rankings exhaust the possible outcomes.  Check that their
+  probabilities sum to one. The program takes scores in the proposed order and subtracts the
+  largest remaining score at each choice. This keeps exponentials at most one without changing
+  the ratio.
+
+
+  Listing 3.3. Log probability of one complete ordering, with one normalizer per choice.
+
+14  def pl_logprob(scores):
+15      if not scores:
+16          raise ValueError(&#34;empty ranking&#34;)
+17      total = 0.0
+18      for k, chosen in enumerate(scores[:-1]):
+19          rest = scores[k:]
+20          peak = max(rest)
+21          mass = fsum(exp(s - peak) for s in rest)
+22          total += (chosen - peak) - log(mass)
+23      return total
+
+
+    P(M &gt; O)        0.750000
+    P(M &gt; O &gt; I)    0.444444
+    sum of six      1.000000
+    after shift     0.444444
+    after doubling  0.702439
+
+
+ Why not multiply the three pair probabilities?  For three equal strengths the joint event
+ A ≻B ≻C has probability 1/6. Multiplying three factors of 1/2 gives 1/8. In fact
+
+               Cov(1{A≻B}, 1{A≻C}) = Pr(A is first) −14 = 13 −14 = 12.1
+
+ Summing the pair losses can still be useful as a composite likelihood. Each marginal can be
+  correct even though the product does not describe the joint observation. A full ranking also
+  supplies K  pairs, so averaging all pairs across a dataset gives more weight to prompts with             2
+  longer lists.
+
+
+
+   WHAT COUNTED AS AN EXAMPLE IN INSTRUCTGPT?
+
+    Labelers ranked four to nine answers per prompt. The authors report overfitting when
+     related comparisons were shuffled apart. They grouped the comparisons from one ranking
+    and averaged within that group. Their reward training split contained 33,207 prompts.
+    This counts prompts, each of which can supply several comparisons. API prompts were
+     split by user ID [34, Secs. 3.2 and 3.5, Table 6].
+
+
+ Our six rows contain pairwise votes. The ranking probabilities depend on the additional clock
+  assumption. Even a perfect fit to all three edges still leaves the isolated vertex D unscored.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 3.2</div>
+<h2>step_02_choices.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch03/01_main-chapter-code/step_02_choices.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Stable log probabilities of a pair and a complete strict ranking."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">permutations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">log1p</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">softplus</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="n">log1p</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="nb">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pl_logprob</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">scores</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"empty ranking"</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">chosen</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scores</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">rest</span> <span class="o">=</span> <span class="n">scores</span><span class="p">[</span><span class="n">k</span><span class="p">:]</span>
+        <span class="n">peak</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">rest</span><span class="p">)</span>
+        <span class="n">mass</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="n">peak</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">rest</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="p">(</span><span class="n">chosen</span> <span class="o">-</span> <span class="n">peak</span><span class="p">)</span> <span class="o">-</span> <span class="n">log</span><span class="p">(</span><span class="n">mass</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="n">log</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="mf">0.</span><span class="p">)</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">permutations</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span>
+    <span class="n">mass</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="n">pl_logprob</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ranks</span><span class="p">)</span>
+    <span class="n">shift</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mi">12</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P(M &gt; O)        </span><span class="si">{</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">scores</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P(M &gt; O &gt; I)    </span><span class="si">{</span><span class="n">exp</span><span class="p">(</span><span class="n">pl_logprob</span><span class="p">(</span><span class="n">scores</span><span class="p">))</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sum of six      </span><span class="si">{</span><span class="n">mass</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"after shift     </span><span class="si">{</span><span class="n">exp</span><span class="p">(</span><span class="n">pl_logprob</span><span class="p">(</span><span class="n">shift</span><span class="p">))</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"after doubling  </span><span class="si">{</span><span class="n">exp</span><span class="p">(</span><span class="n">pl_logprob</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">s</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">scores</span><span class="p">)))</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">mass</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">P(M &gt; O)        0.750000
+P(M &gt; O &gt; I)    0.444444
+sum of six      1.000000
+after shift     0.444444
+after doubling  0.702439
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch03/1/index.html"><small>← Section 3.1</small>What did the reader choose?</a>
+<a href="../../ch03/3/index.html"><small>Section 3.3 →</small>Fitting a two-parameter reward model</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

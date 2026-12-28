@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Can equal losses hide different answers? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#1a1428; --purple:#34147e; --teal:#006b62; --slate:#595464;
+  --line:#dcd6e8; --wash:#f3f0fb; --red:#a23752; --blue:#2b5c95;
+}
+* { box-sizing:border-box }
+body { margin:0; background:#faf9fc; color:var(--ink); font:16px/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { max-width:1100px; margin:auto; padding:20px 30px 44px }
+header,.setting,.line { display:flex; align-items:center; justify-content:space-between; gap:8px }
+header { color:var(--purple); font-size:14px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+header b { letter-spacing:.1em; margin-right:12px }
+h1,h2,p,dl,dd { margin:0 }
+h1 { font-size:36px; font-size:clamp(29px,3.5vw,40px); line-height:1.15; letter-spacing:-.035em; margin:20px 0 9px }
+h2 { font-size:20px; letter-spacing:-.015em; line-height:1.3; margin-bottom:5px }
+#intro { max-width:910px; margin-bottom:18px }
+.lab { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.controls { display:grid; grid-template-columns:116px 96px minmax(180px,1fr) 280px; align-items:end; gap:18px; background:var(--wash); padding:14px 20px }
+.presets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px }
+label,output { font-size:14px; font-weight:600 }
+select,input,button { display:block; cursor:pointer; font:inherit; color:var(--purple); min-height:38px }
+button { width:100% }
+select,input { width:100%; margin:4px 0 0; min-width:0 }
+select,button { min-width:0; border:1px solid #bcb3d1; background:white; border-radius:7px; padding:4px 8px; font-size:14px; font-weight:600 }
+input { accent-color:var(--purple) }
+button:hover { border-color:var(--purple) }
+button[aria-pressed="true"] { color:white; background:var(--purple); border-color:var(--purple) }
+:focus-visible { outline:3px solid #006b94; outline-offset:3px }
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:15px 20px; gap:12px; border-bottom:1px solid var(--line) }
+dt,.note { color:var(--slate); font-size:14px }
+dd { color:var(--purple); font-size:25px; font-weight:650; letter-spacing:-.025em }
+#hit { color:var(--teal) }
+.panels { display:grid; grid-template-columns:minmax(0,9fr) minmax(0,11fr); padding:18px 20px; gap:30px }
+svg { display:block; width:100%; height:auto; margin-top:12px }
+.row { margin-top:11px; --color:var(--teal) }
+.row.o { --color:var(--blue) }
+.row.i { --color:var(--slate) }
+.row.d { --color:var(--red) }
+.line { font-size:14px }
+.line b,.line strong { color:var(--color); font-size:15px }
+.line b { margin-right:6px }
+.line strong { flex-shrink:0 }
+.track { background:#efedf4; position:relative; height:11px; margin:5px 0 0; border-radius:2px }
+.track span,.track i { display:block; position:absolute }
+.track span { height:100%; background:var(--color); border-radius:2px }
+.track i,.tick { width:2px; background:var(--ink); box-shadow:0 0 0 1px white; height:17px; top:-3px }
+.tick { display:inline-block; vertical-align:middle; margin:0 4px }
+.track em { position:absolute; top:-4px; bottom:-4px; border-left:3px dashed var(--purple); box-shadow:0 0 0 1px white }
+#possible { margin-top:14px; line-height:1.4 }
+#finding { padding:14px 20px; border-top:1px solid var(--line); background:var(--wash) }
+.comparison { padding:17px 20px }
+table { width:100%; border-collapse:collapse; text-align:right; margin:8px 0; font-size:15px }
+td,th { padding:6px 8px; font-weight:400 }
+thead th { color:var(--slate); font-size:14px; border-bottom:1px solid var(--line) }
+th:first-child { text-align:left }
+.selected { color:var(--purple); background:var(--wash) }
+.selected td,.selected th { font-weight:650 }
+details { margin:18px 2px 0 }
+summary { cursor:pointer; font-weight:650; color:var(--purple) }
+details p { margin-top:10px; max-width:920px }
+.math { color:var(--purple); overflow-wrap:anywhere }
+@media(max-width:900px) {
+  main { padding:14px 16px 30px }
+  .controls { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr); gap:10px }
+  .presets { grid-column:1 / 4 }
+  .panels { gap:18px }
+}
+@media(max-width:740px) {
+  .controls,.metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .slider,.presets { grid-column:1 / 3 }
+  .panels { grid-template-columns:minmax(0,1fr) }
+  svg { max-width:400px; margin:8px auto 0 }
+  header b { display:none }
+  .line { font-size:15px }
+}
+@media(max-width:500px) {
+  main { padding:12px 8px 26px }
+  header { font-size:12px }
+  .controls,.metrics,.panels,.comparison,#finding { padding:13px 10px }
+  .presets { gap:5px }
+  .presets button { padding:4px 7px; min-width:0 }
+  select { font-size:16px }
+  dd { font-size:22px }
+  dt,.line,.line b,.line strong { font-size:13px }
+  .panels { gap:14px }
+  table,thead th { font-size:13px }
+  td,th { padding:7px 2px }
+  th:first-child { width:24% }
+}
+@media(max-width:360px) {
+  table,thead th { font-size:12px }
+  .comparison { padding:12px 6px }
+  .comparison th:first-child { width:auto; hyphens:auto; overflow-wrap:anywhere }
+  .presets button { padding:4px }
+}
+select { height:40px }
+</style>
+</head>
+<body>
+<main>
+<header><span><b>SAIM</b> Post-Training from Scratch</span><span>Chapter 6</span></header>
+<h1>Can equal losses hide different answers?</h1>
+<p id="intro">Only three answers to the sky question appear in the constructed training pairs. The fourth repeats its opening word. Give this echo 2% of the probability, then 60%. Can the model still fit every comparison?</p>
+<noscript>Enable JavaScript to run this exercise offline.</noscript>
+<section class="lab" aria-label="Policies with equal DPO loss">
+  <div class="controls">
+    <label>Reader
+      <select id="reader"><option value="child">Child</option><option value="student">Student</option></select>
+    </label>
+    <label>DPO scale β
+      <select id="beta"><option>0.5</option><option selected>1</option><option>2</option></select>
+    </label>
+    <div class="slider">
+      <div class="setting"><label for="mass">Echo probability t</label><output id="amount" for="mass"></output></div>
+      <input type="range" id="mass" min="1" max="99" step="1" value="2">
+    </div>
+    <div class="presets" role="group" aria-label="Set the probability of D">
+      <button type="button" id="low">2%</button><button type="button" id="mid">60%</button>
+      <button type="button" id="high">95%</button><button type="button" id="reset">Reset</button>
+    </div>
+  </div>
+  <dl class="metrics">
+    <div><dt>Vote for M over O</dt><dd id="vote"></dd></div>
+    <div><dt>Loss in nats per vote</dt><dd id="loss"></dd></div>
+    <div><dt>Exact hit p<sub>M</sub></dt><dd id="hit"></dd></div>
+    <div><dt>D<sub>KL</sub>(p ∥ q) in nats</dt><dd id="kl"></dd></div>
+  </dl>
+  <div class="panels">
+    <section aria-labelledby="pairs">
+      <h2 id="pairs">Which replies were compared?</h2>
+      <p class="note">Each edge counts wins among the 14 decisive votes for this reader. The constructed DPO policy fits all three fractions exactly.</p>
+      <svg viewBox="0 0 380 192" role="img" aria-label="M beats O on 3 of 4 decisive votes. M beats I on 6 of 7. O beats I on 2 of 3. D has no training comparisons.">
+        <path d="M42 34 H338 L181 158 Z" fill="#faf9fc" stroke="#928aa8" stroke-width="2.4"/>
+        <g fill="white">
+          <rect x="127" y="20" width="126" height="28"/>
+          <rect x="50" y="81" width="126" height="28"/>
+          <rect x="195" y="81" width="126" height="28"/>
+        </g>
+        <text text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#1a1428" x="190" y="39">M wins 3 of 4</text>
+        <text text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#1a1428" x="113" y="100">M wins 6 of 7</text>
+        <text text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#1a1428" x="258" y="100">O wins 2 of 3</text>
+        <circle cx="42" cy="34" r="22" fill="#006b62"/>
+        <circle cx="338" cy="34" r="22" fill="#2b5c95"/>
+        <circle cx="181" cy="158" r="22" fill="#595464"/>
+        <circle cx="338" cy="144" r="22" fill="#a23752"/>
+        <text text-anchor="middle" font-size="18" font-weight="600" fill="white" x="42" y="40">M</text><text text-anchor="middle" font-size="18" font-weight="600" fill="white" x="338" y="40">O</text>
+        <text text-anchor="middle" font-size="18" font-weight="600" fill="white" x="181" y="164">I</text><text text-anchor="middle" font-size="18" font-weight="600" fill="white" x="338" y="150">D</text>
+        <text text-anchor="middle" font-family="sans-serif" font-size="13" fill="#a23752" x="338" y="185">No votes</text>
+      </svg>
+    </section>
+    <section aria-labelledby="generation">
+      <h2 id="generation">What will the policy generate?</h2>
+      <p class="note">A full bar means 100%. Each tick <span class="tick"></span> marks the SFT reference q conditioned on these four replies.</p>
+      <div class="row">
+        <div class="line"><span><b>M</b><span id="textM"></span></span><strong id="pM"></strong></div>
+        <div class="track" aria-hidden="true"><span id="barM"></span><i id="refM"></i></div>
+      </div>
+      <div class="row o">
+        <div class="line"><span><b>O</b><span id="textO"></span></span><strong id="pO"></strong></div>
+        <div class="track" aria-hidden="true"><span id="barO"></span><i id="refO"></i></div>
+      </div>
+      <div class="row i">
+        <div class="line"><span><b>I</b><span id="textI"></span></span><strong id="pI"></strong></div>
+        <div class="track" aria-hidden="true"><span id="barI"></span><i id="refI"></i></div>
+      </div>
+      <div class="row d">
+        <div class="line"><span><b>D</b><span id="textD"></span></span><strong id="pD"></strong></div>
+        <div class="track" aria-hidden="true"><span id="barD"></span><i id="refD"></i><em id="limit"></em></div>
+      </div>
+      <p class="note" id="possible"></p>
+    </section>
+  </div>
+  <p id="finding" role="status" aria-live="polite" aria-atomic="true"></p>
+  <section class="comparison" aria-labelledby="benchmark">
+    <h2 id="benchmark">How do the policies compare?</h2>
+    <table aria-labelledby="benchmark">
+      <thead><tr><th scope="col">Policy</th><th scope="col">Hit M</th><th scope="col">Echo D</th><th scope="col">Loss / vote</th><th scope="col">KL to q</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p class="note" id="scope"></p>
+  </section>
+</section>
+<details>
+  <summary>Why the loss stays fixed</summary>
+  <p>Condition the four-step Chapter 2 SFT checkpoint on the four complete replies, including their stops. Together they carry 4.96% of its original probability per tag. The reader switch changes which explanation matches the audience. The reference probabilities in role order stay the same.</p>
+  <p>Chapter 3 gives 14 decisive training votes and one tie per reader. Exclude each tie. The observed odds for M over O, M over I and O over I are 3, 6 and 2. A consistent set of relative weights in M, O, I order is <span class="math">w = (6, 2, 1)</span>.</p>
+  <p>Choose <span class="math">p<sub>D</sub> = t</span> and distribute the remaining probability over the three compared replies. In Section 6.2 their shares are <span class="math">cᵢ = qᵢ wᵢ<sup>1/β</sup> / Σⱼ qⱼ wⱼ<sup>1/β</sup></span>, summing over M, O and I. Set <span class="math">pᵢ = (1 − t)cᵢ</span>. Changing β refits these probabilities. The slider keeps all four probabilities positive.</p>
+  <p>The DPO logit for i over j is <span class="math">β [log(pᵢ/qᵢ) − log(pⱼ/qⱼ)]</span>. Both the normalizer and the factor 1 − t cancel. The logit becomes <span class="math">log(wᵢ/wⱼ)</span>. Applying the logistic function gives the observed fraction of wins on every edge, minimizing its cross-entropy. Average the negative log probabilities of the 14 votes to obtain the loss. The two readers have identical fractions, so pooling all 28 votes gives the same loss.</p>
+  <p>For one fixed reader the extra word contributes one transition. The bigram therefore needs p<sub>D</sub>/p<sub>M</sub> &lt; 1. Let c<sub>M</sub> be the share of M among the three compared replies. The condition becomes t &lt; (1 − t)c<sub>M</sub>, or t &lt; c<sub>M</sub>/(1 + c<sub>M</sub>). Proposition 4.1 shows how to construct the opening logits for every distribution below this boundary.</p>
+  <p>The slider explores exact minimizers by construction. It never trains a policy. Chapter 3’s count head extrapolates to D by rewarding the opening twice. At β = 1 this gives D weight 36 in the Chapter 4 optimum. Chapter 5 optimizes that reward with fresh draws. The training pairs alone leave the mass of D undetermined.</p>
+</details>
+</main>
+<script id="model">
+"use strict";
+// Role order M, O, I, D. Inputs copied from the saved Chapter 3–5 records.
+const q = [0.5348662340443653,0.29452309805644433,0.15330198031268283,0.01730868758650756];
+const edges = [[0,1,3,1],[0,2,6,1],[1,2,2,1]];
+const optimum = [0.7015163035347813,0.12876288306821213,0.033511132225942285,0.13620968117106425];
+const ppo = [0.7013747331978399,0.1277718509755162,0.03463257786736282,0.13622083795928103];
+const plain = "Air spreads blue light around";
+const technical = "Rayleigh scattering favors shorter wavelengths";
+function answers(tag) {
+  const [m,o] = tag==="child" ? [plain,technical] : [technical,plain];
+  return [m,o,"Ice melts in warm water",m.split(" ")[0]+" "+m];
+}
+
+function metrics(p,beta) {
+  const u = p.map((v,i)=>Math.log(v/q[i]));
+  const votes = edges.map(([i,j])=>1/(1+Math.exp(-beta*(u[i]-u[j]))));
+  let loss=0, total=0;
+  edges.forEach(([,,wins,losses],k)=>{
+    loss -= wins*Math.log(votes[k])+losses*Math.log1p(-votes[k]);
+    total += wins+losses;
+  });
+  const kl = p.reduce((sum,v,i)=>sum+v*u[i],0);
+  return {p,votes,loss:loss/total,kl};
+}
+
+function fit(t,beta) {
+  const v = [6,2,1].map((w,i)=>q[i]*w**(1/beta));
+  const z = v.reduce((a,b)=>a+b);
+  const p = v.map(a=>(1-t)*a/z);
+  const share = v[0]/z;
+  return {...metrics([...p,t],beta), limit: share/(1+share)};
+}
+</script>
+<script>
+"use strict";
+const el = id=>document.getElementById(id);
+const percent = v=>(100*v).toFixed(2)+"%";
+const presets = {low:2,mid:60,high:95};
+function row(name,s,focus=false) {
+  return '<tr'+(focus?' class="selected"':'')+'><th scope="row">'+name+'</th>'+
+    '<td>'+percent(s.p[0])+'</td><td>'+percent(s.p[3])+'</td>'+
+    '<td>'+s.loss.toFixed(6)+'</td><td>'+s.kl.toFixed(4)+'</td></tr>';
+}
+function render() {
+  const tag = el("reader").value, beta = Number(el("beta").value);
+  const mass = Number(el("mass").value);
+  const s = fit(mass/100,beta);
+  el("amount").textContent=mass+"%";
+  el("mass").setAttribute("aria-valuetext",mass+"% echo probability");
+  for(const [id,n] of Object.entries(presets)) el(id).setAttribute("aria-pressed",String(mass===n));
+  el("vote").textContent=percent(s.votes[0]);
+  el("loss").textContent=s.loss.toFixed(6);
+  el("hit").textContent=percent(s.p[0]);
+  el("kl").textContent=s.kl.toFixed(4);
+  answers(tag).forEach((reply,i)=>{
+    const key = "MOID"[i];
+    el("text"+key).textContent=reply;
+    el("p"+key).textContent=percent(s.p[i]);
+    el("bar"+key).style.width=(100*s.p[i])+"%";
+    el("ref"+key).style.left=(100*q[i])+"%";
+  });
+  const change=(s.p[0]-q[0])*100;
+  const changeText="At "+mass+"% echoes, the chance of generating M is "+percent(s.p[0])+", "+
+    Math.abs(change).toFixed(2)+" percentage points "+(change>=0?"above":"below")+
+    " the SFT reference. The predicted vote for M over O stays at 75%.";
+  el("limit").style.left=100*s.limit+"%";
+  el("possible").textContent="The dashed line marks "+percent(s.limit)+
+    ". The bigram can fit this reader only to its left, where D is less likely than M.";
+  el("finding").textContent=changeText+(s.p[3]<s.p[0]
+    ? " Both the tree and the bigram can realize this distribution for the selected reader."
+    : " The tree can realize this distribution. The bigram cannot.");
+  let rows = row("SFT · q",metrics(q,beta))+row("DPO fit",s,true);
+  const showPPO = tag==="child" && beta===1;
+  if (showPPO) rows+=row("Count optimum",metrics(optimum,beta))+row("PPO · seed 0",metrics(ppo,beta));
+  el("results").innerHTML=rows;
+  el("scope").textContent=showPPO
+    ? "The last two rows use Chapter 4’s count optimum and Chapter 5’s saved child policy after 512 draws and 256 updates. The PPO row shows seed 0. Chapter 6 reports a 70.12% mean hit rate across 16 seeds. Loss and KL are in nats."
+    : "Select Child and β = 1 to include Chapter 5’s saved PPO run and its analytical target. Loss and KL are in nats.";
+}
+for (const id of ["reader","beta","mass"]) el(id).addEventListener("input",render);
+for (const [id,n] of Object.entries(presets)) {
+  el(id).addEventListener("click",()=>{ el("mass").value=String(n); render(); });
+}
+el("reset").addEventListener("click",()=>{
+  el("reader").value="child";
+  el("beta").value="1";
+  el("mass").value="2";
+  render();
+});
+render();
+</script>
+</body>
+</html>

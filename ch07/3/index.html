@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can seven replies judge the eighth? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 7 sections</summary>
+<a href="../../ch07/index.html">Chapter overview</a>
+<a href="../../ch07/1/index.html">7.1 What is the score of a whole answer?</a><a href="../../ch07/2/index.html">7.2 Where can we get a baseline?</a><a href="../../ch07/3/index.html">7.3 Can seven replies judge the eighth?</a><a href="../../ch07/4/index.html">7.4 What changes when we standardize a group?</a><a href="../../ch07/5/index.html">7.5 What do six correct radii teach us?</a><a href="../../ch07/6/index.html">7.6 What do 512 new replies buy us?</a><a href="../../ch07/exercises/index.html"> Exercises</a><a href="../../ch07/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch07/index.html">Chapter 7<br>RLOO and GRPO</a>
+<a class="part"  href="../../ch07/1/index.html"><b>7.1</b>What is the score of a whole answer?</a><a class="part"  href="../../ch07/2/index.html"><b>7.2</b>Where can we get a baseline?</a><a class="part" aria-current="page" href="../../ch07/3/index.html"><b>7.3</b>Can seven replies judge the eighth?</a><a class="part"  href="../../ch07/4/index.html"><b>7.4</b>What changes when we standardize a group?</a><a class="part"  href="../../ch07/5/index.html"><b>7.5</b>What do six correct radii teach us?</a><a class="part"  href="../../ch07/6/index.html"><b>7.6</b>What do 512 new replies buy us?</a><a class="part"  href="../../ch07/exercises/index.html">Exercises</a><a class="part"  href="../../ch07/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/groups.html">Open lab 7 ↗</a>
+<a href="#program">Program 7.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=217">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch07/3/index.html">
+<div class="eyebrow">Section 7.3</div>
+<h1>Can seven replies judge the eighth?</h1>
+<p class="sub">Implement RLOO and check its leave-one-out expectation.</p>
+<div class="inline section-links">
+<a href="../../labs/groups.html">Lab 7 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p217" class="sheet">
+<div class="line toolbar"><a href="#p217">Page 191</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=217">PDF ↗</a>
+<button data-zoom="../../sheets/p217.webp" data-title="Page 191 · Can seven replies judge the eighth?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 191. Text follows below." src="../../sheets/p217.webp" >
+<a href="../../ch07/index.html#p210" aria-label="Reinforcement learning without a critic · PDF page 210" title="Reinforcement learning without a critic · PDF page 210" style="left:33.1168%;top:6.3709%;width:3.5473%;height:1.6056%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:11.5214%;top:28.4132%;width:1.6295%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:57.8632%;top:28.4132%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.8.webp" data-title="Figure 7.8 · Leaving out a win and a loss"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>7.3 Can seven replies judge the eighth?
+
+  Select the first M in Figure 7.1. Set it aside. Five of the remaining seven replies score a
+ and two score zero. Its excess is a −5a/7 = 2a/7. Now select an ice sentence. Six of the
+  remaining replies score a. Its excess is −6a/7.
+
+
+             a      a      a      0      a      a      a      0            5a/7
+
+
+
+             a      a      a      0      a      a      a      0            6a/7
+
+  Figure 7.8. Each outlined observation is excluded only from its own baseline. Each filled square
+  contributes its reward.
+
+ RLOO [1, Sec. 2.3] uses the estimator of Kool et al. [22, App. B]. Draw G ≥2 replies with
+  replacement. For this group, define
+
+     Pj̸=i Fj              G                    1
+     B−i =               ,    Ai = Fi −B−i =         −¯F),    = X Aisi.     (7.3)        G −1              G −1(Fi               bgL  G
+                                                                                                                           i
+
+ Compute one mean after subtracting the smallest return. This common shift cancels in Fi −¯F
+ and preserves tiny gaps near a large offset. Keep duplicates. Leaving out every copy of a text
+ would make the baseline depend on its identity.
+
+
+  Listing 7.6. Center the shaped returns and correct for including the focal draw.
+
+ 9  def centered(values):
+10      if not all(map(isfinite, values)):
+11          raise ValueError(&#34;need finite rewards&#34;)
+12      # Subtract a common offset before forming the group mean.
+13      low = min(values)
+14      shift = [x-low for x in values]
+15      mean = fmean(shift)
+16      return tuple(x-mean for x in shift)
+17
+
+18
+19  def loo(values):
+20      n = len(values)
+21      if n &lt; 2:
+22          raise ValueError(&#34;leave-one-out needs at least two draws&#34;)
+23      return tuple(n*x/(n-1) for x in centered(values))
+24
+
+25
+26  def rloo(task, b, ids):
+27      f = shaped(task, b)
+28      return estimate(b, ids, loo([f[i] for i in ids]))
+
+
+    weights +0.5119 +0.5119 +0.5119 -1.5358 +0.5119 +0.5119 +0.5119 -1.5358
+    first +0.383948 +0.000000 -0.383948 +0.012035 -0.012035
+
+ For example, only M visits H in this group. Since Pi Ai = 0, the −h terms in the opening
+  coordinate cancel. The resulting estimate is 6(2a/7)/8 = 3a/14. The repeat coordinate is
+ −d(3a/14), opposite in sign to gD at q.</div></details>
+</section>
+
+<section id="p218" class="sheet">
+<div class="line toolbar"><a href="#p218">Page 192</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=218">PDF ↗</a>
+<button data-zoom="../../sheets/p218.webp" data-title="Page 192 · Can seven replies judge the eighth?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 192. Text follows below." src="../../sheets/p218.webp" loading="lazy">
+<a href="../../ch07/1/index.html#p213" aria-label="What is the score of a whole answer? · PDF page 213" title="What is the score of a whole answer? · PDF page 213" style="left:50.8341%;top:25.0918%;width:3.4862%;height:1.7722%"></a><a href="../../ch07/3/index.html#p217" aria-label="Can seven replies judge the eighth? · PDF page 217" title="Can seven replies judge the eighth? · PDF page 217" style="left:25.0652%;top:27.0646%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.9.webp" data-title="Figure 7.9 · A baseline can use every other draw"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What does unbiasedness require?
+
+
+  Theorem 7.1 (A fresh group). Condition on the prompt and past. Suppose the G replies
+  are independent draws from the same positive policy b on the finite menu, R and q are fixed
+  and the scores are evaluated at b. Then E[bgL] = ∇zJ|p=b. Ordinary centering without the
+  factor G/(G −1) gives (1 −1/G)∇zJ|p=b in expectation.
+
+
+Proof. Hold the other G −1 replies fixed. Then B−i is a number and Yi still has law b. Hence
+
+                E[B−isi | Y−i, H] = B−i X b(y) ∇z log pz(y)|pz=b = 0.
+                                                 y
+
+Take expectations, average over i and apply (7.2). The second assertion follows from the
+pathwise equality in (7.3).
+
+
+
+                       F1       F2       F3       F4
+
+
+
+           B−1       0       1/3      1/3      1/3
+
+           B−2      1/3       0       1/3      1/3
+                                                           Omit F3 in row 3.
+           B−3      1/3      1/3       0       1/3         Use it three
+                                                                         other times.
+           B−4      1/3      1/3      1/3       0
+
+Figure 7.9. For G = 4 each row selects one focal observation. Only the other columns enter its
+baseline. Reading down a column shows how the estimates share data.
+
+A zero sum within a group does not imply unbiasedness across groups. Suppose we draw
+one text and copy it eight times. Each entry has marginal law b and all advantages vanish.
+At q the true opening gradient is 0.344225. Sampling without replacement also changes the
+conditional law. Removing duplicates after drawing is another way to invalidate the proof.
+
+The theorem applies before stochastic gradient clipping. A cap maps a random vector through
+a nonlinear function. A fresh sample at the current policy also matters. After the first step
+on a stored group, even a recomputed baseline cannot by itself change the sampling law of
+that group.</div></details>
+</section>
+
+<section id="p219" class="sheet">
+<div class="line toolbar"><a href="#p219">Page 193</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=219">PDF ↗</a>
+<button data-zoom="../../sheets/p219.webp" data-title="Page 193 · Can seven replies judge the eighth?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 193. Text follows below." src="../../sheets/p219.webp" loading="lazy">
+<a href="../../ch07/exercises/index.html#p239" aria-label="Exercises · PDF page 239" title="Exercises · PDF page 239" style="left:52.835%;top:84.1071%;width:3.4586%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.10.webp" data-title="Figure 7.10 · Which ordered pairs survive in the covariance?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How much variance does estimating the mean cost?
+
+The eight terms in bgL share observations. For example, with two draws we obtain
+                                         bgL = (F1 −F2)(s1 −s2)/2.
+
+In general,
+                               1
+                                  bgL = G(G −1) X (Fi −Fj)(si −sj).
+                                              i&lt;j
+
+Expand the sum. Each diagonal product occurs G −1 times and each off-diagonal product
+occurs once with a minus sign. This is a sample covariance between a scalar and a vector.
+
+Put W = F −EF, g = E[Ws] and C = E[ss⊤]. Subtracting the population mean leaves all
+differences unchanged. Thus
+
+                           1              1
+                                 bgL = G X Wisi − G(G −1) X siWj .
+                                                         i                             i̸=j
+                              |   {zU    }  |       {zV        }
+
+Here U  is what an oracle mean would give us. Every product in E[UV ⊤] contains a lone
+centered factor, so this cross moment vanishes. In E[V V ⊤], matching (i, j) with itself gives
+EW j2 E[sis⊤i ]. Reversing it gives E[siWi]E[Wjs⊤j ].
+
+
+                  Identical                       Reversed                  One shared
+
+
+              siWj                       siWj                       siWj
+
+            Wjs⊤i                    Wis⊤j                   Wks⊤i
+
+
+            Var(F)C                     gg⊤                          0
+
+Figure 7.10. Each column shows two factors and their expected product. A lone index contributes an
+independent, centered factor.
+
+Each surviving pattern has G(G −1) ordered choices. Since EV = 0, we obtain
+
+                           Cov(Ws)   Var(F)C + gg⊤
+                        Cov(bgL) =   G   +   G(G −1)     .                     (7.4)
+
+The positive semidefinite second term is the extra covariance we pay for estimating the mean.
+At q and G = 8 its trace is
+
+                        0.0606361 −0.0510005 = 0.0096356.
+
+RLOO still beats the zero baseline here. Exercise 7.3 gives a counterexample to any universal
+ordering. Ordinary centering has smaller covariance by the factor (7/8)2 but also scales the
+target by 7/8.</div></details>
+</section>
+
+<section id="p220" class="sheet">
+<div class="line toolbar"><a href="#p220">Page 194</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=220">PDF ↗</a>
+<button data-zoom="../../sheets/p220.webp" data-title="Page 194 · Can seven replies judge the eighth?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 194. Text follows below." src="../../sheets/p220.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.11.webp" data-title="Figure 7.11 · Missing the repeat and opposing its gradient"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Enumerate the groups without enumerating their order
+
+ There are 48 = 65,536 ordered groups. Permuting observations does not affect the first RLOO
+  gradient. A histogram n = (nM, nO, nI, nD) of nonnegative counts summing to G suffices.
+  Stars and bars gives G+3  such vectors. Each has mass                           3
+
+                                     G!
+                             w(n) =   Y bnjj  .
+                    Q j nj!  j
+
+ The multinomial coefficient is essential. A group of eight identical M replies has a single
+  ordering. The group we drew has  8 = 28.  Counting each histogram once with equal                                           2
+  probability would simulate a different experiment.
+
+
+  Listing 7.7. Sum over multisets with their actual sampling probabilities.
+
+31  def histograms(b, n):
+32      for ids in combinations_with_replacement(range(len(b)), n):
+33          counts = [ids.count(i) for i in range(len(b))]
+34          ways = factorial(n)//prod(map(factorial, counts))
+35          yield ways*prod(x**k for x, k in zip(b, counts)), ids
+36
+
+37
+38  def moments(pairs):
+39      w, grads = zip(*pairs)
+40      assert abs(fsum(w)-1) &lt; 1e-12
+41      mu = average(w, grads)
+42      tr = fsum(a*fsum((x-y)**2 for x,y in zip(g, mu))
+43                for a, g in zip(w, grads))
+44      return mu, tr
+
+
+     G  cases      E g_D    trace     P(g_D&lt;0)   P(no D)
+     2     10 +0.0300409  0.473798   0.479053   0.965682
+     4     35 +0.0300409  0.146967   0.810480   0.932542
+     8    165 +0.0300409  0.060636   0.861319   0.869635
+    16    969 +0.0300409  0.027749   0.756217   0.756265
+
+
+
+                                   No D
+             1
+
+
+             .75
+                                               Negative repeat gradient
+             .50
+
+
+             .25
+
+
+             0
+                       2       4                8                                16
+
+                                          Group size G
+
+  Figure 7.11. Exact probabilities at q. The gap between the curves at a given G counts groups with no
+ D and no repeat-logit gradient for these four group sizes.
+
+ The mean stays fixed as the trace falls. Why does the wrong-sign probability first increase?
+ At G = 2 neither identical replies nor an O, I pair can move the repeat logit. Larger groups
+  initially offer more comparisons involving M but still rarely include D.</div></details>
+</section>
+
+<section id="p221" class="sheet">
+<div class="line toolbar"><a href="#p221">Page 195</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=221">PDF ↗</a>
+<button data-zoom="../../sheets/p221.webp" data-title="Page 195 · Can seven replies judge the eighth?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 195. Text follows below." src="../../sheets/p221.webp" loading="lazy">
+<a href="../../ch07/6/index.html#p231" aria-label="What do 512 new replies buy us? · PDF page 231" title="What do 512 new replies buy us? · PDF page 231" style="left:47.8155%;top:76.6446%;width:3.5473%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.12.webp" data-title="Figure 7.12 · How an unbiased update can usually have the wrong sign"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A small set of groups carries the mean
+
+At q a group misses D with probability (1 −qD)8. On that event the only possible nonzero
+repeat score is −d on each M. The repeat gradient is strictly negative precisely when the
+group contains M and at least one of O, I. This part of its probability is
+
+                       (1 −qD)8 −(qO + qI)8 −q8M = 0.861319 . . .
+
+Could a group containing D push downward too? In the pairwise sum, each D paired with a
+ different reply contributes at least a(1 −d). For one to seven echoes, there are at least seven
+such pairs. Only M against O or I can subtract, at most ad per pair and at most ⌊72/4⌋= 12
+ pairs. Since 7(1 −d) &gt; 12d, the sum is positive. Eight echoes give zero. This proves the sign
+count without a numerical tolerance.
+
+   D=0  mass=0.869635  mean=-0.010387 contribution=-0.009033
+   D=1  mass=0.130365  mean=+0.299724 contribution=+0.039074
+
+
+Here D=1 means at least one occurrence. Multiply each conditional mean by its probability to
+see the balance.
+
+                                                                      At least one D
+
+                         No D in 86.96% of groups                      13.04%
+
+
+
+                            −0.009033 without D
+
+                                                      +0.039074 with D
+
+
+
+                 Mean                                        +0.030041
+
+
+Figure 7.12. Bar widths give probabilities for groups of eight at q. Each colored arrow shows the
+group probability times its conditional mean gradient. The bottom arrow sums these contributions.
+
+
+The rare groups with echoes more than offset the negative contributions. The mean is
++0.030041 to six places, as the fork calculation predicted, even though the median is negative.
+
+
+
+  WHICH PROBABILITY MOVES?
+
+   For our first group the repeat logit falls and the clean logit rises by the same amount.
+  The conditional repeat probability d must fall. But pD = hd also depends on the opening.
+   Take the capped ascent step of Section 7.6 and apply both softmaxes. The opening
+   probability rises from 0.55217 to 0.58107 while d falls from 0.03135 to 0.03118. Their
+   product therefore rises from 0.01731 to 0.01812.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 7.3</div>
+<h2>step_03_rloo.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch07/01_main-chapter-code/step_03_rloo.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Leave one observation out, retaining duplicates and all ties."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations_with_replacement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">factorial</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">prod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_sequences</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">average</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">estimate</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">game</span><span class="p">,</span>
+                               <span class="n">reinforce</span><span class="p">,</span> <span class="n">shaped</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">centered</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">isfinite</span><span class="p">,</span> <span class="n">values</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need finite rewards"</span><span class="p">)</span>
+    <span class="c1"># Subtract a common offset before forming the group mean.</span>
+    <span class="n">low</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">shift</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">-</span><span class="n">low</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="n">fmean</span><span class="p">(</span><span class="n">shift</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">mean</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">shift</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">loo</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"leave-one-out needs at least two draws"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="n">x</span><span class="o">/</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">centered</span><span class="p">(</span><span class="n">values</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rloo</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">shaped</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">estimate</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">loo</span><span class="p">([</span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">histograms</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">combinations_with_replacement</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">)),</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="p">[</span><span class="n">ids</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">))]</span>
+        <span class="n">ways</span> <span class="o">=</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">//</span><span class="n">prod</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">factorial</span><span class="p">,</span> <span class="n">counts</span><span class="p">))</span>
+        <span class="k">yield</span> <span class="n">ways</span><span class="o">*</span><span class="n">prod</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">k</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">counts</span><span class="p">)),</span> <span class="n">ids</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">moments</span><span class="p">(</span><span class="n">pairs</span><span class="p">):</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">grads</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">pairs</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">average</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">grads</span><span class="p">)</span>
+    <span class="n">tr</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">fsum</span><span class="p">((</span><span class="n">x</span><span class="o">-</span><span class="n">y</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">mu</span><span class="p">))</span>
+              <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">grads</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">mu</span><span class="p">,</span> <span class="n">tr</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">first</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">loo</span><span class="p">([</span><span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"weights"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">a</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"first"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rloo</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">ids</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">" G  cases      E g_D    trace     P(g_D&lt;0)   P(no D)"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">):</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">w</span><span class="p">,</span> <span class="n">rloo</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">ids</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">ids</span> <span class="ow">in</span> <span class="n">histograms</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">n</span><span class="p">)]</span>
+        <span class="n">mu</span><span class="p">,</span> <span class="n">tr</span> <span class="o">=</span> <span class="n">moments</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+        <span class="n">neg</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">g</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-13</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span>
+                   <span class="nb">zip</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">reinforce</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mu</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">:</span><span class="s2">+.7f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">tr</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">neg</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">b</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="o">**</span><span class="n">n</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">has_d</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="n">subset</span> <span class="o">=</span> <span class="p">[(</span><span class="n">w</span><span class="p">,</span> <span class="n">rloo</span><span class="p">(</span><span class="n">task</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">js</span><span class="p">)[</span><span class="mi">4</span><span class="p">])</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span><span class="n">js</span> <span class="ow">in</span> <span class="n">histograms</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="mi">8</span><span class="p">)</span>
+                  <span class="k">if</span> <span class="p">(</span><span class="mi">3</span> <span class="ow">in</span> <span class="n">js</span><span class="p">)</span> <span class="o">==</span> <span class="n">has_d</span><span class="p">]</span>
+        <span class="n">mass</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span><span class="n">_</span> <span class="ow">in</span> <span class="n">subset</span><span class="p">)</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">g</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span><span class="n">g</span> <span class="ow">in</span> <span class="n">subset</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"D=</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">has_d</span><span class="p">)</span><span class="si">}</span><span class="s2">  mass=</span><span class="si">{</span><span class="n">mass</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  mean=</span><span class="si">{</span><span class="n">part</span><span class="o">/</span><span class="n">mass</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"contribution=</span><span class="si">{</span><span class="n">part</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">weights +0.5119 +0.5119 +0.5119 -1.5358 +0.5119 +0.5119 +0.5119 -1.5358
+first +0.383948 +0.000000 -0.383948 +0.012035 -0.012035
+ G  cases      E g_D    trace     P(g_D&lt;0)   P(no D)
+ 2     10 +0.0300409  0.473798   0.479053   0.965682
+ 4     35 +0.0300409  0.146967   0.810480   0.932542
+ 8    165 +0.0300409  0.060636   0.861319   0.869635
+16    969 +0.0300409  0.027749   0.756217   0.756265
+D=0  mass=0.869635  mean=-0.010387 contribution=-0.009033
+D=1  mass=0.130365  mean=+0.299724 contribution=+0.039074
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch07/2/index.html"><small>← Section 7.2</small>Where can we get a baseline?</a>
+<a href="../../ch07/4/index.html"><small>Section 7.4 →</small>What changes when we standardize a group?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

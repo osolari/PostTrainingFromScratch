@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Should the model stop after “light”? · Post-Training from Scratch</title>
+<style>
+:root {
+  --ink:#17131f; --indigo:#32127a; --muted:#565568; --line:#d8d3e1;
+  --wash:#f5f2fa; --green:#226044; --warn:#85371e;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; font:16px/1.45 system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:#faf9fc; font-variant-numeric:tabular-nums;
+}
+main { max-width:1040px; margin:auto; padding:22px 30px 44px }
+header, .heading, .controls, .stats { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { color:var(--indigo); font-size:14px; font-weight:600; border-bottom:1px solid var(--line); padding-bottom:12px }
+header strong { letter-spacing:.1em; font-weight:800; margin-right:12px }
+header span:last-child, .caption { color:var(--muted); font-size:14px }
+h1,h2,p { margin:0 }
+h1 { color:#1a0a40; font-size:clamp(30px,4vw,42px); letter-spacing:-.035em; line-height:1.15; margin:22px 0 9px }
+h2 { font-size:17px; line-height:1.25; letter-spacing:-.012em }
+.intro { margin-bottom:20px; max-width:810px }
+section { background:white; border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.controls { background:var(--wash); padding:16px 22px 18px; gap:32px }
+fieldset { border:none; padding:0; margin:0; min-width:0; flex:1 }
+fieldset:first-child { flex:1.7 }
+legend { padding:0; font-size:14px; font-weight:650; margin-bottom:7px }
+.options { display:flex; gap:3px; border-radius:10px; padding:3px; background:white; border:1px solid #cec6df }
+.options label { position:relative; flex:1; display:block }
+.options input { opacity:0; position:absolute; inset:0; width:100%; height:100%; cursor:pointer; margin:0 }
+.options span { display:flex; align-items:center; justify-content:center; text-align:center; min-height:40px; padding:4px 3px; font-size:14px; font-weight:600; border-radius:7px; color:#403455 }
+.options input:hover + span { background:var(--wash) }
+.options input:checked + span { color:white; background:var(--indigo) }
+.options input:focus-visible + span, :focus-visible { outline:3px solid #2e5c8a; outline-offset:3px }
+fieldset:disabled { opacity:.56 }
+fieldset:disabled input { cursor:default }
+.graph { padding:17px 22px }
+.heading { margin-bottom:8px }
+.heading h2 { flex:auto }
+.strip { display:grid; grid-template-columns:54px repeat(10, minmax(0,1fr)); gap:4px; margin-bottom:17px }
+.labels, .pair { display:grid; grid-template-rows:1fr 1fr; gap:2px }
+.labels { font-size:13px; color:var(--muted); align-items:center }
+.labels.repeat { display:none }
+.pair { background:#fff; border-radius:6px; overflow:hidden }
+.pair span { display:grid; text-align:center; align-content:center; min-height:44px; font-size:14px; line-height:1.15; background:#f1f0f5; overflow-wrap:anywhere }
+.pair small { font-size:12px; color:var(--muted); margin-top:2px }
+.pair .target { background:#ebe5fc; color:var(--indigo); font-weight:650 }
+.pair .target small { color:inherit; font-weight:450 }
+.pair .muted { color:var(--muted); background:#f7f7f9 }
+.focus .input { background:#ddd5f3; color:var(--indigo); font-weight:650 }
+.focus .target { color:white; background:var(--indigo) }
+.short .focus .input { color:var(--green); background:#d7efe3 }
+.short .focus .target { color:white; background:var(--green) }
+.rejected .target { color:var(--muted); background:#f1f0f5; font-weight:450 }
+.rejected .cut { color:var(--warn); background:#fcece7; font-weight:650 }
+.rejected .input { font-weight:450; background:#f1f0f5; color:var(--ink) }
+.results { padding:15px 22px 18px; border-top:1px solid var(--line); background:#f9fbfa }
+.results h2 { color:#254537; font-size:19px }
+.stats { align-items:flex-end; margin:10px 0; flex-wrap:wrap }
+.stats div { flex:1; font-size:14px; color:var(--muted) }
+.stats b { display:block; color:var(--ink); font-size:clamp(17px,2vw,22px); font-weight:650; letter-spacing:-.018em }
+.stats div:last-child b { color:var(--green) }
+.terms { margin:10px 0; display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:14px }
+.terms span { font-weight:600; padding:4px 8px; border-radius:5px; color:var(--indigo); background:#ebe5fc }
+.terms span + span { color:var(--green); background:#d7efe3 }
+.alert { background:#fff6f2 }
+.alert h2 { color:var(--warn); margin-bottom:7px }
+details { margin:16px 2px 0; font-size:15px }
+summary { cursor:pointer; color:var(--indigo); font-weight:650 }
+details p { margin-top:9px; max-width:875px }
+code { font-size:.93em }
+@media(max-width:900px) {
+  main { padding:15px 16px 30px }
+  .controls { display:grid; grid-template-columns:1fr; gap:13px; padding:14px 16px }
+  .graph,.results { padding:16px }
+  .strip { grid-template-columns:50px repeat(5,minmax(0,1fr)) }
+  .labels.repeat { display:grid }
+  .stats { display:grid; grid-template-columns:repeat(2,1fr) }
+}
+@media(max-width:540px) {
+  header strong { display:none }
+  header,header span:last-child { font-size:12px }
+  main { padding-inline:10px }
+  .heading { display:block }
+  .options span { min-height:44px; line-height:1.2 }
+  .controls,.graph,.results { padding:12px 9px }
+  .strip { grid-template-columns:40px repeat(5,minmax(0,1fr)); gap:3px }
+  .pair span, .options span, .labels, .caption { font-size:12px }
+  .pair span { line-height:1.08; min-height:46px }
+  .stats div { font-size:13px }
+  .stats b { font-size:16px }
+  .terms { font-size:12px; gap:4px }
+  .terms span { padding:4px }
+}
+@media(max-width:368px) {
+  main { padding:15px 5px 30px }
+  .graph { padding:12px 6px }
+  .strip { grid-template-columns:38px repeat(5,minmax(0,1fr)); gap:2px }
+  .pair span { font-size:11px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span><strong>SAIM</strong> Post-Training from Scratch</span><span>Chapter 2</span></header>
+<h1>Should the model stop after “light”?</h1>
+<p class="intro">The longer answer reads “Air spreads blue light around”. Compare a deliberate stop after “light” with a copy cut off at that word.</p>
+<noscript>Enable JavaScript to run this experiment locally.</noscript>
+<section aria-label="Two demonstrations for the child">
+  <div class="controls">
+    <fieldset>
+      <legend>Second answer</legend>
+      <div class="options">
+        <label><input type="radio" name="example" value="short" checked><span>Deliberate stop</span></label>
+        <label><input type="radio" name="example" value="cut"><span>Cut after light</span></label>
+        <label><input type="radio" name="example" value="prompt"><span>Prompt only</span></label>
+      </div>
+    </fieldset>
+    <fieldset id="weighting">
+      <legend>Give equal weight to</legend>
+      <div class="options">
+        <label><input type="radio" name="reduction" value="token" checked><span>Tokens</span></label>
+        <label><input type="radio" name="reduction" value="record"><span>Records</span></label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="graph">
+    <div id="strips"></div>
+    <p class="caption">Read each column down. The input predicts the next token. Small numbers are token IDs. “ask” encodes the whole question “Why is the sky blue?” A dash marks an ignored target ⊥ (−100). “Cut” marks a missing next token.</p>
+  </div>
+  <div id="results" class="results" role="status" aria-live="polite" aria-atomic="true"></div>
+</section>
+<details>
+  <summary>Trace the derivative for “light” → “around”</summary>
+  <p>At the Chapter 1 starting weights, “light” has one observed successor, “around”. Adding 1/16 to every count gives “around” probability 17/32 and each other token probability 1/32.</p>
+  <p>Only predictions after “light” use the shared weight <code>W[light, around]</code>. For the longer answer the derivative is 17/32 − 1 = −15/32. For the shorter answer the target is the stop token, so the derivative is +17/32. Multiply each by its target weight and add. A positive total means gradient descent would lower this weight.</p>
+  <p>Each complete record begins with five control tokens. The assistant marker predicts “Air” using the start row and the child tag. The stop token is the final target. Padding aligns the shifted rows and contributes no loss.</p>
+</details>
+</main>
+<script id="model">
+"use strict";
+const vocab = "Air spreads blue light around Rayleigh scattering favors shorter wavelengths Ice melts in warm water".split(" ");
+const names = [...vocab, "stop", "sys", "user", "child", "student", "assist", "pad", "ask"];
+const IGNORE = -100, PAD = 21, END = 15;
+const prefix = [16, 17, 18, 22, 20];
+const long = [...prefix, 0, 1, 2, 3, 4, END];
+const short = [...prefix, 0, 1, 2, 3, END];
+
+// The model has three distinct opening words and one successor per word.
+function probability(input, target) {
+  const opening = input === 20;
+  const seen = opening ? [0, 5, 10].includes(target) :
+    target === ((input + 1) % 5 ? input + 1 : END);
+  return (seen ? 17 : 1) / (opening ? 64 : 32);
+}
+
+function shift(ids) {
+  return ids.slice(0, -1).map((input, i) => ({
+    input, target: i + 1 < prefix.length ? IGNORE : ids[i + 1]
+  }));
+}
+
+function experiment(example, reduction) {
+  const second = example === "short" ? short : long.slice(0, example === "cut" ? 9 : 5);
+  const rows = [shift(long), shift(second)];
+  if (second.at(-1) !== END) {
+    // Preview the visible prefix. There is no target after its last input.
+    rows[1].push({input:second.at(-1), target:null});
+    return {rows, error:rows[1].some(s => s.target !== null && s.target !== IGNORE)
+      ? "partial dialogue" : "no targets"};
+  }
+  rows[1].push({input:PAD, target:IGNORE});
+  const counts = rows.map(row => row.filter(s => s.target !== IGNORE).length);
+  const denominators = counts.map(n => reduction === "record" ? 2*n : counts[0]+counts[1]);
+  let loss = 0, gradient = 0;
+  const totals = rows.map((row,i) => {
+    let total = 0;
+    for (const {input, target} of row) {
+      if (target === IGNORE) continue;
+      total -= Math.log(probability(input,target));
+      if (input === 3) gradient += (probability(input,4) - Number(target === 4)) / denominators[i];
+    }
+    loss += total / denominators[i];
+    return total;
+  });
+  return {rows, counts, totals, denominators, loss, gradient};
+}
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const headings = {short:"Short answer P⁻", cut:"Long answer cut after “light”", prompt:"Prompt only"};
+function describe({input, target}) {
+  const next = target === null ? "cut off" : target === IGNORE ? "ignored" : names[target] + ", ID " + target;
+  return "Input " + names[input] + ", ID " + input + ". Target " + next + ".";
+}
+const labels = repeat => '<div class="labels '+ repeat +'"><span>Input</span><span>Target</span></div>';
+function token(id, type) {
+  if (id === null) return '<span class="cut">Cut</span>';
+  if (id === IGNORE) return '<span class="muted" aria-label="Ignored">—</span>';
+  return '<span class="'+ type +'">'+ names[id] +'<small>'+ id +'</small></span>';
+}
+function strip(run, i, example) {
+  const rejected = i === 1 && run.error;
+  const title = i === 0 ? "Long answer P" : headings[example];
+  const caption = rejected ? (run.rows[i].length + " IDs kept · rejected") :
+    run.rows[i].filter(s => s.target !== IGNORE).length + " targets" +
+    (run.error ? "" : " · " + run.totals[i].toFixed(6) + " nats");
+  let cells = labels("");
+  run.rows[i].forEach(({input,target}, j) => {
+    if (j === 5) cells += labels("repeat");
+    cells += '<div role="img" aria-label="'+describe({input, target})+'" class="pair'+(input === 3 ? " focus" : "")+'">'+
+      token(input, "input") + token(target, "target") + "</div>";
+  });
+  return '<div class="heading"><h2>'+ (i+1) +' · '+ title +
+    '</h2><span class="caption">'+caption+'</span></div><div class="strip '+
+    (rejected ? "rejected" : i === 1 ? "short" : "")+'">'+cells+'</div>';
+}
+function render() {
+  const example = document.querySelector("input[name=example]:checked").value;
+  const reduction = document.querySelector("input[name=reduction]:checked").value;
+  const run = experiment(example, reduction);
+  el("weighting").disabled = Boolean(run.error);
+  el("strips").innerHTML = strip(run, 0, example) + strip(run, 1, example);
+  const results = el("results");
+  results.classList.toggle("alert", Boolean(run.error));
+  if (run.error) {
+    const why = example === "cut" ?
+      "The limit kept four answer words but removed “around” and the stop token. Appending a stop here would teach a new ending." :
+      "The limit kept just the five control tokens. There is no answer to predict.";
+    results.innerHTML = "<h2>Batch rejected · "+run.error+"</h2><p>"+why+
+      " This batch produces no loss or gradient. Choose “Deliberate stop” to restore the two complete records.</p>";
+    return;
+  }
+  const [d1, d2] = run.denominators;
+  results.innerHTML = '<h2>Two predictions after “light”</h2><div class="stats">'+
+    '<div>Long · weight per target<b>1/'+d1+'</b></div>'+
+    '<div>Short · weight per target<b>1/'+d2+'</b></div>'+
+    '<div>Mean loss <i>L</i><sub>'+(reduction === "token" ? "tok" : "rec")+'</sub> · nats<b>'+run.loss.toFixed(6)+'</b></div>'+
+    '<div>Gradient · light → around<b>+'+run.gradient.toFixed(8)+'</b></div></div>'+
+    '<div class="terms"><span>around · (−15/32) × 1/'+d1+'</span> + <span>stop · (17/32) × 1/'+d2+'</span></div>'+
+    '<p>'+ (reduction === "token" ?
+      "Each of the 11 targets has the same weight. The longer answer contributes 6/11 of the total weight." :
+      "Each answer gets half the weight. Each short-answer target now weighs 20% more than a long-answer target.")+
+    ' The stop after “light” pushes the weight for “around” down more than the longer answer pushes it up.</p>';
+}
+document.querySelectorAll("input").forEach(input => input.addEventListener("change", render));
+render();
+</script>
+</body>
+</html>

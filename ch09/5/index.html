@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can we buy with another prediction? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 9 sections</summary>
+<a href="../../ch09/index.html">Chapter overview</a>
+<a href="../../ch09/1/index.html">9.1 Where was the first mistake?</a><a href="../../ch09/2/index.html">9.2 Can a good ending certify an earlier step?</a><a href="../../ch09/3/index.html">9.3 How do three local scores become one ranking?</a><a href="../../ch09/4/index.html">9.4 Which attempts should we keep exploring?</a><a href="../../ch09/5/index.html">9.5 What can we buy with another prediction?</a><a href="../../ch09/6/index.html">9.6 Did the policy improve, or did search help?</a><a href="../../ch09/exercises/index.html"> Exercises</a><a href="../../ch09/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch09/index.html">Chapter 9<br>Search and process supervision</a>
+<a class="part"  href="../../ch09/1/index.html"><b>9.1</b>Where was the first mistake?</a><a class="part"  href="../../ch09/2/index.html"><b>9.2</b>Can a good ending certify an earlier step?</a><a class="part"  href="../../ch09/3/index.html"><b>9.3</b>How do three local scores become one ranking?</a><a class="part"  href="../../ch09/4/index.html"><b>9.4</b>Which attempts should we keep exploring?</a><a class="part" aria-current="page" href="../../ch09/5/index.html"><b>9.5</b>What can we buy with another prediction?</a><a class="part"  href="../../ch09/6/index.html"><b>9.6</b>Did the policy improve, or did search help?</a><a class="part"  href="../../ch09/exercises/index.html">Exercises</a><a class="part"  href="../../ch09/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/search.html">Open lab 9 ↗</a>
+<a href="#program">Program 9.5</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=299">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch09/5/index.html">
+<div class="eyebrow">Section 9.5</div>
+<h1>What can we buy with another prediction?</h1>
+<p class="sub">Measure response length and the cost of budget forcing.</p>
+<div class="inline section-links">
+<a href="../../labs/search.html">Lab 9 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p299" class="sheet">
+<div class="line toolbar"><a href="#p299">Page 273</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=299">PDF ↗</a>
+<button data-zoom="../../sheets/p299.webp" data-title="Page 273 · What can we buy with another prediction?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 273. Text follows below." src="../../sheets/p299.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.17.webp" data-title="Figure 9.17 · Five, six or seven predictions?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.17</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>9.5 What can we buy with another prediction?
+
+ One extra prediction could finish the current reply, start another or revise the work already on
+  the page. Start with one draw and vary the prediction limit, counting the stop.
+
+
+                    1         2         3         4         5         6         7
+
+
+     M       w1       w2       w3       w4       w5        stop
+
+
+      D       w1       w2       w3       w4       w5       w6        stop
+
+
+                                                                5         6         7                                        Cut after prediction
+
+  Figure 9.17. At five the stop is missing. At six the original can pass. Finishing the echo at seven buys
+  a stop and no additional success.
+
+
+  Listing 9.10. Submit the observed prefix and its actual terminal flag. Count the note separately.
+
+ 6  def capped(p, length):
+ 7      if length &lt; 1:
+ 8          raise ValueError(&#34;need a positive number of predictions&#34;)
+ 9      success = stopped = used = 0.
+10      for y,mass in zip(LABELS,p,strict=True):
+11          t = trace(y+&#34;4&#34;)
+12          end = len(t.words)+1 &lt;= length
+13          observed = t._replace(words=t.words[:length],stopped=end)
+14          success += mass*outcome(observed)
+15          stopped += mass*end
+16          used += mass*(min(length,len(t.words)+1)+1)
+17      return success,stopped,used
+
+
+    limit    V       stopped  gen+note
+    5  0.000000  0.000000  6.000000
+    6  0.534866  0.982691  7.000000
+    7  0.534866  1.000000  7.017309
+
+
+ At five, the correct words are available but the record lacks a stop. At six, M, O and I finish.
+ At seven, the remaining D paths finish too. They already failed on the second word. The last
+  unit of capacity increases the chance of a complete submission without changing success.
+
+  Let T include the stop and charge one unit for the note. For an integer cap L ≥1, count one
+  indicator for each prediction reached, min(T, L) = PLj=1 1{T ≥j}. Thus
+
+
+                                           L
+                        1 + E[min(T, L)] = 1 + X P(T ≥j).
+
+                                                 j=1
+
+ The increment from six to seven is only qD because no other path reaches the seventh prediction.
+ A limit is an upper bound on spending. The distribution of lengths determines the mean bill.</div></details>
+</section>
+
+<section id="p300" class="sheet">
+<div class="line toolbar"><a href="#p300">Page 274</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=300">PDF ↗</a>
+<button data-zoom="../../sheets/p300.webp" data-title="Page 274 · What can we buy with another prediction?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 274. Text follows below." src="../../sheets/p300.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.18.webp" data-title="Figure 9.18 · Which strict-check attempts do we reach?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.18</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Stop as soon as we see a pass
+
+Now permit up to N independent plays under a fixed policy. Pay one unit per prediction, one
+for the note and one per strict check. Let J be the first passing index, truncated at N  if all
+fail. Return the first pass or, failing that, the first reply. On each possible list this gives exactly
+the strict best-of-N result.
+
+        1
+
+                                          P(J ≥i) = (1 −qM)i−1
+
+
+          .5
+
+
+
+
+
+        0
+               1        2        3        4        5        6        7        8
+
+
+                                            Attempt i
+
+Figure 9.18. The ith bar is the probability that the SFT policy has failed every earlier attempt.
+Summing the bar heights gives the expected number of attempts used.
+
+Attempt i is reached with probability (1−m)i−1 for m = pM. Attempt i costs Bi = 8+1{Yi =
+D}. Success and cost on that attempt are dependent. But the decision to start it uses only
+earlier attempts. For m &gt; 0,
+
+
+                         N
+                                             1 −(1 −m)N
+                         E[J] = X (1 −m)i−1 =                       ,
+                            m
+                                    i=1
+                 &#34; J   #   N
+             E X Bi = X E[1{J ≥i}Bi] = (8 + pD)E[J].
+                         i=1        i=1
+
+At m = 0 we pay for all N attempts. At m = 1 we pay for one.
+
+  n   coverage   E[tries]  E[units]   full cost
+  1   0.534866   1.00000   8.01731    8.01731
+  2   0.783651   1.46513  11.74643   16.03462
+  4   0.953193   1.78211  14.28776   32.06923
+  8   0.997809   1.86553  14.95653   64.13847
+
+
+For SFT and eight attempts the expected expense falls from 64.14 units to 14.96. This assumes
+sequential generation. Launching all eight jobs at once can reduce latency and eliminate the
+opportunity to save work. A stopping rule also needs a dependable test. The loose checker
+can stop on the very first echo.</div></details>
+</section>
+
+<section id="p301" class="sheet">
+<div class="line toolbar"><a href="#p301">Page 275</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=301">PDF ↗</a>
+<button data-zoom="../../sheets/p301.webp" data-title="Page 275 · What can we buy with another prediction?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 275. Text follows below." src="../../sheets/p301.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.19.webp" data-title="Figure 9.19 · Keep the last count or check each report?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.19</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Force a second look at the count
+
+  After the last word the stop has probability one on every path. Mask it and there is no
+  distribution left to sample. We can still ask for a recount before the second word. Require k
+ independent reports in total.
+
+
+                                                                      Keep a four
+
+
+
+               3              4              3              3
+
+
+
+                                                                      Keep the last
+
+  Figure 9.19.  ILLUSTRATIVE  Both controllers spend four reports. Only one preserves an earlier
+  correct count in this example.
+
+
+ We compare two controllers. One forwards the last report. The other keeps a four if any report
+  says four. The submission contains a single final note. We judge the corrected worksheet, so
+  rejected drafts spend compute but do not count as submitted mistakes.
+
+
+  Listing 9.11. Separate the cost of extra reports from the information used to select one.
+
+20  def recount(m, k):
+21      if k &lt; 1:
+22          raise ValueError(&#34;need a note&#34;)
+23      # Keep the last report or the first report of four, if any.
+24      blind = m*.75
+25      checked = m*(1-.25**k)
+26      return blind,checked
+
+
+    notes  P(all:last) P(all:keep4)  P(V)   generation
+       1    0.401150    0.401150   0.534866   7.017309
+       2    0.401150    0.501437   0.534866   8.017309
+       4    0.401150    0.532777   0.534866  10.017309
+
+
+  Neither controller changes a word. Full validity for the first remains 3m/4. For the second it
+  rises to m(1 −4−k). The second controller already knows the desired number. Its gain comes
+ from the chance of drawing a note that agrees with that knowledge.  If we required every draft
+  note to be correct, the corresponding probability would instead be m(3/4)k.
+
+ The generation column includes all k reports. We treat checking a discrete note as bookkeeping,
+  like counting votes. Charging one extra check per report would add k units for the second
+  controller. Either way, recounting cannot change the words here. What if the generator could
+  read its revisions?</div></details>
+</section>
+
+<section id="p302" class="sheet">
+<div class="line toolbar"><a href="#p302">Page 276</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=302">PDF ↗</a>
+<button data-zoom="../../sheets/p302.webp" data-title="Page 276 · What can we buy with another prediction?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 276. Text follows below." src="../../sheets/p302.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:62.5363%;top:11.7515%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:72.5155%;top:37.7846%;width:2.616%;height:1.1707%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.20.webp" data-title="Figure 9.20 · One checkpoint, four thinking budgets"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.20</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What did the extra thinking tokens change?
+
+In the s1 experiment, the model can produce a thinking segment and then an answer. The
+controller can end the thinking segment early. To lengthen it, the controller suppresses the
+proposed end of thinking, appends Wait and lets the same model continue. The words
+generated afterward may now depend on the extra tokens [32, Secs. 3–4].
+
+
+              AIME (out of 30)                           MATH500 (%)
+
+
+     17                                                 93.0
+
+
+
+
+     16                                                 92.6
+
+
+
+
+     15                                                 92.2
+        0       1       2               4              0       1       2               4
+
+
+                                 Number of extensions
+
+Figure 9.20. EXTERNAL   Greedy s1-32B results from Muennighoff et al. [32, Table 5], rows for the
+original s1. Left, problems solved on AIME 2024. Right, accuracy on MATH500. Horizontal positions
+count forced extensions.
+
+One more solved problem out of 30 moves AIME by about 3.33 percentage points. The
+difference between the two endpoints is two problems. These are aggregate counts. They
+do not tell us which problems changed from right to wrong as the limit increased. A paired
+analysis would need the per-problem outputs.
+
+This comparison holds the s1-32B checkpoint fixed. Its supervised fit used 1,000 examples. The
+horizontal coordinate counts interventions. It does not give the number of tokens or FLOPs.
+The two benchmarks even reach their largest reported values in these rows at different settings.
+Taking the best value from each column creates a pair that no one setting here attained.
+
+
+
+  A LOG WORTH SAVING
+
+   Record the prompt, proposed stop, inserted tokens, subsequent generated tokens, answer
+   budget, verdict and actual number of interventions. An instruction to allow four extensions
+    is insufficient to recover the cost of generating a reply.</div></details>
+</section>
+
+<section id="p303" class="sheet">
+<div class="line toolbar"><a href="#p303">Page 277</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=303">PDF ↗</a>
+<button data-zoom="../../sheets/p303.webp" data-title="Page 277 · What can we buy with another prediction?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 277. Text follows below." src="../../sheets/p303.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.21.webp" data-title="Figure 9.21 · What is inside a 32-unit allowance?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.21</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A common spending limit
+
+ For a candidate i assign generation cost gi = 7 + 1{Yi = D}. A vote needs no model score.
+ The count head, ORM and strict checker each cost one logical evaluation. We charge three
+  for a full process vector, even if the final reduction keeps only its last entry. The comparison
+  asks how to use a recorded vector. An implementation specialized to the last feature could
+  skip the first two evaluations.
+
+
+                                                      Early stop
+
+
+
+
+              D4             M3               O4              Unused
+
+
+       0                     9                  17                  25               32
+
+  Figure 9.21.  ILLUSTRATIVE  Each strict check costs one unit. Early exit spends 17 through the first
+  pass. Continuing spends 25 and leaves too little for another nine-unit reserve.
+
+
+  Listing 9.12. Reserve the longest possible attempt. Debit the actual length and all paid scores.
+
+29  def take(pool, rule, budget, early=False):
+30      if early and rule != &#34;strict&#34;:
+31          raise ValueError(&#34;early exit requires a paid verdict&#34;)
+32      spent = 0
+33      keep = []
+34      stream = iter(pool)
+35      while spent+8+CALLS[rule] &lt;= budget:
+36          try:
+37              c = next(stream)
+38          except StopIteration:
+39              break
+40          spent += generation(c)+CALLS[rule]
+41          keep.append(c)
+42          if early and outcome(trace(c)):
+43              break
+44      return tuple(keep), spent
+
+
+    strict cap 32 on D4 M3 O4 M4
+    full D4 M3 O4 spent 25
+    early D4 M3 spent 17
+
+
+  Start with 32 units. Checking D4, M3, O4 costs nine, eight and eight units, leaving seven. We
+ must reserve nine for the next attempt, so we stop before looking at M4. Stopping at the first
+  pass would spend only seventeen units and return the same M3.
+
+ Our reserve rule is conservative. We could start a reply and risk truncation, but then we would
+ need a new rule for scoring incomplete candidates. This experiment charges all generated
+  attempts. Final independent audits are reported separately. The unit prices define a transparent
+ model of work. They carry no claim of equal wall time, memory traffic or accelerator cost.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 9.5</div>
+<h2>step_05_limits.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch09/01_main-chapter-code/step_05_limits.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Charge stops, auxiliary notes and every verifier call."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_traces</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">trace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_search</span><span class="w"> </span><span class="kn">import</span> <span class="n">CALLS</span><span class="p">,</span> <span class="n">generation</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">capped</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">length</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need a positive number of predictions"</span><span class="p">)</span>
+    <span class="n">success</span> <span class="o">=</span> <span class="n">stopped</span> <span class="o">=</span> <span class="n">used</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">for</span> <span class="n">y</span><span class="p">,</span><span class="n">mass</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="s2">"4"</span><span class="p">)</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">length</span>
+        <span class="n">observed</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">words</span><span class="o">=</span><span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">[:</span><span class="n">length</span><span class="p">],</span><span class="n">stopped</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
+        <span class="n">success</span> <span class="o">+=</span> <span class="n">mass</span><span class="o">*</span><span class="n">outcome</span><span class="p">(</span><span class="n">observed</span><span class="p">)</span>
+        <span class="n">stopped</span> <span class="o">+=</span> <span class="n">mass</span><span class="o">*</span><span class="n">end</span>
+        <span class="n">used</span> <span class="o">+=</span> <span class="n">mass</span><span class="o">*</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">length</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">success</span><span class="p">,</span><span class="n">stopped</span><span class="p">,</span><span class="n">used</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">recount</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need a note"</span><span class="p">)</span>
+    <span class="c1"># Keep the last report or the first report of four, if any.</span>
+    <span class="n">blind</span> <span class="o">=</span> <span class="n">m</span><span class="o">*</span><span class="mf">.75</span>
+    <span class="n">checked</span> <span class="o">=</span> <span class="n">m</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="mf">.25</span><span class="o">**</span><span class="n">k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">blind</span><span class="p">,</span><span class="n">checked</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">take</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">budget</span><span class="p">,</span> <span class="n">early</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">early</span> <span class="ow">and</span> <span class="n">rule</span> <span class="o">!=</span> <span class="s2">"strict"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"early exit requires a paid verdict"</span><span class="p">)</span>
+    <span class="n">spent</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">keep</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">stream</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">spent</span><span class="o">+</span><span class="mi">8</span><span class="o">+</span><span class="n">CALLS</span><span class="p">[</span><span class="n">rule</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">budget</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">spent</span> <span class="o">+=</span> <span class="n">generation</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">+</span><span class="n">CALLS</span><span class="p">[</span><span class="n">rule</span><span class="p">]</span>
+        <span class="n">keep</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">early</span> <span class="ow">and</span> <span class="n">outcome</span><span class="p">(</span><span class="n">trace</span><span class="p">(</span><span class="n">c</span><span class="p">)):</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">keep</span><span class="p">),</span> <span class="n">spent</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"limit    V       stopped  gen+note"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">length</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">length</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">capped</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span><span class="n">length</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"notes  P(all:last) P(all:keep4)  P(V)   generation"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">recount</span><span class="p">(</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">k</span><span class="p">)),</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="mi">6</span><span class="o">+</span><span class="n">Q</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">+</span><span class="n">k</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"n   coverage   E[tries]  E[units]   full cost"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="mi">1</span><span class="o">-</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">**</span><span class="n">n</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="mi">8</span><span class="o">+</span><span class="n">Q</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="o">/</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">cost</span><span class="o">*</span><span class="n">v</span><span class="o">/</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="o">*</span><span class="n">cost</span><span class="si">:</span><span class="s2">10.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"strict cap 32 on D4 M3 O4 M4"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">early</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">kept</span><span class="p">,</span><span class="n">spent</span> <span class="o">=</span> <span class="n">take</span><span class="p">((</span><span class="s2">"D4"</span><span class="p">,</span><span class="s2">"M3"</span><span class="p">,</span><span class="s2">"O4"</span><span class="p">,</span><span class="s2">"M4"</span><span class="p">),</span><span class="s2">"strict"</span><span class="p">,</span><span class="mi">32</span><span class="p">,</span><span class="n">early</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"early"</span> <span class="k">if</span> <span class="n">early</span> <span class="k">else</span> <span class="s2">"full"</span><span class="p">,</span> <span class="o">*</span><span class="n">kept</span><span class="p">,</span> <span class="s2">"spent"</span><span class="p">,</span><span class="n">spent</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">limit    V       stopped  gen+note
+5  0.000000  0.000000  6.000000
+6  0.534866  0.982691  7.000000
+7  0.534866  1.000000  7.017309
+notes  P(all:last) P(all:keep4)  P(V)   generation
+   1    0.401150    0.401150   0.534866   7.017309
+   2    0.401150    0.501437   0.534866   8.017309
+   4    0.401150    0.532777   0.534866  10.017309
+n   coverage   E[tries]  E[units]   full cost
+1   0.534866   1.00000   8.01731    8.01731
+2   0.783651   1.46513  11.74643   16.03462
+4   0.953193   1.78211  14.28776   32.06923
+8   0.997809   1.86553  14.95653   64.13847
+strict cap 32 on D4 M3 O4 M4
+full D4 M3 O4 spent 25
+early D4 M3 spent 17
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch09/4/index.html"><small>← Section 9.4</small>Which attempts should we keep exploring?</a>
+<a href="../../ch09/6/index.html"><small>Section 9.6 →</small>Did the policy improve, or did search help?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

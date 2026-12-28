@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What reward would make this policy optimal? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../../ch06/index.html">Chapter overview</a>
+<a href="../../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../../ch06/exercises/index.html"> Exercises</a><a href="../../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part" aria-current="page" href="../../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part"  href="../../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part"  href="../../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part"  href="../../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part"  href="../../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part"  href="../../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../../ch06/exercises/index.html">Exercises</a><a class="part"  href="../../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/coverage.html">Open lab 6 ↗</a>
+<a href="#program">Program 6.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=175">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/1/index.html">
+<div class="eyebrow">Section 6.1</div>
+<h1>What reward would make this policy optimal?</h1>
+<p class="sub">Invert the regularized optimum to recover implicit rewards.</p>
+<div class="inline section-links">
+<a href="../../labs/coverage.html">Lab 6 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p175" class="sheet">
+<div class="line toolbar"><a href="#p175">Page 149</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=175">PDF ↗</a>
+<button data-zoom="../../sheets/p175.webp" data-title="Page 149 · What reward would make this policy optimal?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 149. Text follows below." src="../../sheets/p175.webp" >
+<a href="../../ch02/index.html#p50" aria-label="Supervised fine-tuning from scratch · PDF page 50" title="Supervised fine-tuning from scratch · PDF page 50" style="left:20.3632%;top:8.3437%;width:1.6068%;height:1.6056%"></a><a href="../../ch04/5/index.html#p128" aria-label="The price of changing a policy · PDF page 128" title="The price of changing a policy · PDF page 128" style="left:14.2037%;top:16.9908%;width:4.6799%;height:1.7723%"></a><a href="../../ch05/index.html#p141" aria-label="Reinforcement learning from human feedback with PPO · PDF page 141" title="Reinforcement learning from human feedback with PPO · PDF page 141" style="left:85.3775%;top:67.612%;width:1.6534%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.2.webp" data-title="Figure 6.2 · One offset for all four scores"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>6.1 What reward would make this policy optimal?
+
+Fix the child’s question x. The four stopped replies C = {M, O, I, D} carry 4.96% of the
+mass of Chapter 2’s policy. Condition on that menu and call the resulting probabilities qi. We
+want to infer the policy probabilities pi from votes on the demonstration M, the other reader’s
+explanation O and the ice sentence I. The policy must also allocate mass to the repeat D.
+
+On this small set the reference has full support. With a finite score Ri and price β &gt; 0,
+Equation (4.12) gives the unique maximizer of EpR −βDKL(p∥q),
+
+                               qi exp(Ri/β)
+                    p∗i =                     ,    Z(x) = X qj exp(Rj/β).                        Z(x)
+                                                                          j
+
+Divide by qi, take natural logs and solve in the other direction,
+
+                     Ri =  β log(p∗i /qi) +  β log Z(x)    .                     (6.1)
+                                   depends|    on{z the reply}     same| for {zevery reply}
+
+
+
+                      Count score                           Subtract log Z
+
+
+    M
+
+
+     O
+
+
+         I
+
+
+     D
+
+                −1            0             1             2             3
+
+Figure 6.2. Each arrow shifts the score to the implicit reward at the count optimum. At β = 1, the
+shift has the same size in reward units as in nats. All pairwise differences survive.
+
+For example, M has probability 0.534866 before training and 0.701516 at the count optimum.
+With β = 1, the change in its log probability is only 0.271227. Where did the rest of its score
+log 6 = 1.791759 go? Subtracting the same 1.520532 from every score gives each change
+in log probability. That offset is the constant return at the optimum in Chapter 5. We can
+compute it here because we know the scores.</div></details>
+</section>
+
+<section id="p176" class="sheet">
+<div class="line toolbar"><a href="#p176">Page 150</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=176">PDF ↗</a>
+<button data-zoom="../../sheets/p176.webp" data-title="Page 150 · What reward would make this policy optimal?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 150. Text follows below." src="../../sheets/p176.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:71.9206%;top:5.833%;width:2.8232%;height:1.256%"></a><a href="../../ch06/1/index.html#p175" aria-label="What reward would make this policy optimal? · PDF page 175" title="What reward would make this policy optimal? · PDF page 175" style="left:35.444%;top:29.3397%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A reward for every positive policy
+
+ Choose a positive policy p on this menu. Define its implicit reward [37, Secs. 4–5.1] by
+
+                                       rp(i) = β log(pi/qi).                                (6.2)
+
+ The definition selects one representative from a whole family. It fixes the exponential moment
+ Pi qi exp(rp(i)/β) = 1. It need not give a reward of mean zero. In fact
+
+                     Eprp = βDKL(p∥q),    Eqrp = −βDKL(q∥p).
+
+
+   Proposition 6.1 (Inverting the optimum). Fix β &gt; 0 and positive p, q on the same finite
+   menu. The rewards for which p is optimal are exactly rp + c(x) for finite c(x).
+
+
+  Proof. Necessity follows from (6.1). For sufficiency, evaluate any competing distribution a
+ under this fixed reward,
+
+                     Ea[rp + c(x)] −βDKL(a∥q) = c(x) −βDKL(a∥p).
+
+  Equality to c(x) occurs only at a = p. The convention 0 log 0 = 0 allows the competitor to
+ put zero mass on a reply.
+
+
+
+  Listing 6.1. Compute the implicit reward on the common positive support.
+
+25  def implicit(p, q, beta=1.):
+26      check(p)
+27      check(q)
+28      if not isfinite(beta) or beta &lt;= 0 or min(*p, *q) &lt;= 0:
+29          raise ValueError(&#34;use positive probabilities and price&#34;)
+30      return tuple(beta*(log(a)-log(b))
+31                   for a, b in zip(p, q, strict=True))
+
+
+ A zero in q forbids a positive probability there at finite KL. If qi &gt; 0 but pi = 0, no finite
+ reward makes p the Gibbs optimum at positive price. With infinitely many replies we would
+  also have to check the finiteness of Z and the expectations.</div></details>
+</section>
+
+<section id="p177" class="sheet">
+<div class="line toolbar"><a href="#p177">Page 151</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=177">PDF ↗</a>
+<button data-zoom="../../sheets/p177.webp" data-title="Page 151 · What reward would make this policy optimal?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 151. Text follows below." src="../../sheets/p177.webp" loading="lazy">
+<a href="../../ch03/index.html#p79" aria-label="Learning a reward function · PDF page 79" title="Learning a reward function · PDF page 79" style="left:20.9295%;top:32.5868%;width:1.6057%;height:1.7721%"></a><a href="../../ch06/1/index.html#p176" aria-label="What reward would make this policy optimal? · PDF page 176" title="What reward would make this policy optimal? · PDF page 176" style="left:24.6613%;top:77.0272%;width:3.4862%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.3.webp" data-title="Figure 6.3 · Two uses of the same votes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Recover the four scores without fitting anything
+
+ As a check, give the inverse the analytical policy from ch04/control.json. Recompute q
+  directly from the saved supervised model. For each tag score all four complete strings, including
+  the stop, then normalize together.
+
+
+  Listing 6.2. The softmax here operates on four whole-reply log probabilities.
+
+20  def reference(tag):
+21      model = parent()
+22      return softmax([score(model, tag, y) for y in menu(tag)])
+
+
+    child implicit +0.271227 -0.827385 -1.520532 +2.062987
+    relative to I  1.791759 0.693147 0.000000 3.583519
+    normalizer 1.000000
+
+
+  Subtract the implicit reward of I from each entry. This uses the same zero as the feature
+ model in Chapter 3. We recover (log 6, log 2, 0, 2 log 6) to rounding. The last entry is especially
+  revealing. We can infer it from an optimum built with the count head. Could we infer it from
+  the original votes alone?
+
+                                           Learn a scorer                       Fresh replies
+
+                                                   Fit count head               PPO from q
+
+
+
+             28 votes
+
+
+                                                  Fit policy ratios                         Direct fit
+
+
+                                       Keep q fixed                        Fixed pairs
+
+  Figure 6.3. The upper route scores new samples. The lower route evaluates the two recorded replies
+  under both policies. Both begin policy training at q.
+
+
+ Set the analytical solution aside. For the direct fit, return to q and use only the comparison
+  records. The replies can come from outside the reference policy. We wrote ours by hand and
+  initialized the trainable policy from the SFT reference.
+
+
+
+    K E Y  I D E A
+
+    Given q and β, a positive policy fixes the reward up to an additive constant. The
+    normalization in (6.2) fixes that constant. In the other direction, several policies can
+    agree on every observed reward difference.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 6.1</div>
+<h2>step_01_inverse.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch06/01_main-chapter-code/step_01_inverse.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Recover reward differences from a normalized policy on four replies."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">chapter</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"ch</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">folder</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">folder</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"01_main-chapter-code"</span><span class="p">)</span>
+
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">chapter</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">TAGS</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">softmax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_votes</span><span class="w"> </span><span class="kn">import</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">TRAIN</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_gibbs</span><span class="w"> </span><span class="kn">import</span> <span class="n">check</span><span class="p">,</span> <span class="n">gibbs</span><span class="p">,</span> <span class="n">kl</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reference</span><span class="p">(</span><span class="n">tag</span><span class="p">):</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">parent</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">softmax</span><span class="p">([</span><span class="n">score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">implicit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="n">check</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">check</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">beta</span><span class="p">)</span> <span class="ow">or</span> <span class="n">beta</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">,</span> <span class="o">*</span><span class="n">q</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"use positive probabilities and price"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">beta</span><span class="o">*</span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+                 <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">REFS</span> <span class="o">/</span> <span class="s2">"ch04/control.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="n">beta</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"beta"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">TAGS</span><span class="p">:</span>
+        <span class="n">q</span> <span class="o">=</span> <span class="n">reference</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"tags"</span><span class="p">][</span><span class="n">tag</span><span class="p">][</span><span class="s2">"optimum"</span><span class="p">]</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">implicit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="s2">"implicit"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">u</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"relative to I "</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">u</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"normalizer"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fsum</span><span class="p">(</span><span class="n">b</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="n">a</span><span class="o">/</span><span class="n">beta</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="nb">zip</span><span class="p">(</span><span class="n">u</span><span class="p">,</span><span class="n">q</span><span class="p">))</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">gibbs</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">beta</span><span class="p">),</span> <span class="n">p</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">child implicit +0.271227 -0.827385 -1.520532 +2.062987
+relative to I  1.791759 0.693147 0.000000 3.583519
+normalizer 1.000000
+student implicit +0.271227 -0.827385 -1.520532 +2.062987
+relative to I  1.791759 0.693147 0.000000 3.583519
+normalizer 1.000000
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch06/index.html"><small>← Chapter 6</small>Direct preference optimization</a>
+<a href="../../ch06/2/index.html"><small>Section 6.2 →</small>Which comparisons determine a policy?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

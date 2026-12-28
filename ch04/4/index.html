@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far should credit travel? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 4 sections</summary>
+<a href="../../ch04/index.html">Chapter overview</a>
+<a href="../../ch04/1/index.html">4.1 Two decisions inside one reply</a><a href="../../ch04/2/index.html">4.2 Differentiating an expectation over words</a><a href="../../ch04/3/index.html">4.3 Credit relative to the alternatives</a><a href="../../ch04/4/index.html">4.4 How far should credit travel?</a><a href="../../ch04/5/index.html">4.5 The price of changing a policy</a><a href="../../ch04/6/index.html">4.6 Two tests against exact answers</a><a href="../../ch04/exercises/index.html"> Exercises</a><a href="../../ch04/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch04/index.html">Chapter 4<br>Reinforcement learning</a>
+<a class="part"  href="../../ch04/1/index.html"><b>4.1</b>Two decisions inside one reply</a><a class="part"  href="../../ch04/2/index.html"><b>4.2</b>Differentiating an expectation over words</a><a class="part"  href="../../ch04/3/index.html"><b>4.3</b>Credit relative to the alternatives</a><a class="part" aria-current="page" href="../../ch04/4/index.html"><b>4.4</b>How far should credit travel?</a><a class="part"  href="../../ch04/5/index.html"><b>4.5</b>The price of changing a policy</a><a class="part"  href="../../ch04/6/index.html"><b>4.6</b>Two tests against exact answers</a><a class="part"  href="../../ch04/exercises/index.html">Exercises</a><a class="part"  href="../../ch04/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/control.html">Open lab 4 ↗</a>
+<a href="#program">Program 4.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=122">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch04/4/index.html">
+<div class="eyebrow">Section 4.4</div>
+<h1>How far should credit travel?</h1>
+<p class="sub">Derive temporal differences and generalized advantages.</p>
+<div class="inline section-links">
+<a href="../../labs/control.html">Lab 4 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p122" class="sheet">
+<div class="line toolbar"><a href="#p122">Page 96</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=122">PDF ↗</a>
+<button data-zoom="../../sheets/p122.webp" data-title="Page 96 · How far should credit travel?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 96. Text follows below." src="../../sheets/p122.webp" >
+<a href="../../ch04/3/index.html#p119" aria-label="Credit relative to the alternatives · PDF page 119" title="Credit relative to the alternatives · PDF page 119" style="left:54.5864%;top:22.4262%;width:3.4862%;height:1.7723%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:42.4247%;top:29.3254%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-4.10.webp" data-title="Figure 4.10 · What changed after each word?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 4.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>4.4 How far should credit travel?
+
+A critic’s prediction bV (s) can do more than center a sampled return. After one step we can
+use the next prediction in place of the remaining payments. This is bootstrapping. With a
+discount γ ∈[0, 1], define Gγt = PTj=t γj−trj. Let V γ, Qγ refer to this return. We set γ = 1
+to avoid discounting late rewards. For γ &lt; 1 the gradient is
+
+
+                                 T     T              T
+              ∇θEGγ1 = E X Ut X γj−1rj = E X γt−1UtGγt .
+                                  t=1    j=t             t=1
+
+Past payments vanish by the same argument as in (4.4). Discounting only the tail would miss
+the factor γt−1.
+
+The one-step target is rt + γ bV (st+1). Subtract the prediction we made before acting to form
+the temporal-difference (TD) residual [41, Sec. 3]
+
+                          δt = rt + γ bV (st+1) −bV (st),      bV (sT+1) = 0.                  (4.7)
+
+For the exact critic, conditioning on (st, at) gives Qγ(st, at) −V γ(st) by iterated expectation.
+Here the reward and next state are determined by the action. Thus the equality holds on the
+individual transition.
+
+       Start                   Air                 spreads              around               Stop
+
+      1.2245               1.8479               1.7918               1.7918                0
+
+
+              +0.6234            −0.0562               0                  0
+
+
+   Values in boxes, residuals below                            δT = log 6 + 0 −log 6 = 0
+
+Figure 4.10. On M with γ = 1 the dashed segment covers three forced words. The stop pays log 6,
+exactly offsetting the drop in value. The final residual is zero.
+
+
+On the final step of M, δT = log 6 + 0 −log 6 = 0. Receiving a positive reward can be entirely
+unsurprising.  If we instead stop recording after Air and generation continues, V (H) still
+belongs in the target. Setting it to zero would penalize a good opening.
+
+
+
+   K E Y  I D E A
+
+  A stop ends the episode. A full buffer can interrupt a reply with value still to come.  If
+   the task itself has a time limit, specify the payoff at that limit.</div></details>
+</section>
+
+<section id="p123" class="sheet">
+<div class="line toolbar"><a href="#p123">Page 97</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=123">PDF ↗</a>
+<button data-zoom="../../sheets/p123.webp" data-title="Page 97 · How far should credit travel?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 97. Text follows below." src="../../sheets/p123.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:85.0851%;top:60.6389%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-4.11.webp" data-title="Figure 4.11 · Which horizons include each residual?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 4.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>From one step to every horizon
+
+Keep n = T −t + 1 actual transitions from the current position. For 1 ≤k ≤n, predict the
+tail only after observing k payments,
+
+
+                              k−1
+                               bA(k)t                 = X γjrt+j + γk bV (st+k) −bV (st)
+                                j=0
+
+                              k−1
+                 = X γjδt+j.
+                                j=0
+
+In the second line each interior value appears once with each sign. At k = n the terminal
+prediction vanishes.
+
+Choose λ ∈[0, 1]. Give horizon k &lt; n weight (1 −λ)λk−1 and put the entire remaining weight
+λn−1 on the last horizon. This is a convex combination even for a short reply. Summing the
+weights of the horizons that include δt+j gives λj.
+
+
+                               j = 0        j = 1        j = 2        j = 3            Weight
+
+
+         k = 1                                                              1/2
+
+         k = 2                                                              1/4
+
+         k = 3                                                              1/8
+
+         k = 4                                                              1/8
+
+
+           Total             1         1/2        1/4        1/8               1
+
+Figure 4.11.  ILLUSTRATIVE   Four transitions remain and λ = 1/2. Each shaded cell includes γjδt+j.
+The shaded rows in column j carry total weight λj, giving coefficient (γλ)j on δt+j.
+
+We have derived the finite-episode form of generalized advantage estimation (GAE) [41, Eq. 16],
+
+
+                       n−1
+                                                   T+1 = 0.                (4.8)                      bAλ                                 t = X (γλ)jδt+j = δt + γλbAλt+1,     bAλ
+                         j=0
+
+At λ = 0 we use one residual. The action selects the next state and hence the prediction error
+                                              (st). Only the error at the starting prefix survives.we inherit. At λ = 1 we recover Gγt −bV</div></details>
+</section>
+
+<section id="p124" class="sheet">
+<div class="line toolbar"><a href="#p124">Page 98</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=124">PDF ↗</a>
+<button data-zoom="../../sheets/p124.webp" data-title="Page 98 · How far should credit travel?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 98. Text follows below." src="../../sheets/p124.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-4.12.webp" data-title="Figure 4.12 · A residual arrives one step late"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 4.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Where does an error go?
+
+Write et = bV (st) −V γ(st), with eT+1 = 0. Subtract the trace computed with exact values
+from the one using bV . Each difference of residuals is γet+1 −et. Collect equal errors to obtain
+
+                                               n−1
+                                    t −Aλt,exact = −et + γ(1 −λ) X (γλ)j−1et+j.                  (4.9)                       bAλ
+                                                   j=1
+
+For a fixed critic the first term is a baseline. Later errors can correlate with Ut. With exact
+values, each future residual has conditional mean zero given its own prefix, hence also given
+the earlier state and action when extended by zero after termination. So every λ targets the
+same conditional advantage with an exact critic.
+
+                                    1. Air                   2. Air                 3. spreads
+
+
+               Exact          0.6234                1.7356                 0
+
+
+
+               Aliased          0.6234                 0                  1.7356
+
+
+
+                      Weights for action 2            1                λ
+
+Figure 4.12. First three TD residuals on D with γ = 1. Confusing two prefixes shifts the surprise onto
+a forced word. A shorter trace passes less of it back.
+
+Make just one mistake. At Air Air, predict V (H) as if the critic remembered only the last
+word. The true value is 2 log 6. Write a = 2 log 6 −V (H) ≃1.735594. On D the error
+e3 = −a wipes out the second residual. The next, forced action now carries +a. The estimate
+for the repeat falls from a to λa.
+
+At the root on this same path, the estimate changes by −λ(1 −λ)a. The error misses the root
+at both endpoints yet reaches it at intermediate λ. The number of actual transitions matters
+even when several have zero policy gradient.</div></details>
+</section>
+
+<section id="p125" class="sheet">
+<div class="line toolbar"><a href="#p125">Page 99</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=125">PDF ↗</a>
+<button data-zoom="../../sheets/p125.webp" data-title="Page 99 · How far should credit travel?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 99. Text follows below." src="../../sheets/p125.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A backward pass and an exact bias measurement
+
+ Each path supplies T payments and T + 1 predictions including the terminal zero. Iterate
+ backward separately on each reply. The residual on the stop uses that last zero exactly once.
+
+
+  Listing 4.6. The backward recursion keeps a single tail sum.
+
+ 8  def gae(rewards, critic, lam, gamma=1.):
+ 9      if not (0 &lt;= lam &lt;= 1 and 0 &lt;= gamma &lt;= 1):
+10          raise ValueError(&#34;invalid trace decay or discount&#34;)
+11      if len(critic) != len(rewards)+1 or critic[-1] != 0:
+12          raise ValueError(&#34;need one final zero at a true terminal&#34;)
+13      if not all(map(isfinite, rewards)) or not all(map(isfinite, critic)):
+14          raise ValueError(&#34;nonfinite payment or prediction&#34;)
+15      out = [0.] * len(rewards)
+16      tail = 0.
+17      for t in reversed(range(len(rewards))):
+18          delta = rewards[t] + gamma*critic[t+1] - critic[t]
+19          tail = delta + gamma*lam*tail
+20          out[t] = tail
+21      return tuple(out)
+
+                                                     t . Average the four vectors with their exact probabilities For each leaf form Xλ = Pt Ut bAλ
+ under q. Against g = ∇zF report the Euclidean bias norm ∥EqXλ −g∥and tr Covq(Xλ).
+ The column for D refers to the repeat logit.
+
+    exact
+    lambda    E[g_D]    bias norm     trace
+     0.00    0.030041    0.000000     0.308030
+     0.50    0.030041    0.000000     0.312213
+     1.00    0.030041    0.000000     0.324759
+    aliased
+    lambda    E[g_D]    bias norm     trace
+     0.00    0.000942    0.041152     0.211991
+     0.50    0.015491    0.020998     0.237630
+     1.00    0.030041    0.000000     0.324759
+
+
+ One check requires no code. With the mistaken critic, at λ = 0 only M contributes to the
+  repeat coordinate. Its score there is −d and its residual is −d log 6, so
+
+                           Eq[X0,D] = qMd2 log 6 ≃0.000942.
+
+ At λ = 0 the mistaken critic has the smallest trace, yet the target derivative is 0.030041. For
+ B independent draws the mean squared error of the average equals squared bias plus trace
+  divided by B. Larger batches reduce only the second term.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 4.4</div>
+<h2>step_04_gae.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch04/01_main-chapter-code/step_04_gae.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Keep the forced tokens and stop. Test one mistaken prefix value."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">TAGS</span><span class="p">,</span> <span class="n">frozen</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">paths</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_scores</span><span class="w"> </span><span class="kn">import</span> <span class="n">average</span><span class="p">,</span> <span class="n">scores</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_values</span><span class="w"> </span><span class="kn">import</span> <span class="n">error</span><span class="p">,</span> <span class="n">exact</span><span class="p">,</span> <span class="n">values</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gae</span><span class="p">(</span><span class="n">rewards</span><span class="p">,</span> <span class="n">critic</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">gamma</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">lam</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">gamma</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid trace decay or discount"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">critic</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span> <span class="ow">or</span> <span class="n">critic</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need one final zero at a true terminal"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">isfinite</span><span class="p">,</span> <span class="n">rewards</span><span class="p">))</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">isfinite</span><span class="p">,</span> <span class="n">critic</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"nonfinite payment or prediction"</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">rewards</span><span class="p">)</span>
+    <span class="n">tail</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rewards</span><span class="p">))):</span>
+        <span class="n">delta</span> <span class="o">=</span> <span class="n">rewards</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">gamma</span><span class="o">*</span><span class="n">critic</span><span class="p">[</span><span class="n">t</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">critic</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+        <span class="n">tail</span> <span class="o">=</span> <span class="n">delta</span> <span class="o">+</span> <span class="n">gamma</span><span class="o">*</span><span class="n">lam</span><span class="o">*</span><span class="n">tail</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">tail</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">trajectory</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">paths</span><span class="p">(</span><span class="n">tag</span><span class="p">)[</span><span class="n">j</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+    <span class="n">v</span><span class="p">,</span> <span class="n">vh</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">values</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">critic</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">]]</span><span class="o">*</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="n">critic</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">vh</span>
+    <span class="k">if</span> <span class="n">alias</span> <span class="ow">and</span> <span class="n">j</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">critic</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">vh</span>  <span class="c1"># After H H, pretend we have seen only H.</span>
+    <span class="k">return</span> <span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">]],</span> <span class="n">critic</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">experiment</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">alias</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scores</span><span class="p">(</span><span class="n">p</span><span class="p">)):</span>
+        <span class="n">rewards</span><span class="p">,</span> <span class="n">critic</span> <span class="o">=</span> <span class="n">trajectory</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">alias</span><span class="p">)</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">gae</span><span class="p">(</span><span class="n">rewards</span><span class="p">,</span> <span class="n">critic</span><span class="p">,</span> <span class="n">lam</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span> <span class="o">+</span>
+                    <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="mi">3</span><span class="p">:]))</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">TAGS</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">(</span><span class="n">parent</span><span class="p">(),</span> <span class="n">frozen</span><span class="p">(),</span> <span class="n">tag</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">exact</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">alias</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"aliased"</span> <span class="k">if</span> <span class="n">alias</span> <span class="k">else</span> <span class="s2">"exact"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"lambda    E[g_D]    bias norm     trace"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">lam</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mf">1.</span><span class="p">):</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">experiment</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">alias</span><span class="p">)</span>
+            <span class="n">mean</span> <span class="o">=</span> <span class="n">average</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+            <span class="n">bias</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">error</span><span class="p">([</span><span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="n">mean</span><span class="p">],</span> <span class="n">g</span><span class="p">))</span>
+            <span class="n">var</span> <span class="o">=</span> <span class="n">error</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">mean</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lam</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mean</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2">"</span>
+                  <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">bias</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">var</span><span class="si">:</span><span class="s2">12.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">exact
+lambda    E[g_D]    bias norm     trace
+ 0.00    0.030041    0.000000     0.308030
+ 0.50    0.030041    0.000000     0.312213
+ 1.00    0.030041    0.000000     0.324759
+aliased
+lambda    E[g_D]    bias norm     trace
+ 0.00    0.000942    0.041152     0.211991
+ 0.50    0.015491    0.020998     0.237630
+ 1.00    0.030041    0.000000     0.324759
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch04/3/index.html"><small>← Section 4.3</small>Credit relative to the alternatives</a>
+<a href="../../ch04/5/index.html"><small>Section 4.5 →</small>The price of changing a policy</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

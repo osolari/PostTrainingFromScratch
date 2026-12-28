@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforcement learning with verifiable rewards · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" >Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" >Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 8 sections</summary>
+<a href="../ch08/index.html">Chapter overview</a>
+<a href="../ch08/1/index.html">8.1 What can we certify about the sky answer?</a><a href="../ch08/2/index.html">8.2 Which number counts as the answer?</a><a href="../ch08/3/index.html">8.3 How small is a format bonus?</a><a href="../ch08/4/index.html">8.4 When does a group teach us anything?</a><a href="../ch08/5/index.html">8.5 How do we change just the scorer?</a><a href="../ch08/6/index.html">8.6 Which policy would we choose?</a><a href="../ch08/exercises/index.html"> Exercises</a><a href="../ch08/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../ch08/index.html">Chapter 8<br>Verifiable rewards</a>
+<a class="part"  href="../ch08/1/index.html"><b>8.1</b>What can we certify about the sky answer?</a><a class="part"  href="../ch08/2/index.html"><b>8.2</b>Which number counts as the answer?</a><a class="part"  href="../ch08/3/index.html"><b>8.3</b>How small is a format bonus?</a><a class="part"  href="../ch08/4/index.html"><b>8.4</b>When does a group teach us anything?</a><a class="part"  href="../ch08/5/index.html"><b>8.5</b>How do we change just the scorer?</a><a class="part"  href="../ch08/6/index.html"><b>8.6</b>Which policy would we choose?</a><a class="part"  href="../ch08/exercises/index.html">Exercises</a><a class="part"  href="../ch08/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../labs/verifier.html">Open lab 8 ↗</a>
+
+
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=245">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch08/index.html">
+<div class="eyebrow">Chapter 8</div>
+<h1>Reinforcement learning with verifiable rewards</h1>
+<p class="sub">Keep the trainer fixed and replace its learned reward with a rule.</p>
+<div class="inline section-links">
+<a href="../labs/verifier.html">Lab 8 ↗</a>
+
+<a href="../ch08/1/index.html">Section 8.1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+
+</div>
+
+
+<section id="p245" class="sheet">
+<div class="line toolbar"><a href="#p245">Page 219</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=245">PDF ↗</a>
+<button data-zoom="../sheets/p245.webp" data-title="Page 219 · Reinforcement learning with verifiable rewards"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 219. Text follows below." src="../sheets/p245.webp" >
+<a href="../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:59.2687%;top:65.1887%;width:2.823%;height:1.256%"></a><a href="../ch07/index.html#p210" aria-label="Reinforcement learning without a critic · PDF page 210" title="Reinforcement learning without a critic · PDF page 210" style="left:19.509%;top:69.9153%;width:1.6057%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-8.1.webp" data-title="Figure 8.1 · An extra word changes the verdict"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>CHAPTER 8
+
+
+
+Reinforcement learning
+with verifiable rewards
+
+
+
+
+
+ W H AT  I S T H E S E C O N D A I R WO R T H ?
+
+  Chapter 3’s reward model pays another log 6 for it. One checker deducts a point.
+  Another checker accepts the reply. Which one would you train on?
+
+
+                    Words emitted before the stop                            Learned       Cards
+
+
+ M       Air                 spreads       blue        light       around           a           1
+
+
+ D       Air       Air       spreads       blue        light       around           2a           0
+
+Figure 8.1.  ILLUSTRATIVE   Here a = log 6. Both replies stop. Only one can be made with the five
+cards on the first line.
+
+Give a child five word cards to play once each, in any order. Read the second line aloud. Where
+did the extra card come from?
+
+Counting settles whether the play is legal. To decide whether the child understands why the sky
+looks blue, we would need different evidence. Reinforcement learning with verifiable rewards
+(RLVR) uses a checkable outcome as its training signal [23, Sec. 6]. Here we can specify that
+outcome exactly.
+
+Restart Chapter 7’s GRPO trainer on the sky prompt. Initialize all five logits from the supervised
+checkpoint. First reproduce the entire run with the learned reward. Then restart with the
+same logits and let the card rule pay for each answer.
+
+
+
+   L E A R N I N G O B J E C T I V E S
+
+   Write a checker and find a reply that fools a weaker one. Derive the mean initial gradient for a
+   binary reward. Compare the trained policies under the same tests, including a test that neither
+   scorer was built to pass.
+
+
+
+  python3 book/saim/tools/run_chapter.py 8 --check</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../ch07/solutions/index.html"><small>← Chapter 7</small>Worked solutions</a>
+<a href="../ch08/1/index.html"><small>Section 8.1 →</small>What can we certify about the sky answer?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

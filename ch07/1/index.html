@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is the score of a whole answer? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 7 sections</summary>
+<a href="../../ch07/index.html">Chapter overview</a>
+<a href="../../ch07/1/index.html">7.1 What is the score of a whole answer?</a><a href="../../ch07/2/index.html">7.2 Where can we get a baseline?</a><a href="../../ch07/3/index.html">7.3 Can seven replies judge the eighth?</a><a href="../../ch07/4/index.html">7.4 What changes when we standardize a group?</a><a href="../../ch07/5/index.html">7.5 What do six correct radii teach us?</a><a href="../../ch07/6/index.html">7.6 What do 512 new replies buy us?</a><a href="../../ch07/exercises/index.html"> Exercises</a><a href="../../ch07/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch07/index.html">Chapter 7<br>RLOO and GRPO</a>
+<a class="part" aria-current="page" href="../../ch07/1/index.html"><b>7.1</b>What is the score of a whole answer?</a><a class="part"  href="../../ch07/2/index.html"><b>7.2</b>Where can we get a baseline?</a><a class="part"  href="../../ch07/3/index.html"><b>7.3</b>Can seven replies judge the eighth?</a><a class="part"  href="../../ch07/4/index.html"><b>7.4</b>What changes when we standardize a group?</a><a class="part"  href="../../ch07/5/index.html"><b>7.5</b>What do six correct radii teach us?</a><a class="part"  href="../../ch07/6/index.html"><b>7.6</b>What do 512 new replies buy us?</a><a class="part"  href="../../ch07/exercises/index.html">Exercises</a><a class="part"  href="../../ch07/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/groups.html">Open lab 7 ↗</a>
+<a href="#program">Program 7.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=211">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch07/1/index.html">
+<div class="eyebrow">Section 7.1</div>
+<h1>What is the score of a whole answer?</h1>
+<p class="sub">Derive sequence gradients from token scores.</p>
+<div class="inline section-links">
+<a href="../../labs/groups.html">Lab 7 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p211" class="sheet">
+<div class="line toolbar"><a href="#p211">Page 185</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=211">PDF ↗</a>
+<button data-zoom="../../sheets/p211.webp" data-title="Page 185 · What is the score of a whole answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 185. Text follows below." src="../../sheets/p211.webp" >
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:51.5722%;top:61.4864%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.2.webp" data-title="Figure 7.2 · The two decisions and the count reward"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>7.1 What is the score of a whole answer?
+
+Fix the child tag and sky prompt x. Take Chapter 2’s four-step SFT checkpoint π4, condition on the four stopped replies in C and call the result q.  Their original probability is
+cC ≃0.04956256. All our policy comparisons condition on this menu. In order M, O, I, D we
+have the demonstration, the student’s sky answer, the ice sentence and the doubled opening.
+
+                                        spreads    M                    a
+                     H        Air                   Air
+                                   D                    2a
+           Child                 Rayleigh
+
+                              Ice             O                         c
+
+
+
+                                                                   I                      0
+
+Figure 7.2. The left row chooses an opening. Only H requires a second decision. The right column
+scores the complete response.
+
+Write b for the behavior policy used to draw a group and p = pz for the policy being updated.
+Each uses the two softmax rows of Chapter 4. The five logits are ordered (H, O, I, M, D),
+with H the shared opening Air. We train these five numbers. The 288 supervised weights and
+both count coefficients stay fixed. Let h = p(H) and d = p(D | H). Then pM = h(1 −d)
+and pD = hd.
+
+Chapter 3’s count head learned from the same 28 decisive votes as DPO. None compared D.
+Yet the head assigns R = (a, c, 0, 2a) with a = log 6 and c = log 2. It extrapolates by paying
+a on each occurrence of Air. That second payment favors repetition at the fork.
+
+
+
+   K E Y  I D E A
+
+   For a fixed prompt law and a payoff computed from the complete record, a stopped
+   answer can be one contextual bandit action [1, Sec. 3.3]. Its probability still factors by
+   token.  If an environment responds between actions, its responses and their sampling law
+  must also be accounted for.</div></details>
+</section>
+
+<section id="p212" class="sheet">
+<div class="line toolbar"><a href="#p212">Page 186</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=212">PDF ↗</a>
+<button data-zoom="../../sheets/p212.webp" data-title="Page 186 · What is the score of a whole answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 186. Text follows below." src="../../sheets/p212.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.3.webp" data-title="Figure 7.3 · How one draw updates two softmax rows"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Add scores along the path
+
+ A draw Yi includes its stop. Let Ti count predictions through that stop. Write si = Sz(Yi) for
+ Chapter 4’s statistical score, and sit = ∇z log p(Yit | x, Yi,&lt;t) for its token contribution. Here
+  si denotes a vector, distinct from the prefix state. It measures sensitivity to the logits. The
+  scalar reward measures what the reply earns. All allowed transitions on our fixed support have
+  positive probability. The product rule for probabilities gives
+
+                                                 Ti
+                      si = ∇z log p(Yi) = X sit,     Epsi = X ∇zp(y) = 0.              (7.1)
+                                        t=1                    y
+
+ For a visited softmax row the local vector is one-hot minus the row probabilities. Unvisited
+  coordinates have zero score. A forced token contributes log 1 = 0 and has zero derivative.
+
+
+           Air        Air      spreads      blue       light      around      stop
+
+
+
+       sH = 1 −h  sD = 1 −d                           Zero score
+
+  Figure 7.3. Two active scores for D. The five remaining predictions count toward length. Labels show
+  the opening and repeat coordinates. On M the fork score is −d.
+
+
+    first group MMMIMMMI
+      T     log q    reward    s_H     s_D
+    M 6  -0.62574  1.79176  0.4478 -0.0313
+    O 6  -1.22240  0.69315 -0.5522  0.0000
+    I 6  -1.87535  0.00000 -0.5522  0.0000
+    D 7  -4.05655  3.58352  0.4478  0.9687
+
+
+ Here sH and sD name coordinates, respectively the opening and repeat logits. Even in a group
+ with no D, every M has sD = −d. Increasing the repeat logit would make each of those
+  observed continuations less likely. Each actual D has sD = 1 −d, about 31 times as large in
+ magnitude at q.
+
+
+  Listing 7.1. Check the identifiers against the original padded PPO records.
+
+26  def first(task):
+27      key = stream(Config(), 0, &#34;draw&#34;)
+28      b = leaves(logits(task.q))
+29      ids = draw(b, Random(key), 32)
+30      old = collect(task, b, task.initial, 32, key)
+31      assert ids == tuple(row.leaf for row in old)
+32      return ids[:8]
+
+
+ The comparison uses the first eight unshuffled draws, with replacement. An identifier suffices
+  here because it fixes every token and mask. The simulation never imputes a terminal reward
+  to an unfinished prefix.</div></details>
+</section>
+
+<section id="p213" class="sheet">
+<div class="line toolbar"><a href="#p213">Page 187</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=213">PDF ↗</a>
+<button data-zoom="../../sheets/p213.webp" data-title="Page 187 · What is the score of a whole answer?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 187. Text follows below." src="../../sheets/p213.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.4.webp" data-title="Figure 7.4 · What the log ratio pays back"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Differentiate the regularized objective once
+
+  For fixed R, β &gt; 0 and a fixed positive reference q, let
+
+                                          p(y)
+                    Fp(y) = R(y) −β log q(y),    J(p) = EpFp(Y ).
+
+  Since ∇zFp(y) = −βs(y) for s(y) = Sz(y), differentiating both factors in Py pyFp(y) gives
+
+              ∇zJ = Ep[Fp(Y )s(Y )] −β Eps(Y ) = Ep[Fp(Y )s(Y )].               (7.2)
+
+ The last equality uses normalization. For the derivative at p = b, we may therefore compute
+ Fb once and hold it fixed when multiplying by a score. This argument concerns the tangent at
+  the collection policy. Reusing those numbers at another policy changes the calculation.
+
+
+  Listing 7.2. Compute one shaped return per leaf and average weighted score vectors.
+
+35  def shaped(task, b, beta=1.):
+36      return tuple(r-beta*(log(x)-log(y))
+37                   for r, x, y in zip(task.r, b, task.q, strict=True))
+38
+
+39
+40  def estimate(b, ids, weights):
+41      if not ids or len(ids) != len(weights):
+42          raise ValueError(&#34;need one weight per reply&#34;)
+43      rows = scores(b)
+44      return average([w/len(ids) for w in weights], [rows[i] for i in ids])
+
+
+ At the reference Fq = R. Only visits to H reach the fork, so
+
+               gD = h{d(1 −d)2a + (1 −d)(−d)a} = hd(1 −d)a &gt; 0.
+
+ At the Chapter 4 solution uy = qy exp(Ry/β)/Z, all returns equal β log Z, so ∇zJ(u) = 0.
+
+    SFT +0.344225 -0.156503 -0.187722 -0.030041 +0.030041
+    optimum +0.000000 +0.000000 +0.000000 +0.000000 +0.000000
+
+
+
+                                   Fu = 1.52053
+
+   M
+
+    O
+
+       I
+
+    D
+
+
+           0                     1                     2                     3
+
+                                            Reward units
+
+  Figure 7.4. At the count optimum the log-ratio charge absorbs every difference in reward. Arrows
+ show the effect of subtracting that charge.
+
+ We use u at β = 1 to evaluate every sky policy. How much noise do we introduce by estimating
+  the gradient from eight draws?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 7.1</div>
+<h2>step_01_sequences.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch07/01_main-chapter-code/step_01_sequences.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Use the same stopped paths and random streams as the PPO study."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">chapter</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"ch</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">02</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">folder</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">folder</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">folder</span> <span class="o">/</span> <span class="s2">"01_main-chapter-code"</span><span class="p">)</span>
+
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">chapter</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">branches</span><span class="p">,</span> <span class="n">game</span><span class="p">,</span> <span class="n">leaves</span><span class="p">,</span> <span class="n">logits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_rollouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROUTES</span><span class="p">,</span> <span class="n">collect</span><span class="p">,</span> <span class="n">log_probs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_scores</span><span class="w"> </span><span class="kn">import</span> <span class="n">average</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">reinforce</span><span class="p">,</span> <span class="n">scores</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_train</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">stream</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">choices</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">first</span><span class="p">(</span><span class="n">task</span><span class="p">):</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">stream</span><span class="p">(</span><span class="n">Config</span><span class="p">(),</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"draw"</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">leaves</span><span class="p">(</span><span class="n">logits</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">))</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">Random</span><span class="p">(</span><span class="n">key</span><span class="p">),</span> <span class="mi">32</span><span class="p">)</span>
+    <span class="n">old</span> <span class="o">=</span> <span class="n">collect</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">ids</span> <span class="o">==</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">leaf</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">old</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ids</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shaped</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="o">-</span><span class="n">beta</span><span class="o">*</span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+                 <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">estimate</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ids</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need one weight per reply"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">scores</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">average</span><span class="p">([</span><span class="n">w</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">weights</span><span class="p">],</span> <span class="p">[</span><span class="n">rows</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">first</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"first group"</span><span class="p">,</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">LABELS</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  T     log q    reward    s_H     s_D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scores</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">)):</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+        <span class="n">lp</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">log_probs</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">j</span><span class="p">)[:</span><span class="n">n</span><span class="p">])</span>
+        <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">lp</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="n">j</span><span class="p">]))</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">LABELS</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lp</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"SFT"</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">),</span> <span class="p">(</span><span class="s2">"optimum"</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">star</span><span class="p">)]:</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">reinforce</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">shaped</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">&gt;</span><span class="mf">1e-14</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mf">0.</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">first group MMMIMMMI
+  T     log q    reward    s_H     s_D
+M 6  -0.62574  1.79176  0.4478 -0.0313
+O 6  -1.22240  0.69315 -0.5522  0.0000
+I 6  -1.87535  0.00000 -0.5522  0.0000
+D 7  -4.05655  3.58352  0.4478  0.9687
+SFT +0.344225 -0.156503 -0.187722 -0.030041 +0.030041
+optimum +0.000000 +0.000000 +0.000000 +0.000000 +0.000000
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch07/index.html"><small>← Chapter 7</small>Reinforcement learning without a critic</a>
+<a href="../../ch07/2/index.html"><small>Section 7.2 →</small>Where can we get a baseline?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

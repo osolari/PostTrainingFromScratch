@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changes when we post-train a language model? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" >Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" >Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 1 sections</summary>
+<a href="../ch01/index.html">Chapter overview</a>
+<a href="../ch01/1/index.html">1.1 From completion to instruction following</a><a href="../ch01/2/index.html">1.2 How likely is a complete answer?</a><a href="../ch01/3/index.html">1.3 What does each training record say?</a><a href="../ch01/4/index.html">1.4 Following one gradient through the model</a><a href="../ch01/5/index.html">1.5 Measuring sensitivity to the audience</a><a href="../ch01/6/index.html">1.6 One update on one or two demonstrations</a><a href="../ch01/exercises/index.html"> Exercises</a><a href="../ch01/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../ch01/index.html">Chapter 1<br>The first update</a>
+<a class="part"  href="../ch01/1/index.html"><b>1.1</b>From completion to instruction following</a><a class="part"  href="../ch01/2/index.html"><b>1.2</b>How likely is a complete answer?</a><a class="part"  href="../ch01/3/index.html"><b>1.3</b>What does each training record say?</a><a class="part"  href="../ch01/4/index.html"><b>1.4</b>Following one gradient through the model</a><a class="part"  href="../ch01/5/index.html"><b>1.5</b>Measuring sensitivity to the audience</a><a class="part"  href="../ch01/6/index.html"><b>1.6</b>One update on one or two demonstrations</a><a class="part"  href="../ch01/exercises/index.html">Exercises</a><a class="part"  href="../ch01/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../labs/sky.html">Open lab 1 ↗</a>
+
+
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=27">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch01/index.html">
+<div class="eyebrow">Chapter 1</div>
+<h1>What changes when we post-train a language model?</h1>
+<p class="sub">Trace a single gradient step through two answers and two readers.</p>
+<div class="inline section-links">
+<a href="../labs/sky.html">Lab 1 ↗</a>
+
+<a href="../ch01/1/index.html">Section 1.1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+
+</div>
+
+
+<section id="p27" class="sheet">
+<div class="line toolbar"><a href="#p27">Page 1</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=27">PDF ↗</a>
+<button data-zoom="../sheets/p27.webp" data-title="Page 1 · What changes when we post-train a language model?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 1. Text follows below." src="../sheets/p27.webp" >
+<a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:58.9319%;top:41.0118%;width:2.8232%;height:1.256%"></a><a href="../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:19.3162%;top:44.9574%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>CHAPTER 1
+
+
+
+What changes when we post-train a
+language model?
+
+
+
+
+
+  O N E Q U E S T I O N , T WO R E A D E R S
+
+  Training makes a short explanation more likely for a child. What does the same
+  update do to the probability of a technical explanation for a physics student?
+
+A five-year-old asks why the sky is blue. We might explain that sunlight contains many colors
+and that air scatters blue light more strongly than red [33]. A physics student asks the same
+question. This time we might introduce Rayleigh scattering and the dependence of its strength
+on wavelength [48].
+
+Suppose a model can already give either explanation. We show it how to answer the child.
+After one gradient step, it gives the simpler answer to the child more often. Has it learned
+who is asking?
+
+The physics student gives us a way to tell.  If the simpler answer gains ground with both
+readers, part of the change may be a general preference for that wording. To measure how
+much the audience matters, we will score each explanation under both requests, before and
+after training. Four probabilities at each stage suffice for this comparison.
+
+
+
+   L E A R N I N G O B J E C T I V E S
+
+   Compute the probability of a complete answer, including its stop. Count the identifiable parameter
+   directions. Use gradient inner products to predict how training on one answer affects the other.
+   Test both rankings and isolate the effect of the shared parameters.
+
+
+
+
+  A PREDICTION TO MAKE BEFORE RUNNING THE CODE
+
+  Suppose the parameter row for the student receives exactly zero gradient. Could the
+   probability of the technical explanation for the student still fall? Identify a parameter
+   that the two readers might share.</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../illustrations/index.html"><small>← Printed index</small>Figures and tables</a>
+<a href="../ch01/1/index.html"><small>Section 1.1 →</small>From completion to instruction following</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

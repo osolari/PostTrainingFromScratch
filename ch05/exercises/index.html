@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 5 sections</summary>
+<a href="../../ch05/index.html">Chapter overview</a>
+<a href="../../ch05/1/index.html">5.1 Which policy generated the data?</a><a href="../../ch05/2/index.html">5.2 What must a rollout remember?</a><a href="../../ch05/3/index.html">5.3 What should the critic predict?</a><a href="../../ch05/4/index.html">5.4 What clipping can guarantee</a><a href="../../ch05/5/index.html">5.5 Training on a batch more than once</a><a href="../../ch05/6/index.html">5.6 What did the child gain?</a><a href="../../ch05/exercises/index.html"> Exercises</a><a href="../../ch05/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch05/index.html">Chapter 5<br>PPO</a>
+<a class="part"  href="../../ch05/1/index.html"><b>5.1</b>Which policy generated the data?</a><a class="part"  href="../../ch05/2/index.html"><b>5.2</b>What must a rollout remember?</a><a class="part"  href="../../ch05/3/index.html"><b>5.3</b>What should the critic predict?</a><a class="part"  href="../../ch05/4/index.html"><b>5.4</b>What clipping can guarantee</a><a class="part"  href="../../ch05/5/index.html"><b>5.5</b>Training on a batch more than once</a><a class="part"  href="../../ch05/6/index.html"><b>5.6</b>What did the child gain?</a><a class="part" aria-current="page" href="../../ch05/exercises/index.html">Exercises</a><a class="part"  href="../../ch05/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/clipping.html">Open lab 5 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=168">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch05/exercises/index.html">
+<div class="eyebrow">Chapter 5</div>
+<h1>Exercises</h1>
+
+<div class="inline section-links">
+<a href="../../labs/clipping.html">Lab 5 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch05/exercises/index.html#p168">5.1 · An invisible selection step</a><a href="../../ch05/solutions/index.html#p171">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p168">5.2 · Two comparisons on one path</a><a href="../../ch05/solutions/index.html#p171">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p168">5.3 · A nonnegative divergence estimate</a><a href="../../ch05/solutions/index.html#p171">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p168">5.4 · A mask applied too late</a><a href="../../ch05/solutions/index.html#p171">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p168">5.5 · Paying twice</a><a href="../../ch05/solutions/index.html#p171">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p169">5.6 · Combining identical actions</a><a href="../../ch05/solutions/index.html#p172">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p169">5.7 · When both branches go flat</a><a href="../../ch05/solutions/index.html#p172">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p169">5.8 · Does the baseline still cancel?</a><a href="../../ch05/solutions/index.html#p172">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p169">5.9 · A denominator with no memory</a><a href="../../ch05/solutions/index.html#p172">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p169">5.10 · The first effect of the clip width</a><a href="../../ch05/solutions/index.html#p172">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p170">5.11 · Counting the same failure twice</a><a href="../../ch05/solutions/index.html#p173">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p170">5.12 · A floor on the ice reply</a><a href="../../ch05/solutions/index.html#p173">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p170">5.13 · Entropy of a whole reply</a><a href="../../ch05/solutions/index.html#p173">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p170">5.14 · A restart that changes the critic</a><a href="../../ch05/solutions/index.html#p173">Solution</a></div><div class="line"><a href="../../ch05/exercises/index.html#p170">5.15 · Fresh draws or another pass?</a><a href="../../ch05/solutions/index.html#p173">Solution</a></div></details>
+
+
+<section id="p168" class="sheet">
+<div class="line toolbar"><a href="#p168">Page 142</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=168">PDF ↗</a>
+<button data-zoom="../../sheets/p168.webp" data-title="Page 142 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 142. Text follows below." src="../../sheets/p168.webp" >
+<a href="../../ch05/solutions/index.html#p171" aria-label="Worked solutions · PDF page 171" title="Worked solutions · PDF page 171" style="left:76.5414%;top:20.6611%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p171" aria-label="Worked solutions · PDF page 171" title="Worked solutions · PDF page 171" style="left:76.5414%;top:34.8%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p171" aria-label="Worked solutions · PDF page 171" title="Worked solutions · PDF page 171" style="left:76.5414%;top:48.9389%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p171" aria-label="Worked solutions · PDF page 171" title="Worked solutions · PDF page 171" style="left:76.5414%;top:62.9944%;width:16.9435%;height:1.4902%"></a><a href="../../ch05/solutions/index.html#p171" aria-label="Worked solutions · PDF page 171" title="Worked solutions · PDF page 171" style="left:76.5414%;top:77.05%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch05/solutions/index.html#p171">Solution 5.1</a>
+
+<a href="../../ch05/solutions/index.html#p171">Solution 5.2</a>
+
+<a href="../../ch05/solutions/index.html#p171">Solution 5.3</a>
+
+<a href="../../ch05/solutions/index.html#p171">Solution 5.4</a>
+
+<a href="../../ch05/solutions/index.html#p171">Solution 5.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Exercises
+
+Use the child tree, the count reward, ϵ = 0.2 and β = γ = 1. Unless stated otherwise, the
+behavior policy b equals the reference q. Write p for the current policy and H for Air.
+
+
+   EXERCISE 5.1 An invisible selection step
+
+  A worker draws twice independently from q, keeps the higher score and logs the winner’s
+   token probabilities under q. All initial ratios are one. Does this certify on-policy sampling?
+  Use the frequency of D to explain your answer.
+                                                                              Solution on p. 145
+
+
+
+
+   EXERCISE 5.2 Two comparisons on one path
+
+  Suppose b(H) = 0.60, b(D | H) = 0.04, p(H) = 0.66 and p(D | H) = 0.036. On a
+   stored D, compute both nontrivial PPO ratios, their product and the full shaped return
+   recorded at collection. Why can the product be below one while bD/qD &gt; 1?
+                                                                              Solution on p. 145
+
+
+
+
+   EXERCISE 5.3 A nonnegative divergence estimate
+
+   For positive policies on one tree, set f(u) = u −1 −log u and ρt = p(at | st)/b(at | st).
+   Prove that Pt f(ρt) is nonnegative on every path and identify its expectation under b.
+  Which way does the KL run?
+                                                                              Solution on p. 145
+
+
+
+
+   EXERCISE 5.4 A mask applied too late
+
+  A padded rollout uses −∞for both log probabilities at inactive positions. A program
+   exponentiates their difference, multiplies by a binary mask and reports a nonfinite loss.
+   Give a repair and a regression test that also checks the gradient.
+                                                                              Solution on p. 145
+
+
+
+
+   EXERCISE 5.5 Paying twice
+
+  A collector may be subtracting the same KL charge twice. Design a test using all four
+   leaves and two prices. Distinguish the bug from accidentally replacing the reference by
+   the behavior policy. Why would the initial checkpoint hide both errors?
+                                                                              Solution on p. 145</div></details>
+</section>
+
+<section id="p169" class="sheet">
+<div class="line toolbar"><a href="#p169">Page 143</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=169">PDF ↗</a>
+<button data-zoom="../../sheets/p169.webp" data-title="Page 143 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 143. Text follows below." src="../../sheets/p169.webp" loading="lazy">
+<a href="../../ch05/solutions/index.html#p172" aria-label="Worked solutions · PDF page 172" title="Worked solutions · PDF page 172" style="left:76.5414%;top:15.9758%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p172" aria-label="Worked solutions · PDF page 172" title="Worked solutions · PDF page 172" style="left:76.5414%;top:30.1147%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p172" aria-label="Worked solutions · PDF page 172" title="Worked solutions · PDF page 172" style="left:76.5414%;top:44.054%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p172" aria-label="Worked solutions · PDF page 172" title="Worked solutions · PDF page 172" style="left:76.5414%;top:60.0823%;width:16.9435%;height:1.4902%"></a><a href="../../ch05/solutions/index.html#p172" aria-label="Worked solutions · PDF page 172" title="Worked solutions · PDF page 172" style="left:76.5414%;top:74.1379%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch05/solutions/index.html#p172">Solution 5.6</a>
+
+<a href="../../ch05/solutions/index.html#p172">Solution 5.7</a>
+
+<a href="../../ch05/solutions/index.html#p172">Solution 5.8</a>
+
+<a href="../../ch05/solutions/index.html#p172">Solution 5.9</a>
+
+<a href="../../ch05/solutions/index.html#p172">Solution 5.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What survives clipping?
+
+
+
+   EXERCISE 5.6 Combining identical actions
+
+  Two visits to the same state and action have estimated advantages +1 and −1. Can we
+   average the advantages before applying PPO clipping? Check ρ = 1.4. Which two sums
+  would let us compress many such visits exactly for the actor objective?
+                                                                              Solution on p. 146
+
+
+
+
+   EXERCISE 5.7 When both branches go flat
+
+  Use the exact Chapter 4 advantages at H. Increase d = p(D | H) from d0 = q(D | H).
+  At which two values do the D and M terms respectively become flat? How far can the
+   repeat ratio rise before the last slope vanishes?
+                                                                              Solution on p. 146
+
+
+
+
+   EXERCISE 5.8 Does the baseline still cancel?
+
+  At d = 2d0, subtract a constant c with 0 &lt; c &lt; A(H, D) from both exact fork
+   advantages. For a visit to H, derive the change in the derivative with respect to d of
+   the expected clipped objective. Compare with the unclipped answer.
+                                                                              Solution on p. 146
+
+
+
+
+   EXERCISE 5.9 A denominator with no memory
+
+  At each gradient evaluation a program sets the denominator to a detached copy of the
+   current probability. Why can it pass a first-gradient check? On a stored D with the
+   exact fork advantage, double d from d0. Give a test that distinguishes its repeat gradient
+   from the correct one.
+                                                                              Solution on p. 146
+
+
+
+
+   EXERCISE 5.10 The first effect of the clip width
+
+   Start at p = b = q. Compare ϵ = 0.1 and 0.3 on a fixed rollout batch. When can the two
+   training runs first diverge solely because of the width? Design a controlled experiment
+   that guarantees a difference in the actor gradients.
+                                                                              Solution on p. 146</div></details>
+</section>
+
+<section id="p170" class="sheet">
+<div class="line toolbar"><a href="#p170">Page 144</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=170">PDF ↗</a>
+<button data-zoom="../../sheets/p170.webp" data-title="Page 144 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 144. Text follows below." src="../../sheets/p170.webp" loading="lazy">
+<a href="../../ch05/solutions/index.html#p173" aria-label="Worked solutions · PDF page 173" title="Worked solutions · PDF page 173" style="left:76.5958%;top:15.9758%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p173" aria-label="Worked solutions · PDF page 173" title="Worked solutions · PDF page 173" style="left:76.5958%;top:30.0315%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p173" aria-label="Worked solutions · PDF page 173" title="Worked solutions · PDF page 173" style="left:76.5958%;top:44.087%;width:16.9435%;height:1.4902%"></a><a href="../../ch05/solutions/index.html#p173" aria-label="Worked solutions · PDF page 173" title="Worked solutions · PDF page 173" style="left:76.5958%;top:60.1154%;width:16.9435%;height:1.4901%"></a><a href="../../ch05/solutions/index.html#p173" aria-label="Worked solutions · PDF page 173" title="Worked solutions · PDF page 173" style="left:76.5958%;top:76.1438%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch05/solutions/index.html#p173">Solution 5.11</a>
+
+<a href="../../ch05/solutions/index.html#p173">Solution 5.12</a>
+
+<a href="../../ch05/solutions/index.html#p173">Solution 5.13</a>
+
+<a href="../../ch05/solutions/index.html#p173">Solution 5.14</a>
+
+<a href="../../ch05/solutions/index.html#p173">Solution 5.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What should we preserve?
+
+
+
+   EXERCISE 5.11 Counting the same failure twice
+
+  Mean reply length and echo frequency both rise during training. Are they independent
+   evidence of two failures? Count the stop. Can two policies match both statistics and
+   disagree on exact hits? Give a probability transfer that settles the question.
+                                                                              Solution on p. 147
+
+
+
+
+   EXERCISE 5.12 A floor on the ice reply
+
+   Require pI ≥qI on this menu. Use the saved Gibbs optimum u = pβ=1 and Chapter 4’s
+   objective gap to compute the distribution minimizing DKL(p∥u) subject to the floor.
+   Report its pM and the cost of the constraint in reward units.
+                                                                              Solution on p. 147
+
+
+
+
+   EXERCISE 5.13 Entropy of a whole reply
+
+  An entropy bonus sums current row entropies along paths sampled from b. Compare
+    its population derivative in the root logit zH with that of the entropy of p over replies.
+   Derive the missing term at p = b = q for independent root and fork logits.
+                                                                              Solution on p. 147
+
+
+
+
+   EXERCISE 5.14 A restart that changes the critic
+
+  The intended critic target is the stored advantage plus the value at collection. After a
+   restart a program adds the stored advantage to the current prediction and detaches that
+  sum. Construct a single-state example in which this reverses the critic update. What
+   data would prevent the error?
+                                                                              Solution on p. 147
+
+
+
+
+   EXERCISE 5.15 Fresh draws or another pass?
+
+  From the same checkpoint, compare four passes over B replies with four successive fresh
+   batches of B, one pass each. Use identical minibatch sizes. Which costs match? Add a
+   comparison at fixed rollout count. How would you quantify uncertainty in the resulting
+   hit rates when you can enumerate the tree?
+                                                                              Solution on p. 147</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch05/6/index.html"><small>← Section 5.6</small>What did the child gain?</a>
+<a href="../../ch05/solutions/index.html"><small>Chapter 5 →</small>Worked solutions</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

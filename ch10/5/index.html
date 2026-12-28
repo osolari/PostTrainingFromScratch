@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if the next judge is the new policy? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 10 sections</summary>
+<a href="../../ch10/index.html">Chapter overview</a>
+<a href="../../ch10/1/index.html">10.1 What information came from the judge?</a><a href="../../ch10/2/index.html">10.2 What does one good edit teach?</a><a href="../../ch10/3/index.html">10.3 Does the judge prefer the answer or its position?</a><a href="../../ch10/4/index.html">10.4 Can one set of votes train two different learners?</a><a href="../../ch10/5/index.html">10.5 What if the next judge is the new policy?</a><a href="../../ch10/6/index.html">10.6 Who checks the judge?</a><a href="../../ch10/exercises/index.html"> Exercises</a><a href="../../ch10/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch10/index.html">Chapter 10<br>AI feedback</a>
+<a class="part"  href="../../ch10/1/index.html"><b>10.1</b>What information came from the judge?</a><a class="part"  href="../../ch10/2/index.html"><b>10.2</b>What does one good edit teach?</a><a class="part"  href="../../ch10/3/index.html"><b>10.3</b>Does the judge prefer the answer or its position?</a><a class="part"  href="../../ch10/4/index.html"><b>10.4</b>Can one set of votes train two different learners?</a><a class="part" aria-current="page" href="../../ch10/5/index.html"><b>10.5</b>What if the next judge is the new policy?</a><a class="part"  href="../../ch10/6/index.html"><b>10.6</b>Who checks the judge?</a><a class="part"  href="../../ch10/exercises/index.html">Exercises</a><a class="part"  href="../../ch10/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/judge.html">Open lab 10 ↗</a>
+<a href="#program">Program 10.5</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=337">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch10/5/index.html">
+<div class="eyebrow">Section 10.5</div>
+<h1>What if the next judge is the new policy?</h1>
+<p class="sub">Compare iterative self-reward with previous-policy self-play.</p>
+<div class="inline section-links">
+<a href="../../labs/judge.html">Lab 10 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p337" class="sheet">
+<div class="line toolbar"><a href="#p337">Page 311</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=337">PDF ↗</a>
+<button data-zoom="../../sheets/p337.webp" data-title="Page 311 · What if the next judge is the new policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 311. Text follows below." src="../../sheets/p337.webp" >
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:27.6635%;top:38.9924%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:35.5816%;top:47.7228%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.19.webp" data-title="Figure 10.19 · What determines which answer comes first?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.19</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>10.5 What if the next judge is the new policy?
+
+In the previous fit we could change how often a pair appeared while keeping its label fixed. Now
+let the updated policy generate and judge the next batch. It can change both the frequency
+of a comparison and the verdict on that same pair.
+
+
+                Two draws               Judge with                  Soft pair
+   Self-reward                                                                                  pt+1
+                     from pt                         pt                         target
+
+
+
+                                                  Next round
+
+
+                    Corpus and               Read the                  Corpus      SPIN                                                                                  pt+1
+                   one pt draw                   source                              first
+
+
+
+                                                  Next round
+
+Figure 10.19. The upper loop uses a model’s judgment. In the lower loop the dataset determines the
+roles. In each case the new policy becomes the sampler in the next round.
+
+
+A self-rewarding model [59, Sec. 2] can answer questions and judge answers under a different
+prompt.  During one training round the sampled texts and the resulting labels are fixed.
+Backpropagation through those labels would optimize a different objective. Once the update
+is complete, the new checkpoint can perform both jobs.
+
+In self-play fine-tuning (SPIN) [7, Eq. 4.7], pair a corpus response with one drawn from the
+previous policy. The source of the example supplies the training label. A generated reply
+can be excellent and still occupy the model side of the pair. It can even be identical to the
+demonstration. Then the pair contributes a constant logistic loss and zero gradient.
+
+We start both experiments from q, before any new supervised edit or AI preference update.
+The written principle, the two recorded calls and their fitted scores stay out of both loops.
+This reset lets us isolate a new effect with a known failure case, the reward for repeating Air.</div></details>
+</section>
+
+<section id="p338" class="sheet">
+<div class="line toolbar"><a href="#p338">Page 312</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=338">PDF ↗</a>
+<button data-zoom="../../sheets/p338.webp" data-title="Page 312 · What if the next judge is the new policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 312. Text follows below." src="../../sheets/p338.webp" loading="lazy">
+<a href="../../ch10/4/index.html#p335" aria-label="Can one set of votes train two different learners? · PDF page 335" title="Can one set of votes train two different learners? · PDF page 335" style="left:45.8729%;top:49.6735%;width:4.6796%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.20.webp" data-title="Figure 10.20 · One checkpoint plays three roles"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.20</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A judge whose scores move with the policy
+
+  For the next four rounds, work directly with the four entries of a positive policy pt. For ρ ≥0
+  define the judge’s score by
+
+                                        pt(i)
+                   ut(i) = ri + ρ log        ,     Pt(i ≻j) = σ(ut(i) −ut(j)).           (10.3)
+                                             qi
+
+ At ρ = 0 this is the original count judge. At ρ = 1 a reply that has become more likely relative
+  to SFT earns a bonus. Both generation and the second term read the same policy. This is a
+  constructed model of feedback. No language model was queried to obtain these new scores.
+
+
+                                             Pair weight pt(i)pt(j)
+
+
+
+            Frozen pt                    Target σ(ut(i) −ut(j))                     Loss for p
+
+
+
+                                       Reference odds pt(i)/pt(j)
+                                                                           Update p
+
+  Figure 10.20.  ILLUSTRATIVE  The previous policy supplies pairs, influences their labels when ρ &gt; 0,
+ and anchors the log ratios. Only the new policy receives a gradient.
+
+ Draw i, j independently from pt. Use the soft targets above in the direct objective with
+  reference pt and scale β = 2. We can integrate over all sixteen ordered pairs exactly. Every
+  unequal pair has positive weight and the logits are consistent by construction. Matching every
+  target is therefore feasible, and Equation (10.2) gives the unique optimum
+
+                                               pt(i) exp(ut(i)/β)
+                               pt+1(i) =                Pj pt(j) exp(ut(j)/β).
+
+ There is no finite sampling error here. The computation would become sensitive to missing
+ edges if we sampled only a handful of pairs. In particular, a missing D would leave the very
+ comparison we need unidentified.
+
+
+  Listing 10.10. The judge reads the current policy and a separate fixed baseline.
+
+11  def judge(p,rho):
+12      if not isfinite(rho) or rho&lt;0:
+13          raise ValueError(&#34;need a finite nonnegative coefficient&#34;)
+14      check_reference(p)
+15      return tuple(r+rho*(log(x)-log(q))
+16                   for r,x,q in zip(R,p,Q,strict=True))</div></details>
+</section>
+
+<section id="p339" class="sheet">
+<div class="line toolbar"><a href="#p339">Page 313</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=339">PDF ↗</a>
+<button data-zoom="../../sheets/p339.webp" data-title="Page 313 · What if the next judge is the new policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 313. Text follows below." src="../../sheets/p339.webp" loading="lazy">
+<a href="../../ch10/5/index.html#p338" aria-label="What if the next judge is the new policy? · PDF page 338" title="What if the next judge is the new policy? · PDF page 338" style="left:91.016%;top:5.6915%;width:4.6797%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.21.webp" data-title="Figure 10.21 · The round when the echo overtakes the answer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.21</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Predict the first round won by the echo
+
+Write pt(i) ∝qi exp(atri). This holds initially with a0 = 0. Inserting it into Equation (10.3)
+cancels a common normalizer and leaves
+
+                          (t/β               ρ = 0,
+            at+1 = (1 + ρ/β)at + 1/β,     at =
+                                                  (1 + ρ/β)t −1 /ρ  ρ &gt; 0.
+
+Even the fixed judge applies its score repeatedly, because the reference for the next fit changes.
+With ρ = 1 the accumulated coefficient grows geometrically.
+
+              at
+            4                                                                                 Self
+
+
+            3
+
+                         Crossover at 1.915
+            2                                                                      Fixed
+
+
+            1
+
+
+            0
+              0              1              2              3              4
+
+                                      Round t
+
+Figure 10.21.  ILLUSTRATIVE   Coefficients at integer rounds for β = 2. The dashed line is
+log(qM/qD)/ log 6. Above it the echo is more probable than the demonstration.
+
+The echo wins over M precisely when
+
+                            pt(D)      qD
+                            log    = log  + at log 6 &gt; 0.
+                         pt(M)     qM
+
+Both judges give the same first update. The coefficient must exceed about 1.915 for the echo
+to lead. With a fixed judge it reaches 2 in round four. With a judge that rewards the policy’s
+own gains, it reaches 2.375 in round three.
+
+  rule   t      M        D      H(p)    E[count]   Pj(D&gt;M)
+  fixed  0  0.534866 0.017309 1.052419  1.224526   0.857143
+  fixed  1  0.660417 0.052350 0.953985  1.516435   0.857143
+  fixed  2  0.701516 0.136210 0.897973  1.834310   0.857143
+  fixed  3  0.624579 0.297052 0.887959  2.229467   0.857143
+  fixed  4  0.447601 0.521450 0.817958  2.689601   0.857143
+  self   0  0.534866 0.017309 1.052419  1.224526   0.857143
+  self   1  0.660417 0.052350 0.953985  1.516435   0.936293
+  self   2  0.678484 0.206181 0.892144  2.020123   0.982561
+  self   3  0.300697 0.685895 0.681845  3.005140   0.997641
+  self   4  0.020870 0.978993 0.102773  3.545727   0.999885
+
+
+The last column holds the pair fixed and varies the judge. By round four the self-rewarding
+judge favors D with probability 0.999885 while the policy’s chance of passing has fallen to
+0.020870. The question and checker are unchanged.</div></details>
+</section>
+
+<section id="p340" class="sheet">
+<div class="line toolbar"><a href="#p340">Page 314</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=340">PDF ↗</a>
+<button data-zoom="../../sheets/p340.webp" data-title="Page 314 · What if the next judge is the new policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 314. Text follows below." src="../../sheets/p340.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:15.7284%;top:5.833%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:39.3427%;top:52.0398%;width:2.616%;height:1.1709%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.22.webp" data-title="Figure 10.22 · Which samples become a preference pair?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.22</button><button data-zoom="../../plates/table-10.2.webp" data-title="Table 10.2 · Answering and judging across two DPO rounds"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 10.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How the published self-rewarding loop differs
+
+Yuan et al. [59, Secs. 2–3] began with a Llama 2 70B supervised model trained on instruction
+following and judging. A fixed Llama 2-Chat 70B proposed prompts in their main experiment.
+For each prompt the current model generated four answers. It judged each answer three times.
+The highest and lowest mean scores supplied a preference pair when the two scores differed.
+
+
+                              4
+                                                                         Chosen
+               3                                             3
+
+                                             2
+
+
+
+
+
+           Draw 1        Draw 2        Draw 3        Draw 4
+
+
+                                                                                  Rejected
+
+Figure 10.22.  ILLUSTRATIVE   Four hypothetical mean ratings. A highest–lowest comparison discards
+the two middle replies. The selected score gap is two even if the underlying qualities are equal.
+
+
+Our calculation uses every pair and a soft label. Selecting extremes changes both the edge
+weights and the noise. Suppose four equal-quality replies receive independent scores µ + ϵi
+with centered, integrable, nondegenerate noise. The expected best score is strictly above
+µ, since the maximum dominates the average and is strictly larger with positive probability.
+The expected worst score is below µ. A positive observed margin can arise with no quality
+difference at all.
+
+Table 10.2. EXTERNAL  Yuan et al. [59, Sec. 3.1 and Tables 1 and 4]. Percentages in the last two
+columns come from different evaluations.
+
+
+Checkpoint          New DPO pairs         Answer wins (%)          Judge accuracy (%)
+
+M1, supervised          —                       9.94                         78.7
+M2                              3,964                     15.38                         80.4
+M3                              6,942                     20.44                         81.7
+
+
+Answer wins use GPT-4 judging against GPT-4 Turbo on 805 AlpacaEval 2.0 prompts. Judge
+accuracy uses pairwise agreement with held-out Open Assistant rankings.  Exact ranking
+agreement stayed at 14.3% from M2 to M3. These are two preference updates after the
+supervised fit. A win on one benchmark does not guarantee a gain on every task.</div></details>
+</section>
+
+<section id="p341" class="sheet">
+<div class="line toolbar"><a href="#p341">Page 315</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=341">PDF ↗</a>
+<button data-zoom="../../sheets/p341.webp" data-title="Page 315 · What if the next judge is the new policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 315. Text follows below." src="../../sheets/p341.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:62.1254%;top:62.6471%;width:1.6295%;height:1.2562%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.23.webp" data-title="Figure 10.23 · Where the logistic SPIN target comes from"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.23</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>SPIN learns to distinguish two sources
+
+Now take the scores away. On a common finite menu let h be the demonstration law and draw
+i ∼h, j ∼pt independently. Freeze pt &gt; 0. For any positive law p set zi = λ log(pi/pt(i)),
+where λ &gt; 0. The logistic version of the SPIN objective is
+
+                     Lt(p) = X hipt(j) log(1 + exp(−(zi −zj))).                 (10.4)
+                                                    i,j
+
+The positive side comes from the corpus. No judge has said that its text is better.
+
+
+                 Corpus                             Policy                         Probability
+
+
+                           i         ≻                 j           A = hipt(j)
+
+
+
+                      j         ≻                    i           B = hjpt(i)
+
+Figure 10.23. Two ways to observe {i, j} with different identities. Conditional on these two
+possibilities, the probability that the corpus supplied i is A/(A + B).
+
+
+Assume also h &gt; 0. Diagonal pairs cost a constant log 2 each. Combine terms (i, j) and (j, i)
+for i ̸= j. Put A = hipt(j), B = hjpt(i) and d = zi −zj. The derivative of those two terms
+with respect to d is
+                  −Aσ(−d) + Bσ(d) = (A + B)σ(d) −A.
+
+The curvature is (A + B)σ(d)σ(−d) &gt; 0. The minimizing difference is
+
+                    log(A/B) = log(hi/pt(i)) −log(hj/pt(j)).
+
+Every edge agrees with that same score vector. Matching all differences and normalizing
+recovers the exact update
+                                 pt+1(i) ∝pt(i)1−1/λh1/λi    .                           (10.5)
+
+This is the finite-support calculation behind Chen et al. [7, Thm. 5.4]. At pt = h the two
+assignments of sources are equiprobable given the unordered pair. A classifier cannot distinguish
+them from the words alone.</div></details>
+</section>
+
+<section id="p342" class="sheet">
+<div class="line toolbar"><a href="#p342">Page 316</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=342">PDF ↗</a>
+<button data-zoom="../../sheets/p342.webp" data-title="Page 316 · What if the next judge is the new policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 316. Text follows below." src="../../sheets/p342.webp" loading="lazy">
+<a href="../../ch10/5/index.html#p341" aria-label="What if the next judge is the new policy? · PDF page 341" title="What if the next judge is the new policy? · PDF page 341" style="left:30.554%;top:23.5317%;width:4.6797%;height:1.7721%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.24.webp" data-title="Figure 10.24 · When the SPIN update contracts"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.24</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A fixed point can repel nearby policies
+
+ The child has one demonstration M. A point mass gives zero probability to D, O, I. The
+  corresponding cross-source pairs have only one orientation and a finite score gap cannot
+ minimize their loss. To study the interior calculation, choose an explicit synthetic target
+
+                    h = 34eM + 14q,   hM = 0.883717 . . . .
+
+ This supplies the demonstration with probability 3/4 and a replay of SFT otherwise. The
+  choice sets the destination of the update.
+
+  For i ̸= j define the error in log odds relative to h as Et(i, j) = log(pt(i)/pt(j)) −log(hi/hj).
+ Taking ratios in Equation (10.5) gives
+
+                               Et+1(i, j) = (1 −1/λ)Et(i, j).
+
+  For a constant positive scale, each nonzero error contracts in magnitude precisely when λ &gt; 1/2.
+ Then convergence of all ratios and normalization imply pt →h. At λ = 1 one step suffices.
+ At 1/2 any nonzero error alternates in sign forever. Below 1/2 its magnitude grows.
+
+
+              λ = 2                   λ = 0.5                   λ = 0.4
+
+
+
+
+
+             Rounds 0 to 3                Rounds 0 to 3                Rounds 0 to 3
+
+  Figure 10.24.  ILLUSTRATIVE   Signed error divided by its nonzero initial value, on common axes.
+  Horizontal lines mark zero. Read the panels as contraction, a two-cycle and divergence.
+
+
+    scale   log odds error D/M at steps 0 to 3
+    2.0   +1.88841 +0.94421 +0.47210 +0.23605
+    1.0   +1.88841 +0.00000 +0.00000 +0.00000
+    0.5   +1.88841 -1.88841 +1.88841 -1.88841
+    0.4   +1.88841 -2.83262 +4.24893 -6.37340
+
+
+  Listing 10.11. Implement the geometric update. Reject a target on the boundary.
+
+19  def spin(p,h=H,scale=2.):
+20      check_reference(h,scale)
+21      check_reference(p)
+22      gap = [log(y)-log(x) for x,y in zip(p,h,strict=True)]
+23      return tilt(p,gap,scale)
+
+
+ The fixed point remains the same in every row. The table gives the D versus M error starting
+ from q. In particular, the existence of a fixed point alone gives no guarantee that repeated
+  retraining will approach it.</div></details>
+</section>
+
+<section id="p343" class="sheet">
+<div class="line toolbar"><a href="#p343">Page 317</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=343">PDF ↗</a>
+<button data-zoom="../../sheets/p343.webp" data-title="Page 317 · What if the next judge is the new policy?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 317. Text follows below." src="../../sheets/p343.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:56.0247%;top:74.2673%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.25.webp" data-title="Figure 10.25 · Three paths for the same passing probability"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.25</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Run the three paths from the same checkpoint
+
+
+  Listing 10.12. Each update takes the previous policy as reference.
+
+26  def path(rule,steps=4):
+27      if rule not in (&#34;fixed&#34;,&#34;self&#34;,&#34;spin&#34;):
+28          raise ValueError(&#34;unknown rule&#34;)
+29      p = Q
+30      for t in range(steps+1):
+31          yield t,p
+32          if t&lt;steps:
+33              p = spin(p) if rule==&#34;spin&#34; else
+                    tilt(p,judge(p,int(rule==&#34;self&#34;)),2.)
+
+
+    spin   0  0.534866 0.017309 1.052419  1.224526   -
+    spin   1  0.747231 0.009406 0.761919  1.483506   -
+    spin   2  0.825779 0.006483 0.597997  1.579296   -
+    spin   3  0.857179 0.005315 0.521114  1.617588   -
+    spin   4  0.871028 0.004799 0.484721  1.634477   -
+
+
+
+              1
+
+                                                                       SPIN
+
+
+
+
+               0.5
+                                                                                       Fixed
+
+
+
+
+              0                                                                                 Self
+                0              1              2              3              4
+
+                                        Update round
+
+  Figure 10.25. MEASURED   Exact probability of V = 1 for one draw after each update. The fixed
+ and self paths start with the learned count score. SPIN has access to the demonstration.
+
+ With λ = 2, SPIN approaches a target favoring M. Both count judges favor D. Comparing
+ SPIN to either changes the source of supervision along with the update rule. Comparing the
+ two judges to each other isolates the effect of adding the policy’s log ratio to the count score.
+
+  In the Zephyr-7B-SFT-full experiment of Chen et al. [7, Sec. 6, Fig. 3 and Table 4], the corpus
+ was UltraChat200k, itself synthetic. With 50,000 prompts, the first iteration used 50,000
+ opponents and the second pooled old and new samples for 100,000. With two epochs each,
+  the six-task average moved from 58.14 to 60.80 to 62.12. The authors compare with DPO
+ on about 62,000 UltraFeedback pairs. They describe the first update as comparable and the
+ second as ahead on most tasks. The data and budgets differ, so we cannot isolate the effect
+  of the source of supervision.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 10.5</div>
+<h2>step_05_rounds.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch10/01_main-chapter-code/step_05_rounds.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Exact expectations over the four replies, with frozen round targets."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">Q</span><span class="p">,</span> <span class="n">R</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_judge</span><span class="w"> </span><span class="kn">import</span> <span class="n">sigmoid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_fit</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_reference</span><span class="p">,</span> <span class="n">tilt</span>
+
+
+<span class="n">H</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="mf">.75</span><span class="o">*</span><span class="p">(</span><span class="n">i</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span><span class="o">+</span><span class="mf">.25</span><span class="o">*</span><span class="n">q</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">q</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">Q</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">judge</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">rho</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">rho</span><span class="p">)</span> <span class="ow">or</span> <span class="n">rho</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need a finite nonnegative coefficient"</span><span class="p">)</span>
+    <span class="n">check_reference</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="o">+</span><span class="n">rho</span><span class="o">*</span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+                 <span class="k">for</span> <span class="n">r</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">q</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">R</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">Q</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">spin</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="n">H</span><span class="p">,</span><span class="n">scale</span><span class="o">=</span><span class="mf">2.</span><span class="p">):</span>
+    <span class="n">check_reference</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="n">scale</span><span class="p">)</span>
+    <span class="n">check_reference</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="p">[</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">h</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">tilt</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">gap</span><span class="p">,</span><span class="n">scale</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">path</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span><span class="n">steps</span><span class="o">=</span><span class="mi">4</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">rule</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"fixed"</span><span class="p">,</span><span class="s2">"self"</span><span class="p">,</span><span class="s2">"spin"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown rule"</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">Q</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">t</span><span class="p">,</span><span class="n">p</span>
+        <span class="k">if</span> <span class="n">t</span><span class="o">&lt;</span><span class="n">steps</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">spin</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">if</span> <span class="n">rule</span><span class="o">==</span><span class="s2">"spin"</span> <span class="k">else</span> <span class="n">tilt</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">judge</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="nb">int</span><span class="p">(</span><span class="n">rule</span><span class="o">==</span><span class="s2">"self"</span><span class="p">)),</span><span class="mf">2.</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">entropy</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">fsum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">p</span> <span class="k">if</span> <span class="n">x</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gap</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">h</span><span class="o">=</span><span class="n">H</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">/</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">/</span><span class="n">h</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"rule   t      M        D      H(p)    E[count]   Pj(D&gt;M)"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"fixed"</span><span class="p">,</span><span class="s2">"self"</span><span class="p">,</span><span class="s2">"spin"</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="n">path</span><span class="p">(</span><span class="n">rule</span><span class="p">):</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">R</span><span class="p">))</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">judge</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="nb">int</span><span class="p">(</span><span class="n">rule</span><span class="o">==</span><span class="s2">"self"</span><span class="p">))</span>
+            <span class="n">vote</span> <span class="o">=</span> <span class="s2">"-"</span> <span class="k">if</span> <span class="n">rule</span><span class="o">==</span><span class="s2">"spin"</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">j</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="n">j</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rule</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">entropy</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> "</span>
+                  <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">vote</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"scale   log odds error D/M at steps 0 to 3"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">scale</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">2.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.4</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">Q</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="p">[</span><span class="n">gap</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">spin</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">)</span>
+            <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gap</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">scale</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">  "</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">errors</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">rule   t      M        D      H(p)    E[count]   Pj(D&gt;M)
+fixed  0  0.534866 0.017309 1.052419  1.224526   0.857143
+fixed  1  0.660417 0.052350 0.953985  1.516435   0.857143
+fixed  2  0.701516 0.136210 0.897973  1.834310   0.857143
+fixed  3  0.624579 0.297052 0.887959  2.229467   0.857143
+fixed  4  0.447601 0.521450 0.817958  2.689601   0.857143
+self   0  0.534866 0.017309 1.052419  1.224526   0.857143
+self   1  0.660417 0.052350 0.953985  1.516435   0.936293
+self   2  0.678484 0.206181 0.892144  2.020123   0.982561
+self   3  0.300697 0.685895 0.681845  3.005140   0.997641
+self   4  0.020870 0.978993 0.102773  3.545727   0.999885
+spin   0  0.534866 0.017309 1.052419  1.224526   -
+spin   1  0.747231 0.009406 0.761919  1.483506   -
+spin   2  0.825779 0.006483 0.597997  1.579296   -
+spin   3  0.857179 0.005315 0.521114  1.617588   -
+spin   4  0.871028 0.004799 0.484721  1.634477   -
+scale   log odds error D/M at steps 0 to 3
+2.0   +1.88841 +0.94421 +0.47210 +0.23605
+1.0   +1.88841 +0.00000 +0.00000 +0.00000
+0.5   +1.88841 -1.88841 +1.88841 -1.88841
+0.4   +1.88841 -2.83262 +4.24893 -6.37340
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch10/4/index.html"><small>← Section 10.4</small>Can one set of votes train two different learners?</a>
+<a href="../../ch10/6/index.html"><small>Section 10.6 →</small>Who checks the judge?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

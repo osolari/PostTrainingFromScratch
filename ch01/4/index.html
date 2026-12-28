@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Following one gradient through the model · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 1 sections</summary>
+<a href="../../ch01/index.html">Chapter overview</a>
+<a href="../../ch01/1/index.html">1.1 From completion to instruction following</a><a href="../../ch01/2/index.html">1.2 How likely is a complete answer?</a><a href="../../ch01/3/index.html">1.3 What does each training record say?</a><a href="../../ch01/4/index.html">1.4 Following one gradient through the model</a><a href="../../ch01/5/index.html">1.5 Measuring sensitivity to the audience</a><a href="../../ch01/6/index.html">1.6 One update on one or two demonstrations</a><a href="../../ch01/exercises/index.html"> Exercises</a><a href="../../ch01/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch01/index.html">Chapter 1<br>The first update</a>
+<a class="part"  href="../../ch01/1/index.html"><b>1.1</b>From completion to instruction following</a><a class="part"  href="../../ch01/2/index.html"><b>1.2</b>How likely is a complete answer?</a><a class="part"  href="../../ch01/3/index.html"><b>1.3</b>What does each training record say?</a><a class="part" aria-current="page" href="../../ch01/4/index.html"><b>1.4</b>Following one gradient through the model</a><a class="part"  href="../../ch01/5/index.html"><b>1.5</b>Measuring sensitivity to the audience</a><a class="part"  href="../../ch01/6/index.html"><b>1.6</b>One update on one or two demonstrations</a><a class="part"  href="../../ch01/exercises/index.html">Exercises</a><a class="part"  href="../../ch01/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/sky.html">Open lab 1 ↗</a>
+<a href="#program">Program 1.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=34">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch01/4/index.html">
+<div class="eyebrow">Section 1.4</div>
+<h1>Following one gradient through the model</h1>
+<p class="sub">Trace six gradients and derive the curvature of the observed design.</p>
+<div class="inline section-links">
+<a href="../../labs/sky.html">Lab 1 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p34" class="sheet">
+<div class="line toolbar"><a href="#p34">Page 8</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=34">PDF ↗</a>
+<button data-zoom="../../sheets/p34.webp" data-title="Page 8 · Following one gradient through the model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 8. Text follows below." src="../../sheets/p34.webp" >
+<a href="../../ch01/2/index.html#p31" aria-label="How likely is a complete answer? · PDF page 31" title="How likely is a complete answer? · PDF page 31" style="left:56.144%;top:8.2604%;width:3.4862%;height:1.7721%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>1.4 Following one gradient through the model
+
+The demonstration (c, P) specifies six targets. Increasing the probability of the full reply is
+equivalent to decreasing its negative logarithm. By (1.4), one record contributes
+
+
+                                            6
+              L(θ; c, P) = −Sc(P) = X ℓt,      ℓt = −log pθ(yt | yt−1, c).           (1.5)
+                                       t=1
+
+The sixth term rewards stopping after around. We sum over positions here. Averaging would
+divide every gradient in this section by six.
+
+
+First differentiate one prediction
+
+For one position, let k be the correct token, z the vector of logits and p the vector of
+probabilities. Expanding the log of the softmax separates a term for the correct token from a
+term involving every token.
+
+  Proposition 1.1 (Cross-entropy gradient). For finite logits, a fixed target k and ℓ= −log pk,
+
+                               ∂ℓ
+                      = pj −1[j = k].
+                                  ∂zj
+
+Proof. Write ℓ= −zk + log Pv ezv. The first term contributes −1[j = k]. The chain rule
+applied to the second term gives ezj/ Pv ezv = pj. Adding the two terms gives the result.
+
+
+
+  WO R K E D E X A M P L E
+
+  At the first prediction the target is Air. The loss derivative with respect to its logit is
+  17/64 −1 = −47/64. The logits for Rayleigh and Ice each contribute 17/64 to the
+   gradient, and the other thirteen entries are 1/64 each. Their sum is
+
+                        −47 + 17 + 17 + 13
+                             = 0.
+                                    64
+
+   For this position alone, subtracting the gradient raises the logit for Air and lowers every
+   competing logit. Does the claim survive when we differentiate the entire sentence? The
+  word spreads competes with Air here and becomes the target one step later.
+
+
+The row sum has a second explanation. Adding a common constant to every logit leaves the
+probabilities unchanged. The directional derivative of the loss along the all-ones vector must
+therefore vanish.</div></details>
+</section>
+
+<section id="p35" class="sheet">
+<div class="line toolbar"><a href="#p35">Page 9</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=35">PDF ↗</a>
+<button data-zoom="../../sheets/p35.webp" data-title="Page 9 · Following one gradient through the model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 9. Text follows below." src="../../sheets/p35.webp" loading="lazy">
+<a href="../../ch01/1/index.html#p28" aria-label="From completion to instruction following · PDF page 28" title="From completion to instruction following · PDF page 28" style="left:14.1595%;top:5.6915%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which parameters receive that derivative?
+
+ Equation (1.1) adds two entries to form each logit. Its derivative with respect to either entry
+  is one.  If etj = ptj −1[j = yt], the chain rule for a single demonstration (a, y) gives
+
+
+                                                      L+1
+                ∂L               ∂L
+                = X   etj,      = 1[b = a] X etj.                 (1.6)
+                 ∂Wuj                 ∂Bbj                                   t:yt−1=u                          t=1
+
+ The start row occurs once. The child row occurs six times. At the five positions after the
+  initial prediction, Air is never the target and receives probability 1/32 each time. Thus
+
+                       ∂L                      = −47 + 5 1 = −37                                ∂Bc,Air     64    32     64.
+
+ This is the difference between the expected count of Air along the six recorded prefixes and
+  its observed count of one.
+
+
+  Listing 1.5. Accumulating errors in step 04 gradient.py.
+
+ 8  def gradient(model, audience, text):
+ 9      g = {r: dict.fromkeys(VOCAB, 0.0) for r in ROWS}
+10      for prev, target in transitions(text):
+11          p = distribution(model, audience, prev)
+12          for w in VOCAB:
+13              error = p[w] - int(w == target)
+14              g[prev][w] += error
+15              g[audience][w] += error
+16      return g
+17
+
+18
+19  def apply(model, g, rate):
+20      return {r: {w: model[r][w] - rate * g[r][w] for w in VOCAB}
+21              for r in ROWS}
+
+
+ The two += operations are essential. An assignment would keep only the contribution of the
+  last occurrence of a row. For an independent check, perturb b = Bc,Air by h = 10−5 in both
+  directions. Compute [L(b + h) −L(b −h)]/(2h) with all other entries fixed.
+
+    &lt;start&gt;  Air -0.734375  Rayleigh  0.265625
+    child    Air -0.578125  Rayleigh  0.421875
+    student  Air  0.000000  Rayleigh  0.000000
+    numerical derivative  -0.578125
+
+
+ The student’s own row has zero gradient. Yet a unit step raises the shared start weight for
+ Air by 47/64 and lowers that for Rayleigh by 17/64. For the student the log odds of these
+ two openers rise by exactly one. To understand the whole reply we must also follow the errors
+  at the other five positions.</div></details>
+</section>
+
+<section id="p36" class="sheet">
+<div class="line toolbar"><a href="#p36">Page 10</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=36">PDF ↗</a>
+<button data-zoom="../../sheets/p36.webp" data-title="Page 10 · Following one gradient through the model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 10. Text follows below." src="../../sheets/p36.webp" loading="lazy">
+<a href="../../ch01/4/index.html#p35" aria-label="Following one gradient through the model · PDF page 35" title="Following one gradient through the model · PDF page 35" style="left:37.6569%;top:55.4893%;width:3.4862%;height:1.7723%"></a><a href="../../ch01/2/index.html#p31" aria-label="How likely is a complete answer? · PDF page 31" title="How likely is a complete answer? · PDF page 31" style="left:21.3241%;top:82.2558%;width:3.2214%;height:1.7016%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-1.4.webp" data-title="Figure 1.4 · One audience column collects all six errors"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 1.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A competing logit goes up
+
+Take a unit step on the six-token loss. At the start, the shared weight for spreads falls by
+1/64. But the child row counts this word once as a target.  Its expected count along the
+recorded prefixes is
+                       1/64 + 17/32 +   4/32  = 43/64.
+                       |{z}start     after| {zAir}    other|{z}positions
+
+The child contribution rises by 1 −43/64 = 21/64. Together the two contributions raise the
+opening logit by 20/64. Before reading the output, decide whether the opening probability
+must rise as well.
+
+  spreads at start   logit change +0.312500
+  opening probability 0.01562500
+  opening probability 0.01458344
+
+
+In fact the probability falls. To see why, let p be the original distribution in one context and let
+δ be its vector of logit increments. Factoring the original normalizer out of the new one gives
+
+                                        p′j
+                              log  = δj −log EJ∼p exp(δJ).                          (1.7)
+                                   pj
+
+Here the log normalizer rises by about 0.3815. The increase of 0.3125 in the logit for spreads
+falls short by 0.0690 nats. That shortfall is the drop in its opening log probability.
+
+
+Where six errors meet
+
+For the observed contexts let X select rows of X, with repetition allowed. Let M be the
+row-wise softmax of XΘ and let Y have a one in the target column of each row and zeros
+elsewhere. For the summed loss, (1.6) reads ∇ΘL = X⊤(M −Y ). The two additions in the
+program perform this matrix product without storing the zeros.
+
+            Target           Six contexts in W             Other ten     Bc   Bs
+
+              Air     1                                                1
+
+          spreads          1                                           1
+
+             blue              1                                      1
+                                                               06×10
+            light                   1                                 1
+
+           around                        1                             1
+
+              end                             1                        1
+
+Figure 1.4. The design matrix for (c, P). Blank cells are zero. The six active context columns follow
+the order in Figure 1.3. Multiplication by X⊤sends each error to one shared row and all six to the
+child row.</div></details>
+</section>
+
+<section id="p37" class="sheet">
+<div class="line toolbar"><a href="#p37">Page 11</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=37">PDF ↗</a>
+<button data-zoom="../../sheets/p37.webp" data-title="Page 11 · Following one gradient through the model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 11. Text follows below." src="../../sheets/p37.webp" loading="lazy">
+<a href="../../ch01/4/index.html#p36" aria-label="Following one gradient through the model · PDF page 36" title="Following one gradient through the model · PDF page 36" style="left:10.8088%;top:57.4709%;width:3.5473%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which perturbations can the data detect?
+
+The zero student row and the zero sum of each gradient row have different causes. Can we
+tell which zero slopes reflect directions along which the loss stays constant? Fix a matrix U of
+the same shape as Θ and consider Θ + ηU. At position t, write pt for the probability vector
+and vt for the corresponding row of XU, both viewed as columns.
+
+  Proposition 1.2 (Curvature of a teacher-forced batch). For fixed prefixes and targets and
+   finite logits, the Hessian of the summed negative log likelihood is positive semidefinite and
+  has rank 15 rank(X). Its quadratic form is
+
+                       D2L(Θ)[U, U] = X VarJ∼pt[(vt)J] .                      (1.8)
+                                                                       t
+
+
+Proof. Differentiate the softmax to obtain ∂pj/∂zk = pj(1[j = k] −pk). The target vector is
+constant. The contribution of row t to the second derivative along U is therefore
+
+                                  2
+            v⊤t  diag(pt) −ptp⊤t   vt = X ptj(vt)2j − X ptj(vt)j   .
+                                                            j                     j
+
+Each variance is nonnegative. Since ptj &gt; 0 for all j, the sum vanishes exactly when each
+vt is constant across tokens. Equivalently XUC = 0. For a symmetric positive semidefinite
+Hessian H, x⊤Hx =  H1/2x 2 vanishes exactly on ker H. With x = vec U this identifies
+ker H with the kernel of C⊤⊗X. Its rank is rank C · rank X = 15 rank X.
+
+
+For instance, add η to the shared opening logit for Rayleigh and subtract η from the one for
+Ice. On the child’s example the two errors cancel at initialization. The first derivative is zero,
+yet the curvature is 17/64 + 17/64 = 17/32. Either sign of a small step increases the loss.
+
+Figure 1.4 contains a six-column identity block, so the rank of the Hessian is 90. Add the
+student’s technical demonstration. Ten rows now have their own distinct previous word. The
+two remaining rows both use the start marker, but have different audience columns. In a zero
+linear combination, the ten distinct word columns first force ten coefficients to vanish. The two
+tag columns then force the remaining two to vanish. Thus the Hessian rank is 15 · 12 = 180.
+Of the 288 −180 null directions, 33 are invisible everywhere. The remaining 255 −180 = 75
+independent directions, modulo that global ambiguity, can change predictions at contexts
+outside the batch.
+
+
+
+   K E Y  I D E A
+
+  A direction with zero curvature here leaves the entire observed loss unchanged for any
+   step size. The proof uses the linear dependence of the logits on the weights. In a neural
+   network, second derivatives of the logits themselves can contribute to the Hessian.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 1.4</div>
+<h2>step_04_gradient.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch01/01_main-chapter-code/step_04_gradient.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Differentiate the sum of the token losses on one demonstration."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROWS</span><span class="p">,</span> <span class="n">VOCAB</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span> <span class="n">pretrain</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">transitions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_score</span><span class="w"> </span><span class="kn">import</span> <span class="n">score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEMO</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gradient</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">audience</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">VOCAB</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">ROWS</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">prev</span><span class="p">,</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">transitions</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">distribution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">audience</span><span class="p">,</span> <span class="n">prev</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">VOCAB</span><span class="p">:</span>
+            <span class="n">error</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">w</span> <span class="o">==</span> <span class="n">target</span><span class="p">)</span>
+            <span class="n">g</span><span class="p">[</span><span class="n">prev</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="o">+=</span> <span class="n">error</span>
+            <span class="n">g</span><span class="p">[</span><span class="n">audience</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="o">+=</span> <span class="n">error</span>
+    <span class="k">return</span> <span class="n">g</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">rate</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">model</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="o">-</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">g</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">VOCAB</span><span class="p">}</span>
+            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">ROWS</span><span class="p">}</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">pretrain</span><span class="p">()</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">gradient</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="o">*</span><span class="n">DEMO</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="p">(</span><span class="n">START</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">  Air </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="s1">'Air'</span><span class="p">]</span><span class="si">:</span><span class="s2"> .6f</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">"  Rayleigh </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="s1">'Rayleigh'</span><span class="p">]</span><span class="si">:</span><span class="s2"> .6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="mf">1e-5</span>
+    <span class="n">plus</span><span class="p">,</span> <span class="n">minus</span> <span class="o">=</span> <span class="n">pretrain</span><span class="p">(),</span> <span class="n">pretrain</span><span class="p">()</span>
+    <span class="n">plus</span><span class="p">[</span><span class="s2">"child"</span><span class="p">][</span><span class="s2">"Air"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">h</span>
+    <span class="n">minus</span><span class="p">[</span><span class="s2">"child"</span><span class="p">][</span><span class="s2">"Air"</span><span class="p">]</span> <span class="o">-=</span> <span class="n">h</span>
+    <span class="n">slope</span> <span class="o">=</span> <span class="p">(</span><span class="n">score</span><span class="p">(</span><span class="n">minus</span><span class="p">,</span> <span class="o">*</span><span class="n">DEMO</span><span class="p">)</span> <span class="o">-</span> <span class="n">score</span><span class="p">(</span><span class="n">plus</span><span class="p">,</span> <span class="o">*</span><span class="n">DEMO</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"numerical derivative  </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># A competing opener can gain logit and lose probability.</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="s2">"spreads"</span>
+    <span class="n">updated</span> <span class="o">=</span> <span class="n">apply</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">change</span> <span class="o">=</span> <span class="o">-</span><span class="n">g</span><span class="p">[</span><span class="n">START</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="o">-</span> <span class="n">g</span><span class="p">[</span><span class="s2">"child"</span><span class="p">][</span><span class="n">w</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">w</span><span class="si">}</span><span class="s2"> at start   logit change </span><span class="si">{</span><span class="n">change</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">updated</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"opening probability </span><span class="si">{</span><span class="n">distribution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="s1">'child'</span><span class="p">,</span><span class="w"> </span><span class="n">START</span><span class="p">)[</span><span class="n">w</span><span class="p">]</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">&lt;start&gt;  Air -0.734375  Rayleigh  0.265625
+child    Air -0.578125  Rayleigh  0.421875
+student  Air  0.000000  Rayleigh  0.000000
+numerical derivative  -0.578125
+spreads at start   logit change +0.312500
+opening probability 0.01562500
+opening probability 0.01458344
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch01/3/index.html"><small>← Section 1.3</small>What does each training record say?</a>
+<a href="../../ch01/5/index.html"><small>Section 1.5 →</small>Measuring sensitivity to the audience</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

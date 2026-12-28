@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the policy improve, or did search help? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 9 sections</summary>
+<a href="../../ch09/index.html">Chapter overview</a>
+<a href="../../ch09/1/index.html">9.1 Where was the first mistake?</a><a href="../../ch09/2/index.html">9.2 Can a good ending certify an earlier step?</a><a href="../../ch09/3/index.html">9.3 How do three local scores become one ranking?</a><a href="../../ch09/4/index.html">9.4 Which attempts should we keep exploring?</a><a href="../../ch09/5/index.html">9.5 What can we buy with another prediction?</a><a href="../../ch09/6/index.html">9.6 Did the policy improve, or did search help?</a><a href="../../ch09/exercises/index.html"> Exercises</a><a href="../../ch09/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch09/index.html">Chapter 9<br>Search and process supervision</a>
+<a class="part"  href="../../ch09/1/index.html"><b>9.1</b>Where was the first mistake?</a><a class="part"  href="../../ch09/2/index.html"><b>9.2</b>Can a good ending certify an earlier step?</a><a class="part"  href="../../ch09/3/index.html"><b>9.3</b>How do three local scores become one ranking?</a><a class="part"  href="../../ch09/4/index.html"><b>9.4</b>Which attempts should we keep exploring?</a><a class="part"  href="../../ch09/5/index.html"><b>9.5</b>What can we buy with another prediction?</a><a class="part" aria-current="page" href="../../ch09/6/index.html"><b>9.6</b>Did the policy improve, or did search help?</a><a class="part"  href="../../ch09/exercises/index.html">Exercises</a><a class="part"  href="../../ch09/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/search.html">Open lab 9 ↗</a>
+<a href="#program">Program 9.6</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=304">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch09/6/index.html">
+<div class="eyebrow">Section 9.6</div>
+<h1>Did the policy improve, or did search help?</h1>
+<p class="sub">Compare candidate coverage, selection and single-draw accuracy.</p>
+<div class="inline section-links">
+<a href="../../labs/search.html">Lab 9 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p304" class="sheet">
+<div class="line toolbar"><a href="#p304">Page 278</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=304">PDF ↗</a>
+<button data-zoom="../../sheets/p304.webp" data-title="Page 278 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 278. Text follows below." src="../../sheets/p304.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.22.webp" data-title="Figure 9.22 · A separate fresh draw and a shared list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.22</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>9.6 Did the policy improve, or did search help?
+
+  Freeze the SFT policy and the two families trained in Chapter 8. Each family contains 16 final
+  policies, one per seed, trained with either the count head or strict verification. Each trained
+  policy cost 512 attempts. We now vary only the search budget.
+
+
+                                 One fresh draw                  Single-draw audit
+
+
+              Frozen
+                 policy
+                                                                                       First four attempts
+
+                                      Ordered list of 16
+                                                                             Affordable prefix
+
+  Figure 9.22.  ILLUSTRATIVE  One policy, one seed, one trial. A selector sees only its allowed prefix of
+  the list. The independent draw cannot be selected.
+
+
+  Listing 9.13. Separate the fresh draw from the list. Reuse the random streams across policies.
+
+24  def study():
+25      trained = policies()
+26      for arm in ARMS:
+27          for seed in SEEDS:
+28              p = Q if arm == &#34;SFT&#34; else trained[arm,seed]
+29              fresh = Random(f&#34;fresh:{seed}&#34;)
+30              stream = Random(f&#34;pool:{seed}&#34;)
+31              for trial in range(TRIALS):
+32                  one = draw(p,fresh)
+33                  pool = tuple(draw(p,stream) for _ in range(16))
+34                  yield arm,seed,trial,one,pool
+
+
+  For each seed and family, generate 128 trials. Each contains a fresh draw independent of an
+  ordered list of sixteen attempts. We share uniforms across policies, so the words may differ.
+ Within a trial for one policy, every selector gets the same ordered list. Smaller budgets use
+  prefixes of that list. Seed and trial identify a row within a family.
+
+    python3 book/saim/ch09/01_main-chapter-code/step_06_pools.py --csv run.csv
+
+
+ Compare the new file to reference/ch09/pools.csv. The 6,144 rows contain 104,448
+  traces including the fresh draws. This is the cost in records of constructing the experiment. A
+ deployed selector pays for the part it uses. The fresh draw and unseen suffix of a list never
+  enter its decision.</div></details>
+</section>
+
+<section id="p305" class="sheet">
+<div class="line toolbar"><a href="#p305">Page 279</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=305">PDF ↗</a>
+<button data-zoom="../../sheets/p305.webp" data-title="Page 279 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 279. Text follows below." src="../../sheets/p305.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.23.webp" data-title="Figure 9.23 · Which correct answer was returned?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.23</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How often did each rule find the answer?
+
+Start with the SFT policy and the first four records on each list. Give both the words and the
+work a mark after selection. Independently audit every attempt for coverage.
+
+  SFT       any      V    all  tries calls  units
+  limit n=4
+  vote    0.9517 0.6372 0.4854  4.00  0.00  28.07
+  count   0.9517 0.8936 0.6821  4.00  4.00  32.07
+  strict  0.9517 0.9517 0.7246  4.00  4.00  32.07
+  orm     0.9517 0.9258 0.7065  4.00  4.00  32.07
+  last    0.9517 0.9258 0.7065  4.00 12.00  40.07
+  least   0.9517 0.9517 0.8770  4.00 12.00  40.07
+  product 0.9517 0.9458 0.8770  4.00 12.00  40.07
+
+
+
+                                                                                             All valid      Words
+
+       Vote                                                               994        1305
+
+
+     Count                                                              1397        1830
+
+
+    ORM                                                              1447        1896
+
+
+        Strict                                                              1484        1949
+
+
+  Minimum                                                              1796        1949
+
+
+    Product                                                              1796        1937
+
+            0            512          1024          1536          2048
+
+Figure 9.23. MEASURED  Same four SFT attempts on each of 2,048 lists. Dark segments count fully
+valid plays. Light extensions add correct words with a bad note.
+
+Of 2,048 lists, 1,949 contained an M. The vote missed 644 available solutions, the count head
+missed 119 and the ORM missed 53. The final-step score makes the same decisions as the
+ORM. This equality costs an extra eight logical scores per list under our accounting.
+
+The strict checker and the minimum each returned a correct answer on all 1,949 covered
+lists. On 312 of them the first correct answer contained a bad note even though a fully valid
+alternative was available. The minimum rescued all 312.  Its success as a process selector
+follows from its ordering on eight particular traces.
+
+The product and the minimum each returned a fully valid record on the same 1,796 lists. On
+twelve other lists the product chose an echo over an available M3. Checking only the process
+would hide those twelve losses. Checking only the words would hide the 312 improvements
+over the strict checker.</div></details>
+</section>
+
+<section id="p306" class="sheet">
+<div class="line toolbar"><a href="#p306">Page 280</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=306">PDF ↗</a>
+<button data-zoom="../../sheets/p306.webp" data-title="Page 280 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 280. Text follows below." src="../../sheets/p306.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.24.webp" data-title="Figure 9.24 · A finite sample can reverse the comparison"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.24</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Separate a policy change from a selection change
+
+Each row below fixes a generator. Read fresh for the single-draw measurement, any@4 for
+coverage and the remaining columns for the returned answer. Read count on the left as a
+training reward and at the top as a selection rule.
+
+  policy    fresh  any@4   vote   count     ORM   least product
+  SFT      0.5386  0.9517  0.6372  0.8936  0.9258  0.9517  0.9458
+  count    0.7637  0.9966  0.9170  0.7534  0.9199  0.9966  0.9878
+  strict   0.8188  0.9980  0.9512  0.9404  0.9795  0.9980  0.9966
+
+
+The count-trained policy illustrates a sampling trap. The fresh column gives 76.37%. Ranking
+four candidates with the same count head gives 75.34%. Has the extra search reduced expected
+success? Our tree lets us check.
+
+                      Sampled                                       Exact
+
+       78
+
+
+
+       77
+
+
+
+       76
+
+
+
+       75
+             One             Count, 4 draws            One             Count, 4 draws
+
+Figure 9.24. MEASURED   Count-trained policies. Compare one draw with the highest count score
+among four. The sampled percent correct falls, but the exact mean over the same 16 policies rises.
+
+
+For seed i, insert its own final mi = pM,i and di = pD,i in the exact count law. Average after
+the nonlinear calculation.
+
+        1                                           1
+    X (1 −di)4 −(1 −di −mi)4 = 0.77391,  X mi = 0.76113.
+        16                                          16
+                      i                                                                                  i
+
+For these 16 trained policies, ranking four replies improves expected success even though the
+sampled rates suggested a loss. Summing over lists removes evaluation noise. Differences
+among the trained policies remain.
+
+For a fixed selector s, let SN(p, s) denote its chance of returning a legal answer. One useful
+decomposition is
+
+                 SN(p, s) −qM =  pM −qM  + SN(p, s) −pM  .
+                                                   policy|  at{zone draw}      search|    at {zfixed policy}
+
+The second term depends on p. A search gain measured under SFT need not travel to the
+trained policy.</div></details>
+</section>
+
+<section id="p307" class="sheet">
+<div class="line toolbar"><a href="#p307">Page 281</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=307">PDF ↗</a>
+<button data-zoom="../../sheets/p307.webp" data-title="Page 281 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 281. Text follows below." src="../../sheets/p307.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Pair decisions on the same attempt list
+
+  For a selector s let Uit(s) be the indicator of a successful return in trial t of seed i. Choose
+   either V or A3 as the target before comparing s to s′. Treat seeds as independent blocks.
+  Average within each seed, then divide the sample deviation of block means by four for the SE.
+
+
+                1                                           1                           sPi(Di −b∆)2 .         Di =      X [Uit(s) −Uit(s′)],                X Di,   =               128                b∆= 16                bse        16 · 15
+                                  t                                                  i
+
+
+
+   Listing 9.14. Reject missing or duplicated trials before comparing two selectors.
+
+ 97  def contrast(rows, left, right, col):
+ 98      by_seed = {s:[] for s in SEEDS}
+ 99      expected = {(s,i) for s in SEEDS for i in range(TRIALS)}
+100      keys = {(s,i) for _,s,i,_,_ in rows}
+101      if keys != expected or len(rows) != len(keys) or len({r[0] for r in
+               rows}) != 1:
+102          raise ValueError(&#34;incomplete matched blocks&#34;)
+103      for _,s,_,_,pool in rows:
+104          diff = evaluate(pool,left,n=4)[col]-evaluate(pool,right,n=4)[col]
+105          by_seed[s].append(diff)
+106      delta = [fmean(x) for x in by_seed.values()]
+107      return fmean(delta),stdev(delta)/sqrt(len(delta))
+
+
+     SFT paired at n=4       delta        SE
+     least - orm     V    +0.025879  0.004769
+     least - product V    +0.005859  0.001128
+     least - strict  all  +0.152344  0.006009
+
+
+  For SFT, minimum minus ORM gives 2.59 percentage points of final success with an estimated
+  standard error of 0.48 points. Minimum minus strict gives 15.23 points of full-process success
+  with a standard error of 0.60. The first contrast changes supervision and ranking features.
+  The second asks whether consulting the work changes which correct answer we keep.
+
+
+
+     K E Y  I D E A
+
+     There is one sky prompt. Our sixteen blocks estimate variation from fresh lists for that
+     prompt. For a population of tasks draw new prompts and pair methods within prompt.
+        If one trained policy supplies many completions, those completions do not constitute
+     independent repetitions of training.
+
+
+  With several prompts, coverage is the fraction with at least one correct candidate. Average
+  the prompt-specific 1 −(1 −mx)N. For N &gt; 1 its slope N(1 −mx)N−1 decreases strictly.
+  Using the overall mean overstates coverage if rates vary.</div></details>
+</section>
+
+<section id="p308" class="sheet">
+<div class="line toolbar"><a href="#p308">Page 282</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=308">PDF ↗</a>
+<button data-zoom="../../sheets/p308.webp" data-title="Page 282 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 282. Text follows below." src="../../sheets/p308.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.25.webp" data-title="Figure 9.25 · More attempts, different winners"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.25</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>When more candidates hurt
+
+Use the exact law for every list length from one to sixteen under SFT. The plot separates the
+chance of drawing an acceptable answer from the ability to recognize one.
+
+
+                                                                            Coverage
+
+            1
+
+                                                ORM
+               .9
+
+                                                                           Vote
+
+               .8
+                                                                        Count
+
+               .7
+
+
+               .6
+
+
+               .5
+             1   2      4      6      8      10     12     14     16
+
+
+                                      Attempts N
+
+Figure 9.25. Exact SFT probability of returning the right words. Strict and minimum attain coverage.
+The final step and ORM coincide. The count head peaks at five draws.
+
+
+  exact SFT    V@1     V@2     V@4     V@8    V@16  all@4
+  vote      0.53487 0.53487 0.64553 0.74450 0.84974 0.48415
+  count     0.53487 0.76513 0.89232 0.86802 0.75626 0.66924
+  strict    0.53487 0.78365 0.95319 0.99781 1.00000 0.71489
+  orm       0.53487 0.77439 0.92970 0.96709 0.96865 0.69727
+  last      0.53487 0.77439 0.92970 0.96709 0.96865 0.69727
+  least     0.53487 0.78365 0.95319 0.99781 1.00000 0.87139
+  product   0.53487 0.78018 0.94741 0.99559 0.99992 0.87139
+
+
+At sixteen draws the strict probability rounds to one at five decimals. It is still possible to miss
+M every time. The count head peaks at five draws. Write a = 1 −qD and b = a −qM. The
+gain from N to N + 1 is (1 −b)bN −(1 −a)aN. It changes sign between N = 4 and N = 5
+and stays negative since b/a &lt; 1.
+
+A useful diagnostic takes two limits. If p has a unique mode, the vote converges to it as N
+grows. A pointwise selector with a finite score range settles on its highest occupied level,
+retaining the relative masses within that level. On this menu the vote converges to M, the
+count head to D, and the outcome classifier to a mixture of the two. No model parameter
+moved while these accuracies changed.</div></details>
+</section>
+
+<section id="p309" class="sheet">
+<div class="line toolbar"><a href="#p309">Page 283</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=309">PDF ↗</a>
+<button data-zoom="../../sheets/p309.webp" data-title="Page 283 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 283. Text follows below." src="../../sheets/p309.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.26.webp" data-title="Figure 9.26 · How many answers fit in the wallet?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.26</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which comparison survives a common bill?
+
+Compare the same SFT streams with a limit of 64 units. Every method starts at the first draw.
+A rule can spend only on an affordable prefix of that list. The columns give coverage, final
+and full-process accuracy, then mean attempts, scoring calls and total units.
+
+  limit cap=64
+  vote    0.9980 0.7559 0.5801  8.86  0.00  62.21
+  count   0.9951 0.8774 0.6699  7.00  7.00  56.13
+  strict  0.9951 0.9951 0.7583  7.00  7.00  56.13
+  orm     0.9951 0.9609 0.7349  7.00  7.00  56.13
+  last    0.9907 0.9585 0.7324  6.00 18.00  60.11
+  least   0.9907 0.9907 0.9614  6.00 18.00  60.11
+  product 0.9907 0.9858 0.9614  6.00 18.00  60.11
+  early   0.9951 0.9951 0.7583 1.8921 1.8921 15.1763
+
+
+
+
+             Vote                                                                   62.21
+
+
+
+                Strict                                                                   56.13
+
+
+
+        Minimum                                                                   60.11
+
+
+
+               Early                                                                   15.18
+
+                  0             16            32            48            64
+
+Figure 9.26. MEASURED  Mean cost on 2,048 SFT lists with a 64-unit limit. Dark segments include
+words, stops and notes. Light segments add scoring. Early exit stops at the first strict pass.
+
+The strict checker can afford seven tries and the process head six on every observed list here.
+Strict finds nine more correct answers in 2,048 trials. Minimum keeps 416 more fully valid
+records. Early exit preserves the strict winner on each list, cutting mean expense from 56.13
+to 15.18 units.
+
+  limit cap=32
+  vote    0.9517 0.6372 0.4854  4.00  0.00  28.07
+  count   0.9004 0.8623 0.6562  3.00  3.00  24.05
+  strict  0.9004 0.9004 0.6851  3.00  3.00  24.05
+  orm     0.9004 0.8809 0.6704  3.00  3.00  24.05
+  last    0.8994 0.8809 0.6704  3.00  9.00  30.04
+  least   0.8994 0.8994 0.7983  3.00  9.00  30.04
+  product 0.8994 0.8955 0.7983  3.00  9.00  30.04
+  early   0.9004 0.9004 0.6851 1.7144 1.7144 13.7490
+
+
+At 32 units the mean attempt count for the minimum prints as 3.00. Two lists actually stop
+after two attempts. Two echoes cost 22 units and leave only ten. A third attempt must reserve
+eleven. Saving the individual draws lets us diagnose a difference that disappears on rounding.</div></details>
+</section>
+
+<section id="p310" class="sheet">
+<div class="line toolbar"><a href="#p310">Page 284</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=310">PDF ↗</a>
+<button data-zoom="../../sheets/p310.webp" data-title="Page 284 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 284. Text follows below." src="../../sheets/p310.webp" loading="lazy">
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:27.7582%;top:5.833%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:67.5057%;top:32.4445%;width:2.616%;height:1.1707%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:43.3009%;top:39.7905%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:93.2967%;top:41.7633%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:16.3678%;top:50.4938%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:43.8414%;top:52.4666%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.27.webp" data-title="Figure 9.27 · How many of the 500 MATH problems were solved?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.27</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Read the denominator in a published search curve
+
+When Lightman et al. [26, Fig. 3, App. C] compared outcome and process supervision on
+MATH, the large-model experiment used 500 held-out problems and 1,860 sampled solutions
+per problem. The horizontal axis varied how many complete attempts each selector could
+inspect. The published comparison used reranking. It did not expand our prefix tree.
+
+
+
+               Vote                                            348
+
+
+
+          Outcome                                             362
+
+
+
+              Process                                                 391
+
+
+                    0          100         200         300         400         500
+
+Figure 9.27. EXTERNAL   Large-model results from Lightman et al. [26, Fig. 3] at the full budget of
+1,860 candidates per problem. Length represents solved count out of 500.
+
+
+The filtered data contain about 800,000 human step labels on 75,000 solutions. In phase two,
+labeling ended at the first negative step [26, Apps. B, D]. The PRM multiplied the probabilities
+of a positive or neutral judgment at each step. Taking their minimum instead gave 77.6% [26,
+App. F, Table 4]. Our reversal on two traces cannot predict which rule wins on MATH.
+
+Three details matter for reading the figure.  First, the smaller budgets through 1,000 use
+subsamples of the same solution pools. Second, best-of-500 appears in a separate small-model
+comparison [26, Fig. 4a]. Third, the large outcome model trained on 100 uniform draws per
+problem, disjoint from the process data [26, Sec. 3]. The 29 extra problems solved measure a
+difference between trained selectors. They do not isolate the effect of changing a loss.
+
+With only the two marginal counts we cannot reconstruct a paired standard error. A gain
+of 29 could mean 29 new wins and no losses, or 49 new wins and 20 losses. Their paired
+variances differ.</div></details>
+</section>
+
+<section id="p311" class="sheet">
+<div class="line toolbar"><a href="#p311">Page 285</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=311">PDF ↗</a>
+<button data-zoom="../../sheets/p311.webp" data-title="Page 285 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 285. Text follows below." src="../../sheets/p311.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:34.4829%;top:23.3095%;width:2.616%;height:1.1707%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:72.1547%;top:23.3095%;width:2.616%;height:1.1707%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:83.0341%;top:50.2514%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:16.1144%;top:58.9819%;width:2.823%;height:1.256%"></a><a href="../../ch09/3/index.html#p293" aria-label="How do three local scores become one ranking? · PDF page 293" title="How do three local scores become one ranking? · PDF page 293" style="left:76.7713%;top:60.8132%;width:3.486%;height:1.7721%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/table-9.1.webp" data-title="Table 9.1 · Two stages of aggregation on MATH500"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 9.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which scores are being combined?
+
+A step model can rank one trace. A vote can combine many traces for the same answer.  If a(t)
+extracts an answer and s(t) is a nonnegative weight, these rules optimize different quantities.
+
+                  a(ti⋆),    i⋆= arg max s(ti)  and   arg max X   s(ti).
+                                                          i                      a
+                                                                                                              i: a(ti)=a
+
+Two solutions of weight 0.4 each can outvote one of weight 0.7. Retaining duplicate occurrences
+is part of this decision. Break ties by first occurrence as before.
+
+Table 9.1. EXTERNAL   Accuracy in percent. Compare rows within one generator and one candidate
+budget. Sources are Wang et al. [52, Secs. 3.4, 4, Table 1] and Luo et al. [30, Sec. 4, Table 1].
+
+Generator             Draws           Decision                            Solved (%)
+
+DeepSeek-67B            256         Outcome rank                             45.3
+
+                        256          Process rank                              47.0
+
+                        256           Process-weighted vote                      48.1
+
+Gemini Pro               64          Vote                                      67.2
+
+                         64         OmegaPRM-weighted vote                 69.4
+
+
+For the MetaMATH-tuned DeepSeek-67B the table averages three groups of 256 solutions
+per problem. Math-Shepherd uses the minimum step score for verification. Its 48.1% includes
+a second aggregation across answers. The separate GSM8K change from 77.9% to 84.1%
+with Mistral-7B concerns greedy evaluation after additional policy training [52, Table 2].
+For math-tuned Gemini Pro, OmegaPRM weights each vote by the product of step scores.
+Weighting gains 2.2 points at 64 draws. A comparison to the generator’s roughly 51% would
+also change the sampling budget.
+
+Snell et al. [47, Sec. 5.1, App. E] trained with continuation values and found the last step
+useful for scoring a solution before pooling weights by answer. Equation (9.2) explains why a
+rule for combining local checks can fail on forecasts of final success.</div></details>
+</section>
+
+<section id="p312" class="sheet">
+<div class="line toolbar"><a href="#p312">Page 286</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=312">PDF ↗</a>
+<button data-zoom="../../sheets/p312.webp" data-title="Page 286 · Did the policy improve, or did search help?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 286. Text follows below." src="../../sheets/p312.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:74.7766%;top:26.7321%;width:1.526%;height:1.1709%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:82.6711%;top:38.0239%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.28.webp" data-title="Figure 9.28 · Averaging accuracy and voting on the same draws"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.28</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which axis moved?
+
+Chapter 8 reported two AIME results for DeepSeek-R1-Zero. Which change reflects further
+training and which reflects a larger decoding budget? Check both what varied across points
+and how each point combined the responses.
+
+
+                                      Grade each                     Average 16 bits
+
+
+       16 replies
+       per question
+
+
+                                    Choose by vote                  Grade one answer
+
+
+Figure 9.28. EXTERNAL  Two reductions used in the R1-Zero training plot [8, Fig. 2]. The order of
+grading and aggregation changes the estimand.
+
+
+In the AIME 2024 training plot, the horizontal axis counts training steps. One curve grades
+16 responses per question and averages the verdicts to estimate pass@1. The other forms a
+consensus over 16 responses and grades that answer. The reported rise from 15.6% to 71.0%
+concerns pass@1. Table 2 reports 86.7% with consensus over 64 responses [8, Sec. 2.2.4,
+Fig. 2 and Table 2]. That result uses a different decoding budget.
+
+
+
+   K E Y  I D E A
+
+  To measure a policy, draw once from it. To measure coverage, inspect every candidate.
+  To measure selection, audit the chosen record. To measure efficiency, charge for the
+   candidates and prefixes that did not survive. Record which of these experiments produced
+   each point on a curve.
+
+
+
+Who gets to mark the next worksheet?
+
+Our saved lists let us change the judge while keeping the question and the candidates fixed.
+In Chapter 10 another model sees the answers without their inventory notes. We keep the
+complete worksheets to audit both the chosen answer and the work that accompanies it.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 9.6</div>
+<h2>step_06_pools.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch09/01_main-chapter-code/step_06_pools.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Replay matched candidate lists at equal counts and equal cost limits."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">factorial</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">prod</span><span class="p">,</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span><span class="p">,</span> <span class="n">stdev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_traces</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">trace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">policies</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_search</span><span class="w"> </span><span class="kn">import</span> <span class="n">CALLS</span><span class="p">,</span> <span class="n">choose</span><span class="p">,</span> <span class="n">generation</span><span class="p">,</span> <span class="n">law</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_limits</span><span class="w"> </span><span class="kn">import</span> <span class="n">take</span>
+
+<span class="n">ARMS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"SFT"</span><span class="p">,</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">)</span>
+<span class="n">SEEDS</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">TRIALS</span> <span class="o">=</span> <span class="mi">128</span>
+<span class="n">SIZES</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">16</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+    <span class="n">letter</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choices</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">p</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">letter</span><span class="o">+</span><span class="p">(</span><span class="s2">"4"</span> <span class="k">if</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">.75</span> <span class="k">else</span> <span class="s2">"3"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">study</span><span class="p">():</span>
+    <span class="n">trained</span> <span class="o">=</span> <span class="n">policies</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="n">ARMS</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">Q</span> <span class="k">if</span> <span class="n">arm</span> <span class="o">==</span> <span class="s2">"SFT"</span> <span class="k">else</span> <span class="n">trained</span><span class="p">[</span><span class="n">arm</span><span class="p">,</span><span class="n">seed</span><span class="p">]</span>
+            <span class="n">fresh</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fresh:</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">stream</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pool:</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">trial</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">TRIALS</span><span class="p">):</span>
+                <span class="n">one</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">fresh</span><span class="p">)</span>
+                <span class="n">pool</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">draw</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">stream</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+                <span class="k">yield</span> <span class="n">arm</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">trial</span><span class="p">,</span><span class="n">one</span><span class="p">,</span><span class="n">pool</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="s2">"w"</span><span class="p">,</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"policy"</span><span class="p">,</span><span class="s2">"seed"</span><span class="p">,</span><span class="s2">"trial"</span><span class="p">,</span><span class="s2">"fresh"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"draw</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">))])</span>
+        <span class="k">for</span> <span class="n">arm</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">trial</span><span class="p">,</span><span class="n">one</span><span class="p">,</span><span class="n">pool</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+            <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">arm</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">trial</span><span class="p">,</span><span class="n">one</span><span class="p">,</span><span class="o">*</span><span class="n">pool</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">vote_exact</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"empty vote"</span><span class="p">)</span>
+    <span class="c1"># Multinomial probability of each count vector, in M O I D order.</span>
+    <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">m</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">m</span><span class="o">-</span><span class="n">o</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+                <span class="n">k</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">o</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">n</span><span class="o">-</span><span class="n">m</span><span class="o">-</span><span class="n">o</span><span class="o">-</span><span class="n">i</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">m</span> <span class="o">!=</span> <span class="nb">max</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+                    <span class="k">continue</span>
+                <span class="n">mass</span> <span class="o">=</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">*</span><span class="n">prod</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">a</span><span class="o">/</span><span class="n">factorial</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">k</span><span class="p">))</span>
+                <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">mass</span><span class="o">/</span><span class="n">k</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">terms</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">exact</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">rule</span> <span class="o">==</span> <span class="s2">"vote"</span><span class="p">:</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="n">vote_exact</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">hit</span><span class="p">,</span><span class="mf">.75</span><span class="o">*</span><span class="n">hit</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">law</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">rule</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">w</span><span class="p">[</span><span class="s2">"M4"</span><span class="p">]</span><span class="o">+</span><span class="n">w</span><span class="p">[</span><span class="s2">"M3"</span><span class="p">],</span><span class="n">w</span><span class="p">[</span><span class="s2">"M4"</span><span class="p">]</span>
+
+
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">audit</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">outcome</span><span class="p">(</span><span class="n">t</span><span class="p">),</span><span class="nb">int</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">steps</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">cap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">early</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">n</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">cap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"specify exactly one limit"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cap</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">early</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid fixed count"</span><span class="p">)</span>
+        <span class="n">kept</span> <span class="o">=</span> <span class="n">pool</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span>
+        <span class="n">spent</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">generation</span><span class="p">,</span><span class="n">kept</span><span class="p">))</span><span class="o">+</span><span class="n">CALLS</span><span class="p">[</span><span class="n">rule</span><span class="p">]</span><span class="o">*</span><span class="n">n</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">kept</span><span class="p">,</span><span class="n">spent</span> <span class="o">=</span> <span class="n">take</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="n">rule</span><span class="p">,</span><span class="n">cap</span><span class="p">,</span><span class="n">early</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">kept</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"empty search"</span><span class="p">)</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">choose</span><span class="p">(</span><span class="n">kept</span><span class="p">,</span><span class="n">rule</span><span class="p">)</span>
+    <span class="n">cover</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">any</span><span class="p">(</span><span class="n">audit</span><span class="p">(</span><span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">kept</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">cover</span><span class="p">,</span><span class="o">*</span><span class="n">audit</span><span class="p">(</span><span class="n">best</span><span class="p">),</span><span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">),</span><span class="nb">len</span><span class="p">(</span><span class="n">kept</span><span class="p">)</span><span class="o">*</span><span class="n">CALLS</span><span class="p">[</span><span class="n">rule</span><span class="p">],</span><span class="n">spent</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">evaluate</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="n">rule</span><span class="p">,</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">pool</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">fmean</span><span class="p">(</span><span class="n">col</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">contrast</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">col</span><span class="p">):</span>
+    <span class="n">by_seed</span> <span class="o">=</span> <span class="p">{</span><span class="n">s</span><span class="p">:[]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">}</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">{(</span><span class="n">s</span><span class="p">,</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">SEEDS</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">TRIALS</span><span class="p">)}</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="p">{(</span><span class="n">s</span><span class="p">,</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">keys</span> <span class="o">!=</span> <span class="n">expected</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">})</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"incomplete matched blocks"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">pool</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">diff</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="n">left</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">)[</span><span class="n">col</span><span class="p">]</span><span class="o">-</span><span class="n">evaluate</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="n">right</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">)[</span><span class="n">col</span><span class="p">]</span>
+        <span class="n">by_seed</span><span class="p">[</span><span class="n">s</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span>
+    <span class="n">delta</span> <span class="o">=</span> <span class="p">[</span><span class="n">fmean</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">by_seed</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="k">return</span> <span class="n">fmean</span><span class="p">(</span><span class="n">delta</span><span class="p">),</span><span class="n">stdev</span><span class="p">(</span><span class="n">delta</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">delta</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="n">a</span><span class="p">:[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span><span class="p">]</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ARMS</span><span class="p">}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy    fresh  any@4   vote   count     ORM   least product"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">arm</span><span class="p">,</span><span class="n">group</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">fmean</span><span class="p">(</span><span class="n">audit</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">3</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">group</span><span class="p">)]</span>
+        <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">summary</span><span class="p">(</span><span class="n">group</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"vote"</span><span class="p">,</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"orm"</span><span class="p">,</span><span class="s2">"least"</span><span class="p">,</span><span class="s2">"product"</span><span class="p">):</span>
+            <span class="n">values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">summary</span><span class="p">(</span><span class="n">group</span><span class="p">,</span><span class="n">rule</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">arm</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"SFT       any      V    all  tries calls  units"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">options</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span><span class="nb">dict</span><span class="p">(</span><span class="n">cap</span><span class="o">=</span><span class="mi">32</span><span class="p">),</span><span class="nb">dict</span><span class="p">(</span><span class="n">cap</span><span class="o">=</span><span class="mi">64</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"limit"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">options</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+        <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">CALLS</span><span class="p">:</span>
+            <span class="n">a</span><span class="p">,</span><span class="n">v</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">l</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">u</span> <span class="o">=</span> <span class="n">summary</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"SFT"</span><span class="p">],</span><span class="n">rule</span><span class="p">,</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rule</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">g</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">l</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">u</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"cap"</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="n">summary</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"SFT"</span><span class="p">],</span><span class="s2">"strict"</span><span class="p">,</span><span class="n">early</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="o">**</span><span class="n">options</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"early  "</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">vals</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"SFT paired at n=4       delta        SE"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">other</span><span class="p">,</span><span class="n">j</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"orm"</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="s2">"product"</span><span class="p">,</span><span class="mi">1</span><span class="p">),(</span><span class="s2">"strict"</span><span class="p">,</span><span class="mi">2</span><span class="p">)]:</span>
+        <span class="n">d</span><span class="p">,</span><span class="n">se</span> <span class="o">=</span> <span class="n">contrast</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"SFT"</span><span class="p">],</span><span class="s2">"least"</span><span class="p">,</span><span class="n">other</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"least - </span><span class="si">{</span><span class="n">other</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="p">(</span><span class="s1">'V'</span><span class="p">,</span><span class="s1">'all'</span><span class="p">)[</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">+10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">se</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"exact SFT    V@1     V@2     V@4     V@8    V@16  all@4"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">CALLS</span><span class="p">:</span>
+        <span class="n">ys</span> <span class="o">=</span> <span class="p">[</span><span class="n">exact</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span><span class="n">rule</span><span class="p">,</span><span class="n">n</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">SIZES</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">rule</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">7.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">ys</span><span class="p">,</span><span class="n">exact</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span><span class="n">rule</span><span class="p">,</span><span class="mi">4</span><span class="p">)[</span><span class="mi">1</span><span class="p">])))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--csv"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">study</span><span class="p">())</span>
+    <span class="n">report</span><span class="p">(</span><span class="n">records</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">csv</span><span class="p">:</span>
+        <span class="n">save</span><span class="p">(</span><span class="n">records</span><span class="p">,</span><span class="n">args</span><span class="o">.</span><span class="n">csv</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">policy    fresh  any@4   vote   count     ORM   least product
+SFT      0.5386  0.9517  0.6372  0.8936  0.9258  0.9517  0.9458
+count    0.7637  0.9966  0.9170  0.7534  0.9199  0.9966  0.9878
+strict   0.8188  0.9980  0.9512  0.9404  0.9795  0.9980  0.9966
+SFT       any      V    all  tries calls  units
+limit n=4
+vote    0.9517 0.6372 0.4854  4.00  0.00  28.07
+count   0.9517 0.8936 0.6821  4.00  4.00  32.07
+strict  0.9517 0.9517 0.7246  4.00  4.00  32.07
+orm     0.9517 0.9258 0.7065  4.00  4.00  32.07
+last    0.9517 0.9258 0.7065  4.00 12.00  40.07
+least   0.9517 0.9517 0.8770  4.00 12.00  40.07
+product 0.9517 0.9458 0.8770  4.00 12.00  40.07
+limit cap=32
+vote    0.9517 0.6372 0.4854  4.00  0.00  28.07
+count   0.9004 0.8623 0.6562  3.00  3.00  24.05
+strict  0.9004 0.9004 0.6851  3.00  3.00  24.05
+orm     0.9004 0.8809 0.6704  3.00  3.00  24.05
+last    0.8994 0.8809 0.6704  3.00  9.00  30.04
+least   0.8994 0.8994 0.7983  3.00  9.00  30.04
+product 0.8994 0.8955 0.7983  3.00  9.00  30.04
+early   0.9004 0.9004 0.6851 1.7144 1.7144 13.7490
+limit cap=64
+vote    0.9980 0.7559 0.5801  8.86  0.00  62.21
+count   0.9951 0.8774 0.6699  7.00  7.00  56.13
+strict  0.9951 0.9951 0.7583  7.00  7.00  56.13
+orm     0.9951 0.9609 0.7349  7.00  7.00  56.13
+last    0.9907 0.9585 0.7324  6.00 18.00  60.11
+least   0.9907 0.9907 0.9614  6.00 18.00  60.11
+product 0.9907 0.9858 0.9614  6.00 18.00  60.11
+early   0.9951 0.9951 0.7583 1.8921 1.8921 15.1763
+SFT paired at n=4       delta        SE
+least - orm     V    +0.025879  0.004769
+least - product V    +0.005859  0.001128
+least - strict  all  +0.152344  0.006009
+exact SFT    V@1     V@2     V@4     V@8    V@16  all@4
+vote      0.53487 0.53487 0.64553 0.74450 0.84974 0.48415
+count     0.53487 0.76513 0.89232 0.86802 0.75626 0.66924
+strict    0.53487 0.78365 0.95319 0.99781 1.00000 0.71489
+orm       0.53487 0.77439 0.92970 0.96709 0.96865 0.69727
+last      0.53487 0.77439 0.92970 0.96709 0.96865 0.69727
+least     0.53487 0.78365 0.95319 0.99781 1.00000 0.87139
+product   0.53487 0.78018 0.94741 0.99559 0.99992 0.87139
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch09/5/index.html"><small>← Section 9.5</small>What can we buy with another prediction?</a>
+<a href="../../ch09/exercises/index.html"><small>Chapter 9 →</small>Exercises</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

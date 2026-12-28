@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changes when we reverse a pair? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 3 sections</summary>
+<a href="../../ch03/index.html">Chapter overview</a>
+<a href="../../ch03/1/index.html">3.1 What did the reader choose?</a><a href="../../ch03/2/index.html">3.2 From comparisons to a ranking</a><a href="../../ch03/3/index.html">3.3 Fitting a two-parameter reward model</a><a href="../../ch03/4/index.html">3.4 What changes when we reverse a pair?</a><a href="../../ch03/5/index.html">3.5 Does the scorer generalize to new pairs?</a><a href="../../ch03/6/index.html">3.6 How many candidates should we draw?</a><a href="../../ch03/exercises/index.html"> Exercises</a><a href="../../ch03/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch03/index.html">Chapter 3<br>Reward models</a>
+<a class="part"  href="../../ch03/1/index.html"><b>3.1</b>What did the reader choose?</a><a class="part"  href="../../ch03/2/index.html"><b>3.2</b>From comparisons to a ranking</a><a class="part"  href="../../ch03/3/index.html"><b>3.3</b>Fitting a two-parameter reward model</a><a class="part" aria-current="page" href="../../ch03/4/index.html"><b>3.4</b>What changes when we reverse a pair?</a><a class="part"  href="../../ch03/5/index.html"><b>3.5</b>Does the scorer generalize to new pairs?</a><a class="part"  href="../../ch03/6/index.html"><b>3.6</b>How many candidates should we draw?</a><a class="part"  href="../../ch03/exercises/index.html">Exercises</a><a class="part"  href="../../ch03/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/selection.html">Open lab 3 ↗</a>
+<a href="#program">Program 3.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=90">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch03/4/index.html">
+<div class="eyebrow">Section 3.4</div>
+<h1>What changes when we reverse a pair?</h1>
+<p class="sub">Differentiate the sky ranking and reverse the pair.</p>
+<div class="inline section-links">
+<a href="../../labs/selection.html">Lab 3 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p90" class="sheet">
+<div class="line toolbar"><a href="#p90">Page 64</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=90">PDF ↗</a>
+<button data-zoom="../../sheets/p90.webp" data-title="Page 64 · What changes when we reverse a pair?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 64. Text follows below." src="../../sheets/p90.webp" >
+<a href="../../ch01/3/index.html#p33" aria-label="What does each training record say? · PDF page 33" title="What does each training record say? · PDF page 33" style="left:92.8906%;top:8.3437%;width:3.5473%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.8.webp" data-title="Figure 3.8 · Two ways of displaying the same judgment"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>3.4 What changes when we reverse a pair?
+
+A teacher picks P over T for a child.  If we store T  first, we must record a right win. We can
+test the bookkeeping at two score gaps. The illustrative scores 1.2 and −0.4 in Section 1.3
+give 1.6 in the original order. The fitted head gives log 6 −log 2 = log 3.
+
+                  Probability of a left win
+
+              1
+
+
+
+
+
+                                                                            Original 0.832
+
+               0.5
+
+
+
+
+                                        Swapped 0.168
+
+
+              0
+            −4          −2              0              2              4
+
+                                            Left score minus right score
+
+Figure 3.8.  ILLUSTRATIVE   Changing the order sends (d, p) to (−d, 1 −p). The probability assigned
+to the winning text stays the same.
+
+
+
+
+  WO R K E D E X A M P L E
+
+  At d = 1.6 the predicted chance of a left win is σ(d) ≃0.832018. The loss on this
+   one vote is −log σ(d) ≃0.183901 nats. The derivatives with respect to the two scores
+   are σ(d) −1 ≃−0.167982 and its opposite. Indeed the gap changes by hL −hR in
+   direction (hL, hR), so the loss derivative is (σ(d) −1)(hL −hR). It is zero along (1, 1)
+   and 2(σ(d) −1) along (1, −1).
+
+
+How often does the child get M? Under free sampling from π4 the chance is 0.026509. Restrict
+the draw to {M, O} and evaluate Sc at the same SFT weights. The chance becomes
+
+                 π4(M | c)
+                      = σ(Sc(M) −Sc(O)) ≃0.644892.
+             π4(M | c) + π4(O | c)
+
+The fitted probability that a judge chooses M in a decisive comparison is 0.75. Both binary
+experiments use a sigmoid. In one the log odds are a difference of sequence log probabilities.
+In the other they are a difference of rewards.</div></details>
+</section>
+
+<section id="p91" class="sheet">
+<div class="line toolbar"><a href="#p91">Page 65</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=91">PDF ↗</a>
+<button data-zoom="../../sheets/p91.webp" data-title="Page 65 · What changes when we reverse a pair?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 65. Text follows below." src="../../sheets/p91.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Move the label with the text
+
+ Let z = 1 mean a left win and z = 0 a right win. For one vote write ℓ(d, z) = A(d) −zd.
+ There are two operations people call reversal.
+
+              Swap columns and carry the label  ℓ(−d, 1 −z) = ℓ(d, z),
+
+                       Change the winner only  ℓ(d, 0) −ℓ(d, 1) = d.
+
+ The first identity follows from A(−d) = A(d) −d. After a swap the derivative with respect to
+  the new left score changes sign. The feature difference changes sign as well, so the gradient
+ with respect to w is unchanged. Flipping only the label of a left win adds ve to that vote’s
+ weight gradient.
+
+
+  Listing 3.7. Perturb the left score while holding the right score fixed.
+
+19  def check(left, right, wins, h=1e-5):
+20      sign = 1 if wins else -1
+21      d = left - right
+22      def loss(z):
+23          return softplus(-sign*z)
+24      slope = -sign * sigmoid(-sign*d)
+25      numeric = (loss(d+h) - loss(d-h)) / (2*h)
+26      assert abs(slope - numeric) &lt; 1e-9
+27      return sigmoid(d), loss(d), slope, numeric
+
+
+    left/right   p(left)   loss    d-left   numeric
+    survey M/O   0.83202  0.18390 -0.16798 -0.16798
+    swap O/M     0.16798  0.18390  0.16798  0.16798
+    flip M/O     0.83202  1.78390  0.83202  0.83202
+    fit M/O      0.75000  0.28768 -0.25000 -0.25000
+
+
+ The first two rows describe the same judgment. In the third, the teacher chooses the technical
+  answer. The model has made a confident mistake. The last row uses the fitted weights with
+  the original judgment.
+
+
+ Why check the derivative as well as the loss?
+
+ The numerical column uses [ℓ(d+ h, z) −ℓ(d−h, z)]/(2h) with h = 10−5. At zero both labels
+  give loss log 2. A test of the initial loss alone would miss a complete inversion of the labels.
+ The two gradients there are −1/2 and 1/2.
+
+ At the fitted gap log 3, one left vote still contributes −1/4 to the gap derivative. Three such
+  contributions cancel the +3/4 from the right vote. A stationary batch can contain many
+ examples with large individual gradients.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 3.4</div>
+<h2>step_04_reverse.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch03/01_main-chapter-code/step_04_reverse.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""The supplied survey numbers and a frozen fitted model."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isclose</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_votes</span><span class="w"> </span><span class="kn">import</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">menu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">sigmoid</span><span class="p">,</span> <span class="n">softplus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_head</span><span class="w"> </span><span class="kn">import</span> <span class="n">fit</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">snapshot</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">frozen</span><span class="p">():</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">REFS</span> <span class="o">/</span> <span class="s2">"ch03/reward.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="s2">"weights"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">saved</span> <span class="o">!=</span> <span class="n">snapshot</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="ow">or</span>
+            <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">isclose</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">fit</span><span class="p">()))):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"incompatible reward head"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">w</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">wins</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">):</span>
+    <span class="n">sign</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">wins</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">left</span> <span class="o">-</span> <span class="n">right</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loss</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">sign</span><span class="o">*</span><span class="n">z</span><span class="p">)</span>
+    <span class="n">slope</span> <span class="o">=</span> <span class="o">-</span><span class="n">sign</span> <span class="o">*</span> <span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="n">sign</span><span class="o">*</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">numeric</span> <span class="o">=</span> <span class="p">(</span><span class="n">loss</span><span class="p">(</span><span class="n">d</span><span class="o">+</span><span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">loss</span><span class="p">(</span><span class="n">d</span><span class="o">-</span><span class="n">h</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">h</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">slope</span> <span class="o">-</span> <span class="n">numeric</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span>
+    <span class="k">return</span> <span class="n">sigmoid</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="n">loss</span><span class="p">(</span><span class="n">d</span><span class="p">),</span> <span class="n">slope</span><span class="p">,</span> <span class="n">numeric</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">frozen</span><span class="p">()</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="s2">"child"</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="s2">"child"</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"left/right   p(left)   loss    d-left   numeric"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">args</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"survey M/O"</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">.4</span><span class="p">,</span> <span class="kc">True</span><span class="p">)),</span>
+                       <span class="p">(</span><span class="s2">"swap O/M"</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="mf">.4</span><span class="p">,</span> <span class="mf">1.2</span><span class="p">,</span> <span class="kc">False</span><span class="p">)),</span>
+                       <span class="p">(</span><span class="s2">"flip M/O"</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">.4</span><span class="p">,</span> <span class="kc">False</span><span class="p">)),</span>
+                       <span class="p">(</span><span class="s2">"fit M/O"</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="kc">True</span><span class="p">))]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">11</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">check</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">)))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">left/right   p(left)   loss    d-left   numeric
+survey M/O   0.83202  0.18390 -0.16798 -0.16798
+swap O/M     0.16798  0.18390  0.16798  0.16798
+flip M/O     0.83202  1.78390  0.83202  0.83202
+fit M/O      0.75000  0.28768 -0.25000 -0.25000
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch03/3/index.html"><small>← Section 3.3</small>Fitting a two-parameter reward model</a>
+<a href="../../ch03/5/index.html"><small>Section 3.5 →</small>Does the scorer generalize to new pairs?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

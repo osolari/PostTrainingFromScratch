@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 10 sections</summary>
+<a href="../../ch10/index.html">Chapter overview</a>
+<a href="../../ch10/1/index.html">10.1 What information came from the judge?</a><a href="../../ch10/2/index.html">10.2 What does one good edit teach?</a><a href="../../ch10/3/index.html">10.3 Does the judge prefer the answer or its position?</a><a href="../../ch10/4/index.html">10.4 Can one set of votes train two different learners?</a><a href="../../ch10/5/index.html">10.5 What if the next judge is the new policy?</a><a href="../../ch10/6/index.html">10.6 Who checks the judge?</a><a href="../../ch10/exercises/index.html"> Exercises</a><a href="../../ch10/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch10/index.html">Chapter 10<br>AI feedback</a>
+<a class="part"  href="../../ch10/1/index.html"><b>10.1</b>What information came from the judge?</a><a class="part"  href="../../ch10/2/index.html"><b>10.2</b>What does one good edit teach?</a><a class="part"  href="../../ch10/3/index.html"><b>10.3</b>Does the judge prefer the answer or its position?</a><a class="part"  href="../../ch10/4/index.html"><b>10.4</b>Can one set of votes train two different learners?</a><a class="part"  href="../../ch10/5/index.html"><b>10.5</b>What if the next judge is the new policy?</a><a class="part"  href="../../ch10/6/index.html"><b>10.6</b>Who checks the judge?</a><a class="part" aria-current="page" href="../../ch10/exercises/index.html">Exercises</a><a class="part"  href="../../ch10/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/judge.html">Open lab 10 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=351">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch10/exercises/index.html">
+<div class="eyebrow">Chapter 10</div>
+<h1>Exercises</h1>
+
+<div class="inline section-links">
+<a href="../../labs/judge.html">Lab 10 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch10/exercises/index.html#p351">10.1 · One pair, three origins</a><a href="../../ch10/solutions/index.html#p354">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p351">10.2 · An invisible correction</a><a href="../../ch10/solutions/index.html#p354">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p351">10.3 · Two kinds of tie</a><a href="../../ch10/solutions/index.html#p354">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p351">10.4 · Condition before or after pooling?</a><a href="../../ch10/solutions/index.html#p354">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p351">10.5 · Twenty uses of two votes</a><a href="../../ch10/solutions/index.html#p354">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p352">10.6 · A step away from the target</a><a href="../../ch10/solutions/index.html#p355">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p352">10.7 · A confident cycle</a><a href="../../ch10/solutions/index.html#p355">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p352">10.8 · Keep the first reference</a><a href="../../ch10/solutions/index.html#p355">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p352">10.9 · Judges who miss the same cases</a><a href="../../ch10/solutions/index.html#p355">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p352">10.10 · The missing second call</a><a href="../../ch10/solutions/index.html#p355">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p353">10.11 · A judge on the gradient path</a><a href="../../ch10/solutions/index.html#p356">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p353">10.12 · Resampling until replies differ</a><a href="../../ch10/solutions/index.html#p356">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p353">10.13 · Did the critique help?</a><a href="../../ch10/solutions/index.html#p356">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p353">10.14 · Which author got the credit?</a><a href="../../ch10/solutions/index.html#p356">Solution</a></div><div class="line"><a href="../../ch10/exercises/index.html#p353">10.15 · A moving examiner</a><a href="../../ch10/solutions/index.html#p356">Solution</a></div></details>
+
+
+<section id="p351" class="sheet">
+<div class="line toolbar"><a href="#p351">Page 325</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=351">PDF ↗</a>
+<button data-zoom="../../sheets/p351.webp" data-title="Page 325 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 325. Text follows below." src="../../sheets/p351.webp" >
+<a href="../../ch10/solutions/index.html#p354" aria-label="Worked solutions · PDF page 354" title="Worked solutions · PDF page 354" style="left:76.5414%;top:20.7444%;width:16.9435%;height:1.4902%"></a><a href="../../ch10/solutions/index.html#p354" aria-label="Worked solutions · PDF page 354" title="Worked solutions · PDF page 354" style="left:76.5414%;top:34.6004%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p354" aria-label="Worked solutions · PDF page 354" title="Worked solutions · PDF page 354" style="left:76.5414%;top:48.4565%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p354" aria-label="Worked solutions · PDF page 354" title="Worked solutions · PDF page 354" style="left:76.5414%;top:62.5953%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p354" aria-label="Worked solutions · PDF page 354" title="Worked solutions · PDF page 354" style="left:76.5414%;top:76.6508%;width:16.9435%;height:1.4902%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch10/solutions/index.html#p354">Solution 10.1</a>
+
+<a href="../../ch10/solutions/index.html#p354">Solution 10.2</a>
+
+<a href="../../ch10/solutions/index.html#p354">Solution 10.3</a>
+
+<a href="../../ch10/solutions/index.html#p354">Solution 10.4</a>
+
+<a href="../../ch10/solutions/index.html#p354">Solution 10.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Exercises
+
+On the child menu M is the demonstration, D repeats Air, O gives the technical answer and
+I discusses ice. A subscript records the number of cards reported after the first word.
+
+
+   EXERCISE 10.1 One pair, three origins
+
+   Three files contain the ordered pair (M, D). In the first, an editor deleted an extra Air
+   from D. In the second, a judge picked M over D. In the third, M is a demonstration
+  and D a sample from yesterday’s policy. Which learning signal does each file supply?
+                                                                              Solution on p. 328
+
+
+
+
+   EXERCISE 10.2 An invisible correction
+
+  A critic changes M3 to M4, repairing the note alone. What changes in the fraction of
+   fully valid records? Could supervised fitting on the repaired records teach the original
+  word model to count? Specify the missing prediction.
+                                                                              Solution on p. 328
+
+
+
+
+   EXERCISE 10.3 Two kinds of tie
+
+  A judge declares a tie on M3 versus M4 and another on M4 versus D4.  Fit a free
+   Bradley–Terry score per word string.  If a tie contributes half a vote to each side, which
+  row can change the fit? What if both rows are dropped?
+                                                                              Solution on p. 328
+
+
+
+
+   EXERCISE 10.4 Condition before or after pooling?
+
+   For (M, D) a judge assigns token probabilities (0.36, 0.04) to A and B. For (D, M) these
+   are (0.48, 0.12). Compute support for M with equally weighted orders after conditioning
+  on A or B. Reverse the operations and explain the change of winner.
+                                                                              Solution on p. 328
+
+
+
+
+   EXERCISE 10.5 Twenty uses of two votes
+
+  The same two votes for M over D label each of twenty lists. Add half a pseudovote to
+   each side. Find the target and log odds if smoothing precedes reuse and if each copy is
+   counted as fresh evidence before smoothing.
+                                                                              Solution on p. 328</div></details>
+</section>
+
+<section id="p352" class="sheet">
+<div class="line toolbar"><a href="#p352">Page 326</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=352">PDF ↗</a>
+<button data-zoom="../../sheets/p352.webp" data-title="Page 326 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 326. Text follows below." src="../../sheets/p352.webp" loading="lazy">
+<a href="../../ch10/solutions/index.html#p355" aria-label="Worked solutions · PDF page 355" title="Worked solutions · PDF page 355" style="left:76.5414%;top:18.1133%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p355" aria-label="Worked solutions · PDF page 355" title="Worked solutions · PDF page 355" style="left:76.5414%;top:32.1688%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p355" aria-label="Worked solutions · PDF page 355" title="Worked solutions · PDF page 355" style="left:76.5414%;top:46.3077%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p355" aria-label="Worked solutions · PDF page 355" title="Worked solutions · PDF page 355" style="left:76.5414%;top:62.3361%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p355" aria-label="Worked solutions · PDF page 355" title="Worked solutions · PDF page 355" style="left:76.5414%;top:78.3646%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch10/solutions/index.html#p355">Solution 10.6</a>
+
+<a href="../../ch10/solutions/index.html#p355">Solution 10.7</a>
+
+<a href="../../ch10/solutions/index.html#p355">Solution 10.8</a>
+
+<a href="../../ch10/solutions/index.html#p355">Solution 10.9</a>
+
+<a href="../../ch10/solutions/index.html#p355">Solution 10.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What can the update learn?
+
+
+
+   EXERCISE 10.6 A step away from the target
+
+   For positive laws h and p on the menu, take the exact logistic SPIN update p+ ∝
+   p(h/p)1/λ. The odds of M against D start at sixteen times their target value. Cycle
+   through λ = 2/5 and 2. Find the odds relative to target after each step of the first cycle.
+  Does the sequence converge?
+                                                                              Solution on p. 329
+
+
+
+
+   EXERCISE 10.7 A confident cycle
+
+  On three replies, a synthetic judge favors M over D, D over O and O over M, each
+   with probability 5/6. Fit free Bradley–Terry scores with equal edge weights. Prove which
+   fitted probabilities minimize cross-entropy and explain why no exact match exists.
+                                                                              Solution on p. 329
+
+
+
+
+   EXERCISE 10.8 Keep the first reference
+
+   Start at p0 = q &gt; 0. Set ut = r + log(pt/q) componentwise, but anchor every update
+   at q, so pt+1 ∝qeut/2. Derive pt in closed form. Can D overtake M  if qM/qD &gt; 6 and
+  rD −rM = log 6?
+                                                                              Solution on p. 329
+
+
+
+
+   EXERCISE 10.9 Judges who miss the same cases
+
+  Two judges make binary choices on a random pair with one correct answer. Each errs
+   with probability 1/5. Their error indicators have correlation 1/2. Derive the fraction
+   of pairs retained by requiring unanimity and the error rate on retained pairs. Compare
+   independent errors.
+                                                                              Solution on p. 329
+
+
+
+
+   EXERCISE 10.10 The missing second call
+
+  A cache sorts the two word strings before looking up a judge’s output. On a miss
+    it queries in sorted order. On a hit it maps the saved winner back to the requested
+   positions. Give a two-call test that exposes the error in an order audit. What belongs in
+   the cache key?
+                                                                              Solution on p. 329</div></details>
+</section>
+
+<section id="p353" class="sheet">
+<div class="line toolbar"><a href="#p353">Page 327</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=353">PDF ↗</a>
+<button data-zoom="../../sheets/p353.webp" data-title="Page 327 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 327. Text follows below." src="../../sheets/p353.webp" loading="lazy">
+<a href="../../ch10/solutions/index.html#p356" aria-label="Worked solutions · PDF page 356" title="Worked solutions · PDF page 356" style="left:76.5414%;top:16.0591%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p356" aria-label="Worked solutions · PDF page 356" title="Worked solutions · PDF page 356" style="left:76.5414%;top:30.1147%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p356" aria-label="Worked solutions · PDF page 356" title="Worked solutions · PDF page 356" style="left:76.5414%;top:44.1703%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p356" aria-label="Worked solutions · PDF page 356" title="Worked solutions · PDF page 356" style="left:76.5414%;top:58.2258%;width:16.9435%;height:1.4901%"></a><a href="../../ch10/solutions/index.html#p356" aria-label="Worked solutions · PDF page 356" title="Worked solutions · PDF page 356" style="left:76.5414%;top:74.2543%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch10/solutions/index.html#p356">Solution 10.11</a>
+
+<a href="../../ch10/solutions/index.html#p356">Solution 10.12</a>
+
+<a href="../../ch10/solutions/index.html#p356">Solution 10.13</a>
+
+<a href="../../ch10/solutions/index.html#p356">Solution 10.14</a>
+
+<a href="../../ch10/solutions/index.html#p356">Solution 10.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How would we test the judge?
+
+
+
+   EXERCISE 10.11 A judge on the gradient path
+
+  A student predicts σ(z) from logit z. Its target is a(z) = σ(z + log 2), where σ is the
+   logistic function. For binary cross-entropy at z = log 2, give the gradient with the target
+   frozen and the gradient through both branches. Why would a test at zero miss the bug?
+                                                                              Solution on p. 330
+
+
+
+
+   EXERCISE 10.12 Resampling until replies differ
+
+   In SPIN draw i ∼h and j ∼p independently, with full support.  If i = j, the code keeps
+    i and redraws j until they differ. How does this change the odds of seeing (i, j) versus
+   (j, i)? Would redrawing both positions have the same effect?
+                                                                              Solution on p. 330
+
+
+
+
+   EXERCISE 10.13 Did the critique help?
+
+  A second draft scores better than the first. Design a control to isolate the contribution
+   of a draft-specific critique beyond the extra generation pass. Distinguish an effect on
+   revisions from an effect on a trained student.
+                                                                              Solution on p. 330
+
+
+
+
+   EXERCISE 10.14 Which author got the credit?
+
+  A judge favors answers from its own model family. Design a test for the effect of a
+   displayed author label while controlling position and wording. What form of self-preference
+   could survive a null result?
+                                                                              Solution on p. 330
+
+
+
+
+   EXERCISE 10.15 A moving examiner
+
+  Both the policy and the judge changed between rounds zero and four. The new judge
+   awards higher scores to new answers than the old judge gave old answers. Design a
+   crossed evaluation on a common scale that separates the two changes. Give a contrast
+   for an interaction and an independent check.
+                                                                              Solution on p. 330</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch10/6/index.html"><small>← Section 10.6</small>Who checks the judge?</a>
+<a href="../../ch10/solutions/index.html"><small>Chapter 10 →</small>Worked solutions</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

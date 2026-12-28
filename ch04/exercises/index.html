@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 4 sections</summary>
+<a href="../../ch04/index.html">Chapter overview</a>
+<a href="../../ch04/1/index.html">4.1 Two decisions inside one reply</a><a href="../../ch04/2/index.html">4.2 Differentiating an expectation over words</a><a href="../../ch04/3/index.html">4.3 Credit relative to the alternatives</a><a href="../../ch04/4/index.html">4.4 How far should credit travel?</a><a href="../../ch04/5/index.html">4.5 The price of changing a policy</a><a href="../../ch04/6/index.html">4.6 Two tests against exact answers</a><a href="../../ch04/exercises/index.html"> Exercises</a><a href="../../ch04/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch04/index.html">Chapter 4<br>Reinforcement learning</a>
+<a class="part"  href="../../ch04/1/index.html"><b>4.1</b>Two decisions inside one reply</a><a class="part"  href="../../ch04/2/index.html"><b>4.2</b>Differentiating an expectation over words</a><a class="part"  href="../../ch04/3/index.html"><b>4.3</b>Credit relative to the alternatives</a><a class="part"  href="../../ch04/4/index.html"><b>4.4</b>How far should credit travel?</a><a class="part"  href="../../ch04/5/index.html"><b>4.5</b>The price of changing a policy</a><a class="part"  href="../../ch04/6/index.html"><b>4.6</b>Two tests against exact answers</a><a class="part" aria-current="page" href="../../ch04/exercises/index.html">Exercises</a><a class="part"  href="../../ch04/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/control.html">Open lab 4 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=135">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch04/exercises/index.html">
+<div class="eyebrow">Chapter 4</div>
+<h1>Exercises</h1>
+
+<div class="inline section-links">
+<a href="../../labs/control.html">Lab 4 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch04/exercises/index.html#p135">4.1 · One word of memory</a><a href="../../ch04/solutions/index.html#p138">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p135">4.2 · The price of another cue</a><a href="../../ch04/solutions/index.html#p138">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p135">4.3 · Information in the five logits</a><a href="../../ch04/solutions/index.html#p138">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p135">4.4 · Drawing a word that never appears</a><a href="../../ch04/solutions/index.html#p138">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p135">4.5 · A sampler that might suppress repeats</a><a href="../../ch04/solutions/index.html#p138">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p136">4.6 · A critic with perfect training error</a><a href="../../ch04/solutions/index.html#p139">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p136">4.7 · A cut after the first word</a><a href="../../ch04/solutions/index.html#p139">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p136">4.8 · A forced step that changes the estimate</a><a href="../../ch04/solutions/index.html#p139">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p136">4.9 · A derivative through the baseline</a><a href="../../ch04/solutions/index.html#p139">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p136">4.10 · Selecting a trace parameter</a><a href="../../ch04/solutions/index.html#p139">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p137">4.11 · Which policy sets the support?</a><a href="../../ch04/solutions/index.html#p140">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p137">4.12 · Paying for the first cue only</a><a href="../../ch04/solutions/index.html#p140">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p137">4.13 · When does the hit probability peak?</a><a href="../../ch04/solutions/index.html#p140">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p137">4.14 · Subtracting the wrong maximum</a><a href="../../ch04/solutions/index.html#p140">Solution</a></div><div class="line"><a href="../../ch04/exercises/index.html#p137">4.15 · Five draws or a change of policy?</a><a href="../../ch04/solutions/index.html#p140">Solution</a></div></details>
+
+
+<section id="p135" class="sheet">
+<div class="line toolbar"><a href="#p135">Page 109</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=135">PDF ↗</a>
+<button data-zoom="../../sheets/p135.webp" data-title="Page 109 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 109. Text follows below." src="../../sheets/p135.webp" >
+<a href="../../ch04/solutions/index.html#p138" aria-label="Worked solutions · PDF page 138" title="Worked solutions · PDF page 138" style="left:76.5414%;top:20.7444%;width:16.9435%;height:1.4902%"></a><a href="../../ch04/solutions/index.html#p138" aria-label="Worked solutions · PDF page 138" title="Worked solutions · PDF page 138" style="left:76.5414%;top:34.8%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p138" aria-label="Worked solutions · PDF page 138" title="Worked solutions · PDF page 138" style="left:76.5414%;top:48.9389%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p138" aria-label="Worked solutions · PDF page 138" title="Worked solutions · PDF page 138" style="left:76.5414%;top:64.9673%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p138" aria-label="Worked solutions · PDF page 138" title="Worked solutions · PDF page 138" style="left:76.5414%;top:79.0228%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch04/solutions/index.html#p138">Solution 4.1</a>
+
+<a href="../../ch04/solutions/index.html#p138">Solution 4.2</a>
+
+<a href="../../ch04/solutions/index.html#p138">Solution 4.3</a>
+
+<a href="../../ch04/solutions/index.html#p138">Solution 4.4</a>
+
+<a href="../../ch04/solutions/index.html#p138">Solution 4.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Exercises
+
+Use the child menu (M, O, I, D), the fitted count reward and γ = 1. At the reference q, write
+H for the opening Air, h = qM + qD and d = qD/h.
+
+
+   EXERCISE 4.1 One word of memory
+
+   Could a policy reading only the tag and the previous word generate exactly q on the four
+   replies, with no other output possible? Compare its predictions after Air and Air Air.
+  Why can the Chapter 2 model still supply the reference?
+                                                                              Solution on p. 112
+
+
+
+
+   EXERCISE 4.2 The price of another cue
+
+   Increase only the fork logit zD for repeating Air. At q, compute the derivatives of
+   expected reward and of the probability of an exact M hit. How much reward does the
+   change buy per unit of lost hit probability?
+                                                                              Solution on p. 112
+
+
+
+
+   EXERCISE 4.3 Information in the five logits
+
+   Let S = ∇z log pz(Y ), with Y drawn at pz = q. Derive the two diagonal blocks of the
+   Fisher matrix E[SS⊤]. Prove that the off-diagonal blocks vanish even though the first
+   decision determines whether the second occurs. Find the rank.
+                                                                              Solution on p. 112
+
+
+
+
+   EXERCISE 4.4 Drawing a word that never appears
+
+   For convenience a sampler independently draws both decisions every time. It uses the
+   second only after H, yet multiplies both scores by R(Y ) on every path. Does this bias
+   the gradient? Calculate the increase in the trace of its covariance per reply. How would
+   you detect the extra term in code?
+                                                                              Solution on p. 112
+
+
+
+
+   EXERCISE 4.5 A sampler that might suppress repeats
+
+  To test whether a decoder suppresses D, reject the claim that it samples from q if no
+   repeat appears in n independent replies. Choose the smallest fixed n with false alarm
+   probability at most 5%. Do 32 draws suffice? Give the power at any repeat rate.
+                                                                              Solution on p. 112</div></details>
+</section>
+
+<section id="p136" class="sheet">
+<div class="line toolbar"><a href="#p136">Page 110</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=136">PDF ↗</a>
+<button data-zoom="../../sheets/p136.webp" data-title="Page 110 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 110. Text follows below." src="../../sheets/p136.webp" loading="lazy">
+<a href="../../ch04/solutions/index.html#p139" aria-label="Worked solutions · PDF page 139" title="Worked solutions · PDF page 139" style="left:76.5414%;top:17.9486%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p139" aria-label="Worked solutions · PDF page 139" title="Worked solutions · PDF page 139" style="left:76.5414%;top:33.7775%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p139" aria-label="Worked solutions · PDF page 139" title="Worked solutions · PDF page 139" style="left:76.5414%;top:49.8059%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p139" aria-label="Worked solutions · PDF page 139" title="Worked solutions · PDF page 139" style="left:76.5414%;top:63.9448%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p139" aria-label="Worked solutions · PDF page 139" title="Worked solutions · PDF page 139" style="left:76.5414%;top:80.0563%;width:16.9435%;height:1.4902%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch04/solutions/index.html#p139">Solution 4.6</a>
+
+<a href="../../ch04/solutions/index.html#p139">Solution 4.7</a>
+
+<a href="../../ch04/solutions/index.html#p139">Solution 4.8</a>
+
+<a href="../../ch04/solutions/index.html#p139">Solution 4.9</a>
+
+<a href="../../ch04/solutions/index.html#p139">Solution 4.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Credit across time
+
+
+
+   EXERCISE 4.6 A critic with perfect training error
+
+  Draw one reply. Before the policy update, fit a separate scalar at every visited prefix to
+    its realized return. Freeze this critic. What happens to the Monte Carlo policy gradient
+  on that reply? What changes if the update uses a fresh draw and a fixed default at
+   unvisited prefixes?
+                                                                              Solution on p. 113
+
+
+
+
+   EXERCISE 4.7 A cut after the first word
+
+  A buffer fills just after the child policy emits Air. The episode continues elsewhere.
+   Using exact values under q, compute the first TD residual with a bootstrap at the cut.
+  Compute it again if the buffer marks the cut as terminal with zero reward. What happens
+   to the sign of the one-step TD actor update to the opening logit?
+                                                                              Solution on p. 113
+
+
+
+
+   EXERCISE 4.8 A forced step that changes the estimate
+
+  On paths through H, insert a forced, zero-reward transition immediately before the fork.
+   Give its two endpoints the same exact value. Prove how this changes the conditional
+  mean and variance of the root GAE estimate given H. Use exact values throughout and
+   keep the terminal scores fixed.
+                                                                              Solution on p. 113
+
+
+
+
+   EXERCISE 4.9 A derivative through the baseline
+
+   For a sampled reply Y held fixed, a program differentiates (R(Y ) −b(z)) log pz(Y ) for
+   ascent. Derive the error in the expected gradient.  If b(z) = EpzR, does this error rotate
+   the mean direction? Suggest a test using a constant reward.
+                                                                              Solution on p. 113
+
+
+
+
+   EXERCISE 4.10 Selecting a trace parameter
+
+  Use the critic that predicts V (H) at Air Air and is exact elsewhere. For λ = 0, 1/2, 1
+  compute the mean squared error of the five-logit gradient estimate from 16 independent
+   replies at q. Design a paired experiment to choose λ and check it against Monte Carlo.
+  How would you separate bias from noise?
+                                                                              Solution on p. 113</div></details>
+</section>
+
+<section id="p137" class="sheet">
+<div class="line toolbar"><a href="#p137">Page 111</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=137">PDF ↗</a>
+<button data-zoom="../../sheets/p137.webp" data-title="Page 111 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 111. Text follows below." src="../../sheets/p137.webp" loading="lazy">
+<a href="../../ch04/solutions/index.html#p140" aria-label="Worked solutions · PDF page 140" title="Worked solutions · PDF page 140" style="left:76.5958%;top:16.0872%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p140" aria-label="Worked solutions · PDF page 140" title="Worked solutions · PDF page 140" style="left:76.5958%;top:30.1429%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p140" aria-label="Worked solutions · PDF page 140" title="Worked solutions · PDF page 140" style="left:76.5958%;top:44.1984%;width:16.9435%;height:1.4902%"></a><a href="../../ch04/solutions/index.html#p140" aria-label="Worked solutions · PDF page 140" title="Worked solutions · PDF page 140" style="left:76.5958%;top:58.3654%;width:16.9435%;height:1.4901%"></a><a href="../../ch04/solutions/index.html#p140" aria-label="Worked solutions · PDF page 140" title="Worked solutions · PDF page 140" style="left:76.5958%;top:72.421%;width:16.9435%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch04/solutions/index.html#p140">Solution 4.11</a>
+
+<a href="../../ch04/solutions/index.html#p140">Solution 4.12</a>
+
+<a href="../../ch04/solutions/index.html#p140">Solution 4.13</a>
+
+<a href="../../ch04/solutions/index.html#p140">Solution 4.14</a>
+
+<a href="../../ch04/solutions/index.html#p140">Solution 4.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What a divergence budget buys
+
+
+
+   EXERCISE 4.11 Which policy sets the support?
+
+   Delete D from the reference and renormalize to obtain q′. A new policy assigns mass
+   ϵ ∈(0, 1) to D and divides the remainder in proportion to q′. Compare the two directions
+   of KL divergence. Which one forbids a new reply at finite cost?
+                                                                              Solution on p. 114
+
+
+
+
+   EXERCISE 4.12 Paying for the first cue only
+
+   Return to the original q. At β = 1, cap the reward for D at log 6. Starting with the
+   original optimum, compute the new probabilities of M and D by rescaling a single weight.
+  Does this restore the reference probability of a repeat given H?
+                                                                              Solution on p. 114
+
+
+
+
+   EXERCISE 4.13 When does the hit probability peak?
+
+   Write ut = p1/t for the optimum at inverse temperature t &gt; 0, with u0 = q. Differentiate
+    its mean reward µ(t), its divergence K(t) = DKL(ut∥q) and log ut(M). Show that the
+   exact hit probability has a unique interior maximum. Locate it numerically.
+                                                                              Solution on p. 114
+
+
+
+
+   EXERCISE 4.14 Subtracting the wrong maximum
+
+  Use the reference q′ with D deleted, represented by a zero in the fourth slot. A program
+   subtracts the largest of all four rewards before dividing by β = 10−3 and exponentiating
+   in binary64. Predict the failure and give an implementation that respects support.
+                                                                              Solution on p. 114
+
+
+
+
+   EXERCISE 4.15 Five draws or a change of policy?
+
+  Match the KL divergence from q of Chapter 3’s best of five to that of a Gibbs optimum.
+   Design the comparison and compute the mean reward and exact hit probability of each.
+  Which winner can you predict before calculating the numbers? What cost differs?
+                                                                              Solution on p. 114</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch04/6/index.html"><small>← Section 4.6</small>Two tests against exact answers</a>
+<a href="../../ch04/solutions/index.html"><small>Chapter 4 →</small>Worked solutions</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

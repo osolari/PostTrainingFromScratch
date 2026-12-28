@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked solutions · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 2 sections</summary>
+<a href="../../ch02/index.html">Chapter overview</a>
+<a href="../../ch02/1/index.html">2.1 What counts as a new example?</a><a href="../../ch02/2/index.html">2.2 Which token supplies the label?</a><a href="../../ch02/3/index.html">2.3 Who gets equal weight?</a><a href="../../ch02/4/index.html">2.4 Training a policy we can recover</a><a href="../../ch02/5/index.html">2.5 Which changes can a low-rank adapter learn?</a><a href="../../ch02/6/index.html">2.6 How much did the demonstrations teach?</a><a href="../../ch02/exercises/index.html"> Exercises</a><a href="../../ch02/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch02/index.html">Chapter 2<br>Supervised fine-tuning</a>
+<a class="part"  href="../../ch02/1/index.html"><b>2.1</b>What counts as a new example?</a><a class="part"  href="../../ch02/2/index.html"><b>2.2</b>Which token supplies the label?</a><a class="part"  href="../../ch02/3/index.html"><b>2.3</b>Who gets equal weight?</a><a class="part"  href="../../ch02/4/index.html"><b>2.4</b>Training a policy we can recover</a><a class="part"  href="../../ch02/5/index.html"><b>2.5</b>Which changes can a low-rank adapter learn?</a><a class="part"  href="../../ch02/6/index.html"><b>2.6</b>How much did the demonstrations teach?</a><a class="part"  href="../../ch02/exercises/index.html">Exercises</a><a class="part" aria-current="page" href="../../ch02/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/masks.html">Open lab 2 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=76">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch02/solutions/index.html">
+<div class="eyebrow">Chapter 2</div>
+<h1>Worked solutions</h1>
+
+<div class="inline section-links">
+<a href="../../labs/masks.html">Lab 2 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch02/exercises/index.html#p73">2.1 · What changes when turns are joined?</a><a href="../../ch02/solutions/index.html#p76">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p73">2.2 · A split with a fixed size</a><a href="../../ch02/solutions/index.html#p76">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p73">2.3 · A mask one slot late</a><a href="../../ch02/solutions/index.html#p76">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p73">2.4 · A censored reply</a><a href="../../ch02/solutions/index.html#p76">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p73">2.5 · Can a masked input matter?</a><a href="../../ch02/solutions/index.html#p76">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p74">2.6 · Which mean does a random batch estimate?</a><a href="../../ch02/solutions/index.html#p77">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p74">2.7 · Competing stops</a><a href="../../ch02/solutions/index.html#p77">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p74">2.8 · A pattern that slips through testing</a><a href="../../ch02/solutions/index.html#p77">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p74">2.9 · What changes after the first row?</a><a href="../../ch02/solutions/index.html#p77">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p74">2.10 · A checkpoint that looks right</a><a href="../../ch02/solutions/index.html#p77">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p75">2.11 · An adapter that never moves</a><a href="../../ch02/solutions/index.html#p78">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p75">2.12 · How many directions are visible?</a><a href="../../ch02/solutions/index.html#p78">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p75">2.13 · Matching effective step size</a><a href="../../ch02/solutions/index.html#p78">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p75">2.14 · Breaking the symmetry</a><a href="../../ch02/solutions/index.html#p78">Solution</a></div><div class="line"><a href="../../ch02/exercises/index.html#p75">2.15 · A fair comparison after SFT</a><a href="../../ch02/solutions/index.html#p78">Solution</a></div></details>
+
+
+<section id="p76" class="sheet">
+<div class="line toolbar"><a href="#p76">Page 50</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=76">PDF ↗</a>
+<button data-zoom="../../sheets/p76.webp" data-title="Page 50 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 50. Text follows below." src="../../sheets/p76.webp" >
+<a href="../../ch02/exercises/index.html#p73" aria-label="Exercises · PDF page 73" title="Exercises · PDF page 73" style="left:3.5812%;top:8.8342%;width:92.9112%;height:1.6056%"></a><a href="../../ch02/exercises/index.html#p73" aria-label="Exercises · PDF page 73" title="Exercises · PDF page 73" style="left:3.5812%;top:24.539%;width:92.9112%;height:1.6056%"></a><a href="../../ch02/exercises/index.html#p73" aria-label="Exercises · PDF page 73" title="Exercises · PDF page 73" style="left:3.5812%;top:36.2981%;width:92.9112%;height:1.5805%"></a><a href="../../ch02/exercises/index.html#p73" aria-label="Exercises · PDF page 73" title="Exercises · PDF page 73" style="left:3.5812%;top:50.0301%;width:92.9112%;height:1.6058%"></a><a href="../../ch02/exercises/index.html#p73" aria-label="Exercises · PDF page 73" title="Exercises · PDF page 73" style="left:3.5812%;top:59.8165%;width:92.9112%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch02/exercises/index.html#p73">Exercise 2.1</a>
+
+<a href="../../ch02/exercises/index.html#p73">Exercise 2.2</a>
+
+<a href="../../ch02/exercises/index.html#p73">Exercise 2.3</a>
+
+<a href="../../ch02/exercises/index.html#p73">Exercise 2.4</a>
+
+<a href="../../ch02/exercises/index.html#p73">Exercise 2.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Worked solutions
+
+
+
+2.1  What changes when turns are joined?                                 Exercise on p. 47
+
+Let the two summed losses be U and V . Resetting the context and supplying each turn’s
+own reader preserves both values. The mean of sums Lsum goes from (U + V )/2 to U + V .
+Both other losses equal (U + V )/12 before and after, since each turn has six targets. With
+unequal lengths the record mean could change. With cross-turn attention even the second
+turn’s predictions could change.
+
+
+
+2.2  A split with a fixed size                                                  Exercise on p. 47
+Of  12 = 924 training sets,  8 = 28 include all four and  8 = 28 include none. The probability     6                         2                             6
+of overlap is 1 −56/924 = 31/33. Independent fair assignments give 1 −2(1/2)4 = 7/8.
+Filling one of six slots with one version reduces the next version’s chance to 5/11.
+
+
+
+2.3  A mask one slot late                                                     Exercise on p. 47
+
+The assistant markers have mask zero. Both Air and Rayleigh disappear as targets. The
+first end marker now predicts user ID 17, outside the output vocabulary. A check confined to
+the final words misses this. Their predecessors and the words themselves all have mask one, so
+the last words and both stops remain targets. Check starts and turn boundaries.
+
+
+
+2.4  A censored reply                                                          Exercise on p. 47
+
+The extra target costs −log(1/32) = log 32 ≃3.465736 nats. Its summed-loss derivative is
+1/32 −1 = −31/32. The observed prefix ends at light, so it contributes zero to this row.
+
+
+2.5  Can a masked input matter?                                            Exercise on p. 47
+
+The later probability is σ(2h), giving 2(σ(2h) −1) = −1 at zero. The prompt’s own prediction
+contributes zero. Making the later logits independent of h also removes this indirect term.</div></details>
+</section>
+
+<section id="p77" class="sheet">
+<div class="line toolbar"><a href="#p77">Page 51</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=77">PDF ↗</a>
+<button data-zoom="../../sheets/p77.webp" data-title="Page 51 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 51. Text follows below." src="../../sheets/p77.webp" loading="lazy">
+<a href="../../ch02/exercises/index.html#p74" aria-label="Exercises · PDF page 74" title="Exercises · PDF page 74" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.5804%"></a><a href="../../ch02/exercises/index.html#p74" aria-label="Exercises · PDF page 74" title="Exercises · PDF page 74" style="left:3.5812%;top:20.5933%;width:92.8567%;height:1.6058%"></a><a href="../../ch02/exercises/index.html#p74" aria-label="Exercises · PDF page 74" title="Exercises · PDF page 74" style="left:3.5812%;top:34.3253%;width:92.8567%;height:1.6058%"></a><a href="../../ch02/exercises/index.html#p74" aria-label="Exercises · PDF page 74" title="Exercises · PDF page 74" style="left:3.5812%;top:50.4036%;width:92.8567%;height:1.6058%"></a><a href="../../ch02/exercises/index.html#p74" aria-label="Exercises · PDF page 74" title="Exercises · PDF page 74" style="left:3.5812%;top:60.19%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch02/exercises/index.html#p74">Exercise 2.6</a>
+
+<a href="../../ch02/exercises/index.html#p74">Exercise 2.7</a>
+
+<a href="../../ch02/exercises/index.html#p74">Exercise 2.8</a>
+
+<a href="../../ch02/exercises/index.html#p74">Exercise 2.9</a>
+
+<a href="../../ch02/exercises/index.html#p74">Exercise 2.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Losses and training
+
+
+
+2.6  Which mean does a random batch estimate?                        Exercise on p. 48
+Let gi = ∇Li for the summed loss. Uniform sampling gives E[gi/ni] = (gP /6 + gP −/5)/2 =
+∇Lrec. The population token gradient is E[gi]/E[ni]. Since E[ni] = 11/2, use 2gi/11.  Its
+expectation is (gP + gP −)/11, even though the sampled length varies.
+
+
+2.7  Competing stops                                                          Exercise on p. 48
+
+Setting the two derivatives to zero gives the around probabilities p = 1/2 (token) and
+p = 5/11 (record). Both derivatives cross from negative to positive since p = ew/(15 + ew)
+increases strictly. Inverting gives w = log[15p/(1 −p)], hence log 15 and log(25/2). Each
+stop probability is (1 −p)/15, respectively 1/30 and 2/55.
+
+
+
+2.8  A pattern that slips through testing                                   Exercise on p. 48
+
+Use one reply per microbatch. With P, T the two weights are both 6/12, so the method
+passes. With P, P −the correct weights are 6/11 and 5/11. Equal weighting estimates the
+record derivative instead. At p = 17/32, returned minus required is
+
+                          9     1     59
+                   −   =     ≃0.008381.
+                         640   176   7040
+
+
+2.9  What changes after the first row?                                     Exercise on p. 48
+Expand g2(θ−ηg1/2) = g2−ηH2g1/2+O(η2), where H2 is the second loss Hessian. Sequential
+minus averaged weights equal η2H2g1/4 + O(η3). Reversing the order replaces H2g1 by H1g2.
+
+
+2.10  A checkpoint that looks right                                         Exercise on p. 48
+
+The reloaded weights and logits still match. The next velocities are gk after restart and
+µvk + gk without interruption. Thus restarted minus uninterrupted weights equal ηµvk after
+that step. Test a restart with nonzero momentum and stored velocity, since a zero product
+would conceal the omission.</div></details>
+</section>
+
+<section id="p78" class="sheet">
+<div class="line toolbar"><a href="#p78">Page 52</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=78">PDF ↗</a>
+<button data-zoom="../../sheets/p78.webp" data-title="Page 52 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 52. Text follows below." src="../../sheets/p78.webp" loading="lazy">
+<a href="../../ch02/exercises/index.html#p75" aria-label="Exercises · PDF page 75" title="Exercises · PDF page 75" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.6056%"></a><a href="../../ch02/exercises/index.html#p75" aria-label="Exercises · PDF page 75" title="Exercises · PDF page 75" style="left:3.5812%;top:22.5662%;width:92.8567%;height:1.6056%"></a><a href="../../ch02/exercises/index.html#p75" aria-label="Exercises · PDF page 75" title="Exercises · PDF page 75" style="left:3.5812%;top:36.2981%;width:92.8567%;height:1.6058%"></a><a href="../../ch02/exercises/index.html#p75" aria-label="Exercises · PDF page 75" title="Exercises · PDF page 75" style="left:3.5812%;top:50.0301%;width:92.8567%;height:1.6058%"></a><a href="../../ch02/exercises/index.html#p75" aria-label="Exercises · PDF page 75" title="Exercises · PDF page 75" style="left:3.5812%;top:61.7893%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch02/exercises/index.html#p75">Exercise 2.11</a>
+
+<a href="../../ch02/exercises/index.html#p75">Exercise 2.12</a>
+
+<a href="../../ch02/exercises/index.html#p75">Exercise 2.13</a>
+
+<a href="../../ch02/exercises/index.html#p75">Exercise 2.14</a>
+
+<a href="../../ch02/exercises/index.html#p75">Exercise 2.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Adapters and evidence
+
+
+
+2.11  An adapter that never moves                                         Exercise on p. 49
+
+With b0 = 0, the gradients are ∇aL = 0 and ∇bL = γG0a0. Either a0 = 0 or a0 selects an
+unused context, such as the previous word Ice on the sky batch. Then G0a0 = 0 in both
+cases. Repeating this batch with plain gradient descent leaves the factors fixed. Check ∥a0∥
+to distinguish the cases and ∥G0a0∥to verify the diagnosis.
+
+
+2.12  How many directions are visible?                                     Exercise on p. 49
+The visible matrix is γ(Xa)(Cb)⊤with factor spaces of dimensions 17 and 15. A nonzero
+product determines both lines and fixes the product of scales, leaving 17 + 15 −1 = 31
+dimensions. At b = 0 the differential reduces to γ(Xa)(C db)⊤. Its rank is 15 if Xa ̸= 0 and
+zero otherwise, even for a nonzero a in the kernel.
+
+
+
+2.13  Matching effective step size                                           Exercise on p. 49
+
+Both keep a1 = a0.  Since b1 = −ηγG0a0, the first run gives −G0a0/2 and the second
+−G0a0. They agree only if G0a0 = 0. Both effective updates equal −G0a0a⊤0 . Use a nonzero
+correction with γ ̸= 1. Compare the merged logits with the separate branch computation on
+all 32 contexts.
+
+
+
+2.14  Breaking the symmetry                                                 Exercise on p. 49
+
+Repeating the child example in place of the student breaks exchange invariance of the loss.
+The proof no longer forces a tie. Replacing ask by again changes only a field that the encoder
+discards, leaving the same gradient at every step.
+
+
+
+2.15  A fair comparison after SFT                                           Exercise on p. 49
+
+Train both learners from each parent with matched feedback and budgets.  Include both
+unmodified parents. For each policy and held-out prompt draw eight i.i.d. candidates. Compare
+the first with the winner under one fixed selector. Score both with the same independent
+evaluator. Within each parent compare methods at fixed selection budget. Within each method
+compare parents. Subtract the two methods’ selection gains to test for interaction. Estimate
+uncertainty over paired prompts and training seeds.</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch02/exercises/index.html"><small>← Chapter 2</small>Exercises</a>
+<a href="../../ch03/index.html"><small>Chapter 3 →</small>Learning a reward function</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What explains the difference from PPO? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../../ch06/index.html">Chapter overview</a>
+<a href="../../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../../ch06/exercises/index.html"> Exercises</a><a href="../../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part"  href="../../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part"  href="../../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part"  href="../../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part"  href="../../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part"  href="../../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part" aria-current="page" href="../../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../../ch06/exercises/index.html">Exercises</a><a class="part"  href="../../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/coverage.html">Open lab 6 ↗</a>
+<a href="#program">Program 6.6</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=196">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/6/index.html">
+<div class="eyebrow">Section 6.6</div>
+<h1>What explains the difference from PPO?</h1>
+<p class="sub">Compare DPO and PPO pipelines and diagnose targeted variants.</p>
+<div class="inline section-links">
+<a href="../../labs/coverage.html">Lab 6 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p196" class="sheet">
+<div class="line toolbar"><a href="#p196">Page 170</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=196">PDF ↗</a>
+<button data-zoom="../../sheets/p196.webp" data-title="Page 170 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 170. Text follows below." src="../../sheets/p196.webp" >
+<a href="../../ch05/index.html#p141" aria-label="Reinforcement learning from human feedback with PPO · PDF page 141" title="Reinforcement learning from human feedback with PPO · PDF page 141" style="left:12.6322%;top:8.3437%;width:1.6534%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/table-6.1.webp" data-title="Table 6.1 · What the two pipelines consume"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 6.1</button><button data-zoom="../../plates/figure-6.20.webp" data-title="Figure 6.20 · The cost of 256 updates"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.20</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>6.6 What explains the difference from PPO?
+
+Start both pipelines with the same six preference rows.  Compare the child policy with
+Chapter 5’s saved four-pass runs at β = 1, keeping the four stopped replies, conditional
+reference and scoring conventions fixed. Both pipelines use the original votes. Only PPO
+draws new replies during training.
+
+Table 6.1. Each column describes one run with 256 policy updates. Both reuse the original SFT
+checkpoint. The reward fit is shared across the PPO seeds.
+
+Resource                            Tree DPO                 Count head plus PPO
+
+Decisive votes                      28                        28
+
+Reward fitting                    None                     6 Newton steps
+
+Fresh replies                       0                         16 × 32 = 512
+
+Policy inputs per update             6 counted pairs             8 sampled replies
+
+Policy variables                     5 offsets                   5 logits
+
+Fitted critic entries                 0                         2
+
+Step size                          1                              0.25, norm cap 0.5
+
+
+DPO uses both tags on every step. PPO used both to fit the head, then sampled only for the
+child. Because the two sets of votes, features and references agree in role order, duplicating
+the child calculation with the student changes neither normalized fit here. Only the child has
+a trained PPO counterpart. We compare that tag.
+
+
+                                            Collect 32 new replies per block
+
+
+         PPO
+
+
+
+
+         DPO
+
+
+                                   Use the same six rows throughout
+
+Figure 6.20. Each block contains 16 updates. PPO refreshes the samples at each boundary. DPO
+reads the same fixed data in every block.
+
+
+Equal update counts do not imply equal costs. PPO processes 512 × 4 = 2,048 sampled
+reply occurrences per run. DPO visits 256 × 6 = 1,536 counted rows, reusing four leaf scores
+per reader at each step. Expanding every vote into a separate pair would produce 7,168 pair
+occurrences. None of these counts measures elapsed time or accelerator memory.</div></details>
+</section>
+
+<section id="p197" class="sheet">
+<div class="line toolbar"><a href="#p197">Page 171</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=197">PDF ↗</a>
+<button data-zoom="../../sheets/p197.webp" data-title="Page 171 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 171. Text follows below." src="../../sheets/p197.webp" loading="lazy">
+<a href="../../ch05/index.html#p141" aria-label="Reinforcement learning from human feedback with PPO · PDF page 141" title="Reinforcement learning from human feedback with PPO · PDF page 141" style="left:70.2276%;top:5.7747%;width:1.6057%;height:1.6474%"></a><a href="../../ch06/2/index.html#p179" aria-label="Which comparisons determine a policy? · PDF page 179" title="Which comparisons determine a policy? · PDF page 179" style="left:13.461%;top:60.1488%;width:3.4862%;height:1.7721%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Recover the policies from the recorded measurements
+
+ The seed-zero checkpoint stores logits. For the other seeds, Chapter 5’s file study.csv records
+  exact expectations conditional on the learned policy. Can we recover the pair losses without
+ drawing a single extra reply?
+
+  Yes. Only D takes seven predictions. The other three take six, including their stops. With T
+  the stopping time, the inverse is
+
+        pD = EpT −6,   pM = hit,     pI = ice,    pO = 1 −pM −pI −pD.
+
+ This would fail if we had merely recorded noisy sample means or if two unmeasured replies
+  could add the extra word.
+
+
+  Listing 6.12. Read the final four-pass rows and recover each distribution separately.
+
+37  def ppo(task, state, child):
+38      trials = {}
+39      with (REFS / &#34;ch05/study.csv&#34;).open(newline=&#34;&#34;) as f:
+40          for r in csv.DictReader(f):
+41              if r[&#34;arm&#34;] != &#34;four&#34; or r[&#34;round&#34;] != &#34;16&#34;:
+42                  continue
+43              m, i = float(r[&#34;hit&#34;]), float(r[&#34;ice&#34;])
+44              d = float(r[&#34;length&#34;]) - 6
+45              p = (m, 1-m-i-d, i, d)
+46              seed = int(r[&#34;seed&#34;])
+47              if seed in trials:
+48                  raise ValueError(&#34;duplicate seed&#34;)
+49              metrics = measures(p, task, child)
+
+
+ We compare the reconstructed seed-zero distribution with the saved logits and check the count
+  score, clean rate, KL and objective gap for all seeds to 10−10. The stored columns have twelve
+ decimal places. For every policy, including PPO, we use its implicit reward to compute the
+  pair loss (6.5) on the child votes.
+
+
+  Listing 6.13. Compute pair loss, three leaf probabilities, KL to q, count reward and gap.
+
+31  def measures(p, task, child):
+32      value = fsum(x*r for x,r in zip(p, task.r))
+33      return (risk(p, task.q, child), p[0], p[3], p[2],
+34              kl(p, task.q), value, kl(p, task.star))
+
+
+ Averaging the resulting losses answers how well a randomly chosen trained policy fits the
+  records. Computing the loss of the average policy would answer a different question.  In
+  particular, a log ratio of means need not equal the mean log ratio. The count reward is linear
+  in p and does commute with averaging.</div></details>
+</section>
+
+<section id="p198" class="sheet">
+<div class="line toolbar"><a href="#p198">Page 172</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=198">PDF ↗</a>
+<button data-zoom="../../sheets/p198.webp" data-title="Page 172 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 172. Text follows below." src="../../sheets/p198.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.21.webp" data-title="Figure 6.21 · Match and echo probabilities across pipelines"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.21</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Two rankings of the same policies
+
+
+                Exact match pM                      Echo pD
+
+      SFT                               0.53487                                  0.01731
+
+        Tree                               0.79250                                  0.02418
+
+          Flat                               0.80407                                  0.00993
+
+        Tied                               0.70152                                  0.13621
+
+     PPO                               0.70123                                  0.13616
+
+             0.5      0.6      0.7      0.8              0       0.05      0.10      0.15
+
+Figure 6.21. MEASURED  SFT gives the starting probabilities. After 256 updates we compare three
+DPO fits with the mean of 16 four-pass PPO runs. The horizontal scales differ.
+
+
+  policy      loss      hit       D      ice      KL   count     gap
+  SFT      0.69315 0.53487 0.01731 0.15330 0.00000 1.22453 0.29601
+  tree     0.50212 0.79250 0.02418 0.03786 0.16411 1.60745 0.07720
+  flat     0.50212 0.80407 0.00993 0.03841 0.16715 1.57859 0.10909
+  tied     0.50212 0.70152 0.13621 0.03351 0.31378 1.83431 0.00000
+  PPO 0    0.50220 0.70137 0.13622 0.03463 0.31290 1.83341 0.00002
+  PPO mean 0.50218 0.70123 0.13616 0.03431 0.31277 1.83329 0.00002
+  PPO SE   0.00002 0.00015 0.00003 0.00015 0.00031 0.00031 0.00000
+  optimum  0.50212 0.70152 0.13621 0.03351 0.31378 1.83431 0.00000
+  PPO gap 0.00001707  SE 0.00000470
+
+
+Read the first and last numeric columns together. The first gives loss per decisive vote in nats.
+The last gives the gap to the count optimum in reward units. KL measures divergence to q.
+PPO mean and SE summarize sixteen independent seeds, with the small positive gap shown
+at higher precision below. DPO is deterministic on these fixed rows.
+
+All percentages condition on the four replies that carry 4.96% of the original SFT mass. Tree
+DPO produces the demonstration 79.25% of the time. The PPO mean is 70.12%, a difference
+of 9.13 percentage points. The standard error of this difference over PPO seeds is about 0.015
+percentage points. This calculation holds the prompt and votes fixed.
+
+PPO comes much closer to the regularized count optimum than tree DPO does. Tied DPO
+nearly attains it. Both allocate more mass to the echo than tree DPO does. How much of the
+gap in the count objective can we explain by this one probability?</div></details>
+</section>
+
+<section id="p199" class="sheet">
+<div class="line toolbar"><a href="#p199">Page 173</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=199">PDF ↗</a>
+<button data-zoom="../../sheets/p199.webp" data-title="Page 173 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 173. Text follows below." src="../../sheets/p199.webp" loading="lazy">
+<a href="../../ch04/5/index.html#p128" aria-label="The price of changing a policy · PDF page 128" title="The price of changing a policy · PDF page 128" style="left:53.3685%;top:7.6643%;width:3.4862%;height:1.8353%"></a><a href="../../ch06/2/index.html#p181" aria-label="Which comparisons determine a policy? · PDF page 181" title="Which comparisons determine a policy? · PDF page 181" style="left:21.9481%;top:50.4533%;width:3.4862%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.22.webp" data-title="Figure 6.22 · How a missing edge costs reward"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.22</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Locate the entire gap
+
+Let u denote the exact count optimum, t∗= uD and c∗= u(· | Y ̸= D). For any positive p
+write t = pD and cp = p(· | Y ̸= D). Proposition 4.2 and the KL chain rule at β = 1 give
+
+                    J(u) −J(p) = DKL(p∥u)
+                                                                                     (6.11)
+                    = kl(t∥t∗) + (1 −t)DKL(cp∥c∗).
+
+Indeed the term for each i ̸= D contains log[(1 −t)/(1 −t∗)] + log[cp,i/c∗i ]. Sum and combine
+the first logarithm with the term for D to obtain the Bernoulli divergence kl.
+
+
+             .15
+
+                                  Gap in reward units
+                     Flat
+
+             .10
+                      Tree
+
+
+             .05
+
+                                    Count optimum
+
+
+            0
+              0                       .10                      .20                      .30
+
+                                         Echo mass t
+
+Figure 6.22. Exact gap along the family of DPO minima. The horizontal position of the minimum
+comes from the count head. Both marked DPO fits have the same observed pair loss.
+
+Every member of (6.6) has cp = c∗. Thus over that family the entire gap is a cost for choosing
+a different echo mass. At the tree endpoint
+
+                          kl(0.024180∥0.136210) ≃0.07720.
+
+For a finite iterate the hit difference is pM −uM = (t∗−t)c∗M + (1 −t)(cp,M −c∗M). The
+second term and the conditional KL vanish to display precision. Relative to the exact optimum
+the tree gains about 0.09098 in hits. The earlier 9.13 points used the PPO mean.
+
+This is why the tied fit matters. By changing only the policy features we can reproduce the
+count head’s extrapolation without collecting any online samples. The observed gap between
+the two pipelines cannot be attributed to on-policy sampling alone.</div></details>
+</section>
+
+<section id="p200" class="sheet">
+<div class="line toolbar"><a href="#p200">Page 174</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=200">PDF ↗</a>
+<button data-zoom="../../sheets/p200.webp" data-title="Page 174 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 174. Text follows below." src="../../sheets/p200.webp" loading="lazy">
+<a href="../../ch03/index.html#p79" aria-label="Learning a reward function · PDF page 79" title="Learning a reward function · PDF page 79" style="left:11.9466%;top:5.7747%;width:1.6057%;height:1.6474%"></a><a href="../../ch06/2/index.html#p178" aria-label="Which comparisons determine a policy? · PDF page 178" title="Which comparisons determine a policy? · PDF page 178" style="left:36.754%;top:12.5324%;width:3.5473%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.23.webp" data-title="Figure 6.23 · A win probability and a generation probability"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.23</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Ask the question the fitted rows left out
+
+Chapter 3 reserved an echo comparison under the reworded request again. All four constructed
+child votes favor M over D. Keep them out of every fit. Our model uses a tag and has no way
+to distinguish this wording from ask. The comparison tests a new pair on the familiar menu.
+
+Recall the two odds in Section 6.2.  Given the opening H, the policy generates M with
+probability pM/(pM + pD). The implicit Bradley–Terry judge gives
+
+                            pM/pD       pMqD
+                sMD = σ  log      =                        .
+                             qM/qD    pMqD + pDqM
+
+The first exceeds 1/2 when pM &gt; pD. The second exceeds 1/2 when pM/pD &gt; qM/qD, a
+much higher bar here.
+
+            M beats D                       Generate M given H
+
+
+
+              Tree
+
+
+
+               Flat
+
+
+
+             Tied
+
+
+                0                                      .5                              1
+
+Figure 6.23. MEASURED  The upper bar shows the implicit judge’s probability of preferring M to D.
+The lower bar shows how often the policy chooses M after the opening H.
+
+
+  model    P(M beats D)    P(M given H)    echo NLL
+  tree        0.514710        0.970392    0.664152
+  flat        0.723813        0.987803    0.323222
+  tied        0.142857        0.837406    1.945910
+  head        0.142857                    1.945910
+
+
+The last column is the negative log probability per held-out win by M. The head row reports
+the explicit comparison model used by PPO. It has no generation probability of its own.  It
+predicts 1/7 because the second Air adds log 6 to D’s score.
+
+DPO on the tree still continues cleanly over 97% of the time after Air, yet its implicit judgment
+is nearly indifferent. The reference already continued cleanly with probability 0.96865. The
+learned change was small. A paired judgment and a generation frequency answer different
+questions even on the same two texts.</div></details>
+</section>
+
+<section id="p201" class="sheet">
+<div class="line toolbar"><a href="#p201">Page 175</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=201">PDF ↗</a>
+<button data-zoom="../../sheets/p201.webp" data-title="Page 175 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 175. Text follows below." src="../../sheets/p201.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:46.774%;top:7.8059%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:75.4127%;top:17.1816%;width:2.8232%;height:1.2562%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:23.3672%;top:75.7872%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:62.6519%;top:86.4905%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.24.webp" data-title="Figure 6.24 · Opposite directions at the same margin"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.24</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Change the target or change the labels?
+
+Does the loss keep rewarding a larger margin? Does one preference supply two individual
+labels? Step 6 uses the same survey scores [44, Apps. E.4–E.5] to compare four losses without
+training new models.
+
+
+A finite target for a winning pair
+
+Identity preference optimization (IPO) uses the identity map in ΨPO [13, Sec. 5.2, Alg. 1].
+Average both orientations of one vote at τ &gt; 0. Completing the square gives
+
+                 2[(m1   −τ −1)2 + (−m)2] = (m −1/(2τ))2 +1/(4τ 2).
+                                            |   ℓIPO(m){z     }
+
+We follow Algorithm 1. Equation 17 in the proceedings prints an extra τ multiplying the
+margin, inconsistent with this square. At τ = 0.1 the target is five nats. At the survey margin
+6.8 the derivative is +3.6. Descent heads back toward five. DPO’s derivative at β = 0.1 is
+still negative.
+
+
+       DPO                Larger margin
+
+
+
+          IPO               Toward five
+
+
+
+              0                     3              5              6.8              9
+
+
+                                               Log-ratio margin m
+
+Figure 6.24.  ILLUSTRATIVE  One vote at β = 0.1 for DPO and τ = 0.1 for IPO. Arrows show the
+direction of descent in m. Lengths are schematic.
+
+
+
+  DPO loss, slope  0.409867 -0.033626
+  IPO loss, slope  3.240000 +3.600000
+  KTO values       0.564636 0.603483
+
+
+
+One judgment per response
+
+Kahneman–Tversky optimization (KTO) accepts an individual label s = +1 for desirable or
+−1 for undesirable [10, Eq. 7]. Write a = log(pi/qi) and express the detached reference level
+b in nats. A contribution has the form λs[1 −σ(sβ(a −b))]. With an illustrative baseline of
+zero and the two labels assigned separately, the sigmoid values are σ(0.26) and σ(0.42).
+
+KTO averages DKL(p(· | x)∥q(· | x)) over dataset prompts. With one prompt this is positive
+for distinct policies. In practice, the authors average log ratios on mismatched prompt–reply
+pairs, then floor that mean at zero. This estimate is biased [10, Sec. 4.1]. Preferring one good
+explanation to another does not establish that the second is undesirable.</div></details>
+</section>
+
+<section id="p202" class="sheet">
+<div class="line toolbar"><a href="#p202">Page 176</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=202">PDF ↗</a>
+<button data-zoom="../../sheets/p202.webp" data-title="Page 176 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 176. Text follows below." src="../../sheets/p202.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:15.1206%;top:7.8059%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:12.3171%;top:32.0865%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:48.3208%;top:51.2665%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.25.webp" data-title="Figure 6.25 · A reversal after dividing by length"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.25</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What should a long reply pay for?
+
+For the two current replies let ai = (log pi)/Ti, where Ti is the number of scored targets. In
+the survey [44, App. E.4] these lengths are 60 and 80. The preferred text has higher total log
+probability but lower average log probability.
+
+
+                                Total                                    Per token
+
+
+                                        ÷60
+             Winner         −42.7                                 −0.71167
+
+
+
+                                        ÷80
+                Loser         −56.3                                 −0.70375
+
+
+Figure 6.25.  ILLUSTRATIVE  The highlighted number in each column is larger. The current log
+probabilities are in nats.
+
+SimPO [31, Sec. 2.3, Eq. 6] drops the reference and uses sp(−u) with u = β(aw −al) −γ.
+For these two replies,
+
+
+                u = 2                         −42.7 −−56.3  −0.5 = −0.515833 . . .
+                           60      80
+
+so the loss is 0.983962. Keep full precision until the last line. The sigmoid reaches 1/2 at
+aw −al = γ/β. For γ &gt; 0 reversing the texts does not give complementary sigmoid values.
+The margin imposes no hard constraint. Dividing by length removes a factor of Ti, but the
+distribution of the average can itself depend on length.
+
+Odds ratio preference optimization (ORPO) [18, Eqs. 3–7] uses gi = eai, the geometric mean
+of the target probabilities. For a token-mean supervised loss on one chosen reply the joint loss
+takes the form
+                  −aw + λ sp −[logit(gw) −logit(gl)]  .
+
+For finite ai &lt; 0, 0 &lt; gi &lt; 1 and logit(gi) = ai −log(1 −eai). The gi need not sum to one.
+The odds term before weighting is 0.700982. The supervised term separately rewards higher
+likelihood on w.
+
+  SimPO logit,loss -0.515833 0.983962
+  OR logit, loss   -0.015608 0.700982
+
+
+The last two losses use the same current scores but different transformations. Their magnitudes
+cannot rank the methods. The quantities to compare are changes in the trained policies under
+a common evaluation.</div></details>
+</section>
+
+<section id="p203" class="sheet">
+<div class="line toolbar"><a href="#p203">Page 177</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=203">PDF ↗</a>
+<button data-zoom="../../sheets/p203.webp" data-title="Page 177 · What explains the difference from PPO?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 177. Text follows below." src="../../sheets/p203.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:54.4422%;top:13.007%;width:2.616%;height:1.1709%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:45.1037%;top:40.817%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:47.3407%;top:45.6018%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/table-6.2.webp" data-title="Table 6.2 · Two experiments in the DPO study"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 6.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Read the axes before comparing the algorithms
+
+The original DPO study reports two win rates against human summaries and a separate
+head-to-head comparison. To see which question each number answers, start with the two
+panels below.
+
+Table 6.2. EXTERNAL  Two panels of Rafailov et al. [37, Fig. 2, Secs. 6.1–6.2 and App. C] use
+different models, evaluators and horizontal axes.
+
+                         Left panel                          Right panel
+
+Task              IMDb continuation                  Reddit summarization
+
+Base               GPT-2 large                     GPT-J, 6B
+
+Horizontal          KL to SFT                        Sampling temperature
+
+Vertical            Mean sentiment reward           Win rate vs. human summary
+
+Evaluator              Sentiment classifier              GPT-4
+
+
+In the first experiment the classifier rewards positive continuations of review prefixes. In the
+second, DPO and PPO start from the same GPT-J supervised checkpoint. At temperature
+zero GPT-4 preferred DPO to the human summary about 61% of the time and PPO to the
+human summary about 57% of the time [37, Sec. 6.2].
+
+The direct comparison used human judges. DPO won 58% of decisive judgments against PPO,
+with temperatures 0.25 and 0, respectively [37, Table 2 and App. D.3]. The opponent, judge
+and decoding conditions all changed.
+
+
+
+   K E Y  I D E A
+
+  Our own pair loss, exact hits and count objective ranked the same policies differently.
+   Before explaining a gap by the optimizer, check which observation could distinguish the
+  two policies. For the echo, every fitted pair was silent. One extra assumption in the
+   model accounted for almost the whole difference.
+
+
+Keep the same sampler
+
+Return to the supervised reference and count head. This time we know what D earns. Chapter 7
+replaces the fixed votes with fresh groups of replies. What can a group teach us about a repeat
+it never contains?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 6.6</div>
+<h2>step_06_pipelines.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch06/01_main-chapter-code/step_06_pipelines.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Evaluate three direct fits and the saved Chapter 5 PPO runs."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isclose</span><span class="p">,</span> <span class="n">log1p</span><span class="p">,</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span><span class="p">,</span> <span class="n">stdev</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_inverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">chapter</span><span class="p">,</span> <span class="n">implicit</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">menu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_edges</span><span class="w"> </span><span class="kn">import</span> <span class="n">edges</span><span class="p">,</span> <span class="n">risk</span><span class="p">,</span> <span class="n">sigmoid</span><span class="p">,</span> <span class="n">softplus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">caches</span><span class="p">,</span> <span class="n">leaves</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_drift</span><span class="w"> </span><span class="kn">import</span> <span class="n">runs</span>
+
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">chapter</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_train</span><span class="w"> </span><span class="kn">import</span> <span class="n">Config</span><span class="p">,</span> <span class="n">restore</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">variants</span><span class="p">():</span>
+    <span class="c1"># Survey E.4 and E.5. The zero KTO baseline is illustrative.</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="o">-</span><span class="mf">42.7</span><span class="o">/</span><span class="mi">60</span><span class="p">,</span> <span class="o">-</span><span class="mf">56.3</span><span class="o">/</span><span class="mi">80</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="mf">6.8</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"DPO loss, slope "</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="mf">.1</span><span class="o">*</span><span class="n">m</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="o">-</span><span class="mf">.1</span><span class="o">*</span><span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="mf">.1</span><span class="o">*</span><span class="n">m</span><span class="p">)</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"IPO loss, slope "</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">m</span><span class="o">-</span><span class="mi">5</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">m</span><span class="o">-</span><span class="mi">5</span><span class="p">)</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"KTO values      "</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sigmoid</span><span class="p">(</span><span class="mf">.26</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sigmoid</span><span class="p">(</span><span class="mf">.42</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"SimPO logit,loss"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span><span class="o">-</span><span class="mf">.5</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">softplus</span><span class="p">(</span><span class="mf">.5</span><span class="o">-</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">))</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">odds</span> <span class="o">=</span> <span class="n">a</span><span class="o">-</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">exp</span><span class="p">(</span><span class="n">a</span><span class="p">))</span> <span class="o">-</span> <span class="p">(</span><span class="n">b</span><span class="o">-</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">exp</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"OR logit, loss  "</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">odds</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">odds</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">measures</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">child</span><span class="p">):</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">r</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">risk</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">child</span><span class="p">),</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+            <span class="n">kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">),</span> <span class="n">value</span><span class="p">,</span> <span class="n">kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">star</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ppo</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">child</span><span class="p">):</span>
+    <span class="n">trials</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">with</span> <span class="p">(</span><span class="n">REFS</span> <span class="o">/</span> <span class="s2">"ch05/study.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"four"</span> <span class="ow">or</span> <span class="n">r</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"16"</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">m</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"hit"</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"ice"</span><span class="p">])</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"length"</span><span class="p">])</span> <span class="o">-</span> <span class="mi">6</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">m</span><span class="o">-</span><span class="n">i</span><span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+            <span class="n">seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">seed</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"duplicate seed"</span><span class="p">)</span>
+            <span class="n">metrics</span> <span class="o">=</span> <span class="n">measures</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"kl"</span><span class="p">,</span> <span class="n">metrics</span><span class="p">[</span><span class="mi">4</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"count"</span><span class="p">,</span> <span class="n">metrics</span><span class="p">[</span><span class="mi">5</span><span class="p">]),</span>
+                                <span class="p">(</span><span class="s2">"gap"</span><span class="p">,</span> <span class="n">metrics</span><span class="p">[</span><span class="mi">6</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"clean"</span><span class="p">,</span> <span class="n">m</span><span class="o">/</span><span class="p">(</span><span class="n">m</span><span class="o">+</span><span class="n">d</span><span class="p">))]:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">isclose</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="n">rel_tol</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span> <span class="n">abs_tol</span><span class="o">=</span><span class="mf">1e-10</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"inconsistent PPO measurements"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">seed</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">leaves</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">z</span><span class="p">)))</span> <span class="o">&gt;=</span> <span class="mf">1e-10</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"seed zero disagrees with the saved policy"</span><span class="p">)</span>
+            <span class="n">trials</span><span class="p">[</span><span class="n">seed</span><span class="p">]</span> <span class="o">=</span> <span class="n">metrics</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">trials</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"incomplete PPO study"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">trials</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+    <span class="n">task</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">cfg</span> <span class="o">=</span> <span class="n">restore</span><span class="p">(</span><span class="n">REFS</span> <span class="o">/</span> <span class="s2">"ch05/ppo.json"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">rule</span><span class="p">,</span> <span class="n">state</span><span class="o">.</span><span class="n">k</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="s2">"child"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">Config</span><span class="p">()):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expected the four-pass child PPO checkpoint"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">saved</span><span class="p">[</span><span class="s2">"child"</span><span class="p">]</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">))</span> <span class="o">&gt;=</span> <span class="mf">1e-12</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"different reference policies"</span><span class="p">)</span>
+    <span class="n">child</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"child"</span><span class="p">]</span>
+    <span class="n">trials</span> <span class="o">=</span> <span class="n">ppo</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="n">child</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy      loss      hit       D      ice      KL   count     gap"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">7.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">))</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">"SFT"</span><span class="p">,</span> <span class="n">measures</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">child</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">trace</span><span class="p">)</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">show</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">measures</span><span class="p">(</span><span class="n">trace</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span> <span class="n">task</span><span class="p">,</span> <span class="n">child</span><span class="p">))</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">"PPO 0"</span><span class="p">,</span> <span class="n">measures</span><span class="p">(</span><span class="n">leaves</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">z</span><span class="p">),</span> <span class="n">task</span><span class="p">,</span> <span class="n">child</span><span class="p">))</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">"PPO mean"</span><span class="p">,</span> <span class="nb">map</span><span class="p">(</span><span class="n">fmean</span><span class="p">,</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">trials</span><span class="p">)))</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">"PPO SE"</span><span class="p">,</span> <span class="p">(</span><span class="n">stdev</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">trials</span><span class="p">)))</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">"optimum"</span><span class="p">,</span> <span class="n">measures</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">star</span><span class="p">,</span> <span class="n">task</span><span class="p">,</span> <span class="n">child</span><span class="p">))</span>
+    <span class="n">gaps</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">trials</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PPO gap </span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">  SE </span><span class="si">{</span><span class="n">stdev</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span><span class="o">/</span><span class="mi">4</span><span class="si">:</span><span class="s2">.8f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">step_05_audit</span><span class="w"> </span><span class="kn">import</span> <span class="n">audit_rows</span>
+    <span class="n">echo</span> <span class="o">=</span> <span class="n">audit_rows</span><span class="p">(</span><span class="s2">"echo"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">echo</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">echo</span><span class="o">.</span><span class="n">prompt</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"child"</span><span class="p">,</span> <span class="s2">"again"</span><span class="p">)</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="n">echo</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="n">echo</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">echo</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">echo</span><span class="o">.</span><span class="n">wins</span><span class="p">,</span> <span class="n">echo</span><span class="o">.</span><span class="n">losses</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"model    P(M beats D)    P(M given H)    echo NLL"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">trace</span><span class="p">)</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">trace</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="n">implicit</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="si">:</span><span class="s2">14.6f</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="si">:</span><span class="s2">15.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">softplus</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"head  </span><span class="si">{</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">gap</span><span class="p">)</span><span class="si">:</span><span class="s2">14.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">''</span><span class="si">:</span><span class="s2">15</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">gap</span><span class="p">)</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--csv"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">caches</span><span class="p">(),</span> <span class="n">edges</span><span class="p">()</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">runs</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="n">variants</span><span class="p">()</span>
+    <span class="n">report</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">csv</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">args</span><span class="o">.</span><span class="n">csv</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"model"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">,</span> <span class="s2">"loss"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="s2">"O"</span><span class="p">,</span> <span class="s2">"I"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">trace</span><span class="p">)</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">trace</span><span class="p">:</span>
+                    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">name</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="n">p</span><span class="p">))])</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">DPO loss, slope  0.409867 -0.033626
+IPO loss, slope  3.240000 +3.600000
+KTO values       0.564636 0.603483
+SimPO logit,loss -0.515833 0.983962
+OR logit, loss   -0.015608 0.700982
+policy      loss      hit       D      ice      KL   count     gap
+SFT      0.69315 0.53487 0.01731 0.15330 0.00000 1.22453 0.29601
+tree     0.50212 0.79250 0.02418 0.03786 0.16411 1.60745 0.07720
+flat     0.50212 0.80407 0.00993 0.03841 0.16715 1.57859 0.10909
+tied     0.50212 0.70152 0.13621 0.03351 0.31378 1.83431 0.00000
+PPO 0    0.50220 0.70137 0.13622 0.03463 0.31290 1.83341 0.00002
+PPO mean 0.50218 0.70123 0.13616 0.03431 0.31277 1.83329 0.00002
+PPO SE   0.00002 0.00015 0.00003 0.00015 0.00031 0.00031 0.00000
+optimum  0.50212 0.70152 0.13621 0.03351 0.31378 1.83431 0.00000
+PPO gap 0.00001707  SE 0.00000470
+model    P(M beats D)    P(M given H)    echo NLL
+tree        0.514710        0.970392    0.664152
+flat        0.723813        0.987803    0.323222
+tied        0.142857        0.837406    1.945910
+head        0.142857                    1.945910
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch06/5/index.html"><small>← Section 6.5</small>Can a winning answer lose probability?</a>
+<a href="../../ch06/exercises/index.html"><small>Chapter 6 →</small>Exercises</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

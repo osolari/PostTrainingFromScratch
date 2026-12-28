@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit relative to the alternatives · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 4 sections</summary>
+<a href="../../ch04/index.html">Chapter overview</a>
+<a href="../../ch04/1/index.html">4.1 Two decisions inside one reply</a><a href="../../ch04/2/index.html">4.2 Differentiating an expectation over words</a><a href="../../ch04/3/index.html">4.3 Credit relative to the alternatives</a><a href="../../ch04/4/index.html">4.4 How far should credit travel?</a><a href="../../ch04/5/index.html">4.5 The price of changing a policy</a><a href="../../ch04/6/index.html">4.6 Two tests against exact answers</a><a href="../../ch04/exercises/index.html"> Exercises</a><a href="../../ch04/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch04/index.html">Chapter 4<br>Reinforcement learning</a>
+<a class="part"  href="../../ch04/1/index.html"><b>4.1</b>Two decisions inside one reply</a><a class="part"  href="../../ch04/2/index.html"><b>4.2</b>Differentiating an expectation over words</a><a class="part" aria-current="page" href="../../ch04/3/index.html"><b>4.3</b>Credit relative to the alternatives</a><a class="part"  href="../../ch04/4/index.html"><b>4.4</b>How far should credit travel?</a><a class="part"  href="../../ch04/5/index.html"><b>4.5</b>The price of changing a policy</a><a class="part"  href="../../ch04/6/index.html"><b>4.6</b>Two tests against exact answers</a><a class="part"  href="../../ch04/exercises/index.html">Exercises</a><a class="part"  href="../../ch04/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/control.html">Open lab 4 ↗</a>
+<a href="#program">Program 4.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=118">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch04/3/index.html">
+<div class="eyebrow">Section 4.3</div>
+<h1>Credit relative to the alternatives</h1>
+<p class="sub">Calculate values, advantages and baseline invariance.</p>
+<div class="inline section-links">
+<a href="../../labs/control.html">Lab 4 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p118" class="sheet">
+<div class="line toolbar"><a href="#p118">Page 92</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=118">PDF ↗</a>
+<button data-zoom="../../sheets/p118.webp" data-title="Page 92 · Credit relative to the alternatives"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 92. Text follows below." src="../../sheets/p118.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-4.7.webp" data-title="Figure 4.7 · Work backward to value a prefix"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 4.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>4.3 Credit relative to the alternatives
+
+Imagine pausing a rollout after Air.  If we resume from there many times, what score should
+we expect? Let Gt = PTj=t rj be the remaining undiscounted return. For fixed p, define
+
+                       V (s) = Ep[Gt | st = s],
+                          Q(s, a) = Ep[Gt | st = s, at = a],
+                          A(s, a) = Q(s, a) −V (s).
+
+The first expectation averages over the next action. The second fixes it and averages over
+what comes later. The advantage compares them. Consequently Pa p(a | s)A(s, a) = 0 at
+every live state.
+
+
+                                  M : 1.7918
+
+                                                              .9687
+                     H : 1.8479
+                                                              .0313
+                             .5522                      D : 3.5835
+
+
+       x : 1.2245
+
+                                             .2945
+
+                                           O : 0.6931
+                                             .1533
+
+
+
+                                                                             I : 0
+
+Figure 4.7. Read from right to left. Multiply each continuation value by its branch probability under q
+and add at the receiving node. The right column shows payoffs before collection.
+
+
+Start at the leaves of the reference tree. After an action determines the reply, every remaining
+live state has value R(y). The terminal state itself has value zero, since we have collected the
+payment. At the two forks the backward calculation gives
+
+                V (H) = (1 −d) log 6 + d(2 log 6) ≃1.847925,
+
+                 V (x) = hV (H) + qO log 2 + qI · 0 ≃1.224526.
+
+
+Choosing Air raises the expected score by 1.847925 −1.224526 ≃+0.623399. That new
+expectation includes a small chance of earning 2 log 6 by repeating. Choosing spreads rules
+out the repeat and fixes the score at log 6, a drop of about 0.056165.</div></details>
+</section>
+
+<section id="p119" class="sheet">
+<div class="line toolbar"><a href="#p119">Page 93</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=119">PDF ↗</a>
+<button data-zoom="../../sheets/p119.webp" data-title="Page 93 · Credit relative to the alternatives"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 93. Text follows below." src="../../sheets/p119.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:56.6348%;top:17.9934%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How often can an action earn credit?
+
+  Let Ut = ∇θ log pθ(at | st) on a visit and zero after termination. At a live prefix
+
+                           E[Ut | st] = X ∇θpθ(a | st) = 0.
+                                             a
+
+  Past payments are known at the prefix, so their products with Ut average to zero. For a finite
+  tree we can sum over visits, condition again on the action, and subtract V using the same
+  cancellation. This gives the episodic policy gradient [50, Thm. 1]
+
+
+                           T            T                  T
+            ∇θF = E X UtGt = E X UtQ(st, at) = E X UtA(st, at).            (4.4)
+                            t=1           t=1                 t=1
+
+ Here F = Epθ Pt rt with fixed rewards and transitions. Hold Q and A fixed as multipliers of
+  Ut. Dividing each sample sum by its own length would reweight M and D differently.
+
+  For a free logit zs,a used at only one prefix s, write wp(s) for its reach probability. In its row,
+ Pb p(b | s)(1{b=a} −p(a | s))A(s, b) = p(a | s)A(s, a). Therefore
+
+                                ∂zs,aF = wp(s) p(a | s) A(s, a).                          (4.5)
+
+
+
+  Listing 4.5. Each component multiplies a conditional advantage by a joint probability.
+
+14  def advantages(p, r):
+15      v, vh, q0, qh = values(p, r)
+16      return tuple(a-v for a in q0), tuple(a-vh for a in qh)
+17
+
+18
+19  def exact(p, r):
+20      root, fork = branches(p)
+21      first, second = advantages(p, r)
+22      reach = root + tuple(root[0]*u for u in fork)
+23      return tuple(t*a for t, a in zip(reach, first + second))
+
+
+    A root +0.623399 -0.531378 -1.224526
+    A fork -0.056165 +1.735594
+
+
+  For the repeat, 0.552175·0.031346·1.735594 ≃0.030041. Its advantage is almost three times
+  the opening advantage, yet its gradient is about a twelfth as large. Ignoring wq(H) gives the
+  derivative conditional on starting at H.</div></details>
+</section>
+
+<section id="p120" class="sheet">
+<div class="line toolbar"><a href="#p120">Page 94</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=120">PDF ↗</a>
+<button data-zoom="../../sheets/p120.webp" data-title="Page 94 · Credit relative to the alternatives"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 94. Text follows below." src="../../sheets/p120.webp" loading="lazy">
+<a href="../../ch04/3/index.html#p119" aria-label="Credit relative to the alternatives · PDF page 119" title="Credit relative to the alternatives · PDF page 119" style="left:30.2212%;top:5.6915%;width:3.4862%;height:1.7722%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:50.1133%;top:55.7576%;width:1.6295%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:52.7656%;top:55.7576%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-4.8.webp" data-title="Figure 4.8 · The cost of including your own reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 4.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>When is a baseline harmless?
+
+The cancellation behind (4.4) works for any fixed number b(st) in place of V (st). More
+generally,  if Bt is random, we need E[BtUt  | st] = 0 for this conditional cancellation. A
+sufficient condition is that E[Bt | st, at] be the same for every available action. A critic fitted
+on earlier data and fixed before fresh on-policy sampling meets this condition. Its predictions
+can be inaccurate.
+
+                                                                                ¯R S1
+
+
+
+           R1       R2       R3       R4         S1 is the score of draw 1
+
+
+                                                                    ¯R−1 S1
+
+Figure 4.8. For four independent draws, the top baseline includes R1 and subtracts a quarter of the
+gradient in expectation. The bottom baseline subtracts zero in expectation.
+
+
+Try estimating a scalar baseline from the very batch that it centers.  For K independent
+replies at one prompt, write Ri = R(Yi), Si = ∇log p(Yi) and ¯R = K−1 Pj Rj. For j ̸= i,
+independence gives E[RjSi] = E[Rj]E[Si] = 0. The term with j = i survives,
+
+
+                             K
+                E[(Ri −¯R)Si] = ∇F −1             X E[RjSi] =  1 −1  ∇F.
+                     K           K
+                                          j=1
+
+The entire estimate vanishes for K = 1. Stopping the derivative through the sample mean
+leaves this statistical dependence intact.
+
+For K &gt; 1, use the other draws as a baseline [1, 22]. Then
+
+                       K
+                          Ri −¯R−i =          −¯R).                      K −1(Ri
+
+The corrected estimator is unbiased. Its covariance is [K/(K−1)]2 times that of the uncorrected
+estimator on identical draws. Comparing variances alone would reward the shrinkage toward
+zero. We will compare errors against a known target.</div></details>
+</section>
+
+<section id="p121" class="sheet">
+<div class="line toolbar"><a href="#p121">Page 95</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=121">PDF ↗</a>
+<button data-zoom="../../sheets/p121.webp" data-title="Page 95 · Credit relative to the alternatives"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 95. Text follows below." src="../../sheets/p121.webp" loading="lazy">
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:37.7309%;top:7.8059%;width:2.8232%;height:1.256%"></a><a href="../../ch04/3/index.html#p121" aria-label="Credit relative to the alternatives · PDF page 121" title="Credit relative to the alternatives · PDF page 121" style="left:92.2094%;top:46.1842%;width:3.4862%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-4.9.webp" data-title="Figure 4.9 · Why the rare action dominates"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 4.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A baseline that almost equals the highest reward
+
+At H, V (H) minimizes squared prediction error. Minimizing the trace of the gradient covariance
+calls for weighted least squares [cf. 14, Thm. 13]. For one visited block with score U and return
+G, the mean of (G −b)U is independent of b. Differentiate its conditional second moment,
+
+                   d
+                  dbE[(G −b)2 ∥U∥2 | s] = 2 E[(b −G) ∥U∥2 | s].
+
+When the conditional mean weight is positive the unique minimizer is
+
+                               E[G ∥U∥2 | s]
+                                   b∗(s) =                      .                               (4.6)
+                                    E[∥U∥2 | s]
+
+Our two blocks are orthogonal in the Euclidean norm and each occurs at most once. Minimizing
+both second moments separately therefore minimizes their sum. With shared parameters, cross
+terms between times can matter.
+
+
+                Predict G                        96.87% on M
+
+
+            Estimate ∇F                         96.87% on D
+
+Figure 4.9. Weights in the two averages at H. The rare action produces a much larger score vector,
+reversing the weights for the minimum-variance baseline.
+
+The squared norms at the fork are 2d2 on M and 2(1 −d)2 on D. Cancel 2d(1 −d) in (4.6)
+to obtain b∗(H) = dR(M) + (1 −d)R(D). The probabilities have traded places.  Either
+continuation now gives the same fork gradient on a visit. The visit itself remains random.
+
+  baseline     root       fork      trace
+  zero       0.000000   0.000000   0.960105
+  value      1.224526   1.847925   0.324759
+  optimal    0.830581   3.527354   0.139417
+  large      4.000000   4.000000   6.021927
+
+
+The last column sums the five coordinate variances for one draw. A fixed baseline of four
+preserves the gradient and increases that sum more than sixfold relative to zero. We computed
+the optimal baselines from all four paths. What if all we have at a prefix is a prediction of the
+remaining return?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 4.3</div>
+<h2>step_03_values.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch04/01_main-chapter-code/step_03_values.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Exact action values, reach probabilities and baseline choice."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">TAGS</span><span class="p">,</span> <span class="n">branches</span><span class="p">,</span> <span class="n">frozen</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">parent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_scores</span><span class="w"> </span><span class="kn">import</span> <span class="n">average</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">reinforce</span><span class="p">,</span> <span class="n">scores</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">values</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+    <span class="n">root</span><span class="p">,</span> <span class="n">fork</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">r</span>
+    <span class="n">v_h</span> <span class="o">=</span> <span class="n">dot</span><span class="p">(</span><span class="n">fork</span><span class="p">,</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">v_h</span><span class="p">,</span> <span class="p">(</span><span class="n">v_h</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">advantages</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+    <span class="n">v</span><span class="p">,</span> <span class="n">vh</span><span class="p">,</span> <span class="n">q0</span><span class="p">,</span> <span class="n">qh</span> <span class="o">=</span> <span class="n">values</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">v</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">q0</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">vh</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">qh</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">exact</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+    <span class="n">root</span><span class="p">,</span> <span class="n">fork</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">advantages</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="n">reach</span> <span class="o">=</span> <span class="n">root</span> <span class="o">+</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">u</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">fork</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">t</span><span class="o">*</span><span class="n">a</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">reach</span><span class="p">,</span> <span class="n">first</span> <span class="o">+</span> <span class="n">second</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">optimal</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)):</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="o">*</span><span class="n">dot</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">block</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="n">block</span><span class="p">])</span>
+             <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">scores</span><span class="p">(</span><span class="n">p</span><span class="p">))]</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span><span class="o">/</span><span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">estimates</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">baseline</span><span class="p">):</span>
+    <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">baseline</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">((</span><span class="n">v</span><span class="o">-</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span> <span class="o">+</span>
+            <span class="nb">tuple</span><span class="p">((</span><span class="n">v</span><span class="o">-</span><span class="n">c</span><span class="p">)</span><span class="o">*</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="mi">3</span><span class="p">:])</span>
+            <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">scores</span><span class="p">(</span><span class="n">p</span><span class="p">))]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">error</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">prob</span><span class="o">*</span><span class="n">fsum</span><span class="p">((</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">target</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">prob</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rows</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">(</span><span class="n">parent</span><span class="p">(),</span> <span class="n">frozen</span><span class="p">(),</span> <span class="n">TAGS</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">exact</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">reinforce</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="s2">"root"</span><span class="p">,</span> <span class="s2">"fork"</span><span class="p">),</span> <span class="n">advantages</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">a</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"baseline     root       fork      trace"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"zero"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">values</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]),</span>
+                    <span class="p">(</span><span class="s2">"optimal"</span><span class="p">,</span> <span class="n">optimal</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"large"</span><span class="p">,</span> <span class="p">(</span><span class="mf">4.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">))]:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">estimates</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">average</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">rows</span><span class="p">),</span> <span class="n">g</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">error</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">)</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">A root +0.623399 -0.531378 -1.224526
+A fork -0.056165 +1.735594
+baseline     root       fork      trace
+zero       0.000000   0.000000   0.960105
+value      1.224526   1.847925   0.324759
+optimal    0.830581   3.527354   0.139417
+large      4.000000   4.000000   6.021927
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch04/2/index.html"><small>← Section 4.2</small>Differentiating an expectation over words</a>
+<a href="../../ch04/4/index.html"><small>Section 4.4 →</small>How far should credit travel?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

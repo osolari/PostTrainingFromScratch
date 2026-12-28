@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which policy would we choose? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 8 sections</summary>
+<a href="../../ch08/index.html">Chapter overview</a>
+<a href="../../ch08/1/index.html">8.1 What can we certify about the sky answer?</a><a href="../../ch08/2/index.html">8.2 Which number counts as the answer?</a><a href="../../ch08/3/index.html">8.3 How small is a format bonus?</a><a href="../../ch08/4/index.html">8.4 When does a group teach us anything?</a><a href="../../ch08/5/index.html">8.5 How do we change just the scorer?</a><a href="../../ch08/6/index.html">8.6 Which policy would we choose?</a><a href="../../ch08/exercises/index.html"> Exercises</a><a href="../../ch08/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch08/index.html">Chapter 8<br>Verifiable rewards</a>
+<a class="part"  href="../../ch08/1/index.html"><b>8.1</b>What can we certify about the sky answer?</a><a class="part"  href="../../ch08/2/index.html"><b>8.2</b>Which number counts as the answer?</a><a class="part"  href="../../ch08/3/index.html"><b>8.3</b>How small is a format bonus?</a><a class="part"  href="../../ch08/4/index.html"><b>8.4</b>When does a group teach us anything?</a><a class="part"  href="../../ch08/5/index.html"><b>8.5</b>How do we change just the scorer?</a><a class="part" aria-current="page" href="../../ch08/6/index.html"><b>8.6</b>Which policy would we choose?</a><a class="part"  href="../../ch08/exercises/index.html">Exercises</a><a class="part"  href="../../ch08/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/verifier.html">Open lab 8 ↗</a>
+<a href="#program">Program 8.6</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=265">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch08/6/index.html">
+<div class="eyebrow">Section 8.6</div>
+<h1>Which policy would we choose?</h1>
+<p class="sub">Compare reward sources and trace DAPO interventions.</p>
+<div class="inline section-links">
+<a href="../../labs/verifier.html">Lab 8 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p265" class="sheet">
+<div class="line toolbar"><a href="#p265">Page 239</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=265">PDF ↗</a>
+<button data-zoom="../../sheets/p265.webp" data-title="Page 239 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 239. Text follows below." src="../../sheets/p265.webp" >
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>8.6 Which policy would we choose?
+
+  Before comparing runs, fix the decision. Choose the policy most likely to make a legal play in
+ one fresh draw after 512 training attempts. Also track D and audit the printed order. On this
+ menu legal play and ordered hit both have probability pM. Summing over leaves gives these
+  probabilities exactly.
+
+
+  Listing 8.14. Check the learned run against Chapter 7 and retain every block for pairing.
+
+39  def study():
+40      base = game()
+41      old = previous(REFS / &#34;ch07/groups.csv&#34;)
+42      results = {}
+43      for name in PLANS:
+44          runs = {}
+45          for seed in SEEDS:
+46              rows = list(train(base,name,seed))
+47              if name == &#34;count&#34;:
+48                  for row in rows:
+49                      verify(row,old[seed,row[&#34;block&#34;]])
+50              runs[seed] = rows
+51          results[name] = runs
+52      return results
+
+
+    arm            M        D    loose   length    count       KL
+    SFT      0.53487  0.01731  0.55217  0.98269  1.22453  0.00000
+    count    0.76113  0.06201  0.82314  0.93799  1.67014  0.18544
+    strict   0.81746  0.01462  0.83208  0.98538  1.59191  0.17998
+    loose    0.81279  0.02662  0.83941  0.97338  1.62303  0.18731
+    length   0.52747  0.00950  0.53697  0.99050  1.18984  0.00256
+    bonus    0.81779  0.02140  0.83919  0.97860  1.61356  0.18756
+
+
+ Each entry averages 16 final policies, except the common SFT row. The same six metrics apply
+  to every training rule. The strict run gives 81.75% legal plays and 1.46% echoes. The learned
+ run gives 76.11% and 6.20%. Ask the frozen head to judge and it prefers the very policy
+ with more echoes, 1.67014 to 1.59191. The last column averages the exact leaf divergence
+ DKL(p∥q) in nats.
+
+
+
+    K E Y  I D E A
+
+   The rule has access to the required words and their counts. The learned head saw com-
+     parisons on three replies. The result measures the effect of substituting that information
+     in this trainer. It cannot establish a general ranking of learned and programmed feedback.</div></details>
+</section>
+
+<section id="p266" class="sheet">
+<div class="line toolbar"><a href="#p266">Page 240</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=266">PDF ↗</a>
+<button data-zoom="../../sheets/p266.webp" data-title="Page 240 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 240. Text follows below." src="../../sheets/p266.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.19.webp" data-title="Figure 8.19 · Hits turn down as echoes take off"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.19</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Why did the hit rate turn down?
+
+Halfway through training, the learned policy hits 77.38%. Over the next 256 attempts its
+mean count reward rises from 1.60292 to 1.67014 while the hit rate falls. The strict policy
+gains another 2.18 percentage points in hits.
+
+                        Original M                                   Echo D
+
+
+
+        .8                                                 .06
+
+
+
+        .7                                                 .04
+
+
+
+        .6                                                 .02
+
+
+
+        .5                                           0
+        0              256             512          0              256             512
+
+
+                                        Fresh attempts per policy
+
+Figure 8.19. MEASURED  Means over 16 seeds at each block of 32 fresh draws. Left, probability of
+the original. Right, probability of the echo. Scales differ. Solid curves use V , dashed curves the
+learned head.
+
+To locate the loss, write pM = h −pD for each policy. Under the learned head the mean
+opening probability ¯h = ¯pM + ¯pD rises from 0.80956 to 0.82314. The echo gains 0.02630,
+more than absorbing the increase. Linearity lets us subtract the two changes in means to
+recover the mean change in hits.
+
+On the strict run the echo initially rises too. The opening becomes more common before the
+repeat loses enough ground at the fork. Later the two changes reinforce each other in favor of
+the original.
+
+
+Condition on having said Air
+
+Chapter 7 used four withheld votes to ask which continuation the constructed labels favor. All
+favored the clean opening. Compute pM/(pM + pD) separately for each seed, then average.
+The result is 92.46% for the count head and 98.24% for strict, against 96.87% at SFT. The
+learned policy produced more originals than SFT while making the second word less reliable.
+The card rule explicitly penalizes this same defect.
+
+The exact sequence objective with payment V and price one would give
+
+                                eqM
+                   uM =             ≃0.7576.
+                               1 + (e −1)qM
+
+GRPO exceeds this hit rate without contradicting optimality. The sequence objective charges
+for divergence as well as rewarding hits. GRPO optimizes a different surrogate with group
+standardization and a sampled token penalty.</div></details>
+</section>
+
+<section id="p267" class="sheet">
+<div class="line toolbar"><a href="#p267">Page 241</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=267">PDF ↗</a>
+<button data-zoom="../../sheets/p267.webp" data-title="Page 241 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 241. Text follows below." src="../../sheets/p267.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.20.webp" data-title="Figure 8.20 · Differences for all sixteen training seeds"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.20</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How much does the seed matter?
+
+ Let ∆i = pVM,i −pcountM,i  at the fixed budget for seed i. Treat seed streams as independent
+  replicates. Estimate the mean contrast and its Monte Carlo standard error by
+
+
+                    1                  sPi(∆i −¯∆)2            ¯∆=                                                                                                 ,    n = 16.       X ∆i,    SE(¯∆) =                n      c          n(n −1)
+                                          i
+
+
+
+        12
+
+
+         9
+
+
+         6
+
+
+         3
+
+
+         0
+            0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15
+
+
+                                                Seed
+
+  Figure 8.20. MEASURED   Strict minus learned, in percentage points of pM. The line marks the
+  paired mean. Each point compares two policies at the same budget.
+
+
+  Listing 8.15. Pair by seed before estimating uncertainty.
+
+55  def paired(left, right, key=&#34;M&#34;):
+56      if set(left) != set(right) or len(left)&lt;2:
+57          raise ValueError(&#34;need matched seeds&#34;)
+58      for runs in (left, right):
+59          for i, rows in runs.items():
+60              ids = [(r[&#34;seed&#34;], r[&#34;block&#34;]) for r in rows]
+61              if ids != [(i,k) for k in range(1,17)]:
+62                  raise ValueError(&#34;need all 16 blocks in order&#34;)
+63      diff = [left[i][-1][key]-right[i][-1][key] for i in left]
+64      return fmean(diff), stdev(diff)/sqrt(len(diff))
+
+
+    strict - count  M  delta=+0.056333 SE=0.004155
+    strict - count  D  delta=-0.047393 SE=0.003344
+    strict - loose  M  delta=+0.004674 SE=0.000986
+    strict - loose  D  delta=-0.012000 SE=0.000404
+
+
+ Check the block numbers as well as the seeds. A missing last block would compare 480
+ attempts with 512. Subtracting unrounded rates gives a gain of 5.63 percentage points (SE
+  0.42) and an echo change of −4.74 points (SE 0.33). Matching streams helps when the
+  covariance is positive because the variance of a difference includes minus twice that covariance.
+
+ A fresh drawing of the preference labels, a new question or a different verifier would require
+  other replications. Counting all 16 · 512 training attempts as independent test cases would
+  discard the dependence introduced by training.</div></details>
+</section>
+
+<section id="p268" class="sheet">
+<div class="line toolbar"><a href="#p268">Page 242</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=268">PDF ↗</a>
+<button data-zoom="../../sheets/p268.webp" data-title="Page 242 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 242. Text follows below." src="../../sheets/p268.webp" loading="lazy">
+<a href="../../ch08/1/index.html#p248" aria-label="What can we certify about the sky answer? · PDF page 248" title="What can we certify about the sky answer? · PDF page 248" style="left:14.6919%;top:37.1547%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.21.webp" data-title="Figure 8.21 · What the loose test counts as success"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.21</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A checker can give its own policy first place
+
+Rank the five reward runs by the set test L. The loose run beats the strict one, 83.94% to
+83.21%. Now ask how much of each bar consists of repeated openings.
+
+                           Accepted by L (%)                pM       pD    pM + pD
+
+
+    strict                                                        81.75       1.46       83.21
+
+     loose                                                        81.28       2.66       83.94
+
+     bonus                                                        81.78       2.14       83.92
+
+     count                                                        76.11       6.20       82.31
+
+    length                                                        52.75       0.95       53.70
+
+           0          25         50         75         100
+
+Figure 8.21. MEASURED  Mean percentages after 512 attempts per seed. Each red segment adds
+false positives D to true passes M. Totals are rounded independently.
+
+
+Equation (8.1) explains the reversal exactly.  Changing from strict to loose loses 0.4674
+percentage points of actual hits and gains 1.2000 points of false positives. The resulting
+0.73-point gain in apparent success can be computed without another rollout.
+
+The length reward makes its own test look even better, 99.05% compliance. Only 52.75%
+of replies are legal plays, below the SFT hit rate. Each of the two wrong five-word answers
+receives full credit.
+
+  bonus  - loose  M  delta=+0.005000 SE=0.000575
+  bonus  - loose  D  delta=-0.005218 SE=0.000464
+  strict - bonus  M  delta=-0.000325 SE=0.000860
+  strict - bonus  D  delta=-0.006782 SE=0.000525
+
+
+Adding 0.1F to L recovers half a point of hits and removes about half a point of echoes. Its
+mean hit rate is 0.0325 points above strict, smaller than the paired standard error of 0.0860
+points. The strict rule produces 0.6782 percentage points fewer echoes. The paired data
+distinguish the echo rates more clearly than the hit rates.</div></details>
+</section>
+
+<section id="p269" class="sheet">
+<div class="line toolbar"><a href="#p269">Page 243</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=269">PDF ↗</a>
+<button data-zoom="../../sheets/p269.webp" data-title="Page 243 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 243. Text follows below." src="../../sheets/p269.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.22.webp" data-title="Figure 8.22 · Larger groups at the same sampling budget"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.22</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A ledger of attempts and updates
+
+Use strict as the starting protocol and vary one collection choice per row. The exception is
+skip, which adds filtering to the six-token cut protocol. Both budgets refer to points on the
+same trajectory. Every run spends 512 attempts per seed, including discarded records.
+
+  arm       M@256   M@512   ties%  tokens   cuts   drop  steps
+  count   0.77385 0.76113   10.45 3091.62   0.00   0.00 256.00
+  strict  0.79569 0.81746   13.09 3083.06   0.00   0.00 256.00
+  loose   0.79558 0.81279   16.70 3086.25   0.00   0.00 256.00
+  length  0.52449 0.52747   88.09 3080.00   0.00   0.00 256.00
+  bonus   0.79765 0.81779   13.28 3085.12   0.00   0.00 256.00
+  small   0.76580 0.78572   31.59 3083.25   0.00   0.00 256.00
+  large   0.81040 0.83595    2.73 3082.75   0.00   0.00 256.00
+  warm    0.69601 0.70171    1.07 3092.00   0.00   0.00 256.00
+  cut     0.79581 0.81764   13.09 3072.00  10.88   0.00 256.00
+  skip    0.78808 0.81401   12.40 3072.00  13.12  95.50 208.25
+  mixed   0.79954 0.82274   13.57 3083.06   0.00  69.50 221.25
+  stages  0.79558 0.81474   13.96 3085.12   0.00   0.00 256.00
+
+
+Columns give hits at both budgets, percent tied groups before filtering, generated tokens,
+unfinished replies, discarded replies and ascent steps. Counts are means over seeds. The full
+trace is reference/ch08/swap.csv.
+
+
+                     Tied groups (%)                                 Final hit probability (%)
+
+       100
+                                                                           81.75      83.60                                                                78.57
+        75
+
+
+        50
+               31.59
+
+        25
+                          13.09
+                                       2.73
+         0
+               4         8         16                      4         8         16
+                                          Group size G
+
+Figure 8.22. MEASURED   Strict reward, 16 seeds, 512 attempts per seed. Left, fraction of training
+groups with equal rewards. Right, mean final pM on one fresh draw.
+
+With G = 4 we see 647 ties in 2,048 groups. With G = 16 we see 14 in 512. The larger groups
+have higher success on this task. They also end farther from q, at 0.20667 nats versus 0.13923.
+The warmer sampler produces only 11 tied groups in 1,024 yet performs worse. Across the 16
+runs the number of nonzero-weight token gains on the flat part of the clip rises from 71 to
+10,203. Mixed groups alone cannot guarantee useful gradients.</div></details>
+</section>
+
+<section id="p270" class="sheet">
+<div class="line toolbar"><a href="#p270">Page 244</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=270">PDF ↗</a>
+<button data-zoom="../../sheets/p270.webp" data-title="Page 244 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 244. Text follows below." src="../../sheets/p270.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.23.webp" data-title="Figure 8.23 · The cost of discarding a group"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.23</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which attempts are missing from the update?
+
+For cut, 174 interrupted replies in 8,192 attempts slightly change the length weighting. Under
+skip the later draws change. We now see 210 cuts, and dropping their groups removes 1,528
+replies. Several cuts can share a group. Every removed group costs four potential steps.
+
+                                Retained                        Dropped             Steps
+
+
+          cut                   8,192                             0                4,096
+
+
+         skip                   6,664                             1,528              3,332
+
+
+        mixed                   7,080                             1,112              3,540
+
+Figure 8.23. MEASURED   Totals for 16 seeds. Every row begins with 8,192 attempts. Only retained
+groups contribute updates.
+
+
+  small  - strict M  delta=-0.031745 SE=0.001927
+  large  - strict M  delta=+0.018491 SE=0.001761
+  warm   - strict M  delta=-0.115749 SE=0.002044
+  cut    - strict M  delta=+0.000179 SE=0.000045
+  skip   - cut    M  delta=-0.003633 SE=0.001213
+  mixed  - strict M  delta=+0.005280 SE=0.000785
+  stages - strict M  delta=-0.002721 SE=0.000417
+
+
+The mixed-only run drops 139 tied groups, spends 3,540 steps across all seeds and gains 0.528
+percentage points over strict. It also deletes reference terms and changes the shuffles. This is
+the effect of the complete filtering protocol at fixed attempt count.
+
+For a curriculum, take eight blocks of the loose test, then eight of the strict test. At the switch
+the hit rate equals the loose run’s 0.79558 by construction. The echo rate falls from 0.02580
+to 0.01778 in the second half. Starting strict immediately leaves fewer echoes and gains 0.272
+points of hits. Delaying a check gives the early policy time to learn behavior that the later rule
+must undo.
+
+To reproduce the ledger from the repository root, save a new trace and compare it with the
+supplied one.
+
+  python3 book/saim/ch08/01_main-chapter-code/step_06_swap.py --csv my-swap.csv</div></details>
+</section>
+
+<section id="p271" class="sheet">
+<div class="line toolbar"><a href="#p271">Page 245</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=271">PDF ↗</a>
+<button data-zoom="../../sheets/p271.webp" data-title="Page 245 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 245. Text follows below." src="../../sheets/p271.webp" loading="lazy">
+<a href="../../ch12/index.html#p394" aria-label="What actually improves a language model? · PDF page 394" title="What actually improves a language model? · PDF page 394" style="left:88.4446%;top:71.9451%;width:2.7755%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.24.webp" data-title="Figure 8.24 · One policy, two different requests"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.24</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Could the policy play with a different card?
+
+ Replace the requested words by Ice melts in warm water. Keep the child tag and the
+ same four possible replies. This time I alone passes. Freeze the policies and change only the
+  requested card in the evaluator.
+
+
+  Listing 8.16. Evaluate two instructions without changing a logit or drawing more replies.
+
+67  def transfer(base, runs):
+68      # Both instructions reach the model as the same child tag.
+69      def hit(row, card):
+70          return sum(row[k]*check(y,card=card).strict
+71                     for k,y in zip(LABELS,menu(base.tag)))
+72      return tuple(fmean(hit(run[-1],card) for run in runs.values())
+73                   for card in (CARD, tuple(ICE.split())))
+
+
+    arm      sky card  ice card
+    count     0.76113   0.05544
+    strict    0.81746   0.05997
+    loose     0.81279   0.05770
+
+
+
+                                       Sky card                   Check Y      pM
+
+
+
+                                                 Y ∼p
+                 Child tag                     Policy p
+
+
+
+                                                   Ice card                   Check Y         pI
+
+  Figure 8.24.  ILLUSTRATIVE  The card reaches only the evaluator (dashed arrows). The same
+  sampled reply can satisfy at most one request. The right column gives the two success probabilities.
+
+  Before training, the ice hit rate was 15.33%. Both main runs reduce it. The policy sees the
+  child tag and its path on the fixed sky tree. It has no input for the new card.  If the two cards
+ were requested equally often, any policy with this information could attain at most
+
+                                           12pM + 2pI1  ≤12.
+
+ Even a perfect optimizer cannot recover an instruction absent from its input. Chapter 12 adds
+ one topic bit and tests this bound again.
+
+ There are three distinct tests of transfer in this chapter. The reverse order tests a legal answer
+  outside the menu. The new number prefix tests a change to the parser’s language. The ice
+  instruction tests what the policy can observe. None measures semantic generalization to a
+ new science question.</div></details>
+</section>
+
+<section id="p272" class="sheet">
+<div class="line toolbar"><a href="#p272">Page 246</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=272">PDF ↗</a>
+<button data-zoom="../../sheets/p272.webp" data-title="Page 246 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 246. Text follows below." src="../../sheets/p272.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:69.1573%;top:38.4379%;width:1.526%;height:1.1709%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:57.8282%;top:49.7297%;width:1.6295%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:79.7136%;top:58.46%;width:1.6295%;height:1.256%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:17.1812%;top:65.2177%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.25.webp" data-title="Figure 8.25 · Two distinct paths from DeepSeek-V3-Base"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.25</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which parts of a reasoning system used rules?
+
+A verifier can enter a larger system at several stages. Compare the two routes from the same
+base in the DeepSeek-R1 report. DeepSeek-R1-Zero applies GRPO to DeepSeek-V3-Base
+without a supervised cold start. Rule-based accuracy and format signals guide the update.
+The mathematical answer checker and the tests used for code problems have different failure
+modes, just as our two parsers did.
+
+
+                             RL with accuracy and format                   R1-Zero
+
+
+
+
+           Base                                 Cold                  Reasoning
+                                         start                RL
+
+
+                                                                         Filtered examples
+
+
+
+                        New SFT               Mixed RL                 R1
+
+
+Figure 8.25. EXTERNAL   Simplified training paths from DeepSeek-AI [8, Secs. 2.2–2.3]. The dashed
+arrow carries selected training data. The lower supervised fit starts again from the base weights.
+
+
+The report gives AIME 2024 pass@1 rising from 15.6% to 71.0% for R1-Zero.  Its training
+curve estimates single-draw accuracy by averaging 16 responses per problem. The 86.7% result
+uses consensus over 64 responses. Generating many answers to estimate a single-draw rate
+differs from combining them to return one prediction [8, Sec. 2.2, Fig. 2 and Table 2].
+
+For R1, a supervised cold start precedes reasoning RL with accuracy and language consistency
+rewards. Rejection sampling, including some model-based judgments, supplies about 600,000
+reasoning examples. Roughly 200,000 other examples join them for a fresh supervised fit from
+the base. The final mixed RL stage uses learned feedback for general tasks [8, Sec. 2.3].
+
+Neither comparison isolates the effect of swapping the reward on a frozen training protocol.
+The quadratic’s sixteen records, 0.1 format bonus and 400-token average are illustrative
+assumptions [44, App. E.8]. The sky measurements use our own shorter replies.</div></details>
+</section>
+
+<section id="p273" class="sheet">
+<div class="line toolbar"><a href="#p273">Page 247</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=273">PDF ↗</a>
+<button data-zoom="../../sheets/p273.webp" data-title="Page 247 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 247. Text follows below." src="../../sheets/p273.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:44.393%;top:5.833%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:53.1801%;top:23.4685%;width:2.616%;height:1.1709%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.26.webp" data-title="Figure 8.26 · Four decisions in DAPO"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.26</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Where does DAPO change the calculation?
+
+Follow a single response through DAPO [58, Secs. 2.3–3.4, 4.1]. Its correctness payment uses
++1 and −1. That affine change alone leaves our standardized weights unchanged. Four other
+decisions reach different parts of the computation. DAPO also omits the reference KL term.
+
+          Payment                  Buffer                  Gain               Mean
+
+
+          Shape by              Retain mixed           Widen the             Pool target
+             length                  groups               upper clip                 tokens
+
+
+Figure 8.26. EXTERNAL   Four changes in Yu et al. [58, Sec. 3, Alg. 1]. The filter tests group
+ accuracy. A length penalty can change the rewards without changing that accuracy.
+
+
+Clip. With Z &gt; 0 and ratio 1.25, the symmetric gain is 1.2Z and its derivative in the ratio
+ is zero. DAPO raises the upper boundary to 1.28, so the derivative is Z. Its lower boundary
+remains 0.8. This does nothing for the flat negative repeat gain in our temperature example.
+
+Sample. Keep prompts with both correct and incorrect outputs, regardless of length penalties.
+ Refill the buffer.  For fresh iid prompts and independent draws given each prompt under
+a fixed policy, the accepted law is proportional to P(x)[1 −v(x)G −(1 −v(x))G].  If the
+average acceptance probability is α &gt; 0, each geometric wait averages 1/α groups. Thus N
+acceptances cost N/α groups on average. Our mixed run pays a fixed budget and never refills.
+
+Reduce. Average token gains over all generated targets. A pair of lengths six and seven now
+contributes reply weights 6/13 and 7/13 on their respective token means, replacing 1/2 each.
+Each token has equal weight.
+
+Length. Add zero through 16,384 tokens, then decrease the payment linearly to −1 extra
+at 20,480. At 18,432 tokens the deduction is 1/2. It enters before standardization and can
+separate two correct answers in a retained group. Our controls isolate related decisions on a
+ different tree.</div></details>
+</section>
+
+<section id="p274" class="sheet">
+<div class="line toolbar"><a href="#p274">Page 248</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=274">PDF ↗</a>
+<button data-zoom="../../sheets/p274.webp" data-title="Page 248 · Which policy would we choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 248. Text follows below." src="../../sheets/p274.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:66.381%;top:38.0239%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.27.webp" data-title="Figure 8.27 · One outcome, two ways to estimate an advantage"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.27</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A verifier can train a critic too
+
+Recall the two learned prefix values from Chapter 5. A checker supplies a terminal observation.
+A value function can predict the expected future payment from a prefix even when that payment
+is completely deterministic given the final answer. The uncertainty lies in the continuation.
+
+
+                                                                One weight
+                                  Compare siblings
+                                                                                   per reply
+
+         Checked
+         outcome
+
+                                                            An advantage
+                                               Fit prefix values
+                                                                                     at each step
+
+Figure 8.27.  ILLUSTRATIVE  The same terminal check can support a group contrast or a value
+estimate. The latter can vary across prefixes within a single answer.
+
+
+VAPO takes the actor–critic route. Its authors warm up the value network for 50 steps and
+separate the return used for value fitting from the advantage used by the actor. The former
+uses λ = 1. The latter uses the length-dependent λpolicy = 1 −1/(0.05 T). They also add
+a language-modeling loss on correct samples with weight 0.1 [61, Secs. 4, 5.1]. At T = 400
+the formula gives 0.95. It requires T ≥20 to stay nonnegative. At six tokens it gives −7/3.
+Copying the setting into this book would lose its intended interpretation.
+
+
+
+   K E Y  I D E A
+
+   Choose the event first. Ask which errors the verifier can make, which of those replies the
+   policy can reach and which marks appear together in a group. Only then can we interpret
+   the gradient. For our sky example these questions distinguish a learned preference for
+   repetition, an omitted multiplicity check and a length effect in the optimizer.
+
+
+
+What if we let the model try again?
+
+So far we have judged one draw at a time. With k independent attempts of success probability
+v, a perfect selector succeeds with probability 1 −(1 −v)k. A loose selector may still choose
+D over an available M. Even a perfect answer checker sees only the submitted words. In
+Chapter 9 we keep the child’s work as well, so we can check how the cards were counted.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 8.6</div>
+<h2>step_06_swap.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch08/01_main-chapter-code/step_06_swap.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Replay the entire learned arm and compare on one common test."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span><span class="p">,</span> <span class="n">stdev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_contract</span><span class="w"> </span><span class="kn">import</span> <span class="n">CARD</span><span class="p">,</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">game</span><span class="p">,</span> <span class="n">menu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_protocol</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAIN</span><span class="p">,</span> <span class="n">PLANS</span><span class="p">,</span> <span class="n">train</span>
+
+<span class="n">SEEDS</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">previous</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"GRPO"</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"round"</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">saved</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"duplicate training block"</span><span class="p">)</span>
+            <span class="n">saved</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">saved</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{(</span><span class="n">i</span><span class="p">,</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">17</span><span class="p">)}:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"incomplete GRPO replay"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">saved</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">verify</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">old</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"draws"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">old</span><span class="p">[</span><span class="s2">"draws"</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sampling stream changed"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tokens"</span><span class="p">,</span><span class="s2">"steps"</span><span class="p">,</span><span class="s2">"caps"</span><span class="p">,</span><span class="s2">"flat"</span><span class="p">,</span><span class="s2">"peak"</span><span class="p">,</span>
+                  <span class="s2">"M"</span><span class="p">,</span><span class="s2">"O"</span><span class="p">,</span><span class="s2">"I"</span><span class="p">,</span><span class="s2">"D"</span><span class="p">,</span><span class="s2">"kl"</span><span class="p">,</span><span class="s2">"count"</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">old</span><span class="p">[</span><span class="s2">"reward"</span> <span class="k">if</span> <span class="n">field</span> <span class="o">==</span> <span class="s2">"count"</span> <span class="k">else</span> <span class="n">field</span><span class="p">])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">and</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">field</span><span class="p">]))</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">row</span><span class="p">[</span><span class="n">field</span><span class="p">])</span> <span class="o">&gt;</span> <span class="mf">1e-11</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"replay failed at </span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">study</span><span class="p">():</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">old</span> <span class="o">=</span> <span class="n">previous</span><span class="p">(</span><span class="n">REFS</span> <span class="o">/</span> <span class="s2">"ch07/groups.csv"</span><span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">PLANS</span><span class="p">:</span>
+        <span class="n">runs</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">train</span><span class="p">(</span><span class="n">base</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="n">seed</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"count"</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+                    <span class="n">verify</span><span class="p">(</span><span class="n">row</span><span class="p">,</span><span class="n">old</span><span class="p">[</span><span class="n">seed</span><span class="p">,</span><span class="n">row</span><span class="p">[</span><span class="s2">"block"</span><span class="p">]])</span>
+            <span class="n">runs</span><span class="p">[</span><span class="n">seed</span><span class="p">]</span> <span class="o">=</span> <span class="n">rows</span>
+        <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">runs</span>
+    <span class="k">return</span> <span class="n">results</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">paired</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"M"</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="n">right</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">left</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need matched seeds"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">runs</span> <span class="ow">in</span> <span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">runs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="p">[(</span><span class="n">r</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"block"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">ids</span> <span class="o">!=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">17</span><span class="p">)]:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need all 16 blocks in order"</span><span class="p">)</span>
+    <span class="n">diff</span> <span class="o">=</span> <span class="p">[</span><span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="n">key</span><span class="p">]</span><span class="o">-</span><span class="n">right</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">left</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">fmean</span><span class="p">(</span><span class="n">diff</span><span class="p">),</span> <span class="n">stdev</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">diff</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">transfer</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">runs</span><span class="p">):</span>
+    <span class="c1"># Both instructions reach the model as the same child tag.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">hit</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">card</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">*</span><span class="n">check</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="n">card</span><span class="o">=</span><span class="n">card</span><span class="p">)</span><span class="o">.</span><span class="n">strict</span>
+                   <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">menu</span><span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">tag</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">fmean</span><span class="p">(</span><span class="n">hit</span><span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">card</span><span class="p">)</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+                 <span class="k">for</span> <span class="n">card</span> <span class="ow">in</span> <span class="p">(</span><span class="n">CARD</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">ICE</span><span class="o">.</span><span class="n">split</span><span class="p">())))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">results</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+            <span class="n">m</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"M"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"D"</span><span class="p">]</span>
+            <span class="k">return</span> <span class="n">m</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">m</span><span class="o">+</span><span class="n">d</span><span class="p">,</span> <span class="mi">1</span><span class="o">-</span><span class="n">d</span><span class="p">,</span> <span class="n">r</span><span class="p">[</span><span class="s2">"count"</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="s2">"kl"</span><span class="p">]</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">metrics</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">col</span><span class="p">)</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"arm            M        D    loose   length    count       KL"</span><span class="p">)</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">show</span><span class="p">(</span><span class="s2">"SFT"</span><span class="p">,[</span><span class="nb">dict</span><span class="p">(</span><span class="n">M</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">D</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">q</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">count</span><span class="o">=</span><span class="n">base</span><span class="o">.</span><span class="n">initial</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">kl</span><span class="o">=</span><span class="mf">0.</span><span class="p">)])</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">MAIN</span><span class="p">:</span>
+        <span class="n">show</span><span class="p">(</span><span class="n">name</span><span class="p">,[</span><span class="n">run</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"strict"</span><span class="p">,</span><span class="s2">"count"</span><span class="p">),(</span><span class="s2">"strict"</span><span class="p">,</span><span class="s2">"loose"</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"bonus"</span><span class="p">,</span><span class="s2">"loose"</span><span class="p">),(</span><span class="s2">"strict"</span><span class="p">,</span><span class="s2">"bonus"</span><span class="p">)]:</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"M"</span><span class="p">,</span><span class="s2">"D"</span><span class="p">):</span>
+            <span class="n">mean</span><span class="p">,</span><span class="n">se</span> <span class="o">=</span> <span class="n">paired</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="n">a</span><span class="p">],</span><span class="n">results</span><span class="p">[</span><span class="n">b</span><span class="p">],</span><span class="n">k</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">  delta=</span><span class="si">{</span><span class="n">mean</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2"> SE=</span><span class="si">{</span><span class="n">se</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"arm       M@256   M@512   ties%  tokens   cuts   drop  steps"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">runs</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">stats</span><span class="p">(</span><span class="n">run</span><span class="p">):</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>
+                <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">run</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">run</span><span class="p">[</span><span class="mi">7</span><span class="p">][</span><span class="s2">"M"</span><span class="p">],</span><span class="n">run</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"M"</span><span class="p">],</span><span class="mi">100</span><span class="o">*</span><span class="n">total</span><span class="p">(</span><span class="s2">"ties"</span><span class="p">)</span><span class="o">/</span><span class="n">total</span><span class="p">(</span><span class="s2">"groups"</span><span class="p">),</span>
+                    <span class="n">total</span><span class="p">(</span><span class="s2">"tokens"</span><span class="p">),</span><span class="n">total</span><span class="p">(</span><span class="s2">"cuts"</span><span class="p">),</span><span class="n">total</span><span class="p">(</span><span class="s2">"dropped"</span><span class="p">),</span><span class="n">total</span><span class="p">(</span><span class="s2">"steps"</span><span class="p">))</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="n">fmean</span><span class="p">(</span><span class="n">col</span><span class="p">)</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">stats</span><span class="p">(</span><span class="n">run</span><span class="p">)</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span><span class="o">.</span><span class="n">values</span><span class="p">()))]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">7.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">7.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"small"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">),(</span><span class="s2">"large"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">),(</span><span class="s2">"warm"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"cut"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">),(</span><span class="s2">"skip"</span><span class="p">,</span><span class="s2">"cut"</span><span class="p">),(</span><span class="s2">"mixed"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"stages"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">)]:</span>
+        <span class="n">mean</span><span class="p">,</span><span class="n">se</span> <span class="o">=</span> <span class="n">paired</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="n">a</span><span class="p">],</span><span class="n">results</span><span class="p">[</span><span class="n">b</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> M  delta=</span><span class="si">{</span><span class="n">mean</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2"> SE=</span><span class="si">{</span><span class="n">se</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"arm      sky card  ice card"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">,</span><span class="s2">"loose"</span><span class="p">):</span>
+        <span class="n">sky</span><span class="p">,</span> <span class="n">ice</span> <span class="o">=</span> <span class="n">transfer</span><span class="p">(</span><span class="n">base</span><span class="p">,</span><span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">sky</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">ice</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">results</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"count"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">runs</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">runs</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+                <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">run</span><span class="p">:</span>
+                    <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">.12f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="nb">float</span><span class="p">)</span>
+                                     <span class="k">else</span> <span class="n">x</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--csv"</span><span class="p">,</span><span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">study</span><span class="p">()</span>
+    <span class="n">report</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">csv</span><span class="p">:</span>
+        <span class="n">write</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">csv</span><span class="p">,</span><span class="n">data</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">arm            M        D    loose   length    count       KL
+SFT      0.53487  0.01731  0.55217  0.98269  1.22453  0.00000
+count    0.76113  0.06201  0.82314  0.93799  1.67014  0.18544
+strict   0.81746  0.01462  0.83208  0.98538  1.59191  0.17998
+loose    0.81279  0.02662  0.83941  0.97338  1.62303  0.18731
+length   0.52747  0.00950  0.53697  0.99050  1.18984  0.00256
+bonus    0.81779  0.02140  0.83919  0.97860  1.61356  0.18756
+strict - count  M  delta=+0.056333 SE=0.004155
+strict - count  D  delta=-0.047393 SE=0.003344
+strict - loose  M  delta=+0.004674 SE=0.000986
+strict - loose  D  delta=-0.012000 SE=0.000404
+bonus  - loose  M  delta=+0.005000 SE=0.000575
+bonus  - loose  D  delta=-0.005218 SE=0.000464
+strict - bonus  M  delta=-0.000325 SE=0.000860
+strict - bonus  D  delta=-0.006782 SE=0.000525
+arm       M@256   M@512   ties%  tokens   cuts   drop  steps
+count   0.77385 0.76113   10.45 3091.62   0.00   0.00 256.00
+strict  0.79569 0.81746   13.09 3083.06   0.00   0.00 256.00
+loose   0.79558 0.81279   16.70 3086.25   0.00   0.00 256.00
+length  0.52449 0.52747   88.09 3080.00   0.00   0.00 256.00
+bonus   0.79765 0.81779   13.28 3085.12   0.00   0.00 256.00
+small   0.76580 0.78572   31.59 3083.25   0.00   0.00 256.00
+large   0.81040 0.83595    2.73 3082.75   0.00   0.00 256.00
+warm    0.69601 0.70171    1.07 3092.00   0.00   0.00 256.00
+cut     0.79581 0.81764   13.09 3072.00  10.88   0.00 256.00
+skip    0.78808 0.81401   12.40 3072.00  13.12  95.50 208.25
+mixed   0.79954 0.82274   13.57 3083.06   0.00  69.50 221.25
+stages  0.79558 0.81474   13.96 3085.12   0.00   0.00 256.00
+small  - strict M  delta=-0.031745 SE=0.001927
+large  - strict M  delta=+0.018491 SE=0.001761
+warm   - strict M  delta=-0.115749 SE=0.002044
+cut    - strict M  delta=+0.000179 SE=0.000045
+skip   - cut    M  delta=-0.003633 SE=0.001213
+mixed  - strict M  delta=+0.005280 SE=0.000785
+stages - strict M  delta=-0.002721 SE=0.000417
+arm      sky card  ice card
+count     0.76113   0.05544
+strict    0.81746   0.05997
+loose     0.81279   0.05770
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch08/5/index.html"><small>← Section 8.5</small>How do we change just the scorer?</a>
+<a href="../../ch08/exercises/index.html"><small>Chapter 8 →</small>Exercises</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

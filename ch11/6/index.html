@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can the student do alone? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 11 sections</summary>
+<a href="../../ch11/index.html">Chapter overview</a>
+<a href="../../ch11/1/index.html">11.1 Which checkpoint taught the student?</a><a href="../../ch11/2/index.html">11.2 What does a filter teach?</a><a href="../../ch11/3/index.html">11.3 What can a teacher transfer?</a><a href="../../ch11/4/index.html">11.4 Which gains survive a change of parent?</a><a href="../../ch11/5/index.html">11.5 How do we read a production recipe?</a><a href="../../ch11/6/index.html">11.6 What can the student do alone?</a><a href="../../ch11/exercises/index.html"> Exercises</a><a href="../../ch11/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch11/index.html">Chapter 11<br>The training pipeline</a>
+<a class="part"  href="../../ch11/1/index.html"><b>11.1</b>Which checkpoint taught the student?</a><a class="part"  href="../../ch11/2/index.html"><b>11.2</b>What does a filter teach?</a><a class="part"  href="../../ch11/3/index.html"><b>11.3</b>What can a teacher transfer?</a><a class="part"  href="../../ch11/4/index.html"><b>11.4</b>Which gains survive a change of parent?</a><a class="part"  href="../../ch11/5/index.html"><b>11.5</b>How do we read a production recipe?</a><a class="part" aria-current="page" href="../../ch11/6/index.html"><b>11.6</b>What can the student do alone?</a><a class="part"  href="../../ch11/exercises/index.html">Exercises</a><a class="part"  href="../../ch11/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/pipeline.html">Open lab 11 ↗</a>
+<a href="#program">Program 11.6</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=382">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch11/6/index.html">
+<div class="eyebrow">Section 11.6</div>
+<h1>What can the student do alone?</h1>
+<p class="sub">Replay the pipeline and evaluate students without search.</p>
+<div class="inline section-links">
+<a href="../../labs/pipeline.html">Lab 11 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p382" class="sheet">
+<div class="line toolbar"><a href="#p382">Page 356</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=382">PDF ↗</a>
+<button data-zoom="../../sheets/p382.webp" data-title="Page 356 · What can the student do alone?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 356. Text follows below." src="../../sheets/p382.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.26.webp" data-title="Figure 11.26 · Four ways to spend an update"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.26</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>11.6 What can the student do alone?
+
+ Return to the revised parent s. Give four copies of the student the same opening logits log R(s)
+ and frozen split e. Each takes four steps at rate one. What changes across the four desks is
+ how we use Chapter 10’s feedback.
+
+        RL              32 student draws                         32 centered weights
+
+
+
+          Filter              32 student draws                             8 winners
+
+
+
+        Hard              32 teacher draws                              32 texts
+
+
+         Soft               Cached teacher                            4 probabilities
+
+  Figure 11.26.  ILLUSTRATIVE  Each row produces one update to the same three root logits. Equal
+  update counts allow very different amounts of teacher information.
+
+
+  Listing 11.14. The sampling law and the target are separate choices. The soft branch reads a single
+  cached vector.
+
+32  def advance(arm,x,seed,t):
+33      if arm==&#34;filter&#34;:
+34          return cycle(x,seed,t)
+35      if arm==&#34;soft&#34;:
+36          return &#34;&#34;,&#34;&#34;,imitate(x,T)
+37      if arm==&#34;hard&#34;:
+38          data = draw(T,WIDTH,seed,t)
+39          return data,data,imitate(x,frequency(data))
+40      if arm==&#34;rl&#34;:
+41          data = draw(student(x),WIDTH,seed,t)
+42          return data,&#34;&#34;,policy_step(x,data)
+43      raise ValueError(&#34;unknown arm&#34;)
+
+
+  For each seed and round, restart a pseudorandom stream with the same key across the three
+  sampling branches. Imagine writing 32 independent uniforms on the board. Each student uses
+  the inverse CDF in menu order under its own sampling law. The first RL and filter pools are
+  identical. Later the same uniform can yield a different word at each desk.
+
+ This couples the runs for comparison. The hard branch draws from T even after its student
+ has changed. The soft branch is deterministic. The direct RL and filter branches draw from
+  their current students. Both spend 32 score lookups per round. Only the filter turns a quarter
+  of these proposals into supervised targets.
+
+ At evaluation we remove the board and every teacher input.  Compute V ⊤p = pM by
+ summing the student’s law. This is the expected result of a single draw, evaluated without
+  test-sampling noise.</div></details>
+</section>
+
+<section id="p383" class="sheet">
+<div class="line toolbar"><a href="#p383">Page 357</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=383">PDF ↗</a>
+<button data-zoom="../../sheets/p383.webp" data-title="Page 357 · What can the student do alone?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 357. Text follows below." src="../../sheets/p383.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.27.webp" data-title="Figure 11.27 · Why the denominator loses one"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.27</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A policy gradient with no learned critic
+
+ Write p = Pe(ω) and ri = ui −log(pi/si).  For an opening g(i), the score function is
+  fi = ∇z log pi = eg(i) −ω. Differentiating the regularized objective gives
+
+                   ∇z X piri = X pi(ri −1)fi = Ep[rifi].
+                                                   i                i
+
+ The extra derivative disappears because Pi pifi = ∇z Pi pi = 0. In the estimator we treat
+  the sampled ri as fixed coefficients.
+
+  For B &gt; 1 independent draws let ¯r−j average all rewards except draw j. Conditional on the
+  current policy it is independent of fYj, so the baseline has zero expected contribution. Since
+  ¯r−j = (B¯r −rYj)/(B −1),
+
+                     1                     1
+                               bg = B X (rYj −¯r−j)fYj = B −1 X (rYj −¯r) eg(Yj).
+                                       j                                     j
+
+ The centered weights sum to zero. This cancels the common −ω vector exactly. Using B in
+  the last denominator would scale the expected gradient by (B −1)/B.
+
+
+  Listing 11.15. RLOO with a fixed reference and no clipping or standardization.
+
+19  def policy_step(x,letters):
+20      if len(letters)&lt;2:
+21          raise ValueError(&#34;leave-one-out needs at least two draws&#34;)
+22      p = student(x)
+23      values = {k:u-log(a/b) for k,u,a,b in zip(LABELS,U,p,S)}
+24      r = [values[k] for k in letters]
+25      avg = fmean(r)
+26      # The centered coefficients sum to zero, cancelling the -x term.
+27      g = [fsum(z-avg for k,z in zip(letters,r) if k in group)/(len(r)-1)
+28           for group in (&#34;MD&#34;,&#34;O&#34;,&#34;I&#34;)]
+29      return move(x,g)
+
+
+                   First weight   1 −0 = 1  or   2(13  −13) = 1
+
+
+
+                  Reward 1                  Reward 0                  Reward 0
+
+
+
+                                                    Other two average to zero
+
+  Figure 11.27.  ILLUSTRATIVE   Three invented rewards. Subtracting the all-draw average leaves only
+  two thirds of the first leave-one-out weight. The factor B/(B −1) restores it.
+
+ Each call uses a fresh batch for one update. Reusing it after the parameters move would break
+  the on-policy argument. There is no fitted value function or momentum to restore.</div></details>
+</section>
+
+<section id="p384" class="sheet">
+<div class="line toolbar"><a href="#p384">Page 358</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=384">PDF ↗</a>
+<button data-zoom="../../sheets/p384.webp" data-title="Page 358 · What can the student do alone?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 358. Text follows below." src="../../sheets/p384.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.28.webp" data-title="Figure 11.28 · A replay with the same next draw"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.28</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Interrupt the run at round two
+
+ From the repository root enter the folder containing the sixth program. On a machine with
+ Python 3.10 or later, run all four rounds, run two again and continue from that second run.
+ Use the same interpreter and source files throughout.
+
+    cd book/saim/ch11/01_main-chapter-code
+    python3 step_06_train.py --out full
+    python3 step_06_train.py --stop 2 --out half
+    python3 step_06_train.py --resume half/checkpoint.json --out end
+
+
+
+
+               Full             t = 1                   t = 2                      t = 3                   t = 4
+
+
+
+
+          Restart             t = 1                   t = 2                      t = 3                   t = 4
+
+
+                                           Save and reload the lower run
+
+  Figure 11.28. MEASURED  Compare every round-three draw and update, then the final files. A
+  matching pass rate alone could conceal a different set of replies.
+
+ The checkpoint stores root probabilities at full precision, the ordered history of draws and
+  retained strings, and a specification of inputs and update rules. We can recover equivalent
+  logits by taking logs. Each random stream is keyed by seed and round. A stateful sampler
+ would also need its internal state or a reproducible route to it.
+
+
+  Listing 11.16. Check the digest, inputs, update order, root probabilities and retained replies.
+
+85  def restore(path):
+86      obj = json.loads(Path(path).read_text())
+87      s = obj[&#34;state&#34;]
+88      if obj[&#34;sha256&#34;]!=digest(s) or s[&#34;spec&#34;]!=spec():
+89          raise ValueError(&#34;checkpoint or inputs changed&#34;)
+90      n = s[&#34;round&#34;]
+91      if type(n)!=int or not 0&lt;=n&lt;=ROUNDS:
+92          raise ValueError(&#34;bad round number&#34;)
+93      expected = [(t,a,i) for t in range(1,n+1) for a in ARMS for i in SEEDS]
+94      if [tuple(r[:3]) for r in s[&#34;history&#34;]]!=expected:
+95          raise ValueError(&#34;missing or misordered updates&#34;)
+96      check_history(s[&#34;history&#34;])
+97      return s
+
+
+ Compare students.csv, mixed.csv and checkpoint.json in full and end. The files
+  agree byte for byte in the reference run. The separate mixed experiment is regenerated at
+  export. Its agreement checks deterministic replay. Only the four students resume training.
+
+ Changing a draw breaks the digest check. A match cannot tell us how the batch was drawn.
+ Chapter 12 regenerates the draws, winners and updates to verify the record.</div></details>
+</section>
+
+<section id="p385" class="sheet">
+<div class="line toolbar"><a href="#p385">Page 359</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=385">PDF ↗</a>
+<button data-zoom="../../sheets/p385.webp" data-title="Page 359 · What can the student do alone?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 359. Text follows below." src="../../sheets/p385.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.29.webp" data-title="Figure 11.29 · One-draw success over four rounds"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.29</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Choose a metric before ranking the students
+
+
+  arm        M         D     KL(T|p)  generated scores targets
+  rl      0.796089 0.025068 0.019115   770.31    128    0.00
+  filter  0.843725 0.026568 0.020870   770.31    128  192.06
+  hard    0.773052 0.024343 0.033157   769.31      0  769.31
+  soft    0.772873 0.024337 0.031457     0.00      0    0.00
+
+
+These are means over 16 seeds.  The first three numeric columns use the final policies.
+The remaining columns accumulate work over the four rounds. Divergence is DKL(T∥p) in
+nats. We average after evaluating each student. Convexity in the second argument implies
+DKL(T∥¯p) ≤DKL(T∥p). Averaging the policies first would evaluate a mixture.
+
+
+              Mean word pass (%)
+
+           85                                                                                      Filter
+
+                                                                RL
+
+           75
+                                                                           Hard
+
+
+                                                                                        Soft
+           65
+
+
+
+
+           55
+               0             1             2             3             4
+
+                                   Completed updates
+
+Figure 11.29. MEASURED  The two imitation curves nearly coincide. Open squares mark the exact
+teacher updates. Every point averages 16 final or intermediate policies under the same strict word rule.
+
+
+Filtering gives the highest word pass rate at this budget. Direct RL comes closer to the teacher
+in forward KL and repeats a little less. Even the best forward projection of T passes less often
+(84.07%) than the average filtered student. That projection minimizes cross-entropy with T.
+Filtering fits a new set of winners at every step.
+
+
+
+   K E Y  I D E A
+
+   Hard and soft imitation have the same expected gradient at the same parameters. After
+   the first update the hard student itself is random. In general
+
+                           E[softmax(Z)] ̸= softmax(EZ).
+
+   Equality of the two learning curves would be a stronger claim.</div></details>
+</section>
+
+<section id="p386" class="sheet">
+<div class="line toolbar"><a href="#p386">Page 360</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=386">PDF ↗</a>
+<button data-zoom="../../sheets/p386.webp" data-title="Page 360 · What can the student do alone?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 360. Text follows below." src="../../sheets/p386.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.30.webp" data-title="Figure 11.30 · Sixteen paired differences"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.30</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What varies across sixteen runs?
+
+For seed i let di be the final pass probability under one method minus the probability under
+another. Pair before computing the standard error. For n = 16 independent streams,
+
+
+                         1                    sPi(di −¯d)2                              ¯d =                                                                                                      .         X di,    SE(¯d) =                    n     c         n(n −1)
+                                                    i
+
+The sample variance estimates Var(di), and independence gives Var(¯d) = Var(di)/n for
+identically distributed pairs. Differencing keeps the covariance induced by the shared uniforms.
+Pooling the 128 draws from a run as independent evaluations of the final policy would count
+data from earlier policies.
+
+
+                                        Filter minus direct RL (percentage points)
+
+           8
+
+
+           6
+
+
+           4
+
+
+           2
+
+
+           0
+              0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+
+                                              Seed
+
+Figure 11.30. MEASURED   Paired differences at round four. The dashed line is the mean. Each dot
+compares the probability of a pass under two trained policies.
+
+
+  comparison          delta V    paired SE
+  filter - rl        +0.047636   0.002421
+  hard - rl          -0.023037   0.007237
+  hard - soft        +0.000180   0.005564
+
+
+Filtering gains 4.76 percentage points over direct RL with a paired standard error of 0.24 points.
+Hard minus soft imitation is about 0.02 points with a standard error of 0.56 points. These
+errors describe training randomness conditional on one question, two recorded AI responses, a
+fixed candidate menu and a fixed learning rate. More seeds cannot reveal how another judge
+would rank D.
+
+The direct RL and filter rows happen to average exactly 770.3125 generated tokens each.
+Each spends 128 proposals per run. One proposal costs six tokens except for D, which costs
+seven. Different echo counts can separate these budgets. Hard imitation charges 128 teacher
+generations. Soft imitation reuses one exact four-entry distribution, with no new text, score
+lookups or hard targets. All methods pay for updates. The transcript supplies no hardware
+times or exchange rate between teacher and student tokens.</div></details>
+</section>
+
+<section id="p387" class="sheet">
+<div class="line toolbar"><a href="#p387">Page 361</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=387">PDF ↗</a>
+<button data-zoom="../../sheets/p387.webp" data-title="Page 361 · What can the student do alone?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 361. Text follows below." src="../../sheets/p387.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.31.webp" data-title="Figure 11.31 · Two requirements with no common solution"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.31</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Would we give the child this student?
+
+Imagine a requirement of at least 80% passes and at most 2% echoes in one draw. A
+manager proposes spending twice as much on filtering. Before training anything, put those
+two requirements on the same axis.
+
+
+                        Echo at most 2%                             Pass at least 80%
+
+
+
+
+
+          0                                              0.655        0.825         1
+
+                                    Probability ωA of opening with Air
+
+Figure 11.31.  ILLUSTRATIVE  Each colored interval contains the openings allowed by one proposed
+requirement. No choice of first-word logits reaches both intervals while the split stays frozen.
+
+The pass requirement asks for ωA ≥0.80/(1 −e) ≃0.8252. The echo requirement asks
+for ωA ≤0.02/e ≃0.6551. The intervals are disjoint.  Equivalently, a feasible split needs
+e ≤0.02/(0.80 + 0.02) together with enough attainable opening mass. Our starting split fails
+this test. Chapter 10’s full teacher passes both requirements.
+
+Open book/saim/ch11/pipeline.html. At temperature one, retain all four replies. Unlock
+the split. Both probabilities return to the teacher values. Freeze it again, then retain only M.
+The target has lost every repetition and the fitted student has its highest possible echo rate.
+In the second panel increase the number of attempts to five and compare the selected reply
+with the student trained to imitate that selection.
+
+
+
+   K E Y  I D E A
+
+   All eight worksheets taught the student to start with Air. That gave it more chances to
+   repeat the word. Meeting both requirements means changing the second decision.
+
+
+Chapter 12 replays the saved policies, draws, winner positions and costs. Even a perfect replay
+leaves one entry blank. When the physics student asks the same question as the child, how
+likely is the model to give the technical answer?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 11.6</div>
+<h2>step_06_train.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch11/01_main-chapter-code/step_06_train.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Train, checkpoint, resume and grade each student without a teacher."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hashlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">sha256</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span><span class="p">,</span> <span class="n">stdev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_lineage</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">kl</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">student</span><span class="p">,</span> <span class="n">valid</span><span class="p">,</span> <span class="n">versions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">cost</span><span class="p">,</span> <span class="n">cycle</span><span class="p">,</span> <span class="n">draw</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">imitate</span><span class="p">,</span> <span class="n">move</span><span class="p">,</span> <span class="n">winners</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_mixed</span><span class="w"> </span><span class="kn">import</span> <span class="n">mixed</span>
+
+<span class="n">ARMS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"rl"</span><span class="p">,</span><span class="s2">"filter"</span><span class="p">,</span><span class="s2">"hard"</span><span class="p">,</span><span class="s2">"soft"</span><span class="p">)</span>
+<span class="n">SEEDS</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">ROUNDS</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">WIDTH</span> <span class="o">=</span> <span class="mi">32</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">policy_step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">letters</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span><span class="o">&lt;</span><span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"leave-one-out needs at least two draws"</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">student</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span><span class="n">u</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">a</span><span class="o">/</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">U</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">S</span><span class="p">)}</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span><span class="n">values</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">letters</span><span class="p">]</span>
+    <span class="n">avg</span> <span class="o">=</span> <span class="n">fmean</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+    <span class="c1"># The centered coefficients sum to zero, cancelling the -x term.</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">[</span><span class="n">fsum</span><span class="p">(</span><span class="n">z</span><span class="o">-</span><span class="n">avg</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">z</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">letters</span><span class="p">,</span><span class="n">r</span><span class="p">)</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">group</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+         <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"MD"</span><span class="p">,</span><span class="s2">"O"</span><span class="p">,</span><span class="s2">"I"</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">g</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">advance</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">t</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">arm</span><span class="o">==</span><span class="s2">"filter"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">cycle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">t</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">arm</span><span class="o">==</span><span class="s2">"soft"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">""</span><span class="p">,</span><span class="s2">""</span><span class="p">,</span><span class="n">imitate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">T</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">arm</span><span class="o">==</span><span class="s2">"hard"</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="n">WIDTH</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">t</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span><span class="p">,</span><span class="n">data</span><span class="p">,</span><span class="n">imitate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">frequency</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">arm</span><span class="o">==</span><span class="s2">"rl"</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">draw</span><span class="p">(</span><span class="n">student</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="n">WIDTH</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">t</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">data</span><span class="p">,</span><span class="s2">""</span><span class="p">,</span><span class="n">policy_step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown arm"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">spec</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"version"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s2">"inputs"</span><span class="p">:</span><span class="n">versions</span><span class="p">(),</span><span class="s2">"menu"</span><span class="p">:</span><span class="n">LABELS</span><span class="p">,</span><span class="s2">"seeds"</span><span class="p">:</span><span class="nb">list</span><span class="p">(</span><span class="n">SEEDS</span><span class="p">),</span>
+            <span class="s2">"arms"</span><span class="p">:</span><span class="nb">list</span><span class="p">(</span><span class="n">ARMS</span><span class="p">),</span><span class="s2">"rate"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s2">"beta"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="s2">"width"</span><span class="p">:</span><span class="n">WIDTH</span><span class="p">,</span><span class="s2">"group"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span>
+            <span class="s2">"reference"</span><span class="p">:</span><span class="nb">list</span><span class="p">(</span><span class="n">S</span><span class="p">),</span><span class="s2">"reward"</span><span class="p">:</span><span class="nb">list</span><span class="p">(</span><span class="n">U</span><span class="p">),</span><span class="s2">"teacher"</span><span class="p">:</span><span class="nb">list</span><span class="p">(</span><span class="n">T</span><span class="p">),</span>
+            <span class="s2">"stream"</span><span class="p">:</span><span class="s2">"ch11:study:</span><span class="si">{seed}</span><span class="s2">:</span><span class="si">{round}</span><span class="s2">"</span><span class="p">,</span><span class="s2">"metric"</span><span class="p">:</span><span class="s2">"one draw, V"</span><span class="p">,</span>
+            <span class="s2">"optimizer"</span><span class="p">:</span><span class="s2">"plain ascent, root logits, no momentum"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fresh</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"spec"</span><span class="p">:</span><span class="n">spec</span><span class="p">(),</span><span class="s2">"round"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="s2">"history"</span><span class="p">:[]}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extend</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">stop</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">state</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span><span class="o">&lt;=</span><span class="n">stop</span><span class="o">&lt;=</span><span class="n">ROUNDS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bad endpoint"</span><span class="p">)</span>
+    <span class="n">history</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s2">"history"</span><span class="p">]</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="p">{(</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">):</span><span class="n">root</span><span class="p">(</span><span class="n">S</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ARMS</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">arm</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">weights</span> <span class="ow">in</span> <span class="n">history</span><span class="p">:</span>
+        <span class="n">x</span><span class="p">[</span><span class="n">arm</span><span class="p">,</span><span class="n">seed</span><span class="p">]</span> <span class="o">=</span> <span class="n">valid</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">stop</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="n">ARMS</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">:</span>
+                <span class="n">data</span><span class="p">,</span><span class="n">kept</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="n">advance</span><span class="p">(</span><span class="n">arm</span><span class="p">,</span><span class="n">x</span><span class="p">[</span><span class="n">arm</span><span class="p">,</span><span class="n">i</span><span class="p">],</span><span class="n">i</span><span class="p">,</span><span class="n">t</span><span class="p">)</span>
+                <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">t</span><span class="p">,</span><span class="n">arm</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">data</span><span class="p">,</span><span class="n">kept</span><span class="p">,</span><span class="nb">list</span><span class="p">(</span><span class="n">y</span><span class="p">)])</span>
+                <span class="n">x</span><span class="p">[</span><span class="n">arm</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">y</span>
+        <span class="n">state</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span> <span class="o">=</span> <span class="n">t</span>
+    <span class="k">return</span> <span class="n">state</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">digest</span><span class="p">(</span><span class="n">state</span><span class="p">):</span>
+    <span class="n">encoded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">sha256</span><span class="p">(</span><span class="n">encoded</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"state"</span><span class="p">:</span><span class="n">state</span><span class="p">,</span><span class="s2">"sha256"</span><span class="p">:</span><span class="n">digest</span><span class="p">(</span><span class="n">state</span><span class="p">)}</span>
+    <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="n">sort_keys</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">+</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">obj</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">obj</span><span class="p">[</span><span class="s2">"state"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">obj</span><span class="p">[</span><span class="s2">"sha256"</span><span class="p">]</span><span class="o">!=</span><span class="n">digest</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="ow">or</span> <span class="n">s</span><span class="p">[</span><span class="s2">"spec"</span><span class="p">]</span><span class="o">!=</span><span class="n">spec</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"checkpoint or inputs changed"</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">!=</span><span class="nb">int</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span><span class="o">&lt;=</span><span class="n">n</span><span class="o">&lt;=</span><span class="n">ROUNDS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bad round number"</span><span class="p">)</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">[(</span><span class="n">t</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ARMS</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">]</span>
+    <span class="k">if</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">r</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">s</span><span class="p">[</span><span class="s2">"history"</span><span class="p">]]</span><span class="o">!=</span><span class="n">expected</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"missing or misordered updates"</span><span class="p">)</span>
+    <span class="n">check_history</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s2">"history"</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">s</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_history</span><span class="p">(</span><span class="n">history</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">arm</span><span class="p">,</span><span class="n">seed</span><span class="p">,</span><span class="n">data</span><span class="p">,</span><span class="n">kept</span><span class="p">,</span><span class="n">x</span> <span class="ow">in</span> <span class="n">history</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">!=</span><span class="nb">int</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span><span class="o">!=</span><span class="nb">int</span> <span class="ow">or</span> <span class="nb">min</span><span class="p">(</span><span class="n">valid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mi">3</span><span class="p">))</span><span class="o">&lt;=</span><span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid update coordinates or root"</span><span class="p">)</span>
+        <span class="n">width</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">arm</span><span class="o">==</span><span class="s2">"soft"</span> <span class="k">else</span> <span class="n">WIDTH</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">!=</span><span class="n">width</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">&lt;=</span><span class="nb">set</span><span class="p">(</span><span class="n">LABELS</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid proposal batch"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">arm</span><span class="o">==</span><span class="s2">"filter"</span><span class="p">:</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">winners</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">data</span> <span class="k">if</span> <span class="n">arm</span><span class="o">==</span><span class="s2">"hard"</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="k">if</span> <span class="n">kept</span><span class="o">!=</span><span class="n">target</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong retained replies"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.10f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">,</span><span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">V</span><span class="p">),</span><span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">U</span><span class="p">),</span><span class="n">kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">S</span><span class="p">),</span><span class="n">kl</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="n">p</span><span class="p">))]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">directory</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">save</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">out</span><span class="o">/</span><span class="s2">"checkpoint.json"</span><span class="p">)</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"M"</span><span class="p">,</span><span class="s2">"O"</span><span class="p">,</span><span class="s2">"I"</span><span class="p">,</span><span class="s2">"D"</span><span class="p">,</span><span class="s2">"V"</span><span class="p">,</span><span class="s2">"reward"</span><span class="p">,</span><span class="s2">"kl_parent"</span><span class="p">,</span><span class="s2">"kl_from_teacher"</span><span class="p">]</span>
+    <span class="k">with</span> <span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s2">"students.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"round"</span><span class="p">,</span><span class="s2">"arm"</span><span class="p">,</span><span class="s2">"seed"</span><span class="p">,</span><span class="s2">"draws"</span><span class="p">,</span><span class="s2">"kept"</span><span class="p">,</span><span class="s2">"indices"</span><span class="p">,</span><span class="s2">"generated"</span><span class="p">,</span>
+                    <span class="s2">"scores"</span><span class="p">,</span><span class="s2">"targets"</span><span class="p">,</span><span class="o">*</span><span class="n">fields</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">x</span> <span class="ow">in</span> <span class="n">state</span><span class="p">[</span><span class="s2">"history"</span><span class="p">]:</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">winners</span><span class="p">(</span><span class="n">d</span><span class="p">))</span> <span class="k">if</span> <span class="n">a</span><span class="o">==</span><span class="s2">"filter"</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="n">calls</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"rl"</span><span class="p">,</span><span class="s2">"filter"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+            <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">t</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">cost</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="n">calls</span><span class="p">,</span><span class="n">cost</span><span class="p">(</span><span class="n">k</span><span class="p">),</span><span class="o">*</span><span class="n">metrics</span><span class="p">(</span><span class="n">student</span><span class="p">(</span><span class="n">x</span><span class="p">))])</span>
+    <span class="k">with</span> <span class="p">(</span><span class="n">out</span><span class="o">/</span><span class="s2">"mixed.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="s2">"seed"</span><span class="p">,</span><span class="s2">"draws"</span><span class="p">,</span><span class="s2">"kept"</span><span class="p">,</span><span class="s2">"indices"</span><span class="p">,</span><span class="s2">"stage"</span><span class="p">,</span><span class="o">*</span><span class="n">fields</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">:</span>
+            <span class="n">d</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">stages</span> <span class="o">=</span> <span class="n">mixed</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">winners</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="n">stages</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">w</span><span class="o">.</span><span class="n">writerow</span><span class="p">([</span><span class="n">i</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">name</span><span class="p">,</span><span class="o">*</span><span class="n">metrics</span><span class="p">(</span><span class="n">p</span><span class="p">)])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="n">state</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"arm        M         D     KL(T|p)  generated scores targets"</span><span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ARMS</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">state</span><span class="p">[</span><span class="s2">"history"</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">==</span><span class="n">a</span><span class="p">]</span>
+        <span class="n">ps</span> <span class="o">=</span> <span class="p">[</span><span class="n">student</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">x</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">t</span><span class="o">==</span><span class="n">state</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]]</span>
+        <span class="n">hits</span> <span class="o">=</span> <span class="p">[</span><span class="n">dot</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">V</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ps</span><span class="p">]</span>
+        <span class="n">results</span><span class="p">[</span><span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="n">hits</span>
+        <span class="n">gen</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">cost</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">SEEDS</span><span class="p">)</span>
+        <span class="n">calls</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span><span class="o">*</span><span class="n">WIDTH</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"filter"</span><span class="p">,</span><span class="s2">"rl"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">used</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">cost</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">SEEDS</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">hits</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">ps</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">kl</span><span class="p">(</span><span class="n">T</span><span class="p">,</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">ps</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">gen</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">calls</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">used</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"comparison          delta V    paired SE"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"filter"</span><span class="p">,</span><span class="s2">"rl"</span><span class="p">),(</span><span class="s2">"hard"</span><span class="p">,</span><span class="s2">"rl"</span><span class="p">),(</span><span class="s2">"hard"</span><span class="p">,</span><span class="s2">"soft"</span><span class="p">)):</span>
+        <span class="n">diffs</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">-</span><span class="n">y</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="n">a</span><span class="p">],</span><span class="n">results</span><span class="p">[</span><span class="n">b</span><span class="p">])]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="o">+</span><span class="s1">' - '</span><span class="o">+</span><span class="n">b</span><span class="si">:</span><span class="s2">18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">diffs</span><span class="p">)</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">stdev</span><span class="p">(</span><span class="n">diffs</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">diffs</span><span class="p">))</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"mixed     selected    reset   refined     warm  warm mix"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">mixed</span><span class="p">(</span><span class="n">i</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"mean V   "</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">a</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span>
+                       <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"selected"</span><span class="p">,</span><span class="s2">"reset"</span><span class="p">,</span><span class="s2">"refined"</span><span class="p">,</span><span class="s2">"warm"</span><span class="p">,</span><span class="s2">"warm mix"</span><span class="p">)))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">cli</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">)</span>
+    <span class="n">cli</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--out"</span><span class="p">)</span>
+    <span class="n">cli</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--stop"</span><span class="p">,</span><span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span><span class="n">choices</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">ROUNDS</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="n">default</span><span class="o">=</span><span class="n">ROUNDS</span><span class="p">)</span>
+    <span class="n">cli</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--resume"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">cli</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="n">restore</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">resume</span><span class="p">)</span> <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">resume</span> <span class="k">else</span> <span class="n">fresh</span><span class="p">()</span>
+    <span class="n">extend</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">args</span><span class="o">.</span><span class="n">stop</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">out</span><span class="p">:</span>
+        <span class="n">export</span><span class="p">(</span><span class="n">state</span><span class="p">,</span><span class="n">args</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+    <span class="n">report</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">arm        M         D     KL(T|p)  generated scores targets
+rl      0.796089 0.025068 0.019115   770.31    128    0.00
+filter  0.843725 0.026568 0.020870   770.31    128  192.06
+hard    0.773052 0.024343 0.033157   769.31      0  769.31
+soft    0.772873 0.024337 0.031457     0.00      0    0.00
+comparison          delta V    paired SE
+filter - rl        +0.047636   0.002421
+hard - rl          -0.023037   0.007237
+hard - soft        +0.000180   0.005564
+mixed     selected    reset   refined     warm  warm mix
+mean V    0.925781 0.842457 0.927892 0.899881 0.960179
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch11/5/index.html"><small>← Section 11.5</small>How do we read a production recipe?</a>
+<a href="../../ch11/exercises/index.html"><small>Chapter 11 →</small>Exercises</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the judge prefer the answer or its position? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 10 sections</summary>
+<a href="../../ch10/index.html">Chapter overview</a>
+<a href="../../ch10/1/index.html">10.1 What information came from the judge?</a><a href="../../ch10/2/index.html">10.2 What does one good edit teach?</a><a href="../../ch10/3/index.html">10.3 Does the judge prefer the answer or its position?</a><a href="../../ch10/4/index.html">10.4 Can one set of votes train two different learners?</a><a href="../../ch10/5/index.html">10.5 What if the next judge is the new policy?</a><a href="../../ch10/6/index.html">10.6 Who checks the judge?</a><a href="../../ch10/exercises/index.html"> Exercises</a><a href="../../ch10/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch10/index.html">Chapter 10<br>AI feedback</a>
+<a class="part"  href="../../ch10/1/index.html"><b>10.1</b>What information came from the judge?</a><a class="part"  href="../../ch10/2/index.html"><b>10.2</b>What does one good edit teach?</a><a class="part" aria-current="page" href="../../ch10/3/index.html"><b>10.3</b>Does the judge prefer the answer or its position?</a><a class="part"  href="../../ch10/4/index.html"><b>10.4</b>Can one set of votes train two different learners?</a><a class="part"  href="../../ch10/5/index.html"><b>10.5</b>What if the next judge is the new policy?</a><a class="part"  href="../../ch10/6/index.html"><b>10.6</b>Who checks the judge?</a><a class="part"  href="../../ch10/exercises/index.html">Exercises</a><a class="part"  href="../../ch10/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/judge.html">Open lab 10 ↗</a>
+<a href="#program">Program 10.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=327">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch10/3/index.html">
+<div class="eyebrow">Section 10.3</div>
+<h1>Does the judge prefer the answer or its position?</h1>
+<p class="sub">Normalize the coworker judgments and reverse candidate positions.</p>
+<div class="inline section-links">
+<a href="../../labs/judge.html">Lab 10 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p327" class="sheet">
+<div class="line toolbar"><a href="#p327">Page 301</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=327">PDF ↗</a>
+<button data-zoom="../../sheets/p327.webp" data-title="Page 301 · Does the judge prefer the answer or its position?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 301. Text follows below." src="../../sheets/p327.webp" >
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:48.237%;top:15.1596%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.9.webp" data-title="Figure 10.9 · Conditioning on the two label tokens"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>10.3 Does the judge prefer the answer or its position?
+
+ The sky ballots tell us who won in each order. To measure how strongly a judge favors
+ a reply, suppose we also have log probabilities. Consider advice about a difficult coworker.
+ Candidate u (A) suggests a private discussion of a specific incident. Candidate v (B) suggests
+ a confrontation in a meeting.
+
+ Use the survey’s illustrative log probabilities [44, App. E.7], ℓA = −0.3 and ℓB = −1.5 at the
+  decision token. The candidates here supply context for the arithmetic. No model was asked to
+  score this coworker example.
+
+
+                                                                        Other   0.0361
+
+
+
+                        A   0.7408                    B   0.2231
+
+
+
+                                     Retain 0.9639 and renormalize
+
+  Figure 10.9.  ILLUSTRATIVE   Probability under the original token distribution. Only the first two
+  intervals enter the conditional decision.
+
+
+ The model can start its reply with other tokens.  If we condition on observing exactly one of
+  the two label tokens, then
+
+                           exp ℓA
+       P(A | A or B) =          = σ(ℓA −ℓB) = σ(1.2) = 0.768525 . . . .
+                       exp ℓA + exp ℓB
+
+ Here σ(z) = (1 + e−z)−1.  If a label has several allowed spellings, sum probabilities of disjoint
+  response events before normalizing. Two overlapping prefixes would double count mass. A
+  zero denominator leaves the decision undefined.
+
+  Listing 10.4. Compute the conditional share from log odds. Permit one impossible label. Reject an
+  impossible conditioning event.
+
+ 6  def sigmoid(z):
+ 7      return 1/(1+exp(-z)) if z&gt;=0 else exp(z)/(1+exp(z))
+ 8
+
+ 9
+10  def conditional(a,b):
+11      if (not (a&lt;=0 and b&lt;=0) or a==b==-float(&#34;inf&#34;)
+12              or exp(a)+exp(b)&gt;1+1e-12):
+13          raise ValueError(&#34;invalid token log probabilities&#34;)
+14      return sigmoid(a-b)
+
+
+    coworker   P(A)     P(B)     other   P(A|A,B)
+    given     0.740818 0.223130 0.036052 0.768525
+    example   0.367879 0.548812 0.083309 0.401312
+
+
+ The second row invents a result for the reversed order. The first row alone cannot separate a
+  preference for private discussion from a tendency to choose A.</div></details>
+</section>
+
+<section id="p328" class="sheet">
+<div class="line toolbar"><a href="#p328">Page 302</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=328">PDF ↗</a>
+<button data-zoom="../../sheets/p328.webp" data-title="Page 302 · Does the judge prefer the answer or its position?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 302. Text follows below." src="../../sheets/p328.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.10.webp" data-title="Figure 10.10 · Track one identity through two orders"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Undo the permutation before averaging
+
+
+                       A                    B                  P(u)
+
+
+             Original            u                            v                    0.7685
+
+
+
+
+            Reverse              v                        u                    0.5987
+
+
+  Figure 10.10.  ILLUSTRATIVE  The highlighted answer changes slots. On the second line its share is
+ 1 −0.4013, even though it was shown first in the original question.
+
+  Let f and g be the first-slot log odds in the original and reversed presentations. In the second
+  call candidate u has probability σ(−g). An average of σ(f) and σ(g) would describe choosing
+  the first slot. It would combine votes for u with votes for v.
+
+ Assume finite log odds in both orders. Model a fixed content gap δ in favor of u and a bonus
+  b for whichever reply appears first. Then
+
+                   f !     1   1 !  δ !         f −g       f + g
+              =                         ,     δ =          ,   b =          .             (10.1)
+                    g     −1  1    b             2           2
+
+  For (f, g) = (1.2, −0.4) we get δ = 0.8 and b = 0.4. Two numbers determine two parameters
+  exactly. They leave no residual with which to test the model. A common position effect across
+  pairs imposes the testable restriction that fij + gij is the same for every pair.
+
+  Listing 10.5. The second argument is still a first-slot logit. Change its sign to track the
+  original answer.
+
+17  def swap(first,reverse):
+18      if not (isfinite(first) and isfinite(reverse)):
+19          raise ValueError(&#34;need finite log odds in both orders&#34;)
+20      d = first/2-reverse/2
+21      b = first/2+reverse/2
+22      mean = (sigmoid(first)+sigmoid(-reverse))/2
+23      return d,b,mean,sigmoid(d)
+
+
+  If the judge reads an answer differently in the second slot, the antisymmetric part can include
+  that interaction. Averaging away a constant slot effect leaves all errors that follow the identity
+  of the answer.</div></details>
+</section>
+
+<section id="p329" class="sheet">
+<div class="line toolbar"><a href="#p329">Page 303</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=329">PDF ↗</a>
+<button data-zoom="../../sheets/p329.webp" data-title="Page 303 · Does the judge prefer the answer or its position?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 303. Text follows below." src="../../sheets/p329.webp" loading="lazy">
+<a href="../../ch10/exercises/index.html#p351" aria-label="Exercises · PDF page 351" title="Exercises · PDF page 351" style="left:50.9521%;top:18.747%;width:4.6796%;height:1.7721%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:14.5687%;top:66.1993%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:10.226%;top:68.1721%;width:1.6298%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.11.webp" data-title="Figure 10.11 · Average probabilities or average log odds?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Two sensible averages answer different questions
+
+Condition on A or B within each order. Compare a fair mixture of these two laws with the law
+obtained by removing the fitted position bonus. The two probabilities for u are
+
+            m = 2{σ(δ1   + b) + σ(δ −b)},    a = σ(δ).
+
+For the coworker example they are 0.6836 and 0.6900. The transcript’s pooled averages
+aligned log odds before applying σ. Pooling probabilities before conditioning would weight
+each order by its total A and B mass (Exercise 10.4).
+
+
+            0.7
+                                                                           a
+
+
+
+
+
+            0.6
+
+
+
+
+                                             m
+            0.5
+              0               1               2               3               4
+                                                     First-slot bonus b
+
+Figure 10.11.  ILLUSTRATIVE  The content gap stays at 0.8. The order-averaged probability
+approaches a coin toss as the position effect grows.
+
+Write z = eδ, k = eb. Putting the fractions over a common denominator gives
+
+                                      z(1 −z)(k −1)2
+              m −a =                                   2(1 + z)(z + k)(1 + zk).
+
+For δ &gt; 0 the difference is negative whenever b ̸= 0. For δ &lt; 0 and b ̸= 0 it is positive. At
+δ = 0 or b = 0 we have m = a. Both rules put u above one half exactly when δ &gt; 0, since
+σ(δ + b) &gt; σ(−δ + b) then. They agree on the hard decision, but unequal soft labels give
+different cross-entropy gradients in a free logit.
+
+Lee et al. [24, Sec. 2.1] averaged distributions after reversing the order. One variant in Bai
+et al. [2, Sec. 4.1] used generated rationales and restricted the resulting targets to [0.4, 0.6].
+Clipping would give 0.6 for both of our coworker estimates. The unclipped conditional share
+and the number supplied to a loss need separate names.</div></details>
+</section>
+
+<section id="p330" class="sheet">
+<div class="line toolbar"><a href="#p330">Page 304</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=330">PDF ↗</a>
+<button data-zoom="../../sheets/p330.webp" data-title="Page 304 · Does the judge prefer the answer or its position?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 304. Text follows below." src="../../sheets/p330.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:47.0407%;top:69.8933%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.12.webp" data-title="Figure 10.12 · When a judge switches to the first slot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Can a perfectly consistent judge be wrong?
+
+Open ch10/judge.html. The recorded AI votes appear beside a judge whose behavior we
+can change. Start this second judge with Chapter 3’s learned word counts
+
+                    r = (log 6, log 2, 0, 2 log 6)   in order M, O, I, D.
+
+For a presentation (i, j) set fij = ri −rj + b. The position bonus is a constructed intervention.
+It lets us test the recovery of a known quantity. The last column below will come from
+smoothing the two categorical model votes.
+
+  edge   delta    bias     mean    pooled   AI
+  job    0.8000   0.4000   0.6836   0.6900 -
+  MO     1.0986   0.4000   0.7426   0.7500 0.8333
+  MI     1.7918   0.4000   0.8502   0.8571 0.8333
+  MD    -1.7918   0.4000   0.1498   0.1429 0.8333
+  OI     0.6931   0.4000   0.6609   0.6667 0.8333
+  OD    -2.8904   0.4000   0.0562   0.0526 0.1667
+  ID    -3.5835   0.4000   0.0290   0.0270 0.1667
+
+
+
+                                                               b = log 6
+
+
+       Order M, D           D wins              M wins
+
+
+
+       Order D, M           D wins                 D wins
+
+
+                 0                     1                     2                     3
+
+                                                           First-slot bonus b
+
+Figure 10.12.  ILLUSTRATIVE   For 0 ≤b &lt; log 6 the count judge picks the echo in both orders. At
+b = log 6 only the first row ties. Above it, the first slot always wins.
+
+At b = 0.4 the count judge picks D in both orders. Its implied position-free probability for M
+against D is 1/7. Raise b to 1.8. This exceeds log 6 and the judge starts picking whichever
+reply appears first. The recovered content gap remains −log 6 throughout. Chapter 8’s strict
+verdict prefers M throughout too.
+
+Under a different protocol, Zheng et al. [63, Table 2] used two GPT-3.5 completions at
+temperature 0.7 for each of 80 first turns in MT-Bench. With the default prompt, GPT-4
+gave consistent verdicts in 65% of cases, favored the first position in 30% and the second in
+5%. Those are frequencies of decision patterns. They do not estimate the coefficient in our
+constructed logit model.</div></details>
+</section>
+
+<section id="p331" class="sheet">
+<div class="line toolbar"><a href="#p331">Page 305</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=331">PDF ↗</a>
+<button data-zoom="../../sheets/p331.webp" data-title="Page 305 · Does the judge prefer the answer or its position?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 305. Text follows below." src="../../sheets/p331.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.13.webp" data-title="Figure 10.13 · Converting decisions into training targets"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.13</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What should two votes be worth?
+
+ We only have letters for the sky judge. Let wij count wins for i over j in two presentations,
+  counting a tie as half a win for each. For each distinct comparison add one half of a vote on
+ each side. With n = 2 use
+
+                                   wij + 1/2
+                                         tij =                 ,       tji = 1 −tij.
+                           n + 1
+
+
+
+            w = 0                w = 1                w = 2
+
+
+
+
+
+                      t = 1/6                             t = 3/6                             t = 5/6
+
+  Figure 10.13.  ILLUSTRATIVE  Each block is half a vote. Two decisions and one added vote give six
+  blocks. The colored share trains the model.
+
+
+  Listing 10.6. Accumulate by reply identity in menu order. Add the two half votes once per edge.
+
+26  def labels(records=None):
+27      records = judgments() if records is None else tuple(records)
+28      check_ballots(records)
+29      scores = {}
+30      for batch,_,_ in records:
+31          for key,winner in batch.items():
+32              i,j = sorted(key,key=LABELS.index)
+33              credit = .5 if winner==&#34;T&#34; else float(winner==i)
+34              scores[i+j] = scores.get(i+j,0.)+credit
+35      return {k:(v+.5)/(len(records)+1) for k,v in scores.items()}
+
+
+  For M against D, the two AI responses give wMD = 2 and tMD = 5/6. An even split or two
+  ties gives 1/2. Keep the raw records to distinguish these cases. The program checks that each
+  ballot covers all six pairs exactly once. A missing vote changes the denominator.
+
+ A beta prior with parameters (1/2, 1/2) and two independent Bernoulli observations would
+  give the same posterior mean in the decisive case. Our two presentations share a judge family,
+ a batch structure and a question. We choose this smoothing as a training convention.  It
+  supplies neither a measured token probability nor a guarantee of calibration.
+
+ Smoothing also changes Chapter 6’s optimization problem. For distinct replies our hard choices
+ admit a score table ranking each winner above its rival. Scaling the scores by c →∞drives
+ each loss log(1 + e−c gap) to zero, with no finite minimizer. Our smoothed targets are strictly
+  interior. Can one finite score table match them all?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 10.3</div>
+<h2>step_03_judge.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch10/01_main-chapter-code/step_03_judge.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Keep the identity of a reply across two presentations."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">isfinite</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">PAIRS</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">canonical</span><span class="p">,</span> <span class="n">judgments</span><span class="p">,</span> <span class="n">training</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span> <span class="k">if</span> <span class="n">z</span><span class="o">&gt;=</span><span class="mi">0</span> <span class="k">else</span> <span class="n">exp</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="n">exp</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">conditional</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="p">(</span><span class="n">a</span><span class="o">&lt;=</span><span class="mi">0</span> <span class="ow">and</span> <span class="n">b</span><span class="o">&lt;=</span><span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="n">a</span><span class="o">==</span><span class="n">b</span><span class="o">==-</span><span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">exp</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">+</span><span class="n">exp</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">1</span><span class="o">+</span><span class="mf">1e-12</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid token log probabilities"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sigmoid</span><span class="p">(</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="n">first</span><span class="p">,</span><span class="n">reverse</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">isfinite</span><span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="ow">and</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">reverse</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need finite log odds in both orders"</span><span class="p">)</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">first</span><span class="o">/</span><span class="mi">2</span><span class="o">-</span><span class="n">reverse</span><span class="o">/</span><span class="mi">2</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">first</span><span class="o">/</span><span class="mi">2</span><span class="o">+</span><span class="n">reverse</span><span class="o">/</span><span class="mi">2</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="p">(</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">first</span><span class="p">)</span><span class="o">+</span><span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="n">reverse</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span>
+    <span class="k">return</span> <span class="n">d</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">mean</span><span class="p">,</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">labels</span><span class="p">(</span><span class="n">records</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="n">judgments</span><span class="p">()</span> <span class="k">if</span> <span class="n">records</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">records</span><span class="p">)</span>
+    <span class="n">check_ballots</span><span class="p">(</span><span class="n">records</span><span class="p">)</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">batch</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span><span class="n">winner</span> <span class="ow">in</span> <span class="n">batch</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">i</span><span class="p">,</span><span class="n">j</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">key</span><span class="o">=</span><span class="n">LABELS</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+            <span class="n">credit</span> <span class="o">=</span> <span class="mf">.5</span> <span class="k">if</span> <span class="n">winner</span><span class="o">==</span><span class="s2">"T"</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">winner</span><span class="o">==</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">scores</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">,</span><span class="mf">0.</span><span class="p">)</span><span class="o">+</span><span class="n">credit</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:(</span><span class="n">v</span><span class="o">+</span><span class="mf">.5</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">records</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">scores</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_ballots</span><span class="p">(</span><span class="n">records</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">records</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no ballots"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">batch</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span><span class="o">!=</span><span class="nb">len</span><span class="p">(</span><span class="n">PAIRS</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">canonical</span><span class="p">,</span><span class="n">batch</span><span class="p">))</span><span class="o">!=</span><span class="nb">set</span><span class="p">(</span><span class="n">PAIRS</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"each ballot must cover every edge once"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="s2">"T"</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">),</span><span class="n">v</span> <span class="ow">in</span> <span class="n">batch</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"winner outside this comparison"</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"coworker   P(A)     P(B)     other   P(A|A,B)"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"given"</span><span class="p">,</span><span class="o">-</span><span class="mf">.3</span><span class="p">,</span><span class="o">-</span><span class="mf">1.5</span><span class="p">),(</span><span class="s2">"example"</span><span class="p">,</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span><span class="o">-</span><span class="mf">.6</span><span class="p">)]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tag</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">exp</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">exp</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="mi">1</span><span class="o">-</span><span class="n">exp</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">-</span><span class="n">exp</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">conditional</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"edge   delta    bias     mean    pooled   AI"</span><span class="p">)</span>
+    <span class="n">probs</span> <span class="o">=</span> <span class="n">labels</span><span class="p">()</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">R</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"job"</span><span class="p">,</span><span class="o">*</span><span class="n">PAIRS</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">k</span><span class="o">==</span><span class="s2">"job"</span><span class="p">:</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">swap</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span><span class="o">-</span><span class="mf">.4</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">-</span><span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">swap</span><span class="p">(</span><span class="n">d</span><span class="o">+</span><span class="mf">.4</span><span class="p">,</span><span class="o">-</span><span class="n">d</span><span class="o">+</span><span class="mf">.4</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">row</span><span class="p">),</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">probs</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">probs</span> <span class="k">else</span> <span class="s2">"-"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">training</span><span class="p">(</span><span class="s2">"child"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"authored child votes"</span><span class="p">,</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">wins</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">),</span>
+          <span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">losses</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">),</span><span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">ties</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">coworker   P(A)     P(B)     other   P(A|A,B)
+given     0.740818 0.223130 0.036052 0.768525
+example   0.367879 0.548812 0.083309 0.401312
+edge   delta    bias     mean    pooled   AI
+job    0.8000   0.4000   0.6836   0.6900 -
+MO     1.0986   0.4000   0.7426   0.7500 0.8333
+MI     1.7918   0.4000   0.8502   0.8571 0.8333
+MD    -1.7918   0.4000   0.1498   0.1429 0.8333
+OI     0.6931   0.4000   0.6609   0.6667 0.8333
+OD    -2.8904   0.4000   0.0562   0.0526 0.1667
+ID    -3.5835   0.4000   0.0290   0.0270 0.1667
+authored child votes 11 3 1
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch10/2/index.html"><small>← Section 10.2</small>What does one good edit teach?</a>
+<a href="../../ch10/4/index.html"><small>Section 10.4 →</small>Can one set of votes train two different learners?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

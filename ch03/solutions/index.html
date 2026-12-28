@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked solutions · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 3 sections</summary>
+<a href="../../ch03/index.html">Chapter overview</a>
+<a href="../../ch03/1/index.html">3.1 What did the reader choose?</a><a href="../../ch03/2/index.html">3.2 From comparisons to a ranking</a><a href="../../ch03/3/index.html">3.3 Fitting a two-parameter reward model</a><a href="../../ch03/4/index.html">3.4 What changes when we reverse a pair?</a><a href="../../ch03/5/index.html">3.5 Does the scorer generalize to new pairs?</a><a href="../../ch03/6/index.html">3.6 How many candidates should we draw?</a><a href="../../ch03/exercises/index.html"> Exercises</a><a href="../../ch03/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch03/index.html">Chapter 3<br>Reward models</a>
+<a class="part"  href="../../ch03/1/index.html"><b>3.1</b>What did the reader choose?</a><a class="part"  href="../../ch03/2/index.html"><b>3.2</b>From comparisons to a ranking</a><a class="part"  href="../../ch03/3/index.html"><b>3.3</b>Fitting a two-parameter reward model</a><a class="part"  href="../../ch03/4/index.html"><b>3.4</b>What changes when we reverse a pair?</a><a class="part"  href="../../ch03/5/index.html"><b>3.5</b>Does the scorer generalize to new pairs?</a><a class="part"  href="../../ch03/6/index.html"><b>3.6</b>How many candidates should we draw?</a><a class="part"  href="../../ch03/exercises/index.html">Exercises</a><a class="part" aria-current="page" href="../../ch03/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/selection.html">Open lab 3 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=108">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch03/solutions/index.html">
+<div class="eyebrow">Chapter 3</div>
+<h1>Worked solutions</h1>
+
+<div class="inline section-links">
+<a href="../../labs/selection.html">Lab 3 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch03/exercises/index.html#p105">3.1 · What can the tie conceal?</a><a href="../../ch03/solutions/index.html#p108">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p105">3.2 · A preference for the left column</a><a href="../../ch03/solutions/index.html#p108">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p105">3.3 · Two votes from one ranking</a><a href="../../ch03/solutions/index.html#p108">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p105">3.4 · A coherent order with incompatible odds</a><a href="../../ch03/solutions/index.html#p108">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p105">3.5 · A duplicate on the ballot</a><a href="../../ch03/solutions/index.html#p108">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p106">3.6 · The influence of one extra judgment</a><a href="../../ch03/solutions/index.html#p109">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p106">3.7 · A coefficient the votes cannot determine</a><a href="../../ch03/solutions/index.html#p109">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p106">3.8 · A reversal bug that passes a curvature test</a><a href="../../ch03/solutions/index.html#p109">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p106">3.9 · A misleading calibration check</a><a href="../../ch03/solutions/index.html#p109">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p106">3.10 · Separating length from repetition</a><a href="../../ch03/solutions/index.html#p109">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p107">3.11 · When sorting changes a tie</a><a href="../../ch03/solutions/index.html#p110">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p107">3.12 · How fast should the budget grow?</a><a href="../../ch03/solutions/index.html#p110">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p107">3.13 · The cost of restricting the menu</a><a href="../../ch03/solutions/index.html#p110">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p107">3.14 · A filter that drifts after centering</a><a href="../../ch03/solutions/index.html#p110">Solution</a></div><div class="line"><a href="../../ch03/exercises/index.html#p107">3.15 · Two selectors on the same draws</a><a href="../../ch03/solutions/index.html#p110">Solution</a></div></details>
+
+
+<section id="p108" class="sheet">
+<div class="line toolbar"><a href="#p108">Page 82</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=108">PDF ↗</a>
+<button data-zoom="../../sheets/p108.webp" data-title="Page 82 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 82. Text follows below." src="../../sheets/p108.webp" >
+<a href="../../ch03/exercises/index.html#p105" aria-label="Exercises · PDF page 105" title="Exercises · PDF page 105" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.5804%"></a><a href="../../ch03/exercises/index.html#p105" aria-label="Exercises · PDF page 105" title="Exercises · PDF page 105" style="left:3.5812%;top:20.5933%;width:92.8567%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p105" aria-label="Exercises · PDF page 105" title="Exercises · PDF page 105" style="left:3.5812%;top:34.3253%;width:92.8567%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p105" aria-label="Exercises · PDF page 105" title="Exercises · PDF page 105" style="left:3.5812%;top:48.0573%;width:92.8567%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p105" aria-label="Exercises · PDF page 105" title="Exercises · PDF page 105" style="left:3.5812%;top:59.8165%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch03/exercises/index.html#p105">Exercise 3.1</a>
+
+<a href="../../ch03/exercises/index.html#p105">Exercise 3.2</a>
+
+<a href="../../ch03/exercises/index.html#p105">Exercise 3.3</a>
+
+<a href="../../ch03/exercises/index.html#p105">Exercise 3.4</a>
+
+<a href="../../ch03/exercises/index.html#p105">Exercise 3.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Worked solutions
+
+
+
+3.1  What can the tie conceal?                                              Exercise on p. 79
+
+The judge who reported a tie could choose either reply, giving 3/5 or 4/5.  If that judge would
+choose M with probability u, the expected fraction is (3 + u)/5. Half credit assumes u = 1/2
+and gives 0.7. The fraction 3/4 instead conditions on a decisive vote.
+
+
+
+3.2  A preference for the left column                                       Exercise on p. 79
+
+Randomize comparable judges between the two display orders, with both orders represented.
+Among decisive choices, use the log odds of a left win in each group. For d = r(M) −r(O)
+the population values are u = d + δ (M left) and v = −d + δ (O left). Thus δ = (u + v)/2
+and d = (u −v)/2. Relabeling old votes forces v = −u and hides any position effect.
+
+
+
+3.3  Two votes from one ranking                                            Exercise on p. 79
+
+The product indicates that M finishes first, with probability 6/9. For M to beat O, either M
+wins outright or I goes first and M beats O next. This gives 6/9+(1/9)(6/8) = 6/8. Similarly
+M beats I with probability 6/9+(2/9)(6/7) = 6/7. The covariance is 6/9−(6/8)(6/7) = 1/42.
+Ignoring dependence understates the variance of the sum by 2/42.
+
+
+
+3.4  A coherent order with incompatible odds                             Exercise on p. 79
+
+The order M &gt; O &gt; I fits every majority. Score differences add, so the first two odds require
+M/I odds of 3 · 2 = 6. The proposed population probabilities violate that restriction. Sample
+odds can disagree even when the population model holds.
+
+
+
+3.5  A duplicate on the ballot                                                Exercise on p. 79
+
+The two slots together carry strength 12 of 14. The probability of an M first is 6/7. Given
+this event the other M wins with probability 6/8, giving 9/14 for both. Merging first gives
+6/8 for first place and precludes a second copy.</div></details>
+</section>
+
+<section id="p109" class="sheet">
+<div class="line toolbar"><a href="#p109">Page 83</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=109">PDF ↗</a>
+<button data-zoom="../../sheets/p109.webp" data-title="Page 83 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 83. Text follows below." src="../../sheets/p109.webp" loading="lazy">
+<a href="../../ch03/exercises/index.html#p106" aria-label="Exercises · PDF page 106" title="Exercises · PDF page 106" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.6056%"></a><a href="../../ch03/exercises/index.html#p106" aria-label="Exercises · PDF page 106" title="Exercises · PDF page 106" style="left:3.5812%;top:22.5662%;width:92.8567%;height:1.5803%"></a><a href="../../ch03/exercises/index.html#p106" aria-label="Exercises · PDF page 106" title="Exercises · PDF page 106" style="left:3.5812%;top:34.3253%;width:92.8567%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p106" aria-label="Exercises · PDF page 106" title="Exercises · PDF page 106" style="left:3.5812%;top:48.0573%;width:92.8567%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p106" aria-label="Exercises · PDF page 106" title="Exercises · PDF page 106" style="left:3.5812%;top:63.7621%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch03/exercises/index.html#p106">Exercise 3.6</a>
+
+<a href="../../ch03/exercises/index.html#p106">Exercise 3.7</a>
+
+<a href="../../ch03/exercises/index.html#p106">Exercise 3.8</a>
+
+<a href="../../ch03/exercises/index.html#p106">Exercise 3.9</a>
+
+<a href="../../ch03/exercises/index.html#p106">Exercise 3.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Fitting and testing the head
+
+
+
+3.6  The influence of one extra judgment                                  Exercise on p. 80
+
+At w = (log 6, log 2) the Hessian of the original summed loss is H = diag(6/7, 2/3), from
+np(1 −p) on each edge. It is invertible, so the stationary point varies smoothly near zero. For
+v = (1, −1)⊤the added loss per unit weight has gradient (3/4 −1)v = −v/4. Differentiating
+stationarity gives Hw′(0) = v/4, hence v⊤w′(0) = (7/6 + 3/2)/4 = 2/3.
+
+
+
+3.7  A coefficient the votes cannot determine                             Exercise on p. 80
+
+All training replies have five words, so every real λ works. The gap of D over M is log 6 + λ.
+Thus M wins precisely for λ &lt; −log 6. The penalty selects zero, a convention that leaves D
+ahead without any vote about the extra word.
+
+
+
+3.8  A reversal bug that passes a curvature test                          Exercise on p. 80
+Let v = (1, −1)⊤and p = σ(w⊤v). The faulty row gives [4(1 −p) −3](−v) in place of
+(4p −3)v. Subtracting and dividing by 28 yields v/14 at every w. Both Hessian contributions
+are 4p(1 −p)vv⊤/28. A curvature check misses the fault. Check the row gradient at zero,
+where it must be −v/28 before reversal.
+
+
+
+3.9  A misleading calibration check                                          Exercise on p. 80
+
+Reversal gives prediction 1/4 and frequency 2/5.  Equal group sizes give pooled means
+(3/4 + 1/4)/2 = (3/5 + 2/5)/2 = 1/2. Within either group, the Brier score is the empirical
+variance plus squared probability error, (3/5)(2/5) + (3/4 −3/5)2 = 0.2625. Using each
+group’s frequency gives 0.24. The excess 0.0225 survives pooling. The reversed rows add no
+independent evidence.
+
+
+
+3.10  Separating length from repetition                                    Exercise on p. 80
+
+Start with M and replace spreads by Air for the two-cue version. Append around to each
+for the longer pair. Length adds zero, the extra cue adds log 6 and the interaction is zero. The
+edits also change fluency. No human judgments were taken.</div></details>
+</section>
+
+<section id="p110" class="sheet">
+<div class="line toolbar"><a href="#p110">Page 84</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=110">PDF ↗</a>
+<button data-zoom="../../sheets/p110.webp" data-title="Page 84 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 84. Text follows below." src="../../sheets/p110.webp" loading="lazy">
+<a href="../../ch03/exercises/index.html#p107" aria-label="Exercises · PDF page 107" title="Exercises · PDF page 107" style="left:3.5812%;top:8.8342%;width:92.9112%;height:1.6056%"></a><a href="../../ch03/exercises/index.html#p107" aria-label="Exercises · PDF page 107" title="Exercises · PDF page 107" style="left:3.5812%;top:20.5933%;width:92.9112%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p107" aria-label="Exercises · PDF page 107" title="Exercises · PDF page 107" style="left:3.5812%;top:39.094%;width:92.9112%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p107" aria-label="Exercises · PDF page 107" title="Exercises · PDF page 107" style="left:3.5812%;top:54.7988%;width:92.9112%;height:1.6058%"></a><a href="../../ch03/exercises/index.html#p107" aria-label="Exercises · PDF page 107" title="Exercises · PDF page 107" style="left:3.5812%;top:66.558%;width:92.9112%;height:1.5805%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch03/exercises/index.html#p107">Exercise 3.11</a>
+
+<a href="../../ch03/exercises/index.html#p107">Exercise 3.12</a>
+
+<a href="../../ch03/exercises/index.html#p107">Exercise 3.13</a>
+
+<a href="../../ch03/exercises/index.html#p107">Exercise 3.14</a>
+
+<a href="../../ch03/exercises/index.html#p107">Exercise 3.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Selection and filtered training
+
+
+
+3.11  When sorting changes a tie                                            Exercise on p. 81
+
+The first occurrence rule returns M when the first draw is M or when the draws are I, M.
+The probability is 0.2 + 0.5(0.2) = 0.30. Sorting returns M whenever present, with probability
+1 −0.82 = 0.36. The extra mass comes from (D, M).
+
+
+
+3.12  How fast should the budget grow?                                   Exercise on p. 81
+Put a = 1 −ϵ &gt; b. The gain from one more draw is (1 −b)bN −ϵaN. Since (b/a)N decreases,
+the first maximizer is N∗= ⌈x⌉for x = log((1 −b)/ϵ)/ log(a/b).  If x is integral, N∗+ 1 ties.
+Thus N∗∼log(1/ϵ)/ log(1/b). At the crossing bN∗≤ϵaN∗/(1 −b) = O(ϵ). Since ϵN∗→0,
+the miss probability is
+
+                 1 −aN∗+ bN∗= ϵN∗+ O((ϵN∗)2 + ϵ) ∼ϵ log(1/ϵ) .
+                                                            log(1/b)
+
+
+3.13  The cost of restricting the menu                                     Exercise on p. 81
+
+On the menu π(y) = cCq(y). Averaging the log ratio under s gives DKL(s∥q) −log cC. In
+increasing score order (I, O, M, D) let Fj be the cumulative menu probability, with F0 = 0.
+The maximum of five i.i.d. draws has masses sj = F j5 −F j−1.5   With cC ≃0.04956256, the
+total is 0.54673+3.00452 ≃3.55125 nats. For N = 1 we have s = q, so the entire divergence
+comes from conditioning.
+
+
+
+3.14  A filter that drifts after centering                                     Exercise on p. 81
+
+Both winners keep their rank. The first winner M falls below threshold. The second, D, still
+passes since 2 log 6 −1 &gt; log 6. Use r(x, y) −r(x, M) ≥0 with the same scorer for both
+terms. The shift cancels and the original cutoff is recovered.
+
+
+
+3.15  Two selectors on the same draws                                     Exercise on p. 81
+
+On pool g let Xg be the guarded hit indicator minus the fitted one. The guard ranks M
+first, but the fitted head ranks D above it. Thus Xg = 1 exactly when both occur, and zero
+otherwise. By inclusion–exclusion the success probability is
+
+           u = 1 −(1 −qM)5 −(1 −qD)5 + (1 −qM −qD)5 ≃0.07984.
+
+These Bernoulli observations are independent across pools. Their mean G−1 Pg Xg is unbiased
+for u with variance u(1 −u)/G.</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch03/exercises/index.html"><small>← Chapter 3</small>Exercises</a>
+<a href="../../ch04/index.html"><small>Chapter 4 →</small>Reinforcement learning for language models</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

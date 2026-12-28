@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the model learn something new? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 12 sections</summary>
+<a href="../../ch12/index.html">Chapter overview</a>
+<a href="../../ch12/1/index.html">12.1 What exactly should improve?</a><a href="../../ch12/2/index.html">12.2 How certain is a four-point gain?</a><a href="../../ch12/3/index.html">12.3 When does a better policy give a worse answer?</a><a href="../../ch12/4/index.html">12.4 When is it worth training?</a><a href="../../ch12/5/index.html">12.5 Did the model learn something new?</a><a href="../../ch12/6/index.html">12.6 Which change would we keep?</a><a href="../../ch12/exercises/index.html"> Exercises</a><a href="../../ch12/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch12/index.html">Chapter 12<br>Evaluating improvement</a>
+<a class="part"  href="../../ch12/1/index.html"><b>12.1</b>What exactly should improve?</a><a class="part"  href="../../ch12/2/index.html"><b>12.2</b>How certain is a four-point gain?</a><a class="part"  href="../../ch12/3/index.html"><b>12.3</b>When does a better policy give a worse answer?</a><a class="part"  href="../../ch12/4/index.html"><b>12.4</b>When is it worth training?</a><a class="part" aria-current="page" href="../../ch12/5/index.html"><b>12.5</b>Did the model learn something new?</a><a class="part"  href="../../ch12/6/index.html"><b>12.6</b>Which change would we keep?</a><a class="part"  href="../../ch12/exercises/index.html">Exercises</a><a class="part"  href="../../ch12/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/evidence.html">Open lab 12 ↗</a>
+<a href="#program">Program 12.5</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=415">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch12/5/index.html">
+<div class="eyebrow">Section 12.5</div>
+<h1>Did the model learn something new?</h1>
+<p class="sub">Design a test of capability elicitation and acquisition.</p>
+<div class="inline section-links">
+<a href="../../labs/evidence.html">Lab 12 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p415" class="sheet">
+<div class="line toolbar"><a href="#p415">Page 389</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=415">PDF ↗</a>
+<button data-zoom="../../sheets/p415.webp" data-title="Page 389 · Did the model learn something new?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 389. Text follows below." src="../../sheets/p415.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.22.webp" data-title="Figure 12.22 · Possible but unlikely to be observed"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.22</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>12.5 Did the model learn something new?
+
+ Could the original model produce a legal answer we never saw on the menu? Try the five sky
+  cards in the order blue light around Air spreads, followed by a stop. The result obeys
+  the word rule despite its peculiar syntax.
+
+    base     rare 2.2877939e-06 detect@1024 0.0023399616
+    revised  rare 3.4626517e-06 detect@1024 0.0035394827
+
+
+
+                 Chance of seeing the string at least once (%)
+
+
+            100
+
+
+
+
+                          About 1,000 draws
+
+             50
+
+
+
+
+
+              0
+                1        10       100       1k       10k      100k    1M     10M
+
+                                   Independent draws from the base model
+
+  Figure 12.22.  ILLUSTRATIVE  Each tick multiplies the draw budget by ten. The visible rise occurs
+  far beyond the usual scale of our lab. The probability per attempt comes from the exact bigram path.
+
+ The unseen opening costs 1/64. Three observed transitions and two unseen ones, including the
+  final stop after spreads, give p = (17/32)3(1/32)2/64 ≃2.29 × 10−6. For a 95% chance of
+  at least one hit, (1−p)n ≤0.05 requires n ≥⌈log(0.05)/ log(1−p)⌉= 1,309,440 independent
+  draws. The Chapter 11 menu excludes this string.
+
+  Listing 12.9. Evaluate 1 −(1 −p)n stably, including both endpoints.
+
+49  def threshold(p,n):
+50      # Detection probability after n independent tries.
+51      from math import expm1
+52      if not 0&lt;=p&lt;=1 or type(n)!=int or n&lt;0:
+53          raise ValueError(&#34;probability and nonnegative count required&#34;)
+54      if p==1:
+55          return float(n&gt;0)
+56      return -expm1(n*log1p(-p))
+
+
+ With zero successes in n independent draws, invert the probability of that observation to form
+ a one-sided 95% upper confidence bound, pU = 1 −0.051/n. At n = 1024 this is 0.002921,
+ more than a thousand times our rare probability. Zero hits would fit both the rare event in the
+  full model and the impossible event on the menu.
+
+ A string can be possible yet extremely rare. One lucky draw tells us little about whether the
+ model uses the question reliably. Change one fact that determines the correct answer and test
+ whether the model changes its answer with that fact.</div></details>
+</section>
+
+<section id="p416" class="sheet">
+<div class="line toolbar"><a href="#p416">Page 390</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=416">PDF ↗</a>
+<button data-zoom="../../sheets/p416.webp" data-title="Page 390 · Did the model learn something new?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 390. Text follows below." src="../../sheets/p416.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:20.1853%;top:20.6172%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.23.webp" data-title="Figure 12.23 · A crossover with unchanged support"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.23</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Can a pass curve diagnose acquisition?
+
+Generate n iid replies at fixed success probability p and count c successes. Draw a uniform
+subset of k distinct indices from the pool. The fraction of subsets with a success is
+
+                                     n−c
+                                      bhk = 1 −   nk    ,    1 ≤k ≤n,
+                                            k
+
+where the numerator is zero  if k &gt; n −c.  Before inspecting the pool, any fixed subset
+contains k independent draws. Averaging over subsets therefore gives an unbiased estimator
+of 1 −(1 −p)k [6, Eq. 1]. These  n  subsets share data and need not be independent.                                    k
+
+                           A, uneven                             B, balanced
+
+
+          100
+
+
+
+
+
+           50
+
+
+
+
+
+            0
+
+                 k = 1              k = 2              k = 4              k = 8
+
+Figure 12.23.  ILLUSTRATIVE  Mean pass@k in percent over two equally likely problems. A (left)
+leads on one draw. With two draws B (right) already leads 64 to 54.75.
+
+For equally common questions suppose policy A succeeds with probabilities (0.95, 0.05) and
+B with (0.4, 0.4). A wins at one draw, 0.50 versus 0.40. By four draws the means are about
+0.593 and 0.870. Both policies can still solve both questions. The function p 7→1 −(1 −p)k is
+concave for k ≥2. With a fixed mean pass rate, concentrating gains on already easy questions
+can hurt high-budget coverage.
+
+
+
+   K E Y  I D E A
+
+   Separate two questions. Can the original policy already produce the solution within a
+   stated budget? Does training make a particular solution procedure more reliable on new
+   problems? A crossover on the first question does not settle the second.</div></details>
+</section>
+
+<section id="p417" class="sheet">
+<div class="line toolbar"><a href="#p417">Page 391</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=417">PDF ↗</a>
+<button data-zoom="../../sheets/p417.webp" data-title="Page 391 · Did the model learn something new?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 391. Text follows below." src="../../sheets/p417.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:26.754%;top:5.833%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:15.1573%;top:12.5907%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:38.7114%;top:56.6512%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.24.webp" data-title="Figure 12.24 · Does the selector see the intermediate step?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.24</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What qualifies as a solution?
+
+ EXTERNAL  Yue et al. [60, Fig. 2] compare Qwen2.5-32B with its SimpleRLZoo GRPO variant.
+On Minerva, the trained policy leads at one draw. At 128 draws the base model leads by about
+nine points. They use temperature 0.6, top-p of 0.95 and a 16,384-token limit.
+
+Wen et al. [55, Fig. 2] compare Qwen2.5-32B and DAPO-Qwen-32B on AIME 2024 and 2025.
+Requiring both a correct answer and reasoning accepted by DeepSeek-R1-0528-Qwen3-8B
+gives the trained model a lead through 1,024 attempts. Shading spans any, majority and
+unanimous approval across checks. Tasks, policies and scoring rules vary across studies.
+
+
+                                             First correct words
+
+
+
+                M3          D4           O3         M4
+
+
+
+                                                     First complete success
+
+Figure 12.24.  ILLUSTRATIVE  A correct word string can accompany a bad count. Looking only at
+the final answer selects the first occurrence in this constructed list.
+
+
+Here is a controlled version of the change in what counts. Append Chapter 9’s independent
+inventory note to each attempt from s. For one attempt the chance of a correct answer and
+a correct note is 0.75sM. With four attempts the probability of at least one such record is
+1 −(1 −0.75sM)4. But a selector that takes the first M without looking at its note delivers a
+fully valid record with probability 0.75[1 −(1 −sM)4].
+
+As the list grows, this first-pass selector approaches 0.75. Coverage of a fully valid record
+approaches one. The distinction also matters for code. For CodeContests, public tests screen
+1,000 proposals before ten enter hidden testing. Code Llama 34B with PPO scores 22.4% on
+the test set under this 10@1k rule [57, Table 8]. Oracle coverage would test all 1,000.</div></details>
+</section>
+
+<section id="p418" class="sheet">
+<div class="line toolbar"><a href="#p418">Page 392</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=418">PDF ↗</a>
+<button data-zoom="../../sheets/p418.webp" data-title="Page 392 · Did the model learn something new?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 392. Text follows below." src="../../sheets/p418.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.25.webp" data-title="Figure 12.25 · A reward direction invisible to the optimizer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.25</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What can we infer from the policy alone?
+
+Suppose a positive policy p exactly optimizes reward minus βDKL(p∥s) on the full simplex,
+with known positive reference s and β &gt; 0. The partial derivatives rj −β[1 + log(pj/sj)]
+must all equal the same normalization multiplier. Thus
+
+                                       rj = β log(pj/sj) + c.
+
+Even in this favorable case no behavior identifies c. Now restore the frozen echo split. A
+reward change δr = (e, 0, 0, −(1 −e)) has zero expectation under every feasible policy because
+pM = (1 −e)ωA and pD = eωA.
+
+
+                                                           Weight eωA
+     M  + e        D  −(1 −e)
+
+
+                                                                       ∆E[r] = 0
+
+
+
+                       Weight (1 −e)ωA
+
+Figure 12.25.  ILLUSTRATIVE   Increasing one leaf reward and decreasing the other can cancel at
+every reachable opening probability. The other two leaf rewards stay fixed.
+
+In matrix form write p = Bω for the four-by-three map from openings to leaves.  Since
+p⊤r = ω⊤B⊤r and the columns have disjoint supports, rank B = 3. Thus δr spans ker B⊤.
+Inverse reinforcement learning has an extra ambiguity beyond a common offset. We need new
+evidence, such as comparisons within the branch or a change in the split.
+
+Recovering a reward this way also assumes optimality. For the fixed positive teacher T, forward
+imitation in opening logits has Hessian diag(ω) −ωω⊤. Its quadratic form on a direction d
+is Varg∼ω(dg), positive for any nonzero centered d in the interior and tending to zero as ω
+approaches a vertex. The optimum is unique in probabilities. Four updates do not certify
+convergence. In filtered training the target itself moves after each step, so even descent for a
+fixed loss would require a separate argument to establish convergence of the whole loop.</div></details>
+</section>
+
+<section id="p419" class="sheet">
+<div class="line toolbar"><a href="#p419">Page 393</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=419">PDF ↗</a>
+<button data-zoom="../../sheets/p419.webp" data-title="Page 393 · Did the model learn something new?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 393. Text follows below." src="../../sheets/p419.webp" loading="lazy">
+<a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:77.6442%;top:32.476%;width:1.6295%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:29.7484%;top:41.2063%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.26.webp" data-title="Figure 12.26 · How much of the gap was recovered?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.26</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Can a student beat its supervisor?
+
+A student can outperform a fallible judge on a different evaluation. To interpret that claim,
+keep three scores on one fixed test. Write W for the weak supervisor, SW for the stronger
+model trained on weak labels and SG for the same stronger model trained on trusted labels.
+
+
+                                              Available gap
+
+
+
+
+                          Recovered
+
+
+
+    W = 60%                 SW = 70%                   SG = 80%
+
+Figure 12.26.  ILLUSTRATIVE   Three invented accuracies on the same test. Ten of a possible twenty
+points are recovered under weak supervision.
+
+The performance gap recovered is (SW −W)/(SG −W) when SG &gt; W [5, Sec. 3]. For the
+invented numbers in the figure it is one half. The ratio can be negative or exceed one. A
+small denominator makes it unstable. Report all three scores and preserve covariance when
+estimating uncertainty.
+
+ EXTERNAL  Burns et al. [5, Fig. 3] find different recovery under naive supervision on NLP
+tasks, chess and reward modeling. These are different tests of weak supervision. A result on
+language classification cannot stand in for the ability to evaluate a long solution.
+
+In our experiment u ranks texts while the student model generates them. To give the ranker a
+one-draw pass rate we would need a proposal law and a decision rule. Substituting its training
+accuracy for W and the model’s generation rate for SW would mix two different tasks.
+
+
+
+   K E Y  I D E A
+
+   For a test of scalable oversight, reserve difficult cases on which an independent expert or
+   executable check can establish the result. Blind the evaluator to the producer, measure
+   disagreements by difficulty and repeat the audit after optimization. Agreement on the
+   original distribution cannot rule out exploitation of a rare mistake.</div></details>
+</section>
+
+<section id="p420" class="sheet">
+<div class="line toolbar"><a href="#p420">Page 394</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=420">PDF ↗</a>
+<button data-zoom="../../sheets/p420.webp" data-title="Page 394 · Did the model learn something new?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 394. Text follows below." src="../../sheets/p420.webp" loading="lazy">
+<a href="../../ch04/2/index.html#p117" aria-label="Differentiating an expectation over words · PDF page 117" title="Differentiating an expectation over words · PDF page 117" style="left:43.1845%;top:7.7475%;width:3.5381%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.27.webp" data-title="Figure 12.27 · Two implementations of one child policy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.27</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Put the checkpoint back in the word model
+
+ Return to the missing physics prediction. Let p be a final Chapter 11 policy and s the revised
+  parent on the child menu. Proposition 4.1 guarantees that the bigram can realize p for this
+  reader because pD/pM = sD/sM &lt; 1. In fact pM/sM = pD/sD, so the second decision can
+  stay fixed. Add three offsets to the revised model’s start row,
+
+               δAir = log(pM/sM),   δRayleigh = log(pO/sO),   δIce = log(pI/sI).
+
+ Set δw = 0 for all other initial tokens, including stop. Keep every later logit fixed. The start
+ symbol occurs once. The probability of any stopped reply y with first word w is multiplied by
+ exp(δw)/Za, where Za = Pv Pold(v | start, a) exp(δv) sums over the entire vocabulary.
+
+                                                Child                           Physics student
+
+
+         Shared                       Add δ                        Add δ
+
+
+
+         Gated                        Add δ                        Keep parent
+
+  Figure 12.27.  ILLUSTRATIVE  Both programs agree for every child reply, including the echo. They
+  disagree on which change the second reader should inherit.
+
+
+  Listing 12.10. Make a copy for each query. A shared update changes the start row for both audiences.
+ A gated update uses the changed row only for the child.
+
+10  def transport(p,tag,route=&#34;shared&#34;,ice_shift=0.):
+11      if route not in (&#34;shared&#34;,&#34;gated&#34;) or tag not in READERS:
+12          raise ValueError(&#34;unknown extension&#34;)
+13      if min(valid(p))&lt;=0 or not isfinite(ice_shift):
+14          raise ValueError(&#34;positive menu law and finite shift required&#34;)
+15      m = deepcopy(revised())
+16      if tag==&#34;visitor&#34;:
+17          m[tag] = {v:(m[&#34;child&#34;][v]+m[&#34;student&#34;][v])/2 for v in VOCAB}
+18      ratio = [log(q/s) for q,s in zip(p,S,strict=True)]
+19      if abs(ratio[0]-ratio[3])&gt;1e-10:
+20          raise ValueError(&#34;cannot change the echo split at the start&#34;)
+21      if route==&#34;shared&#34; or tag==&#34;child&#34;:
+22          for word,delta in zip((&#34;Air&#34;,&#34;Rayleigh&#34;,&#34;Ice&#34;),ratio[:3]):
+23              m[START][word] += delta
+24      m[START][&#34;Ice&#34;] += ice_shift
+25      return m
+
+
+  Conditioning on the menu cancels Za. For the child the new masses sj(pj/sj) = pj already
+ sum to one. We can therefore reproduce every child prediction in two ways.  Share the
+ updated start row, or route only the child to it. The second option adds a gate at inference to
+ Chapter 1’s model.</div></details>
+</section>
+
+<section id="p421" class="sheet">
+<div class="line toolbar"><a href="#p421">Page 395</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=421">PDF ↗</a>
+<button data-zoom="../../sheets/p421.webp" data-title="Page 395 · Did the model learn something new?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 395. Text follows below." src="../../sheets/p421.webp" loading="lazy">
+<a href="../../ch01/5/index.html#p38" aria-label="Measuring sensitivity to the audience · PDF page 38" title="Measuring sensitivity to the audience · PDF page 38" style="left:7.4584%;top:5.6915%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.28.webp" data-title="Figure 12.28 · Filling in the missing cell"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.28</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Recover the interaction from Chapter 1
+
+In (1.9), take M = P and O = T. Then ma = log[p(M  | a)/p(O  | a)]. The common
+normalization cancels, so conditioning on the menu leaves the margin unchanged.  Write
+∆m = mc −ms for the interaction.
+
+  policy      child margin   student margin   gap
+  base          0.000000        0.000000   0.000000
+  SFT           0.596659       -0.596659   1.193319
+  revised       0.690799       -0.531856   1.222654
+
+Sharing the update adds δAir −δRayleigh to both margins and leaves their difference unchanged.
+Gating adds it only to the child’s margin. The next table gives two predictions for the physics
+student under these two assumptions about deployment.
+
+
+                                         Child                 Student               Mean
+
+
+          Parent                       56.16                  53.11                    54.64
+
+
+         Shared                       84.37                  21.70                    53.03
+
+
+         Gated                        84.37                  53.11                    68.74
+
+Figure 12.28. MEASURED   Probability in percent of answering each reader as requested. Both
+extensions reproduce the entire child experiment. Only one improves the equal-weight mean.
+
+
+  policy   lift     child M   student O   avg     gap
+  parent  shared   0.561614  0.531108  0.546361  1.222654
+  parent  gated    0.561614  0.531108  0.546361  1.222654
+  rl      shared   0.796089  0.315830  0.555960  1.222654
+  rl      gated    0.796089  0.531108  0.663598  2.383554
+  filter  shared   0.843725  0.216966  0.530346  1.222654
+  filter  gated    0.843725  0.531108  0.687417  2.906282
+
+
+With shared weights the filter favors the simple explanation for both readers on average in
+log odds. The gap is still 1.222654. It tells us how much more strongly the model favors this
+wording for the child, even when it gives the physics student the wrong ranking.
+
+If a fraction w of requests are from children, the shared filter’s gain in one-draw sky success is
+
+               w(0.843725 −0.561614) + (1 −w)(0.216966 −0.531108).
+
+It changes sign near w = 0.52686. Our two rows with equal weights give a loss. Shift the
+audience mix just three percentage points toward children and the decision reverses. The
+deployment population belongs in the definition of the gain.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 12.5</div>
+<h2>step_05_transfer.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch12/01_main-chapter-code/step_05_transfer.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Two extensions of a four-reply law to the original word model."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span><span class="p">,</span> <span class="n">log1p</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_protocol</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">CORE</span><span class="p">,</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">START</span><span class="p">,</span> <span class="n">VOCAB</span><span class="p">,</span> <span class="n">WORDS</span><span class="p">,</span> <span class="n">brier</span><span class="p">,</span>
+                              <span class="n">parent</span><span class="p">,</span> <span class="n">pretrain</span><span class="p">,</span> <span class="n">revised</span><span class="p">,</span> <span class="n">score</span><span class="p">,</span> <span class="n">valid</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_paired</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_seed</span>
+<span class="n">READERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"child"</span><span class="p">,</span><span class="s2">"student"</span><span class="p">,</span><span class="s2">"visitor"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">transport</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">tag</span><span class="p">,</span><span class="n">route</span><span class="o">=</span><span class="s2">"shared"</span><span class="p">,</span><span class="n">ice_shift</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">route</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"shared"</span><span class="p">,</span><span class="s2">"gated"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">READERS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown extension"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">valid</span><span class="p">(</span><span class="n">p</span><span class="p">))</span><span class="o">&lt;=</span><span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">ice_shift</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"positive menu law and finite shift required"</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="n">revised</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">tag</span><span class="o">==</span><span class="s2">"visitor"</span><span class="p">:</span>
+        <span class="n">m</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:(</span><span class="n">m</span><span class="p">[</span><span class="s2">"child"</span><span class="p">][</span><span class="n">v</span><span class="p">]</span><span class="o">+</span><span class="n">m</span><span class="p">[</span><span class="s2">"student"</span><span class="p">][</span><span class="n">v</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">VOCAB</span><span class="p">}</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="p">[</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="o">/</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span><span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">S</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ratio</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">ratio</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="o">&gt;</span><span class="mf">1e-10</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"cannot change the echo split at the start"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">route</span><span class="o">==</span><span class="s2">"shared"</span> <span class="ow">or</span> <span class="n">tag</span><span class="o">==</span><span class="s2">"child"</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">word</span><span class="p">,</span><span class="n">delta</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="s2">"Air"</span><span class="p">,</span><span class="s2">"Rayleigh"</span><span class="p">,</span><span class="s2">"Ice"</span><span class="p">),</span><span class="n">ratio</span><span class="p">[:</span><span class="mi">3</span><span class="p">]):</span>
+            <span class="n">m</span><span class="p">[</span><span class="n">START</span><span class="p">][</span><span class="n">word</span><span class="p">]</span> <span class="o">+=</span> <span class="n">delta</span>
+    <span class="n">m</span><span class="p">[</span><span class="n">START</span><span class="p">][</span><span class="s2">"Ice"</span><span class="p">]</span> <span class="o">+=</span> <span class="n">ice_shift</span>
+    <span class="k">return</span> <span class="n">m</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">tag</span><span class="p">):</span>
+    <span class="n">raw</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="n">score</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">tag</span><span class="p">,</span><span class="n">WORDS</span><span class="p">[</span><span class="n">k</span><span class="p">]))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">LABELS</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">raw</span><span class="p">),</span><span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="o">/</span><span class="n">fsum</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">raw</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">law</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">tag</span><span class="p">,</span><span class="n">route</span><span class="o">=</span><span class="s2">"shared"</span><span class="p">,</span><span class="n">ice_shift</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">measure</span><span class="p">(</span><span class="n">transport</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">tag</span><span class="p">,</span><span class="n">route</span><span class="p">,</span><span class="n">ice_shift</span><span class="p">),</span><span class="n">tag</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">margins</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">route</span><span class="p">):</span>
+    <span class="n">_</span><span class="p">,</span><span class="n">c</span> <span class="o">=</span> <span class="n">law</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="s2">"child"</span><span class="p">,</span><span class="n">route</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span><span class="n">s</span> <span class="o">=</span> <span class="n">law</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="s2">"student"</span><span class="p">,</span><span class="n">route</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="n">log</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">c</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">log</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">],(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="n">a</span><span class="o">-</span><span class="n">b</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">evidence</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">measure</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">t</span><span class="p">)[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">measure</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">t</span><span class="p">)[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+                 <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"child"</span><span class="p">,</span><span class="s2">"student"</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">threshold</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
+    <span class="c1"># Detection probability after n independent tries.</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">expm1</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span><span class="o">&lt;=</span><span class="n">p</span><span class="o">&lt;=</span><span class="mi">1</span> <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">!=</span><span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"probability and nonnegative count required"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">==</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="o">-</span><span class="n">expm1</span><span class="p">(</span><span class="n">n</span><span class="o">*</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">p</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy      child margin   student margin   gap"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">m</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"base"</span><span class="p">,</span><span class="n">pretrain</span><span class="p">()),(</span><span class="s2">"SFT"</span><span class="p">,</span><span class="n">parent</span><span class="p">()),(</span><span class="s2">"revised"</span><span class="p">,</span><span class="n">revised</span><span class="p">())):</span>
+        <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="n">evidence</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">15.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="o">-</span><span class="n">b</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy   lift     child M   student O   avg     gap"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"parent"</span><span class="p">,</span><span class="s2">"rl"</span><span class="p">,</span><span class="s2">"filter"</span><span class="p">,</span><span class="s2">"hard"</span><span class="p">,</span><span class="s2">"soft"</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"shared"</span><span class="p">,</span><span class="s2">"gated"</span><span class="p">):</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">fmean</span><span class="p">,</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">margins</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">by_seed</span><span class="p">(</span><span class="n">a</span><span class="p">)))))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">r</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">"blue light around Air spreads"</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">m</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"base"</span><span class="p">,</span><span class="n">pretrain</span><span class="p">()),(</span><span class="s2">"revised"</span><span class="p">,</span><span class="n">revised</span><span class="p">())):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">exp</span><span class="p">(</span><span class="n">score</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="s2">"child"</span><span class="p">,</span><span class="n">text</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> rare </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.8g</span><span class="si">}</span><span class="s2"> detect@1024 </span><span class="si">{</span><span class="n">threshold</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="mi">1024</span><span class="p">)</span><span class="si">:</span><span class="s2">.8g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">policy      child margin   student margin   gap
+base          0.000000        0.000000   0.000000
+SFT           0.596659       -0.596659   1.193319
+revised       0.690799       -0.531856   1.222654
+policy   lift     child M   student O   avg     gap
+parent  shared   0.561614  0.531108  0.546361  1.222654
+parent  gated    0.561614  0.531108  0.546361  1.222654
+rl      shared   0.796089  0.315830  0.555960  1.222654
+rl      gated    0.796089  0.531108  0.663598  2.383554
+filter  shared   0.843725  0.216966  0.530346  1.222654
+filter  gated    0.843725  0.531108  0.687417  2.906282
+hard    shared   0.773052  0.326382  0.549717  1.222654
+hard    gated    0.773052  0.531108  0.652080  2.301492
+soft    shared   0.772873  0.329176  0.551024  1.222654
+soft    gated    0.772873  0.531108  0.651990  2.286343
+base     rare 2.2877939e-06 detect@1024 0.0023399616
+revised  rare 3.4626517e-06 detect@1024 0.0035394827
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch12/4/index.html"><small>← Section 12.4</small>When is it worth training?</a>
+<a href="../../ch12/6/index.html"><small>Section 12.6 →</small>Which change would we keep?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

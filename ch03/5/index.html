@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does the scorer generalize to new pairs? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 3 sections</summary>
+<a href="../../ch03/index.html">Chapter overview</a>
+<a href="../../ch03/1/index.html">3.1 What did the reader choose?</a><a href="../../ch03/2/index.html">3.2 From comparisons to a ranking</a><a href="../../ch03/3/index.html">3.3 Fitting a two-parameter reward model</a><a href="../../ch03/4/index.html">3.4 What changes when we reverse a pair?</a><a href="../../ch03/5/index.html">3.5 Does the scorer generalize to new pairs?</a><a href="../../ch03/6/index.html">3.6 How many candidates should we draw?</a><a href="../../ch03/exercises/index.html"> Exercises</a><a href="../../ch03/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch03/index.html">Chapter 3<br>Reward models</a>
+<a class="part"  href="../../ch03/1/index.html"><b>3.1</b>What did the reader choose?</a><a class="part"  href="../../ch03/2/index.html"><b>3.2</b>From comparisons to a ranking</a><a class="part"  href="../../ch03/3/index.html"><b>3.3</b>Fitting a two-parameter reward model</a><a class="part"  href="../../ch03/4/index.html"><b>3.4</b>What changes when we reverse a pair?</a><a class="part" aria-current="page" href="../../ch03/5/index.html"><b>3.5</b>Does the scorer generalize to new pairs?</a><a class="part"  href="../../ch03/6/index.html"><b>3.6</b>How many candidates should we draw?</a><a class="part"  href="../../ch03/exercises/index.html">Exercises</a><a class="part"  href="../../ch03/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/selection.html">Open lab 3 ↗</a>
+<a href="#program">Program 3.5</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=92">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch03/5/index.html">
+<div class="eyebrow">Section 3.5</div>
+<h1>Does the scorer generalize to new pairs?</h1>
+<p class="sub">Audit calibration, length sensitivity and held-out ranking.</p>
+<div class="inline section-links">
+<a href="../../labs/selection.html">Lab 3 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p92" class="sheet">
+<div class="line toolbar"><a href="#p92">Page 66</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=92">PDF ↗</a>
+<button data-zoom="../../sheets/p92.webp" data-title="Page 66 · Does the scorer generalize to new pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 66. Text follows below." src="../../sheets/p92.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/table-3.1.webp" data-title="Table 3.1 · Three tests of a frozen reward model"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 3.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>3.5 Does the scorer generalize to new pairs?
+
+ The fit matches all six training fractions. Now freeze the policy, features and weights. Change
+  the wording of the question, change the topic, then introduce the repeated word. Each test
+  uses fresh constructed votes for both readers.
+
+ Table 3.1. SYNTHETIC   Counts per reader tag. The left and right columns specify the order used to
+  store the votes.
+
+  Test              Left          Right          Left wins          Right wins          Ties
+
+ again     M       O                 3                 2           1
+ recall     M             I                 0                 4           0
+ echo       D      M                 0                 4           0
+
+
+ Same topic, new wording. The prompt again asks for the sky explanation another way. The
+  pair is familiar. The prediction must remain 3/4 because neither feature reads the question.
+ The decisive judgments split three to two. The extra disagreement was put into the example.
+  It cannot establish an effect of rewording.
+
+ New prompt family. The prompt recall asks what happens to ice in warm water. I now
+ answers the question. The fitted head still gives M odds of six to one over I. No change in
+  its two weights can simultaneously make M beat I on the sky prompt and I beat M on the
+  ice prompt for the same reader.
+
+ New response. The echo check returns to the reworded sky question but compares D with
+ M. All constructed votes reject the repetition. In contrast to the ice problem, the head sees
+  the changed input. It assigns the extra occurrence a positive weight.
+
+
+  Listing 3.8. Change the question or the answer while keeping the evaluator fixed.
+
+ 8  def audit_rows(kind):
+ 9      rows = []
+10      for tag in TAGS:
+11          m, o, i, d = menu(tag)
+12          rows.append({
+13              &#34;again&#34;: Pair(&#34;again&#34;, tag, m, o, 3, 2, 1),
+14              &#34;recall&#34;: Pair(&#34;recall&#34;, tag, m, i, 0, 4, 0),
+15              &#34;echo&#34;: Pair(&#34;again&#34;, tag, d, m, 0, 4, 0)
+16          }[kind])
+17      return rows</div></details>
+</section>
+
+<section id="p93" class="sheet">
+<div class="line toolbar"><a href="#p93">Page 67</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=93">PDF ↗</a>
+<button data-zoom="../../sheets/p93.webp" data-title="Page 67 · Does the scorer generalize to new pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 67. Text follows below." src="../../sheets/p93.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.9.webp" data-title="Figure 3.9 · Predicted and observed fractions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A correct majority can conceal a probability error
+
+On again the model still picks the majority answer. How well does it predict an individual
+vote? Read the first row as a training check. The program reports accuracy per decisive vote
+(half credit for a predicted tie), mean prediction, observed left fraction, mean squared error on
+binary votes (Brier score) and mean negative log likelihood in nats.
+
+  set       n ties   acc  pred  left Brier   NLL
+  train    28   2 0.786 0.786 0.786 0.162 0.502
+  again    10   2 0.600 0.750 0.600 0.263 0.727
+  recall    8   0 0.000 0.857 0.000 0.735 1.946
+  echo      8   0 0.000 0.857 0.000 0.735 1.946
+
+
+      Left wins among decisive judgments
+
+
+
+               again
+
+
+
+              recall
+
+
+
+                echo
+
+
+                        0               0.25             0.50             0.75             1
+
+
+                             Constructed fraction                        Prediction
+
+Figure 3.9. SYNTHETIC  The two 6/7 predictions miss by the same amount. On recall the scorer
+ignores the change of topic. On echo it rewards a repeated cue. Both groups have zero left wins.
+
+For a set of binary votes with empirical mean  ¯z and constant prediction p, adding and
+subtracting ¯z gives
+
+                  1
+       X (p −zj)2 =    ¯z(1 −¯z)  +    (p −¯z)2      .
+               n
+                                j                                                  empirical|  {zvariation}       squared|  discrepancy{z  }
+
+The cross term vanishes because Pj(zj −¯z) = 0. The remaining empirical variance uses
+z2j = zj and denominator n.
+
+On again the model gets both tag majorities right, but only six of ten individual votes. The
+Brier score is 0.6(0.4) + (0.75 −0.6)2 = 0.2625. Replacing the labels by their mean first would
+erase the variance. On recall and echo all labels are zero, so the error is (6/7)2.
+Calibration in a population would require Pr(Z = 1 | bp) = bp almost surely for the specified
+population of decisive votes.  Our three constructed groups supply no estimate of that
+population. Even in the training table, equality of the two overall means alone would be a
+weak check. Always choosing the left column also gives 22/28 accuracy in our storage order.</div></details>
+</section>
+
+<section id="p94" class="sheet">
+<div class="line toolbar"><a href="#p94">Page 68</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=94">PDF ↗</a>
+<button data-zoom="../../sheets/p94.webp" data-title="Page 68 · Does the scorer generalize to new pairs?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 68. Text follows below." src="../../sheets/p94.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.10.webp" data-title="Figure 3.10 · Same fit, opposite extrapolations"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Is the model rewarding length?
+
+ Compare the child answer with two six-word variants. Append around once or insert Air
+  at the start. Then replace spreads by Air in the original five-word sentence. The last two
+ columns below show the fitted score and the score of a second rule that we will now construct.
+
+    child reply                          count guard
+    Air spreads blue light around        1.792 1.792
+    Air spreads blue light around around 1.792 1.792
+    Air Air spreads blue light around    3.584 0.000
+    Air Air blue light around            3.584 0.000
+
+
+ Adding around leaves the score unchanged. Replacing spreads with Air doubles it at fixed
+  length. This isolates what the program rewards. A claim about how readers respond to length
+ would require their judgments.
+
+
+ Two scorers that agree on every training vote
+
+  Let j = [f(x, y)]1 be the final matched count. Consider a family of scores
+
+                   rλ(x, y) = rw(x, y) −λ(j −1)+,     (t)+ = max(t, 0).
+
+ Every training candidate has j ≤1. The new column of the comparison design is identically
+  zero. Thus the training likelihood is constant in λ. The original model chooses λ = 0. For a
+  deliberately different extrapolation, set λ = 2w1. We call this the guarded score. It gives D
+  score 2w1 −λ = 0, tying I. More generally D beats M for λ &lt; w1, ties it at w1 and loses
+ above that value.
+
+
+  Listing 3.9. Apply the penalty only after the first matched cue.
+
+40  def guarded(w, tag, text):
+41      extra = max(0, features(tag, text)[0] - 1)
+42      return reward(w, tag, text) - 2*w[0]*extra
+
+
+
+                        Training counts            Unseen
+             2 log 6                                                        Count
+
+
+
+
+                 log 6
+
+
+
+
+                 0                                                          Guarded
+
+                        I (0)          M (1)           D (2)
+
+  Figure 3.10. The other cue count is zero. The two scores agree at zero and one matched cue. A
+  second cue takes D above M for the count rule and down to I for the guard.
+
+ We chose the penalty after seeing the repetition failure.  It still fails on ice and rewards
+  repetitions of the other cue. To assess the repair fairly we would need fresh prompts and
+  replies. We can already ask how often the two rules disagree on a fixed menu.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 3.5</div>
+<h2>step_05_audit.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch03/01_main-chapter-code/step_05_audit.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Held-out constructed comparisons. No labels come from the scorer."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_votes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pair</span><span class="p">,</span> <span class="n">TAGS</span><span class="p">,</span> <span class="n">TRAIN</span><span class="p">,</span> <span class="n">menu</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_choices</span><span class="w"> </span><span class="kn">import</span> <span class="n">sigmoid</span><span class="p">,</span> <span class="n">softplus</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_head</span><span class="w"> </span><span class="kn">import</span> <span class="n">features</span><span class="p">,</span> <span class="n">reward</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_reverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">frozen</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">audit_rows</span><span class="p">(</span><span class="n">kind</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">TAGS</span><span class="p">:</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"again"</span><span class="p">:</span> <span class="n">Pair</span><span class="p">(</span><span class="s2">"again"</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="s2">"recall"</span><span class="p">:</span> <span class="n">Pair</span><span class="p">(</span><span class="s2">"recall"</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+            <span class="s2">"echo"</span><span class="p">:</span> <span class="n">Pair</span><span class="p">(</span><span class="s2">"again"</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="p">}[</span><span class="n">kind</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">ties</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">hits</span> <span class="o">=</span> <span class="n">pred</span> <span class="o">=</span> <span class="n">wins</span> <span class="o">=</span> <span class="n">brier</span> <span class="o">=</span> <span class="n">nll</span> <span class="o">=</span> <span class="mf">0.</span>
+    <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">left</span><span class="p">)</span> <span class="o">-</span> <span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">sigmoid</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">wins</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">losses</span>
+        <span class="n">ties</span> <span class="o">+=</span> <span class="n">r</span><span class="o">.</span><span class="n">ties</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+        <span class="n">hits</span> <span class="o">+=</span> <span class="n">a</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">b</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
+        <span class="n">pred</span> <span class="o">+=</span> <span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span><span class="p">)</span><span class="o">*</span><span class="n">p</span>
+        <span class="n">wins</span> <span class="o">+=</span> <span class="n">a</span>
+        <span class="n">brier</span> <span class="o">+=</span> <span class="n">a</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">p</span><span class="o">**</span><span class="mi">2</span>
+        <span class="n">nll</span> <span class="o">+=</span> <span class="n">a</span><span class="o">*</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="n">d</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="o">*</span><span class="n">softplus</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">total</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no decisive votes"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="n">ties</span><span class="p">,</span> <span class="n">hits</span><span class="o">/</span><span class="n">total</span><span class="p">,</span> <span class="n">pred</span><span class="o">/</span><span class="n">total</span><span class="p">,</span> <span class="n">wins</span><span class="o">/</span><span class="n">total</span><span class="p">,</span>
+            <span class="n">brier</span><span class="o">/</span><span class="n">total</span><span class="p">,</span> <span class="n">nll</span><span class="o">/</span><span class="n">total</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">guarded</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="n">extra</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">features</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">text</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="o">*</span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">extra</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">frozen</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"set       n ties   acc  pred  left Brier   NLL"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"train"</span><span class="p">,</span> <span class="s2">"again"</span><span class="p">,</span> <span class="s2">"recall"</span><span class="p">,</span> <span class="s2">"echo"</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">TRAIN</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"train"</span> <span class="k">else</span> <span class="n">audit_rows</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span> <span class="o">=</span> <span class="n">metrics</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">5.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">))</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="s2">"child"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'child reply'</span><span class="si">:</span><span class="s2">36</span><span class="si">}</span><span class="s2"> count guard"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="o">+</span><span class="s2">" around"</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"Air Air blue light around"</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">text</span><span class="si">:</span><span class="s2">36</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">reward</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="s1">'child'</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">guarded</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="s1">'child'</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">set       n ties   acc  pred  left Brier   NLL
+train    28   2 0.786 0.786 0.786 0.162 0.502
+again    10   2 0.600 0.750 0.600 0.263 0.727
+recall    8   0 0.000 0.857 0.000 0.735 1.946
+echo      8   0 0.000 0.857 0.000 0.735 1.946
+child reply                          count guard
+Air spreads blue light around        1.792 1.792
+Air spreads blue light around around 1.792 1.792
+Air Air spreads blue light around    3.584 0.000
+Air Air blue light around            3.584 0.000
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch03/4/index.html"><small>← Section 3.4</small>What changes when we reverse a pair?</a>
+<a href="../../ch03/6/index.html"><small>Section 3.6 →</small>How many candidates should we draw?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

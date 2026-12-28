@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From completion to instruction following · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 1 sections</summary>
+<a href="../../ch01/index.html">Chapter overview</a>
+<a href="../../ch01/1/index.html">1.1 From completion to instruction following</a><a href="../../ch01/2/index.html">1.2 How likely is a complete answer?</a><a href="../../ch01/3/index.html">1.3 What does each training record say?</a><a href="../../ch01/4/index.html">1.4 Following one gradient through the model</a><a href="../../ch01/5/index.html">1.5 Measuring sensitivity to the audience</a><a href="../../ch01/6/index.html">1.6 One update on one or two demonstrations</a><a href="../../ch01/exercises/index.html"> Exercises</a><a href="../../ch01/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch01/index.html">Chapter 1<br>The first update</a>
+<a class="part" aria-current="page" href="../../ch01/1/index.html"><b>1.1</b>From completion to instruction following</a><a class="part"  href="../../ch01/2/index.html"><b>1.2</b>How likely is a complete answer?</a><a class="part"  href="../../ch01/3/index.html"><b>1.3</b>What does each training record say?</a><a class="part"  href="../../ch01/4/index.html"><b>1.4</b>Following one gradient through the model</a><a class="part"  href="../../ch01/5/index.html"><b>1.5</b>Measuring sensitivity to the audience</a><a class="part"  href="../../ch01/6/index.html"><b>1.6</b>One update on one or two demonstrations</a><a class="part"  href="../../ch01/exercises/index.html">Exercises</a><a class="part"  href="../../ch01/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/sky.html">Open lab 1 ↗</a>
+<a href="#program">Program 1.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=28">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch01/1/index.html">
+<div class="eyebrow">Section 1.1</div>
+<h1>From completion to instruction following</h1>
+<p class="sub">Fit three lines and count the identifiable logit directions.</p>
+<div class="inline section-links">
+<a href="../../labs/sky.html">Lab 1 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p28" class="sheet">
+<div class="line toolbar"><a href="#p28">Page 2</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=28">PDF ↗</a>
+<button data-zoom="../../sheets/p28.webp" data-title="Page 2 · From completion to instruction following"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 2. Text follows below." src="../../sheets/p28.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/table-1.1.webp" data-title="Table 1.1 · The entire pretraining corpus"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 1.1</button><button data-zoom="../../plates/figure-1.1.webp" data-title="Figure 1.1 · Two rows predict the next word"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 1.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>1.1 From completion to instruction following
+
+We give the model a single clue about the questioner, an audience tag a. Set a = c for the
+child and a = s for the physics student. Since the topic stays fixed, the tag distinguishes the
+two requests. This lets us measure how the model uses a cue we supply. Inferring the audience
+from a question would require a separate experiment.
+
+Table 1.1. The three lines seen during pretraining. The identifiers in the left column are for our use
+only. The model sees the text in the right column.
+
+Identifier      Text in the corpus
+
+P   Plain     Air spreads blue light around
+T   Technical  Rayleigh scattering favors shorter wavelengths
+I   Unrelated  Ice melts in warm water
+
+
+Each sky explanation has five words and appears once. With length and frequency held fixed
+and no words in common, we can trace exactly where the predictions share parameters. We
+leave the ice sentence out of supervised training and use it to measure the effect of the updates
+on a familiar reply about another topic.
+
+
+How much of the past does the model retain?
+
+Let u denote the last word and v the word we might emit next. A bigram model uses only the
+last word of the generated prefix. For example, once the last word is blue, this model has
+exactly the same next-word law for a fixed reader whether the prefix was Air spreads blue
+or Ice melts blue. We also supply a at every step. Define the score, or logit, for word v by
+
+                                                  exp zv(u, a)
+               zv(u, a) = Wuv + Bav,     pθ(v | u, a) =                               (1.1)                       Pj∈V exp zj(u, a).
+
+
+The fifteen words and an end marker make |V| = 16. A start marker can precede a word but
+cannot be emitted. An end marker can be emitted but never precedes another word. Thus W
+has 16 rows of 16 numbers, while B has two rows of 16 numbers. The full model θ = (W, B)
+has only 256 + 32 = 288 scalar entries.
+
+
+          Context Wu,:
+                                                              softmax      Next-token
+                   +          16 logits
+                                                                                      probabilities
+          Audience Ba,:
+
+Figure 1.1. For a fixed context u, changing the reader swaps only the lower row.</div></details>
+</section>
+
+<section id="p29" class="sheet">
+<div class="line toolbar"><a href="#p29">Page 3</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=29">PDF ↗</a>
+<button data-zoom="../../sheets/p29.webp" data-title="Page 3 · From completion to instruction following"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 3. Text follows below." src="../../sheets/p29.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Fitting the starting model by counting
+
+  Include the start and end markers on each line. Let nuv count transitions from u to v and
+  let nu = Pv nuv. Under raw frequencies, one unseen transition gives the entire reply a log
+  likelihood of −∞. To avoid this, spread one extra count per row equally over the sixteen
+  possible next tokens.
+
+ The corpus has no reader tags, so we initialize both rows of B at zero.
+
+                                     nuv + 1/16   16nuv + 1
+                         p0(v | u, a) =       =                                  (1.2)                                   nu + 1     16nu + 16.
+
+ Choose Wuv = log(1 + 16nuv). Exponentiating gives the numerator in the last fraction, and
+ summing over the vocabulary gives its denominator.
+
+
+  Listing 1.1. Counting within lines in step 01 model.py.
+
+14  def transitions(text):
+15      words = text.split()
+16      return zip([START] + words, words + [END])
+17
+
+18
+19  def pretrain():
+20      counts = {r: dict.fromkeys(VOCAB, 0) for r in ROWS}
+21      for text in CORPUS:
+22          for prev, word in transitions(text):
+23              counts[prev][word] += 1
+24      # log(1 + V*n) differs from log(n + 1/V) by a row constant.
+25      return {r: {w: log(1 + len(VOCAB) * n) for w, n in row.items()}
+26              for r, row in counts.items()}
+
+
+  Listing 1.2. Add the two rows before normalizing.
+
+29  def distribution(model, audience, prev):
+30      z = {w: model[prev][w] + model[audience][w] for w in VOCAB}
+31      peak = max(z.values())
+32      weights = {w: exp(v - peak) for w, v in z.items()}
+33      total = sum(weights.values())
+34      return {w: v / total for w, v in weights.items()}
+
+
+  Subtracting the largest logit multiplies every weight by the same positive factor. It cancels
+  in the ratio and keeps every exponential at most one. The function greedy chooses a most
+  probable token, feeds it back as u, and stops at the end marker or a twelve-step limit.
+
+    18 rows x 16 tokens
+    child    P(Air)=0.265625  Air spreads blue light around
+    student  P(Air)=0.265625  Air spreads blue light around
+
+
+ The three observed openers tie at 17/64. Python picks Air because it comes first in the
+  vocabulary. Reordering the corpus can change the printed reply without changing a single word
+  probability. We will compare models by their probabilities. How many independent quantities
+ can those probabilities reveal about the 288 entries?</div></details>
+</section>
+
+<section id="p30" class="sheet">
+<div class="line toolbar"><a href="#p30">Page 4</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=30">PDF ↗</a>
+<button data-zoom="../../sheets/p30.webp" data-title="Page 4 · From completion to instruction following"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 4. Text follows below." src="../../sheets/p30.webp" loading="lazy">
+<a href="../../ch01/1/index.html#p29" aria-label="From completion to instruction following · PDF page 29" title="From completion to instruction following · PDF page 29" style="left:52.6928%;top:11.6099%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-1.2.webp" data-title="Figure 1.2 · An audience effect shared across contexts"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 1.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which distributions can 288 numbers represent?
+
+First consider what the counts determine. Give each transition row pu,: an independent Dirichlet
+prior with all sixteen concentrations equal to 1/16. Multiplying its density by the transition
+likelihood Q v pnuvuv  adds nuv to each corresponding concentration. Dividing each concentration
+by the new total nu + 1 gives the posterior mean (1.2). We use these means as a fixed starting
+policy. Integrating an entire path over the posterior would couple repeated visits to a row.
+Two self-transitions at a word u, for instance, would contribute E[p2uu] in place of (Epuu)2.
+
+Once we train the audience rows, how far can the two readers’ predictions diverge? For next
+words j, k, write du = Wuj −Wuk and ba = Baj −Bak. The log odds of j against k are
+du + ba.  If the child tag doubles the odds of Air against Rayleigh at the start compared
+with the student tag, it must also double them after Ice. Conversely, suppose all conditional
+probabilities are positive and every child minus student log odds difference is independent of u.
+Take end as the reference k. Set Bs,: = 0, fill W with the student’s log odds against end and
+put those differences in Bc,:. Softmax recovers both sets of conditionals.
+
+        Previous token        Student                                  Child
+
+
+                u          du + bs        + bc −bs            du + bc
+
+
+                   v           dv + bs        + bc −bs             dv + bc
+
+Figure 1.2. Each cell gives the log odds of the same two next words. Subtracting the student column
+from the child column gives the same answer on every row.
+
+
+Counting identifiable directions
+
+Stack θ = (W, B) as Θ ∈R18×16, with W above B. For each pair (u, a) put one row (e⊤u , e⊤a )
+in a design matrix X ∈R32×18, using basis vectors of sizes 16 and 2. The logits are XΘ. Write
+C = I16 −11⊤/16 for the centering projection. Two logit rows give identical probabilities
+exactly when all pairwise differences agree, or equivalently when the centered rows agree. Thus
+the conditionals identify precisely XΘC.
+
+If Xh = 0, then hu + ha = 0 for every pair of indices in the two blocks. All sixteen entries in
+the first block equal one constant and both entries in the second equal its negative. Hence
+rank X = 17. Each of the 15 independent centered output directions admits 17 independent
+context coefficients, giving
+
+                rank(Θ 7→XΘC) = rank(C⊤⊗X) = 15 · 17 = 255.
+
+Even knowing every conditional distribution leaves 33 parameter directions invisible. A single
+demonstration visits just six of the 32 contexts. We will see how much it can reveal once we
+have scored it.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 1.1</div>
+<h2>step_01_model.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch01/01_main-chapter-code/step_01_model.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Fit a conditional word bigram model to three unlabelled lines."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">log</span>
+
+<span class="n">PLAIN</span> <span class="o">=</span> <span class="s2">"Air spreads blue light around"</span>
+<span class="n">TECH</span> <span class="o">=</span> <span class="s2">"Rayleigh scattering favors shorter wavelengths"</span>
+<span class="n">ICE</span> <span class="o">=</span> <span class="s2">"Ice melts in warm water"</span>
+<span class="n">CORPUS</span> <span class="o">=</span> <span class="p">(</span><span class="n">PLAIN</span><span class="p">,</span> <span class="n">TECH</span><span class="p">,</span> <span class="n">ICE</span><span class="p">)</span>
+<span class="n">START</span><span class="p">,</span> <span class="n">END</span> <span class="o">=</span> <span class="s2">"&lt;start&gt;"</span><span class="p">,</span> <span class="s2">"&lt;end&gt;"</span>
+<span class="n">WORDS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">CORPUS</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()))</span>
+<span class="n">VOCAB</span> <span class="o">=</span> <span class="n">WORDS</span> <span class="o">+</span> <span class="p">(</span><span class="n">END</span><span class="p">,)</span>
+<span class="n">ROWS</span> <span class="o">=</span> <span class="p">(</span><span class="n">START</span><span class="p">,)</span> <span class="o">+</span> <span class="n">WORDS</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"child"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">transitions</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">zip</span><span class="p">([</span><span class="n">START</span><span class="p">]</span> <span class="o">+</span> <span class="n">words</span><span class="p">,</span> <span class="n">words</span> <span class="o">+</span> <span class="p">[</span><span class="n">END</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pretrain</span><span class="p">():</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">VOCAB</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">ROWS</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">CORPUS</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">prev</span><span class="p">,</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">transitions</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+            <span class="n">counts</span><span class="p">[</span><span class="n">prev</span><span class="p">][</span><span class="n">word</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="c1"># log(1 + V*n) differs from log(n + 1/V) by a row constant.</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">r</span><span class="p">:</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">VOCAB</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+            <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">distribution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">audience</span><span class="p">,</span> <span class="n">prev</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">model</span><span class="p">[</span><span class="n">prev</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="o">+</span> <span class="n">model</span><span class="p">[</span><span class="n">audience</span><span class="p">][</span><span class="n">w</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">VOCAB</span><span class="p">}</span>
+    <span class="n">peak</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">exp</span><span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">peak</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">z</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">weights</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">v</span> <span class="o">/</span> <span class="n">total</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">weights</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">greedy</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">audience</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">prev</span> <span class="o">=</span> <span class="n">START</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">limit</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">distribution</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">audience</span><span class="p">,</span> <span class="n">prev</span><span class="p">)</span>
+        <span class="n">prev</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">p</span><span class="o">.</span><span class="n">get</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">prev</span> <span class="o">==</span> <span class="n">END</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+        <span class="n">words</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">prev</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"..."</span><span class="p">])</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">pretrain</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ROWS</span><span class="p">),</span> <span class="s2">"rows x"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">VOCAB</span><span class="p">),</span> <span class="s2">"tokens"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"child"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">):</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">distribution</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">START</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">  P(Air)=</span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="s1">'Air'</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">greedy</span><span class="p">(</span><span class="n">base</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">18 rows x 16 tokens
+child    P(Air)=0.265625  Air spreads blue light around
+student  P(Air)=0.265625  Air spreads blue light around
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch01/index.html"><small>← Chapter 1</small>What changes when we post-train a language model?</a>
+<a href="../../ch01/2/index.html"><small>Section 1.2 →</small>How likely is a complete answer?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

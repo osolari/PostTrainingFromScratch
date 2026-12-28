@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much does one vote move the logits? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../../ch06/index.html">Chapter overview</a>
+<a href="../../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../../ch06/exercises/index.html"> Exercises</a><a href="../../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part"  href="../../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part"  href="../../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part" aria-current="page" href="../../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part"  href="../../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part"  href="../../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part"  href="../../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../../ch06/exercises/index.html">Exercises</a><a class="part"  href="../../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/coverage.html">Open lab 6 ↗</a>
+<a href="#program">Program 6.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=182">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/3/index.html">
+<div class="eyebrow">Section 6.3</div>
+<h1>How much does one vote move the logits?</h1>
+<p class="sub">Compute the sky margin and the logistic gradient weight.</p>
+<div class="inline section-links">
+<a href="../../labs/coverage.html">Lab 6 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p182" class="sheet">
+<div class="line toolbar"><a href="#p182">Page 156</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=182">PDF ↗</a>
+<button data-zoom="../../sheets/p182.webp" data-title="Page 156 · How much does one vote move the logits?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 156. Text follows below." src="../../sheets/p182.webp" >
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:45.9457%;top:6.4291%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.7.webp" data-title="Figure 6.7 · Four log probabilities for one vote"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>6.3 How much does one vote move the logits?
+
+ Take the survey’s longer sky explanations [44, App. E.4]. Keep one vote for the child-friendly
+  explanation. Here w denotes the winning text and l the losing text. These log probabilities are
+  illustrative. The four-reply experiment resumes below.
+
+                            Reference                   Current                 Change
+
+
+         60 tokens         −45.3                  −42.7                  +2.6
+
+
+
+         80 tokens         −52.1                  −56.3                  −4.2
+
+
+
+                                         m = 6.8
+
+  Figure 6.7.  ILLUSTRATIVE  The top reply wins. Read across each row to compute a log ratio in nats.
+  Subtract the bottom change from the top change.
+
+
+ The reference gives the winner a log probability lead of −45.3 −(−52.1) = 6.8 nats. The
+  current lead is −42.7 −(−56.3) = 13.6 nats. DPO measures the increase in the lead, which
+ happens to equal the original 6.8 nats. At the survey price β = 0.1,
+
+     mwl = 2.6 −(−4.2) = 6.8,  u = βmwl = 0.68,  ℓ= log(1 + e−0.68) ≃0.409867.
+
+
+
+  Listing 6.5. Supply four log probabilities. Return the margin, logit, loss and derivative in the margin.
+
+ 6  def logit(m, beta):
+ 7      if not isfinite(beta) or beta &lt;= 0 or not isfinite(m):
+ 8          raise ValueError(&#34;use a finite margin and a positive finite price&#34;)
+ 9      return beta*m
+10
+
+11
+12  def pair(left, right, ref_left, ref_right, beta):
+13      m = (left - ref_left) - (right - ref_right)
+14      u = logit(m, beta)
+15      return m, u, cross_entropy(u, 1, 0), -beta*sigmoid(-u)
+
+
+    margin    logit     loss      slope
+     0.000000  0.000000  0.693147 -0.050000
+     6.800000  0.680000  0.409867 -0.033626
+
+
+ The first line of numbers uses p = q. Any pair has loss log 2 there, regardless of how differently
+  the reference scores its members. The second line uses the four numbers in the diagram. The
+  predicted win probability is about 0.664. The derivative in the last column is −β times the
+  probability assigned to the opposite outcome.</div></details>
+</section>
+
+<section id="p183" class="sheet">
+<div class="line toolbar"><a href="#p183">Page 157</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=183">PDF ↗</a>
+<button data-zoom="../../sheets/p183.webp" data-title="Page 157 · How much does one vote move the logits?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 157. Text follows below." src="../../sheets/p183.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:58.3298%;top:16.9321%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.8.webp" data-title="Figure 6.8 · The multiplier on the score difference"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A gradient in the directions the policy can move
+
+Let Si = ∇θ log pi. The reference is fixed. For one observed win by i, ℓ= sp(−u) with
+u = βmij. Since sp′(v) = σ(v), the chain rule gives
+
+                −∇θℓ=  βσ(−u) ×   (Si −Sj)     .                      (6.7)
+                                                 positive|  {zweight}      difference|  {zof scores}
+
+This is the direction for gradient descent on the loss [37, App. A.4]. At a wrong prediction
+with u ≪0 the weight approaches β. At u = 0 it is β/2. For a confident correct prediction
+the weight approaches zero.
+
+
+            1
+
+                                                                    σ(−u)
+
+
+
+             0.5
+                                                           0.3363
+
+
+
+            0
+          −4           −2               0                2                4
+
+                                              Preference logit u
+
+Figure 6.8. The curve gives the weight divided by β. At the marked logit 0.68, the survey’s price of
+0.1 yields a weight of about 0.03363.
+
+Write v = −∇θℓand take a small step ηv. The directional derivatives are
+
+                       Dvmij = βσ(−u) ∥Si −Sj∥2 ,
+                   Dv log pi = βσ(−u)(∥Si∥2 −S⊤i Sj).
+
+The first derivative is nonnegative. The second is negative if S⊤i Sj &gt; ∥Si∥2. For example,
+in a one-parameter family pk(θ) ∝qkeθfk choose centered features with fi = 1, fj = 2 and
+qi + qj &lt; 1. Give all other replies the value −(qi + 2qj)/(1 −qi −qj), so Eqf = 0. At zero,
+Si = 1, Sj = 2 and v = −β/2. The log probabilities have slopes −β/2, −β along v, so both
+fall while the margin rises. Later we will measure the same pattern with competing votes in
+the actual run.</div></details>
+</section>
+
+<section id="p184" class="sheet">
+<div class="line toolbar"><a href="#p184">Page 158</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=184">PDF ↗</a>
+<button data-zoom="../../sheets/p184.webp" data-title="Page 158 · How much does one vote move the logits?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 158. Text follows below." src="../../sheets/p184.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.9.webp" data-title="Figure 6.9 · Opposing votes balance at the fitted margin"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>One row can push back
+
+  Let w, l again denote counts. For a row with n = w + l &gt; 0, the summed loss, its derivative
+ and curvature in m are
+
+                      F(m) = w sp(−βm) + l sp(βm),
+                    F ′(m) = β[nσ(βm) −w],
+                    F ′′(m) = β2nσ(βm)σ(−βm).
+
+ The implementation evaluates the slope as a difference of two terms. For a unanimous left
+ win this avoids subtracting two nearly equal numbers when the prediction is close to one.
+
+
+  Listing 6.6. Keep summed derivatives here. Divide once after aggregating the rows.
+
+18  def terms(m, beta, w, l):
+19      u = logit(m, beta)
+20      a, b = sigmoid(u), sigmoid(-u)
+21      loss = cross_entropy(u, w, l)
+22      slope = beta*(l*a - w*b)
+23      curvature = beta**2*(w+l)*a*b
+24      return loss, slope, curvature
+
+
+    M over O     m       loss     slope curvature
+             0.00000  0.693147 -0.250000  0.250000
+             1.09861  0.562335  0.000000  0.187500
+             2.00000  0.626928  0.130797  0.104994
+
+
+
+                  Three left votes
+                                                     log 3
+
+                                                            One right vote
+            1
+
+
+
+
+
+            0
+             0                          1                          2              2.5
+
+                                         Margin m in nats
+
+  Figure 6.9. At β = 1 the opposing derivatives have magnitudes 3σ(−m) and σ(m) before averaging.
+ Both are 0.75 at m = log 3.
+
+ The transcript averages over the four votes on the M/O row. At m = 0 three left wins and a
+  right win give [3(−1/2) + 1/2]/4 = −1/4. At m = log 3 their gradients cancel. At m = 2
+  the model overpredicts the majority’s win rate and descent reduces the margin. The single
+ vote for O gives this row a finite preferred margin.</div></details>
+</section>
+
+<section id="p185" class="sheet">
+<div class="line toolbar"><a href="#p185">Page 159</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=185">PDF ↗</a>
+<button data-zoom="../../sheets/p185.webp" data-title="Page 159 · How much does one vote move the logits?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 159. Text follows below." src="../../sheets/p185.webp" loading="lazy">
+<a href="../../ch03/2/index.html#p83" aria-label="From comparisons to a ranking · PDF page 83" title="From comparisons to a ranking · PDF page 83" style="left:74.8919%;top:55.0133%;width:3.4252%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.10.webp" data-title="Figure 6.10 · Two directions of zero curvature"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Where does the curvature vanish?
+
+Use one unconstrained offset per reply, pi = qiezi/ Pk qkezk. Then mij = zi −zj. For a fixed
+reader let B have rows e⊤i −e⊤j  in the three observed orientations, with ei a coordinate vector.
+The vector of margins is Bz. In our leaf order,
+
+                                 1 −1   0   0
+        B =  1   0  −1  0      B(1, 1, 1, 0)⊤= B(0, 0, 0, 1)⊤= 0.                                   ,
+                 0   1  −1  0
+
+Write n = (4, 7, 3), w = (3, 6, 2), s = σ(βBz) entrywise and N = 14. Differentiating gives
+
+                           β
+                  ∇zL =  B⊤(n ⊙s −w),
+                   N
+                              β2
+                   ∇2zL =   B⊤diag nese(1 −se) B.                        (6.8)                   N
+
+
+
+                      Shift all logits                                       Shift only the echo
+
+
+
+
+
+     M     O         I     D        M     O         I     D
+
+Figure 6.10. Bar heights are increments of zero or one in z. Both increments leave Bz unchanged.
+Only the right panel moves probability.
+
+For any vector a, the quadratic form is a sum of positive weights times (ai −aj)2. Thus the
+kernel consists of vectors constant on each component, as in Proposition 3.1. Here the Hessian
+has rank two. Of the two null directions, a global shift changes no probability. A relative
+component shift changes pD while leaving the loss unchanged.
+
+There is a useful step-size check. Each row of B has squared norm two. Since Pe ne = N
+and se(1 −se) ≤1/4, ∇2L op ≤β2/2. Taylor’s formula along −g = −∇L bounds the loss
+change by −η(1 −ηβ2/4) ∥g∥2. At β = 1 a unit step is safe in these coordinates. Our five
+tree logits have a different Jacobian. We will measure their finite steps directly.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 6.3</div>
+<h2>step_03_margin.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch06/01_main-chapter-code/step_03_margin.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Differentiate the ordered pair and its count-weighted version."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_edges</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_entropy</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">sigmoid</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">logit</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">beta</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">beta</span><span class="p">)</span> <span class="ow">or</span> <span class="n">beta</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"use a finite margin and a positive finite price"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">beta</span><span class="o">*</span><span class="n">m</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pair</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">ref_left</span><span class="p">,</span> <span class="n">ref_right</span><span class="p">,</span> <span class="n">beta</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">left</span> <span class="o">-</span> <span class="n">ref_left</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">ref_right</span><span class="p">)</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">logit</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">m</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">cross_entropy</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="o">-</span><span class="n">beta</span><span class="o">*</span><span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="n">u</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">terms</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">l</span><span class="p">):</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">logit</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">sigmoid</span><span class="p">(</span><span class="n">u</span><span class="p">),</span> <span class="n">sigmoid</span><span class="p">(</span><span class="o">-</span><span class="n">u</span><span class="p">)</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">cross_entropy</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">l</span><span class="p">)</span>
+    <span class="n">slope</span> <span class="o">=</span> <span class="n">beta</span><span class="o">*</span><span class="p">(</span><span class="n">l</span><span class="o">*</span><span class="n">a</span> <span class="o">-</span> <span class="n">w</span><span class="o">*</span><span class="n">b</span><span class="p">)</span>
+    <span class="n">curvature</span> <span class="o">=</span> <span class="n">beta</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">w</span><span class="o">+</span><span class="n">l</span><span class="p">)</span><span class="o">*</span><span class="n">a</span><span class="o">*</span><span class="n">b</span>
+    <span class="k">return</span> <span class="n">loss</span><span class="p">,</span> <span class="n">slope</span><span class="p">,</span> <span class="n">curvature</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"margin    logit     loss      slope"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="ow">in</span> <span class="p">[(</span><span class="o">-</span><span class="mf">45.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">52.1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">42.7</span><span class="p">,</span> <span class="o">-</span><span class="mf">56.3</span><span class="p">)]:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">pair</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="o">-</span><span class="mf">45.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">52.1</span><span class="p">,</span> <span class="mf">.1</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">result</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"M over O     m       loss     slope curvature"</span><span class="p">)</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">edges</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">log</span><span class="p">(</span><span class="mf">3.</span><span class="p">),</span> <span class="mf">2.</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">terms</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">l</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"       "</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="o">/</span><span class="mi">4</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">margin    logit     loss      slope
+ 0.000000  0.000000  0.693147 -0.050000
+ 6.800000  0.680000  0.409867 -0.033626
+M over O     m       loss     slope curvature
+         0.00000  0.693147 -0.250000  0.250000
+         1.09861  0.562335  0.000000  0.187500
+         2.00000  0.626928  0.130797  0.104994
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch06/2/index.html"><small>← Section 6.2</small>Which comparisons determine a policy?</a>
+<a href="../../ch06/4/index.html"><small>Section 6.4 →</small>How do we train from the stored pairs?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

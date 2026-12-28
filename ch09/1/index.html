@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where was the first mistake? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 9 sections</summary>
+<a href="../../ch09/index.html">Chapter overview</a>
+<a href="../../ch09/1/index.html">9.1 Where was the first mistake?</a><a href="../../ch09/2/index.html">9.2 Can a good ending certify an earlier step?</a><a href="../../ch09/3/index.html">9.3 How do three local scores become one ranking?</a><a href="../../ch09/4/index.html">9.4 Which attempts should we keep exploring?</a><a href="../../ch09/5/index.html">9.5 What can we buy with another prediction?</a><a href="../../ch09/6/index.html">9.6 Did the policy improve, or did search help?</a><a href="../../ch09/exercises/index.html"> Exercises</a><a href="../../ch09/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch09/index.html">Chapter 9<br>Search and process supervision</a>
+<a class="part" aria-current="page" href="../../ch09/1/index.html"><b>9.1</b>Where was the first mistake?</a><a class="part"  href="../../ch09/2/index.html"><b>9.2</b>Can a good ending certify an earlier step?</a><a class="part"  href="../../ch09/3/index.html"><b>9.3</b>How do three local scores become one ranking?</a><a class="part"  href="../../ch09/4/index.html"><b>9.4</b>Which attempts should we keep exploring?</a><a class="part"  href="../../ch09/5/index.html"><b>9.5</b>What can we buy with another prediction?</a><a class="part"  href="../../ch09/6/index.html"><b>9.6</b>Did the policy improve, or did search help?</a><a class="part"  href="../../ch09/exercises/index.html">Exercises</a><a class="part"  href="../../ch09/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/search.html">Open lab 9 ↗</a>
+<a href="#program">Program 9.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=282">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch09/1/index.html">
+<div class="eyebrow">Section 9.1</div>
+<h1>Where was the first mistake?</h1>
+<p class="sub">Separate correct outcomes from valid intermediate steps.</p>
+<div class="inline section-links">
+<a href="../../labs/search.html">Lab 9 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p282" class="sheet">
+<div class="line toolbar"><a href="#p282">Page 256</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=282">PDF ↗</a>
+<button data-zoom="../../sheets/p282.webp" data-title="Page 256 · Where was the first mistake?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 256. Text follows below." src="../../sheets/p282.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.2.webp" data-title="Figure 9.2 · An auxiliary observation leaves the words unchanged"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>9.1 Where was the first mistake?
+
+Keep Chapter 8’s rule.  Play Air, spreads, blue, light and around once each in any
+order, then stop. On Chapter 4’s menu C, only the demonstration M passes. The technical
+explanation O, the ice sentence I and the echo D fail.  In this order the conditional SFT
+probabilities are
+                     q = (0.534866, 0.294523, 0.153302, 0.017309).
+
+After the first word, add an inventory note Nleft. The program flips a biased coin independently
+of the words. It reports four cards left with probability 3/4 and three otherwise. This gives us
+two records M4 and M3 for the same M. The 288-parameter model never sees the note.
+
+                                                                           spreads  1 −d
+
+                                     Note 4
+                     3/4                                             Air  d
+
+                  Air              d = pD/(pM + pD)
+                      1/4
+                                                                           spreads  1 −d
+
+                                     Note 3
+
+                                                                              Air  d
+
+Figure 9.2.  ILLUSTRATIVE   Condition on an opening of Air. The note has two outcomes. The
+distribution of the next word is identical on both branches.
+
+With Y ∼p on C, the trace law is P(Y = y, Nleft = r) = py νr, where ν4 = 3/4 and ν3 = 1/4.
+Summing out Nleft recovers every Chapter 8 probability. As before, the checker receives only
+the words and the stop flag. We can study errors in the work without adding a token to the
+vocabulary or changing a policy weight.
+
+
+
+   K E Y  I D E A
+
+  An outcome label belongs to the submitted answer. A process label belongs to a specified
+  move in a recorded solution. We can inspect a written move. Whether the model used
+   that move internally to produce its answer is a different question.</div></details>
+</section>
+
+<section id="p283" class="sheet">
+<div class="line toolbar"><a href="#p283">Page 257</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=283">PDF ↗</a>
+<button data-zoom="../../sheets/p283.webp" data-title="Page 257 · Where was the first mistake?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 257. Text follows below." src="../../sheets/p283.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.3.webp" data-title="Figure 9.3 · Local validity can recover after a mistake"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Three decisions about one play
+
+ We use three boundaries. First, check the first word and the claim that four cards remain.
+ Second, ask whether the next word is on the card list and differs from the first. Last, check
+  the remaining words and the stop. An attempt to spend a missing card fails locally and
+ consumes nothing.
+
+
+  Listing 9.1. Score moves locally and send only the submission to Chapter 8.
+
+22  def steps(t):
+23      if len(t.words) &lt; 2 or t.left not in (3, 4):
+24          raise ValueError(&#34;need two moves and an inventory note&#34;)
+25      a, b, *tail = t.words
+26      first = a in CARD and t.left == len(CARD)-1
+27      second = b in CARD and b != a
+28      remaining = Counter(CARD) - Counter((a,b))
+29      finish = t.stopped is True and Counter(tail) == remaining
+30      return tuple(map(int, (first, second, finish)))
+31
+
+32
+33  def outcome(t):
+34      return check(&#34; &#34;.join(t.words), t.stopped).strict
+
+
+ Counter subtraction removes only available copies and discards nonpositive counts. In D4 the
+  first Air consumes one card. The second fails. The child still has four real cards, and the tail
+  uses exactly those four. A local label can return to one after an error.
+
+
+                                     First                 Second                       Tail
+
+
+          Move Cj           1                     0                     1
+
+
+              Prefix Aj           1                     0                     0
+
+  Figure 9.3.  ILLUSTRATIVE  On the echo D4 the tail is locally correct. The earlier error remains in
+  the prefix.
+
+ Let Cj ∈{0, 1} mark local validity and Aj = Qji=1 Ci mark an error-free prefix. Only the
+ second sequence is necessarily nonincreasing. The first error is τ = min{j : Cj = 0}, with
+  τ = ∞for a clean play. An annotator who stops at τ leaves subsequent local labels missing.
+  Filling them with zeros silently changes the target from Cj to Aj.
+
+ On this task A3 = 1 implies V = 1. The first two moves consume distinct legal cards and the
+  final move accounts for the rest. The reverse implication fails on M3.</div></details>
+</section>
+
+<section id="p284" class="sheet">
+<div class="line toolbar"><a href="#p284">Page 258</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=284">PDF ↗</a>
+<button data-zoom="../../sheets/p284.webp" data-title="Page 258 · Where was the first mistake?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 258. Text follows below." src="../../sheets/p284.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.4.webp" data-title="Figure 9.4 · What the verifier misses under SFT"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>The information lost in a correct answer
+
+
+ID      Moves     V         All      Words
+
+M4       111       1       1       Air spreads blue light around
+
+M3       011       1       0       Air spreads blue light around
+
+O4       000       0       0       Rayleigh scattering favors shorter wavelengths
+
+O3       000       0       0       Rayleigh scattering favors shorter wavelengths
+
+I4       000       0       0       Ice melts in warm water
+
+I3       000       0       0       Ice melts in warm water
+
+D4       101       0       0       Air Air spreads blue light around
+
+D3       001       0       0       Air Air spreads blue light around
+
+
+
+  cut (1, 1, 0) 0
+  P(V)=0.534866 P(all)=0.401150
+
+
+Compare cut with M3. Both show the right words and a mistake in the work. The cut loses
+its stop and fails V . The bad count on M3 costs it the first move alone.
+
+With the independent note, full validity on this support is the single event M4. For any fixed
+menu policy,
+
+       P(V = 1) = pM,    P(A3 = 1) = 34pM,    P(V = 1, A3 = 0) = 14pM.
+
+For the SFT policy the last probability is 0.13372.
+
+
+                     Correct words 53.49%
+
+
+
+               M4              M3                  O, I, D
+
+
+                  40.11%               13.37%                 46.51%
+
+Figure 9.4. Both left segments pass the word check, but only M4 has a correct note. The SFT
+percentages are rounded separately.
+
+
+Suppose we observe iid pairs (Y, V ) alone. Keep p fixed and replace 3/4 by an unknown note
+reliability η. For every η ∈[0, 1] the likelihood is
+
+          Y pyi 1{vi = V (yi)} X νr(η) .
+                                                  i                         r
+                                                |  {z1   }
+
+The score in η is identically zero on the interior for consistent observations. Even infinitely
+many such labels cannot identify P(A3 = 1) = ηpM when pM &gt; 0.
+
+Recording the notes would let us check each count directly. In a proof, checking an intermediate
+inference may require an expert. Could we finish the proof several times and grade the endings?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 9.1</div>
+<h2>step_01_traces.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch09/01_main-chapter-code/step_01_traces.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Keep Chapter 8's verifier blind to the card inventory note."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">eighth</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"ch08"</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">eighth</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+    <span class="n">eighth</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">"ch08/01_main-chapter-code"</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">eighth</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_contract</span><span class="w"> </span><span class="kn">import</span> <span class="n">CARD</span><span class="p">,</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">game</span><span class="p">,</span> <span class="n">menu</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Trace</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">words</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">left</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">stopped</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">steps</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">t</span><span class="o">.</span><span class="n">left</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need two moves and an inventory note"</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="o">*</span><span class="n">tail</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">words</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">CARD</span> <span class="ow">and</span> <span class="n">t</span><span class="o">.</span><span class="n">left</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">CARD</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">CARD</span> <span class="ow">and</span> <span class="n">b</span> <span class="o">!=</span> <span class="n">a</span>
+    <span class="n">remaining</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">CARD</span><span class="p">)</span> <span class="o">-</span> <span class="n">Counter</span><span class="p">((</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+    <span class="n">finish</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">stopped</span> <span class="ow">is</span> <span class="kc">True</span> <span class="ow">and</span> <span class="n">Counter</span><span class="p">(</span><span class="n">tail</span><span class="p">)</span> <span class="o">==</span> <span class="n">remaining</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">second</span><span class="p">,</span> <span class="n">finish</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">outcome</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">check</span><span class="p">(</span><span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">),</span> <span class="n">t</span><span class="o">.</span><span class="n">stopped</span><span class="p">)</span><span class="o">.</span><span class="n">strict</span>
+
+
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">trace</span><span class="p">(</span><span class="n">code</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">code</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">CODES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown trace"</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="s2">"child"</span><span class="p">)[</span><span class="n">LABELS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">code</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span>
+    <span class="k">return</span> <span class="n">Trace</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(</span><span class="n">code</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+
+
+<span class="n">CODES</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="n">r</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">LABELS</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="s2">"43"</span><span class="p">)</span>
+<span class="n">Q</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span><span class="o">.</span><span class="n">q</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"id   steps   V  all   words"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">CODES</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+        <span class="n">marks</span> <span class="o">=</span> <span class="n">steps</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">code</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="n">marks</span><span class="p">)),</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">outcome</span><span class="p">(</span><span class="n">t</span><span class="p">),</span>
+              <span class="s2">" "</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">all</span><span class="p">(</span><span class="n">marks</span><span class="p">)),</span> <span class="s2">" "</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">))</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="s2">"M4"</span><span class="p">)</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">stopped</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"cut"</span><span class="p">,</span> <span class="n">steps</span><span class="p">(</span><span class="n">missing</span><span class="p">),</span> <span class="n">outcome</span><span class="p">(</span><span class="n">missing</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"P(V)=</span><span class="si">{</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> P(all)=</span><span class="si">{</span><span class="mf">.75</span><span class="o">*</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">id   steps   V  all   words
+M4   111   1   1   Air spreads blue light around
+M3   011   1   0   Air spreads blue light around
+O4   000   0   0   Rayleigh scattering favors shorter wavelengths
+O3   000   0   0   Rayleigh scattering favors shorter wavelengths
+I4   000   0   0   Ice melts in warm water
+I3   000   0   0   Ice melts in warm water
+D4   101   0   0   Air Air spreads blue light around
+D3   001   0   0   Air Air spreads blue light around
+cut (1, 1, 0) 0
+P(V)=0.534866 P(all)=0.401150
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch09/index.html"><small>← Chapter 9</small>Process supervision, search and inference-time compute</a>
+<a href="../../ch09/2/index.html"><small>Section 9.2 →</small>Can a good ending certify an earlier step?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

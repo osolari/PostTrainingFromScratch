@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked solutions · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 9 sections</summary>
+<a href="../../ch09/index.html">Chapter overview</a>
+<a href="../../ch09/1/index.html">9.1 Where was the first mistake?</a><a href="../../ch09/2/index.html">9.2 Can a good ending certify an earlier step?</a><a href="../../ch09/3/index.html">9.3 How do three local scores become one ranking?</a><a href="../../ch09/4/index.html">9.4 Which attempts should we keep exploring?</a><a href="../../ch09/5/index.html">9.5 What can we buy with another prediction?</a><a href="../../ch09/6/index.html">9.6 Did the policy improve, or did search help?</a><a href="../../ch09/exercises/index.html"> Exercises</a><a href="../../ch09/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch09/index.html">Chapter 9<br>Search and process supervision</a>
+<a class="part"  href="../../ch09/1/index.html"><b>9.1</b>Where was the first mistake?</a><a class="part"  href="../../ch09/2/index.html"><b>9.2</b>Can a good ending certify an earlier step?</a><a class="part"  href="../../ch09/3/index.html"><b>9.3</b>How do three local scores become one ranking?</a><a class="part"  href="../../ch09/4/index.html"><b>9.4</b>Which attempts should we keep exploring?</a><a class="part"  href="../../ch09/5/index.html"><b>9.5</b>What can we buy with another prediction?</a><a class="part"  href="../../ch09/6/index.html"><b>9.6</b>Did the policy improve, or did search help?</a><a class="part"  href="../../ch09/exercises/index.html">Exercises</a><a class="part" aria-current="page" href="../../ch09/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/search.html">Open lab 9 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=316">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch09/solutions/index.html">
+<div class="eyebrow">Chapter 9</div>
+<h1>Worked solutions</h1>
+
+<div class="inline section-links">
+<a href="../../labs/search.html">Lab 9 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch09/exercises/index.html#p313">9.1 · A valid ending after a mistake</a><a href="../../ch09/solutions/index.html#p316">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p313">9.2 · When does zero mean impossible?</a><a href="../../ch09/solutions/index.html#p316">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p313">9.3 · Two well-calibrated scores</a><a href="../../ch09/solutions/index.html#p316">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p313">9.4 · Two labels from four attempts</a><a href="../../ch09/solutions/index.html#p316">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p313">9.5 · Which score should change?</a><a href="../../ch09/solutions/index.html#p316">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p314">9.6 · A smaller budget from saved draws</a><a href="../../ch09/solutions/index.html#p317">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p314">9.7 · The exact cost of a ranking error</a><a href="../../ch09/solutions/index.html#p317">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p314">9.8 · A shared first word</a><a href="../../ch09/solutions/index.html#p317">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p314">9.9 · Prune on the first note</a><a href="../../ch09/solutions/index.html#p317">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p314">9.10 · Which object gets a vote?</a><a href="../../ch09/solutions/index.html#p317">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p315">9.11 · A tie created by arithmetic</a><a href="../../ch09/solutions/index.html#p318">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p315">9.12 · A charge for a discarded reply</a><a href="../../ch09/solutions/index.html#p318">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p315">9.13 · A stopping rule under audit</a><a href="../../ch09/solutions/index.html#p318">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p315">9.14 · A four-point gain</a><a href="../../ch09/solutions/index.html#p318">Solution</a></div><div class="line"><a href="../../ch09/exercises/index.html#p315">9.15 · Change the reliability of the note</a><a href="../../ch09/solutions/index.html#p318">Solution</a></div></details>
+
+
+<section id="p316" class="sheet">
+<div class="line toolbar"><a href="#p316">Page 290</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=316">PDF ↗</a>
+<button data-zoom="../../sheets/p316.webp" data-title="Page 290 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 290. Text follows below." src="../../sheets/p316.webp" >
+<a href="../../ch09/exercises/index.html#p313" aria-label="Exercises · PDF page 313" title="Exercises · PDF page 313" style="left:3.5812%;top:8.8342%;width:92.9112%;height:1.6056%"></a><a href="../../ch09/exercises/index.html#p313" aria-label="Exercises · PDF page 313" title="Exercises · PDF page 313" style="left:3.5812%;top:20.5933%;width:92.9112%;height:1.6058%"></a><a href="../../ch09/exercises/index.html#p313" aria-label="Exercises · PDF page 313" title="Exercises · PDF page 313" style="left:3.5812%;top:34.3253%;width:92.9112%;height:1.5805%"></a><a href="../../ch09/exercises/index.html#p313" aria-label="Exercises · PDF page 313" title="Exercises · PDF page 313" style="left:3.5812%;top:50.0301%;width:92.9112%;height:1.6058%"></a><a href="../../ch09/exercises/index.html#p313" aria-label="Exercises · PDF page 313" title="Exercises · PDF page 313" style="left:3.5812%;top:68.9262%;width:92.9112%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch09/exercises/index.html#p313">Exercise 9.1</a>
+
+<a href="../../ch09/exercises/index.html#p313">Exercise 9.2</a>
+
+<a href="../../ch09/exercises/index.html#p313">Exercise 9.3</a>
+
+<a href="../../ch09/exercises/index.html#p313">Exercise 9.4</a>
+
+<a href="../../ch09/exercises/index.html#p313">Exercise 9.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Worked solutions
+
+
+
+9.1  A valid ending after a mistake                                         Exercise on p. 287
+
+The verdicts are (0, 1, 1) for M3 and (1, 0, 1) for D4. The second Air consumes no further
+card. The echo’s suffix uses exactly the four remaining cards and stops. Only M3 passes V .
+Neither process is valid. The original has a false count and the echo uses a card twice.
+
+
+
+9.2  When does zero mean impossible?                                   Exercise on p. 287
+
+After Air, M is a legal completion. A continuation policy might give it no mass or miss it
+eight times with probability (1 −v)8 under independent draws of pass rate v. After Air Air
+every extension contains two copies of a card available once. This obstruction holds for any
+append-only policy.
+
+
+
+9.3  Two well-calibrated scores                                             Exercise on p. 287
+
+Write t for the joint success probability in this group. The four cells (both, first only, second
+only, neither) have probabilities t, 0.8 −t, 0.8 −t, t −0.6. They are nonnegative exactly for
+0.6 ≤t ≤0.8, and every such table has the given marginals. The chain rule multiplies 0.8
+by the chance of a valid second step given a valid first step in this group. The product 0.64
+requires that conditional chance to equal 0.8.
+
+
+
+9.4  Two labels from four attempts                                        Exercise on p. 287
+
+The count K is binomial with parameters 4 and 1/4. It has mean 4(1/4) = 1 and variance
+4(1/4)(3/4) = 3/4. Scaling by 1/4 gives
+
+                 E[K/4] = 1/4,    Var(K/4) = (3/4)/16 = 3/64.
+
+The binary label is one with probability 1 −Pr(K = 0) = 1 −(3/4)4 = 175/256. More
+attempts drive this probability toward one even when the pass rate stays at 1/4.
+
+
+
+9.5  Which score should change?                                           Exercise on p. 287
+
+The minima are 1/4 and 1/5, so M3 wins. The products are 6/49 and 3/20, so D4 wins.
+Cancel the common last factor and solve u(4/7) = (7/8)(1/5) for u = 49/160. An increase
+of 9/160 produces the tie. The minimum still prefers M3.</div></details>
+</section>
+
+<section id="p317" class="sheet">
+<div class="line toolbar"><a href="#p317">Page 291</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=317">PDF ↗</a>
+<button data-zoom="../../sheets/p317.webp" data-title="Page 291 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 291. Text follows below." src="../../sheets/p317.webp" loading="lazy">
+<a href="../../ch09/exercises/index.html#p314" aria-label="Exercises · PDF page 314" title="Exercises · PDF page 314" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.6056%"></a><a href="../../ch09/exercises/index.html#p314" aria-label="Exercises · PDF page 314" title="Exercises · PDF page 314" style="left:3.5812%;top:26.5118%;width:92.8567%;height:1.6056%"></a><a href="../../ch09/exercises/index.html#p314" aria-label="Exercises · PDF page 314" title="Exercises · PDF page 314" style="left:3.5812%;top:45.408%;width:92.8567%;height:1.5804%"></a><a href="../../ch09/exercises/index.html#p314" aria-label="Exercises · PDF page 314" title="Exercises · PDF page 314" style="left:3.5812%;top:59.14%;width:92.8567%;height:1.5804%"></a><a href="../../ch09/exercises/index.html#p314" aria-label="Exercises · PDF page 314" title="Exercises · PDF page 314" style="left:3.5812%;top:74.8448%;width:92.8567%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch09/exercises/index.html#p314">Exercise 9.6</a>
+
+<a href="../../ch09/exercises/index.html#p314">Exercise 9.7</a>
+
+<a href="../../ch09/exercises/index.html#p314">Exercise 9.8</a>
+
+<a href="../../ch09/exercises/index.html#p314">Exercise 9.9</a>
+
+<a href="../../ch09/exercises/index.html#p314">Exercise 9.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What can search recover?
+
+
+
+9.6  A smaller budget from saved draws                                  Exercise on p. 288
+Of  8 = 56 subsets,  6 = 20 miss M, so coverage is 9/14. Drawing with replacement     3                    3
+gives 1 −(6/8)3 = 37/64. Before observing the pool, every fixed triple of distinct indices
+has the fresh iid law. Averaging the indicators that each triple contains M therefore gives
+an unbiased estimate.  Resampling with replacement gives f(ˆm) for the pool fraction ˆm
+and f(x) = 1 −(1 −x)3.  Since Eˆm = m = Pr(M) and f  is strictly concave on [0, 1],
+Ef(ˆm) &lt; f(m) when 0 &lt; m &lt; 1.
+
+
+
+9.7  The exact cost of a ranking error                                     Exercise on p. 288
+
+Any M4 wins. Without it, a pass requires M3 and only D4 can outrank that pass. Among
+lists omitting M4, subtract those missing either required type and restore the intersection.
+Independence gives
+
+               (1 −a)N −(1 −a −b)N −(1 −a −c)N + (1 −a −b −c)N.
+
+At two draws this gives 2bc, one term per order.
+
+
+
+9.8  A shared first word                                                      Exercise on p. 288
+For f(x) = 1 −(1 −x)k, sharing gives hf(u) since other openings cannot pass. Independent
+draws give f(hu).  For k &gt; 1, f′(x) = k(1 −x)k−1 strictly decreases.  Concavity gives
+hf(u) + (1 −h)f(0) ≤f(hu), with f(0) = 0. The inequality is strict exactly when k &gt; 1,
+0 &lt; h &lt; 1 and u &gt; 0. For k = 1 both sides are hu.
+
+
+
+9.9  Prune on the first note                                                 Exercise on p. 288
+
+Imagine drawing every suffix, including those later pruned. An attempt covers M with
+probability m before pruning and Pr(M4) = 3m/4 afterward by independence. Subtracting
+coverage probabilities gives (1 −3m/4)N −(1 −m)N. Every M4 survives and no other trace
+is fully valid. Both schemes therefore cover a valid process with probability 1 −(1 −3m/4)N
+under this fixed attempt budget.
+
+
+
+9.10  Which object gets a vote?                                            Exercise on p. 288
+
+All three trace identifiers tie, so the first program returns I4. Deduplicating answers leaves
+(I4, M3) and another tie won by I4. A correct vote counts all three attempts by word string.
+Assert counts (1, 2) for (I, M) and return M3, the earliest winning record. Reversing the list
+must keep M ahead but now return M4.</div></details>
+</section>
+
+<section id="p318" class="sheet">
+<div class="line toolbar"><a href="#p318">Page 292</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=318">PDF ↗</a>
+<button data-zoom="../../sheets/p318.webp" data-title="Page 292 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 292. Text follows below." src="../../sheets/p318.webp" loading="lazy">
+<a href="../../ch09/exercises/index.html#p315" aria-label="Exercises · PDF page 315" title="Exercises · PDF page 315" style="left:3.5812%;top:8.8342%;width:92.8567%;height:1.6056%"></a><a href="../../ch09/exercises/index.html#p315" aria-label="Exercises · PDF page 315" title="Exercises · PDF page 315" style="left:3.5812%;top:22.5662%;width:92.8567%;height:1.6056%"></a><a href="../../ch09/exercises/index.html#p315" aria-label="Exercises · PDF page 315" title="Exercises · PDF page 315" style="left:3.5812%;top:36.2981%;width:92.8567%;height:1.6058%"></a><a href="../../ch09/exercises/index.html#p315" aria-label="Exercises · PDF page 315" title="Exercises · PDF page 315" style="left:3.5812%;top:52.003%;width:92.8567%;height:1.6056%"></a><a href="../../ch09/exercises/index.html#p315" aria-label="Exercises · PDF page 315" title="Exercises · PDF page 315" style="left:3.5812%;top:72.2155%;width:92.8567%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch09/exercises/index.html#p315">Exercise 9.11</a>
+
+<a href="../../ch09/exercises/index.html#p315">Exercise 9.12</a>
+
+<a href="../../ch09/exercises/index.html#p315">Exercise 9.13</a>
+
+<a href="../../ch09/exercises/index.html#p315">Exercise 9.14</a>
+
+<a href="../../ch09/exercises/index.html#p315">Exercise 9.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What did the extra compute buy?
+
+
+
+9.11  A tie created by arithmetic                                           Exercise on p. 289
+The smallest positive subnormal is 2−1074. The exact score of B is halfway to it from zero,
+which wins the even tie. The still smaller score of A also rounds to zero. The selector returns A
+despite B having twice the score. Compare log sums −1076 log 2 and −1075 log 2 to recover
+B. Treat a zero factor as a log score of −∞. Insert a zero in B and require A to win.
+
+
+
+9.12  A charge for a discarded reply                                       Exercise on p. 289
+
+Reserve eleven units before each draw. The echo costs seven predictions through the stop,
+one note and three scores. The next two cost ten each. Balances are 21, 11, 1. The third
+reservation just fits. The fourth is impossible. Charging six predictions for every path overlooks
+the extra Air in the discarded echo, leaving 32 −3(10) = 2. Assert each debit before selection.
+
+
+9.13  A stopping rule under audit                                          Exercise on p. 289
+
+Replay the same ordered attempts with deterministic V .  If the first pass is at j, both return
+record j.  With no pass both return record one.  Thus the selected note, coverage and
+correctness agree on every list. Test an early pass followed by another, a pass only at N and
+no pass. Only the first case saves work, namely N −j generations and checks. Keep the cost
+of the test replay separate.
+
+
+
+9.14  A four-point gain                                                       Exercise on p. 289
+
+Use one difference per pool, first success indicator minus second. The sum is 4 and the sum
+of squares is 20. The mean is 0.04. The estimated standard error is
+
+             r 20 −100(0.04)2
+                                          ≃0.0448.
+                                99 · 100
+
+This covers randomness in candidate pools for this fixed prompt and these fixed models. A
+claim about other prompts requires replication across prompts.
+
+
+
+9.15  Change the reliability of the note                                   Exercise on p. 289
+
+Freeze the generator, product ranker and tie rule. Save ordered word lists of fixed length with
+one independent uniform per path. Report four when that uniform falls below the chosen
+reliability. Pair the same paths and uniforms at both thresholds. First-draw word accuracy and
+coverage must agree. On (M3, D3) the product picks M3.  If only the echo’s note changes to
+four, its score rises from 3/70 to 3/20, crossing 6/49 for M3. The selected verdict falls from
+one to zero. Average paired changes in V over lists.</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch09/exercises/index.html"><small>← Chapter 9</small>Exercises</a>
+<a href="../../ch10/index.html"><small>Chapter 10 →</small>AI feedback, Constitutional AI and self-play</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

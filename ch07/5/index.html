@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What do six correct radii teach us? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 7 sections</summary>
+<a href="../../ch07/index.html">Chapter overview</a>
+<a href="../../ch07/1/index.html">7.1 What is the score of a whole answer?</a><a href="../../ch07/2/index.html">7.2 Where can we get a baseline?</a><a href="../../ch07/3/index.html">7.3 Can seven replies judge the eighth?</a><a href="../../ch07/4/index.html">7.4 What changes when we standardize a group?</a><a href="../../ch07/5/index.html">7.5 What do six correct radii teach us?</a><a href="../../ch07/6/index.html">7.6 What do 512 new replies buy us?</a><a href="../../ch07/exercises/index.html"> Exercises</a><a href="../../ch07/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch07/index.html">Chapter 7<br>RLOO and GRPO</a>
+<a class="part"  href="../../ch07/1/index.html"><b>7.1</b>What is the score of a whole answer?</a><a class="part"  href="../../ch07/2/index.html"><b>7.2</b>Where can we get a baseline?</a><a class="part"  href="../../ch07/3/index.html"><b>7.3</b>Can seven replies judge the eighth?</a><a class="part"  href="../../ch07/4/index.html"><b>7.4</b>What changes when we standardize a group?</a><a class="part" aria-current="page" href="../../ch07/5/index.html"><b>7.5</b>What do six correct radii teach us?</a><a class="part"  href="../../ch07/6/index.html"><b>7.6</b>What do 512 new replies buy us?</a><a class="part"  href="../../ch07/exercises/index.html">Exercises</a><a class="part"  href="../../ch07/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/groups.html">Open lab 7 ↗</a>
+<a href="#program">Program 7.5</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=228">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch07/5/index.html">
+<div class="eyebrow">Section 7.5</div>
+<h1>What do six correct radii teach us?</h1>
+<p class="sub">Compute both estimators on eight radii and an all-equal group.</p>
+<div class="inline section-links">
+<a href="../../labs/groups.html">Lab 7 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p228" class="sheet">
+<div class="line toolbar"><a href="#p228">Page 202</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=228">PDF ↗</a>
+<button data-zoom="../../sheets/p228.webp" data-title="Page 202 · What do six correct radii teach us?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 202. Text follows below." src="../../sheets/p228.webp" >
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:14.0639%;top:8.4019%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.18.webp" data-title="Figure 7.18 · From ice sentences to wrong radii"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.18</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>7.5 What do six correct radii teach us?
+
+ Keep the first group’s six-to-two split but replace rewards a, 0 by 1, 0. The survey’s circle of
+  area 36π [44, App. E.6] gives us a binary test. Solving πr2 = 36π with r ≥0 gives 6. To
+  reproduce six successes in eight attempts, construct the list 6, 6, 6, 6, 6, 6, 5, −6 by hand and
+  score each entry for equality to six.
+
+
+               Sky  M   M   M   M   M   M        I        I
+
+
+
+              Binary     1       1       1       1       1       1       0       0
+
+
+             Radius     6       6       6       6       6       6       5     −6
+
+  Figure 7.18.  ILLUSTRATIVE   Sort the first group and divide its rewards by a. The resulting binary
+  vector has exactly the same standardized weights as the survey example.
+
+  For k successes among G draws, let f = k/G. On a mixed group S2 = f(1 −f). A success
+ has k −1 successful peers and a failure has k. Consequently
+
+                                             success             failure
+
+                 Ai on raw rewards  (G −k)/(G −1)  −k/(G −1)
+                         Zi     p(G −k)/k  −pk/(G −k)
+
+      √
+ Here S =   3/4. Keep the square root until the last step. The six successes receive 2/7 under        √                      √
+ RLOO and 1/  3 under GRPO. Each error gets −6/7 and −  3, respectively.
+
+
+  Listing 7.10. Apply the same estimators to a sorted binary group.
+
+ 9  def binary(n, k):
+10      if n &lt; 2 or not 0 &lt;= k &lt;= n:
+11          raise ValueError(&#34;invalid count&#34;)
+12      r = [1.]*k+[0.]*(n-k)
+13      return loo(r), standard(r)
+
+
+    mean=0.750000 sd=0.433013
+    k    LOO first, last   GRPO first, last
+    0  +0.00000  +0.00000  +0.00000  +0.00000
+    1  +1.00000  -0.14286  +2.64575  -0.37796
+    4  +0.57143  -0.57143  +1.00000  -1.00000
+    6  +0.28571  -0.85714  +0.57735  -1.73205
+    7  +0.14286  -1.00000  +0.37796  -2.64575
+    8  +0.00000  +0.00000  +0.00000  +0.00000</div></details>
+</section>
+
+<section id="p229" class="sheet">
+<div class="line toolbar"><a href="#p229">Page 203</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=229">PDF ↗</a>
+<button data-zoom="../../sheets/p229.webp" data-title="Page 203 · What do six correct radii teach us?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 203. Text follows below." src="../../sheets/p229.webp" loading="lazy">
+<a href="../../ch07/4/index.html#p224" aria-label="What changes when we standardize a group? · PDF page 224" title="What changes when we standardize a group? · PDF page 224" style="left:53.0532%;top:52.6879%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.19.webp" data-title="Figure 7.19 · The two ways a binary group can tie"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.19</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>When does the whole group fall silent?
+
+If all eight answers score one, every leave-one-out mean is one. The standardized weights
+would be 0/0 without our tie rule. All failures present the same issue. Let v be the success
+probability for a particular prompt under a fixed policy. With independent draws the exact
+probability of a tied group is
+
+                        Pr(S = 0 | x) = vG + (1 −v)G.
+
+For more than two reward levels, sum the Gth powers of their probabilities. For the sky at q
+each leaf has a distinct raw reward. At the count optimum every shaped reward is equal. The
+choice of what to center matters.
+
+            1
+
+
+            .75
+                             G = 2
+
+            .50
+
+
+            .25
+                             G = 8
+
+            0
+             0                  .25                 .50                 .75               1
+
+                                         Probability of a correct answer v
+
+Figure 7.19. Exact tie probabilities for independent draws. Easy and hard prompts can both give zero
+relative weights.
+
+
+A zero relative weight leaves the second term of (7.6) intact. To see it, set b = p = u on the
+sky tree and deliberately give the program eight copies of M. The root derivative from that
+penalty is β[q(H)/u(H) −1][1 −u(H)]/6.
+
+  tied M  beta=0  gain=+0.000000  g_H=+0.000000
+  tied M  beta=1  gain=-0.014516  g_H=-0.009219
+
+
+At p = q this test would miss an implementation that silently discarded tied groups. Replacing
+such groups until a mixed one appears would cost an expected 1/[1−vG−(1−v)G] independent
+attempts for 0 &lt; v &lt; 1.  If prompts are redrawn too, acceptance also changes which prompts
+contribute to training.</div></details>
+</section>
+
+<section id="p230" class="sheet">
+<div class="line toolbar"><a href="#p230">Page 204</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=230">PDF ↗</a>
+<button data-zoom="../../sheets/p230.webp" data-title="Page 204 · What do six correct radii teach us?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 204. Text follows below." src="../../sheets/p230.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:42.2661%;top:84.6999%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.20.webp" data-title="Figure 7.20 · Two gradient magnitudes for the same eight actions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.20</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How strongly does success probability affect the signal?
+
+  Isolate standardization. Let the policy take one binary action Y with Pr(Y = 1) = v = σ(z)
+ and reward Y . Its score is Y −v. Set the KL coefficient to zero. For a group with k successes,
+ both sets of weights sum to zero, so the −v pieces cancel. The remaining terms give
+
+                         k(G −k)     pk(G −k)
+                                   bgL = G(G −1),      bgZ =   G        .
+
+ These formulas include the zero endpoints. Averaging the first over K ∼Binomial(G, v) gives
+ v(1 −v) since K(G −K) counts ordered success–failure pairs. Average the second without
+  interchanging the square root and expectation.
+
+
+  Listing 7.11. Integrate the standardized update against its binomial law.
+
+16  def slope(p, n):
+17      # The binary policy uses the log odds of success as its logit.
+18      return fsum(comb(n,k)*p**k*(1-p)**(n-k)*sqrt(k*(n-k))/n
+19                  for k in range(1,n))
+
+
+      p     P(tie)     E LOO    E standard
+    0.01   0.922745  0.009900    0.025828
+    0.10   0.430467  0.090000    0.209492
+    0.50   0.007812  0.250000    0.463914
+    0.75   0.100128  0.187500    0.379897
+    0.99   0.922745  0.009900    0.025828
+
+
+
+                      RLOO (left)                   Standardized (right)
+
+
+               .50
+
+
+
+               .25
+
+
+
+              0
+                  0       1       2       3       4       5       6       7       8
+
+                                                 Correct replies k
+
+  Figure 7.20. Bars show gradient estimates for the logit z. At k = 4, RLOO gives 2/7 and
+  standardization gives 1/2. Both vanish at either end.
+
+                                    √
+ With G fixed and v small the K = 1 event dominates, giving EbgZ = G −1 v + O(v2). At
+  fixed v and growing G, K/G →v almost surely and 0 ≤bgZ ≤1/2. Bounded convergence
+  gives the limit pv(1 −v) for the mean. The square-root limit therefore need not approximate
+  the slope for a rare success in a group of eight.
+                                       √
+ For the survey’s 200-token solution [44, App. E.6],  all 200 gains use 1/  3 with weight
+ 1/(8 · 200) each. A mean penalty of 1.5 at price 0.04 subtracts 0.06 from this reply’s token
+ mean and 0.0075 from the group objective. A gradient also requires the token probabilities
+ and their scores.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 7.5</div>
+<h2>step_05_radii.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch07/01_main-chapter-code/step_05_radii.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Keep the survey's binary arithmetic separate from sky training."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">comb</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_sequences</span><span class="w"> </span><span class="kn">import</span> <span class="n">game</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_rloo</span><span class="w"> </span><span class="kn">import</span> <span class="n">loo</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_grpo</span><span class="w"> </span><span class="kn">import</span> <span class="n">group</span><span class="p">,</span> <span class="n">grpo</span><span class="p">,</span> <span class="n">standard</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">binary</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">k</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid count"</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.</span><span class="p">]</span><span class="o">*</span><span class="n">k</span><span class="o">+</span><span class="p">[</span><span class="mf">0.</span><span class="p">]</span><span class="o">*</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">loo</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">standard</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">slope</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="c1"># The binary policy uses the log odds of success as its logit.</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">comb</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="o">*</span><span class="n">p</span><span class="o">**</span><span class="n">k</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">k</span><span class="p">)</span><span class="o">*</span><span class="n">sqrt</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="n">k</span><span class="p">))</span><span class="o">/</span><span class="n">n</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">radii</span> <span class="o">=</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">]</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">radii</span><span class="p">]</span>
+    <span class="n">sd</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">fmean</span><span class="p">((</span><span class="n">x</span><span class="o">-</span><span class="n">fmean</span><span class="p">(</span><span class="n">r</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">r</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mean=</span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> sd=</span><span class="si">{</span><span class="n">sd</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"k    LOO first, last   GRPO first, last"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">binary</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">k</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+9.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">z</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  p     P(tie)     E LOO    E standard"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">.01</span><span class="p">,</span> <span class="mf">.10</span><span class="p">,</span> <span class="mf">.50</span><span class="p">,</span> <span class="mf">.75</span><span class="p">,</span> <span class="mf">.99</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="o">**</span><span class="mi">8</span><span class="o">+</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span><span class="o">**</span><span class="mi">8</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">slope</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="mi">8</span><span class="p">)</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">star</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">group</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,)</span><span class="o">*</span><span class="mi">8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">beta</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">):</span>
+        <span class="n">v</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">grpo</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="n">beta</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tied M  beta=</span><span class="si">{</span><span class="n">beta</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">  gain=</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">  g_H=</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">mean=0.750000 sd=0.433013
+k    LOO first, last   GRPO first, last
+0  +0.00000  +0.00000  +0.00000  +0.00000
+1  +1.00000  -0.14286  +2.64575  -0.37796
+4  +0.57143  -0.57143  +1.00000  -1.00000
+6  +0.28571  -0.85714  +0.57735  -1.73205
+7  +0.14286  -1.00000  +0.37796  -2.64575
+8  +0.00000  +0.00000  +0.00000  +0.00000
+  p     P(tie)     E LOO    E standard
+0.01   0.922745  0.009900    0.025828
+0.10   0.430467  0.090000    0.209492
+0.50   0.007812  0.250000    0.463914
+0.75   0.100128  0.187500    0.379897
+0.99   0.922745  0.009900    0.025828
+tied M  beta=0  gain=+0.000000  g_H=+0.000000
+tied M  beta=1  gain=-0.014516  g_H=-0.009219
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch07/4/index.html"><small>← Section 7.4</small>What changes when we standardize a group?</a>
+<a href="../../ch07/6/index.html"><small>Section 7.6 →</small>What do 512 new replies buy us?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

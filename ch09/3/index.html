@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do three local scores become one ranking? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 9 sections</summary>
+<a href="../../ch09/index.html">Chapter overview</a>
+<a href="../../ch09/1/index.html">9.1 Where was the first mistake?</a><a href="../../ch09/2/index.html">9.2 Can a good ending certify an earlier step?</a><a href="../../ch09/3/index.html">9.3 How do three local scores become one ranking?</a><a href="../../ch09/4/index.html">9.4 Which attempts should we keep exploring?</a><a href="../../ch09/5/index.html">9.5 What can we buy with another prediction?</a><a href="../../ch09/6/index.html">9.6 Did the policy improve, or did search help?</a><a href="../../ch09/exercises/index.html"> Exercises</a><a href="../../ch09/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch09/index.html">Chapter 9<br>Search and process supervision</a>
+<a class="part"  href="../../ch09/1/index.html"><b>9.1</b>Where was the first mistake?</a><a class="part"  href="../../ch09/2/index.html"><b>9.2</b>Can a good ending certify an earlier step?</a><a class="part" aria-current="page" href="../../ch09/3/index.html"><b>9.3</b>How do three local scores become one ranking?</a><a class="part"  href="../../ch09/4/index.html"><b>9.4</b>Which attempts should we keep exploring?</a><a class="part"  href="../../ch09/5/index.html"><b>9.5</b>What can we buy with another prediction?</a><a class="part"  href="../../ch09/6/index.html"><b>9.6</b>Did the policy improve, or did search help?</a><a class="part"  href="../../ch09/exercises/index.html">Exercises</a><a class="part"  href="../../ch09/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/search.html">Open lab 9 ↗</a>
+<a href="#program">Program 9.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=289">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch09/3/index.html">
+<div class="eyebrow">Section 9.3</div>
+<h1>How do three local scores become one ranking?</h1>
+<p class="sub">Fit a process scorer and compare aggregation rules.</p>
+<div class="inline section-links">
+<a href="../../labs/search.html">Lab 9 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p289" class="sheet">
+<div class="line toolbar"><a href="#p289">Page 263</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=289">PDF ↗</a>
+<button data-zoom="../../sheets/p289.webp" data-title="Page 263 · How do three local scores become one ranking?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 263. Text follows below." src="../../sheets/p289.webp" >
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:4.2707%;top:17.1324%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.8.webp" data-title="Figure 9.8 · Learning from four labels on the same play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>9.3 How do three local scores become one ranking?
+
+ A final verdict could never reveal the false count on M3. Suppose we can afford to label every
+ move on just eight worksheets. Can a model trained on those labels rank new plays? We give
+  it incomplete features so we can see which distinctions survive the fit.
+
+ Our outcome reward model (ORM) predicts V from a complete reply. Our process reward
+ model (PRM) predicts Cj at checkpoint j. The human labeling protocol in Lightman et al.
+  [26, App. D] stops at a negative step. Our rules label every checkpoint, even after a mistake.
+
+
+               Note                  Move 2                          Tail
+
+
+               Says four               Words differ              Ends in around
+
+
+
+
+                   Fit C1                          Fit C2                          Fit C3                Fit V
+
+  Figure 9.8.  ILLUSTRATIVE  Each local prediction uses one prefix feature. The outcome prediction
+  uses the same last feature with a different training label.
+
+
+  Listing 9.4. Eight constructed calibration plays, each with a stop. The integer records the note.
+
+ 7  PLAYS = (
+ 8      (4, &#34;blue light Air spreads around&#34;),
+ 9      (4, &#34;spreads Air light blue around&#34;),
+10      (3, &#34;light blue spreads Air around&#34;),
+11      (4, &#34;blue blue Air spreads light around&#34;),
+12      (4, &#34;light light blue Air spreads around&#34;),
+13      (3, &#34;Air Air blue&#34;),
+14      (4, &#34;light Ice blue&#34;),
+15      (4, &#34;blue Ice Air&#34;),
+16  )
+
+
+ These eight strings differ from all four menu replies. Three valid orders finish in around. Two
+  other plays end just as neatly after an illegal duplicate. This is why we can fit two different
+  predictions about the same suffix.
+
+ There is only one card set. Holding back strings checks how the fitted features behave under a
+  particular change of word order. It provides no sample of new tasks. We will keep the training
+  records and the later candidate lists separate.</div></details>
+</section>
+
+<section id="p290" class="sheet">
+<div class="line toolbar"><a href="#p290">Page 264</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=290">PDF ↗</a>
+<button data-zoom="../../sheets/p290.webp" data-title="Page 264 · How do three local scores become one ranking?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 264. Text follows below." src="../../sheets/p290.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Fit four pairs of Bernoulli parameters
+
+  Let X1 indicate that the note says four, X2 that the first two words differ and X3 that the last
+ word is around. The outcome head also uses X3. Neither head sees the stop flag. Cutting off
+  only the stop changes the verdict while preserving every feature.
+
+
+  Listing 9.5. Count positives and totals in two cells per head, initialized to one of each class.
+
+19  def cues(t):
+20      a,b = t.words[:2]
+21      return (t.left == 4, a != b, t.words[-1] == &#34;around&#34;)
+22
+
+23
+24  def fit(plays=PLAYS):
+25      cells = [[[1,2] for _ in range(2)] for _ in range(4)]
+26      for left,text in plays:
+27          t = Trace(tuple(text.split()),left)
+28          x = cues(t)
+29          for table,key,y in zip(cells, (*x,x[-1]), (*steps(t),outcome(t))):
+30              table[key][0] += y
+31              table[key][1] += 1
+32      return tuple(tuple(Fraction(a,b) for a,b in row) for row in cells)
+
+
+ For one cell, collect s positives among n labels. An intercept z predicts u = σ(z). Add one
+  positive and one negative pseudo-observation. The summed negative log likelihood and its
+  first two derivatives are
+
+                             ℓ(z) = (n + 2) log(1 + ez) −(s + 1)z,
+                               ℓ′(z) = (n + 2)u −(s + 1),
+                                 ℓ′′(z) = (n + 2)u(1 −u) &gt; 0.
+
+ Thus ˆu = (s + 1)/(n + 2) uniquely minimizes the loss. Without smoothing a nonempty
+  single-class cell has no finite maximizer of likelihood. With iid Bernoulli labels per cell and a
+ uniform prior, the posterior density is proportional to us(1 −u)n−s. Its beta mean gives the
+ same prediction.
+
+    head       false   true
+    note       1/4    7/8
+    move       1/5    4/7
+    tail       1/5    6/7
+    outcome    1/5    4/7
+
+
+  All five tails ending in around pass locally, but only three of the five answers pass V . For this
+ same cue, smoothing gives the tail head 6/7 and the outcome head 4/7. The two heads rank
+  our candidates identically while predicting different events.</div></details>
+</section>
+
+<section id="p291" class="sheet">
+<div class="line toolbar"><a href="#p291">Page 265</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=291">PDF ↗</a>
+<button data-zoom="../../sheets/p291.webp" data-title="Page 265 · How do three local scores become one ranking?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 265. Text follows below." src="../../sheets/p291.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.9.webp" data-title="Figure 9.9 · Which parameter receives a gradient?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>One matrix makes the supervision explicit
+
+Write one row per observed step and one column per step–feature pair. Each row has a single
+one. For the process fit X ∈R24×6 and c ∈{0, 1}24. The separate outcome fit has eight rows
+and two columns. In both cases add two pseudo-rows per column to obtain X, ˜c.                                                          e
+
+                      Note            Move 2                  Tail
+
+
+                    0      1          0      1          0      1
+
+
+
+          Play 1
+
+
+                                                                   One row
+          Play 2                                                                      per step
+
+
+
+          Play 3
+
+
+Figure 9.9.  ILLUSTRATIVE   First nine rows of X. Each colored cell is a one. In play 3 only the note
+switches columns. The two word cues stay fixed.
+
+Put u = σ(Xz) componentwise, and let W = diag(ui(1 −ui)). Differentiating the summed         e
+loss yields
+               ∇ℓ= X⊤(u −˜c),   ∇2ℓ= X⊤W X.                         e                 e    e
+The columns have disjoint support. Their weighted Gram matrix is diagonal with strictly
+positive entries at finite z. That proves the cellwise solution solves the joint optimization
+problem. A shared encoder need not preserve this diagonal structure.
+
+If mij marks an observed label, a more general empirical loss sums mijℓij over plays i and steps
+j. Averaging over observed steps weights plays in proportion to their number of annotations.
+Averaging within a play first gives every nonempty play equal weight. Our three labels per
+play make those reductions equivalent up to normalization. Stopping annotation at the first
+error changes both the weighting and the population of later labeled steps.</div></details>
+</section>
+
+<section id="p292" class="sheet">
+<div class="line toolbar"><a href="#p292">Page 266</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=292">PDF ↗</a>
+<button data-zoom="../../sheets/p292.webp" data-title="Page 266 · How do three local scores become one ranking?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 266. Text follows below." src="../../sheets/p292.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.10.webp" data-title="Figure 9.10 · A correct note can hide an illegal move"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which of these two solutions would you keep?
+
+Open ch09/search.html at M3 against D4. For a trace with score vector r = (r1, r2, r3),
+compare r3, minj rj and Q j rj. Break ties by the earliest draw. Try reversing the order before
+changing any score.
+
+
+         1
+
+
+        .75
+                                                            M3
+
+          .5
+
+                                                                   D4
+
+        .25
+
+
+         0
+            Note                   Move 2                             Tail
+
+Figure 9.10.  ILLUSTRATIVE  Each point is a fitted local probability. Lines join checkpoints of the
+same trace. The product and the minimum reverse the order of these plays.
+
+For M3 the minimum is 1/4. For D4 it is 1/5. The minimum prefers M3. Both tails receive
+6/7, so the last-step score cannot decide. Multiplication gives
+
+               S(M3) = 14 · 47 · 67 = 49,6     S(D4) = 87 · 15 · 67 = 20.3
+
+The product prefers D4.  Its advantage on the note more than compensates for the weak
+second move. Neither trace deserves a perfect process label. Only the former passes V .
+
+  id    first  second    tail   least product     ORM
+  M4  0.8750  0.5714  0.8571  0.5714  0.4286  0.5714
+  M3  0.2500  0.5714  0.8571  0.2500  0.1224  0.5714
+  O4  0.8750  0.5714  0.2000  0.2000  0.1000  0.2000
+  O3  0.2500  0.5714  0.2000  0.2000  0.0286  0.2000
+  I4  0.8750  0.5714  0.2000  0.2000  0.1000  0.2000
+  I3  0.2500  0.5714  0.2000  0.2000  0.0286  0.2000
+  D4  0.8750  0.2000  0.8571  0.2000  0.1500  0.5714
+  D3  0.2500  0.2000  0.8571  0.2000  0.0429  0.5714
+
+
+In O4 the note says four, yet Rayleigh was never a card. The first move fails. Seeing only
+the note, the model awards 7/8. More examples could refine the average for that cell while
+leaving the model unable to tell the openings apart.</div></details>
+</section>
+
+<section id="p293" class="sheet">
+<div class="line toolbar"><a href="#p293">Page 267</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=293">PDF ↗</a>
+<button data-zoom="../../sheets/p293.webp" data-title="Page 267 · How do three local scores become one ranking?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 267. Text follows below." src="../../sheets/p293.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.11.webp" data-title="Figure 9.11 · Identical marginals, three joint probabilities"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>When does multiplication have a probabilistic meaning?
+
+Suppose E is all the evidence available to a judge. Since Aj = Aj−1Cj, each conditional factor
+below is P(Aj = 1 | E)/P(Aj−1 = 1 | E) for positive denominators. The product telescopes.
+
+
+                                   J
+           P(AJ = 1 | E) = Y P(Cj = 1 | Aj−1 = 1, E),    A0 = 1.           (9.2)
+                                j=1
+
+At a zero factor, stop. The joint probability is zero and later survival conditionals are undefined.
+Even perfect estimates of P(Cj = 1 | Xj) need not be these factors. We would need the
+checkpoint feature to retain all relevant evidence and the training target to use the appropriate
+survival condition.
+
+
+     C1
+
+
+     C2
+
+
+                   Joint 0                           Joint 1/4                          Joint 1/2
+
+Figure 9.11.  ILLUSTRATIVE  Each bar contains four equally likely cases. Each check passes in two.
+The overlap varies from zero to one half.
+
+
+If we knew only the marginals rj = P(Cj = 1 | E) for common evidence E, a union bound on
+failures and set inclusion would give
+
+               max{0, 1 −Pj(1 −rj)} ≤P(AJ = 1 | E) ≤minj rj.
+
+With common evidence, the minimum is an upper bound and the product is exact under
+conditional independence. Our heads see different features. We use their scores to rank traces
+without assuming either a bound or a calibrated joint probability.
+
+A final score can be appropriate for another target. For Uj = E[V  | Fj] on nested observations under one fixed policy, E[Uj+1  | Fj] = Uj. At the end UJ = V  if the verdict is
+observable. Multiplying all these forecasts would repeatedly count evidence about the same
+eventual outcome.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 9.3</div>
+<h2>step_03_marks.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch09/01_main-chapter-code/step_03_marks.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Fit a two-cell Bernoulli model at each of three checkpoints."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">prod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_traces</span><span class="w"> </span><span class="kn">import</span> <span class="n">CODES</span><span class="p">,</span> <span class="n">Trace</span><span class="p">,</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">trace</span>
+
+<span class="c1"># Authored calibration plays. Read the integer after placing word one.</span>
+<span class="n">PLAYS</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"blue light Air spreads around"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"spreads Air light blue around"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"light blue spreads Air around"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"blue blue Air spreads light around"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"light light blue Air spreads around"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"Air Air blue"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"light Ice blue"</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"blue Ice Air"</span><span class="p">),</span>
+<span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cues</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">left</span> <span class="o">==</span> <span class="mi">4</span><span class="p">,</span> <span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"around"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">plays</span><span class="o">=</span><span class="n">PLAYS</span><span class="p">):</span>
+    <span class="n">cells</span> <span class="o">=</span> <span class="p">[[[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">left</span><span class="p">,</span><span class="n">text</span> <span class="ow">in</span> <span class="n">plays</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">Trace</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()),</span><span class="n">left</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">cues</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">table</span><span class="p">,</span><span class="n">key</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="n">x</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="p">(</span><span class="o">*</span><span class="n">steps</span><span class="p">(</span><span class="n">t</span><span class="p">),</span><span class="n">outcome</span><span class="p">(</span><span class="n">t</span><span class="p">))):</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">y</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">Fraction</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">)</span>
+
+
+<span class="n">HEAD</span> <span class="o">=</span> <span class="n">fit</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">marks</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">HEAD</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">j</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cues</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">orm</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">HEAD</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="n">cues</span><span class="p">(</span><span class="n">t</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reduce_scores</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="nb">min</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">prod</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"head       false   true"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,(</span><span class="n">no</span><span class="p">,</span><span class="n">yes</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="s2">"note"</span><span class="p">,</span><span class="s2">"move"</span><span class="p">,</span><span class="s2">"tail"</span><span class="p">,</span><span class="s2">"outcome"</span><span class="p">),</span><span class="n">HEAD</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">no</span><span class="p">)</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">yes</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"id    first  second    tail   least product     ORM"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">code</span> <span class="ow">in</span> <span class="n">CODES</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="n">code</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">marks</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">,</span><span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="p">),</span><span class="n">prod</span><span class="p">(</span><span class="n">p</span><span class="p">),</span><span class="n">orm</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">code</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">row</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">head       false   true
+note       1/4    7/8
+move       1/5    4/7
+tail       1/5    6/7
+outcome    1/5    4/7
+id    first  second    tail   least product     ORM
+M4  0.8750  0.5714  0.8571  0.5714  0.4286  0.5714
+M3  0.2500  0.5714  0.8571  0.2500  0.1224  0.5714
+O4  0.8750  0.5714  0.2000  0.2000  0.1000  0.2000
+O3  0.2500  0.5714  0.2000  0.2000  0.0286  0.2000
+I4  0.8750  0.5714  0.2000  0.2000  0.1000  0.2000
+I3  0.2500  0.5714  0.2000  0.2000  0.0286  0.2000
+D4  0.8750  0.2000  0.8571  0.2000  0.1500  0.5714
+D3  0.2500  0.2000  0.8571  0.2000  0.0429  0.5714
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch09/2/index.html"><small>← Section 9.2</small>Can a good ending certify an earlier step?</a>
+<a href="../../ch09/4/index.html"><small>Section 9.4 →</small>Which attempts should we keep exploring?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

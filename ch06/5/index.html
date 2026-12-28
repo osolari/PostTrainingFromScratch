@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a winning answer lose probability? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 6 sections</summary>
+<a href="../../ch06/index.html">Chapter overview</a>
+<a href="../../ch06/1/index.html">6.1 What reward would make this policy optimal?</a><a href="../../ch06/2/index.html">6.2 Which comparisons determine a policy?</a><a href="../../ch06/3/index.html">6.3 How much does one vote move the logits?</a><a href="../../ch06/4/index.html">6.4 How do we train from the stored pairs?</a><a href="../../ch06/5/index.html">6.5 Can a winning answer lose probability?</a><a href="../../ch06/6/index.html">6.6 What explains the difference from PPO?</a><a href="../../ch06/exercises/index.html"> Exercises</a><a href="../../ch06/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch06/index.html">Chapter 6<br>DPO</a>
+<a class="part"  href="../../ch06/1/index.html"><b>6.1</b>What reward would make this policy optimal?</a><a class="part"  href="../../ch06/2/index.html"><b>6.2</b>Which comparisons determine a policy?</a><a class="part"  href="../../ch06/3/index.html"><b>6.3</b>How much does one vote move the logits?</a><a class="part"  href="../../ch06/4/index.html"><b>6.4</b>How do we train from the stored pairs?</a><a class="part" aria-current="page" href="../../ch06/5/index.html"><b>6.5</b>Can a winning answer lose probability?</a><a class="part"  href="../../ch06/6/index.html"><b>6.6</b>What explains the difference from PPO?</a><a class="part"  href="../../ch06/exercises/index.html">Exercises</a><a class="part"  href="../../ch06/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/coverage.html">Open lab 6 ↗</a>
+<a href="#program">Program 6.5</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=191">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch06/5/index.html">
+<div class="eyebrow">Section 6.5</div>
+<h1>Can a winning answer lose probability?</h1>
+<p class="sub">Trace absolute likelihoods beside a rising relative margin.</p>
+<div class="inline section-links">
+<a href="../../labs/coverage.html">Lab 6 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p191" class="sheet">
+<div class="line toolbar"><a href="#p191">Page 165</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=191">PDF ↗</a>
+<button data-zoom="../../sheets/p191.webp" data-title="Page 165 · Can a winning answer lose probability?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 165. Text follows below." src="../../sheets/p191.webp" >
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:44.0365%;top:68.0927%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.15.webp" data-title="Figure 6.15 · How a reply gains ground while losing probability"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.15</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>6.5 Can a winning answer lose probability?
+
+The explanation about Rayleigh scattering beats the ice sentence by two votes to one for the
+child. Did training make it more probable? Follow O and I separately before subtracting.
+
+             Log probability (nats)                    Margin mOI (nats)
+
+      −1                                                0.8
+                                                                     log 2
+      −1.5
+                                                            0.6
+      −2                     O
+                                                            0.4
+      −2.5
+                                                            0.2      −3
+                                                 I
+      −3.5                                          0
+           0      4      8      12     16            0      4      8      12     16
+
+                              DPO updates
+
+Figure 6.15. MEASURED  Both replies lose probability under tree DPO. The ice reply I loses more
+on the log scale. The margin approaches the observed log odds.
+
+
+  step    log O     log I    margin O/I   P(D|H)
+     0  -1.22240  -1.87535     0.000000  0.031346
+     1  -1.36870  -2.20021     0.178571  0.030874
+     4  -1.65037  -2.75553     0.452219  0.030175
+    16  -1.90492  -3.22869     0.670825  0.029654
+    64  -1.92783  -3.27392     0.693143  0.029608
+   256  -1.92783  -3.27393     0.693147  0.029608
+
+
+During the first update the opening logits of O and I move by −1/28 and −3/14. Their
+shared log normalizer cancels exactly from the margin. We can predict the finite change,
+
+               ∆mOI = −1/28 + 3/14 = 5/28 ≃0.178571.
+
+The odds of O against I rise by a factor of exp(5/28), yet pO drops from 0.29452 to 0.25444.
+The log probabilities of O and I fall by 0.14630 and 0.32487 nats respectively. Both lose mass
+to the opening Air. The batch also favors M over O, so this shift agrees with the other votes.
+
+In a separate experiment, Rafailov et al. [38, Sec. 3.5, Fig. 5] plot win rates against the square
+root of the negative mean implicit reward for preferred replies on held-out pairs. A decrease in
+their likelihood alone cannot diagnose a fall in performance.</div></details>
+</section>
+
+<section id="p192" class="sheet">
+<div class="line toolbar"><a href="#p192">Page 166</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=192">PDF ↗</a>
+<button data-zoom="../../sheets/p192.webp" data-title="Page 166 · Can a winning answer lose probability?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 166. Text follows below." src="../../sheets/p192.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.16.webp" data-title="Figure 6.16 · One dissenting vote changes the minimum"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.16</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What if we throw away the minority votes?
+
+Consider the M/O row alone. Replace three wins and one loss by a single win for M. With
+β = 1 the one-vote loss decreases strictly with the margin and has infimum zero. No finite
+pair of positive probabilities attains that infimum.
+
+
+                                                                              3 : 1
+
+          1
+                             log 3
+
+
+
+             .5
+
+
+
+          0                                                                   1 : 0
+            0            1            2            3            4            5
+
+                                       Margin in nats
+
+Figure 6.16. Loss in nats per decisive vote at β = 1. The dashed curve reaches its minimum at log 3.
+The solid curve keeps falling as the predicted preference approaches certainty.
+
+
+  margin   1:0 loss   3:1 loss
+     0.0   0.693147   0.693147
+     1.0   0.313262   0.563262
+     5.0   0.006715   1.256715
+    10.0   0.000045   2.500045
+
+
+Even perfect separation need not make the winner probable. For a constructed policy indexed
+by s &gt; 0, put
+
+          pM = 4e−s,1       pO = 14e−2s,     pI = pD = 12(1 −pM −pO).
+
+Then mMO = s −log(qM/qO) →∞while pM →0. The corresponding one-vote loss tends
+to zero for every fixed β &gt; 0. This example concerns just the one-vote objective.
+
+
+
+   K E Y  I D E A
+
+   In free leaf logits, connectivity alone cannot ensure a finite  fit.  Even a connected
+   two-vertex graph with a single unanimous edge exhibits separation. Conversely, if every
+   observed edge has both outcomes, sending any edge difference to infinity makes its loss
+   diverge. Fix one origin per connected component. Bounded edge differences then bound
+   every coordinate by following paths, so a continuous loss attains a minimum on the
+   resulting compact sublevel set.</div></details>
+</section>
+
+<section id="p193" class="sheet">
+<div class="line toolbar"><a href="#p193">Page 167</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=193">PDF ↗</a>
+<button data-zoom="../../sheets/p193.webp" data-title="Page 167 · Can a winning answer lose probability?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 167. Text follows below." src="../../sheets/p193.webp" loading="lazy">
+<a href="../../ch06/3/index.html#p185" aria-label="How much does one vote move the logits? · PDF page 185" title="How much does one vote move the logits? · PDF page 185" style="left:91.8333%;top:7.6643%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.17.webp" data-title="Figure 6.17 · The unseen logit stays fixed"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.17</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A prediction from four independent logits
+
+Return to all 28 votes. We can test whether the echo probability came from the data by
+changing how we write the policy. First give each complete reply its own offset zi, as in (6.8).
+Call this the flat model. The five-logit tree and these four logits both describe every positive
+distribution on a single menu.
+
+Every pair derivative in the flat model adds opposite quantities to the two compared coordinates.
+With ordinary gradient descent from z = 0, two identities hold after every step,
+
+                       zD = 0,    zM + zO + zI = 0.
+
+If the run reaches the optimal margins, these constraints select one particular solution. Write
+a = (log 6, log 2, 0) and ¯a = log(12)/3. We must have zM,O,I = a −¯a1, so
+
+                                qD
+                 pD =                        ≃0.009929.                  (6.9)
+                       qD + e−¯a(6qM + 2qO + qI)
+
+
+
+             +0.963             −0.135             −0.828                0
+
+
+
+
+
+        M            O                     I           D
+
+
+
+                       Sum remains zero                           Unchanged
+
+Figure 6.17. Predicted offsets in the flat model at the fitted margins. The normalizer changes, so
+fixing the fourth offset does not fix its probability.
+
+The echo offset stays at zero. Its probability nearly halves because the other offsets change the
+normalizer. This prediction assumes plain descent in these coordinates. A parameter-dependent
+preconditioner need not conserve the sum of the other three entries.
+
+For the tree, a single opening logit affects both M and D. An additional softmax decides the
+split between them. We can follow both changes analytically while keeping all 28 votes fixed.</div></details>
+</section>
+
+<section id="p194" class="sheet">
+<div class="line toolbar"><a href="#p194">Page 168</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=194">PDF ↗</a>
+<button data-zoom="../../sheets/p194.webp" data-title="Page 168 · Can a winning answer lose probability?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 168. Text follows below." src="../../sheets/p194.webp" loading="lazy">
+<a href="../../ch06/5/index.html#p194" aria-label="Can a winning answer lose probability? · PDF page 194" title="Can a winning answer lose probability? · PDF page 194" style="left:45.9755%;top:59.8038%;width:4.6799%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.18.webp" data-title="Figure 6.18 · How the two fork logits move together"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.18</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A different constraint in the tree
+
+Let A be the full root logit for H and B the fork logit for M minus the one for D. Then
+p(M  | H) = σ(B), d = p(D  | H) = 1 −σ(B). On the observed three replies, only the
+effective logit
+                      A + log σ(B)
+
+enters comparisons involving M alongside the two other root logits. The common root
+normalizer cancels from every comparison. Both readers have the same reference rows in role
+order. Shared offsets keep their fork probabilities equal at every step, so the same d factors
+out of both gradients.
+
+Write g = ∂L/∂A. Since ∂B log σ(B) = d, the two fork derivatives are dg, −dg. A step of
+size η updates both fork entries, so
+
+                ∆A = −ηg,   ∆B = 2d ∆A.                        (6.10)
+
+
+
+                            d
+                            ∆zM = +0.00784
+
+
+
+     ∆A = 0.25                                  ∆B = 0.01567
+
+
+
+                              ∆zD = −0.00784
+                      −d
+
+Figure 6.18. First full update. Multiply the opening change by d and −d, then subtract the fork
+changes before rounding.
+
+At initialization 2d ≃0.06269. A quarter nat added to A adds only 0.01567 to the log odds
+of continuing cleanly. The relative sizes follow from the choice of coordinates.
+Let F = B +eB −2A. Under continuous gradient flow, d = 1/(1+eB) gives (1+eB)˙B = 2˙A,
+so F  is conserved. For one discrete step, (6.10) gives
+
+                 ∆F = eB e∆B −1 −∆B ≥0.
+
+The inequality is strict whenever the fork moves. In the saved run F increases by 0.00766.
+Treating the continuous invariant as exact at a finite learning rate would miss this difference.</div></details>
+</section>
+
+<section id="p195" class="sheet">
+<div class="line toolbar"><a href="#p195">Page 169</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=195">PDF ↗</a>
+<button data-zoom="../../sheets/p195.webp" data-title="Page 169 · Can a winning answer lose probability?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 169. Text follows below." src="../../sheets/p195.webp" loading="lazy">
+<a href="../../ch03/index.html#p79" aria-label="Learning a reward function · PDF page 79" title="Learning a reward function · PDF page 79" style="left:66.7923%;top:7.7475%;width:1.6295%;height:1.6058%"></a><a href="../../ch06/2/index.html#p181" aria-label="Which comparisons determine a policy? · PDF page 181" title="Which comparisons determine a policy? · PDF page 181" style="left:4.4164%;top:83.1787%;width:3.4862%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-6.19.webp" data-title="Figure 6.19 · Three trajectories for the echo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 6.19</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Put the count assumption inside DPO
+
+ Can we recover the count optimum from the same votes? Replace the free offsets with two
+  coefficients. For leaf i, let fi count the two cues from Chapter 3. Use
+
+                                 qiew⊤fi
+                    pi(w) =                   ,   ∇w log pi = fi −Ep(w)f.
+            Pj qjew⊤fj
+
+ At β = 1 the DPO logit is exactly w⊤(fi −fj). Consequently the empirical loss as a function
+  of w is identical to the Chapter 3 reward fit. No learned coefficient is copied. Since fD = 2fM
+ and fI = 0, the reference-relative margins satisfy mDI = 2mMI.
+
+
+  Listing 6.11. Start at zero offsets with leaf indicators (flat) or cue counts (tied).
+
+19  def flat(c, weights):
+20      basis = [tuple(int(i == j) for j in range(4)) for i in range(4)]
+21      return tilted(c, weights, basis)
+22
+
+23
+24  def tied(c, weights):
+25      return tilted(c, weights, [(1, 0), (0, 1), (0, 0), (2, 0)])
+
+
+                               Probability of a doubled opening pD
+
+             0.14
+                                                                                    Tied
+             0.12
+
+
+             0.08
+
+
+             0.04
+                                                                                       Tree
+
+                                                                                                Flat
+               0
+                0              16             32             48             64
+
+                              DPO updates
+
+  Figure 6.19. MEASURED   All three fits start at q and use the same 28 decisive votes. The curves
+ show the child’s echo probability through the first 64 full-batch updates.
+
+
+    model     loss       M        O        I        D
+    tree  0.5021212 0.7924997 0.1454628 0.0378574 0.0241801
+    flat  0.5021212 0.8040738 0.1475873 0.0384103 0.0099287
+    tied  0.5021212 0.7015164 0.1287629 0.0335112 0.1362096
+
+
+  After 256 updates all three losses round to 0.5021212. The tied fit recovers the count optimum
+  to within 7 × 10−8 in every probability. The other two fits approach different members of
+  (6.6). Even the direction of movement of pD differs between the flat and tree fits. The data
+  left room for all three answers.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 6.5</div>
+<h2>step_05_drift.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch06/01_main-chapter-code/step_05_drift.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Track absolute likelihoods and change only the policy coordinates."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_inverse</span><span class="w"> </span><span class="kn">import</span> <span class="n">softmax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_edges</span><span class="w"> </span><span class="kn">import</span> <span class="n">edges</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_margin</span><span class="w"> </span><span class="kn">import</span> <span class="n">terms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">caches</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">tree</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tilted</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">features</span><span class="p">):</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="p">[</span><span class="n">a</span><span class="o">+</span><span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">x</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span><span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+         <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">logq</span><span class="p">,</span> <span class="n">features</span><span class="p">)]</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">softmax</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="p">[</span><span class="n">fsum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">column</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">features</span><span class="p">)]</span>
+    <span class="n">jac</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">m</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">m</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">mean</span><span class="p">))</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">features</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">p</span><span class="p">,</span> <span class="n">jac</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">flat</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
+    <span class="n">basis</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">==</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">tilted</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="n">basis</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tied</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">tilted</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span>
+
+
+<span class="n">MODELS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tree"</span><span class="p">:</span> <span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"flat"</span><span class="p">:</span> <span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"tied"</span><span class="p">:</span> <span class="p">(</span><span class="n">tied</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">runs</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">fit</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">f</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">n</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="ow">in</span> <span class="n">MODELS</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">saved</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">caches</span><span class="p">(),</span> <span class="n">edges</span><span class="p">()</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">runs</span><span class="p">(</span><span class="n">saved</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">saved</span><span class="p">[</span><span class="s2">"child"</span><span class="p">]</span><span class="o">.</span><span class="n">q</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"step    log O     log I    margin O/I   P(D|H)"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">256</span><span class="p">):</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">o</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">"tree"</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">margin</span> <span class="o">=</span> <span class="n">log</span><span class="p">(</span><span class="n">o</span><span class="o">/</span><span class="n">q</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="n">q</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="k">if</span> <span class="n">k</span> <span class="k">else</span> <span class="mf">0.</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">log</span><span class="p">(</span><span class="n">o</span><span class="p">)</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">log</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="si">:</span><span class="s2">9.5f</span><span class="si">}</span><span class="s2">"</span>
+              <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="n">margin</span><span class="si">:</span><span class="s2">12.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="o">/</span><span class="p">(</span><span class="n">m</span><span class="o">+</span><span class="n">d</span><span class="p">)</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"model     loss       M        O        I        D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">trace</span><span class="p">)</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">trace</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">9.7f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="n">p</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"margin   1:0 loss   3:1 loss"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">margin</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">,</span> <span class="mf">10.</span><span class="p">):</span>
+        <span class="n">single</span> <span class="o">=</span> <span class="n">terms</span><span class="p">(</span><span class="n">margin</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">mixed</span> <span class="o">=</span> <span class="n">terms</span><span class="p">(</span><span class="n">margin</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="mi">4</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">margin</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">single</span><span class="si">:</span><span class="s2">8.6f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">mixed</span><span class="si">:</span><span class="s2">8.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">step    log O     log I    margin O/I   P(D|H)
+   0  -1.22240  -1.87535     0.000000  0.031346
+   1  -1.36870  -2.20021     0.178571  0.030874
+   4  -1.65037  -2.75553     0.452219  0.030175
+  16  -1.90492  -3.22869     0.670825  0.029654
+  64  -1.92783  -3.27392     0.693143  0.029608
+ 256  -1.92783  -3.27393     0.693147  0.029608
+model     loss       M        O        I        D
+tree  0.5021212 0.7924997 0.1454628 0.0378574 0.0241801
+flat  0.5021212 0.8040738 0.1475873 0.0384103 0.0099287
+tied  0.5021212 0.7015164 0.1287629 0.0335112 0.1362096
+margin   1:0 loss   3:1 loss
+   0.0   0.693147   0.693147
+   1.0   0.313262   0.563262
+   5.0   0.006715   1.256715
+  10.0   0.000045   2.500045
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch06/4/index.html"><small>← Section 6.4</small>How do we train from the stored pairs?</a>
+<a href="../../ch06/6/index.html"><small>Section 6.6 →</small>What explains the difference from PPO?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

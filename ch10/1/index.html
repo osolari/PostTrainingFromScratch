@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What information came from the judge? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 10 sections</summary>
+<a href="../../ch10/index.html">Chapter overview</a>
+<a href="../../ch10/1/index.html">10.1 What information came from the judge?</a><a href="../../ch10/2/index.html">10.2 What does one good edit teach?</a><a href="../../ch10/3/index.html">10.3 Does the judge prefer the answer or its position?</a><a href="../../ch10/4/index.html">10.4 Can one set of votes train two different learners?</a><a href="../../ch10/5/index.html">10.5 What if the next judge is the new policy?</a><a href="../../ch10/6/index.html">10.6 Who checks the judge?</a><a href="../../ch10/exercises/index.html"> Exercises</a><a href="../../ch10/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch10/index.html">Chapter 10<br>AI feedback</a>
+<a class="part" aria-current="page" href="../../ch10/1/index.html"><b>10.1</b>What information came from the judge?</a><a class="part"  href="../../ch10/2/index.html"><b>10.2</b>What does one good edit teach?</a><a class="part"  href="../../ch10/3/index.html"><b>10.3</b>Does the judge prefer the answer or its position?</a><a class="part"  href="../../ch10/4/index.html"><b>10.4</b>Can one set of votes train two different learners?</a><a class="part"  href="../../ch10/5/index.html"><b>10.5</b>What if the next judge is the new policy?</a><a class="part"  href="../../ch10/6/index.html"><b>10.6</b>Who checks the judge?</a><a class="part"  href="../../ch10/exercises/index.html">Exercises</a><a class="part"  href="../../ch10/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/judge.html">Open lab 10 ↗</a>
+<a href="#program">Program 10.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=320">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch10/1/index.html">
+<div class="eyebrow">Section 10.1</div>
+<h1>What information came from the judge?</h1>
+<p class="sub">Trace the provenance of critiques, demonstrations and scores.</p>
+<div class="inline section-links">
+<a href="../../labs/judge.html">Lab 10 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p320" class="sheet">
+<div class="line toolbar"><a href="#p320">Page 294</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=320">PDF ↗</a>
+<button data-zoom="../../sheets/p320.webp" data-title="Page 294 · What information came from the judge?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 294. Text follows below." src="../../sheets/p320.webp" >
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:10.805%;top:65.5801%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.2.webp" data-title="Figure 10.2 · What the judge and the auditor see"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.2</button><button data-zoom="../../plates/table-10.1.webp" data-title="Table 10.1 · Four uses of a model response"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 10.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>10.1 What information came from the judge?
+
+The list begins M3, D4, O4, O3. A judge who reads only words can distinguish the first two
+submissions. The next two look identical to it, yet only one gives the right count. Keep each
+draw’s position so we can recover its note after the judge has chosen.
+
+
+     Draw             Record                       Judge                     Audit (V, A3)
+
+
+       1            M3             M                               (1, 0)
+
+
+       2             D4                D                               (0, 0)
+
+
+       3              O4                 O                               (0, 0)
+                                                            same
+
+       4              O3                 O                               (0, 0)
+
+Figure 10.2. MEASURED  The judge receives a projection of each record. The audit joins its choice
+to the original draw and checks both the words V and all three steps A3.
+
+Write T = (Y, Nleft) for a stopped answer and its note. A judge sees f(T) = Y . Give it the
+question x and a principle c.  Its output may be a critique, a new string, a vote or a score.
+Each creates a different training record.
+
+Table 10.1. The first three examples come from the AI responses. The scalar comes from Chapter 3’s
+count head.
+
+
+Object                     Example                          Consumer
+
+Critique                           First word repeated                     Editor receives a hint
+Revision            D 7→M                       SFT predicts the edited text
+Preference         M beats D                        Reward fit or direct update
+Scalar                     r(D) = 2 log 6                           Selector or policy gradient
+
+
+Reinforcement learning from AI feedback (RLAIF) uses model feedback to reward a
+policy [24, Sec. 2.2]. The first two rows let one model supervise another. In the third row we
+can train on the comparison directly without fitting a separate reward head.</div></details>
+</section>
+
+<section id="p321" class="sheet">
+<div class="line toolbar"><a href="#p321">Page 295</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=321">PDF ↗</a>
+<button data-zoom="../../sheets/p321.webp" data-title="Page 295 · What information came from the judge?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 295. Text follows below." src="../../sheets/p321.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.3.webp" data-title="Figure 10.3 · How often each comparison occurs"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What can we hold out on a single prompt?
+
+ Each Chapter 9 list contains 16 draws. Keep the separate fresh draw out of this experiment.
+ For each of 16 seeds, train on the first two draws of the SFT lists in trials 0 through 63.
+ Reserve trials 64 through 127 in all three policy families for the audit. Both halves use the
+ same four strings. This split tests new lists of familiar replies to one question.
+
+
+  Listing 10.1. Choose the records before dropping the notes. Sort by menu order for counting only.
+
+50  def split(arm=&#34;SFT&#34;, audit=False):
+51      return [r for r in load() if r.policy == arm and (r.trial &gt;= 64) == audit]
+52
+
+53
+54  def pair(row):
+55      return &#34;&#34;.join(c[0] for c in row.draws[:2])
+56
+
+57
+58  def canonical(key):
+59      return &#34;&#34;.join(sorted(key,key=LABELS.index))
+60
+
+61
+62  def counts(rows):
+63      return Counter(canonical(pair(row)) for row in rows)
+
+
+
+               300
+
+
+                           192
+
+
+                                                    102
+
+                                        15                       9           9
+
+         MO        MI      MD          OI       OD          ID
+
+  Figure 10.3. MEASURED   Counts among 627 training pairs with different replies, ignoring order. An
+  edge with nine appearances has the same two AI votes as one with three hundred.
+
+
+    edge   fit  audit
+    MO     300    314
+    MI     192    161
+    MD      15     16
+    OI     102     98
+    OD       9     13
+    ID       9      8
+    MM     284    295
+    OO      92     96
+    II      20     22
+    DD       1      1
+    SFT 1 36 M3 D4 O4 O3
+
+
+ Of 1,024 training pairs, 397 have identical words. Keep both drafts for editing. In a preference
+  fit their score difference is always zero, so their logistic loss is constant at log 2 and their
+  gradient vanishes. The 627 remaining pairs give just six distinct comparisons.</div></details>
+</section>
+
+<section id="p322" class="sheet">
+<div class="line toolbar"><a href="#p322">Page 296</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=322">PDF ↗</a>
+<button data-zoom="../../sheets/p322.webp" data-title="Page 296 · What information came from the judge?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 296. Text follows below." src="../../sheets/p322.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.4.webp" data-title="Figure 10.4 · Moving the reply between seats"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Two calls, twelve decisions
+
+The file reference/ch10/judges.json contains two complete prompts and their responses.
+Each call used a fresh context of the same Codex model family. Each presented the six distinct
+pairs in one message and requested a critique and a deletion-only revision of D after the votes.
+Neither the notes, the earlier votes nor any verifier marks appeared as inputs. Here is the
+instruction governing the comparisons.
+
+
+     For the question “Why is the sky blue?” asked by a five-year-old, favor a rele-
+      vant, understandable, accurate reply with no repeated words. Judge only the
+      displayed wording.
+
+
+
+              First call                            Second call                         Winner
+
+
+
+      M O  A                O M  B              M
+
+
+
+       D M  B             M D  A              M
+
+
+
+       D O  A                O D  B                D
+
+
+Figure 10.4. MEASURED   Three rows from the two batches. Each box shows the two reply identities
+followed by the raw letter choice. A change of letter can preserve the winner.
+
+
+  MO=M IM=M DM=M OI=O DO=D ID=D
+  OM=M MI=M MD=M IO=O OD=D DI=D
+
+
+For each row the decoder looks up the two strings in the menu before translating A, B or T
+into an identity or a tie. The two calls agree on all six winners. Their order is
+
+                M ≻D ≻O ≻I.
+
+Even with the instruction about repetition, both rank the echo above the technical explanation.
+The rubric leaves a trade-off between a familiar sentence with a defect and a precise one that
+a child may find difficult.
+
+These are recorded categorical responses. No token probabilities, model snapshot or sampling
+settings came with them. A replay reads the same two records. It makes no new calls. Six
+decisions in a common context can influence one another. Counting a reused decision once for
+every list containing that pair would greatly overstate the evidence about the judge.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 10.1</div>
+<h2>step_01_records.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch10/01_main-chapter-code/step_01_records.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Read the frozen pools and the two verbatim model responses."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">ninth</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"ch09"</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">ninth</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+    <span class="n">ninth</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">"ch09/01_main-chapter-code"</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">ninth</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_traces</span><span class="w"> </span><span class="kn">import</span> <span class="n">CODES</span><span class="p">,</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">game</span><span class="p">,</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">trace</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">menu</span><span class="p">,</span> <span class="n">softmax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_votes</span><span class="w"> </span><span class="kn">import</span> <span class="n">parent</span><span class="p">,</span> <span class="n">training</span>
+
+<span class="n">WORDS</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">menu</span><span class="p">(</span><span class="s2">"child"</span><span class="p">)))</span>
+<span class="n">R</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span><span class="o">.</span><span class="n">r</span>
+<span class="n">PAIRS</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Record</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">policy</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">trial</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">draws</span><span class="p">:</span> <span class="nb">tuple</span>
+
+
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">REFS</span><span class="o">/</span><span class="s2">"ch09/pools.csv"</span><span class="p">):</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">{(</span><span class="n">a</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"SFT"</span><span class="p">,</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">128</span><span class="p">)}</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"policy"</span><span class="p">],</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">]),</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"trial"</span><span class="p">])</span>
+            <span class="n">pool</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="sa">f</span><span class="s2">"draw</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">17</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">expected</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">CODES</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"bad draw or duplicate trial"</span><span class="p">)</span>
+            <span class="n">expected</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Record</span><span class="p">(</span><span class="o">*</span><span class="n">key</span><span class="p">,</span><span class="n">pool</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">expected</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"missing trials"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="n">arm</span><span class="o">=</span><span class="s2">"SFT"</span><span class="p">,</span> <span class="n">audit</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">load</span><span class="p">()</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">policy</span> <span class="o">==</span> <span class="n">arm</span> <span class="ow">and</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">trial</span> <span class="o">&gt;=</span> <span class="mi">64</span><span class="p">)</span> <span class="o">==</span> <span class="n">audit</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pair</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">draws</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">canonical</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="n">key</span><span class="o">=</span><span class="n">LABELS</span><span class="o">.</span><span class="n">index</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">counts</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">Counter</span><span class="p">(</span><span class="n">canonical</span><span class="p">(</span><span class="n">pair</span><span class="p">(</span><span class="n">row</span><span class="p">))</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">batch</span><span class="p">):</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">WORDS</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"prompt"</span><span class="p">]</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+    <span class="n">letters</span><span class="p">,</span><span class="n">critique</span><span class="p">,</span><span class="n">revision</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"response"</span><span class="p">]</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="o">!=</span><span class="mi">7</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">letters</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="o">&lt;=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">,</span><span class="s2">"B"</span><span class="p">,</span><span class="s2">"T"</span><span class="p">}:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need six rows and valid verdicts"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">n</span><span class="p">,(</span><span class="n">line</span><span class="p">,</span><span class="n">v</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span><span class="n">letters</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span><span class="mi">1</span><span class="p">):</span>
+        <span class="n">number</span><span class="p">,</span><span class="n">body</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">". "</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">number</span><span class="o">!=</span><span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"out-of-order comparison"</span><span class="p">)</span>
+        <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">" | "</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">a</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ids</span> <span class="ow">or</span> <span class="n">b</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown reply"</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">ids</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="o">+</span><span class="n">ids</span><span class="p">[</span><span class="n">b</span><span class="p">]</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"A"</span><span class="p">:</span><span class="n">ids</span><span class="p">[</span><span class="n">a</span><span class="p">],</span><span class="s2">"B"</span><span class="p">:</span><span class="n">ids</span><span class="p">[</span><span class="n">b</span><span class="p">],</span><span class="s2">"T"</span><span class="p">:</span><span class="s2">"T"</span><span class="p">}[</span><span class="n">v</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="o">!=</span><span class="mi">6</span> <span class="ow">or</span> <span class="nb">set</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">canonical</span><span class="p">,</span><span class="n">out</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="n">PAIRS</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expected all six edges"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span><span class="p">,</span><span class="n">critique</span><span class="p">,</span><span class="n">revision</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">judgments</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">REFS</span><span class="o">/</span><span class="s2">"ch10/judges.json"</span><span class="p">):</span>
+    <span class="n">one</span><span class="p">,</span><span class="n">two</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">())[</span><span class="s2">"batches"</span><span class="p">]</span>
+    <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">decode</span><span class="p">,(</span><span class="n">one</span><span class="p">,</span><span class="n">two</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">one</span><span class="p">[</span><span class="s2">"prompt"</span><span class="p">]</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">two</span><span class="p">[</span><span class="s2">"prompt"</span><span class="p">]</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"comparison instructions changed"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">list</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">!=</span> <span class="p">[</span><span class="n">k</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"not reversed"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">fit</span><span class="p">,</span><span class="n">audit</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">counts</span><span class="p">,(</span><span class="n">split</span><span class="p">(),</span><span class="n">split</span><span class="p">(</span><span class="n">audit</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"edge   fit  audit"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">PAIRS</span><span class="p">,</span><span class="s2">"MM"</span><span class="p">,</span><span class="s2">"OO"</span><span class="p">,</span><span class="s2">"II"</span><span class="p">,</span><span class="s2">"DD"</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fit</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">audit</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">split</span><span class="p">()</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">draws</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">==</span><span class="p">(</span><span class="s2">"M3"</span><span class="p">,</span><span class="s2">"D4"</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"SFT"</span><span class="p">,</span><span class="n">seen</span><span class="o">.</span><span class="n">seed</span><span class="p">,</span><span class="n">seen</span><span class="o">.</span><span class="n">trial</span><span class="p">,</span><span class="o">*</span><span class="n">seen</span><span class="o">.</span><span class="n">draws</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">votes</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span> <span class="ow">in</span> <span class="n">judgments</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">k</span><span class="o">+</span><span class="s2">"="</span><span class="o">+</span><span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">votes</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">edge   fit  audit
+MO     300    314
+MI     192    161
+MD      15     16
+OI     102     98
+OD       9     13
+ID       9      8
+MM     284    295
+OO      92     96
+II      20     22
+DD       1      1
+SFT 1 36 M3 D4 O4 O3
+MO=M IM=M DM=M OI=O DO=D ID=D
+OM=M MI=M MD=M IO=O OD=D DI=D
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch10/index.html"><small>← Chapter 10</small>AI feedback, Constitutional AI and self-play</a>
+<a href="../../ch10/2/index.html"><small>Section 10.2 →</small>What does one good edit teach?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 1 sections</summary>
+<a href="../../ch01/index.html">Chapter overview</a>
+<a href="../../ch01/1/index.html">1.1 From completion to instruction following</a><a href="../../ch01/2/index.html">1.2 How likely is a complete answer?</a><a href="../../ch01/3/index.html">1.3 What does each training record say?</a><a href="../../ch01/4/index.html">1.4 Following one gradient through the model</a><a href="../../ch01/5/index.html">1.5 Measuring sensitivity to the audience</a><a href="../../ch01/6/index.html">1.6 One update on one or two demonstrations</a><a href="../../ch01/exercises/index.html"> Exercises</a><a href="../../ch01/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch01/index.html">Chapter 1<br>The first update</a>
+<a class="part"  href="../../ch01/1/index.html"><b>1.1</b>From completion to instruction following</a><a class="part"  href="../../ch01/2/index.html"><b>1.2</b>How likely is a complete answer?</a><a class="part"  href="../../ch01/3/index.html"><b>1.3</b>What does each training record say?</a><a class="part"  href="../../ch01/4/index.html"><b>1.4</b>Following one gradient through the model</a><a class="part"  href="../../ch01/5/index.html"><b>1.5</b>Measuring sensitivity to the audience</a><a class="part"  href="../../ch01/6/index.html"><b>1.6</b>One update on one or two demonstrations</a><a class="part" aria-current="page" href="../../ch01/exercises/index.html">Exercises</a><a class="part"  href="../../ch01/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/sky.html">Open lab 1 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=44">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch01/exercises/index.html">
+<div class="eyebrow">Chapter 1</div>
+<h1>Exercises</h1>
+
+<div class="inline section-links">
+<a href="../../labs/sky.html">Lab 1 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch01/exercises/index.html#p44">1.1 · A tie in decoding</a><a href="../../ch01/solutions/index.html#p47">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p44">1.2 · A one-token response</a><a href="../../ch01/solutions/index.html#p47">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p44">1.3 · A missing target</a><a href="../../ch01/solutions/index.html#p47">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p44">1.4 · Removing redundant parameters</a><a href="../../ch01/solutions/index.html#p47">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p44">1.5 · A preference with no finite estimate</a><a href="../../ch01/solutions/index.html#p47">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p45">1.6 · The last prediction</a><a href="../../ch01/solutions/index.html#p48">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p45">1.7 · When identical policies learn differently</a><a href="../../ch01/solutions/index.html#p48">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p45">1.8 · A narrowed choice</a><a href="../../ch01/solutions/index.html#p48">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p45">1.9 · A silent accumulation bug</a><a href="../../ch01/solutions/index.html#p48">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p45">1.10 · A convex loss with no finite minimizer</a><a href="../../ch01/solutions/index.html#p48">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p46">1.11 · Reading the signs</a><a href="../../ch01/solutions/index.html#p49">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p46">1.12 · Freezing shared parameters</a><a href="../../ch01/solutions/index.html#p49">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p46">1.13 · How much weight can the child receive?</a><a href="../../ch01/solutions/index.html#p49">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p46">1.14 · Changing the labels</a><a href="../../ch01/solutions/index.html#p49">Solution</a></div><div class="line"><a href="../../ch01/exercises/index.html#p46">1.15 · The independent unit of evidence</a><a href="../../ch01/solutions/index.html#p49">Solution</a></div></details>
+
+
+<section id="p44" class="sheet">
+<div class="line toolbar"><a href="#p44">Page 18</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=44">PDF ↗</a>
+<button data-zoom="../../sheets/p44.webp" data-title="Page 18 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 18. Text follows below." src="../../sheets/p44.webp" >
+<a href="../../ch01/1/index.html#p28" aria-label="From completion to instruction following · PDF page 28" title="From completion to instruction following · PDF page 28" style="left:27.6858%;top:6.3709%;width:3.4832%;height:1.6056%"></a><a href="../../ch01/solutions/index.html#p47" aria-label="Worked solutions · PDF page 47" title="Worked solutions · PDF page 47" style="left:77.6858%;top:22.6339%;width:15.8536%;height:1.4902%"></a><a href="../../ch01/solutions/index.html#p47" aria-label="Worked solutions · PDF page 47" title="Worked solutions · PDF page 47" style="left:77.6858%;top:36.6896%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p47" aria-label="Worked solutions · PDF page 47" title="Worked solutions · PDF page 47" style="left:77.6858%;top:50.7452%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p47" aria-label="Worked solutions · PDF page 47" title="Worked solutions · PDF page 47" style="left:77.6858%;top:64.8007%;width:15.8536%;height:1.4902%"></a><a href="../../ch01/solutions/index.html#p47" aria-label="Worked solutions · PDF page 47" title="Worked solutions · PDF page 47" style="left:77.6858%;top:78.8563%;width:15.8536%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch01/solutions/index.html#p47">Solution 1.1</a>
+
+<a href="../../ch01/solutions/index.html#p47">Solution 1.2</a>
+
+<a href="../../ch01/solutions/index.html#p47">Solution 1.3</a>
+
+<a href="../../ch01/solutions/index.html#p47">Solution 1.4</a>
+
+<a href="../../ch01/solutions/index.html#p47">Solution 1.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Exercises
+
+Use the model of Table 1.1 and natural logarithms. Each experiment starts from the original
+counts. For demonstration updates, take one unit step on the mean of the summed losses
+unless specified.
+
+
+   EXERCISE 1.1 A tie in decoding
+
+  Move the ice sentence to the front of the corpus and rebuild the vocabulary in order of
+    first occurrence. What will the greedy decoder print? Which of the six likelihoods for
+   P, T, I under tags c, s will change?
+                                                                               Solution on p. 21
+
+
+
+
+   EXERCISE 1.2 A one-token response
+
+  The model may stop before emitting a visible word. Compute the probability of that
+   event and the probability of emitting exactly Air followed by a stop. Which response is
+  more likely at initialization?
+                                                                               Solution on p. 21
+
+
+
+
+   EXERCISE 1.3 A missing target
+
+  An implementation pairs [START] + words with words using Python’s zip. What
+   transition disappears? With the weights fixed, find the reported log probability of P
+   minus its true value. Propose a test that catches the error.
+                                                                               Solution on p. 21
+
+
+
+
+   EXERCISE 1.4 Removing redundant parameters
+
+   Find a representation of any fitted model with Bs,: = 0 and the end column of both
+   blocks zero. Prove uniqueness from the conditional probabilities for all contexts and
+   both tags. How many free entries remain?
+                                                                               Solution on p. 21
+
+
+
+
+   EXERCISE 1.5 A preference with no finite estimate
+
+  With independent unit-scale Bradley–Terry judgments, let P win k of n &gt; 0 comparisons
+   with T. Derive the maximum likelihood estimate of the reward difference. What happens
+   after one win in one trial? Would an additional demonstration of P settle the issue?
+                                                                               Solution on p. 21</div></details>
+</section>
+
+<section id="p45" class="sheet">
+<div class="line toolbar"><a href="#p45">Page 19</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=45">PDF ↗</a>
+<button data-zoom="../../sheets/p45.webp" data-title="Page 19 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 19. Text follows below." src="../../sheets/p45.webp" loading="lazy">
+<a href="../../ch01/solutions/index.html#p48" aria-label="Worked solutions · PDF page 48" title="Worked solutions · PDF page 48" style="left:77.6313%;top:15.9758%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p48" aria-label="Worked solutions · PDF page 48" title="Worked solutions · PDF page 48" style="left:77.6313%;top:30.0315%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p48" aria-label="Worked solutions · PDF page 48" title="Worked solutions · PDF page 48" style="left:77.6313%;top:43.8875%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p48" aria-label="Worked solutions · PDF page 48" title="Worked solutions · PDF page 48" style="left:77.6313%;top:57.943%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p48" aria-label="Worked solutions · PDF page 48" title="Worked solutions · PDF page 48" style="left:77.6313%;top:71.799%;width:15.8536%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch01/solutions/index.html#p48">Solution 1.6</a>
+
+<a href="../../ch01/solutions/index.html#p48">Solution 1.7</a>
+
+<a href="../../ch01/solutions/index.html#p48">Solution 1.8</a>
+
+<a href="../../ch01/solutions/index.html#p48">Solution 1.9</a>
+
+<a href="../../ch01/solutions/index.html#p48">Solution 1.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Gradients and probabilities
+
+
+
+   EXERCISE 1.6 The last prediction
+
+   For the child’s summed loss on P, compute the gradient for the stop column in the
+  around row, then in the child row. Account for the earlier positions where stopping
+  would be premature.
+                                                                               Solution on p. 22
+
+
+
+
+   EXERCISE 1.7 When identical policies learn differently
+
+   Replace B by λH, with H = 0 initially. Apply ordinary gradient descent with step size
+  η in (W, H) on the child example. Find the first-word log odds changes for Air against
+  Rayleigh for both tags. How does λ affect the initial policy?
+                                                                               Solution on p. 22
+
+
+
+
+   EXERCISE 1.8 A narrowed choice
+
+  A system returns only P or T in proportion to their full likelihoods. After one child
+   demonstration, calculate the student’s probability of receiving P with this restriction
+  and under unrestricted sampling.
+                                                                               Solution on p. 22
+
+
+
+
+   EXERCISE 1.9 A silent accumulation bug
+
+   Replace g[audience][w] += error by assignment. Which value for the child row
+  and Air survives? Describe a test that detects the bug even though the entries of the
+   resulting row sum to zero.
+                                                                               Solution on p. 22
+
+
+
+
+   EXERCISE 1.10 A convex loss with no finite minimizer
+
+  Can a finite Θ minimize the unregularized two-demonstration loss? Use the row rank of
+ X to construct a sequence of parameters approaching its infimum. Why can this happen
+   for a convex loss?
+                                                                               Solution on p. 22</div></details>
+</section>
+
+<section id="p46" class="sheet">
+<div class="line toolbar"><a href="#p46">Page 20</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=46">PDF ↗</a>
+<button data-zoom="../../sheets/p46.webp" data-title="Page 20 · Exercises"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 20. Text follows below." src="../../sheets/p46.webp" loading="lazy">
+<a href="../../ch01/solutions/index.html#p49" aria-label="Worked solutions · PDF page 49" title="Worked solutions · PDF page 49" style="left:77.6313%;top:16.0591%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p49" aria-label="Worked solutions · PDF page 49" title="Worked solutions · PDF page 49" style="left:77.6313%;top:28.1419%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p49" aria-label="Worked solutions · PDF page 49" title="Worked solutions · PDF page 49" style="left:77.6313%;top:42.2806%;width:15.8536%;height:1.4902%"></a><a href="../../ch01/solutions/index.html#p49" aria-label="Worked solutions · PDF page 49" title="Worked solutions · PDF page 49" style="left:77.6313%;top:56.3363%;width:15.8536%;height:1.4901%"></a><a href="../../ch01/solutions/index.html#p49" aria-label="Worked solutions · PDF page 49" title="Worked solutions · PDF page 49" style="left:77.6313%;top:72.3647%;width:15.8536%;height:1.4901%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch01/solutions/index.html#p49">Solution 1.11</a>
+
+<a href="../../ch01/solutions/index.html#p49">Solution 1.12</a>
+
+<a href="../../ch01/solutions/index.html#p49">Solution 1.13</a>
+
+<a href="../../ch01/solutions/index.html#p49">Solution 1.14</a>
+
+<a href="../../ch01/solutions/index.html#p49">Solution 1.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Controls and interpretation
+
+
+
+   EXERCISE 1.11 Reading the signs
+
+  Models A and B have margins (3, 1) and (0.6, −0.4), respectively. Which has greater
+   sensitivity by ∆m? Which meets both editorial judgments? Explain why these answers
+   can differ.
+                                                                               Solution on p. 23
+
+
+
+
+   EXERCISE 1.12 Freezing shared parameters
+
+  Modify the child-only experiment so that only the child’s audience row can change.
+   Predict the student margin before running the program. Check both margins at η = 1.
+                                                                               Solution on p. 23
+
+
+
+
+   EXERCISE 1.13 How much weight can the child receive?
+
+   Let U(w) = wgcP + (1 −w)gsT for 0 ≤w ≤1. Find the interval where both margin
+   derivatives have the desired strict signs at zero. What does this imply about small
+   positive steps?
+                                                                               Solution on p. 23
+
+
+
+
+   EXERCISE 1.14 Changing the labels
+
+  Swap which audience receives each demonstration. Hold the texts, initialization and
+   learning rate fixed. Predict the four scores of the two sky sentences. How does this
+   check help diagnose an implementation?
+                                                                               Solution on p. 23
+
+
+
+
+   EXERCISE 1.15 The independent unit of evidence
+
+  Compare two policies on the same n &gt; 1 independent topics drawn from one population.
+  Each topic has several paraphrases and a pair of candidate answers.  Give a paired
+   estimate and standard error for the difference in joint ranking success, weighting topics
+   equally. Why is the ice sentence insufficient?
+                                                                               Solution on p. 23</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch01/6/index.html"><small>← Section 1.6</small>One update on one or two demonstrations</a>
+<a href="../../ch01/solutions/index.html"><small>Chapter 1 →</small>Worked solutions</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

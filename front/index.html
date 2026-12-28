@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover and contents · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" >Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" >Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<a href="../ch01/index.html">Chapter 1 →</a>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="part" aria-current="page" href="../front/index.html">Cover and contents</a><a class="part"  href="../preface/index.html">Preface</a><a class="part"  href="../introduction/index.html">Introduction</a><a class="part"  href="../illustrations/index.html">Figures and tables</a><a class="part"  href="../references/index.html">References</a>
+<a class="toc-title" href="../ch01/index.html">Chapter 1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=1">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="front/index.html">
+<div class="eyebrow">Front matter</div>
+<h1>Cover and contents</h1>
+
+<div class="inline section-links">
+
+
+
+
+
+</div>
+
+
+<section id="p1" class="sheet">
+<div class="line toolbar"><a href="#p1">Cover</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=1">PDF ↗</a>
+<button data-zoom="../sheets/p1.webp" data-title="Page cover · Cover and contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1786" height="2526" alt="Typeset cover. Text follows below." src="../sheets/p1.webp" >
+
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>S A I M R E S E A R C H / T E C H N I C A L B O O K
+
+
+Post-Training from Scratch
+
+
+
+From Supervised Fine-Tuning to Reinforcement Learning and
+Self-Improving Language Models
+
+
+
+Omid Shams Solari
+
+
+sAIm Labs
+
+
+December 2026 • Chapters 1–12
+
+
+
+
+
+How does a language model learn whom it is answering?
+
+
+
+
+
+Train a language model on three sentences. Give it one example of how to explain the blue
+sky to a child. Follow the change through every word of its answer, then ask the same
+question on behalf of a physics student.</div></details>
+</section>
+
+<section id="p2" class="sheet">
+<div class="line toolbar"><a href="#p2">Page i</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=2">PDF ↗</a>
+<button data-zoom="../sheets/p2.webp" data-title="Page i · Cover and contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page i. Text follows below." src="../sheets/p2.webp" loading="lazy">
+<a href="../preface/index.html#p5" aria-label="Preface · PDF page 5" title="Preface · PDF page 5" style="left:3.5812%;top:21.3971%;width:7.951%;height:1.224%"></a><a href="../introduction/index.html#p6" aria-label="Introduction · PDF page 6" title="Introduction · PDF page 6" style="left:3.5812%;top:24.5063%;width:12.7107%;height:1.224%"></a><a href="../introduction/index.html#p7" aria-label="Introduction · PDF page 7" title="Introduction · PDF page 7" style="left:6.8512%;top:26.2471%;width:29.7753%;height:1.4901%"></a><a href="../introduction/index.html#p10" aria-label="Introduction · PDF page 10" title="Introduction · PDF page 10" style="left:6.8512%;top:27.9878%;width:48.1359%;height:1.4901%"></a><a href="../introduction/index.html#p12" aria-label="Introduction · PDF page 12" title="Introduction · PDF page 12" style="left:6.8512%;top:29.7286%;width:34.4442%;height:1.4901%"></a><a href="../introduction/index.html#p14" aria-label="Introduction · PDF page 14" title="Introduction · PDF page 14" style="left:6.8512%;top:31.4692%;width:40.5118%;height:1.4901%"></a><a href="../introduction/index.html#p15" aria-label="Introduction · PDF page 15" title="Introduction · PDF page 15" style="left:6.8512%;top:33.21%;width:25.4698%;height:1.4901%"></a><a href="../introduction/index.html#p16" aria-label="Introduction · PDF page 16" title="Introduction · PDF page 16" style="left:6.8512%;top:34.9507%;width:28.546%;height:1.4901%"></a><a href="../illustrations/index.html#p17" aria-label="Figures and tables · PDF page 17" title="Figures and tables · PDF page 17" style="left:3.5812%;top:38.0599%;width:18.6217%;height:1.4901%"></a><a href="../ch01/index.html#p27" aria-label="What changes when we post-train a language model? · PDF page 27" title="What changes when we post-train a language model? · PDF page 27" style="left:3.5812%;top:41.1691%;width:57.2829%;height:1.4901%"></a><a href="../ch01/1/index.html#p28" aria-label="From completion to instruction following · PDF page 28" title="From completion to instruction following · PDF page 28" style="left:6.8512%;top:42.9099%;width:42.6011%;height:1.4901%"></a><a href="../ch01/2/index.html#p31" aria-label="How likely is a complete answer? · PDF page 31" title="How likely is a complete answer? · PDF page 31" style="left:6.8512%;top:44.6505%;width:35.4372%;height:1.4901%"></a><a href="../ch01/3/index.html#p33" aria-label="What does each training record say? · PDF page 33" title="What does each training record say? · PDF page 33" style="left:6.8512%;top:46.3913%;width:38.5987%;height:1.4901%"></a><a href="../ch01/4/index.html#p34" aria-label="Following one gradient through the model · PDF page 34" title="Following one gradient through the model · PDF page 34" style="left:6.8512%;top:48.132%;width:43.7212%;height:1.4901%"></a><a href="../ch01/5/index.html#p38" aria-label="Measuring sensitivity to the audience · PDF page 38" title="Measuring sensitivity to the audience · PDF page 38" style="left:6.8512%;top:49.8727%;width:39.1917%;height:1.4902%"></a><a href="../ch01/6/index.html#p40" aria-label="One update on one or two demonstrations · PDF page 40" title="One update on one or two demonstrations · PDF page 40" style="left:6.8512%;top:51.6135%;width:43.9939%;height:1.4901%"></a><a href="../ch01/exercises/index.html#p44" aria-label="Exercises · PDF page 44" title="Exercises · PDF page 44" style="left:6.8512%;top:53.3541%;width:8.5869%;height:1.224%"></a><a href="../ch01/solutions/index.html#p47" aria-label="Worked solutions · PDF page 47" title="Worked solutions · PDF page 47" style="left:6.8512%;top:55.0949%;width:15.9685%;height:1.224%"></a><a href="../ch02/index.html#p50" aria-label="Supervised fine-tuning from scratch · PDF page 50" title="Supervised fine-tuning from scratch · PDF page 50" style="left:3.5812%;top:58.2041%;width:39.244%;height:1.4901%"></a><a href="../ch02/1/index.html#p51" aria-label="What counts as a new example? · PDF page 51" title="What counts as a new example? · PDF page 51" style="left:6.8512%;top:59.9448%;width:34.8503%;height:1.4902%"></a><a href="../ch02/2/index.html#p53" aria-label="Which token supplies the label? · PDF page 53" title="Which token supplies the label? · PDF page 53" style="left:6.8512%;top:61.6856%;width:34.2508%;height:1.4901%"></a><a href="../ch02/3/index.html#p56" aria-label="Who gets equal weight? · PDF page 56" title="Who gets equal weight? · PDF page 56" style="left:6.8512%;top:63.4262%;width:27.2265%;height:1.4901%"></a><a href="../ch02/4/index.html#p60" aria-label="Training a policy we can recover · PDF page 60" title="Training a policy we can recover · PDF page 60" style="left:6.8512%;top:65.167%;width:34.8606%;height:1.4901%"></a><a href="../ch02/5/index.html#p63" aria-label="Which changes can a low-rank adapter learn? · PDF page 63" title="Which changes can a low-rank adapter learn? · PDF page 63" style="left:6.8512%;top:66.9077%;width:46.8405%;height:1.4901%"></a><a href="../ch02/6/index.html#p69" aria-label="How much did the demonstrations teach? · PDF page 69" title="How much did the demonstrations teach? · PDF page 69" style="left:6.8512%;top:68.6485%;width:43.5033%;height:1.224%"></a><a href="../ch02/exercises/index.html#p73" aria-label="Exercises · PDF page 73" title="Exercises · PDF page 73" style="left:6.8512%;top:70.3891%;width:8.5869%;height:1.224%"></a><a href="../ch02/solutions/index.html#p76" aria-label="Worked solutions · PDF page 76" title="Worked solutions · PDF page 76" style="left:6.8512%;top:72.1299%;width:15.9685%;height:1.224%"></a><a href="../ch03/index.html#p79" aria-label="Learning a reward function · PDF page 79" title="Learning a reward function · PDF page 79" style="left:3.5812%;top:75.2392%;width:30.4203%;height:1.4901%"></a><a href="../ch03/1/index.html#p80" aria-label="What did the reader choose? · PDF page 80" title="What did the reader choose? · PDF page 80" style="left:6.8512%;top:76.9798%;width:31.7015%;height:1.224%"></a><a href="../ch03/2/index.html#p82" aria-label="From comparisons to a ranking · PDF page 82" title="From comparisons to a ranking · PDF page 82" style="left:6.8512%;top:78.7206%;width:33.8083%;height:1.4901%"></a><a href="../ch03/3/index.html#p86" aria-label="Fitting a two-parameter reward model · PDF page 86" title="Fitting a two-parameter reward model · PDF page 86" style="left:6.8512%;top:80.4613%;width:40.0578%;height:1.4901%"></a><a href="../ch03/4/index.html#p90" aria-label="What changes when we reverse a pair? · PDF page 90" title="What changes when we reverse a pair? · PDF page 90" style="left:6.8512%;top:82.2019%;width:40.7545%;height:1.4903%"></a><a href="../ch03/5/index.html#p92" aria-label="Does the scorer generalize to new pairs? · PDF page 92" title="Does the scorer generalize to new pairs? · PDF page 92" style="left:6.8512%;top:83.9427%;width:42.1862%;height:1.4901%"></a><a href="../ch03/6/index.html#p95" aria-label="How many candidates should we draw? · PDF page 95" title="How many candidates should we draw? · PDF page 95" style="left:6.8512%;top:85.6834%;width:41.2142%;height:1.4902%"></a><a href="../ch03/exercises/index.html#p105" aria-label="Exercises · PDF page 105" title="Exercises · PDF page 105" style="left:6.8512%;top:87.4242%;width:8.5869%;height:1.224%"></a><a href="../ch03/solutions/index.html#p108" aria-label="Worked solutions · PDF page 108" title="Worked solutions · PDF page 108" style="left:6.8512%;top:89.1648%;width:15.9685%;height:1.224%"></a>
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>F R O N T M AT T E R
+
+Contents
+
+
+
+
+
+Preface                                                                                                     iv
+
+Introduction                                                                         v
+  A map of post-training methods   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    vi
+  Two experiments and two meanings of improvement    .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    ix
+  How much should the policy change? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .    xi
+   Which model supplies the next training set?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   xiii
+   Which model are we using?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   xiv
+   One answer, three probabilities  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   xv
+
+Figures and tables                                                                              xvi
+
+1 What changes when we post-train a language model?                             1
+    1.1  From completion to instruction following .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   2
+    1.2  How likely is a complete answer?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   5
+    1.3  What does each training record say?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   7
+    1.4  Following one gradient through the model  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .   8
+    1.5  Measuring sensitivity to the audience .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  12
+    1.6  One update on one or two demonstrations  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  14
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  18
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  21
+
+2  Supervised fine-tuning from scratch                                           24
+    2.1  What counts as a new example?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  25
+    2.2  Which token supplies the label? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  27
+    2.3 Who gets equal weight?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  30
+    2.4  Training a policy we can recover   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  34
+    2.5  Which changes can a low-rank adapter learn?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  37
+    2.6  How much did the demonstrations teach?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  43
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  47
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  50
+
+3  Learning a reward function                                                  53
+    3.1  What did the reader choose?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  54
+    3.2  From comparisons to a ranking  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  56
+    3.3   Fitting a two-parameter reward model   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  60
+    3.4  What changes when we reverse a pair?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  64
+    3.5  Does the scorer generalize to new pairs?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  66
+    3.6  How many candidates should we draw? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  69
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  79
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  82</div></details>
+</section>
+
+<section id="p3" class="sheet">
+<div class="line toolbar"><a href="#p3">Page ii</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=3">PDF ↗</a>
+<button data-zoom="../sheets/p3.webp" data-title="Page ii · Cover and contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page ii. Text follows below." src="../sheets/p3.webp" loading="lazy">
+<a href="../ch04/index.html#p111" aria-label="Reinforcement learning for language models · PDF page 111" title="Reinforcement learning for language models · PDF page 111" style="left:3.5812%;top:2.5056%;width:47.5081%;height:1.4901%"></a><a href="../ch04/1/index.html#p112" aria-label="Two decisions inside one reply · PDF page 112" title="Two decisions inside one reply · PDF page 112" style="left:6.8512%;top:4.2464%;width:32.9289%;height:1.4901%"></a><a href="../ch04/2/index.html#p115" aria-label="Differentiating an expectation over words · PDF page 115" title="Differentiating an expectation over words · PDF page 115" style="left:6.8512%;top:5.9871%;width:43.0188%;height:1.4901%"></a><a href="../ch04/3/index.html#p118" aria-label="Credit relative to the alternatives · PDF page 118" title="Credit relative to the alternatives · PDF page 118" style="left:6.8512%;top:7.7279%;width:35.5827%;height:1.224%"></a><a href="../ch04/4/index.html#p122" aria-label="How far should credit travel? · PDF page 122" title="How far should credit travel? · PDF page 122" style="left:6.8512%;top:9.4685%;width:31.8646%;height:1.224%"></a><a href="../ch04/5/index.html#p126" aria-label="The price of changing a policy · PDF page 126" title="The price of changing a policy · PDF page 126" style="left:6.8512%;top:11.2092%;width:33.0499%;height:1.4902%"></a><a href="../ch04/6/index.html#p131" aria-label="Two tests against exact answers · PDF page 131" title="Two tests against exact answers · PDF page 131" style="left:6.8512%;top:12.95%;width:34.7212%;height:1.4901%"></a><a href="../ch04/exercises/index.html#p135" aria-label="Exercises · PDF page 135" title="Exercises · PDF page 135" style="left:6.8512%;top:14.6907%;width:8.5869%;height:1.224%"></a><a href="../ch04/solutions/index.html#p138" aria-label="Worked solutions · PDF page 138" title="Worked solutions · PDF page 138" style="left:6.8512%;top:16.4315%;width:15.9685%;height:1.224%"></a><a href="../ch05/index.html#p141" aria-label="Reinforcement learning from human feedback with PPO · PDF page 141" title="Reinforcement learning from human feedback with PPO · PDF page 141" style="left:3.5812%;top:19.5407%;width:59.8475%;height:1.4901%"></a><a href="../ch05/1/index.html#p142" aria-label="Which policy generated the data? · PDF page 142" title="Which policy generated the data? · PDF page 142" style="left:6.8512%;top:21.2813%;width:36.0978%;height:1.4902%"></a><a href="../ch05/2/index.html#p145" aria-label="What must a rollout remember? · PDF page 145" title="What must a rollout remember? · PDF page 145" style="left:6.8512%;top:23.0221%;width:34.7595%;height:1.224%"></a><a href="../ch05/3/index.html#p148" aria-label="What should the critic predict? · PDF page 148" title="What should the critic predict? · PDF page 148" style="left:6.8512%;top:24.7628%;width:33.7059%;height:1.4901%"></a><a href="../ch05/4/index.html#p151" aria-label="What clipping can guarantee · PDF page 151" title="What clipping can guarantee · PDF page 151" style="left:6.8512%;top:26.5036%;width:31.5381%;height:1.4901%"></a><a href="../ch05/5/index.html#p156" aria-label="Training on a batch more than once · PDF page 156" title="Training on a batch more than once · PDF page 156" style="left:6.8512%;top:28.2442%;width:38.2516%;height:1.4901%"></a><a href="../ch05/6/index.html#p162" aria-label="What did the child gain? · PDF page 162" title="What did the child gain? · PDF page 162" style="left:6.8512%;top:29.985%;width:28.0077%;height:1.4901%"></a><a href="../ch05/exercises/index.html#p168" aria-label="Exercises · PDF page 168" title="Exercises · PDF page 168" style="left:6.8512%;top:31.7257%;width:8.5869%;height:1.224%"></a><a href="../ch05/solutions/index.html#p171" aria-label="Worked solutions · PDF page 171" title="Worked solutions · PDF page 171" style="left:6.8512%;top:33.4665%;width:15.9685%;height:1.224%"></a><a href="../ch06/index.html#p174" aria-label="Direct preference optimization · PDF page 174" title="Direct preference optimization · PDF page 174" style="left:3.5812%;top:36.5757%;width:34.0748%;height:1.4901%"></a><a href="../ch06/1/index.html#p175" aria-label="What reward would make this policy optimal? · PDF page 175" title="What reward would make this policy optimal? · PDF page 175" style="left:6.8512%;top:38.3163%;width:47.1917%;height:1.4901%"></a><a href="../ch06/2/index.html#p178" aria-label="Which comparisons determine a policy? · PDF page 178" title="Which comparisons determine a policy? · PDF page 178" style="left:6.8512%;top:40.0571%;width:41.4267%;height:1.4901%"></a><a href="../ch06/3/index.html#p182" aria-label="How much does one vote move the logits? · PDF page 182" title="How much does one vote move the logits? · PDF page 182" style="left:6.8512%;top:41.7978%;width:44.2239%;height:1.4901%"></a><a href="../ch06/4/index.html#p186" aria-label="How do we train from the stored pairs? · PDF page 186" title="How do we train from the stored pairs? · PDF page 186" style="left:6.8512%;top:43.5385%;width:41.3536%;height:1.4902%"></a><a href="../ch06/5/index.html#p191" aria-label="Can a winning answer lose probability? · PDF page 191" title="Can a winning answer lose probability? · PDF page 191" style="left:6.8512%;top:45.2793%;width:40.7904%;height:1.4901%"></a><a href="../ch06/6/index.html#p196" aria-label="What explains the difference from PPO? · PDF page 196" title="What explains the difference from PPO? · PDF page 196" style="left:6.8512%;top:47.0199%;width:42.3532%;height:1.4902%"></a><a href="../ch06/exercises/index.html#p204" aria-label="Exercises · PDF page 204" title="Exercises · PDF page 204" style="left:6.8512%;top:48.7607%;width:8.5869%;height:1.224%"></a><a href="../ch06/solutions/index.html#p207" aria-label="Worked solutions · PDF page 207" title="Worked solutions · PDF page 207" style="left:6.8512%;top:50.5014%;width:15.9685%;height:1.224%"></a><a href="../ch07/index.html#p210" aria-label="Reinforcement learning without a critic · PDF page 210" title="Reinforcement learning without a critic · PDF page 210" style="left:3.5812%;top:53.6106%;width:42.7282%;height:1.4902%"></a><a href="../ch07/1/index.html#p211" aria-label="What is the score of a whole answer? · PDF page 211" title="What is the score of a whole answer? · PDF page 211" style="left:6.8512%;top:55.3514%;width:39.4223%;height:1.224%"></a><a href="../ch07/2/index.html#p214" aria-label="Where can we get a baseline? · PDF page 214" title="Where can we get a baseline? · PDF page 214" style="left:6.8512%;top:57.092%;width:32.4282%;height:1.4901%"></a><a href="../ch07/3/index.html#p217" aria-label="Can seven replies judge the eighth? · PDF page 217" title="Can seven replies judge the eighth? · PDF page 217" style="left:6.8512%;top:58.8328%;width:37.6656%;height:1.4901%"></a><a href="../ch07/4/index.html#p222" aria-label="What changes when we standardize a group? · PDF page 222" title="What changes when we standardize a group? · PDF page 222" style="left:6.8512%;top:60.5735%;width:46.4742%;height:1.4901%"></a><a href="../ch07/5/index.html#p228" aria-label="What do six correct radii teach us? · PDF page 228" title="What do six correct radii teach us? · PDF page 228" style="left:6.8512%;top:62.3143%;width:37.3696%;height:1.224%"></a><a href="../ch07/6/index.html#p231" aria-label="What do 512 new replies buy us? · PDF page 231" title="What do 512 new replies buy us? · PDF page 231" style="left:6.8512%;top:64.0549%;width:35.7346%;height:1.4901%"></a><a href="../ch07/exercises/index.html#p239" aria-label="Exercises · PDF page 239" title="Exercises · PDF page 239" style="left:6.8512%;top:65.7956%;width:8.5869%;height:1.224%"></a><a href="../ch07/solutions/index.html#p242" aria-label="Worked solutions · PDF page 242" title="Worked solutions · PDF page 242" style="left:6.8512%;top:67.5364%;width:15.9685%;height:1.224%"></a><a href="../ch08/index.html#p245" aria-label="Reinforcement learning with verifiable rewards · PDF page 245" title="Reinforcement learning with verifiable rewards · PDF page 245" style="left:3.5812%;top:70.6456%;width:49.7455%;height:1.4901%"></a><a href="../ch08/1/index.html#p246" aria-label="What can we certify about the sky answer? · PDF page 246" title="What can we certify about the sky answer? · PDF page 246" style="left:6.8512%;top:72.3863%;width:44.8663%;height:1.4902%"></a><a href="../ch08/2/index.html#p250" aria-label="Which number counts as the answer? · PDF page 250" title="Which number counts as the answer? · PDF page 250" style="left:6.8512%;top:74.1271%;width:39.5495%;height:1.224%"></a><a href="../ch08/3/index.html#p253" aria-label="How small is a format bonus? · PDF page 253" title="How small is a format bonus? · PDF page 253" style="left:6.8512%;top:75.8677%;width:32.6094%;height:1.224%"></a><a href="../ch08/4/index.html#p256" aria-label="When does a group teach us anything? · PDF page 256" title="When does a group teach us anything? · PDF page 256" style="left:6.8512%;top:77.6085%;width:41.0149%;height:1.4901%"></a><a href="../ch08/5/index.html#p261" aria-label="How do we change just the scorer? · PDF page 261" title="How do we change just the scorer? · PDF page 261" style="left:6.8512%;top:79.3492%;width:37.3508%;height:1.4901%"></a><a href="../ch08/6/index.html#p265" aria-label="Which policy would we choose? · PDF page 265" title="Which policy would we choose? · PDF page 265" style="left:6.8512%;top:81.09%;width:34.2085%;height:1.4901%"></a><a href="../ch08/exercises/index.html#p275" aria-label="Exercises · PDF page 275" title="Exercises · PDF page 275" style="left:6.8512%;top:82.8306%;width:8.5869%;height:1.224%"></a><a href="../ch08/solutions/index.html#p278" aria-label="Worked solutions · PDF page 278" title="Worked solutions · PDF page 278" style="left:6.8512%;top:84.5714%;width:15.9685%;height:1.224%"></a>
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>4  Reinforcement learning for language models                                    85
+    4.1  Two decisions inside one reply   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  86
+    4.2   Differentiating an expectation over words    .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  89
+    4.3  Credit relative to the alternatives  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  92
+    4.4  How far should credit travel?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  96
+    4.5  The price of changing a policy   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 100
+    4.6  Two tests against exact answers   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 105
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 109
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 112
+
+5  Reinforcement learning from human feedback with PPO                         115
+    5.1  Which policy generated the data? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 116
+    5.2  What must a rollout remember?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 119
+    5.3  What should the critic predict?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 122
+    5.4  What clipping can guarantee   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 125
+    5.5  Training on a batch more than once   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 130
+    5.6  What did the child gain?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 136
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 142
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 145
+
+6  Direct preference optimization                                              148
+    6.1  What reward would make this policy optimal?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 149
+    6.2  Which comparisons determine a policy?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 152
+    6.3  How much does one vote move the logits?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 156
+    6.4  How do we train from the stored pairs?    .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 160
+    6.5  Can a winning answer lose probability?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 165
+    6.6  What explains the difference from PPO?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 170
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 178
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 181
+
+7  Reinforcement learning without a critic                                       184
+    7.1  What is the score of a whole answer? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 185
+    7.2  Where can we get a baseline? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 188
+    7.3  Can seven replies judge the eighth? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 191
+    7.4  What changes when we standardize a group?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 196
+    7.5  What do six correct radii teach us?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 202
+    7.6  What do 512 new replies buy us?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 205
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 213
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 216
+
+8  Reinforcement learning with verifiable rewards                                 219
+    8.1  What can we certify about the sky answer?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 220
+    8.2  Which number counts as the answer? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 224
+    8.3  How small is a format bonus? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 227
+    8.4  When does a group teach us anything? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 230
+    8.5  How do we change just the scorer?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 235
+    8.6  Which policy would we choose? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 239
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 249
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 252</div></details>
+</section>
+
+<section id="p4" class="sheet">
+<div class="line toolbar"><a href="#p4">Page iii</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=4">PDF ↗</a>
+<button data-zoom="../sheets/p4.webp" data-title="Page iii · Cover and contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page iii. Text follows below." src="../sheets/p4.webp" loading="lazy">
+<a href="../ch09/index.html#p281" aria-label="Process supervision, search and inference-time compute · PDF page 281" title="Process supervision, search and inference-time compute · PDF page 281" style="left:3.5812%;top:2.5056%;width:59.4963%;height:1.4901%"></a><a href="../ch09/1/index.html#p282" aria-label="Where was the first mistake? · PDF page 282" title="Where was the first mistake? · PDF page 282" style="left:6.8512%;top:4.2464%;width:31.7801%;height:1.224%"></a><a href="../ch09/2/index.html#p285" aria-label="Can a good ending certify an earlier step? · PDF page 285" title="Can a good ending certify an earlier step? · PDF page 285" style="left:6.8512%;top:5.9871%;width:43.6667%;height:1.4901%"></a><a href="../ch09/3/index.html#p289" aria-label="How do three local scores become one ranking? · PDF page 289" title="How do three local scores become one ranking? · PDF page 289" style="left:6.8512%;top:7.7279%;width:48.8565%;height:1.4901%"></a><a href="../ch09/4/index.html#p294" aria-label="Which attempts should we keep exploring? · PDF page 294" title="Which attempts should we keep exploring? · PDF page 294" style="left:6.8512%;top:9.4685%;width:44.3092%;height:1.4901%"></a><a href="../ch09/5/index.html#p299" aria-label="What can we buy with another prediction? · PDF page 299" title="What can we buy with another prediction? · PDF page 299" style="left:6.8512%;top:11.2092%;width:44.291%;height:1.4902%"></a><a href="../ch09/6/index.html#p304" aria-label="Did the policy improve, or did search help? · PDF page 304" title="Did the policy improve, or did search help? · PDF page 304" style="left:6.8512%;top:12.95%;width:44.6175%;height:1.4901%"></a><a href="../ch09/exercises/index.html#p313" aria-label="Exercises · PDF page 313" title="Exercises · PDF page 313" style="left:6.8512%;top:14.6907%;width:8.5869%;height:1.224%"></a><a href="../ch09/solutions/index.html#p316" aria-label="Worked solutions · PDF page 316" title="Worked solutions · PDF page 316" style="left:6.8512%;top:16.4315%;width:15.9685%;height:1.224%"></a><a href="../ch10/index.html#p319" aria-label="AI feedback, Constitutional AI and self-play · PDF page 319" title="AI feedback, Constitutional AI and self-play · PDF page 319" style="left:3.5812%;top:19.5407%;width:47.3429%;height:1.4901%"></a><a href="../ch10/1/index.html#p320" aria-label="What information came from the judge? · PDF page 320" title="What information came from the judge? · PDF page 320" style="left:6.8512%;top:21.2813%;width:42.1473%;height:1.4902%"></a><a href="../ch10/2/index.html#p323" aria-label="What does one good edit teach? · PDF page 323" title="What does one good edit teach? · PDF page 323" style="left:6.8512%;top:23.0221%;width:35.1169%;height:1.4901%"></a><a href="../ch10/3/index.html#p327" aria-label="Does the judge prefer the answer or its position? · PDF page 327" title="Does the judge prefer the answer or its position? · PDF page 327" style="left:6.8512%;top:24.7628%;width:49.8678%;height:1.4901%"></a><a href="../ch10/4/index.html#p332" aria-label="Can one set of votes train two different learners? · PDF page 332" title="Can one set of votes train two different learners? · PDF page 332" style="left:6.8512%;top:26.5036%;width:49.9646%;height:1.224%"></a><a href="../ch10/5/index.html#p337" aria-label="What if the next judge is the new policy? · PDF page 337" title="What if the next judge is the new policy? · PDF page 337" style="left:6.8512%;top:28.2442%;width:43.1768%;height:1.4901%"></a><a href="../ch10/6/index.html#p344" aria-label="Who checks the judge? · PDF page 344" title="Who checks the judge? · PDF page 344" style="left:6.8512%;top:29.985%;width:26.542%;height:1.4901%"></a><a href="../ch10/exercises/index.html#p351" aria-label="Exercises · PDF page 351" title="Exercises · PDF page 351" style="left:6.8512%;top:31.7257%;width:8.5869%;height:1.224%"></a><a href="../ch10/solutions/index.html#p354" aria-label="Worked solutions · PDF page 354" title="Worked solutions · PDF page 354" style="left:6.8512%;top:33.4665%;width:15.9685%;height:1.224%"></a><a href="../ch11/index.html#p357" aria-label="Building a complete post-training pipeline · PDF page 357" title="Building a complete post-training pipeline · PDF page 357" style="left:3.5812%;top:36.5757%;width:45.5521%;height:1.4901%"></a><a href="../ch11/1/index.html#p358" aria-label="Which checkpoint taught the student? · PDF page 358" title="Which checkpoint taught the student? · PDF page 358" style="left:6.8512%;top:38.3163%;width:40.5002%;height:1.4901%"></a><a href="../ch11/2/index.html#p362" aria-label="What does a filter teach? · PDF page 362" title="What does a filter teach? · PDF page 362" style="left:6.8512%;top:40.0571%;width:28.5223%;height:1.224%"></a><a href="../ch11/3/index.html#p367" aria-label="What can a teacher transfer? · PDF page 367" title="What can a teacher transfer? · PDF page 367" style="left:6.8512%;top:41.7978%;width:32.0284%;height:1.224%"></a><a href="../ch11/4/index.html#p373" aria-label="Which gains survive a change of parent? · PDF page 373" title="Which gains survive a change of parent? · PDF page 373" style="left:6.8512%;top:43.5385%;width:42.2383%;height:1.4902%"></a><a href="../ch11/5/index.html#p377" aria-label="How do we read a production recipe? · PDF page 377" title="How do we read a production recipe? · PDF page 377" style="left:6.8512%;top:45.2793%;width:39.5188%;height:1.4901%"></a><a href="../ch11/6/index.html#p382" aria-label="What can the student do alone? · PDF page 382" title="What can the student do alone? · PDF page 382" style="left:6.8512%;top:47.0199%;width:34.7838%;height:1.224%"></a><a href="../ch11/exercises/index.html#p388" aria-label="Exercises · PDF page 388" title="Exercises · PDF page 388" style="left:6.8512%;top:48.7607%;width:8.5869%;height:1.224%"></a><a href="../ch11/solutions/index.html#p391" aria-label="Worked solutions · PDF page 391" title="Worked solutions · PDF page 391" style="left:6.8512%;top:50.5014%;width:15.9685%;height:1.224%"></a><a href="../ch12/index.html#p394" aria-label="What actually improves a language model? · PDF page 394" title="What actually improves a language model? · PDF page 394" style="left:3.5812%;top:53.6106%;width:46.6354%;height:1.4902%"></a><a href="../ch12/1/index.html#p395" aria-label="What exactly should improve? · PDF page 395" title="What exactly should improve? · PDF page 395" style="left:6.8512%;top:55.3514%;width:32.8339%;height:1.4901%"></a><a href="../ch12/2/index.html#p399" aria-label="How certain is a four-point gain? · PDF page 399" title="How certain is a four-point gain? · PDF page 399" style="left:6.8512%;top:57.092%;width:35.5947%;height:1.4901%"></a><a href="../ch12/3/index.html#p405" aria-label="When does a better policy give a worse answer? · PDF page 405" title="When does a better policy give a worse answer? · PDF page 405" style="left:6.8512%;top:58.8328%;width:49.1295%;height:1.4901%"></a><a href="../ch12/4/index.html#p411" aria-label="When is it worth training? · PDF page 411" title="When is it worth training? · PDF page 411" style="left:6.8512%;top:60.5735%;width:29.3094%;height:1.4901%"></a><a href="../ch12/5/index.html#p415" aria-label="Did the model learn something new? · PDF page 415" title="Did the model learn something new? · PDF page 415" style="left:6.8512%;top:62.3143%;width:38.9254%;height:1.4901%"></a><a href="../ch12/6/index.html#p422" aria-label="Which change would we keep? · PDF page 422" title="Which change would we keep? · PDF page 422" style="left:6.8512%;top:64.0549%;width:33.1729%;height:1.4901%"></a><a href="../ch12/exercises/index.html#p429" aria-label="Exercises · PDF page 429" title="Exercises · PDF page 429" style="left:6.8512%;top:65.7956%;width:8.5869%;height:1.224%"></a><a href="../ch12/solutions/index.html#p432" aria-label="Worked solutions · PDF page 432" title="Worked solutions · PDF page 432" style="left:6.8512%;top:67.5364%;width:15.9685%;height:1.224%"></a><a href="../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:3.5812%;top:70.6456%;width:11.1775%;height:1.224%"></a>
+</div>
+<div class="inline under">
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>9  Process supervision, search and inference-time compute                         255
+    9.1  Where was the first mistake?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 256
+    9.2  Can a good ending certify an earlier step?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 259
+    9.3  How do three local scores become one ranking?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 263
+    9.4  Which attempts should we keep exploring? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 268
+    9.5  What can we buy with another prediction? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 273
+    9.6  Did the policy improve, or did search help? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 278
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 287
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 290
+
+10 AI feedback, Constitutional AI and self-play                                   293
+   10.1 What information came from the judge?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 294
+   10.2 What does one good edit teach?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 297
+   10.3 Does the judge prefer the answer or its position?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 301
+   10.4 Can one set of votes train two different learners?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 306
+   10.5 What if the next judge is the new policy?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 311
+   10.6 Who checks the judge?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 318
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 325
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 328
+
+11 Building a complete post-training pipeline                                    331
+   11.1 Which checkpoint taught the student?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 332
+   11.2 What does a filter teach?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 336
+   11.3 What can a teacher transfer?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 341
+   11.4 Which gains survive a change of parent?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 347
+   11.5 How do we read a production recipe? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 351
+   11.6 What can the student do alone?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 356
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 362
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 365
+
+12 What actually improves a language model?                                    368
+   12.1 What exactly should improve?    .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 369
+   12.2 How certain is a four-point gain?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 373
+   12.3 When does a better policy give a worse answer?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 379
+   12.4 When is it worth training? .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 385
+   12.5 Did the model learn something new?  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 389
+   12.6 Which change would we keep?   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 396
+    Exercises  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 403
+   Worked solutions   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 406
+
+References                                                                 409</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+
+<a href="../preface/index.html"><small>Front matter →</small>Preface</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

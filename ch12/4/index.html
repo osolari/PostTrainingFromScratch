@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When is it worth training? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 12 sections</summary>
+<a href="../../ch12/index.html">Chapter overview</a>
+<a href="../../ch12/1/index.html">12.1 What exactly should improve?</a><a href="../../ch12/2/index.html">12.2 How certain is a four-point gain?</a><a href="../../ch12/3/index.html">12.3 When does a better policy give a worse answer?</a><a href="../../ch12/4/index.html">12.4 When is it worth training?</a><a href="../../ch12/5/index.html">12.5 Did the model learn something new?</a><a href="../../ch12/6/index.html">12.6 Which change would we keep?</a><a href="../../ch12/exercises/index.html"> Exercises</a><a href="../../ch12/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch12/index.html">Chapter 12<br>Evaluating improvement</a>
+<a class="part"  href="../../ch12/1/index.html"><b>12.1</b>What exactly should improve?</a><a class="part"  href="../../ch12/2/index.html"><b>12.2</b>How certain is a four-point gain?</a><a class="part"  href="../../ch12/3/index.html"><b>12.3</b>When does a better policy give a worse answer?</a><a class="part" aria-current="page" href="../../ch12/4/index.html"><b>12.4</b>When is it worth training?</a><a class="part"  href="../../ch12/5/index.html"><b>12.5</b>Did the model learn something new?</a><a class="part"  href="../../ch12/6/index.html"><b>12.6</b>Which change would we keep?</a><a class="part"  href="../../ch12/exercises/index.html">Exercises</a><a class="part"  href="../../ch12/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/evidence.html">Open lab 12 ↗</a>
+<a href="#program">Program 12.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=411">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch12/4/index.html">
+<div class="eyebrow">Section 12.4</div>
+<h1>When is it worth training?</h1>
+<p class="sub">Account for training, teacher and inference costs.</p>
+<div class="inline section-links">
+<a href="../../labs/evidence.html">Lab 12 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p411" class="sheet">
+<div class="line toolbar"><a href="#p411">Page 385</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=411">PDF ↗</a>
+<button data-zoom="../../sheets/p411.webp" data-title="Page 385 · When is it worth training?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 385. Text follows below." src="../../sheets/p411.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.18.webp" data-title="Figure 12.18 · A proposal can be charged twice"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.18</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>12.4 When is it worth training?
+
+ Switch back to the AI selector, which returns the right words whenever they appear. Given
+  the revised parent s and both AI responses, should we train once on winners or search at every
+  request? Compare the costs at equal mean success.
+
+    arm      generated scores targets   served
+    parent      0.0000      0  0.0000  6.017685
+    rl        770.3125    128  0.0000  6.025068
+    filter    770.3125    128 192.0625  6.026568
+    hard      769.3125      0 769.3125  6.024343
+    soft        0.0000      0  0.0000  6.024337
+
+
+
+             Generate                         Choose                               Train
+
+
+          32 proposals                      32 scores                         8 replies
+
+
+
+                           predict retained tokens again
+
+  Figure 12.18.  ILLUSTRATIVE  One filter round. Each group of four supplies a winning reply. Every
+  token of the eight winners, including each stop, incurs a generation cost and a training cost.
+
+ The first three columns count training work per run, averaged over seeds. The last gives
+  expected generated tokens per request with one attempt. Each reply costs six tokens including
+  stop, except D, which costs seven. For a law p the mean length is therefore 6 + pD.
+
+  Listing 12.7. Sum costs over all rounds before averaging over trained models. Use the complete
+  stopped text to price a new draw.
+
+ 8  def charges(arm):
+ 9      if arm not in POLICIES:
+10          raise ValueError(&#34;unknown policy&#34;)
+11      rows = [r for r in study()[1] if r[&#34;arm&#34;]==arm]
+12      units = (&#34;generated&#34;,&#34;scores&#34;,&#34;targets&#34;)
+13      return tuple(sum(int(r[k]) for r in rows)/len(SEEDS) for k in units)
+14
+
+15
+16  def length(p):
+17      valid(p,tol=2.1e-10)  # Four masses rounded to ten decimals.
+18      return sum(q*(1+len(WORDS[k].split())) for q,k in zip(p,LABELS))
+
+
+ The hard student’s generated tokens come from the teacher. The soft student reads one
+ cached distribution four times. Direct RL has no supervised text targets but still differentiates a
+  likelihood on its rollouts. The two recorded calls that produced the AI judgments are common
+ upstream work. The 128 score lookups on a fitted table are much cheaper operations than
+ 128 calls to a language model.
+
+ These units keep the experiment auditable. We will assign illustrative prices only to the filtered
+  student and a parent search service, keeping the upstream inputs fixed.</div></details>
+</section>
+
+<section id="p412" class="sheet">
+<div class="line toolbar"><a href="#p412">Page 386</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=412">PDF ↗</a>
+<button data-zoom="../../sheets/p412.webp" data-title="Page 386 · When is it worth training?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 386. Text follows below." src="../../sheets/p412.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.19.webp" data-title="Figure 12.19 · When can the next attempt be skipped?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.19</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Buy the same probability of success
+
+ The filter gives one-draw success f = 0.843725 on average. Take p = sM = 0.561614 and let
+ hk = 1 −(1 −p)k. The AI selector always returns M  if present. Two independent attempts
+  give h2 = 0.807818 and three give h3 ≃0.91575. Since 0 &lt; p &lt; 1 and h2 ≤f ≤h3, solve
+ f = (1 −ρ)h2 + ρh3. Independently of the draws, choose three proposals with probability
+
+                                   f −h2
+                             ρ =       ≃0.33268
+                                   h3 −h2
+
+ and two otherwise. This matches the mean success over trained students. Individual checkpoints
+ need not match it.
+
+             Pass, stop                            Pass, stop                            Pass, stop
+
+
+
+                                 miss                              miss, K = 3
+              Try 1                             Try 2                             Try 3
+
+
+
+
+                                                miss, K = 2, stop                        miss, stop
+
+  Figure 12.19.  ILLUSTRATIVE  Draw the cap independently of the answers. Under the strict rule no
+  later proposal can displace an observed demonstration.
+
+
+  Listing 12.8. Factor the gain p(1 −p)2 to preserve precision for rare successes.
+
+21  def match(p,target):
+22      # Randomize between two and three precommitted attempts.
+23      a = p*(2-p)
+24      gain = p*(1-p)**2
+25      if not (0&lt;p&lt;1 and a&lt;a+gain and a&lt;=target&lt;=a+gain):
+26          raise ValueError(&#34;outside the two-to-three bracket&#34;)
+27      return 1. if target==a+gain else (target-a)/gain
+
+
+ Now launch attempts sequentially and stop at the first M or the chosen cap K. Keeping the
+ same coin leaves the success event unchanged. Summing reach probabilities and taking the
+  finite geometric sum for each cap reduces the expected number of attempts from 2 + ρ to
+
+                                    EhK   f             EL = X P(K ≥j)(1 −p)j−1 =    =   ≃1.5023.
+                                               p     p
+                         j≥1
+
+ We may still use the unconditional cost per proposal. Reaching draw j depends on earlier
+ outcomes and the cap, independently of the length of draw j. A stopping rule that looked
+ ahead at that length would invalidate this argument.</div></details>
+</section>
+
+<section id="p413" class="sheet">
+<div class="line toolbar"><a href="#p413">Page 387</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=413">PDF ↗</a>
+<button data-zoom="../../sheets/p413.webp" data-title="Page 387 · When is it worth training?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 387. Text follows below." src="../../sheets/p413.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.20.webp" data-title="Figure 12.20 · When repeated search costs more than training"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.20</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How many requests pay for the fit?
+
+Charge one unit for each generated token, each supervised target token and each score lookup.
+With no additional overhead the filtered fit costs C = 770.3125 + 192.0625 + 128 = 1090.375.
+Its one-reply cost is cf = 6.026568. A parent proposal costs 6.017685 + 1, including a check.
+
+
+                    Total work (assumed units)
+
+           4000                                                                  Batch
+
+
+                                                                                            Early
+           3000                                                                                                  Fit
+
+
+
+           2000
+
+
+
+           1000
+
+
+
+              0
+                0                  100                 200                 300
+
+                                              Requests
+
+Figure 12.20.  ILLUSTRATIVE   Equal mean success and unit prices. The dots mark cost equality.
+Fitting first becomes strictly cheaper at 106 requests against full batches and 242 against early
+stopping.
+
+For N requests a fit is strictly cheaper when C + Ncf &lt; Ncs, where cs is the expected search
+cost per request.  If cs &gt; cf, the first such integer is ⌊C/(cs −cf)⌋+ 1. Otherwise there is no
+finite crossover for nonnegative C.
+
+  score  third    fixed   single  batch   early   break-even
+   0.0  0.33268   962.38  6.0266 14.0374  9.0405  121  320
+   1.0  0.33268  1090.38  6.0266 16.3700 10.5428  106  242
+   4.0  0.33268  1474.38  6.0266 23.3681 15.0498   86  164
+
+
+At one unit per lookup, the middle row puts the crossover at 106 requests for full batches
+and 242 for early stopping. The first and last rows change the price of a lookup during both
+training and serving. The distribution of proposal counts stays fixed.
+
+
+
+   K E Y  I D E A
+
+  At 150 requests, training beats full batches on cost, but early stopping beats training.
+   This saving requires a way to recognize a success as soon as it arrives. A ranker that
+   can only compare finished lists cannot do that.</div></details>
+</section>
+
+<section id="p414" class="sheet">
+<div class="line toolbar"><a href="#p414">Page 388</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=414">PDF ↗</a>
+<button data-zoom="../../sheets/p414.webp" data-title="Page 388 · When is it worth training?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 388. Text follows below." src="../../sheets/p414.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.21.webp" data-title="Figure 12.21 · Concurrent work and peak memory"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.21</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How should we estimate runtime?
+
+Imagine two machines. One decodes three replies concurrently. The other can hold one
+generation at a time. The same early stopping rule saves entire attempts on the second
+machine. On the first it can save only unfinished work that the system can cancel. The two
+schedules can also differ in latency.
+
+
+                  Decode                  Score                  Update
+
+
+
+                                                  All three resident
+
+                  Decode
+
+
+                                 Score
+
+
+                                               Update
+
+
+                                                                        Time
+
+Figure 12.21.  ILLUSTRATIVE  A serial schedule above and overlapping work on different batches
+below. The dashed line marks a possible peak in concurrent allocations. Widths are schematic.
+
+For P trainable parameters let bw, bg, bo denote bytes per parameter for weights, gradients
+and optimizer state. Add F bytes for resident frozen weights, A for activations and K for the
+decoding cache. Within a stage, a first memory estimate is
+
+            M = P(bw + bg + bo) + F + A + K.
+
+Only add allocations resident at the same time. For example, 70 billion elements at two bytes
+each take 140 decimal GB. With two gradient bytes and two four-byte moment buffers the
+three trainable terms together take 840 GB before sharding, extra master weights, activations
+or caches. A frozen reference can be cached as log probabilities for a fixed batch. Its scores on
+new rollouts still need to be computed.
+
+For nonoverlapping stages divide generated tokens by measured decode throughput, target
+tokens by training throughput and score calls by scoring throughput, then add the times. For
+overlapping stages time the schedule and record peak memory. Fix prompt lengths, devices,
+precision and concurrency before comparing rates.
+
+The sky experiment records work in tokens and calls. Timing our four-leaf Python program
+would tell us little about production throughput. Even with a precise cost per success, we still
+need to ask what a success tells us about learning.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 12.4</div>
+<h2>step_04_costs.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch12/01_main-chapter-code/step_04_costs.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Count work by stage and compare two serving rules at matched quality."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">floor</span><span class="p">,</span> <span class="n">isfinite</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_protocol</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">POLICIES</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">SEEDS</span><span class="p">,</span> <span class="n">WORDS</span><span class="p">,</span> <span class="n">valid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_paired</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_seed</span><span class="p">,</span> <span class="n">study</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">charges</span><span class="p">(</span><span class="n">arm</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">arm</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">POLICIES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"unknown policy"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">study</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">]</span><span class="o">==</span><span class="n">arm</span><span class="p">]</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"generated"</span><span class="p">,</span><span class="s2">"scores"</span><span class="p">,</span><span class="s2">"targets"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">SEEDS</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">units</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="n">valid</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">tol</span><span class="o">=</span><span class="mf">2.1e-10</span><span class="p">)</span>  <span class="c1"># Four masses rounded to ten decimals.</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">q</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">+</span><span class="nb">len</span><span class="p">(</span><span class="n">WORDS</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">()))</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span><span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">LABELS</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">target</span><span class="p">):</span>
+    <span class="c1"># Randomize between two and three precommitted attempts.</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">2</span><span class="o">-</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">gain</span> <span class="o">=</span> <span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span><span class="o">&lt;</span><span class="n">p</span><span class="o">&lt;</span><span class="mi">1</span> <span class="ow">and</span> <span class="n">a</span><span class="o">&lt;</span><span class="n">a</span><span class="o">+</span><span class="n">gain</span> <span class="ow">and</span> <span class="n">a</span><span class="o">&lt;=</span><span class="n">target</span><span class="o">&lt;=</span><span class="n">a</span><span class="o">+</span><span class="n">gain</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"outside the two-to-three bracket"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">1.</span> <span class="k">if</span> <span class="n">target</span><span class="o">==</span><span class="n">a</span><span class="o">+</span><span class="n">gain</span> <span class="k">else</span> <span class="p">(</span><span class="n">target</span><span class="o">-</span><span class="n">a</span><span class="p">)</span><span class="o">/</span><span class="n">gain</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cheaper</span><span class="p">(</span><span class="n">fixed</span><span class="p">,</span><span class="n">served</span><span class="p">,</span><span class="n">other</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">and</span> <span class="n">x</span><span class="o">&gt;=</span><span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">fixed</span><span class="p">,</span><span class="n">served</span><span class="p">,</span><span class="n">other</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need finite nonnegative costs"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">served</span><span class="o">&gt;=</span><span class="n">other</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">floor</span><span class="p">(</span><span class="n">fixed</span><span class="o">/</span><span class="p">(</span><span class="n">other</span><span class="o">-</span><span class="n">served</span><span class="p">))</span><span class="o">+</span><span class="mi">1</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bill</span><span class="p">(</span><span class="n">score</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span><span class="n">train</span><span class="o">=</span><span class="mf">1.</span><span class="p">,</span><span class="n">overhead</span><span class="o">=</span><span class="mf">0.</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">and</span> <span class="n">x</span><span class="o">&gt;=</span><span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">score</span><span class="p">,</span><span class="n">train</span><span class="p">,</span><span class="n">overhead</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need finite nonnegative prices"</span><span class="p">)</span>
+    <span class="n">ps</span> <span class="o">=</span> <span class="n">by_seed</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">)</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">fmean</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">ps</span><span class="p">)</span>
+    <span class="n">extra</span> <span class="o">=</span> <span class="n">match</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">gen</span><span class="p">,</span><span class="n">lookups</span><span class="p">,</span><span class="n">targets</span> <span class="o">=</span> <span class="n">charges</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">)</span>
+    <span class="n">fixed</span> <span class="o">=</span> <span class="n">gen</span><span class="o">+</span><span class="n">score</span><span class="o">*</span><span class="n">lookups</span><span class="o">+</span><span class="n">train</span><span class="o">*</span><span class="n">targets</span><span class="o">+</span><span class="n">overhead</span>
+    <span class="n">single</span> <span class="o">=</span> <span class="n">fmean</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">ps</span><span class="p">)</span>
+    <span class="n">attempt</span> <span class="o">=</span> <span class="n">length</span><span class="p">(</span><span class="n">S</span><span class="p">)</span><span class="o">+</span><span class="n">score</span>
+    <span class="k">return</span> <span class="n">extra</span><span class="p">,</span><span class="n">fixed</span><span class="p">,</span><span class="n">single</span><span class="p">,(</span><span class="mi">2</span><span class="o">+</span><span class="n">extra</span><span class="p">)</span><span class="o">*</span><span class="n">attempt</span><span class="p">,</span><span class="n">f</span><span class="o">/</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">attempt</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"arm      generated scores targets   served"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">POLICIES</span><span class="p">:</span>
+        <span class="n">served</span> <span class="o">=</span> <span class="n">fmean</span><span class="p">(</span><span class="n">length</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">by_seed</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">charges</span><span class="p">(</span><span class="n">a</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">10.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">charges</span><span class="p">(</span><span class="n">a</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">6.0f</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">charges</span><span class="p">(</span><span class="n">a</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">served</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"score  third    fixed   single  batch   early   break-even"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">price</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">,</span><span class="mf">4.</span><span class="p">):</span>
+        <span class="n">q</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span> <span class="o">=</span> <span class="n">bill</span><span class="p">(</span><span class="n">price</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">price</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">q</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">8.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">z</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cheaper</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">cheaper</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">z</span><span class="p">)</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">arm      generated scores targets   served
+parent      0.0000      0  0.0000  6.017685
+rl        770.3125    128  0.0000  6.025068
+filter    770.3125    128 192.0625  6.026568
+hard      769.3125      0 769.3125  6.024343
+soft        0.0000      0  0.0000  6.024337
+score  third    fixed   single  batch   early   break-even
+ 0.0  0.33268   962.38  6.0266 14.0374  9.0405  121  320
+ 1.0  0.33268  1090.38  6.0266 16.3700 10.5428  106  242
+ 4.0  0.33268  1474.38  6.0266 23.3681 15.0498   86  164
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch12/3/index.html"><small>← Section 12.3</small>When does a better policy give a worse answer?</a>
+<a href="../../ch12/5/index.html"><small>Section 12.5 →</small>Did the model learn something new?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

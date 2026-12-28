@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should the critic predict? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 5 sections</summary>
+<a href="../../ch05/index.html">Chapter overview</a>
+<a href="../../ch05/1/index.html">5.1 Which policy generated the data?</a><a href="../../ch05/2/index.html">5.2 What must a rollout remember?</a><a href="../../ch05/3/index.html">5.3 What should the critic predict?</a><a href="../../ch05/4/index.html">5.4 What clipping can guarantee</a><a href="../../ch05/5/index.html">5.5 Training on a batch more than once</a><a href="../../ch05/6/index.html">5.6 What did the child gain?</a><a href="../../ch05/exercises/index.html"> Exercises</a><a href="../../ch05/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch05/index.html">Chapter 5<br>PPO</a>
+<a class="part"  href="../../ch05/1/index.html"><b>5.1</b>Which policy generated the data?</a><a class="part"  href="../../ch05/2/index.html"><b>5.2</b>What must a rollout remember?</a><a class="part" aria-current="page" href="../../ch05/3/index.html"><b>5.3</b>What should the critic predict?</a><a class="part"  href="../../ch05/4/index.html"><b>5.4</b>What clipping can guarantee</a><a class="part"  href="../../ch05/5/index.html"><b>5.5</b>Training on a batch more than once</a><a class="part"  href="../../ch05/6/index.html"><b>5.6</b>What did the child gain?</a><a class="part"  href="../../ch05/exercises/index.html">Exercises</a><a class="part"  href="../../ch05/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/clipping.html">Open lab 5 ↗</a>
+<a href="#program">Program 5.3</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=148">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch05/3/index.html">
+<div class="eyebrow">Section 5.3</div>
+<h1>What should the critic predict?</h1>
+<p class="sub">Add terminal reward to the token penalties and compute returns.</p>
+<div class="inline section-links">
+<a href="../../labs/clipping.html">Lab 5 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p148" class="sheet">
+<div class="line toolbar"><a href="#p148">Page 122</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=148">PDF ↗</a>
+<button data-zoom="../../sheets/p148.webp" data-title="Page 122 · What should the critic predict?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 122. Text follows below." src="../../sheets/p148.webp" >
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:50.8492%;top:6.4291%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:57.639%;top:45.5907%;width:2.823%;height:1.2562%"></a><a href="../../ch05/4/index.html#p151" aria-label="What clipping can guarantee · PDF page 151" title="What clipping can guarantee · PDF page 151" style="left:51.3306%;top:61.2804%;width:3.4985%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.6.webp" data-title="Figure 5.6 · Payments on the repeated reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>5.3 What should the critic predict?
+
+Use the per-token KL charge of Ouyang et al. [34, Eq. 2] at collection,
+
+                                                          b(at | st)
+                           rbt = 1{t=T, stop}R(Y ) −β log                                (5.4)                                                         q(at | st).
+
+For a complete reply the sum is R(Y ) −β log(bY /qY ). Averaging over Y ∼b yields J(b) by
+the KL chain rule. Moving a charge to a different step preserves this undiscounted sum. It can
+still change what the critic should predict. At H, for instance, the opening charge has already
+been paid.
+
+          Air             Air           spreads         blue          light       around        stop
+
+
+
+      −βk1        −βk2           0           0          0          0       R(D)
+
+
+
+         Two choices                         Both policies force the suffix
+
+Figure 5.6. The stop also carries a log ratio. It happens to be zero here because both policies stop
+with probability one at this prefix.
+
+
+
+
+  THE SURVEY’S FIFTY-TOKEN EXAMPLE
+
+   ILLUSTRATIVE  Adapt the example in Shams Solari [44, App. E.3]. Take a terminal score
+   of 0.5 and mean sampled log ratio of 0.1 nats over all 50 actions. At β = 0.01 the total
+   charge is 0.01 × 50 × 0.1 = 0.05 reward units. The return is 0.45. A mean over only the
+    first 49 positions would leave the final charge unknown. Neither the total nor the mean
+   specifies an advantage at position 25.
+
+During reuse we leave the payments unchanged. In particular, log pt does not replace log bt
+in the stored targets. The behavior policy determines both the data and the meaning of the
+advantages we compute from them. In Section 5.4 we will recover the exact cost of freezing
+those payments.</div></details>
+</section>
+
+<section id="p149" class="sheet">
+<div class="line toolbar"><a href="#p149">Page 123</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=149">PDF ↗</a>
+<button data-zoom="../../sheets/p149.webp" data-title="Page 123 · What should the critic predict?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 123. Text follows below." src="../../sheets/p149.webp" loading="lazy">
+<a href="../../ch04/index.html#p111" aria-label="Reinforcement learning for language models · PDF page 111" title="Reinforcement learning for language models · PDF page 111" style="left:27.3794%;top:9.7203%;width:1.6295%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Freeze the prediction before fitting it
+
+ Write v−for the critic at collection, with the known forced suffix values included. The
+  superscript distinguishes it from the parameters v we will fit. At γ = 1 we run the backward
+  recursion from Chapter 4,
+
+                                 δt = rbt + v−(st+1) −v−(st),
+                                  bAt = δt + λ bAt+1,     ut = v−(st) + bAt.                      (5.5)
+
+ For T recorded actions set bAT+1 = 0. On a true stop use v−(sT+1) = 0. At a cut, keep
+  the successor prediction. The program adds it to a copy of the last payment so the original
+  terminal-zero routine still applies.
+
+
+  Listing 5.5. Check the stop and mask before computing the frozen advantages and targets.
+
+30  def prepare(task, row, lam, beta=1.):
+31      n = checked_length(task, row)
+32      pay = [-beta*(row.old[t]-row.ref[t]) for t in range(n)]
+33      if row.terminal:
+34          pay[-1] += task.r[row.leaf]
+35      # At a cut, fold the continuation into the last TD target.
+36      boot = pay.copy()
+37      boot[-1] += row.values[n]
+38      a = gae(boot, row.values[:n] + (0.,), lam)
+39      targets = tuple(v+u for v, u in zip(row.values[:n], a))
+40      return Example(row, tuple(pay), a, targets)
+
+
+    lambda   root on M   root on D    repeat on D
+     0.00    0.623399    0.623399      1.735594
+     0.95    0.570042    2.272214      1.735594
+     1.00    0.567234    2.358993      1.735594
+
+
+ At initialization on M, the first two residuals are +0.623399 and −0.056165. The rest vanish.
+  For our choice λ = 0.95,
+
+                   bA1(M) ≃0.623399 −0.95(0.056165) ≃0.570042.
+
+ On D the second residual becomes +1.735594. The same first action now receives 2.272214.
+ The two estimates average to 0.623399 when weighted by their conditional probabilities given
+ H. Indeed, with d0 = q(D | H) the expected second residual is
+
+                           (1 −d0)Aq(H, M) + d0Aq(H, D) = 0.
+
+ So the opening has the same expected gradient for every λ at initialization, though any one
+ batch may give different answers.  If the critic overestimates V q(H) by e with all other values
+  exact, the first residual rises by e and the second falls by e. The error left in the opening
+  estimate on either path is (1 −λ)e.</div></details>
+</section>
+
+<section id="p150" class="sheet">
+<div class="line toolbar"><a href="#p150">Page 124</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=150">PDF ↗</a>
+<button data-zoom="../../sheets/p150.webp" data-title="Page 124 · What should the critic predict?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 124. Text follows below." src="../../sheets/p150.webp" loading="lazy">
+<a href="../../ch04/5/index.html#p128" aria-label="The price of changing a policy · PDF page 128" title="The price of changing a policy · PDF page 128" style="left:32.5057%;top:22.0842%;width:4.6797%;height:1.7722%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-5.7.webp" data-title="Figure 5.7 · Unequal rewards, equal returns"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 5.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A diagnostic that uses the exact solution
+
+A critic can be checked here without drawing another sample. For any behavior policy b, let
+b(· | H) be the distribution over M, D given the opening H. The true values are
+
+                                                                     b(y | H)
+       V b(x) = J(b),    V b(H) = X   b(y | H) R(y) −β log                 .
+                                                                  q(y | H)
+                                   y∈{M,D}
+
+Only the conditional log ratio appears in V b(H). Subtracting a positive opening charge again
+would undervalue both continuations.
+
+At the exact optimum pβ in (4.12), take logs of the Gibbs law and rearrange. Every supported
+reply satisfies
+                                        pβ(y)
+                         R(y) −β log    = β log Zβ.
+                                              qy
+
+The regularized return is constant even though the four raw rewards are different.
+
+  at optimum   first    second    terminal     total
+  M         -0.416826  +0.145599  +1.791759  +1.520532
+  O         +0.827385  +0.000000  +0.693147  +1.520532
+  I         +1.520532  +0.000000  +0.000000  +1.520532
+  D         -0.416826  -1.646161  +3.583519  +1.520532
+
+
+
+                                      Return 1.520532                Raw score
+
+
+    M
+
+
+     O
+
+
+         I
+
+
+    D
+
+                 0                1                2                3                4
+
+Figure 5.7. Bars show raw reward at β = 1. Arrows add the signed log-ratio adjustment at the exact
+optimum. Some adjustments are positive.
+
+At b = pβ, subtract the signed payments already received. On reaching H, for example, the
+remaining return is 1.520532 −(−0.416826) = 1.937358 to six places, on either path. The
+same cancellation holds at every prefix. With an exact critic every TD residual vanishes, so
+even a single draw at this optimum gives zero policy gradient.  If it does not vanish, check the
+critic, stopping rule, sign of the charge and policies in each ratio.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 5.3</div>
+<h2>step_03_returns.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch05/01_main-chapter-code/step_03_returns.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Freeze shaped payments and GAE at the collection policy."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">agrees</span><span class="p">,</span> <span class="n">branches</span><span class="p">,</span> <span class="n">control</span><span class="p">,</span> <span class="n">game</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_rollouts</span><span class="w"> </span><span class="kn">import</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">Rollout</span><span class="p">,</span> <span class="n">record</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_scores</span><span class="w"> </span><span class="kn">import</span> <span class="n">dot</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_gae</span><span class="w"> </span><span class="kn">import</span> <span class="n">gae</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_05_gibbs</span><span class="w"> </span><span class="kn">import</span> <span class="n">kl</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Example</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">row</span><span class="p">:</span> <span class="n">Rollout</span>
+    <span class="n">pay</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">adv</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">targets</span><span class="p">:</span> <span class="nb">tuple</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">checked_length</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">mask</span><span class="p">)</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">tokens</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">leaf</span><span class="p">]</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="n">n</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="ow">or</span> <span class="n">row</span><span class="o">.</span><span class="n">tokens</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">!=</span> <span class="n">path</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span>
+            <span class="ow">or</span> <span class="n">row</span><span class="o">.</span><span class="n">mask</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,)</span><span class="o">*</span><span class="n">n</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span><span class="p">,)</span><span class="o">*</span><span class="p">(</span><span class="n">WIDTH</span><span class="o">-</span><span class="n">n</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">row</span><span class="o">.</span><span class="n">terminal</span> <span class="o">!=</span> <span class="n">done</span> <span class="ow">or</span> <span class="n">row</span><span class="o">.</span><span class="n">truncated</span> <span class="o">==</span> <span class="n">done</span>
+            <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">values</span><span class="p">)</span> <span class="o">!=</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span> <span class="ow">or</span> <span class="p">(</span><span class="n">done</span> <span class="ow">and</span> <span class="n">row</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"inconsistent stop, mask or bootstrap"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">n</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">checked_length</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">row</span><span class="p">)</span>
+    <span class="n">pay</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="n">beta</span><span class="o">*</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">old</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">-</span><span class="n">row</span><span class="o">.</span><span class="n">ref</span><span class="p">[</span><span class="n">t</span><span class="p">])</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">row</span><span class="o">.</span><span class="n">terminal</span><span class="p">:</span>
+        <span class="n">pay</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">leaf</span><span class="p">]</span>
+    <span class="c1"># At a cut, fold the continuation into the last TD target.</span>
+    <span class="n">boot</span> <span class="o">=</span> <span class="n">pay</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">boot</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">row</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">n</span><span class="p">]</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">gae</span><span class="p">(</span><span class="n">boot</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">values</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,),</span> <span class="n">lam</span><span class="p">)</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="o">+</span><span class="n">u</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">values</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">a</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Example</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">pay</span><span class="p">),</span> <span class="n">a</span><span class="p">,</span> <span class="n">targets</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">oracle</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">1.</span><span class="p">):</span>
+    <span class="n">fork</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">b</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">tail</span> <span class="o">=</span> <span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">r</span><span class="p">)</span> <span class="o">-</span> <span class="n">beta</span><span class="o">*</span><span class="n">kl</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">),</span>
+            <span class="n">dot</span><span class="p">(</span><span class="n">fork</span><span class="p">,</span> <span class="n">tail</span><span class="p">)</span> <span class="o">-</span> <span class="n">beta</span><span class="o">*</span><span class="n">kl</span><span class="p">(</span><span class="n">fork</span><span class="p">,</span> <span class="n">branches</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">)[</span><span class="mi">1</span><span class="p">]))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="n">control</span><span class="p">()[</span><span class="s2">"tags"</span><span class="p">][</span><span class="n">task</span><span class="o">.</span><span class="n">tag</span><span class="p">][</span><span class="s2">"paths"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">agrees</span><span class="p">(</span><span class="n">prepare</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="mf">0.</span><span class="p">)</span><span class="o">.</span><span class="n">adv</span><span class="p">,</span> <span class="n">saved</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="s2">"advantages"</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"lambda   root on M   root on D    repeat on D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">lam</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">.95</span><span class="p">,</span> <span class="mf">1.</span><span class="p">):</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="p">[</span><span class="n">prepare</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="n">lam</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lam</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">adv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">adv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">11.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">adv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">13.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"at optimum   first    second    terminal     total"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="n">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">star</span><span class="p">,</span> <span class="n">oracle</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">star</span><span class="p">),</span> <span class="n">j</span><span class="p">)</span>
+        <span class="n">ex</span> <span class="o">=</span> <span class="n">prepare</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">LABELS</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="o">+</span><span class="mf">0.</span><span class="si">:</span><span class="s2">+10.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span>
+                               <span class="p">(</span><span class="o">*</span><span class="n">ex</span><span class="o">.</span><span class="n">pay</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">ex</span><span class="o">.</span><span class="n">pay</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">fsum</span><span class="p">(</span><span class="n">ex</span><span class="o">.</span><span class="n">pay</span><span class="p">))))</span>
+    <span class="n">cut</span> <span class="o">=</span> <span class="n">record</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">initial</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">ex</span> <span class="o">=</span> <span class="n">prepare</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">cut</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cut after H  paid=</span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">ex</span><span class="o">.</span><span class="n">pay</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">  target=</span><span class="si">{</span><span class="n">ex</span><span class="o">.</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">lambda   root on M   root on D    repeat on D
+ 0.00    0.623399    0.623399      1.735594
+ 0.95    0.570042    2.272214      1.735594
+ 1.00    0.567234    2.358993      1.735594
+at optimum   first    second    terminal     total
+M         -0.416826  +0.145599  +1.791759  +1.520532
+O         +0.827385  +0.000000  +0.693147  +1.520532
+I         +1.520532  +0.000000  +0.000000  +1.520532
+D         -0.416826  -1.646161  +3.583519  +1.520532
+cut after H  paid=0.0  target=1.847925
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch05/2/index.html"><small>← Section 5.2</small>What must a rollout remember?</a>
+<a href="../../ch05/4/index.html"><small>Section 5.4 →</small>What clipping can guarantee</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

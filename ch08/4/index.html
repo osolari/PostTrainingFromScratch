@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does a group teach us anything? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 8 sections</summary>
+<a href="../../ch08/index.html">Chapter overview</a>
+<a href="../../ch08/1/index.html">8.1 What can we certify about the sky answer?</a><a href="../../ch08/2/index.html">8.2 Which number counts as the answer?</a><a href="../../ch08/3/index.html">8.3 How small is a format bonus?</a><a href="../../ch08/4/index.html">8.4 When does a group teach us anything?</a><a href="../../ch08/5/index.html">8.5 How do we change just the scorer?</a><a href="../../ch08/6/index.html">8.6 Which policy would we choose?</a><a href="../../ch08/exercises/index.html"> Exercises</a><a href="../../ch08/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch08/index.html">Chapter 8<br>Verifiable rewards</a>
+<a class="part"  href="../../ch08/1/index.html"><b>8.1</b>What can we certify about the sky answer?</a><a class="part"  href="../../ch08/2/index.html"><b>8.2</b>Which number counts as the answer?</a><a class="part"  href="../../ch08/3/index.html"><b>8.3</b>How small is a format bonus?</a><a class="part" aria-current="page" href="../../ch08/4/index.html"><b>8.4</b>When does a group teach us anything?</a><a class="part"  href="../../ch08/5/index.html"><b>8.5</b>How do we change just the scorer?</a><a class="part"  href="../../ch08/6/index.html"><b>8.6</b>Which policy would we choose?</a><a class="part"  href="../../ch08/exercises/index.html">Exercises</a><a class="part"  href="../../ch08/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/verifier.html">Open lab 8 ↗</a>
+<a href="#program">Program 8.4</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=256">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch08/4/index.html">
+<div class="eyebrow">Section 8.4</div>
+<h1>When does a group teach us anything?</h1>
+<p class="sub">Predict and measure groups without a relative signal.</p>
+<div class="inline section-links">
+<a href="../../labs/verifier.html">Lab 8 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p256" class="sheet">
+<div class="line toolbar"><a href="#p256">Page 230</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=256">PDF ↗</a>
+<button data-zoom="../../sheets/p256.webp" data-title="Page 230 · When does a group teach us anything?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 230. Text follows below." src="../../sheets/p256.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.10.webp" data-title="Figure 8.10 · Replace one ice reply with an echo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>8.4 When does a group teach us anything?
+
+Would Chapter 7’s first group reveal that we changed scorers? The learned head pays a for M
+and zero for I. The strict rule pays one and zero. The common factor a &gt; 0 disappears in
+standardization, so this test would pass even if the trainer never called the new verifier.
+
+Replace the last I by D. We still have six copies of M, one mistake about the topic and one
+mistake about the cards.
+
+
+           M   M   M        I   M   M   M    D
+
+
+           Count     0       0       0     −2      0       0       0     +2
+
+
+               Strict    +.58    +.58    +.58   −1.73   +.58    +.58    +.58   −1.73
+
+Figure 8.10.  ILLUSTRATIVE   Standardized weights in generation order. Replacing the last I with D
+raises the count mean to a and leaves all six M weights at zero under that scorer.
+
+
+  source   first M    probe M   probe D
+  count    +0.577350  +0.000000 +2.000000
+  strict   +0.577350  +0.577350 -1.732051
+  loose    +0.577350  +0.377964 +0.377964
+  length   +0.000000  +0.377964 -2.645751
+  bonus    +0.577350  +0.419676 +0.114457
+
+
+With the learned head, the mean is a and the standard deviation is a/2. The echo gets +2.                            √
+Under V , six successes out of eight give a failed reply −  3. Under L, seven successes give D      √
+the same 1/  7 as M. Even the bonus leaves D above the group mean
+
+                              6 · 1.1 + 0.1 + 1
+                                 ¯R =          = 0.9625.
+                                    8
+
+Compare the previous group of seven M replies and one D. Replacing one M with I lowered
+the mean below one. The echo still earns one, but its weight changes sign. Check this in the
+lab by adding a tenth of the length bit to the loose verdict.</div></details>
+</section>
+
+<section id="p257" class="sheet">
+<div class="line toolbar"><a href="#p257">Page 231</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=257">PDF ↗</a>
+<button data-zoom="../../sheets/p257.webp" data-title="Page 231 · When does a group teach us anything?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 231. Text follows below." src="../../sheets/p257.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.11.webp" data-title="Figure 8.11 · Easy and hard prompts both lose their signal"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>The same mark eight times
+
+ Chapter 7 counted ties for one prompt. How many should we expect when prompts differ in
+  difficulty? First fix the prompt and behavior policy b.  If a deterministic reward takes values rj
+ with probabilities wj = Py:R(y)=rj by, independent sampling with replacement gives
+
+                              Pr(S = 0) = X wGj .
+                                                                     j
+
+ The events of seeing only mark rj are disjoint. Add probabilities of replies with equal marks
+  before raising to the power G. For a binary mark with pass probability v the answer reduces
+  to vG + (1 −v)G.
+
+
+            Tie probability
+
+         1
+
+                                                    G = 2
+
+
+                                                    G = 4
+           .5
+
+
+                                                    G = 8
+
+
+         0
+          0                .25                 .5               .75             1
+
+
+                                 Single-draw pass probability v
+
+  Figure 8.11. Exact tie probability under independent sampling. The vertical gap to one is the
+  probability of observing both outcomes.
+
+
+  Listing 8.8. Group probabilities by reward value.
+
+10  def silent(b, r, n):
+11      return fsum(fsum(x for x,y in zip(b,r,strict=True) if y == v)**n
+12                  for v in set(r))
+
+
+    p    exact tie  sampled tie
+    0.01   0.922745   0.918701
+    0.10   0.430467   0.416016
+    0.50   0.007812   0.009521
+    0.90   0.430467   0.439209
+    0.99   0.922745   0.922363
+
+
+ The last column reports the fraction tied among 4,096 groups of eight at each difficulty, reusing
+  the uniforms. At v = 0.01, only about 7.73% of groups have a contrast. At v = 0.99 the
+  scarcity is identical. In the first case we need a success, in the second a mistake.
+
+ For G ≥2 both powers are strictly convex in v. By Jensen’s inequality the tie rate at the
+  average v is a lower bound, strict if v varies across prompts. Equal shares of always-right and
+ always-wrong prompts give accuracy 1/2 but every group ties.</div></details>
+</section>
+
+<section id="p258" class="sheet">
+<div class="line toolbar"><a href="#p258">Page 232</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=258">PDF ↗</a>
+<button data-zoom="../../sheets/p258.webp" data-title="Page 232 · When does a group teach us anything?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 232. Text follows below." src="../../sheets/p258.webp" loading="lazy">
+<a href="../../ch07/4/index.html#p224" aria-label="What changes when we standardize a group? · PDF page 224" title="What changes when we standardize a group? · PDF page 224" style="left:20.5258%;top:9.6371%;width:3.4862%;height:1.7722%"></a><a href="../../ch04/2/index.html#p115" aria-label="Differentiating an expectation over words · PDF page 115" title="Differentiating an expectation over words · PDF page 115" style="left:59.1074%;top:62.8151%;width:3.4862%;height:1.7723%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.12.webp" data-title="Figure 8.12 · Total weight on each side of a binary group"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.12</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>An exact mean for a binary verifier
+
+Let s(y) = ∇z log pz(y) be the five-dimensional sequence score. At the first update p = b = q,
+the token ratios are one and the derivative of the sampled reference penalty vanishes. The
+                                                                                    i ZiXi with Xi = s(Yi)/Ti. All verdictsgradient of Eq. (7.6) on a group is then bg = G−1 P
+and sampled words are held fixed in differentiation.
+
+  Theorem 8.1 (Conditional contrast). For G ≥2 let (Xi, Wi) be iid, with integrable Xi,
+  binary verdict Wi and 0 &lt; v = Pr(Wi = 1) &lt; 1. Write µj = E[Xi  | Wi = j]. With
+  population standardization, zero weights on ties and no stabilizer,
+
+
+                                G
+                           G       pk(G −k)
+         Ebg = cG(v)(µ1 −µ0),     cG(v) = X  k  vk(1 −v)G−k   G        .       (8.3)
+                                        k=0
+
+
+Proof. Condition on the entire indicator vector.  If it contains k ones with 0 &lt; k &lt; G, the
+weights from Chapter 7 are p(G −k)/k for each pass and −pk/(G −k) for each failure.
+Independence gives E[Xi  | W1:G] = µWi. The sum of positive weights divided by G is
+pk(G −k)/G, and the negative sum cancels it. The endpoints give zero by convention.
+Average over the binomial law of k.
+
+
+                  √                         √
+                   Six passes at 1/  3                     Two failures at −  3
+
+
+     +   +   +   +   +   +          −            −
+
+
+              √                         √
+                 +2  3            +              −2  3
+
+Figure 8.12. Width shows absolute weight before division by G. Each failure cancels three passes.
+The eight weights sum to zero.
+
+If v = 0 or 1 we set the mean gradient to zero directly.  Otherwise E[XW] = vµ1 and
+EX = vµ1 + (1 −v)µ0, so µ1 −µ0 = Cov(X, W)/[v(1 −v)].  For a fixed verifier and a
+common divisor T, EX = 0 and E[XW] = ∇zv/T by (4.3). The mean uncapped gradient is
+then a positive rescaling of the success gradient. A variable divisor can rotate it.</div></details>
+</section>
+
+<section id="p259" class="sheet">
+<div class="line toolbar"><a href="#p259">Page 233</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=259">PDF ↗</a>
+<button data-zoom="../../sheets/p259.webp" data-title="Page 233 · When does a group teach us anything?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 233. Text follows below." src="../../sheets/p259.webp" loading="lazy">
+<a href="../../ch08/4/index.html#p258" aria-label="When does a group teach us anything? · PDF page 258" title="When does a group teach us anything? · PDF page 258" style="left:14.2037%;top:35.2054%;width:3.4862%;height:1.7721%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.13.webp" data-title="Figure 8.13 · Why a loose check can move the repeat logit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.13</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A preference created by a denominator
+
+  Let h = pM + pD, d = pD/h, m = pM. The repeat logit has sequence score −d on M, 1 −d
+ on D and zero on O, I. The loose checker accepts exactly the H branch. Conditioned on
+  passing, the expected repeat score is (1 −d)(−d) + d(1 −d) = 0. Divide by each path’s own
+  length first and the cancellation fails.
+
+                                                 Score           Length           Quotient
+
+
+                M          −d              6            −d/6
+                   1 −d
+
+
+         Air
+
+                    d
+                  D            1 −d             7              (1 −d)/7
+
+  Figure 8.13. Both leaves pass. The conditional probabilities are 1 −d and d. The extra token changes
+  the divisor on the positive score.
+
+
+ Equation (8.3) gives the repeat components
+
+                                              1 −1    ,                   = cG(h)d(1 −d)                        EbgD(L)                 7   6
+                                     ) = cG(m) −d −  pD  1 −d    .                        EbgD(V             6   1 −m  7
+
+ Both are negative. This resolves the puzzle about L. The exact sequence optimum preserves
+  the odds at the fork, yet dividing by six and seven gives GRPO a preference for M. With V ,
+  successes and the subset of failures containing the echo both discourage repetition.
+
+
+  Listing 8.9. Use the binomial slope from Chapter 7 and the five covariances.
+
+35  def binary_mean(b, paths, values, n=8):
+36      from step_05_radii import slope
+37      from step_02_scores import scores
+38      if n &lt; 2 or any(v not in (0,1) for v in values):
+39          raise ValueError(&#34;need a group and binary verdicts&#34;)
+40      mass = fsum(p*v for p,v in zip(b,values,strict=True))
+41      if mass in (0.,1.):
+42          return (0.,)*5
+43      c = slope(mass,n)
+44      return tuple(c*fsum(prob*x*(v-mass)/len(y)
+45                          for prob,x,v,y in zip(b,col,values,paths,strict=True))
+46                   /(mass*(1-mass)) for col in zip(*scores(b)))
+
+
+ This derivative describes the fork. As in Chapter 7, pD = hd can rise even while d falls if the
+ opening gains enough mass.</div></details>
+</section>
+
+<section id="p260" class="sheet">
+<div class="line toolbar"><a href="#p260">Page 234</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=260">PDF ↗</a>
+<button data-zoom="../../sheets/p260.webp" data-title="Page 234 · When does a group teach us anything?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 234. Text follows below." src="../../sheets/p260.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-8.14.webp" data-title="Figure 8.14 · Five gradients at the same fork"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 8.14</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Average over every possible first group
+
+ For the count head, two conditional means no longer suffice. Enumerate the  8+4−1 = 165                                                                          4−1
+  histograms as in Chapter 7. At p = b = q the order within a group cannot change the gradient.
+ Weight each histogram by 8! Q j(qnjj /nj!), where nj is the count of leaf j.
+
+  Listing 8.10. Differentiate the existing GRPO objective on each histogram.
+
+15  def initial(task, r, n=8):
+16      b = task.q
+17      t = task._replace(r=r)
+18      def actor(ids):
+19          return grpo(t, b, b, group(t,ids))[1]
+20      mu, _ = moments((w, actor(ids)) for w,ids in histograms(b,n))
+21      return silent(b,r,n), mu
+
+
+    source     P(tie)        g_H        g_D
+    count     0.006755 +0.0718453 +0.0028314
+    strict    0.008889 +0.0743890 -0.0047973
+    loose     0.010260 +0.0766141 -0.0003330
+    length    0.869635 -0.0028681 -0.0062037
+    bonus     0.008316 +0.0766277 -0.0008454
+
+
+
+                Count
+
+
+                      Strict
+
+
+                 Loose
+
+                Length
+
+
+                Bonus
+
+                   −6        −4        −2           0           2
+
+  Figure 8.14. Exact first-group mean for the repeat logit. Values on the axis are in thousandths. The
+  learned reward is the only one of these five that favors a larger repeat logit in expectation.
+
+ The length test F already accepts 1 −qD = 0.98269 of the menu.  Its rare mixed groups
+  sharply penalize the repeat. They also push against the shared opening. A grader can suppress
+  the defect by steering the model toward ice.
+
+ These are means of uncapped gradients at the common start. Capping, shuffling and reusing
+ a block move us away from the theorem’s hypotheses. Once p differs from q, even a tied
+ group may contribute a reference gradient. We need an actual training run to learn where the
+  policies end.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 8.4</div>
+<h2>step_04_signal.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch08/01_main-chapter-code/step_04_signal.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Enumerate the first group, then vary binary difficulty."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_contract</span><span class="w"> </span><span class="kn">import</span> <span class="n">first</span><span class="p">,</span> <span class="n">game</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_bonus</span><span class="w"> </span><span class="kn">import</span> <span class="n">payments</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_rloo</span><span class="w"> </span><span class="kn">import</span> <span class="n">histograms</span><span class="p">,</span> <span class="n">moments</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_grpo</span><span class="w"> </span><span class="kn">import</span> <span class="n">group</span><span class="p">,</span> <span class="n">grpo</span><span class="p">,</span> <span class="n">standard</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">silent</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">fsum</span><span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">r</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">y</span> <span class="o">==</span> <span class="n">v</span><span class="p">)</span><span class="o">**</span><span class="n">n</span>
+                <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">set</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">initial</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">_replace</span><span class="p">(</span><span class="n">r</span><span class="o">=</span><span class="n">r</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">actor</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">grpo</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">group</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="n">ids</span><span class="p">))[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">mu</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">moments</span><span class="p">((</span><span class="n">w</span><span class="p">,</span> <span class="n">actor</span><span class="p">(</span><span class="n">ids</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span><span class="n">ids</span> <span class="ow">in</span> <span class="n">histograms</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">n</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">silent</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">r</span><span class="p">,</span><span class="n">n</span><span class="p">),</span> <span class="n">mu</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">difficulty</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="mi">4096</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">groups</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">p</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"check group size, budget and probability"</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+    <span class="n">ties</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">groups</span><span class="p">):</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">p</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+        <span class="n">ties</span> <span class="o">+=</span> <span class="n">count</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">p</span><span class="o">**</span><span class="n">n</span><span class="o">+</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span><span class="o">**</span><span class="n">n</span><span class="p">,</span> <span class="n">ties</span><span class="o">/</span><span class="n">groups</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">binary_mean</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">paths</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">step_05_radii</span><span class="w"> </span><span class="kn">import</span> <span class="n">slope</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">step_02_scores</span><span class="w"> </span><span class="kn">import</span> <span class="n">scores</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need a group and binary verdicts"</span><span class="p">)</span>
+    <span class="n">mass</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">p</span><span class="o">*</span><span class="n">v</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">values</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">mass</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,</span><span class="mf">1.</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mf">0.</span><span class="p">,)</span><span class="o">*</span><span class="mi">5</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">slope</span><span class="p">(</span><span class="n">mass</span><span class="p">,</span><span class="n">n</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">c</span><span class="o">*</span><span class="n">fsum</span><span class="p">(</span><span class="n">prob</span><span class="o">*</span><span class="n">x</span><span class="o">*</span><span class="p">(</span><span class="n">v</span><span class="o">-</span><span class="n">mass</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">prob</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">v</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">col</span><span class="p">,</span><span class="n">values</span><span class="p">,</span><span class="n">paths</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+                 <span class="o">/</span><span class="p">(</span><span class="n">mass</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">mass</span><span class="p">))</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">scores</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">first</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+    <span class="n">probe</span> <span class="o">=</span> <span class="n">ids</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="p">(</span><span class="mi">3</span><span class="p">,)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"source   first M    probe M   probe D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">r</span> <span class="ow">in</span> <span class="n">payments</span><span class="p">(</span><span class="n">task</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">a</span> <span class="o">=</span> <span class="n">standard</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">standard</span><span class="p">([</span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">probe</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">z</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">z</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"source     P(tie)        g_H        g_D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">r</span> <span class="ow">in</span> <span class="n">payments</span><span class="p">(</span><span class="n">task</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">tie</span><span class="p">,</span> <span class="n">g</span> <span class="o">=</span> <span class="n">initial</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"strict"</span><span class="p">,</span><span class="s2">"loose"</span><span class="p">,</span><span class="s2">"length"</span><span class="p">):</span>
+            <span class="n">expected</span> <span class="o">=</span> <span class="n">binary_mean</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">tokens</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+            <span class="k">assert</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="o">-</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span><span class="n">g</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-12</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">tie</span><span class="si">:</span><span class="s2">9.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+10.7f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">:</span><span class="s2">+10.7f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"p    exact tie  sampled tie"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">.01</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">.5</span><span class="p">,</span><span class="mf">.9</span><span class="p">,</span><span class="mf">.99</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">difficulty</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">source   first M    probe M   probe D
+count    +0.577350  +0.000000 +2.000000
+strict   +0.577350  +0.577350 -1.732051
+loose    +0.577350  +0.377964 +0.377964
+length   +0.000000  +0.377964 -2.645751
+bonus    +0.577350  +0.419676 +0.114457
+source     P(tie)        g_H        g_D
+count     0.006755 +0.0718453 +0.0028314
+strict    0.008889 +0.0743890 -0.0047973
+loose     0.010260 +0.0766141 -0.0003330
+length    0.869635 -0.0028681 -0.0062037
+bonus     0.008316 +0.0766277 -0.0008454
+p    exact tie  sampled tie
+0.01   0.922745   0.918701
+0.10   0.430467   0.416016
+0.50   0.007812   0.009521
+0.90   0.430467   0.439209
+0.99   0.922745   0.922363
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch08/3/index.html"><small>← Section 8.3</small>How small is a format bonus?</a>
+<a href="../../ch08/5/index.html"><small>Section 8.5 →</small>How do we change just the scorer?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

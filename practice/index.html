@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercises and solutions · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" >Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" aria-current="page">Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="intro">
+<div class="eyebrow">Post-Training from Scratch</div>
+<h1>Exercises and solutions</h1>
+
+
+<p class="sub">180 exercises, each linked to a worked solution. Try the question before opening the answer.</p>
+<div class="inline"><a href="#ch1">1</a><a href="#ch2">2</a><a href="#ch3">3</a><a href="#ch4">4</a><a href="#ch5">5</a><a href="#ch6">6</a><a href="#ch7">7</a><a href="#ch8">8</a><a href="#ch9">9</a><a href="#ch10">10</a><a href="#ch11">11</a><a href="#ch12">12</a></div></div>
+<section class="catalog" id="ch1">
+<h2><a href="../ch01/index.html">1 · What changes when we post-train a language model?</a></h2>
+
+<div><a href="../ch01/exercises/index.html#p44"><b>1.1</b> A tie in decoding</a><a href="../ch01/solutions/index.html#p47">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p44"><b>1.2</b> A one-token response</a><a href="../ch01/solutions/index.html#p47">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p44"><b>1.3</b> A missing target</a><a href="../ch01/solutions/index.html#p47">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p44"><b>1.4</b> Removing redundant parameters</a><a href="../ch01/solutions/index.html#p47">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p44"><b>1.5</b> A preference with no finite estimate</a><a href="../ch01/solutions/index.html#p47">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p45"><b>1.6</b> The last prediction</a><a href="../ch01/solutions/index.html#p48">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p45"><b>1.7</b> When identical policies learn differently</a><a href="../ch01/solutions/index.html#p48">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p45"><b>1.8</b> A narrowed choice</a><a href="../ch01/solutions/index.html#p48">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p45"><b>1.9</b> A silent accumulation bug</a><a href="../ch01/solutions/index.html#p48">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p45"><b>1.10</b> A convex loss with no finite minimizer</a><a href="../ch01/solutions/index.html#p48">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p46"><b>1.11</b> Reading the signs</a><a href="../ch01/solutions/index.html#p49">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p46"><b>1.12</b> Freezing shared parameters</a><a href="../ch01/solutions/index.html#p49">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p46"><b>1.13</b> How much weight can the child receive?</a><a href="../ch01/solutions/index.html#p49">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p46"><b>1.14</b> Changing the labels</a><a href="../ch01/solutions/index.html#p49">Solution ↗</a></div>
+
+<div><a href="../ch01/exercises/index.html#p46"><b>1.15</b> The independent unit of evidence</a><a href="../ch01/solutions/index.html#p49">Solution ↗</a></div>
+</section><section class="catalog" id="ch2">
+<h2><a href="../ch02/index.html">2 · Supervised fine-tuning from scratch</a></h2>
+
+<div><a href="../ch02/exercises/index.html#p73"><b>2.1</b> What changes when turns are joined?</a><a href="../ch02/solutions/index.html#p76">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p73"><b>2.2</b> A split with a fixed size</a><a href="../ch02/solutions/index.html#p76">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p73"><b>2.3</b> A mask one slot late</a><a href="../ch02/solutions/index.html#p76">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p73"><b>2.4</b> A censored reply</a><a href="../ch02/solutions/index.html#p76">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p73"><b>2.5</b> Can a masked input matter?</a><a href="../ch02/solutions/index.html#p76">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p74"><b>2.6</b> Which mean does a random batch estimate?</a><a href="../ch02/solutions/index.html#p77">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p74"><b>2.7</b> Competing stops</a><a href="../ch02/solutions/index.html#p77">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p74"><b>2.8</b> A pattern that slips through testing</a><a href="../ch02/solutions/index.html#p77">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p74"><b>2.9</b> What changes after the first row?</a><a href="../ch02/solutions/index.html#p77">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p74"><b>2.10</b> A checkpoint that looks right</a><a href="../ch02/solutions/index.html#p77">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p75"><b>2.11</b> An adapter that never moves</a><a href="../ch02/solutions/index.html#p78">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p75"><b>2.12</b> How many directions are visible?</a><a href="../ch02/solutions/index.html#p78">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p75"><b>2.13</b> Matching effective step size</a><a href="../ch02/solutions/index.html#p78">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p75"><b>2.14</b> Breaking the symmetry</a><a href="../ch02/solutions/index.html#p78">Solution ↗</a></div>
+
+<div><a href="../ch02/exercises/index.html#p75"><b>2.15</b> A fair comparison after SFT</a><a href="../ch02/solutions/index.html#p78">Solution ↗</a></div>
+</section><section class="catalog" id="ch3">
+<h2><a href="../ch03/index.html">3 · Learning a reward function</a></h2>
+
+<div><a href="../ch03/exercises/index.html#p105"><b>3.1</b> What can the tie conceal?</a><a href="../ch03/solutions/index.html#p108">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p105"><b>3.2</b> A preference for the left column</a><a href="../ch03/solutions/index.html#p108">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p105"><b>3.3</b> Two votes from one ranking</a><a href="../ch03/solutions/index.html#p108">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p105"><b>3.4</b> A coherent order with incompatible odds</a><a href="../ch03/solutions/index.html#p108">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p105"><b>3.5</b> A duplicate on the ballot</a><a href="../ch03/solutions/index.html#p108">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p106"><b>3.6</b> The influence of one extra judgment</a><a href="../ch03/solutions/index.html#p109">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p106"><b>3.7</b> A coefficient the votes cannot determine</a><a href="../ch03/solutions/index.html#p109">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p106"><b>3.8</b> A reversal bug that passes a curvature test</a><a href="../ch03/solutions/index.html#p109">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p106"><b>3.9</b> A misleading calibration check</a><a href="../ch03/solutions/index.html#p109">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p106"><b>3.10</b> Separating length from repetition</a><a href="../ch03/solutions/index.html#p109">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p107"><b>3.11</b> When sorting changes a tie</a><a href="../ch03/solutions/index.html#p110">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p107"><b>3.12</b> How fast should the budget grow?</a><a href="../ch03/solutions/index.html#p110">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p107"><b>3.13</b> The cost of restricting the menu</a><a href="../ch03/solutions/index.html#p110">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p107"><b>3.14</b> A filter that drifts after centering</a><a href="../ch03/solutions/index.html#p110">Solution ↗</a></div>
+
+<div><a href="../ch03/exercises/index.html#p107"><b>3.15</b> Two selectors on the same draws</a><a href="../ch03/solutions/index.html#p110">Solution ↗</a></div>
+</section><section class="catalog" id="ch4">
+<h2><a href="../ch04/index.html">4 · Reinforcement learning for language models</a></h2>
+
+<div><a href="../ch04/exercises/index.html#p135"><b>4.1</b> One word of memory</a><a href="../ch04/solutions/index.html#p138">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p135"><b>4.2</b> The price of another cue</a><a href="../ch04/solutions/index.html#p138">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p135"><b>4.3</b> Information in the five logits</a><a href="../ch04/solutions/index.html#p138">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p135"><b>4.4</b> Drawing a word that never appears</a><a href="../ch04/solutions/index.html#p138">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p135"><b>4.5</b> A sampler that might suppress repeats</a><a href="../ch04/solutions/index.html#p138">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p136"><b>4.6</b> A critic with perfect training error</a><a href="../ch04/solutions/index.html#p139">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p136"><b>4.7</b> A cut after the first word</a><a href="../ch04/solutions/index.html#p139">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p136"><b>4.8</b> A forced step that changes the estimate</a><a href="../ch04/solutions/index.html#p139">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p136"><b>4.9</b> A derivative through the baseline</a><a href="../ch04/solutions/index.html#p139">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p136"><b>4.10</b> Selecting a trace parameter</a><a href="../ch04/solutions/index.html#p139">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p137"><b>4.11</b> Which policy sets the support?</a><a href="../ch04/solutions/index.html#p140">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p137"><b>4.12</b> Paying for the first cue only</a><a href="../ch04/solutions/index.html#p140">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p137"><b>4.13</b> When does the hit probability peak?</a><a href="../ch04/solutions/index.html#p140">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p137"><b>4.14</b> Subtracting the wrong maximum</a><a href="../ch04/solutions/index.html#p140">Solution ↗</a></div>
+
+<div><a href="../ch04/exercises/index.html#p137"><b>4.15</b> Five draws or a change of policy?</a><a href="../ch04/solutions/index.html#p140">Solution ↗</a></div>
+</section><section class="catalog" id="ch5">
+<h2><a href="../ch05/index.html">5 · Reinforcement learning from human feedback with PPO</a></h2>
+
+<div><a href="../ch05/exercises/index.html#p168"><b>5.1</b> An invisible selection step</a><a href="../ch05/solutions/index.html#p171">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p168"><b>5.2</b> Two comparisons on one path</a><a href="../ch05/solutions/index.html#p171">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p168"><b>5.3</b> A nonnegative divergence estimate</a><a href="../ch05/solutions/index.html#p171">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p168"><b>5.4</b> A mask applied too late</a><a href="../ch05/solutions/index.html#p171">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p168"><b>5.5</b> Paying twice</a><a href="../ch05/solutions/index.html#p171">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p169"><b>5.6</b> Combining identical actions</a><a href="../ch05/solutions/index.html#p172">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p169"><b>5.7</b> When both branches go flat</a><a href="../ch05/solutions/index.html#p172">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p169"><b>5.8</b> Does the baseline still cancel?</a><a href="../ch05/solutions/index.html#p172">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p169"><b>5.9</b> A denominator with no memory</a><a href="../ch05/solutions/index.html#p172">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p169"><b>5.10</b> The first effect of the clip width</a><a href="../ch05/solutions/index.html#p172">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p170"><b>5.11</b> Counting the same failure twice</a><a href="../ch05/solutions/index.html#p173">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p170"><b>5.12</b> A floor on the ice reply</a><a href="../ch05/solutions/index.html#p173">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p170"><b>5.13</b> Entropy of a whole reply</a><a href="../ch05/solutions/index.html#p173">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p170"><b>5.14</b> A restart that changes the critic</a><a href="../ch05/solutions/index.html#p173">Solution ↗</a></div>
+
+<div><a href="../ch05/exercises/index.html#p170"><b>5.15</b> Fresh draws or another pass?</a><a href="../ch05/solutions/index.html#p173">Solution ↗</a></div>
+</section><section class="catalog" id="ch6">
+<h2><a href="../ch06/index.html">6 · Direct preference optimization</a></h2>
+
+<div><a href="../ch06/exercises/index.html#p204"><b>6.1</b> When the audience disappears</a><a href="../ch06/solutions/index.html#p207">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p204"><b>6.2</b> One comparison connects the menu</a><a href="../ch06/solutions/index.html#p207">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p204"><b>6.3</b> A majority cycle</a><a href="../ch06/solutions/index.html#p207">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p204"><b>6.4</b> A cache that forgets the prompt</a><a href="../ch06/solutions/index.html#p207">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p204"><b>6.5</b> Which reply should face the echo?</a><a href="../ch06/solutions/index.html#p207">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p205"><b>6.6</b> A prefix that no longer cancels</a><a href="../ch06/solutions/index.html#p208">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p205"><b>6.7</b> A minority vote under IPO</a><a href="../ch06/solutions/index.html#p208">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p205"><b>6.8</b> An unseen reply after one vote</a><a href="../ch06/solutions/index.html#p208">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p205"><b>6.9</b> A missing stop on both sides</a><a href="../ch06/solutions/index.html#p208">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p205"><b>6.10</b> Sampling rows instead of votes</a><a href="../ch06/solutions/index.html#p208">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p206"><b>6.11</b> Who chose the target?</a><a href="../ch06/solutions/index.html#p209">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p206"><b>6.12</b> A bill for sixteen runs</a><a href="../ch06/solutions/index.html#p209">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p206"><b>6.13</b> A policy assembled after training</a><a href="../ch06/solutions/index.html#p209">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p206"><b>6.14</b> Two ways to average a conditional rate</a><a href="../ch06/solutions/index.html#p209">Solution ↗</a></div>
+
+<div><a href="../ch06/exercises/index.html#p206"><b>6.15</b> An apparent advantage for direct training</a><a href="../ch06/solutions/index.html#p209">Solution ↗</a></div>
+</section><section class="catalog" id="ch7">
+<h2><a href="../ch07/index.html">7 · Reinforcement learning without a critic</a></h2>
+
+<div><a href="../ch07/exercises/index.html#p239"><b>7.1</b> Using the best sample as a baseline</a><a href="../ch07/solutions/index.html#p242">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p239"><b>7.2</b> A good answer in strong company</a><a href="../ch07/solutions/index.html#p242">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p239"><b>7.3</b> Can a baseline add noise?</a><a href="../ch07/solutions/index.html#p242">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p239"><b>7.4</b> One line too early</a><a href="../ch07/solutions/index.html#p242">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p239"><b>7.5</b> A sampler that copies</a><a href="../ch07/solutions/index.html#p242">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p240"><b>7.6</b> Eight copies of the demonstration</a><a href="../ch07/solutions/index.html#p243">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p240"><b>7.7</b> One radius corrected</a><a href="../ch07/solutions/index.html#p243">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p240"><b>7.8</b> Differentiating a sampled penalty</a><a href="../ch07/solutions/index.html#p243">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p240"><b>7.9</b> A test that needs two decisions</a><a href="../ch07/solutions/index.html#p243">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p240"><b>7.10</b> Seven forced steps or seven pads?</a><a href="../ch07/solutions/index.html#p243">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p241"><b>7.11</b> Two absences of evidence</a><a href="../ch07/solutions/index.html#p244">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p241"><b>7.12</b> Looking for the first echo</a><a href="../ch07/solutions/index.html#p244">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p241"><b>7.13</b> How many ratios do we need?</a><a href="../ch07/solutions/index.html#p244">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p241"><b>7.14</b> The seeds vanish in a sort</a><a href="../ch07/solutions/index.html#p244">Solution ↗</a></div>
+
+<div><a href="../ch07/exercises/index.html#p241"><b>7.15</b> What can sixteen seeds tell us?</a><a href="../ch07/solutions/index.html#p244">Solution ↗</a></div>
+</section><section class="catalog" id="ch8">
+<h2><a href="../ch08/index.html">8 · Reinforcement learning with verifiable rewards</a></h2>
+
+<div><a href="../ch08/exercises/index.html#p275"><b>8.1</b> Can two weak checks suffice?</a><a href="../ch08/solutions/index.html#p278">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p275"><b>8.2</b> Agreement on a restricted menu</a><a href="../ch08/solutions/index.html#p278">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p275"><b>8.3</b> The last integer</a><a href="../ch08/solutions/index.html#p278">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p275"><b>8.4</b> Four cells of the reward table</a><a href="../ch08/solutions/index.html#p278">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p275"><b>8.5</b> A missing stop</a><a href="../ch08/solutions/index.html#p278">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p276"><b>8.6</b> When disagreement disappears</a><a href="../ch08/solutions/index.html#p279">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p276"><b>8.7</b> The same two replies, opposite updates</a><a href="../ch08/solutions/index.html#p279">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p276"><b>8.8</b> An arbitrarily small bonus</a><a href="../ch08/solutions/index.html#p279">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p276"><b>8.9</b> A wider upper clip</a><a href="../ch08/solutions/index.html#p279">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p276"><b>8.10</b> When does a blended score prefer the echo?</a><a href="../ch08/solutions/index.html#p279">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p277"><b>8.11</b> Which prompts reach the optimizer?</a><a href="../ch08/solutions/index.html#p280">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p277"><b>8.12</b> Did the reward switch work?</a><a href="../ch08/solutions/index.html#p280">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p277"><b>8.13</b> A matched reward comparison</a><a href="../ch08/solutions/index.html#p280">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p277"><b>8.14</b> A test of instruction following</a><a href="../ch08/solutions/index.html#p280">Solution ↗</a></div>
+
+<div><a href="../ch08/exercises/index.html#p277"><b>8.15</b> More chances to pass</a><a href="../ch08/solutions/index.html#p280">Solution ↗</a></div>
+</section><section class="catalog" id="ch9">
+<h2><a href="../ch09/index.html">9 · Process supervision, search and inference-time compute</a></h2>
+
+<div><a href="../ch09/exercises/index.html#p313"><b>9.1</b> A valid ending after a mistake</a><a href="../ch09/solutions/index.html#p316">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p313"><b>9.2</b> When does zero mean impossible?</a><a href="../ch09/solutions/index.html#p316">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p313"><b>9.3</b> Two well-calibrated scores</a><a href="../ch09/solutions/index.html#p316">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p313"><b>9.4</b> Two labels from four attempts</a><a href="../ch09/solutions/index.html#p316">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p313"><b>9.5</b> Which score should change?</a><a href="../ch09/solutions/index.html#p316">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p314"><b>9.6</b> A smaller budget from saved draws</a><a href="../ch09/solutions/index.html#p317">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p314"><b>9.7</b> The exact cost of a ranking error</a><a href="../ch09/solutions/index.html#p317">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p314"><b>9.8</b> A shared first word</a><a href="../ch09/solutions/index.html#p317">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p314"><b>9.9</b> Prune on the first note</a><a href="../ch09/solutions/index.html#p317">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p314"><b>9.10</b> Which object gets a vote?</a><a href="../ch09/solutions/index.html#p317">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p315"><b>9.11</b> A tie created by arithmetic</a><a href="../ch09/solutions/index.html#p318">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p315"><b>9.12</b> A charge for a discarded reply</a><a href="../ch09/solutions/index.html#p318">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p315"><b>9.13</b> A stopping rule under audit</a><a href="../ch09/solutions/index.html#p318">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p315"><b>9.14</b> A four-point gain</a><a href="../ch09/solutions/index.html#p318">Solution ↗</a></div>
+
+<div><a href="../ch09/exercises/index.html#p315"><b>9.15</b> Change the reliability of the note</a><a href="../ch09/solutions/index.html#p318">Solution ↗</a></div>
+</section><section class="catalog" id="ch10">
+<h2><a href="../ch10/index.html">10 · AI feedback, Constitutional AI and self-play</a></h2>
+
+<div><a href="../ch10/exercises/index.html#p351"><b>10.1</b> One pair, three origins</a><a href="../ch10/solutions/index.html#p354">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p351"><b>10.2</b> An invisible correction</a><a href="../ch10/solutions/index.html#p354">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p351"><b>10.3</b> Two kinds of tie</a><a href="../ch10/solutions/index.html#p354">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p351"><b>10.4</b> Condition before or after pooling?</a><a href="../ch10/solutions/index.html#p354">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p351"><b>10.5</b> Twenty uses of two votes</a><a href="../ch10/solutions/index.html#p354">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p352"><b>10.6</b> A step away from the target</a><a href="../ch10/solutions/index.html#p355">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p352"><b>10.7</b> A confident cycle</a><a href="../ch10/solutions/index.html#p355">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p352"><b>10.8</b> Keep the first reference</a><a href="../ch10/solutions/index.html#p355">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p352"><b>10.9</b> Judges who miss the same cases</a><a href="../ch10/solutions/index.html#p355">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p352"><b>10.10</b> The missing second call</a><a href="../ch10/solutions/index.html#p355">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p353"><b>10.11</b> A judge on the gradient path</a><a href="../ch10/solutions/index.html#p356">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p353"><b>10.12</b> Resampling until replies differ</a><a href="../ch10/solutions/index.html#p356">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p353"><b>10.13</b> Did the critique help?</a><a href="../ch10/solutions/index.html#p356">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p353"><b>10.14</b> Which author got the credit?</a><a href="../ch10/solutions/index.html#p356">Solution ↗</a></div>
+
+<div><a href="../ch10/exercises/index.html#p353"><b>10.15</b> A moving examiner</a><a href="../ch10/solutions/index.html#p356">Solution ↗</a></div>
+</section><section class="catalog" id="ch11">
+<h2><a href="../ch11/index.html">11 · Building a complete post-training pipeline</a></h2>
+
+<div><a href="../ch11/exercises/index.html#p388"><b>11.1</b> Two ways to use a checkpoint</a><a href="../ch11/solutions/index.html#p391">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p388"><b>11.2</b> Can a loss mask hide a hint?</a><a href="../ch11/solutions/index.html#p391">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p388"><b>11.3</b> Counting examples in ReST</a><a href="../ch11/solutions/index.html#p391">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p388"><b>11.4</b> Can a filter create more echoes?</a><a href="../ch11/solutions/index.html#p391">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p388"><b>11.5</b> Two ways to apply temperature</a><a href="../ch11/solutions/index.html#p391">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p389"><b>11.6</b> When is training worth the cost?</a><a href="../ch11/solutions/index.html#p392">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p389"><b>11.7</b> Undo a filter</a><a href="../ch11/solutions/index.html#p392">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p389"><b>11.8</b> A direction the student cannot learn</a><a href="../ch11/solutions/index.html#p392">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p389"><b>11.9</b> Which reward came last?</a><a href="../ch11/solutions/index.html#p392">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p389"><b>11.10</b> A stale optimizer</a><a href="../ch11/solutions/index.html#p392">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p390"><b>11.11</b> A plausible but wrong probability file</a><a href="../ch11/solutions/index.html#p393">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p390"><b>11.12</b> A replay that passes the word test</a><a href="../ch11/solutions/index.html#p393">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p390"><b>11.13</b> Who gets the extra attempts?</a><a href="../ch11/solutions/index.html#p393">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p390"><b>11.14</b> Whose uncertainty?</a><a href="../ch11/solutions/index.html#p393">Solution ↗</a></div>
+
+<div><a href="../ch11/exercises/index.html#p390"><b>11.15</b> What survived the final stage?</a><a href="../ch11/solutions/index.html#p393">Solution ↗</a></div>
+</section><section class="catalog" id="ch12">
+<h2><a href="../ch12/index.html">12 · What actually improves a language model?</a></h2>
+
+<div><a href="../ch12/exercises/index.html#p429"><b>12.1</b> New wording, familiar question</a><a href="../ch12/solutions/index.html#p432">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p429"><b>12.2</b> A perfect selection record</a><a href="../ch12/solutions/index.html#p432">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p429"><b>12.3</b> A forecast that never changes</a><a href="../ch12/solutions/index.html#p432">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p429"><b>12.4</b> Which seed supplied the second attempt?</a><a href="../ch12/solutions/index.html#p432">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p429"><b>12.5</b> A silent base model</a><a href="../ch12/solutions/index.html#p432">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p430"><b>12.6</b> A null average across two audiences</a><a href="../ch12/solutions/index.html#p433">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p430"><b>12.7</b> When is a stronger opening harmful?</a><a href="../ch12/solutions/index.html#p433">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p430"><b>12.8</b> A longer failure consumes the budget</a><a href="../ch12/solutions/index.html#p433">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p430"><b>12.9</b> A reward no student can reveal</a><a href="../ch12/solutions/index.html#p433">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p430"><b>12.10</b> An intact row count</a><a href="../ch12/solutions/index.html#p433">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p431"><b>12.11</b> Two scores, one function</a><a href="../ch12/solutions/index.html#p434">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p431"><b>12.12</b> A logit offset disappears</a><a href="../ch12/solutions/index.html#p434">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p431"><b>12.13</b> Does the model simply agree?</a><a href="../ch12/solutions/index.html#p434">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p431"><b>12.14</b> How small a loss is acceptable?</a><a href="../ch12/solutions/index.html#p434">Solution ↗</a></div>
+
+<div><a href="../ch12/exercises/index.html#p431"><b>12.15</b> Give the model one more bit</a><a href="../ch12/solutions/index.html#p434">Solution ↗</a></div>
+</section>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where can we get a baseline? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 7 sections</summary>
+<a href="../../ch07/index.html">Chapter overview</a>
+<a href="../../ch07/1/index.html">7.1 What is the score of a whole answer?</a><a href="../../ch07/2/index.html">7.2 Where can we get a baseline?</a><a href="../../ch07/3/index.html">7.3 Can seven replies judge the eighth?</a><a href="../../ch07/4/index.html">7.4 What changes when we standardize a group?</a><a href="../../ch07/5/index.html">7.5 What do six correct radii teach us?</a><a href="../../ch07/6/index.html">7.6 What do 512 new replies buy us?</a><a href="../../ch07/exercises/index.html"> Exercises</a><a href="../../ch07/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch07/index.html">Chapter 7<br>RLOO and GRPO</a>
+<a class="part"  href="../../ch07/1/index.html"><b>7.1</b>What is the score of a whole answer?</a><a class="part" aria-current="page" href="../../ch07/2/index.html"><b>7.2</b>Where can we get a baseline?</a><a class="part"  href="../../ch07/3/index.html"><b>7.3</b>Can seven replies judge the eighth?</a><a class="part"  href="../../ch07/4/index.html"><b>7.4</b>What changes when we standardize a group?</a><a class="part"  href="../../ch07/5/index.html"><b>7.5</b>What do six correct radii teach us?</a><a class="part"  href="../../ch07/6/index.html"><b>7.6</b>What do 512 new replies buy us?</a><a class="part"  href="../../ch07/exercises/index.html">Exercises</a><a class="part"  href="../../ch07/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/groups.html">Open lab 7 ↗</a>
+<a href="#program">Program 7.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=214">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch07/2/index.html">
+<div class="eyebrow">Section 7.2</div>
+<h1>Where can we get a baseline?</h1>
+<p class="sub">Compare moving and greedy-response baselines.</p>
+<div class="inline section-links">
+<a href="../../labs/groups.html">Lab 7 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p214" class="sheet">
+<div class="line toolbar"><a href="#p214">Page 188</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=214">PDF ↗</a>
+<button data-zoom="../../sheets/p214.webp" data-title="Page 188 · Where can we get a baseline?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 188. Text follows below." src="../../sheets/p214.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.5.webp" data-title="Figure 7.5 · When a moving average is safe"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>7.2 Where can we get a baseline?
+
+ Suppose the last batch earned one unit per reply on average. We can subtract one from
+ each new return. Would we still estimate the same gradient if we updated the average before
+  subtracting it?
+
+ Let H contain the prompt, policy and past observations.  Conditionally on H, draw G
+ independent replies from b.  Until we reuse a group, evaluate scores at p = b and write
+  Fi = Fb(Yi). For a scalar Bi the required cancellation is
+
+                                    E[Bisi | H] = 0.
+
+ Because E[si | H] = 0, any baseline fixed by H works. So does a random baseline independent
+  of Yi given H. Detaching a baseline during differentiation blocks derivatives through it but
+  leaves its dependence on the draw intact.
+
+
+
+
+            Past mean                     Current group                         This gradient
+
+
+
+
+
+                                       Updated mean                      Next gradient
+
+
+  Figure 7.5. The upper path forms the current estimate. The lower path saves a statistic for the next
+  group. Routing it back along the dashed path would include a sample in its own baseline.
+
+
+  Listing 7.3. Spend the old average before storing its replacement.
+
+28  def moving(b, ids, f, past, rate):
+29      batch = [f[i] for i in ids]
+30      g = estimate(b, ids, [r-past for r in batch])
+31      return g, past+rate*(fmean(batch)-past)
+
+
+    past=1.000000  next=1.085955  g_H=+0.403971
+
+
+ The first eight replies average 6a/8. With weight 1/4 on this observation the next baseline is
+  0.75 + 0.25(6a/8).  If the new value had been used on the same draws, each Fi would enter
+  its own baseline with weight 1/(4G). Expanding the expectation gives (1 −1/(4G))∇J, even
+ with a perfectly detached baseline. At G = 8 the missing fraction is 1/32.</div></details>
+</section>
+
+<section id="p215" class="sheet">
+<div class="line toolbar"><a href="#p215">Page 189</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=215">PDF ↗</a>
+<button data-zoom="../../sheets/p215.webp" data-title="Page 189 · Where can we get a baseline?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 189. Text follows below." src="../../sheets/p215.webp" loading="lazy">
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:54.3033%;top:5.833%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.6.webp" data-title="Figure 7.6 · Greedy decoding can miss the modal reply"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Can the policy supply its own comparison?
+
+ ReMax subtracts the reward of a greedy decode [25, Eqs. 8–9]. We apply this idea to our
+ shaped return. At each prefix choose the most probable token under b, breaking ties by position.
+  For the resulting reply ygr, the baseline Fb(ygr) is fixed before we see the sample. The mean
+  of the subtracted vector vanishes even though the greedy text can change abruptly when the
+  policy moves.
+
+
+  Listing 7.4. Follow the opening first, then resolve any remaining fork.
+
+ 8  def greedy(p):
+ 9      root, fork = branches(p)
+10      j = max(range(3), key=root.__getitem__)
+11      return j if j else (3 if fork[1] &gt; fork[0] else 0)
+
+
+ At q the largest opening probability is 0.55217 and the greedy continuation is clean. We
+  will subtract a. Would selecting the most probable sentence produce the same baseline on
+  every policy?
+
+
+                H                       O                     I
+
+
+
+
+                   .26                    .24                            .42                    .08
+
+       M greedy         D              O modal                  I
+
+  Figure 7.6.  ILLUSTRATIVE  Segment areas are probabilities. The top row resolves the opening. The
+ bottom row resolves the leaves.
+
+
+    greedy, mode 0 1
+
+
+ These are leaf indices in the order M, O, I, D. In the constructed policy the opening with
+  probability 0.50 beats the opening with probability 0.42, but its two continuations split that
+ mass. Using just the raw greedy score gives a whereas using the modal answer’s raw score
+ would give c. Both raw scores are legal constants.
+
+ With one prompt and a fixed policy, the greedy text can be shared across the group. It costs
+ one extra decode, six predictions here, and one scoring pass. Reusing the answer after changing
+  the policy would keep a valid past baseline, but would no longer give the current greedy reward.</div></details>
+</section>
+
+<section id="p216" class="sheet">
+<div class="line toolbar"><a href="#p216">Page 190</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=216">PDF ↗</a>
+<button data-zoom="../../sheets/p216.webp" data-title="Page 190 · Where can we get a baseline?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 190. Text follows below." src="../../sheets/p216.webp" loading="lazy">
+<a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:42.5098%;top:24.5576%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-7.7.webp" data-title="Figure 7.7 · Variance as a function of the baseline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 7.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Measure noise in the coordinates we update
+
+ Let g = E[Fs]. For G independent observations and a fixed baseline B, define VG(B) as
+  the trace of the covariance of their average gradient. For any random vector X this trace is
+ E ∥X −EX∥2. Conditional independence yields
+
+                      1
+           VG(B) = G{E[(F −B)2 ∥s∥2] −∥g∥2},
+                    E[F ∥s∥2]                 E ∥s∥2
+           B∗=                ,    VG(B) −VG(B∗) =      (B −B∗)2.
+                 E ∥s∥2                G
+
+ Complete the square using the linear coefficient −2E[F ∥s∥2]/G for E ∥s∥2 &gt; 0. This is the
+  bandit analogue of Greensmith et al. [14, Thm. 11]. A rare action with a large score norm
+  gets extra weight in fitting the baseline.
+
+
+             .15
+
+                 Zero
+                                                                       Greedy
+             .10
+
+                                              Mean
+             .05
+                                              Optimal
+
+             0
+              0                  0.5               1                  1.5               2
+
+                                                    Baseline B
+
+  Figure 7.7. Exact covariance trace at q for eight independent draws. The vertical scale begins at zero.
+
+
+  Listing 7.5. Weight the baseline by squared score norms.
+
+14  def anchors(b, f):
+15      norms = [dot(s, s) for s in scores(b)]
+16      w = [pj*nj for pj, nj in zip(b, norms)]
+17      return {&#34;zero&#34;: 0., &#34;greedy&#34;: f[greedy(b)], &#34;mean&#34;: dot(b, f),
+18              &#34;optimal&#34;: dot(w, f)/fsum(w)}
+
+
+    anchor     value    trace at G=8
+    zero      0.00000    0.1200132
+    greedy    1.79176    0.0975943
+    mean      1.22453    0.0510005
+    optimal   0.97681    0.0462574
+
+
+  All four gradient estimates have the same mean. In these logit coordinates the exact mean
+  return reduces variance more than the greedy baseline. Reparameterizing can change the
+  ranking. On a large tree both exact baselines are costly to compute. Can we estimate the
+ mean for one reply from its seven peers?</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 7.2</div>
+<h2>step_02_anchors.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch07/01_main-chapter-code/step_02_anchors.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Compare detached baselines and compute variance in the five logits."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_sequences</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">branches</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">estimate</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">game</span><span class="p">,</span>
+                               <span class="n">reinforce</span><span class="p">,</span> <span class="n">scores</span><span class="p">,</span> <span class="n">shaped</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">greedy</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="n">root</span><span class="p">,</span> <span class="n">fork</span> <span class="o">=</span> <span class="n">branches</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="n">root</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">j</span> <span class="k">if</span> <span class="n">j</span> <span class="k">else</span> <span class="p">(</span><span class="mi">3</span> <span class="k">if</span> <span class="n">fork</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">fork</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">anchors</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">):</span>
+    <span class="n">norms</span> <span class="o">=</span> <span class="p">[</span><span class="n">dot</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">(</span><span class="n">b</span><span class="p">)]</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">[</span><span class="n">pj</span><span class="o">*</span><span class="n">nj</span> <span class="k">for</span> <span class="n">pj</span><span class="p">,</span> <span class="n">nj</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">norms</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"zero"</span><span class="p">:</span> <span class="mf">0.</span><span class="p">,</span> <span class="s2">"greedy"</span><span class="p">:</span> <span class="n">f</span><span class="p">[</span><span class="n">greedy</span><span class="p">(</span><span class="n">b</span><span class="p">)],</span> <span class="s2">"mean"</span><span class="p">:</span> <span class="n">dot</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">),</span>
+            <span class="s2">"optimal"</span><span class="p">:</span> <span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span><span class="o">/</span><span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="p">)}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">trace</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">size</span><span class="p">):</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">reinforce</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="p">(</span><span class="n">r</span><span class="o">-</span><span class="n">c</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">dot</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>
+                  <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">scores</span><span class="p">(</span><span class="n">b</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">second</span><span class="o">-</span><span class="n">dot</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">g</span><span class="p">))</span><span class="o">/</span><span class="n">size</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">moving</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">past</span><span class="p">,</span> <span class="n">rate</span><span class="p">):</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">]</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">estimate</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="p">[</span><span class="n">r</span><span class="o">-</span><span class="n">past</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">g</span><span class="p">,</span> <span class="n">past</span><span class="o">+</span><span class="n">rate</span><span class="o">*</span><span class="p">(</span><span class="n">fmean</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span><span class="o">-</span><span class="n">past</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">task</span> <span class="o">=</span> <span class="n">game</span><span class="p">()</span>
+    <span class="n">b</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">,</span> <span class="n">shaped</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">q</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"anchor     value    trace at G=8"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">anchors</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">trace</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="si">:</span><span class="s2">12.7f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">g</span><span class="p">,</span> <span class="n">new</span> <span class="o">=</span> <span class="n">moving</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">first</span><span class="p">(</span><span class="n">task</span><span class="p">),</span> <span class="n">f</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">.25</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"past=1.000000  next=</span><span class="si">{</span><span class="n">new</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  g_H=</span><span class="si">{</span><span class="n">g</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.26</span><span class="p">,</span> <span class="mf">.42</span><span class="p">,</span> <span class="mf">.08</span><span class="p">,</span> <span class="mf">.24</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"greedy, mode"</span><span class="p">,</span> <span class="n">greedy</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">anchor     value    trace at G=8
+zero      0.00000    0.1200132
+greedy    1.79176    0.0975943
+mean      1.22453    0.0510005
+optimal   0.97681    0.0462574
+past=1.000000  next=1.085955  g_H=+0.403971
+greedy, mode 0 1
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch07/1/index.html"><small>← Section 7.1</small>What is the score of a whole answer?</a>
+<a href="../../ch07/3/index.html"><small>Section 7.3 →</small>Can seven replies judge the eighth?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

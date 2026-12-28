@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which token supplies the label? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 2 sections</summary>
+<a href="../../ch02/index.html">Chapter overview</a>
+<a href="../../ch02/1/index.html">2.1 What counts as a new example?</a><a href="../../ch02/2/index.html">2.2 Which token supplies the label?</a><a href="../../ch02/3/index.html">2.3 Who gets equal weight?</a><a href="../../ch02/4/index.html">2.4 Training a policy we can recover</a><a href="../../ch02/5/index.html">2.5 Which changes can a low-rank adapter learn?</a><a href="../../ch02/6/index.html">2.6 How much did the demonstrations teach?</a><a href="../../ch02/exercises/index.html"> Exercises</a><a href="../../ch02/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch02/index.html">Chapter 2<br>Supervised fine-tuning</a>
+<a class="part"  href="../../ch02/1/index.html"><b>2.1</b>What counts as a new example?</a><a class="part" aria-current="page" href="../../ch02/2/index.html"><b>2.2</b>Which token supplies the label?</a><a class="part"  href="../../ch02/3/index.html"><b>2.3</b>Who gets equal weight?</a><a class="part"  href="../../ch02/4/index.html"><b>2.4</b>Training a policy we can recover</a><a class="part"  href="../../ch02/5/index.html"><b>2.5</b>Which changes can a low-rank adapter learn?</a><a class="part"  href="../../ch02/6/index.html"><b>2.6</b>How much did the demonstrations teach?</a><a class="part"  href="../../ch02/exercises/index.html">Exercises</a><a class="part"  href="../../ch02/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/masks.html">Open lab 2 ↗</a>
+<a href="#program">Program 2.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=53">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch02/2/index.html">
+<div class="eyebrow">Section 2.2</div>
+<h1>Which token supplies the label?</h1>
+<p class="sub">Shift the labels and mask prompts, roles and padding.</p>
+<div class="inline section-links">
+<a href="../../labs/masks.html">Lab 2 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p53" class="sheet">
+<div class="line toolbar"><a href="#p53">Page 27</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=53">PDF ↗</a>
+<button data-zoom="../../sheets/p53.webp" data-title="Page 27 · Which token supplies the label?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 27. Text follows below." src="../../sheets/p53.webp" >
+<a href="../../ch01/index.html#p27" aria-label="What changes when we post-train a language model? · PDF page 27" title="What changes when we post-train a language model? · PDF page 27" style="left:12.2847%;top:6.3709%;width:1.6344%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/table-2.1.webp" data-title="Table 2.1 · The chat encoding"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 2.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>2.2 Which token supplies the label?
+
+ Chapter 1’s model can predict sixteen tokens. A chat record also has to say who is speaking
+ and whom the reply addresses. Keep IDs 0 through 15 for the output vocabulary, from Air to
+  the stop. Reserve higher IDs for the record structure.
+
+ Table 2.1. One code per field keeps the bookkeeping visible. The system field stands for a fixed
+  instruction to explain the answer to the specified reader.
+
+  Field    IDs      Meaning
+
+  Roles     16, 17, 20  System, user, assistant
+
+ Reader   18, 19      Child, student
+
+ Padding  21      An unused input slot
+
+ Prompt   22, 23, 24  ask, again, recall
+
+
+ We keep two arrays in lockstep. The first holds token IDs. The second names the reader
+  for each assistant target and holds None elsewhere. This second array is training metadata.
+  Its tag is copied from the preceding request, so the model never needs the future answer to
+  determine the reader.
+
+
+  Listing 2.3. Append the end marker to every answer before shifting.
+
+19  def serialize(dialogue):
+20      dialogue = tuple(dialogue)
+21      partition(dialogue)
+22      ids, owners = [SYS], [None]
+23      for tag, question, answer in dialogue:
+24          ids.extend([USER, TAG[tag], QUESTION[question], ASSIST])
+25          owners.extend([None] * 4)
+26          words = [WORDS.index(w) for w in answer.split()]
+27          targets = words + [VOCAB.index(END)]
+28          ids.extend(targets)
+29          owners.extend([tag] * len(targets))
+30      return ids, owners
+
+
+
+ A mask belongs to the predicted token
+
+ Write t0, . . . , tK−1 for the serialized record. Set mj = 1 if position j is an assistant word or
+  its end marker, and zero otherwise. At input position i the next label is
+
+                (ti+1  mi+1 = 1,
+                         λi =                     0 ≤i &lt; K −1.                    (2.1)
+                  ⊥    mi+1 = 0,
+
+ The program writes −100 for ⊥. This value never indexes the vocabulary. A mask based on
+ mi would omit the first word after every assistant marker. At an internal turn boundary it
+  could also score a user marker as though it were an answer.</div></details>
+</section>
+
+<section id="p54" class="sheet">
+<div class="line toolbar"><a href="#p54">Page 28</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=54">PDF ↗</a>
+<button data-zoom="../../sheets/p54.webp" data-title="Page 28 · Which token supplies the label?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 28. Text follows below." src="../../sheets/p54.webp" loading="lazy">
+<a href="../../ch02/2/index.html#p54" aria-label="Which token supplies the label? · PDF page 54" title="Which token supplies the label? · PDF page 54" style="left:35.3781%;top:5.7747%;width:3.4344%;height:1.6058%"></a><a href="../../ch01/2/index.html#p31" aria-label="How likely is a complete answer? · PDF page 31" title="How likely is a complete answer? · PDF page 31" style="left:10.6098%;top:72.8842%;width:3.4862%;height:1.6056%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-2.3.webp" data-title="Figure 2.3 · The assistant marker predicts the first word"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 2.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Reading the first six predictions
+
+  Find 20 in the ID row of Figure 2.3. This is the assistant marker. It supplies the start context
+ used to predict Air. The prediction immediately before 20 has no loss. The raw row has
+  eleven IDs. The program below needs ten prediction slots.
+
+         Field     sys      user     child     ask      asst      Air    spreads   blue      light   around   end
+
+
+
+    Raw ID    16     17     18     22     20      0      1      2      3      4      15
+
+
+
+
+
+           λi   ⊥    ⊥    ⊥    ⊥      0      1      2      3      4      15
+
+
+       mi+1     0      0      0      0     1     1     1     1     1     1
+
+  Figure 2.3. Read the raw IDs across. Shift each assistant target left one place. The outlined column
+ now predicts Air (ID 0) from marker 20. The final stop supplies a label only.
+
+
+  Listing 2.4. Align roles, targets and contexts in step 02 masks.py.
+
+33  def shift(dialogue, limit=None):
+34      ids, owners = serialize(dialogue)
+35      if limit is not None and limit &lt; len(ids):
+36          kept = any(owners[1:max(1, limit)])
+37          raise ValueError(&#34;partial dialogue&#34; if kept else &#34;no targets&#34;)
+38      row = []
+39      for i, token in enumerate(ids[:-1]):
+40          tag = owners[i + 1]
+41          if tag is None:
+42              row.append(Slot(token, IGNORE, None, None))
+43          else:
+44              prev = START if token == ASSIST else WORDS[token]
+45              row.append(Slot(token, ids[i + 1], prev, tag))
+46      return row
+
+
+ We shift each record separately, then pad the short rows on the right. A padding slot has input
+ 21 and label ⊥. At every active position the model sees the reader and either the previous
+ word or the start marker. Reading only the six active columns gives exactly the transitions of
+  Figure 1.3. Their summed loss must still be 4.488283 nats at initialization.
+
+    input  16 17 18 22 20  0  1  2  3  4
+    target  .  .  .  .  0  1  2  3  4 15
+    input  16 17 18 22 20  0  1  2  3 21
+    target  .  .  .  .  0  1  2  3 15  .
+    turn starts child student
+
+
+  In MULTI, the end of the first reply is an active target. As an input it precedes a user marker,
+  so that next prediction is ignored. The second assistant marker resets the context and the
+  reader changes to student. There are twelve active targets in this one row.</div></details>
+</section>
+
+<section id="p55" class="sheet">
+<div class="line toolbar"><a href="#p55">Page 29</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=55">PDF ↗</a>
+<button data-zoom="../../sheets/p55.webp" data-title="Page 29 · Which token supplies the label?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 29. Text follows below." src="../../sheets/p55.webp" loading="lazy">
+<a href="../../ch01/2/index.html#p31" aria-label="How likely is a complete answer? · PDF page 31" title="How likely is a complete answer? · PDF page 31" style="left:70.9641%;top:50.6475%;width:3.4862%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-2.4.webp" data-title="Figure 2.4 · Stopping and running out of space"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 2.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What happens at the boundary of a batch?
+
+Return to the four words at the start of the chapter. A limit of nine raw IDs leaves room for
+the five IDs through the assistant marker and four words of P. At that point we have observed
+four targets. What would justify adding a fifth?
+
+
+                          1         2         3         4         5         6
+
+
+           Long        Air       spreads       blue         light      around      end
+
+
+            Short        Air       spreads       blue         light       end     ⊥
+
+
+        Cut at 9        Air       spreads       blue         light    unknown
+
+Figure 2.4. The rows show the targets after removing the four ignored predictions at the front. The
+short reply uses ten raw IDs including its end. Its padded input has no target (⊥). The cut file has
+nine IDs.
+
+
+  limit 5 rejected: no targets
+  limit 9 rejected: partial dialogue
+
+
+A deliberate stop after light supplies a fifth target. A cut at the same word tells us nothing
+about the next prediction. Our serializer appends a stop to every reply it receives, so the data
+producer must flag any earlier cut to prevent a false demonstration.
+
+The lab rejects records that exceed its own length limit. This can favor short replies. With a
+known cut we could instead score the observed prefix as in Section 1.2.
+
+
+Does a masked token receive a gradient?
+
+With teacher forcing, the recorded inputs are fixed and the output logits feed only their own
+loss terms. At an ignored prediction the logit gradient is therefore zero. An intermediate
+hidden state hi can still affect later logits through attention. With column vectors and total
+Jacobians Jji = ∂zj/∂hi, the chain rule for this causal network gives
+
+                     ∇hiL = X   J⊤ji(pj −etj+1).
+                                            j≥i: mj+1=1
+
+Here 0 ≤j &lt; K −1 indexes predictions, pj  is the softmax of zj and the loss is a sum.
+Causality makes Jji = 0 for j &lt; i. A loss mask selects terms. An attention mask controls
+access to context. To reproduce separate runs in a packed stream, preserve each record’s
+context, position encoding and target alignment. Our bigram resets explicitly at each reply.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 2.2</div>
+<h2>step_02_masks.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch02/01_main-chapter-code/step_02_masks.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Serialize first. A prediction inherits the mask of its target."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_dialogues</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHILD</span><span class="p">,</span> <span class="n">SHORT</span><span class="p">,</span> <span class="n">MULTI</span><span class="p">,</span> <span class="n">partition</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">START</span><span class="p">,</span> <span class="n">END</span><span class="p">,</span> <span class="n">WORDS</span><span class="p">,</span> <span class="n">VOCAB</span>
+
+<span class="n">SYS</span><span class="p">,</span> <span class="n">USER</span><span class="p">,</span> <span class="n">ASSIST</span><span class="p">,</span> <span class="n">PAD</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">21</span>
+<span class="n">TAG</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"child"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">:</span> <span class="mi">19</span><span class="p">}</span>
+<span class="n">QUESTION</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"ask"</span><span class="p">:</span> <span class="mi">22</span><span class="p">,</span> <span class="s2">"again"</span><span class="p">:</span> <span class="mi">23</span><span class="p">,</span> <span class="s2">"recall"</span><span class="p">:</span> <span class="mi">24</span><span class="p">}</span>
+<span class="n">IGNORE</span> <span class="o">=</span> <span class="o">-</span><span class="mi">100</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Slot</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">input_id</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">prev</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+    <span class="n">audience</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">serialize</span><span class="p">(</span><span class="n">dialogue</span><span class="p">):</span>
+    <span class="n">dialogue</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">dialogue</span><span class="p">)</span>
+    <span class="n">partition</span><span class="p">(</span><span class="n">dialogue</span><span class="p">)</span>
+    <span class="n">ids</span><span class="p">,</span> <span class="n">owners</span> <span class="o">=</span> <span class="p">[</span><span class="n">SYS</span><span class="p">],</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">question</span><span class="p">,</span> <span class="n">answer</span> <span class="ow">in</span> <span class="n">dialogue</span><span class="p">:</span>
+        <span class="n">ids</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">USER</span><span class="p">,</span> <span class="n">TAG</span><span class="p">[</span><span class="n">tag</span><span class="p">],</span> <span class="n">QUESTION</span><span class="p">[</span><span class="n">question</span><span class="p">],</span> <span class="n">ASSIST</span><span class="p">])</span>
+        <span class="n">owners</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">WORDS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">answer</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
+        <span class="n">targets</span> <span class="o">=</span> <span class="n">words</span> <span class="o">+</span> <span class="p">[</span><span class="n">VOCAB</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">END</span><span class="p">)]</span>
+        <span class="n">ids</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span>
+        <span class="n">owners</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">tag</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">ids</span><span class="p">,</span> <span class="n">owners</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shift</span><span class="p">(</span><span class="n">dialogue</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">ids</span><span class="p">,</span> <span class="n">owners</span> <span class="o">=</span> <span class="n">serialize</span><span class="p">(</span><span class="n">dialogue</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">limit</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+        <span class="n">kept</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">owners</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">limit</span><span class="p">)])</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"partial dialogue"</span> <span class="k">if</span> <span class="n">kept</span> <span class="k">else</span> <span class="s2">"no targets"</span><span class="p">)</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">token</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ids</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]):</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="n">owners</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">row</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Slot</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">IGNORE</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">prev</span> <span class="o">=</span> <span class="n">START</span> <span class="k">if</span> <span class="n">token</span> <span class="o">==</span> <span class="n">ASSIST</span> <span class="k">else</span> <span class="n">WORDS</span><span class="p">[</span><span class="n">token</span><span class="p">]</span>
+            <span class="n">row</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Slot</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">ids</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">prev</span><span class="p">,</span> <span class="n">tag</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">row</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">batch</span><span class="p">(</span><span class="o">*</span><span class="n">dialogues</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">shift</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dialogues</span><span class="p">]</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">len</span><span class="p">,</span> <span class="n">rows</span><span class="p">))</span>
+    <span class="n">pad</span> <span class="o">=</span> <span class="n">Slot</span><span class="p">(</span><span class="n">PAD</span><span class="p">,</span> <span class="n">IGNORE</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">r</span> <span class="o">+</span> <span class="p">[</span><span class="n">pad</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">r</span><span class="p">))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">(</span><span class="n">CHILD</span><span class="p">,</span> <span class="n">SHORT</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"input "</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">input_id</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">row</span><span class="p">))</span>
+        <span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="s2">" ."</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">label</span> <span class="o">==</span> <span class="n">IGNORE</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">label</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">row</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"target"</span><span class="p">,</span> <span class="o">*</span><span class="n">marks</span><span class="p">)</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">audience</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shift</span><span class="p">(</span><span class="n">MULTI</span><span class="p">)</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">prev</span> <span class="o">==</span> <span class="n">START</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"turn starts"</span><span class="p">,</span> <span class="o">*</span><span class="n">first</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">shift</span><span class="p">(</span><span class="n">CHILD</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"limit"</span><span class="p">,</span> <span class="n">limit</span><span class="p">,</span> <span class="s2">"rejected:"</span><span class="p">,</span> <span class="n">err</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">input  16 17 18 22 20  0  1  2  3  4
+target  .  .  .  .  0  1  2  3  4 15
+input  16 17 18 22 20  0  1  2  3 21
+target  .  .  .  .  0  1  2  3 15  .
+turn starts child student
+limit 5 rejected: no targets
+limit 9 rejected: partial dialogue
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch02/1/index.html"><small>← Section 2.1</small>What counts as a new example?</a>
+<a href="../../ch02/3/index.html"><small>Section 2.3 →</small>Who gets equal weight?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

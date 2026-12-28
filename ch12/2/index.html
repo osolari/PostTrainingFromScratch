@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How certain is a four-point gain? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 12 sections</summary>
+<a href="../../ch12/index.html">Chapter overview</a>
+<a href="../../ch12/1/index.html">12.1 What exactly should improve?</a><a href="../../ch12/2/index.html">12.2 How certain is a four-point gain?</a><a href="../../ch12/3/index.html">12.3 When does a better policy give a worse answer?</a><a href="../../ch12/4/index.html">12.4 When is it worth training?</a><a href="../../ch12/5/index.html">12.5 Did the model learn something new?</a><a href="../../ch12/6/index.html">12.6 Which change would we keep?</a><a href="../../ch12/exercises/index.html"> Exercises</a><a href="../../ch12/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch12/index.html">Chapter 12<br>Evaluating improvement</a>
+<a class="part"  href="../../ch12/1/index.html"><b>12.1</b>What exactly should improve?</a><a class="part" aria-current="page" href="../../ch12/2/index.html"><b>12.2</b>How certain is a four-point gain?</a><a class="part"  href="../../ch12/3/index.html"><b>12.3</b>When does a better policy give a worse answer?</a><a class="part"  href="../../ch12/4/index.html"><b>12.4</b>When is it worth training?</a><a class="part"  href="../../ch12/5/index.html"><b>12.5</b>Did the model learn something new?</a><a class="part"  href="../../ch12/6/index.html"><b>12.6</b>Which change would we keep?</a><a class="part"  href="../../ch12/exercises/index.html">Exercises</a><a class="part"  href="../../ch12/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/evidence.html">Open lab 12 ↗</a>
+<a href="#program">Program 12.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=399">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch12/2/index.html">
+<div class="eyebrow">Section 12.2</div>
+<h1>How certain is a four-point gain?</h1>
+<p class="sub">Pair outcomes by prompt and seed and estimate uncertainty.</p>
+<div class="inline section-links">
+<a href="../../labs/evidence.html">Lab 12 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p399" class="sheet">
+<div class="line toolbar"><a href="#p399">Page 373</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=399">PDF ↗</a>
+<button data-zoom="../../sheets/p399.webp" data-title="Page 373 · How certain is a four-point gain?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 373. Text follows below." src="../../sheets/p399.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.6.webp" data-title="Figure 12.6 · A new test after an exact replay"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>12.2 How certain is a four-point gain?
+
+  Before changing the request, check the size of the gain for the child. Recover Chapter 11’s
+  four student models. Each took four steps from s with a fixed chance of repeating Air after
+  that opening. Filtering kept winners of groups of four. Direct RL used as many proposals with
+ a leave-one-out baseline. Hard imitation sampled the teacher. Soft imitation used its full law.
+
+
+                             resume                                  test
+            Round 2                    Round 4                     New lists
+
+
+            128 updates                   256 updates                          5,120 lists
+
+  Figure 12.6. MEASURED  The first two counts are cumulative across methods and seeds. The new
+  lists include the common parent as a fifth policy.
+
+
+  Listing 12.3. Reconstruct the first two rounds, continue from the saved checkpoint and compare to
+  the original rows. Keep the first maximizing index in each group.
+
+14  def replay(path=SOURCE):
+15      half = restore(path/&#34;checkpoint.json&#34;)
+16      if half[&#34;round&#34;]!=2 or half!=extend(fresh(),2):
+17          raise ValueError(&#34;wrong training prefix&#34;)
+18      hist = extend(half,ROUNDS)[&#34;history&#34;]
+19      with open(path/&#34;students.csv&#34;,newline=&#34;&#34;) as f:
+20          rows = list(csv.DictReader(f))
+21      laws = {(&#34;parent&#34;,i):S for i in SEEDS}
+22      for (t,a,i,d,k,x),row in zip(hist,rows,strict=True):
+23          key = int(row[&#34;round&#34;]),row[&#34;arm&#34;],int(row[&#34;seed&#34;])
+24          idx = &#34; &#34;.join(str(j+1) for j in winners(d)) if a==&#34;filter&#34; else &#34;&#34;
+25          if key!=(t,a,i) or
+                (d,k,idx)!=(row[&#34;draws&#34;],row[&#34;kept&#34;],row[&#34;indices&#34;]):
+26              raise ValueError(&#34;training record changed&#34;)
+
+
+ The program also recomputes the bills, probabilities and metrics. A shuffled winner can have
+  the right words and the wrong identity. A changed score can preserve the ordering of all
+ winners while changing the policy gradient. Check both the records and what they produce.
+
+ Our next test draws new lists. Each training seed gets a separate evaluation stream. For each
+  of its 64 trials give all five policies, including s, the same four uniform random numbers. This
+ spends 16 × 64 × 4 = 4,096 new proposals per policy. The first column alone supplies our
+  single-draw observations.</div></details>
+</section>
+
+<section id="p400" class="sheet">
+<div class="line toolbar"><a href="#p400">Page 374</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=400">PDF ↗</a>
+<button data-zoom="../../sheets/p400.webp" data-title="Page 374 · How certain is a four-point gain?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 374. Text follows below." src="../../sheets/p400.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.7.webp" data-title="Figure 12.7 · A coupling that makes passes nested"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Pair the randomness, then subtract
+
+  Let two checkpoints assign M probabilities a and b, with a ≥b. Put M first in each cumulative
+  distribution. For shared U0 ∼Uniform[0, 1) the pass difference is
+
+                     Dit = 1{U0 &lt; a} −1{U0 &lt; b} = 1{b ≤U0 &lt; a}.
+
+ At fixed seed i, Var(Dit | i) = (a −b)(1 −a + b). Independent uniforms would give variance
+ a(1 −a) + b(1 −b). The reduction is 2b(1 −a). This is an exact variance calculation for the
+  nested success events. The same coupling need not improve precision for every other statistic.
+
+                               Both pass                           Differ             Both fail
+
+
+        RL
+
+
+           Filter
+
+
+              0                                                 b           a           1
+
+  Figure 12.7.  ILLUSTRATIVE  The shared uniform runs from zero to one. Only the shaded interval
+  contributes a nonzero difference. The widths illustrate the construction.
+
+
+  Listing 12.4. Invert in the same letter order for every method. The evaluation key is separate from
+  every training key.
+
+49  def tests():
+50      for i in SEEDS:
+51          rng = Random(f&#34;ch12:test:{i}&#34;)
+52          streams = [rng.random() for _ in range(TRIALS*WIDTH)]
+53          for arm in POLICIES:
+54              p = study()[0][arm,i]
+55              def inverse(u):
+56                  return LABELS[sum(u&gt;=sum(p[:j]) for j in (1,2,3))]
+57              for t in range(TRIALS):
+58                  group = streams[t*WIDTH:(t+1)*WIDTH]
+59                  yield i,t,arm,&#34;&#34;.join(map(inverse,group))
+
+
+    training rows 256 test lists 5120
+    policy     exact M  test hits / 1024   greedy hits / 16
+    parent     0.561614        567                  16
+    rl         0.796089        811                  16
+    filter     0.843725        853                  16
+    hard       0.773052        787                  16
+    soft       0.772873        787                  16
+
+
+  Every policy favors the same reply on every seed, so greedy decoding yields a tie. Even sampling
+  gives hard and soft imitation 787 passes apiece despite different exact means. Inspect the
+  pairs. The first replies differ on 25 trials, but only 20 switch the verdict, ten in each direction.</div></details>
+</section>
+
+<section id="p401" class="sheet">
+<div class="line toolbar"><a href="#p401">Page 375</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=401">PDF ↗</a>
+<button data-zoom="../../sheets/p401.webp" data-title="Page 375 · How certain is a four-point gain?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 375. Text follows below." src="../../sheets/p401.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.8.webp" data-title="Figure 12.8 · Where an extra trial helps"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which observations are independent?
+
+  Let δi be the difference in exact pass probabilities at training seed i. Write Dit for the paired
+  first-draw difference on test trial t under that seed. Average m trials to obtain ¯Di, then
+ average the n seed means. For iid runs with independent test streams and conditionally iid
+  trials within each, E[¯Di | i] = δi and Var(¯Di | i) = Var(Dit | i)/m. Thus
+
+                                       Vari(δi)   Ei[Var(Dit | i)]                        Var(ˆ∆) =     +                         .
+                              n       nm
+
+ Apply total variance to one seed mean and divide by n. Taking the exact expectation over the
+  four leaves eliminates only the second term.
+
+                 Seed 0                       Seed 1                  · · ·          Seed 15
+
+
+
+           D0,0   D0,1   D0,63           D1,0   D1,1   D1,63           D15,0  D15,1  D15,63
+
+
+                            One fixed pair of checkpoints per seed
+
+  Figure 12.8.  ILLUSTRATIVE  More trials refine the difference for a given pair. More training runs
+  resolve variation between seeds. The prompt and recorded teacher remain fixed throughout.
+
+
+  Listing 12.5. Require a complete pair at every key. Compute a standard error from the 16 differences
+  between seed means.
+
+62  def contrast(left,right):
+63      d = [u-v for u,v in zip(left,right,strict=True)]
+64      return fmean(d),stdev(d)/sqrt(len(d))
+65
+
+66
+67  def paired(mapping,a,b):
+68      expected = {(i,t,m) for i in SEEDS for t in range(TRIALS) for m in (a,b)}
+69      if not expected&lt;=mapping.keys():
+70          raise ValueError(&#34;missing trial&#34;)
+71      def means(arm):
+72          return [fmean(mapping[i,t,arm] for t in range(TRIALS)) for i in SEEDS]
+73      return contrast(means(a),means(b))
+
+
+    contrast         exact      SE      sampled    SE
+    filter-parent  +0.282111 +0.001264 +0.279297 +0.015019
+    filter-rl      +0.047636 +0.002421 +0.041016 +0.006197
+    hard-soft      +0.000180 +0.005564 +0.000000 +0.007812
+
+
+  Filtering leads direct RL by 4.76 percentage points with standard error 0.24 under exact
+  evaluation. Sampling gives 4.10 points with standard error 0.62. Both estimate the mean gain
+  over training runs.  If our interest ended with the sixteen saved runs, their exact mean would
+ have no sampling error.</div></details>
+</section>
+
+<section id="p402" class="sheet">
+<div class="line toolbar"><a href="#p402">Page 376</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=402">PDF ↗</a>
+<button data-zoom="../../sheets/p402.webp" data-title="Page 376 · How certain is a four-point gain?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 376. Text follows below." src="../../sheets/p402.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:15.8028%;top:11.7515%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:29.5807%;top:51.736%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.9.webp" data-title="Figure 12.9 · Differences and an equivalence band"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.9</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>How small a difference would matter?
+                                            √
+For a rough interval on the mean over independent training streams use ¯d ± 2.131sd/  16,
+where sd is the sample standard deviation of the sixteen paired differences. The multiplier
+rounds the 0.975 quantile of t15. The unrounded interval has 95% coverage for iid normal
+differences [49, Sec. III, rescaled]. Our bounded, sometimes discrete differences make this
+approximation descriptive.
+
+
+            Filter minus RL
+
+
+         Same, sampled
+
+
+         Hard minus soft
+
+
+                       −1      0      1      2      3      4      5      6
+
+                                             Pass difference (percentage points)
+
+Figure 12.9. MEASURED   Paired means with approximate 95% intervals. The shaded band spans one
+point on either side of zero. The top and bottom rows use exact probabilities.
+
+
+Would hard imitation be interchangeable with soft imitation? With an illustrative tolerance of
+one percentage point, the interval on the exact difference still extends beyond both limits. An
+observed tie on the sampled test cannot establish equivalence. A prospective equivalence test
+would set its tolerance and error rates before looking at these results.
+
+To see the cost of a conservative guarantee, assume the differences are independent and lie in
+[−1, 1]. Apply Hoeffding [17, Thm. 2] to both tails and add the bounds.
+
+                            Pr(|¯d −E¯d| ≥ϵ) ≤2 exp(−nϵ2/2).
+
+A sufficient sample size at ϵ = 0.01 and failure probability 0.05 is ⌈2 log(40)/0.012⌉= 73,778.
+This worst-case bound ignores the small paired variance. It is not a prescription for how many
+runs to buy.
+
+
+
+   K E Y  I D E A
+
+  No number of training seeds estimates variation across questions that were never asked.
+   In a crossed study of seeds and prompts, preserve both sources of variation. A single
+   resampling unit cannot generally represent both.</div></details>
+</section>
+
+<section id="p403" class="sheet">
+<div class="line toolbar"><a href="#p403">Page 377</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=403">PDF ↗</a>
+<button data-zoom="../../sheets/p403.webp" data-title="Page 377 · How certain is a four-point gain?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 377. Text follows below." src="../../sheets/p403.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:46.7339%;top:29.9422%;width:2.616%;height:1.1709%"></a><a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:46.4098%;top:35.3155%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:51.9341%;top:46.0187%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.10.webp" data-title="Figure 12.10 · Two panels with different questions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.10</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>When two published comparisons disagree
+
+The same care with pairing matters in published comparisons.  If two policies each face a
+common opponent, can we tell how often one would beat the other?
+
+
+                  IMDb                                      Reddit summaries
+
+
+                    GPT-2-large              Model               GPT-J
+
+
+
+               KL to SFT               x                 Temperature
+
+
+
+                     Classifier sentiment              y              Wins vs. reference
+
+Figure 12.10. EXTERNAL  Read Figure 2 of [37] from the model to the horizontal and vertical
+coordinates. Best-of-128 belongs to the summarization panel. Only the sentiment panel uses a KL axis.
+
+
+ EXTERNAL   In Figure 2 of Rafailov et al. [37], IMDb sentiment uses a classifier. On Reddit
+TL;DR at temperature zero, GPT-4 prefers DPO to a human reference roughly 61% of the
+time and PPO roughly 57%. Their difference does not give a head-to-head win rate. Table 2
+compares DPO at temperature 0.25 directly with PPO at zero. Humans favor DPO in 58% of
+272 judgments after excluding ties (Appendix D.3).
+
+Now change the task. On SafeRLHF, Xu et al. [57, Table 2] report safety rates of 55.4% for
+DPO and 99.5% for PPO after starting from Llama-2-7B with Alpaca supervision. Separate
+evaluation models supply the scores.  After extra safety demonstrations, new generations,
+learned labels and reference updates, DPO iteration four scores 99.9%. Its helpfulness change
+is −2.96, compared with +1.69 for PPO.
+
+A claim about the update rule alone would need controls on data freshness, initialization, search
+over hyperparameters, judge, decoding and budget. These studies answer useful questions
+about particular training procedures. The sign of a difference on a different task cannot resolve
+which of those ingredients caused the change.</div></details>
+</section>
+
+<section id="p404" class="sheet">
+<div class="line toolbar"><a href="#p404">Page 378</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=404">PDF ↗</a>
+<button data-zoom="../../sheets/p404.webp" data-title="Page 378 · How certain is a four-point gain?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 378. Text follows below." src="../../sheets/p404.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:70.2689%;top:32.1356%;width:2.616%;height:1.1709%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:47.5072%;top:37.5089%;width:2.823%;height:1.256%"></a><a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:68.0597%;top:43.4273%;width:2.823%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-12.11.webp" data-title="Figure 12.11 · Agreement depends on the retained votes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 12.11</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which pairs did the judge keep?
+
+Fix an agreement rule A. Let K mean a pair was retained, with 0 &lt; P(K) &lt; 1. Partitioning
+the sample space gives
+
+                 P(A) = P(K)P(A | K) + P(Kc)P(A | Kc).
+
+Dropping ties changes the population. Even an exact estimate of agreement on the remainder
+leaves the second term unmeasured if discarded judgments were never saved.
+
+
+                        Votes entering the comparison                            Agreement
+
+
+
+     S1                 1343 votes                                        66%
+
+
+
+     S2                  859 votes                                        85%
+
+Figure 12.11. EXTERNAL   First-turn GPT-4 versus human agreement [63]. Width shows the
+denominator. The second percentage uses a smaller set and a different tie convention.
+
+
+ EXTERNAL   In the first-turn comparison in [63, Table 5(a)], GPT-4 versus human agreement
+is 66% over 1,343 votes under S1, which counts inconsistent judgments across orders as ties
+and retains ties. S2 gives 85% on 859 non-tied votes. In the similar-answer order test, the
+default GPT-4 judge gives consistent decisions on 65% of pairs [63, Table 2].
+
+Chapter 10 kept both orders of each sky comparison. Map each letter back to the reply it
+names. All six winners survive reversal, but recall that the decisions came in two batches from
+one model family. They tell us little about other prompts or independent human opinion.
+
+
+
+  K E Y  I D E A
+
+  An evaluation can change its denominator before it changes a single prediction. Save
+   failed parses, ties, order reversals, timeouts and missing pairs. Specify whether each one
+   counts as a loss, an abstention or an exclusion, and show the resulting coverage beside
+   the score.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 12.2</div>
+<h2>step_02_paired.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch12/01_main-chapter-code/step_02_paired.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Reconstruct every training step, then pair independent test lists by key."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">fmean</span><span class="p">,</span> <span class="n">stdev</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_protocol</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">POLICIES</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">SEEDS</span><span class="p">,</span> <span class="n">TRIALS</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">student</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_06_train</span><span class="w"> </span><span class="kn">import</span> <span class="n">ROUNDS</span><span class="p">,</span> <span class="n">extend</span><span class="p">,</span> <span class="n">fresh</span><span class="p">,</span> <span class="n">metrics</span><span class="p">,</span> <span class="n">restore</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_filter</span><span class="w"> </span><span class="kn">import</span> <span class="n">cost</span><span class="p">,</span> <span class="n">winners</span>
+
+<span class="n">SOURCE</span> <span class="o">=</span> <span class="n">REFS</span><span class="o">/</span><span class="s2">"ch11"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">replay</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">SOURCE</span><span class="p">):</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">restore</span><span class="p">(</span><span class="n">path</span><span class="o">/</span><span class="s2">"checkpoint.json"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">half</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span><span class="o">!=</span><span class="mi">2</span> <span class="ow">or</span> <span class="n">half</span><span class="o">!=</span><span class="n">extend</span><span class="p">(</span><span class="n">fresh</span><span class="p">(),</span><span class="mi">2</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong training prefix"</span><span class="p">)</span>
+    <span class="n">hist</span> <span class="o">=</span> <span class="n">extend</span><span class="p">(</span><span class="n">half</span><span class="p">,</span><span class="n">ROUNDS</span><span class="p">)[</span><span class="s2">"history"</span><span class="p">]</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="o">/</span><span class="s2">"students.csv"</span><span class="p">,</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+    <span class="n">laws</span> <span class="o">=</span> <span class="p">{(</span><span class="s2">"parent"</span><span class="p">,</span><span class="n">i</span><span class="p">):</span><span class="n">S</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">}</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">x</span><span class="p">),</span><span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">hist</span><span class="p">,</span><span class="n">rows</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]),</span><span class="n">row</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">],</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">])</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">winners</span><span class="p">(</span><span class="n">d</span><span class="p">))</span> <span class="k">if</span> <span class="n">a</span><span class="o">==</span><span class="s2">"filter"</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="k">if</span> <span class="n">key</span><span class="o">!=</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">k</span><span class="p">,</span><span class="n">idx</span><span class="p">)</span><span class="o">!=</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"draws"</span><span class="p">],</span><span class="n">row</span><span class="p">[</span><span class="s2">"kept"</span><span class="p">],</span><span class="n">row</span><span class="p">[</span><span class="s2">"indices"</span><span class="p">]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"training record changed"</span><span class="p">)</span>
+        <span class="n">calls</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"filter"</span><span class="p">,</span><span class="s2">"rl"</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="n">bill</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">c</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"generated"</span><span class="p">,</span><span class="s2">"scores"</span><span class="p">,</span><span class="s2">"targets"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">bill</span><span class="o">!=</span><span class="p">(</span><span class="n">cost</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="n">calls</span><span class="p">,</span><span class="n">cost</span><span class="p">(</span><span class="n">k</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong bill"</span><span class="p">)</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">student</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">LABELS</span><span class="p">,</span><span class="s2">"V"</span><span class="p">,</span><span class="s2">"reward"</span><span class="p">,</span><span class="s2">"kl_parent"</span><span class="p">,</span><span class="s2">"kl_from_teacher"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">]</span><span class="o">!=</span><span class="n">metrics</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"student changed"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">t</span><span class="o">==</span><span class="n">ROUNDS</span><span class="p">:</span>
+            <span class="n">laws</span><span class="p">[</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">p</span>
+    <span class="k">return</span> <span class="n">laws</span><span class="p">,</span> <span class="n">rows</span>
+
+
+<span class="nd">@cache</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">study</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">replay</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">by_seed</span><span class="p">(</span><span class="n">arm</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">study</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="n">arm</span><span class="p">,</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tests</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">:</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ch12:test:</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">streams</span> <span class="o">=</span> <span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">TRIALS</span><span class="o">*</span><span class="n">WIDTH</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="n">POLICIES</span><span class="p">:</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="n">study</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="n">arm</span><span class="p">,</span><span class="n">i</span><span class="p">]</span>
+            <span class="k">def</span><span class="w"> </span><span class="nf">inverse</span><span class="p">(</span><span class="n">u</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">LABELS</span><span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">u</span><span class="o">&gt;=</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[:</span><span class="n">j</span><span class="p">])</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">))]</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">TRIALS</span><span class="p">):</span>
+                <span class="n">group</span> <span class="o">=</span> <span class="n">streams</span><span class="p">[</span><span class="n">t</span><span class="o">*</span><span class="n">WIDTH</span><span class="p">:(</span><span class="n">t</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">WIDTH</span><span class="p">]</span>
+                <span class="k">yield</span> <span class="n">i</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">arm</span><span class="p">,</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">inverse</span><span class="p">,</span><span class="n">group</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">contrast</span><span class="p">(</span><span class="n">left</span><span class="p">,</span><span class="n">right</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="p">[</span><span class="n">u</span><span class="o">-</span><span class="n">v</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">left</span><span class="p">,</span><span class="n">right</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">fmean</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="n">stdev</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">paired</span><span class="p">(</span><span class="n">mapping</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">):</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">{(</span><span class="n">i</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">m</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">TRIALS</span><span class="p">)</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">expected</span><span class="o">&lt;=</span><span class="n">mapping</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"missing trial"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">means</span><span class="p">(</span><span class="n">arm</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">fmean</span><span class="p">(</span><span class="n">mapping</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">arm</span><span class="p">]</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">TRIALS</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">SEEDS</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">contrast</span><span class="p">(</span><span class="n">means</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="n">means</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">effects</span><span class="p">():</span>
+    <span class="n">hit</span> <span class="o">=</span> <span class="p">{(</span><span class="n">i</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">a</span><span class="p">):</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">==</span><span class="s2">"M"</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">d</span> <span class="ow">in</span> <span class="n">tests</span><span class="p">()}</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"filter"</span><span class="p">,</span><span class="s2">"parent"</span><span class="p">),(</span><span class="s2">"filter"</span><span class="p">,</span><span class="s2">"rl"</span><span class="p">),(</span><span class="s2">"hard"</span><span class="p">,</span><span class="s2">"soft"</span><span class="p">)):</span>
+        <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="o">=</span> <span class="p">([</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">by_seed</span><span class="p">(</span><span class="n">m</span><span class="p">)]</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">))</span>
+        <span class="k">yield</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="o">*</span><span class="n">contrast</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">),</span><span class="o">*</span><span class="n">paired</span><span class="p">(</span><span class="n">hit</span><span class="p">,</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"training rows"</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">study</span><span class="p">()[</span><span class="mi">1</span><span class="p">]),</span><span class="s2">"test lists"</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">tests</span><span class="p">())))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy     exact M  test hits / 1024   greedy hits / 16"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">POLICIES</span><span class="p">:</span>
+        <span class="n">ps</span> <span class="o">=</span> <span class="n">by_seed</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">==</span><span class="s2">"M"</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">m</span><span class="p">,</span><span class="n">d</span> <span class="ow">in</span> <span class="n">tests</span><span class="p">()</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="n">a</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">fmean</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">ps</span><span class="p">)</span><span class="si">:</span><span class="s2">10.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">==</span><span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">ps</span><span class="p">)</span><span class="si">:</span><span class="s2">19</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"contrast         exact      SE      sampled    SE"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">,</span><span class="o">*</span><span class="n">v</span> <span class="ow">in</span> <span class="n">effects</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="o">+</span><span class="s1">'-'</span><span class="o">+</span><span class="n">b</span><span class="si">:</span><span class="s2">14</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">+.6f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">v</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">training rows 256 test lists 5120
+policy     exact M  test hits / 1024   greedy hits / 16
+parent     0.561614        567                  16
+rl         0.796089        811                  16
+filter     0.843725        853                  16
+hard       0.773052        787                  16
+soft       0.772873        787                  16
+contrast         exact      SE      sampled    SE
+filter-parent  +0.282111 +0.001264 +0.279297 +0.015019
+filter-rl      +0.047636 +0.002421 +0.041016 +0.006197
+hard-soft      +0.000180 +0.005564 +0.000000 +0.007812
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch12/1/index.html"><small>← Section 12.1</small>What exactly should improve?</a>
+<a href="../../ch12/3/index.html"><small>Section 12.3 →</small>When does a better policy give a worse answer?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

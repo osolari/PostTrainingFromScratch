@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does one good edit teach? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 10 sections</summary>
+<a href="../../ch10/index.html">Chapter overview</a>
+<a href="../../ch10/1/index.html">10.1 What information came from the judge?</a><a href="../../ch10/2/index.html">10.2 What does one good edit teach?</a><a href="../../ch10/3/index.html">10.3 Does the judge prefer the answer or its position?</a><a href="../../ch10/4/index.html">10.4 Can one set of votes train two different learners?</a><a href="../../ch10/5/index.html">10.5 What if the next judge is the new policy?</a><a href="../../ch10/6/index.html">10.6 Who checks the judge?</a><a href="../../ch10/exercises/index.html"> Exercises</a><a href="../../ch10/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch10/index.html">Chapter 10<br>AI feedback</a>
+<a class="part"  href="../../ch10/1/index.html"><b>10.1</b>What information came from the judge?</a><a class="part" aria-current="page" href="../../ch10/2/index.html"><b>10.2</b>What does one good edit teach?</a><a class="part"  href="../../ch10/3/index.html"><b>10.3</b>Does the judge prefer the answer or its position?</a><a class="part"  href="../../ch10/4/index.html"><b>10.4</b>Can one set of votes train two different learners?</a><a class="part"  href="../../ch10/5/index.html"><b>10.5</b>What if the next judge is the new policy?</a><a class="part"  href="../../ch10/6/index.html"><b>10.6</b>Who checks the judge?</a><a class="part"  href="../../ch10/exercises/index.html">Exercises</a><a class="part"  href="../../ch10/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/judge.html">Open lab 10 ↗</a>
+<a href="#program">Program 10.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=323">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch10/2/index.html">
+<div class="eyebrow">Section 10.2</div>
+<h1>What does one good edit teach?</h1>
+<p class="sub">Run critique and revision and map the two Constitutional AI stages.</p>
+<div class="inline section-links">
+<a href="../../labs/judge.html">Lab 10 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p323" class="sheet">
+<div class="line toolbar"><a href="#p323">Page 297</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=323">PDF ↗</a>
+<button data-zoom="../../sheets/p323.webp" data-title="Page 297 · What does one good edit teach?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 297. Text follows below." src="../../sheets/p323.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.5.webp" data-title="Figure 10.5 · Which part of a critique becomes a target?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>10.2 What does one good edit teach?
+
+ A constitution states the principles a critic should apply. Our instruction includes one we can
+  test with a single deletion. It asks for an answer free of repeated words. Here are the draft,
+  the first call’s critique and its proposed repair.
+
+    Air Air spreads blue light around
+    The draft repeats &#34;Air.&#34;
+    Air spreads blue light around
+
+
+
+          Air          Air        spreads       blue          light       around      stop      Draft
+
+
+
+
+                        Air        spreads       blue          light       around      stop      Target
+
+  Figure 10.5.  ILLUSTRATIVE  The critique guides the deletion. The six targets are the five retained
+  words and the stop. Deleting either copy of Air gives the same targets.
+
+ Both calls returned the same revision. Save the first and reuse it for every occurrence of D.
+ Leave the other three strings untouched. This explains why the ice sentence survives every
+  replay. The editor never saw I as a draft to revise.
+
+
+  Listing 10.2. Limit the scope of the edit. Refuse a missing critique or a different revision.
+
+10  def revise(draft, example):
+11      if draft != WORDS[&#34;D&#34;]:
+12          return draft
+13      _,critique,revision = example
+14      if not critique.strip() or revision.split() != draft.split()[1:]:
+15          raise ValueError(&#34;edit must delete the extra opening word&#34;)
+16      return revision
+
+
+  For a draft y drawn from the SFT menu law q, let k(c | x, y) choose a principle, let g(z | x, y, c)
+  generate a critique and let e(y′ | x, y, c, z) generate a revision. The distribution of targets
+  given a fixed question follows by marginalizing the draft, principle and critique,
+
+                       d′(y′) = X qy k(c | x, y) g(z | x, y, c) e(y′ | x, y, c, z).
+                                         y,c,z
+
+  In our deterministic replay d′M = qM + qD and d′D = 0. Whether the next policy can or should
+  reproduce d′ is a different question.</div></details>
+</section>
+
+<section id="p324" class="sheet">
+<div class="line toolbar"><a href="#p324">Page 298</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=324">PDF ↗</a>
+<button data-zoom="../../sheets/p324.webp" data-title="Page 298 · What does one good edit teach?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 298. Text follows below." src="../../sheets/p324.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.6.webp" data-title="Figure 10.6 · The echo adds a single transition"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Deleting one transition from the loss
+
+ Return to all 288 entries of the Chapter 2 checkpoint. Clone it twice. Use the same 2,048
+  drafts for both copies. The histogram in M, O, I, D order is (1075, 595, 343, 35). Replace
+ each of the 35 echoes by M in the second copy. Only assistant predictions through the stop
+  contribute to the loss.
+
+
+
+
+                                  One extra prediction in D
+
+
+
+       start                     Air                      spreads                            . . .               stop
+
+  Figure 10.6. The Chapter 1 model remembers one word and the audience. After the loop, the
+  distribution of the suffix is unchanged. For a model that reads the whole prefix this cancellation
+  generally fails.
+
+
+ The echo adds one transition from Air to Air. All other conditional factors match those in
+ M. Define ℓe = −log pθ(Air | Air, child). Let Lc and Ld average over predicted tokens in
+  the corrected batch and the drafts. At any common weights
+
+                  12288Lc + 35ℓe                    35
+            Ld =                          ,    ∇Lc −∇Ld =          −∇ℓe).                       12323                     12323(∇Lc
+
+  Deleting a token also changes the weights of all retained tokens. The gradient of ℓe adds the
+ same error vector to the Air row and to the child row, which participates in every prediction
+  for this reader.
+
+
+  Listing 10.3. One full batch at learning rate one. No gradient reaches the editor.
+
+19  def update(edit=True):
+20      example = judgments()[0]
+21      drafts = [WORDS[c[0]] for r in split() for c in r.draws[:2]]
+22      targets = [revise(d,example) if edit else d for d in drafts]
+23      rows = batch(*[(Turn(&#34;child&#34;,&#34;ask&#34;,y),) for y in targets])
+24      model = parent()
+25      _,g = objective(model,rows)
+26      return apply(model,g,1.),sum(map(count,rows)),drafts.count(WORDS[&#34;D&#34;])
+
+
+ The two copies see the same number of answers and different numbers of predicted tokens.
+  Fixing the token count would require a different sampling or weighting decision.</div></details>
+</section>
+
+<section id="p325" class="sheet">
+<div class="line toolbar"><a href="#p325">Page 299</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=325">PDF ↗</a>
+<button data-zoom="../../sheets/p325.webp" data-title="Page 299 · What does one good edit teach?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 299. Text follows below." src="../../sheets/p325.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.7.webp" data-title="Figure 10.7 · The same edit moves two probabilities in opposite directions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Did the child learn to stop repeating?
+
+
+  batch    echoes targets  mass     M        D       D/M
+  parent       0       0 0.049563 0.534866 0.017309 0.032361
+  draft       35   12323 0.054350 0.561801 0.017824 0.031726
+  revised     35   12288 0.054380 0.561614 0.017685 0.031489
+
+
+Here echoes counts drafts before editing. The parent row denotes zero training steps. The
+column mass adds the four unrestricted probabilities. Divide each reply’s probability by that
+mass to get its conditional probability on the menu.
+
+                  Menu mass                  Share pM                Whole model
+
+           Draft        0.054350     ×         0.561801     =         0.030534
+
+
+                                     rises                                 falls                               rises
+
+
+         Revised        0.054380     ×         0.561614     =         0.030540
+
+Figure 10.7. MEASURED  Both copies start from the SFT parent. After one step the edited copy
+gives M a smaller share of a larger menu. Its unrestricted probability rises slightly. Values rounded
+after multiplication.
+
+
+Compare the echo with the demonstration. They share the menu denominator and all but one
+transition, so
+                        pD
+                    = pθ(Air | Air, child).
+                      pM
+
+Training on the corrections lowers this probability from 0.031726 to 0.031489 relative to
+training on the drafts.  It also lowers the conditional probability of M, from 0.561801 to
+0.561614. The probabilities of O and I together absorb the difference.
+
+Was M itself less likely? Multiply the menu mass by pM. The unrestricted probability of the
+stopped sentence rises from 0.030534 to 0.030540. More mass moves onto the menu than the
+fall in M’s share can offset.
+
+Which change can we attribute to editing? Both copies had another step on a restricted set of
+answers. Comparing either with the parent includes that effect. Comparing the copies isolates
+the deletion under our token averaging convention. Even after editing, echoes remain possible.
+
+Write s for the revised model conditioned on the four stopped replies. We will keep s as a
+reference for preference learning and keep the original SFT law q for the later experiments on
+repeated updates.</div></details>
+</section>
+
+<section id="p326" class="sheet">
+<div class="line toolbar"><a href="#p326">Page 300</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=326">PDF ↗</a>
+<button data-zoom="../../sheets/p326.webp" data-title="Page 300 · What does one good edit teach?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 300. Text follows below." src="../../sheets/p326.webp" loading="lazy">
+<a href="../../references/index.html#p437" aria-label="References · PDF page 437" title="References · PDF page 437" style="left:32.2654%;top:5.833%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:53.1252%;top:36.8819%;width:1.5258%;height:1.1707%"></a><a href="../../references/index.html#p435" aria-label="References · PDF page 435" title="References · PDF page 435" style="left:29.8173%;top:42.2551%;width:1.6295%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-10.8.webp" data-title="Figure 10.8 · The two stages of Constitutional AI"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 10.8</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Where humans still enter Constitutional AI
+
+In the survey’s lock example [44, App. E.7], a critic flags potential misuse. A revision addresses
+the legitimate problem by suggesting a locksmith. A principle guides the change.  The
+supervised learner can train on the revision without being given a human-written answer to
+that particular request.
+
+
+             Helpful                       Critique and      SFT          Supervised
+           model                           revision                              policy
+
+                              New pairs                                                                                                                                                                                                             Initialize
+           AI harm
+         comparisons
+                                          Preference       Reward
+                                                        RL policy
+                                      model
+
+       Human help
+         comparisons
+
+Figure 10.8. EXTERNAL   Simplified from Bai et al. [2, Secs. 3–4]. Dashed arrows carry examples or
+scores. The solid arrow carries weights. The supervised mixture also includes helpfulness data.
+
+
+In the study by Bai et al. [2, Secs. 3–4], a helpful RLHF model made four successive revisions
+per red-team prompt using principles from a set of sixteen. Supervised training of a pretrained
+model used all four revisions as well as helpfulness examples. The supervised policy supplied
+candidates for the next stage and initialized the RL policy. Keeping only the last revision would
+give a different collection of targets.
+
+The preference model combined 182,831 AI-labeled harmlessness comparisons with 135,296
+human helpfulness comparisons. The policy learned from that reward. Figure 2 of the paper
+compares crowdworker Elo scores for harmlessness at similar helpfulness across 52B runs. It
+gives no annotation costs.
+
+For the sky task we keep the original q lists for both stages. Drawing from s would change the
+frequency of echoes. Fix the pairs and vary only their presentation order.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 10.2</div>
+<h2>step_02_revise.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch10/01_main-chapter-code/step_02_revise.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Turn the recorded edit into a masked SFT batch, or replay the drafts."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">WORDS</span><span class="p">,</span> <span class="n">judgments</span><span class="p">,</span> <span class="n">parent</span><span class="p">,</span> <span class="n">split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_dialogues</span><span class="w"> </span><span class="kn">import</span> <span class="n">Turn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_masks</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_03_loss</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span><span class="p">,</span> <span class="n">objective</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_gradient</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">frozen</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">revise</span><span class="p">(</span><span class="n">draft</span><span class="p">,</span> <span class="n">example</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">draft</span> <span class="o">!=</span> <span class="n">WORDS</span><span class="p">[</span><span class="s2">"D"</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">draft</span>
+    <span class="n">_</span><span class="p">,</span><span class="n">critique</span><span class="p">,</span><span class="n">revision</span> <span class="o">=</span> <span class="n">example</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">critique</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="n">revision</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="o">!=</span> <span class="n">draft</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"edit must delete the extra opening word"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">revision</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">edit</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">example</span> <span class="o">=</span> <span class="n">judgments</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">drafts</span> <span class="o">=</span> <span class="p">[</span><span class="n">WORDS</span><span class="p">[</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">split</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">draws</span><span class="p">[:</span><span class="mi">2</span><span class="p">]]</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">revise</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="n">example</span><span class="p">)</span> <span class="k">if</span> <span class="n">edit</span> <span class="k">else</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">drafts</span><span class="p">]</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">batch</span><span class="p">(</span><span class="o">*</span><span class="p">[(</span><span class="n">Turn</span><span class="p">(</span><span class="s2">"child"</span><span class="p">,</span><span class="s2">"ask"</span><span class="p">,</span><span class="n">y</span><span class="p">),)</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">])</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">parent</span><span class="p">()</span>
+    <span class="n">_</span><span class="p">,</span><span class="n">g</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="n">rows</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">apply</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="mf">1.</span><span class="p">),</span><span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">count</span><span class="p">,</span><span class="n">rows</span><span class="p">)),</span><span class="n">drafts</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">WORDS</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reference</span><span class="p">(</span><span class="n">edit</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">inputs</span><span class="p">(</span><span class="n">update</span><span class="p">(</span><span class="n">edit</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span><span class="n">frozen</span><span class="p">(),</span><span class="s2">"child"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">WORDS</span><span class="p">[</span><span class="s2">"D"</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">judgments</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\u201c</span><span class="s2">"</span><span class="p">,</span><span class="s1">'"'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\u201d</span><span class="s2">"</span><span class="p">,</span><span class="s1">'"'</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"batch    echoes targets  mass     M        D       D/M"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"parent"</span><span class="p">,</span><span class="s2">"draft"</span><span class="p">,</span><span class="s2">"revised"</span><span class="p">):</span>
+        <span class="n">model</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="n">d</span> <span class="o">=</span> <span class="p">((</span><span class="n">parent</span><span class="p">(),</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span><span class="o">==</span><span class="s2">"parent"</span> <span class="k">else</span> <span class="n">update</span><span class="p">(</span><span class="n">name</span><span class="o">==</span><span class="s2">"revised"</span><span class="p">))</span>
+        <span class="n">mass</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">_</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="n">frozen</span><span class="p">(),</span><span class="s2">"child"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">d</span><span class="si">:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">mass</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> "</span>
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">p</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">/</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">Air Air spreads blue light around
+The draft repeats &#34;Air.&#34;
+Air spreads blue light around
+batch    echoes targets  mass     M        D       D/M
+parent       0       0 0.049563 0.534866 0.017309 0.032361
+draft       35   12323 0.054350 0.561801 0.017824 0.031726
+revised     35   12288 0.054380 0.561614 0.017685 0.031489
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch10/1/index.html"><small>← Section 10.1</small>What information came from the judge?</a>
+<a href="../../ch10/3/index.html"><small>Section 10.3 →</small>Does the judge prefer the answer or its position?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process supervision, search and inference-time compute · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../assets/mark.png">
+<link rel="stylesheet" href="../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../assets/reader.js"></script>
+</head>
+<body data-root="../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../index.html#contents" >Contents</a>
+
+<a href="../labs/index.html" >Labs</a>
+
+<a href="../figures/index.html" >Figures</a>
+
+<a href="../programs/index.html" >Code</a>
+
+<a href="../practice/index.html" >Exercises</a>
+
+<a href="../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 9 sections</summary>
+<a href="../ch09/index.html">Chapter overview</a>
+<a href="../ch09/1/index.html">9.1 Where was the first mistake?</a><a href="../ch09/2/index.html">9.2 Can a good ending certify an earlier step?</a><a href="../ch09/3/index.html">9.3 How do three local scores become one ranking?</a><a href="../ch09/4/index.html">9.4 Which attempts should we keep exploring?</a><a href="../ch09/5/index.html">9.5 What can we buy with another prediction?</a><a href="../ch09/6/index.html">9.6 Did the policy improve, or did search help?</a><a href="../ch09/exercises/index.html"> Exercises</a><a href="../ch09/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../ch09/index.html">Chapter 9<br>Search and process supervision</a>
+<a class="part"  href="../ch09/1/index.html"><b>9.1</b>Where was the first mistake?</a><a class="part"  href="../ch09/2/index.html"><b>9.2</b>Can a good ending certify an earlier step?</a><a class="part"  href="../ch09/3/index.html"><b>9.3</b>How do three local scores become one ranking?</a><a class="part"  href="../ch09/4/index.html"><b>9.4</b>Which attempts should we keep exploring?</a><a class="part"  href="../ch09/5/index.html"><b>9.5</b>What can we buy with another prediction?</a><a class="part"  href="../ch09/6/index.html"><b>9.6</b>Did the policy improve, or did search help?</a><a class="part"  href="../ch09/exercises/index.html">Exercises</a><a class="part"  href="../ch09/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../labs/search.html">Open lab 9 ↗</a>
+
+
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=281">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch09/index.html">
+<div class="eyebrow">Chapter 9</div>
+<h1>Process supervision, search and inference-time compute</h1>
+<p class="sub">Check the steps behind an answer and count the cost of every attempt.</p>
+<div class="inline section-links">
+<a href="../labs/search.html">Lab 9 ↗</a>
+
+<a href="../ch09/1/index.html">Section 9.1 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 12h17m-6-6 6 6-6 6"/>
+</svg></a>
+
+
+</div>
+
+
+<section id="p281" class="sheet">
+<div class="line toolbar"><a href="#p281">Page 255</a>
+<a href="../downloads/Post-Training-from-Scratch.pdf#page=281">PDF ↗</a>
+<button data-zoom="../sheets/p281.webp" data-title="Page 255 · Process supervision, search and inference-time compute"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 255. Text follows below." src="../sheets/p281.webp" >
+<a href="../ch08/index.html#p245" aria-label="Reinforcement learning with verifiable rewards · PDF page 245" title="Reinforcement learning with verifiable rewards · PDF page 245" style="left:34.3144%;top:59.2265%;width:1.6236%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../plates/figure-9.1.webp" data-title="Figure 9.1 · One answer, two records of the work"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>CHAPTER 9
+
+
+
+Process supervision, search
+and inference-time compute
+
+
+
+
+
+  WO U L D Y O U AC C E P T T H E WO R K ?
+
+ Two children hand in the same five words in the same order. One made a counting
+  mistake on the way. How could a perfect answer checker tell them apart?
+
+
+            First               Note                         Rest of answer               V
+
+
+            Air                4 left                     spreads blue light around             1
+
+
+
+            Air                3 left                     spreads blue light around             1
+
+Figure 9.1.  ILLUSTRATIVE   Cover the middle column. The two submissions now look identical to
+the verifier.
+
+On the lower worksheet the child played Air, reported three cards left, then used all four.
+Both worksheets pass Chapter 8’s verifier.  If we save only the words and the verdict, the two
+records become indistinguishable.
+
+Give the same frozen policy four chances. How often does at least one worksheet have the
+right answer? How often do we hand in a right answer? And how often is the work we hand
+in correct at every step? We can measure all three probabilities on the same lists of attempts.
+
+
+
+   L E A R N I N G O B J E C T I V E S
+
+   Fit a process reward model to eight plays. Derive when its scores can be multiplied. Search the
+   card tree, account for each discarded branch and compare selectors on identical draws and at a
+  common spending limit.
+
+
+
+  python3 book/saim/tools/run_chapter.py 9 --check</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../ch08/solutions/index.html"><small>← Chapter 8</small>Worked solutions</a>
+<a href="../ch09/1/index.html"><small>Section 9.1 →</small>Where was the first mistake?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../references/index.html">References</a><a href="../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

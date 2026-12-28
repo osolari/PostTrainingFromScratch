@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a good ending certify an earlier step? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 9 sections</summary>
+<a href="../../ch09/index.html">Chapter overview</a>
+<a href="../../ch09/1/index.html">9.1 Where was the first mistake?</a><a href="../../ch09/2/index.html">9.2 Can a good ending certify an earlier step?</a><a href="../../ch09/3/index.html">9.3 How do three local scores become one ranking?</a><a href="../../ch09/4/index.html">9.4 Which attempts should we keep exploring?</a><a href="../../ch09/5/index.html">9.5 What can we buy with another prediction?</a><a href="../../ch09/6/index.html">9.6 Did the policy improve, or did search help?</a><a href="../../ch09/exercises/index.html"> Exercises</a><a href="../../ch09/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch09/index.html">Chapter 9<br>Search and process supervision</a>
+<a class="part"  href="../../ch09/1/index.html"><b>9.1</b>Where was the first mistake?</a><a class="part" aria-current="page" href="../../ch09/2/index.html"><b>9.2</b>Can a good ending certify an earlier step?</a><a class="part"  href="../../ch09/3/index.html"><b>9.3</b>How do three local scores become one ranking?</a><a class="part"  href="../../ch09/4/index.html"><b>9.4</b>Which attempts should we keep exploring?</a><a class="part"  href="../../ch09/5/index.html"><b>9.5</b>What can we buy with another prediction?</a><a class="part"  href="../../ch09/6/index.html"><b>9.6</b>Did the policy improve, or did search help?</a><a class="part"  href="../../ch09/exercises/index.html">Exercises</a><a class="part"  href="../../ch09/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/search.html">Open lab 9 ↗</a>
+<a href="#program">Program 9.2</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=285">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch09/2/index.html">
+<div class="eyebrow">Section 9.2</div>
+<h1>Can a good ending certify an earlier step?</h1>
+<p class="sub">Estimate step labels with a frozen continuation policy.</p>
+<div class="inline section-links">
+<a href="../../labs/search.html">Lab 9 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p285" class="sheet">
+<div class="line toolbar"><a href="#p285">Page 259</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=285">PDF ↗</a>
+<button data-zoom="../../sheets/p285.webp" data-title="Page 259 · Can a good ending certify an earlier step?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 259. Text follows below." src="../../sheets/p285.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.5.webp" data-title="Figure 9.5 · After Air, which completions can still pass?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>9.2 Can a good ending certify an earlier step?
+
+ Stop just after Air with a note reporting three cards left. The first move fails with certainty,
+  yet nearly 97% of SFT continuations pass the answer check. Repeated completions estimate
+  the chance of a good ending after this error.
+
+ Let h denote a prefix and p a fixed continuation policy. For p(h) &gt; 0 write h ⪯y when y
+  extends its words. Since the note is ignored by p and V ,
+
+                     Py: h⪯y pyV (y)
+                         vp(h) = Ep[V (Y ) | h] =                         .                     (9.1)
+                      Py: h⪯y py
+
+ For a prefix outside the support this quotient is undefined. A program returning zero would
+  confuse a missing conditional law with a known failure.
+
+
+                                                                                           spreads
+                                                               .96865               1
+
+                                                      Air
+                           .55217            .96865
+             Start                                                .03135              Air again
+           .53487                                                                  0
+
+                           .44783                                             Rayleigh or Ice
+                                             0
+
+  Figure 9.5. Edges give transition probabilities. Boxes give the chance of passing the word check under
+ SFT. Neither depends on the note.
+
+
+  Listing 9.2. Keep every compatible stopped path and renormalize its probability.
+
+26  def suffixes(p, prefix):
+27      rows = []
+28      for y, mass in zip(LABELS,p,strict=True):
+29          if not isfinite(mass) or mass &lt; 0:
+30              raise ValueError(&#34;invalid prefix mass&#34;)
+31          t = trace(y+&#34;4&#34;)
+32          if t.words[:len(prefix)] == prefix and mass &gt; 0:
+33              rows.append((t,mass))
+34      if not rows:
+35          raise ValueError(&#34;prefix outside policy support&#34;)
+36      z = fsum(prob for _,prob in rows)
+37      return [(t,prob/z) for t,prob in rows]
+
+
+ The code can reuse one placeholder note because the verifier ignores it. After Air the quotient
+  is qM/(qM + qD) = 0.968654. After Air Air the only possible reply is D. This prefix has
+  positive probability and its value is exactly zero. Appending words cannot erase a duplicate.</div></details>
+</section>
+
+<section id="p286" class="sheet">
+<div class="line toolbar"><a href="#p286">Page 260</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=286">PDF ↗</a>
+<button data-zoom="../../sheets/p286.webp" data-title="Page 260 · Can a good ending certify an earlier step?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 260. Text follows below." src="../../sheets/p286.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.6.webp" data-title="Figure 9.6 · An average and an any-pass label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.6</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>A fraction and an existence test
+
+Freeze h and the decoder, including its temperature, stop rule and length cap.  Finish h
+independently K ≥1 times. For the resulting binary verdicts Xi define
+
+                          1
+               = X Xi,   BK = 1 n X Xi &gt; 0o.                          bvK  K
+                                                       i                                   i
+
+With v = vp(h) the sum is binomial. Hence
+
+           EbvK = v,                      Var(bvK) = v(1 −v)/K,
+       EBK = 1 −(1 −v)K,         Var(BK) = (1 −v)K[1 −(1 −v)K].
+
+
+
+                Expected label
+         1
+
+                                              K = 8
+
+
+
+                                              K = 2
+           .5
+
+
+                                                                   Mean
+
+
+
+         0
+          0                .25                 .5               .75             1
+
+
+                    One continuation’s success probability v
+
+Figure 9.6. The dashed diagonal gives the expected fraction for every K. The upper curves show how
+a binary label saturates as the annotation budget grows.
+
+At v = 0.1, eight attempts give an expected fraction of 0.1 and a probability 0.56953 of seeing
+at least one pass. For fixed v &gt; 0, the chance of never passing is limK→∞(1 −v)K = 0. Thus
+BK eventually stays at one almost surely. The strong law gives bvK →v. At v = 0 both labels
+are always zero.
+
+If we observe no success in eight attempts, then solving (1−v)8 = 0.05 gives a one-sided exact
+95% upper confidence limit of 0.3123 under the fixed-sample model. There is considerable
+room for success. Retrying promising prefixes until the first pass and then applying the same
+fixed-sample interval would require a new coverage argument.</div></details>
+</section>
+
+<section id="p287" class="sheet">
+<div class="line toolbar"><a href="#p287">Page 261</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=287">PDF ↗</a>
+<button data-zoom="../../sheets/p287.webp" data-title="Page 261 · Can a good ending certify an earlier step?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 261. Text follows below." src="../../sheets/p287.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Change the policy that finishes the work
+
+ Take the SFT policy and the final count and strict policies from Chapter 8 at training seed
+  zero. Starting from the same prefix, change only the policy that completes it. For each policy
+ and prefix draw 1,024 groups of eight fresh continuations.
+
+
+  Listing 9.3. Use the same completions to estimate two different targets.
+
+40  def probe(p, prefix, k=8, trials=1024):
+41      if k &lt; 1 or trials &lt; 1:
+42          raise ValueError(&#34;need positive budgets&#34;)
+43      rows = suffixes(p, prefix)
+44      paths, weights = zip(*rows)
+45      v = fsum(w*outcome(t) for t,w in rows)
+46      rng = Random(9)
+47      hits = any_hit = tokens = 0
+48      for _ in range(trials):
+49          sample = rng.choices(paths,weights,k=k)
+50          n = sum(map(outcome,sample))
+51          hits += n
+52          any_hit += int(n &gt; 0)
+53          tokens += sum(len(t.words)+1-len(prefix) for t in sample)
+54      coverage = -expm1(k*log1p(-v)) if v &lt; 1 else 1.
+55      return v, hits/(k*trials), coverage, any_hit/trials, tokens
+
+
+    policy   prefix      value    mean8    P(any)   any8    tokens
+    SFT      start      0.53487  0.54248  0.99781  1.00000   49275
+    SFT      Air        0.96865  0.97205  1.00000  1.00000   41189
+    SFT      Air Air    0.00000  0.00000  0.00000  0.00000   40960
+    count0   start      0.76250  0.76917  0.99999  1.00000   49514
+    count0   Air        0.94113  0.94434  1.00000  1.00000   41416
+    count0   Air Air    0.00000  0.00000  0.00000  0.00000   40960
+    strict0  start      0.80752  0.81616  1.00000  1.00000   49262
+    strict0  Air        0.98206  0.98474  1.00000  1.00000   41085
+    strict0  Air Air    0.00000  0.00000  0.00000  0.00000   40960
+    M3 after Air 0.968654 valid first step 0
+
+
+ value and P(any) are exact up to display precision. For v &lt; 1, log1p and expm1 evaluate
+  the complement without losing tiny positive probabilities to rounding. mean8 and any8 are
+  the two sample averages. The simulation resets its stream for each row. Each row costs 8,192
+  checks. The final column counts generated suffix targets through the stop, excluding the
+  already supplied prefix and any inventory notation.
+
+ The count policy beats SFT at the root but loses after Air. We saw the mechanism in
+ Chapter 8. The model opens with Air more often, then repeats it more often too. A label
+ based on continuations therefore needs to record which policy supplied them.</div></details>
+</section>
+
+<section id="p288" class="sheet">
+<div class="line toolbar"><a href="#p288">Page 262</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=288">PDF ↗</a>
+<button data-zoom="../../sheets/p288.webp" data-title="Page 262 · Can a good ending certify an earlier step?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 262. Text follows below." src="../../sheets/p288.webp" loading="lazy">
+<a href="../../references/index.html#p438" aria-label="References · PDF page 438" title="References · PDF page 438" style="left:16.3098%;top:50.6203%;width:2.8232%;height:1.256%"></a><a href="../../references/index.html#p436" aria-label="References · PDF page 436" title="References · PDF page 436" style="left:93.27%;top:52.5933%;width:2.8232%;height:1.256%"></a>
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-9.7.webp" data-title="Figure 9.7 · The boundary a search can find"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 9.7</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What can binary search locate?
+
+Consider the prefix before and after each move. For append-only answers, the set of completions
+of a longer prefix is contained in the set for its parent. With a fixed full-support policy on the
+tree, 1{vp(h) &gt; 0} therefore cannot rise along a path. The value vp(h) itself can rise. So can
+a noisy indicator that a finite number of samples found a pass.
+
+
+                            Start              Note            Move 2                  Tail
+
+
+                             Bad note
+        M3            1                 1                 1                 1
+
+
+
+
+         D4            1                 1                 0                 0
+
+
+                                     Can any continuation pass?
+
+Figure 9.7.  ILLUSTRATIVE  The echo loses all chance of passing after its second word. The incorrect
+note on the original leaves a completion available at every checkpoint.
+
+
+With known feasible start and infeasible end, each exact midpoint query leaves at most ⌈j/2⌉
+of j possible transition positions.  Starting from J moves needs at most ⌈log2 J⌉queries.
+At a feasible midpoint with value v, K completions can report a false zero with probability
+(1 −v)K. Suppose every queried feasible point has v ≥vmin &gt; 0 and each query gets fresh iid
+draws conditional on its history. A union bound over at most L queries gives error at most
+L(1 −vmin)K, capped at one. A uniform guarantee at fixed budget needs such a lower bound.
+
+Wang et al. [52, Secs. 3.3, 4] use a MetaMATH-tuned Llemma-7B completer with eight draws.
+Their hard label asks if any succeed. Their soft label uses the fraction. OmegaPRM [30,
+Sec. 3] uses a search tree, reuses rollouts and probes intermediate prefixes to localize errors.
+Our bound describes the simplified fresh-query experiment. Neither procedure can expose the
+false note on M3 from final word checks alone.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 9.2</div>
+<h2>step_02_futures.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch09/01_main-chapter-code/step_02_futures.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Estimate success under the named policy that finishes a prefix."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">expm1</span><span class="p">,</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log1p</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">Random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_traces</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">trace</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">policies</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">REFS</span><span class="o">/</span><span class="s2">"ch08/swap.csv"</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"block"</span><span class="p">])</span> <span class="o">!=</span> <span class="mi">16</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">],</span> <span class="nb">int</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"seed"</span><span class="p">])</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">y</span><span class="p">])</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">LABELS</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">rows</span> <span class="ow">or</span> <span class="n">r</span><span class="p">[</span><span class="s2">"rule"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"duplicate or mismatched policy"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">isfinite</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="ow">and</span> <span class="n">v</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">p</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fsum</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;</span><span class="mf">3e-12</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid leaf probabilities"</span><span class="p">)</span>
+            <span class="n">rows</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span><span class="o">/</span><span class="n">fsum</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">p</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">!=</span> <span class="p">{(</span><span class="n">a</span><span class="p">,</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"count"</span><span class="p">,</span><span class="s2">"strict"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">)}:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"incomplete policy set"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">suffixes</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">prefix</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">mass</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">mass</span><span class="p">)</span> <span class="ow">or</span> <span class="n">mass</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid prefix mass"</span><span class="p">)</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">trace</span><span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="s2">"4"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">)]</span> <span class="o">==</span> <span class="n">prefix</span> <span class="ow">and</span> <span class="n">mass</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">t</span><span class="p">,</span><span class="n">mass</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"prefix outside policy support"</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">prob</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span><span class="n">prob</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">t</span><span class="p">,</span><span class="n">prob</span><span class="o">/</span><span class="n">z</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">prob</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">probe</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">trials</span><span class="o">=</span><span class="mi">1024</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">trials</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need positive budgets"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">suffixes</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">prefix</span><span class="p">)</span>
+    <span class="n">paths</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">outcome</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">w</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">Random</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+    <span class="n">hits</span> <span class="o">=</span> <span class="n">any_hit</span> <span class="o">=</span> <span class="n">tokens</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">trials</span><span class="p">):</span>
+        <span class="n">sample</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choices</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span><span class="n">weights</span><span class="p">,</span><span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">outcome</span><span class="p">,</span><span class="n">sample</span><span class="p">))</span>
+        <span class="n">hits</span> <span class="o">+=</span> <span class="n">n</span>
+        <span class="n">any_hit</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">tokens</span> <span class="o">+=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">words</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">sample</span><span class="p">)</span>
+    <span class="n">coverage</span> <span class="o">=</span> <span class="o">-</span><span class="n">expm1</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">log1p</span><span class="p">(</span><span class="o">-</span><span class="n">v</span><span class="p">))</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">1.</span>
+    <span class="k">return</span> <span class="n">v</span><span class="p">,</span> <span class="n">hits</span><span class="o">/</span><span class="p">(</span><span class="n">k</span><span class="o">*</span><span class="n">trials</span><span class="p">),</span> <span class="n">coverage</span><span class="p">,</span> <span class="n">any_hit</span><span class="o">/</span><span class="n">trials</span><span class="p">,</span> <span class="n">tokens</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">saved</span> <span class="o">=</span> <span class="n">policies</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"policy   prefix      value    mean8    P(any)   any8    tokens"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"SFT"</span><span class="p">,</span><span class="n">Q</span><span class="p">),(</span><span class="s2">"count0"</span><span class="p">,</span><span class="n">saved</span><span class="p">[</span><span class="s2">"count"</span><span class="p">,</span><span class="mi">0</span><span class="p">]),(</span><span class="s2">"strict0"</span><span class="p">,</span><span class="n">saved</span><span class="p">[</span><span class="s2">"strict"</span><span class="p">,</span><span class="mi">0</span><span class="p">])):</span>
+        <span class="k">for</span> <span class="n">prefix</span> <span class="ow">in</span> <span class="p">((),</span> <span class="p">(</span><span class="s2">"Air"</span><span class="p">,),</span> <span class="p">(</span><span class="s2">"Air"</span><span class="p">,</span><span class="s2">"Air"</span><span class="p">)):</span>
+            <span class="o">*</span><span class="n">values</span><span class="p">,</span> <span class="n">cost</span> <span class="o">=</span> <span class="n">probe</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">prefix</span><span class="p">)</span>
+            <span class="n">tag</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"start"</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">8</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">tag</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">values</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">cost</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">fsum</span><span class="p">(</span><span class="n">w</span><span class="o">*</span><span class="n">outcome</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span><span class="n">w</span> <span class="ow">in</span> <span class="n">suffixes</span><span class="p">(</span><span class="n">Q</span><span class="p">,(</span><span class="s2">"Air"</span><span class="p">,)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"M3 after Air </span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> valid first step"</span><span class="p">,</span><span class="n">steps</span><span class="p">(</span><span class="n">trace</span><span class="p">(</span><span class="s2">"M3"</span><span class="p">))[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">policy   prefix      value    mean8    P(any)   any8    tokens
+SFT      start      0.53487  0.54248  0.99781  1.00000   49275
+SFT      Air        0.96865  0.97205  1.00000  1.00000   41189
+SFT      Air Air    0.00000  0.00000  0.00000  0.00000   40960
+count0   start      0.76250  0.76917  0.99999  1.00000   49514
+count0   Air        0.94113  0.94434  1.00000  1.00000   41416
+count0   Air Air    0.00000  0.00000  0.00000  0.00000   40960
+strict0  start      0.80752  0.81616  1.00000  1.00000   49262
+strict0  Air        0.98206  0.98474  1.00000  1.00000   41085
+strict0  Air Air    0.00000  0.00000  0.00000  0.00000   40960
+M3 after Air 0.968654 valid first step 0
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch09/1/index.html"><small>← Section 9.1</small>Where was the first mistake?</a>
+<a href="../../ch09/3/index.html"><small>Section 9.3 →</small>How do three local scores become one ranking?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

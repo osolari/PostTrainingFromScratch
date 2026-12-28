@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked solutions · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 7 sections</summary>
+<a href="../../ch07/index.html">Chapter overview</a>
+<a href="../../ch07/1/index.html">7.1 What is the score of a whole answer?</a><a href="../../ch07/2/index.html">7.2 Where can we get a baseline?</a><a href="../../ch07/3/index.html">7.3 Can seven replies judge the eighth?</a><a href="../../ch07/4/index.html">7.4 What changes when we standardize a group?</a><a href="../../ch07/5/index.html">7.5 What do six correct radii teach us?</a><a href="../../ch07/6/index.html">7.6 What do 512 new replies buy us?</a><a href="../../ch07/exercises/index.html"> Exercises</a><a href="../../ch07/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch07/index.html">Chapter 7<br>RLOO and GRPO</a>
+<a class="part"  href="../../ch07/1/index.html"><b>7.1</b>What is the score of a whole answer?</a><a class="part"  href="../../ch07/2/index.html"><b>7.2</b>Where can we get a baseline?</a><a class="part"  href="../../ch07/3/index.html"><b>7.3</b>Can seven replies judge the eighth?</a><a class="part"  href="../../ch07/4/index.html"><b>7.4</b>What changes when we standardize a group?</a><a class="part"  href="../../ch07/5/index.html"><b>7.5</b>What do six correct radii teach us?</a><a class="part"  href="../../ch07/6/index.html"><b>7.6</b>What do 512 new replies buy us?</a><a class="part"  href="../../ch07/exercises/index.html">Exercises</a><a class="part" aria-current="page" href="../../ch07/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/groups.html">Open lab 7 ↗</a>
+
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=242">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch07/solutions/index.html">
+<div class="eyebrow">Chapter 7</div>
+<h1>Worked solutions</h1>
+
+<div class="inline section-links">
+<a href="../../labs/groups.html">Lab 7 ↗</a>
+
+
+
+
+</div>
+
+<details class="jump"><summary>Find an exercise</summary>
+<div class="line"><a href="../../ch07/exercises/index.html#p239">7.1 · Using the best sample as a baseline</a><a href="../../ch07/solutions/index.html#p242">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p239">7.2 · A good answer in strong company</a><a href="../../ch07/solutions/index.html#p242">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p239">7.3 · Can a baseline add noise?</a><a href="../../ch07/solutions/index.html#p242">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p239">7.4 · One line too early</a><a href="../../ch07/solutions/index.html#p242">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p239">7.5 · A sampler that copies</a><a href="../../ch07/solutions/index.html#p242">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p240">7.6 · Eight copies of the demonstration</a><a href="../../ch07/solutions/index.html#p243">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p240">7.7 · One radius corrected</a><a href="../../ch07/solutions/index.html#p243">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p240">7.8 · Differentiating a sampled penalty</a><a href="../../ch07/solutions/index.html#p243">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p240">7.9 · A test that needs two decisions</a><a href="../../ch07/solutions/index.html#p243">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p240">7.10 · Seven forced steps or seven pads?</a><a href="../../ch07/solutions/index.html#p243">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p241">7.11 · Two absences of evidence</a><a href="../../ch07/solutions/index.html#p244">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p241">7.12 · Looking for the first echo</a><a href="../../ch07/solutions/index.html#p244">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p241">7.13 · How many ratios do we need?</a><a href="../../ch07/solutions/index.html#p244">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p241">7.14 · The seeds vanish in a sort</a><a href="../../ch07/solutions/index.html#p244">Solution</a></div><div class="line"><a href="../../ch07/exercises/index.html#p241">7.15 · What can sixteen seeds tell us?</a><a href="../../ch07/solutions/index.html#p244">Solution</a></div></details>
+
+
+<section id="p242" class="sheet">
+<div class="line toolbar"><a href="#p242">Page 216</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=242">PDF ↗</a>
+<button data-zoom="../../sheets/p242.webp" data-title="Page 216 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 216. Text follows below." src="../../sheets/p242.webp" >
+<a href="../../ch07/exercises/index.html#p239" aria-label="Exercises · PDF page 239" title="Exercises · PDF page 239" style="left:3.5155%;top:8.8342%;width:92.9223%;height:1.6056%"></a><a href="../../ch07/exercises/index.html#p239" aria-label="Exercises · PDF page 239" title="Exercises · PDF page 239" style="left:3.5155%;top:22.5662%;width:92.9223%;height:1.6056%"></a><a href="../../ch07/exercises/index.html#p239" aria-label="Exercises · PDF page 239" title="Exercises · PDF page 239" style="left:3.5155%;top:34.3253%;width:92.9223%;height:1.5805%"></a><a href="../../ch07/exercises/index.html#p239" aria-label="Exercises · PDF page 239" title="Exercises · PDF page 239" style="left:3.5155%;top:50.0301%;width:92.9223%;height:1.6058%"></a><a href="../../ch07/exercises/index.html#p239" aria-label="Exercises · PDF page 239" title="Exercises · PDF page 239" style="left:3.5155%;top:63.7621%;width:92.9223%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+<a href="../../ch07/exercises/index.html#p239">Exercise 7.1</a>
+
+<a href="../../ch07/exercises/index.html#p239">Exercise 7.2</a>
+
+<a href="../../ch07/exercises/index.html#p239">Exercise 7.3</a>
+
+<a href="../../ch07/exercises/index.html#p239">Exercise 7.4</a>
+
+<a href="../../ch07/exercises/index.html#p239">Exercise 7.5</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Worked solutions
+
+
+
+7.1  Using the best sample as a baseline                                  Exercise on p. 213
+For B = maxi Ri the change in expectation is −E[B¯s], where ¯s averages the scores. Even
+though E¯s = 0, each action can affect B. With one draw B = R1, so every update vanishes,
+even when E[Rs] ̸= 0. At fixed prompt and policy a separate greedy decode with a fixed tie
+rule gives a constant B. Then BE¯s = 0, even if a draw matches the greedy reply.
+
+
+
+7.2  A good answer in strong company                                    Exercise on p. 213
+
+Write a = log 6 and c = log 2.  With peer rewards a, c, 2a, the first M has advantage
+a −(3a + c)/3 = −c/3 ≃−0.23105. Here EqR = (qM + 2qD)a + qOc ≃1.224526. Given
+Y1 = M, peers still follow q by independence, so E[A1 | Y1 = M] = a −EqR ≃+0.56723.
+
+
+7.3  Can a baseline add noise?                                              Exercise on p. 213
+
+For bit Y the score is Y −1/2. Multiplying by 2Y −1 always gives 1/2, so the average has mean
+1/2 and zero variance. The two-draw RLOO average is (R1 −R2)(s1 −s2)/2 = (Y1 −Y2)2.
+It equals zero for equal bits and one for different bits, each with probability 1/2.  Its mean
+is still 1/2 but its variance is 1/4. Estimating the baseline introduces noise into an already
+constant product.
+
+
+
+7.4  One line too early                                                       Exercise on p. 213
+Since R −m′ = (1 −a)(R −m) and the old m is fixed given the history H, we have
+E[ms | H] = 0. The conditional mean is (1 −a)g for g = E[Rs | H]. The bias is −ag. Even
+after detachment, m′ still contains a fraction a of this reply’s reward. Use the stored m for
+the gradient, then update the running mean for the next draw.
+
+
+
+7.5  A sampler that copies                                                   Exercise on p. 213
+
+For each of the 16 ordered pairs (i, j), weight (Ri −Rj)(si −sj)/2 by qi[(1 −c)qj + c1{i=j}].
+Copies give zero. Under independence the cross terms vanish since Eqs = 0. Check the sum
+against (1 −c)g for g = Pi qiRisi. The bias is −cg. Both marginal frequencies still target q,
+even at c = 1. The match probability rises from Pi q2i to c + (1 −c) Pi q2i .</div></details>
+</section>
+
+<section id="p243" class="sheet">
+<div class="line toolbar"><a href="#p243">Page 217</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=243">PDF ↗</a>
+<button data-zoom="../../sheets/p243.webp" data-title="Page 217 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 217. Text follows below." src="../../sheets/p243.webp" loading="lazy">
+<a href="../../ch07/exercises/index.html#p240" aria-label="Exercises · PDF page 240" title="Exercises · PDF page 240" style="left:3.5155%;top:8.8342%;width:92.9768%;height:1.6056%"></a><a href="../../ch07/exercises/index.html#p240" aria-label="Exercises · PDF page 240" title="Exercises · PDF page 240" style="left:3.5155%;top:22.5662%;width:92.9768%;height:1.5803%"></a><a href="../../ch07/exercises/index.html#p240" aria-label="Exercises · PDF page 240" title="Exercises · PDF page 240" style="left:3.5155%;top:36.2981%;width:92.9768%;height:1.6058%"></a><a href="../../ch07/exercises/index.html#p240" aria-label="Exercises · PDF page 240" title="Exercises · PDF page 240" style="left:3.5155%;top:50.0301%;width:92.9768%;height:1.5805%"></a><a href="../../ch07/exercises/index.html#p240" aria-label="Exercises · PDF page 240" title="Exercises · PDF page 240" style="left:3.5155%;top:61.7893%;width:92.9768%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch07/exercises/index.html#p240">Exercise 7.6</a>
+
+<a href="../../ch07/exercises/index.html#p240">Exercise 7.7</a>
+
+<a href="../../ch07/exercises/index.html#p240">Exercise 7.8</a>
+
+<a href="../../ch07/exercises/index.html#p240">Exercise 7.9</a>
+
+<a href="../../ch07/exercises/index.html#p240">Exercise 7.10</a>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What survives group normalization?
+
+
+
+7.6  Eight copies of the demonstration                                    Exercise on p. 214
+
+Put h = p(H). The opening contributes a k3 derivative of (1 −q(H)/h)(1 −h) &gt; 0 in the
+root logit. The remaining decisions contribute zero. Ascent on the penalized mean therefore
+lowers this logit, with gradient −β(1 −q(H)/h)(1 −h)/6. Discarding the group would instead
+give zero gradient on its eight replies.
+
+
+
+7.7  One radius corrected                                                    Exercise on p. 214
+
+A success leaves six other successes and a failure leaves seven. RLOO gives 1/7 and −1. The                         √       √    √
+group mean is 7/8 and its standard deviation is   7/8, giving 1/  7 and −  7. The positive         √  √   √
+sum falls from 6/  3 =  12 to  7 despite an extra success. The lone failure absorbs the
+entire negative sum.
+
+
+
+7.8  Differentiating a sampled penalty                                     Exercise on p. 214
+
+Write a = p(1). For a fixed action ∂zu = −u(Y −a), so ∂zk3 = (1 −u)(Y −a). Averaging
+gives Ep(Y −a) −Eq(Y −a) = a −q(1) = 0.30.  Since Epu = 1, the mean penalty is
+a log(2a) + (1 −a) log(2(1 −a)). Its derivative is a(1 −a) log 4 ≃0.22181. Differentiating
+the sampling weights adds Ep[k3(Y −a)], accounting for the difference.
+
+
+7.9  A test that needs two decisions                                       Exercise on p. 214
+
+The product 1.21 clips to 1.2, giving zero slope. Both individual ratios are inside the interval.
+Five forced predictions each contribute one. Averaging gives (5 + 2.2)/7 = 36/35. The slope
+in the root ratio is 1/7 with the fork ratio held fixed.
+
+
+
+7.10  Seven forced steps or seven pads?                                   Exercise on p. 214
+
+Insert seven forced steps before the stop on D in all policies. Strip them before scoring the text.                                           √
+They add zero log probability and zero derivative. The unique high reward gives ZD =   7. At
+p = b = q the penalty is stationary. Doubling TD from 7 to 14 halves the GRPO contribution
+ZDsD/(8TD). RLOO keeps (RD −RM)sD/8 intact. Now append seven masked pads instead.
+Both gradients must match the originals. A change suggests a mask or length error.</div></details>
+</section>
+
+<section id="p244" class="sheet">
+<div class="line toolbar"><a href="#p244">Page 218</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=244">PDF ↗</a>
+<button data-zoom="../../sheets/p244.webp" data-title="Page 218 · Worked solutions"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 218. Text follows below." src="../../sheets/p244.webp" loading="lazy">
+<a href="../../ch07/exercises/index.html#p241" aria-label="Exercises · PDF page 241" title="Exercises · PDF page 241" style="left:3.5155%;top:8.8342%;width:92.9223%;height:1.5804%"></a><a href="../../ch07/exercises/index.html#p241" aria-label="Exercises · PDF page 241" title="Exercises · PDF page 241" style="left:3.5155%;top:26.5118%;width:92.9223%;height:1.6056%"></a><a href="../../ch07/exercises/index.html#p241" aria-label="Exercises · PDF page 241" title="Exercises · PDF page 241" style="left:3.5155%;top:38.271%;width:92.9223%;height:1.6056%"></a><a href="../../ch07/exercises/index.html#p241" aria-label="Exercises · PDF page 241" title="Exercises · PDF page 241" style="left:3.5155%;top:64.0284%;width:92.9223%;height:1.5805%"></a><a href="../../ch07/exercises/index.html#p241" aria-label="Exercises · PDF page 241" title="Exercises · PDF page 241" style="left:3.5155%;top:77.7604%;width:92.9223%;height:1.5804%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="../../ch07/exercises/index.html#p241">Exercise 7.11</a>
+
+<a href="../../ch07/exercises/index.html#p241">Exercise 7.12</a>
+
+<a href="../../ch07/exercises/index.html#p241">Exercise 7.13</a>
+
+<a href="../../ch07/exercises/index.html#p241">Exercise 7.14</a>
+
+<a href="../../ch07/exercises/index.html#p241">Exercise 7.15</a>
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>What makes two runs comparable?
+
+
+
+7.11  Two absences of evidence                                            Exercise on p. 215
+
+A positive sampler can later draw D and receive 2 log 6. The fixed DPO pairs never reveal
+that preference. Rescaling all three observed probabilities together and assigning the remaining
+mass to D preserves every fitted pair ratio. Yet both can move pD. At q, RLOO on (O, I) and
+DPO on an O win over I both raise zO and lower zI by equal amounts within each update.
+The score difference is eO −eI at the root and zero at the fork. Along this direction the
+derivative of log pD is qI −qO &lt; 0 even though neither reply is D.
+
+
+7.12  Looking for the first echo                                             Exercise on p. 215
+Independence gives (1−pD)32, about 0.572, 0.457 and 0.00922 respectively. During training the
+chance of the next echo depends on the history. Compute survival from the conditional chances
+of avoiding D given no earlier echo, averaging over the histories still possible at each step.
+
+
+
+7.13  How many ratios do we need?                                       Exercise on p. 215
+
+Condition on the other replies. Their mean return B is fixed and the focal draw still has law b.
+With w = p/b,
+                   Eb[w(Fp −B)s] = Ep[Fps] −BEps = Ep[Fps].
+This equals the gradient since Ep[∇Fp] = −βEps = 0. Each term has that mean, so their
+average does too. Using Fb −Fp = β log(p/b) gives bias
+
+                            βEp[log(p/b)s] = β∇DKL(p∥b).
+
+A stale peer mean alone still cancels. The proof needs unclipped weights and a policy p
+independent of this group.
+
+
+
+7.14  The seeds vanish in a sort                                            Exercise on p. 215
+
+The original differences are 0.25, −0.15.  Their mean  is 0.05 and their sample standard           √
+deviation divided by  2 is 0.20. Sorting gives 0.05, 0.05, preserving the mean but reporting
+zero standard error. Join on unique seed IDs, reject missing partners and test invariance to
+permuting input rows.
+
+
+
+7.15  What can sixteen seeds tell us?                                      Exercise on p. 215
+
+Start at q with the same count head. For each of 16 independent seeds share uniforms by draw
+index across online methods, sampling 512 replies per method from its own evolving policy.
+Estimate the mean difference in final exact pM over seeds. Subtract the single saved DPO
+value for each offline contrast. Report paired means and sample standard deviations divided
+by four. Check whether count reward rises with echo mass pD. Log votes, scorer fits, draws,
+tokens, passes and steps. DPO uses no fresh replies. Assessing transfer needs new prompts
+and independent judgments.</div></details>
+</section>
+
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch07/exercises/index.html"><small>← Chapter 7</small>Exercises</a>
+<a href="../../ch08/index.html"><small>Chapter 8 →</small>Reinforcement learning with verifiable rewards</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

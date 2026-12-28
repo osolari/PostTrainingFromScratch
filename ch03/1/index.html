@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What did the reader choose? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 3 sections</summary>
+<a href="../../ch03/index.html">Chapter overview</a>
+<a href="../../ch03/1/index.html">3.1 What did the reader choose?</a><a href="../../ch03/2/index.html">3.2 From comparisons to a ranking</a><a href="../../ch03/3/index.html">3.3 Fitting a two-parameter reward model</a><a href="../../ch03/4/index.html">3.4 What changes when we reverse a pair?</a><a href="../../ch03/5/index.html">3.5 Does the scorer generalize to new pairs?</a><a href="../../ch03/6/index.html">3.6 How many candidates should we draw?</a><a href="../../ch03/exercises/index.html"> Exercises</a><a href="../../ch03/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch03/index.html">Chapter 3<br>Reward models</a>
+<a class="part" aria-current="page" href="../../ch03/1/index.html"><b>3.1</b>What did the reader choose?</a><a class="part"  href="../../ch03/2/index.html"><b>3.2</b>From comparisons to a ranking</a><a class="part"  href="../../ch03/3/index.html"><b>3.3</b>Fitting a two-parameter reward model</a><a class="part"  href="../../ch03/4/index.html"><b>3.4</b>What changes when we reverse a pair?</a><a class="part"  href="../../ch03/5/index.html"><b>3.5</b>Does the scorer generalize to new pairs?</a><a class="part"  href="../../ch03/6/index.html"><b>3.6</b>How many candidates should we draw?</a><a class="part"  href="../../ch03/exercises/index.html">Exercises</a><a class="part"  href="../../ch03/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/selection.html">Open lab 3 ↗</a>
+<a href="#program">Program 3.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=80">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch03/1/index.html">
+<div class="eyebrow">Section 3.1</div>
+<h1>What did the reader choose?</h1>
+<p class="sub">Retain ties and disagreements about valid answers.</p>
+<div class="inline section-links">
+<a href="../../labs/selection.html">Lab 3 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p80" class="sheet">
+<div class="line toolbar"><a href="#p80">Page 54</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=80">PDF ↗</a>
+<button data-zoom="../../sheets/p80.webp" data-title="Page 54 · What did the reader choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 54. Text follows below." src="../../sheets/p80.webp" >
+<a href="../../ch01/index.html#p27" aria-label="What changes when we post-train a language model? · PDF page 27" title="What changes when we post-train a language model? · PDF page 27" style="left:51.1431%;top:6.3709%;width:1.6403%;height:1.6056%"></a><a href="../../ch01/2/index.html#p31" aria-label="How likely is a complete answer? · PDF page 31" title="How likely is a complete answer? · PDF page 31" style="left:8.0107%;top:48.8493%;width:3.4862%;height:1.7723%"></a><a href="../../ch03/index.html#p79" aria-label="Learning a reward function · PDF page 79" title="Learning a reward function · PDF page 79" style="left:58.1678%;top:59.443%;width:3.4589%;height:1.6058%"></a>
+</div>
+<div class="inline under">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>3.1 What did the reader choose?
+
+ Keep the three sentences P, T, I from Chapter 1. Their roles depend on the reader. For the
+  child, the matched reply M  is P and the other sky reply O is T. For the physics student
+ M = T and O = P. Ice stays I. To make the fourth reply D, repeat the first word of M.
+ That gives Air Air for the child and Rayleigh Rayleigh for the student.
+
+
+  Listing 3.1. Restore the policy and construct the four possible replies for our first experiment.
+
+22  def parent():
+23      model, step = load(REFS / &#34;ch02/sft_parent.json&#34;)
+24      if step != 4:
+25          raise ValueError(&#34;expected the four-step SFT policy&#34;)
+26      return model
+27
+
+28
+29  def menu(tag):
+30      matched, other = {&#34;child&#34;: (PLAIN, TECH),
+31                        &#34;student&#34;: (TECH, PLAIN)}[tag]
+32      echo = matched.split()[0] + &#34; &#34; + matched
+33      return matched, other, ICE, echo
+
+
+    tag        M         O         I         D
+    child   0.0265093 0.0145973 0.0075980 0.0008579
+    student 0.0265093 0.0145973 0.0075980 0.0008579
+
+
+ By (1.4), these four complete paths carry just 0.049563 of the probability under π4 for either
+  reader. We will first draw from this four-reply menu, then allow the generator to use its whole
+  vocabulary. The repeated word is rare even on the menu.
+
+
+
+   WO R K E D E X A M P L E
+
+    Let u be the first word of M. Both paths in Figure 3.1 start with u and have the same
+     suffix probability given u, including the stop. The echo takes one extra transition u →u.
+    Canceling the common factors at fixed tag a gives
+
+                      π4(D | a)
+                      = p4(u | u, a) ≃0.032361.                    (3.1)
+                     π4(M | a)
+
+   A model with longer memory could assign a different probability to spreads after two
+     copies of Air. Here the previous word and the reader determine the entire distribution.
+
+
+ Now suppose we show a reader M and O side by side. The policy already favors M. How
+  often will the reader agree?</div></details>
+</section>
+
+<section id="p81" class="sheet">
+<div class="line toolbar"><a href="#p81">Page 55</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=81">PDF ↗</a>
+<button data-zoom="../../sheets/p81.webp" data-title="Page 55 · What did the reader choose?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 55. Text follows below." src="../../sheets/p81.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-3.2.webp" data-title="Figure 3.2 · Votes and ties for one reader tag"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 3.2</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Which disagreement should we record?
+
+ One judge prefers the plain explanation for a child. A second prefers the more specific
+  description of scattering. A third sees no difference in usefulness. The first two judges disagree.
+ Only the third reported a tie. We need to preserve that distinction.
+
+            Pair                    Judgments                              Left win rate
+
+
+        M, O       L     L     L    R      tie                             3/4
+
+
+        M, I       L     L     L     L     L     L    R                 6/7
+
+
+          O, I       L     L    R                                          2/3
+
+  Figure 3.2. SYNTHETIC   Divide left wins by decisive votes, omitting the tie. The other reader has
+  the same counts with M and O exchanging texts.
+
+
+  Listing 3.2. One row aggregates judgments of the same ordered pair at the same prompt.
+
+36  class Pair(NamedTuple):
+37      prompt: str
+38      tag: str
+39      left: str
+40      right: str
+41      wins: int
+42      losses: int
+43      ties: int
+44
+
+45
+46  def training(tag):
+47      m, o, i, _ = menu(tag)
+48      return (Pair(&#34;ask&#34;, tag, m, o, 3, 1, 1),
+49              Pair(&#34;ask&#34;, tag, m, i, 6, 1, 0),
+50              Pair(&#34;ask&#34;, tag, o, i, 2, 1, 0))
+
+
+    constructed wins losses ties 22 6 2
+
+
+ We constructed these counts so we can solve the fit by hand. For each tag we assigned fifteen
+ judgments to three pairs, always putting the majority choice on the left. The columns identify
+  texts. The scorer sees one text at a time. With human judges we would randomize display
+  order and record it along with the judge and rubric.
+
+ We retain the two ties and fit the other 28 votes. The fitted target is therefore the probability
+  of a left win given a decisive judgment. For M against O the fraction is 3/4. Counting the tie
+  as half a win would give 3.5/5. Modeling ties would require a third probability.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 3.1</div>
+<h2>step_01_votes.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch03/01_main-chapter-code/step_01_votes.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Load the Chapter 2 policy and keep all three judgment outcomes."""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"ch02"</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>  <span class="c1"># Also run in shared/code.</span>
+    <span class="n">SFT</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"ch02"</span>
+    <span class="n">REFS</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parent</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">SFT</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">"ch02/01_main-chapter-code"</span>
+    <span class="n">REFS</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">"reference"</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">SFT</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_train</span><span class="w"> </span><span class="kn">import</span> <span class="n">load</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">PLAIN</span><span class="p">,</span> <span class="n">TECH</span><span class="p">,</span> <span class="n">ICE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_score</span><span class="w"> </span><span class="kn">import</span> <span class="n">score</span>
+
+<span class="n">TAGS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"child"</span><span class="p">,</span> <span class="s2">"student"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">parent</span><span class="p">():</span>
+    <span class="n">model</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="n">REFS</span> <span class="o">/</span> <span class="s2">"ch02/sft_parent.json"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="o">!=</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"expected the four-step SFT policy"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">model</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">):</span>
+    <span class="n">matched</span><span class="p">,</span> <span class="n">other</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"child"</span><span class="p">:</span> <span class="p">(</span><span class="n">PLAIN</span><span class="p">,</span> <span class="n">TECH</span><span class="p">),</span>
+                      <span class="s2">"student"</span><span class="p">:</span> <span class="p">(</span><span class="n">TECH</span><span class="p">,</span> <span class="n">PLAIN</span><span class="p">)}[</span><span class="n">tag</span><span class="p">]</span>
+    <span class="n">echo</span> <span class="o">=</span> <span class="n">matched</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">matched</span>
+    <span class="k">return</span> <span class="n">matched</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">ICE</span><span class="p">,</span> <span class="n">echo</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Pair</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">prompt</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">left</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">right</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">wins</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">losses</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">ties</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">training</span><span class="p">(</span><span class="n">tag</span><span class="p">):</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">Pair</span><span class="p">(</span><span class="s2">"ask"</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="n">Pair</span><span class="p">(</span><span class="s2">"ask"</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+            <span class="n">Pair</span><span class="p">(</span><span class="s2">"ask"</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+
+
+<span class="n">TRAIN</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">row</span> <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">TAGS</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">training</span><span class="p">(</span><span class="n">tag</span><span class="p">))</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">parent</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"tag        M         O         I         D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">TAGS</span><span class="p">:</span>
+        <span class="n">probs</span> <span class="o">=</span> <span class="p">[</span><span class="n">exp</span><span class="p">(</span><span class="n">score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">menu</span><span class="p">(</span><span class="n">tag</span><span class="p">)]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tag</span><span class="si">:</span><span class="s2">7</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.7f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">probs</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"constructed wins losses ties"</span><span class="p">,</span>
+          <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">wins</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">TRAIN</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">losses</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">TRAIN</span><span class="p">),</span>
+          <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">ties</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">TRAIN</span><span class="p">))</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">tag        M         O         I         D
+child   0.0265093 0.0145973 0.0075980 0.0008579
+student 0.0265093 0.0145973 0.0075980 0.0008579
+constructed wins losses ties 22 6 2
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch03/index.html"><small>← Chapter 3</small>Learning a reward function</a>
+<a href="../../ch03/2/index.html"><small>Section 3.2 →</small>From comparisons to a ranking</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

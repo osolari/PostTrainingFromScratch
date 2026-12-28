@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which checkpoint taught the student? · Post-Training from Scratch</title>
+<meta name="description" content="Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.">
+<meta name="author" content="Omid Shams Solari">
+<link rel="icon" href="../../assets/mark.png">
+<link rel="stylesheet" href="../../assets/reader.css">
+<link rel="stylesheet" href="../../assets/syntax.css">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="../../assets/reader.js"></script>
+</head>
+<body data-root="../../">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="../../index.html"><img src="../../assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+
+<a href="../../index.html#contents" >Contents</a>
+
+<a href="../../labs/index.html" >Labs</a>
+
+<a href="../../figures/index.html" >Figures</a>
+
+<a href="../../programs/index.html" >Code</a>
+
+<a href="../../practice/index.html" >Exercises</a>
+
+<a href="../../downloads/index.html" >Downloads</a>
+
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+</svg><span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+</svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+<div class="layout">
+<div class="compact">
+<a href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+<details><summary>Chapter 11 sections</summary>
+<a href="../../ch11/index.html">Chapter overview</a>
+<a href="../../ch11/1/index.html">11.1 Which checkpoint taught the student?</a><a href="../../ch11/2/index.html">11.2 What does a filter teach?</a><a href="../../ch11/3/index.html">11.3 What can a teacher transfer?</a><a href="../../ch11/4/index.html">11.4 Which gains survive a change of parent?</a><a href="../../ch11/5/index.html">11.5 How do we read a production recipe?</a><a href="../../ch11/6/index.html">11.6 What can the student do alone?</a><a href="../../ch11/exercises/index.html"> Exercises</a><a href="../../ch11/solutions/index.html"> Worked solutions</a>
+</details>
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="../../index.html#contents"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M21 12H4m6-6-6 6 6 6"/>
+</svg> Contents</a>
+
+<a class="toc-title" href="../../ch11/index.html">Chapter 11<br>The training pipeline</a>
+<a class="part" aria-current="page" href="../../ch11/1/index.html"><b>11.1</b>Which checkpoint taught the student?</a><a class="part"  href="../../ch11/2/index.html"><b>11.2</b>What does a filter teach?</a><a class="part"  href="../../ch11/3/index.html"><b>11.3</b>What can a teacher transfer?</a><a class="part"  href="../../ch11/4/index.html"><b>11.4</b>Which gains survive a change of parent?</a><a class="part"  href="../../ch11/5/index.html"><b>11.5</b>How do we read a production recipe?</a><a class="part"  href="../../ch11/6/index.html"><b>11.6</b>What can the student do alone?</a><a class="part"  href="../../ch11/exercises/index.html">Exercises</a><a class="part"  href="../../ch11/solutions/index.html">Worked solutions</a>
+<a class="toc-title" href="../../labs/pipeline.html">Open lab 11 ↗</a>
+<a href="#program">Program 11.1</a><a href="#output">Recorded output</a>
+
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=358">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="ch11/1/index.html">
+<div class="eyebrow">Section 11.1</div>
+<h1>Which checkpoint taught the student?</h1>
+<p class="sub">Record checkpoint ancestry, dataset versions and stage budgets.</p>
+<div class="inline section-links">
+<a href="../../labs/pipeline.html">Lab 11 ↗</a>
+<a href="#program">Python</a><a href="#output">Transcript</a>
+
+
+
+</div>
+
+
+<section id="p358" class="sheet">
+<div class="line toolbar"><a href="#p358">Page 332</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=358">PDF ↗</a>
+<button data-zoom="../../sheets/p358.webp" data-title="Page 332 · Which checkpoint taught the student?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 332. Text follows below." src="../../sheets/p358.webp" >
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.2.webp" data-title="Figure 11.2 · Two paths out of the SFT checkpoint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.2</button><button data-zoom="../../plates/table-11.1.webp" data-title="Table 11.1 · The first six draws of a training list"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Table 11.1</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>11.1 Which checkpoint taught the student?
+
+A checkpoint can supply training examples, initial weights or both. To see which lessons travel
+in the weights, we will give two students exactly the same examples and change only the
+checkpoint each starts from.
+
+
+                                                          edit D
+                              Saved lists                      Edited drafts
+
+
+
+
+
+           SFT                                                                Revised s
+                                                             initial weights
+
+Figure 11.2.  ILLUSTRATIVE   Follow the solid line to initialize the fit. Follow the dashed lines to
+make its examples. The editor changes the examples before any parameters move.
+
+
+First recover the experiment. Start from Chapter 2’s 288 parameters. Condition its answer
+to the child on the four stopped strings C = (M, O, I, D). These are the demonstration, the
+technical explanation beginning with Rayleigh, the ice sentence and the echo. Chapter 9
+drew lists from this conditional law q. Take the SFT rows with trials 0 through 63 for each of
+16 seeds. Leave the other trials and the separate fresh draws alone.
+
+Table 11.1. Uses of each of the 1,024 training lists. Record positions before dropping the inventory
+note. The count in the last column is across lists.
+
+
+Draws                       Use                                              Records
+
+1 and 2                       Apply the deletion, then fit                         2,048 drafts
+1 and 2                      Count pairs with different replies                  627 pairs
+3 through 6                    Pick one of four by AI score                         1,024 groups
+
+
+Of the first 2,048 drafts, 35 begin with two copies of Air. Chapter 10 replayed one recorded
+deletion on all 35. One masked, token-mean step at rate one gave a new checkpoint. Condition
+that checkpoint on C to get s. The SFT model assigned the menu just 4.96% of its mass.
+The revision raises this to 5.44%. From here on our students live entirely inside the menu.
+
+Check the denominator. Before revision, an unrestricted draw produces M with probability
+about 0.04956 × 0.53487 = 0.02651. Reporting 53.49% for that experiment would silently
+condition away most possible answers.</div></details>
+</section>
+
+<section id="p359" class="sheet">
+<div class="line toolbar"><a href="#p359">Page 333</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=359">PDF ↗</a>
+<button data-zoom="../../sheets/p359.webp" data-title="Page 333 · Which checkpoint taught the student?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 333. Text follows below." src="../../sheets/p359.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.3.webp" data-title="Figure 11.3 · Why the runner-up loses probability"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.3</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Recover a teacher from two ballots
+
+ Both orders of the same six pairs give M ≻D ≻O ≻I after aligning the letters.  Half
+ a pseudovote per side gives a target of 2.5/3 for a unanimous win. With pair counts nij,
+ Chapter 10 fitted centered Bradley–Terry scores u by minimizing
+
+                               nij
+       X     [log(1 + exp(ui −uj)) −tij(ui −uj)] .
+                        627
+                          i&lt;j
+
+ Here i &lt; j uses menu order. The target tij is 5/6 if i wins and 1/6 otherwise. The 627 pairs
+ weight six comparisons. We make no new calls to a judge.
+
+              Probability in percent                                              Parent      Teacher
+
+
+   M                                                                     56.16        85.53
+
+    O                                                                      28.15        11.00
+
+        I                                                                      13.92         2.28
+
+    D                                                                        1.77         1.18
+
+  Figure 11.3. MEASURED   Parent above, teacher below. Even the second-ranked D loses mass
+  because its multiplier exp(uD) falls below the average multiplier Z.
+
+ The optimizer of Epu −DKL(p∥s) on the full simplex is
+
+                                      si exp(ui)
+                           Ti =                 ,   Z = X si exp(ui).
+                       Z
+                                                                                        i
+
+ Writing the objective as log Z −DKL(p∥T) shows why the teacher T  is unique.
+
+
+  Listing 11.1. Rebuild the teacher and check both routes from Chapter 10.
+
+26  def rebuild(path=REFS/&#34;ch10/rounds.csv&#34;):
+27      s = reference()
+28      u = fit(edges())
+29      teacher = tilt(s,u)
+30      with open(path,newline=&#34;&#34;) as f:
+31          rows = list(csv.DictReader(f))
+32      for key,t,p in
+            ((&#34;revised&#34;,&#34;0&#34;,s),(&#34;BT+KL&#34;,&#34;1&#34;,teacher),(&#34;DPO&#34;,&#34;1&#34;,teacher)):
+33          row, = [r for r in rows if r[&#34;policy&#34;]==key and r[&#34;round&#34;]==t]
+34          for k,mass in zip(LABELS,p,strict=True):
+35              if not abs(float(row[k])-mass)&lt;1e-12:
+36                  raise ValueError(&#34;parent mismatch&#34;)
+37      return s,u,teacher
+
+
+    stage           M        O        I        D
+    SFT        0.53487  0.29452  0.15330  0.01731
+    revised    0.56161  0.28147  0.13923  0.01768
+    reward     1.10282 -0.25694 -1.12767  0.28179
+    teacher    0.85531  0.11005  0.02279  0.01185
+
+
+ A softmax of the reward row would replace s with a uniform reference.</div></details>
+</section>
+
+<section id="p360" class="sheet">
+<div class="line toolbar"><a href="#p360">Page 334</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=360">PDF ↗</a>
+<button data-zoom="../../sheets/p360.webp" data-title="Page 334 · Which checkpoint taught the student?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 334. Text follows below." src="../../sheets/p360.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.4.webp" data-title="Figure 11.4 · One conditional distribution stays fixed"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.4</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Freeze the second word
+
+  In Chapter 4 the only ambiguous continuation after Air was whether to write it again. Keep
+  the conditional probability e = sD/(sM + sD) ∈(0, 1).  Give the student three trainable
+  first-word logits z, and write ω = softmax(z), indexed by A, O, I. As in Chapter 7, h = ωA is
+  the probability of opening with Air. Whenever h &gt; 0, we fix pD/h = e. The map R pools by
+ opening and Pe splits the first branch.
+
+           R(p) = (pM + pD, pO, pI),    Pe(ω) = ((1 −e)ωA, ωO, ωI, eωA).
+
+ Only two logit differences matter. We start at ω = R(s). The identity Pe(R(s)) = s ensures
+  the restriction costs us nothing at initialization. For exact fits we include the boundary of the
+  simplex. Finite logits reach only its interior. Zero masses describe limits.
+
+                                               1 −e        M
+
+                                         Air                                                   e
+                 ωA
+                                                D
+                   ωO
+           Start                         Rayleigh
+                       ωI
+
+                                                                            Frozen split
+                                         Ice
+
+  Figure 11.4.  ILLUSTRATIVE   Raising the chance of the first word Air sends some of every extra unit
+  of mass to the echo. Other continuations are deterministic.
+
+
+  Listing 11.2. Keep menu order. The first and last replies share an opening.
+
+40  S,U,T = rebuild()
+41  V = tuple(outcome(trace(y+&#34;4&#34;)) for y in LABELS)
+42  E = S[3]/(S[0]+S[3])
+43
+
+44
+45  def root(p):
+46      m,o,i,d = p
+47      return (m+d,o,i)
+48
+
+49
+50  def student(x,e=E):
+51      a,o,i = x
+52      return (a*(1-e),o,i,a*e)
+
+
+    echo given Air 0.030528   ceiling 0.969472
+
+
+ Use Chapter 8’s strict rule V . Play each of the five word cards exactly once and stop. On C
+  only M passes. Thus P(V = 1) = (1 −e)ωA and pD = eωA. Holding e fixed gives
+
+                                        e
+                      ∆pD =       = 1).                                    1 −e∆P(V
+
+ Every gain in pass rate raises the echo rate.  If we also required Chapter 9’s independent
+  inventory note to be correct, the pass probability would be 3pM/4. We grade words alone.</div></details>
+</section>
+
+<section id="p361" class="sheet">
+<div class="line toolbar"><a href="#p361">Page 335</a>
+<a href="../../downloads/Post-Training-from-Scratch.pdf#page=361">PDF ↗</a>
+<button data-zoom="../../sheets/p361.webp" data-title="Page 335 · Which checkpoint taught the student?"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Enlarge</button></div>
+<div class="paper">
+<img width="1371" height="2184" alt="Typeset page 335. Text follows below." src="../../sheets/p361.webp" loading="lazy">
+
+</div>
+<div class="inline under">
+<button data-zoom="../../plates/figure-11.5.webp" data-title="Figure 11.5 · What crosses a training boundary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+</svg> Figure 11.5</button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>Write down the run before drawing a sample
+
+A run needs more than a filename for its final weights. Suppose we loaded the original SFT
+law by mistake. Our code would still produce four positive probabilities, and M would still win
+the most comparisons. Even the gradient signs could look right.
+
+  ch02/sft_parent.json   58666b29e4cf
+  ch03/reward.json       c5fd3f50e4d8
+  ch09/pools.csv         ab946f44d21d
+  ch10/judges.json       62ba95eb1bb7
+  ch10/rounds.csv        bb47708fbe81
+
+
+These prefixes identify the input files. The checkpoint keeps the full digests. The Chapter 3
+reward belongs to the earlier game that supplied the pools. The scores used here come
+from the ballots. We also save the numbers s, u, T, the event order, the draw rule and the
+training schedule.
+
+                      Weights and optimizer                   What can move?
+
+
+
+                       Generator and draw key                     Which sample?
+
+
+
+                          Score and tie rule                       Which example?
+
+
+
+                        Evaluator and cost unit                     Which claim?
+
+Figure 11.5.  ILLUSTRATIVE   Four questions for a stage record. A change of scorer can alter the
+examples even if the model and every random draw stay fixed.
+
+
+One student will draw from the teacher and another will draw from itself. Both take four steps.
+Equal step counts tell us little about the work. Let L(y) count generated words plus the stop.
+For proposals Yj and indices K retained for supervision, keep separate totals
+
+       Cgen = X L(Yj),     Ctext = X L(Yj),     Cscore = #{proposals scored}.
+                      j                  j∈K
+
+A teacher probability vector requires a separate entry. Reading four numbers from a cache can
+cost zero new generated tokens. Someone still had to obtain those numbers.
+
+
+
+   K E Y  I D E A
+
+   Save the generator, the conditioning event and the initial weights separately. The trial
+   records which answers the student saw. To know what it could learn from them, we also
+   need the rule that froze the second decision.</div></details>
+</section>
+
+
+<section class="program" id="program">
+<div class="eyebrow">Program 11.1</div>
+<h2>step_01_lineage.py</h2>
+<p>Run from the root of the <a href="../../downloads/Chapters-1-12-Tiny-Lab.zip" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">python3 book/saim/ch11/01_main-chapter-code/step_01_lineage.py</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python"><span class="sd">"""Rebuild the AI teacher from the recorded edit and the two ballots."""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hashlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">sha256</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">fsum</span><span class="p">,</span> <span class="n">isfinite</span><span class="p">,</span> <span class="n">log</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">tenth</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"ch10"</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">tenth</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+    <span class="n">tenth</span> <span class="o">=</span> <span class="n">HERE</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="s2">"ch10/01_main-chapter-code"</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">str</span><span class="p">(</span><span class="n">tenth</span><span class="p">))</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_records</span><span class="w"> </span><span class="kn">import</span> <span class="n">LABELS</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">REFS</span><span class="p">,</span> <span class="n">WORDS</span><span class="p">,</span> <span class="n">softmax</span><span class="p">,</span> <span class="n">split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_02_revise</span><span class="w"> </span><span class="kn">import</span> <span class="n">reference</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_04_fit</span><span class="w"> </span><span class="kn">import</span> <span class="n">edges</span><span class="p">,</span> <span class="n">fit</span><span class="p">,</span> <span class="n">tilt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">step_01_traces</span><span class="w"> </span><span class="kn">import</span> <span class="n">outcome</span><span class="p">,</span> <span class="n">steps</span><span class="p">,</span> <span class="n">trace</span>
+
+<span class="n">INPUTS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ch02/sft_parent.json"</span><span class="p">,</span><span class="s2">"ch03/reward.json"</span><span class="p">,</span><span class="s2">"ch09/pools.csv"</span><span class="p">,</span>
+          <span class="s2">"ch10/judges.json"</span><span class="p">,</span><span class="s2">"ch10/rounds.csv"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">versions</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span><span class="n">sha256</span><span class="p">((</span><span class="n">REFS</span><span class="o">/</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">INPUTS</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rebuild</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">REFS</span><span class="o">/</span><span class="s2">"ch10/rounds.csv"</span><span class="p">):</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">reference</span><span class="p">()</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">edges</span><span class="p">())</span>
+    <span class="n">teacher</span> <span class="o">=</span> <span class="n">tilt</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">u</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span><span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">f</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span><span class="n">t</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"revised"</span><span class="p">,</span><span class="s2">"0"</span><span class="p">,</span><span class="n">s</span><span class="p">),(</span><span class="s2">"BT+KL"</span><span class="p">,</span><span class="s2">"1"</span><span class="p">,</span><span class="n">teacher</span><span class="p">),(</span><span class="s2">"DPO"</span><span class="p">,</span><span class="s2">"1"</span><span class="p">,</span><span class="n">teacher</span><span class="p">)):</span>
+        <span class="n">row</span><span class="p">,</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"policy"</span><span class="p">]</span><span class="o">==</span><span class="n">key</span> <span class="ow">and</span> <span class="n">r</span><span class="p">[</span><span class="s2">"round"</span><span class="p">]</span><span class="o">==</span><span class="n">t</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">mass</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">LABELS</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">k</span><span class="p">])</span><span class="o">-</span><span class="n">mass</span><span class="p">)</span><span class="o">&lt;</span><span class="mf">1e-12</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"parent mismatch"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">s</span><span class="p">,</span><span class="n">u</span><span class="p">,</span><span class="n">teacher</span>
+
+
+<span class="n">S</span><span class="p">,</span><span class="n">U</span><span class="p">,</span><span class="n">T</span> <span class="o">=</span> <span class="n">rebuild</span><span class="p">()</span>
+<span class="n">V</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">outcome</span><span class="p">(</span><span class="n">trace</span><span class="p">(</span><span class="n">y</span><span class="o">+</span><span class="s2">"4"</span><span class="p">))</span> <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">LABELS</span><span class="p">)</span>
+<span class="n">E</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">/</span><span class="p">(</span><span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">S</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">root</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+    <span class="n">m</span><span class="p">,</span><span class="n">o</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">d</span> <span class="o">=</span> <span class="n">p</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">m</span><span class="o">+</span><span class="n">d</span><span class="p">,</span><span class="n">o</span><span class="p">,</span><span class="n">i</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">student</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">e</span><span class="o">=</span><span class="n">E</span><span class="p">):</span>
+    <span class="n">a</span><span class="p">,</span><span class="n">o</span><span class="p">,</span><span class="n">i</span> <span class="o">=</span> <span class="n">x</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">e</span><span class="p">),</span><span class="n">o</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">a</span><span class="o">*</span><span class="n">e</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">a</span><span class="o">*</span><span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span><span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">valid</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">!=</span><span class="n">n</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">x</span><span class="o">&lt;</span><span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">p</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fsum</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;</span><span class="n">tol</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid distribution"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">):</span>
+    <span class="n">valid</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+    <span class="n">valid</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">x</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">y</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"inf"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">fsum</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="p">(</span><span class="n">log</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">-</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span><span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">digest</span> <span class="ow">in</span> <span class="n">versions</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">22</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">digest</span><span class="p">[:</span><span class="mi">12</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"stage           M        O        I        D"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span><span class="n">p</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"SFT"</span><span class="p">,</span><span class="n">Q</span><span class="p">),(</span><span class="s2">"revised"</span><span class="p">,</span><span class="n">S</span><span class="p">),(</span><span class="s2">"reward"</span><span class="p">,</span><span class="n">U</span><span class="p">),(</span><span class="s2">"teacher"</span><span class="p">,</span><span class="n">T</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">9</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span><span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="si">:</span><span class="s2">8.5f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">p</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"echo given Air </span><span class="si">{</span><span class="n">E</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">   ceiling </span><span class="si">{</span><span class="mi">1</span><span class="o">-</span><span class="n">E</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">ch02/sft_parent.json   58666b29e4cf
+ch03/reward.json       c5fd3f50e4d8
+ch09/pools.csv         ab946f44d21d
+ch10/judges.json       62ba95eb1bb7
+ch10/rounds.csv        bb47708fbe81
+stage           M        O        I        D
+SFT        0.53487  0.29452  0.15330  0.01731
+revised    0.56161  0.28147  0.13923  0.01768
+reward     1.10282 -0.25694 -1.12767  0.28179
+teacher    0.85531  0.11005  0.02279  0.01185
+echo given Air 0.030528   ceiling 0.969472
+</code></pre></div>
+</section>
+
+<nav class="pager" aria-label="Reading order">
+<a href="../../ch11/index.html"><small>← Chapter 11</small>Building a complete post-training pipeline</a>
+<a href="../../ch11/2/index.html"><small>Section 11.2 →</small>What does a filter teach?</a></nav>
+</article></div>
+
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="../../references/index.html">References</a><a href="../../downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+<path d="m6 6 12 12m0-12L6 18"/>
+</svg></button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>
