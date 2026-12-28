@@ -46,3 +46,15 @@ The 416 Python tests cover the existing experiment, overlap and pairing errors, 
 ## Before retiring the old repository
 
 The tracked [ZIP](../../history/ptfs-da41a4f.zip) preserves the 282 files at the reviewed tip. A separate local Git bundle preserves the earlier revisions. Keep that bundle outside the public reader and retain a durable backup. The integration requires no connection to the old repository. Before deletion, check for any later pushes, linked Projects or work outside Git. The integration does not remove the repository.
+
+## Publication checks
+
+The [deployed reader](https://github.com/osolari/PostTrainingFromScratch/commit/b906827590c65ada9bc53b51cc77956c7b3d22e4) matched the staged export across all 891 served files. The only additional file in the 892-file export is the Pages control file `.nojekyll`. All 438 page images and 308 gallery crops matched the source PDF. The offline ZIP extracted to the same tree. The site check covered 2,362 local destinations.
+
+The [live WebKit results](browser.csv) cover 119 reading routes and 12 labs. Nine reader routes and all twelve labs ran at widths 320, 360, 390, 768, 1024 and 1280. The other 110 routes ran at 1024. All 236 live runs passed. The six-width offline pass also succeeded in 126 runs. WebKit ran on macOS. Mobile widths simulate small screens.
+
+Overleaf revision `9770ab4` includes the five edited sources. A fresh checkout matched the 583 files in the tested source archive. The original survey’s 70 files retained their previous Git tree. Compiling the fetched project locally with pdfLaTeX produced the same outline and identical pixels on all 438 pages.
+
+### Reproducing the reference on different systems
+
+The [first Linux check](https://github.com/osolari/PostTrainingFromScratch/actions/runs/52402499088) passed the tests and transcript comparisons, then stopped when the regenerated full-precision PPO checkpoint differed in bytes. The [diagnostic](check_ppo.py) checks equal parents and metadata, requires byte-identical restarts within one platform, and reports the maximum absolute and floating-point spacing differences for logits and critic values. This check cannot authorize publication. The reader job runs the full byte-for-byte replay on macOS before MkDocs builds.

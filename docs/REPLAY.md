@@ -56,3 +56,7 @@ The [validator](../book/saim/tools/run_record.py) compares the complete record a
 Use one writer per record directory. A new attempt marks the current record `running` before any training starts. A caught error leaves it `failed`, and Ctrl-C leaves it `interrupted`. A hard stop may leave it `running`. None of these states can pass validation. Rerunning the command saves an unfinished or failed attempt under `history/` first. A successful rerun of unchanged sources and results produces the same manifest bytes.
 
 If a check fails, inspect the reported step and compare the identified bytes against the reviewed inputs. Keep experimental changes separate. Update the approved digests only after reviewing an intentional change and rebuilding the affected results.
+
+## Platform checks
+
+The reviewed full-precision checkpoints were generated on Apple silicon with macOS. The tested interpreter for the reader release is CPython 3.12. A run can reproduce every printed digit while differing in the last bits of serialized floating-point values. If the replay stops on `ch05/ppo.json`, run `python3 reports/C027/check_ppo.py`. The diagnostic compares the logit and value vectors separately, checks metadata, and requires an identical restart on the current platform. It reports numerical differences without changing the checkpoint or creating a release record. The exact replay and approval conditions remain in force.

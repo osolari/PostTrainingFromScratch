@@ -10,7 +10,7 @@ Press **/** to search for a phrase or a label such as *Exercise 7.2*. Each secti
 
 ## Build
 
-Start at the root of the repository. Install the book's TeX dependencies described in the [project guide](../README.md) and use a Python environment with the [reader packages](requirements.txt).
+For an exact release build, use the [reference macOS environment](../docs/REPLAY.md#platform-checks). Start at the root of the repository. Install the book's TeX dependencies described in the [project guide](../README.md) and use a Python environment with the [reader packages](requirements.txt).
 
 ```sh
 python3 -m venv .venv
