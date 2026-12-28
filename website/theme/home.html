@@ -1,0 +1,42 @@
+<section class="hero">
+<div class="lead">
+<div class="eyebrow">sAIm Research &nbsp; / &nbsp; Technical book</div>
+<h1>Post-Training<br><span>from Scratch</span></h1>
+<div class="sub">{{ page.content }}</div>
+<p class="author">Omid Shams Solari <span>·</span> sAIm Labs</p>
+<div class="actions"><a class="primary" href="ch01/index.html">Start reading {{ icon('next') }}</a><a class="secondary" href="{{ book }}">{{ icon('down') }} Book PDF <small>438 pages</small></a></div>
+<a id="resume" hidden></a>
+</div>
+<section class="experiment" aria-label="Interactive example">
+<div class="line"><a class="eyebrow" href="ch01/6/index.html">Experiment 1.6</a><span class="mini">288 weights</span></div>
+<h2>Who is asking?</h2>
+<p>Chance of each complete reply after one step</p>
+<div role="group" aria-label="Choose the training examples" class="segmented">
+{% for t in ['Before training', 'Child only', 'Both readers'] %}<button data-state="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.index0==1 else 'false' }}">{{ t }}</button>{% endfor %}
+</div>
+<div class="chart" data-values="{{ values|tojson|forceescape }}">
+{% for who in ['Child','Physics student'] %}{% set r=loop.index0 %}
+<div class="subject">{{ who }}</div>
+{% for label in ['Plain','Technical'] %}{% set v=values[1][r][loop.index0] %}
+<div class="datum"><span>{{ label }}</span><div class="track"><i class="ink{{ loop.index }}" style="width:{{ v|float*100/15 }}%"></i></div><b>{{ v }}%</b></div>
+{% endfor %}{% endfor %}
+</div>
+<div class="axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15%</span></div>
+<div class="insight" aria-live="polite">Training on the child alone makes the plain answer more likely for both readers.</div>
+<a class="link" href="{{ chapters[0].lab }}">Try the full lab {{ icon('next') }}</a>
+</section>
+</section>
+<section id="contents" class="contents">
+<div class="line"><h2>Contents</h2><a class="link" href="figures/index.html">Browse all 286 figures {{ icon('next') }}</a></div>
+<div class="inline">
+<a href="front/index.html">Cover and contents</a><a href="preface/index.html">Preface</a>
+<a href="introduction/index.html">Introduction</a><a href="introduction/index.html#p7">Methods map</a><a href="introduction/index.html#p16">Notation</a>
+<a href="references/index.html">References</a></div>
+<div class="parts">
+{% for num,group,start,stop in groups %}
+<section><h3><span>Part {{ num }}</span> {{ group }}</h3>
+{% for c in chapters[start:stop] %}
+<a class="chapter" href="{{ c.url }}"><b>{{ '%02d'|format(c.chapter) }}</b><div><h4>{{ c.title|e }}</h4><p>{{ c.intro }}</p></div>{{ icon('next') }}</a>
+{% endfor %}</section>
+{% endfor %}
+</div></section>

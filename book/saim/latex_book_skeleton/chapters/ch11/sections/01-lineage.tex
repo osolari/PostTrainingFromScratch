@@ -73,8 +73,8 @@ Writing the objective as $\log Z-\DKL(p\Vert T)$ shows why the teacher $T$ is un
 
 \transcript[firstline=6,lastline=10]{01_lineage}
 
-The \tok{reward} row contains scores. Normalizing their
-exponentials alone would silently replace $s$ with a uniform
+A softmax of the \tok{reward} row
+would replace $s$ with a uniform
 reference.
 
 \clearpage
@@ -98,7 +98,7 @@ reach only its interior. Zero masses describe limits.
 
 \input{shared/figures/ch11/fork}
 
-\sourcepart{01_lineage}{40}{52}{Keep menu order even though the two leaves that share a prefix sit at opposite ends of the array.}{pipe-fork}
+\sourcepart{01_lineage}{40}{52}{Keep menu order. The first and last replies share an opening.}{pipe-fork}
 
 \transcript[firstline=11,lastline=11]{01_lineage}
 

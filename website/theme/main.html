@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if route %}{{ article.title|e }} · {% endif %}{{ config.site_name }}</title>
+<meta name="description" content="{{ config.site_description|e }}">
+<meta name="author" content="{{ config.site_author }}">
+<link rel="icon" href="{{ root }}assets/mark.png">
+<link rel="stylesheet" href="{{ root }}assets/reader.css">
+{% if article and article.step %}<link rel="stylesheet" href="{{ root }}assets/syntax.css">{% endif %}
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('pt-mode')||'light'}catch(e){}</script>
+<script defer src="{{ root }}assets/reader.js"></script>
+</head>
+<body data-root="{{ root }}">
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">
+{% if name=='search' %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+{% elif name=='next' %}<path d="M3 12h17m-6-6 6 6-6 6"/>
+{% elif name=='prev' %}<path d="M21 12H4m6-6-6 6 6 6"/>
+{% elif name=='down' %}<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
+{% elif name=='zoom' %}<path d="M9 4H4v5m16 0V4h-5M4 15v5h5m6 0h5v-5"/>
+{% elif name=='moon' %}<path d="M20.7 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/>
+{% elif name=='menu' %}<path d="M3 6h18M3 12h18M3 18h18"/>
+{% elif name=='close' %}<path d="m6 6 12 12m0-12L6 18"/>
+{% endif %}</svg>
+{%- endmacro %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="{{ root }}index.html"><img src="{{ root }}assets/mark.png" width="30" height="30" alt="">Post-Training <span>from Scratch</span></a>
+<nav aria-label="Main" id="nav">
+{% for k,t in [('', 'Contents'),('labs','Labs'),('figures','Figures'),('programs','Code'),('practice','Exercises'),('downloads','Downloads')] %}
+<a href="{{ root }}{% if k %}{{ k }}/index.html{% else %}index.html#contents{% endif %}" {% if route == k and k %}aria-current="page"{% endif %}>{{ t }}</a>
+{% endfor %}
+</nav>
+<div class="tools">
+<button id="find" aria-label="Search book" aria-keyshortcuts="/">{{ icon('search') }}<span>Search</span><kbd>/</kbd></button>
+<button id="mode" aria-label="Toggle dark mode" aria-pressed="false">{{ icon('moon') }}</button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">{{ icon('menu') }}</button>
+</div>
+</div></header>
+<main id="main" class="wrap">
+{% if not route %}{% include "home.html" %}
+{% elif article.pages %}{% include "paper.html" %}
+{% else %}{% include "library.html" %}{% endif %}
+</main>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="{{ root }}references/index.html">References</a><a href="{{ root }}downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search">{{ icon('close') }}</button></div>
+<input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
+<p id="count" role="status"></p><div id="matches"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged view"><div class="line"><strong id="image-title"></strong><div class="tools">
+<button data-scale="-" aria-label="Zoom out">−</button><button data-scale="0">Fit</button><button data-scale="+" aria-label="Zoom in">+</button><button data-close aria-label="Close image">{{ icon('close') }}</button></div></div><div class="viewer" tabindex="0"><img id="full" alt=""></div></dialog>
+</body></html>

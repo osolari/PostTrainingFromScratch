@@ -243,8 +243,8 @@ For R1, a supervised cold start precedes reasoning RL with
 accuracy and language consistency rewards. Rejection sampling,
 including some model-based judgments, supplies about 600,000
 reasoning examples. Roughly 200,000 other examples join them
-for another supervised fit starting from the base. A final
-mixed RL stage also uses learned feedback for general tasks
+for a fresh supervised fit from the base. The final mixed RL
+stage uses learned feedback for general tasks
 \citep[Sec.~2.3]{deepseek2025r1}.
 
 Neither comparison isolates the effect of swapping the reward

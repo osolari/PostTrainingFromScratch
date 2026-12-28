@@ -98,7 +98,7 @@ $-\nabla_\theta\ell_\theta$, which reverses the sign of the multiplier below.
 \sourcepart{02_scores}{33}{38}{Reuse the complete negative log likelihood gradient, including the stop.}{rl-table}
 \transcript[firstline=1,lastline=3]{02_scores}
 
-The free opening logit and the start row both give $+0.344225$.
+The free opening logit and the corresponding start weight both give $+0.344225$.
 Indeed $\partial_{W_{\rm start,Air}}\ell_\theta=\mathbf1_H-
 p_\theta(\text{Air}\mid\text{start},c)$. Centering cancels the second
 term. The child row acts at every prediction, even after a repeat,

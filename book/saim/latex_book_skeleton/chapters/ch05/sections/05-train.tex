@@ -182,8 +182,8 @@ python3 step_05_train.py --rounds 8 --save half.json
 python3 step_05_train.py --resume half.json --rounds 8 --save end.json
 python3 step_05_train.py --rounds 16 --save whole.json
 \end{lstlisting}
-The two final files agree byte for byte on the tested interpreter.
-The saved run has $p_M\simeq0.701375$ and $p_D\simeq0.136221$.
+On the tested interpreter the two final files agree byte for byte.
+The saved probabilities are $p_M\simeq0.701375$ and $p_D\simeq0.136221$.
 To resume in the middle of an epoch we would also need the batch
 with its old predictions, the order, the cursor and the state of
 the shuffle stream. An optimizer with momentum would require its

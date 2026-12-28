@@ -7,9 +7,9 @@ sampled return. After one step we can use the next prediction in
 place of the remaining payments. This is \emph{bootstrapping}.
 With a discount $\gamma\in[0,1]$, define
 $G_t^\gamma=\sum_{j=t}^T\gamma^{j-t}r_j$. Let $V^\gamma,Q^\gamma$
-refer to this return. Our calculations keep $\gamma=1$ so that
-a longer answer incurs no extra discount. If $\gamma<1$, the
-discounted objective has gradient
+refer to this return. We set $\gamma=1$ to avoid discounting
+late rewards. For $\gamma<1$ the
+gradient is
 \[
  \nabla_\theta\E G_1^\gamma
   =\E\sum_{t=1}^T U_t\sum_{j=t}^T \gamma^{j-1}r_j

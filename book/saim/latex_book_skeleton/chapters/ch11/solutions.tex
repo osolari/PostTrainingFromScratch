@@ -160,6 +160,6 @@ Report the average of $d_1-d_0$ across seeds. Choose a tolerance
 $\delta>0$ in advance. To claim erasure, require simultaneous
 paired confidence intervals for the mean gaps to lie above
 $\delta$ initially and inside $(-\delta,\delta)$ afterward.
-For each of the two gaps, use a two-sided interval with coverage at
-least $1-\alpha/2$. The union bound gives joint coverage of at least
-$1-\alpha$ for that endpoint.
+For each gap use a two-sided interval with coverage at least
+$1-\alpha/2$. By the union bound, joint coverage for
+that endpoint is at least $1-\alpha$.

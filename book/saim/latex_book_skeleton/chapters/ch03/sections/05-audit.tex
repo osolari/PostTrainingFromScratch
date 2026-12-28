@@ -70,8 +70,8 @@ The remaining empirical variance uses $z_j^2=z_j$ and denominator $n$.
 On \tok{again} the model gets both tag majorities right, but only
 six of ten individual votes. The Brier score is
 $0.6(0.4)+(0.75-0.6)^2=0.2625$. Replacing the labels by their mean
-before scoring would lose the first term. On \tok{recall} and
-\tok{echo} every label is zero and the entire error is $(6/7)^2$.
+first would erase the variance. On \tok{recall} and
+\tok{echo} all labels are zero, so the error is $(6/7)^2$.
 
 Calibration in a population would require
 $\Pr(Z=1\mid \widehat p)=\widehat p$ almost surely for the specified

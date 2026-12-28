@@ -11,7 +11,7 @@ The ratio test establishes agreement with the logged probabilities.
 Both numerator and denominator can omit the same selection step.
 
 \workedanswer{ppo-two}
-The ratios are $0.66/0.60=1.1$ and $0.036/0.04=0.9$.
+At the root and fork the ratios are $0.66/0.60=1.1$ and $0.036/0.04=0.9$.
 All forced ratios are one, so $p_D/b_D=0.99$.
 At collection $b_D=0.60\cdot0.04=0.024$ and
 $b_D/q_D\simeq1.38659$. The stored sum is
@@ -67,8 +67,8 @@ from $-A(H,M)$ to $-A(H,M)+c$. Without clipping, differentiating
 $d(A(H,D)-c)$ cancels this increase. The slope stays $\log6$.
 
 \workedanswer{ppo-alias}
-At initialization both denominators have the correct value and
-zero derivative. With $d=2d_0$ the correct repeat ratio is two,
+Both denominators start at the correct value with zero
+derivative. At $d=2d_0$ the correct repeat ratio is two,
 so its positive term has zero slope. The faulty ratio reads one
 on every pass. Its denominator is fixed during differentiation,
 so the ratio's $z_D$ derivative is $d(1-d)/d=1-d$.

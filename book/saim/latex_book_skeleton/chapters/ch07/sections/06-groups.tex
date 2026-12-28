@@ -125,9 +125,9 @@ as the repeat gains. A count score alone would conceal that change.
 \subsection*{Which differences are stable across seeds?}
 
 For the same seed $j$ form $\Delta_j=p_M^{(A,j)}-p_M^{(B,j)}$.
-For 16 independent seed pairs, divide the sample standard
-deviation of the differences by $\sqrt{16}$ to estimate the
-standard error of their mean.
+For 16 independent pairs, estimate the standard error of
+the mean by dividing the sample standard deviation
+of $\Delta_j$ by $\sqrt{16}$.
 \[
  \bar\Delta=\frac1{16}\sum_j\Delta_j,\qquad
  \widehat{\rm SE}=\sqrt{\frac{\sum_j(\Delta_j-\bar\Delta)^2}{16\cdot15}} .
@@ -198,8 +198,8 @@ At step size $\eta>0$ the population loss is the expected square of
                 -\log\frac{p(y')}{b(y')}\right]
               -[R(y)-R(y')].
 \]
-With positive support, a connected comparison graph and a
-realizable zero residual, $\log(p/b)-\eta R$ is constant over
+Assume positive support, a connected comparison graph and a
+realizable zero residual. Then $\log(p/b)-\eta R$ is constant over
 leaves. Normalization gives $p_y\propto b_y\exp(\eta R_y)$.
 Call this law $v$, with normalizer $Z$. Substitution gives
 $\eta\E_p R-\DKL(p\Vert b)=\log Z-\DKL(p\Vert v)$.

@@ -48,10 +48,10 @@ A teacher assigns $1/4$ to each complete reply. Raise
 probabilities to the power $1/2$ and renormalize. Find
 the probability of starting with \tok{Air} if you transform
 the leaves first. Repeat by transforming the conditional
-distribution at each branching point. At a fixed
-student, what variance does one hard draw from this second
-teacher add to the loss gradient for the \tok{Air} logit
-compared with fitting the exact distribution? Use cross-entropy.
+distribution at each branching point. For a fixed
+student, how much variance does one draw from the second
+teacher add to the \tok{Air} logit gradient, relative to
+the exact target? Use cross-entropy.
 \solutionlink{pipe-temperature}
 \end{exercise}
 

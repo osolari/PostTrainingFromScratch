@@ -1,0 +1,69 @@
+<div class="layout">
+<div class="compact">
+<a href="{{ root }}index.html#contents">{{ icon('prev') }} Contents</a>
+{% if ch %}<details><summary>Chapter {{ ch.chapter }} sections</summary>
+<a href="{{ root }}{{ ch.url }}">Chapter overview</a>
+{% for part in ch.parts %}<a href="{{ root }}{{ part.url }}">{{ part.step or '' }} {{ part.title|e }}</a>{% endfor %}
+</details>{% else %}<a href="{{ root }}ch01/index.html">Chapter 1 →</a>{% endif %}
+</div>
+<aside><nav aria-label="Reading guide">
+<a class="back" href="{{ root }}index.html#contents">{{ icon('prev') }} Contents</a>
+{% if ch %}
+<a class="toc-title" href="{{ root }}{{ ch.url }}">Chapter {{ ch.chapter }}<br>{{ ch.short }}</a>
+{% for part in ch.parts %}<a class="part" {% if part.route==route %}aria-current="page"{% endif %} href="{{ root }}{{ part.url }}">{% if part.step %}<b>{{ part.step }}</b>{% endif %}{{ part.title|e }}</a>{% endfor %}
+<a class="toc-title" href="{{ root }}{{ ch.lab }}">Open lab {{ ch.chapter }} ↗</a>
+{% if article.step %}<a href="#program">Program {{ article.step }}</a><a href="#output">Recorded output</a>{% endif %}
+{% else %}
+{% for part in articles[:4]+articles[-1:] %}<a class="part" {% if part.route==route %}aria-current="page"{% endif %} href="{{ root }}{{ part.url }}">{{ part.title|e }}</a>{% endfor %}
+<a class="toc-title" href="{{ root }}ch01/index.html">Chapter 1 {{ icon('next') }}</a>
+{% endif %}
+<a href="{{ root }}{{ book }}#page={{ article.start }}">Read in PDF ↗</a>
+</nav></aside>
+<article data-reading="{{ article.url }}">
+<div class="eyebrow">{{ article.label }}</div>
+<h1>{{ article.title|e }}</h1>
+{% if article.step %}<p class="sub">{{ article.task|e }}.</p>{% elif ch and article==ch %}<p class="sub">{{ ch.intro }}</p>{% endif %}
+<div class="inline section-links">
+{% if ch %}<a href="{{ root }}{{ ch.lab }}">Lab {{ ch.chapter }} ↗</a>{% endif %}
+{% if article.step %}<a href="#program">Python</a><a href="#output">Transcript</a>{% endif %}
+{% if article == ch %}<a href="{{ root }}{{ ch.parts[0].url }}">Section {{ ch.chapter }}.1 {{ icon('next') }}</a>{% endif %}
+{% if route=='illustrations' %}<a href="{{ root }}figures/index.html">Search the gallery</a>{% endif %}
+{% if route=='introduction' %}<a href="#p7">Methods map</a><a href="#p15">Checkpoints</a><a href="#p16">Notation</a>{% endif %}
+</div>
+{% if article.title in ['Exercises','Worked solutions'] %}
+<details class="jump"><summary>Find an exercise</summary>
+{% for r in ch.questions %}<div class="line"><a href="{{ root }}{{ r['Question link'] }}">{{ r.Number }} · {{ r.Title|e }}</a><a href="{{ root }}{{ r['Solution link'] }}">Solution</a></div>{% endfor %}</details>
+{% endif %}
+{% for p in article.pages %}
+<section id="p{{ p.n }}" class="sheet">
+<div class="line toolbar"><a href="#p{{ p.n }}">{{ 'Cover' if p.n==1 else 'Page '+p.label }}</a>
+<a href="{{ root }}{{ book }}#page={{ p.n }}">PDF ↗</a>
+<button data-zoom="{{ root }}{{ p.path }}" data-title="Page {{ p.label }} · {{ article.title|e }}">{{ icon('zoom') }} Enlarge</button></div>
+<div class="paper">
+<img width="{{ p.w }}" height="{{ p.h }}" alt="Typeset {{ 'cover' if p.n==1 else 'page '+p.label }}. Text follows below." src="{{ root }}{{ p.path }}" {% if not loop.first %}loading="lazy"{% endif %}>
+{% for l in p.links %}<a href="{{ '' if l.url.startswith('http') else root }}{{ l.url|e }}" aria-label="{{ l.label|e }}" title="{{ l.label|e }}" style="left:{{ l.dims[0] }}%;top:{{ l.dims[1] }}%;width:{{ l.dims[2] }}%;height:{{ l.dims[3] }}%"></a>{% endfor %}
+</div>
+<div class="inline under">
+{% for f in p.plates %}<button data-zoom="{{ root }}{{ f.path }}" data-title="{{ f.name }} · {{ f.title|e }}">{{ icon('zoom') }} {{ f.name }}</button>{% endfor %}
+{% if ch %}{% for r in ch.questions %}
+{% if r['Question PDF page']|int == p.n %}<a href="{{ root }}{{ r['Solution link'] }}">Solution {{ r.Number }}</a>{% elif r['Solution PDF page']|int == p.n %}<a href="{{ root }}{{ r['Question link'] }}">Exercise {{ r.Number }}</a>{% endif %}
+{% endfor %}{% endif %}
+</div>
+<details class="text"><summary>Page text</summary><p>Text extracted for reading and search. Use the typeset page for mathematical symbols, columns and diagrams.</p><div>{{ p.text|e }}</div></details>
+</section>
+{% endfor %}
+{% if article.step %}
+<section class="program" id="program">
+<div class="eyebrow">Program {{ article.step }}</div>
+<h2>{{ article.filename }}</h2>
+<p>Run from the root of the <a href="{{ root }}{{ companion }}" download>companion archive</a> after extracting it.</p>
+<div class="code"><button data-copy="cmd">Copy</button><pre tabindex="0"><code id="cmd">{{ article.command }}</code></pre></div>
+<details open><summary>Python source</summary><div class="code"><button data-copy="python">Copy</button><pre tabindex="0" class="syntax"><code id="python">{{ article.code }}</code></pre></div></details>
+<h2 id="output">Recorded output</h2>
+<div class="code"><button data-copy="transcript">Copy</button><pre tabindex="0"><code id="transcript">{{ article.stdout|e }}</code></pre></div>
+</section>
+{% endif %}
+<nav class="pager" aria-label="Reading order">
+{% if prev %}<a href="{{ root }}{{ prev.url }}"><small>← {{ prev.label }}</small>{{ prev.title|e }}</a>{% endif %}
+{% if following %}<a href="{{ root }}{{ following.url }}"><small>{{ following.label }} →</small>{{ following.title|e }}</a>{% else %}<a href="{{ root }}index.html#contents">Back to contents ↑</a>{% endif %}</nav>
+</article></div>

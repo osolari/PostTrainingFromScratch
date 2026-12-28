@@ -7,10 +7,10 @@ of logit changes. Suppose every row had to use a multiple of one
 pattern. Could we still favor the plain words for the child and
 suppress them for the student?
 
-Write $h=e_u\oplus e_{\rm tag}\in\mathbb R^{18}$ for the concatenated
-one-hot vectors in the previous-word and audience blocks. Let $M_0=\Theta_0^\top$
-be the frozen $16\times18$ table. We transpose the table from
-Chapter~\ref{ch:audience} so that it acts on the column vector $h$.
+Stack the previous-word and reader indicators in a column
+$h=e_u\oplus e_{\rm tag}\in\mathbb R^{18}$. Transpose
+Chapter~\ref{ch:audience}'s table so the frozen $16\times18$ matrix
+$M_0=\Theta_0^\top$ acts on $h$.
 Low-rank adaptation (LoRA) writes~\citep[Sec.~4.1]{lora}
 \begin{equation}\label{eq:adapter}
  z=M_0h+\gamma BA h,\qquad
@@ -124,8 +124,8 @@ For the common step the slope vanishes, because
 $d^\top(u+v)=\norm u^2-\norm v^2=0$ by word exchange.
 For full fine-tuning the initial slope is $1/6$, from
 Table~\ref{tab:slopes} and the change of denominator.
-With $\gamma=1$ the contrast and full slopes agree at zero.
-Their margins need not agree at a finite step.
+At $\gamma=1$ the initial slopes agree for the contrast and full
+updates. A finite step can still give different margins.
 
 \clearpage
 \subsection*{Can a lower loss conceal a perfect tie?}
@@ -218,8 +218,8 @@ An adapter of rank $r$ on a $d\times k$ matrix trains $r(d+k)$ scalars.
 For 96 layers of width 12,288, one square projection per layer at rank
 eight uses $18{,}874{,}368$ entries. Four at rank eight would use
 $75{,}497{,}472$. Hu and colleagues kept the budget fixed, using rank
-\emph{two} for four projections~\citep[Sec.~7.1, Table~5]{lora}. The base,
-activations and working buffers also occupy memory.
+\emph{two} for four projections~\citep[Sec.~7.1, Table~5]{lora}. Allow room for
+the base, activations and buffers too.
 
 QLoRA stores a quantized frozen base, dequantizes blocks for computation
 and learns adapter weights~\citep[Sec.~3]{qlora}. With four-bit NF4

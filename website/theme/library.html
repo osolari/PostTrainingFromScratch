@@ -1,0 +1,49 @@
+<div class="intro">
+<div class="eyebrow">Post-Training from Scratch</div>
+<h1>{{ article.title }}</h1>
+{% if route=='figures' %}
+<p class="sub">286 figures and 22 tables. Enlarge a plate or open the page that explains it.</p>
+<div class="filters"><input type="search" id="plate-query" aria-label="Find a figure or table" placeholder="Search by title or number">
+<select id="chapter-filter" aria-label="Filter by chapter"><option value="">All chapters</option><option value="0">Introduction</option>{% for c in chapters %}<option value="{{ c.chapter }}">{{ c.chapter }} · {{ c.short }}</option>{% endfor %}</select>
+<select id="kind-filter" aria-label="Filter by type"><option value="">Figures and tables</option><option value="figure">Figures</option><option value="table">Tables</option></select>
+<button id="reset">Reset</button></div>
+<p role="status" id="plate-count">308 results</p></div>
+<div class="gallery">
+{% for f in visuals %}
+<section class="plate" id="{{ f.id }}" data-ch="{{ f.chapter }}">
+<button aria-label="Enlarge {{ f.name }} · {{ f.title|e }}" data-zoom="{{ root }}{{ f.path }}" data-title="{{ f.name }} · {{ f.title|e }}"><img width="{{ f.w }}" height="{{ f.h }}" src="{{ root }}{{ f.path }}" alt="{{ f.title|e }}" loading="lazy">{{ icon('zoom') }}</button>
+<div class="line"><span class="eyebrow">{{ f.name }}</span><a href="{{ root }}{{ f.url }}">Page {{ f.label }} →</a></div>
+<h2>{{ f.title|e }}</h2></section>
+{% endfor %}
+</div>
+{% elif route=='downloads' %}
+<p class="sub">Read, run and check the examples without a network connection.</p></div>
+<div class="downloads">
+{% for file,title,summary in [(book,"Complete book","438 pages · PDF"),("downloads/methods.pdf","Post-training methods map","One-page schematic · PDF"),(companion,"Companion code and labs","72 Python programs, transcripts, recorded data and 12 offline labs · ZIP")] %}
+<a class="chapter" href="{{ root }}{{ file }}" download>{{ icon('down') }}<div><h2>{{ title }}</h2><p>{{ summary }}</p></div></a>
+{% endfor %}
+<h2>Run the first experiment</h2>
+<p>Extract the companion. Open a terminal in its top-level directory and run the following command with Python 3.10 or newer. The chapter programs use the standard library.</p>
+<div class="code"><button data-copy="quick">Copy</button><pre tabindex="0"><code id="quick">python3 book/saim/tools/run_chapter.py 1 --check</code></pre></div>
+<p>Compare the <a href="../ch01/6/index.html#output">output for Section 1.6</a> with the <a href="../labs/sky.html">first interactive lab</a>. The archive includes a guide to all twelve chapters and the optional tensor checks.</p>
+</div>
+{% elif route=='labs' %}
+<p class="sub">Change a training decision and follow its effect. Each lab opens as a self-contained experiment in your browser.</p></div>
+<div class="lab-grid">
+{% for c in chapters %}<section class="lab">
+<span class="eyebrow">Lab {{ '%02d'|format(c.chapter) }} · {{ c.short }}</span>
+<h2><a href="{{ root }}{{ c.lab }}">{{ c.question|e }}</a></h2>
+<div class="line"><a class="link" href="{{ root }}{{ c.lab }}">Open lab {{ icon('next') }}</a><a href="{{ root }}{{ c.url }}">Read chapter {{ c.chapter }}</a></div>
+</section>{% endfor %}</div>
+{% else %}
+{% set practice=route=='practice' %}
+<p class="sub">{{ '180 exercises, each linked to a worked solution. Try the question before opening the answer.' if practice else '72 Python programs, one for each section. Compare your run with the recorded output.' }}</p>
+<div class="inline">{% for c in chapters %}<a href="#ch{{ c.chapter }}">{{ c.chapter }}</a>{% endfor %}{% if not practice %}<a href="{{ root }}downloads/index.html">Get the companion ↓</a>{% endif %}</div></div>
+{% for c in chapters %}<section class="catalog" id="ch{{ c.chapter }}">
+<h2><a href="{{ root }}{{ c.url }}">{{ c.chapter }} · {{ c.title|e }}</a></h2>
+{% if practice %}{% for e in c.questions %}
+<div><a href="{{ root }}{{ e['Question link'] }}"><b>{{ e.Number }}</b> {{ e.Title|e }}</a><a href="{{ root }}{{ e['Solution link'] }}">Solution ↗</a></div>
+{% endfor %}{% else %}
+{% for part in c.parts[:6] %}<div><a href="{{ root }}{{ part.url }}#program"><b>{{ part.step }}</b> {{ part.task|e }}</a><a href="{{ root }}{{ part.url }}#output">Output ↗</a></div>{% endfor %}
+{% endif %}</section>{% endfor %}
+{% endif %}

@@ -24,7 +24,7 @@ collection. Why can the product be below one while $b_D/q_D>1$?
 \end{exercise}
 
 \begin{exercise}[A nonnegative divergence estimate]\label{ex:ppo-nats}
-For positive policies on the same tree, put
+For positive policies on one tree, set
 $f(u)=u-1-\log u$ and $\rho_t=p(a_t\mid s_t)/b(a_t\mid s_t)$.
 Prove that $\sum_t f(\rho_t)$ is nonnegative on every path and
 identify its expectation under $b$. Which way does the KL run?
@@ -104,7 +104,7 @@ hits? Give a probability transfer that settles the question.
 
 \begin{exercise}[A floor on the ice reply]\label{ex:ppo-floor}
 Require $p_I\ge q_I$ on this menu. Use the saved Gibbs optimum
-$u=p_{\beta=1}$ and Chapter 4's objective gap to compute the
+$u=p_{\beta=1}$ and Chapter~4's objective gap to compute the
 distribution minimizing $\DKL(p\Vert u)$ subject to the floor.
 Report its $p_M$ and the cost of the constraint in reward units.
 \solutionlink{ppo-floor}

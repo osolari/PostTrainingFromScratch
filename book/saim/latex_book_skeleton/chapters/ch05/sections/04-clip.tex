@@ -41,9 +41,9 @@ the KL correction. What changes if we use one ratio per action?
 \clearpage
 \subsection*{A precise account of the approximation}
 
-Write $p_s$ for the action distribution at $s$, $w_p(s)$ for the
-chance of reaching $s$, and $m_s(p)=\sum_a p(a\mid s)A^b(s,a)$.
-The unclipped surrogate in ascent units is~\citep[Eq.~6]{ppo}
+Let $p_s$ be the action distribution at $s$ and $w_p(s)$ the
+probability that $p$ reaches $s$. Define
+$m_s(p)=\sum_a p(a\mid s)A^b(s,a)$. The unclipped surrogate in ascent units is~\citep[Eq.~6]{ppo}
 \begin{align}
  L_b(p)&=\E_{Y\sim b}\sum_t \rho(s_t,a_t) A^b(s_t,a_t)
        =\sum_s w_b(s)\,m_s(p). \label{eq:ppo-local}

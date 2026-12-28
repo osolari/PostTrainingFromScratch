@@ -134,16 +134,16 @@ has squared norm one, so expanding and completing the square gives
 \]
 Calibration asks for $\hat p=p^\star$ almost surely. Averaging the left
 side measures both the uncertainty inside the groups and
-their calibration error. Retain the groups when diagnosing a
-change in the score.
+their calibration error. Keep those groups
+when tracing a score change.
 
 \input{shared/figures/ch12/calibration}
 
-For the child, both topics produce the same forecast until
-we supply a question cue. With equal topic weights,
-$p^\star=(1/2,0,1/2,0)$. Sampling from this law gives a hit
-rate of $1/2$ and the minimum Brier loss of $1/2$. Always
-returning $M$ keeps the hit rate but doubles the loss to~$1$.
+Without a question cue, both topics give the child the same
+forecast. With equal topic weights,
+$p^\star=(1/2,0,1/2,0)$. Sampling from it gives hit rate $1/2$
+and minimum Brier loss $1/2$. Always returning $M$
+keeps the hit rate and doubles the loss to~$1$.
 
 \begin{keyidea}
 Before comparing scores, freeze the list of requests, their

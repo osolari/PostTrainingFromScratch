@@ -18,7 +18,7 @@ For a $95\%$ chance of at least one hit, $(1-p)^n\le0.05$
 requires $n\ge\lceil\log(0.05)/\log(1-p)\rceil=1{,}309{,}440$
 independent draws. The Chapter~11 menu excludes this string.
 
-\sourcepart{05_transfer}{49}{56}{Evaluate $1-(1-p)^n$ without subtracting nearly equal floating-point numbers. Include the endpoints.}{eval-detect}
+\sourcepart{05_transfer}{49}{56}{Evaluate $1-(1-p)^n$ stably, including both endpoints.}{eval-detect}
 
 With zero successes in $n$ independent draws, invert the
 probability of that observation to form a one-sided $95\%$
@@ -27,11 +27,11 @@ this is $0.002921$, more than a thousand times our rare
 probability. Zero hits would fit both the rare event in
 the full model and the impossible event on the menu.
 
-A word sequence with nonzero probability need not reflect a
-reliable skill. Neither a support test nor a single lucky
-generation tests whether a policy consistently uses information
-in the question. We need a contrast that requires the model to
-change its behavior with that information.
+A string can be possible yet extremely rare. One lucky
+draw tells us little about whether the model uses the
+question reliably. Change one fact that determines the
+correct answer and test whether the model changes
+its answer with that fact.
 
 \clearpage
 \subsection*{Can a pass curve diagnose acquisition?}
@@ -46,8 +46,8 @@ from the pool. The fraction of subsets with a success is
 where the numerator is zero if $k>n-c$. Before inspecting the
 pool, any fixed subset contains $k$ independent draws. Averaging
 over subsets therefore gives an unbiased estimator of
-$1-(1-p)^k$ \cite[Eq.~1]{codex}. The subsets share data.
-They do not provide $\binom nk$ independent observations.
+$1-(1-p)^k$ \cite[Eq.~1]{codex}. These $\binom nk$ subsets
+share data and need not be independent.
 
 \input{shared/figures/ch12/crossover}
 
@@ -81,8 +81,8 @@ Qwen2.5-32B and DAPO-Qwen-32B on AIME 2024 and 2025.
 Requiring both a correct answer and reasoning accepted by
 DeepSeek-R1-0528-Qwen3-8B gives the trained model a lead
 through 1,024 attempts. Shading spans any, majority and
-unanimous approval across checks. The tasks, policies and
-scoring rules all change between studies.
+unanimous approval across checks. Tasks, policies and scoring
+rules vary across studies.
 
 \input{shared/figures/ch12/certify}
 
@@ -124,9 +124,9 @@ In matrix form write $p=B\omega$ for the four-by-three map from
 openings to leaves. Since $p^\top r=\omega^\top B^\top r$ and
 the columns have disjoint supports, $\operatorname{rank} B=3$.
 Thus $\delta r$ spans $\ker B^\top$. Inverse reinforcement learning
-has an extra ambiguity beyond a common offset. Removing it
-requires information such as comparisons within the branch
-or interventions that change the split.
+has an extra ambiguity beyond a common offset. We need new
+evidence, such as comparisons within the branch
+or a change in the split.
 
 Recovering a reward this way also assumes optimality. For
 the fixed positive teacher $T$, forward imitation in opening
@@ -213,10 +213,10 @@ model.
 \clearpage
 \subsection*{Recover the interaction from Chapter 1}
 
-Return to \eqref{eq:margins}. Since $M=P$ and $O=T$ throughout this
-chapter, $m_a=\log[p(M\mid a)/p(O\mid a)]$.
-The probabilities may be unrestricted or conditioned on our
-menu because the common normalization cancels. Write
+In \eqref{eq:margins}, take $M=P$ and $O=T$. Then
+$m_a=\log[p(M\mid a)/p(O\mid a)]$.
+The common normalization cancels, so conditioning on the menu
+leaves the margin unchanged. Write
 $\Delta_m=m_c-m_s$ for the interaction.
 
 \transcript[firstline=1,lastline=4]{05_transfer}

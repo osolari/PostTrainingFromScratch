@@ -5,8 +5,8 @@
 Freeze the SFT policy and the two families trained in Chapter~8.
 Each family contains 16 final policies, one per seed, trained
 with either the count head or strict verification. Each trained
-policy already cost 512 attempts. We will vary the search budget
-without taking another training step.
+policy cost 512 attempts. We now vary
+only the search budget.
 
 \input{shared/figures/ch09/replay}
 
@@ -210,8 +210,8 @@ The filtered data contain about 800,000 human step labels on
 negative step \citep[Apps.~B, D]{prm}. The PRM multiplied
 the probabilities of a positive or neutral judgment at each
 step. Taking their minimum instead gave $77.6\%$
-\citep[App.~F, Table~4]{prm}. Our two-trace reversal
-cannot determine which reduction will work on MATH.
+\citep[App.~F, Table~4]{prm}. Our reversal on two traces
+cannot predict which rule wins on MATH.
 
 Three details matter for reading the figure. First, the
 smaller budgets through 1,000 use subsamples of the same
@@ -278,8 +278,8 @@ generator's roughly $51\%$ would also change the sampling budget.
 \citet[Sec.~5.1, App.~E]{snell} trained with continuation
 values and found the last step useful for scoring a solution
 before pooling weights by answer. Equation~\eqref{eq:search-chain}
-explains why an aggregation rule suited to local validity
-may be poorly suited to forecasts of eventual correctness.
+explains why a rule for combining local checks
+can fail on forecasts of final success.
 
 \clearpage
 \subsection*{Which axis moved?}

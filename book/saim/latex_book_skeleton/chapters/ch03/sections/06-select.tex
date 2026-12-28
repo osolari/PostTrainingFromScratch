@@ -10,8 +10,8 @@ both $D$ and $M$?
 
 \subsection*{A proposal we can enumerate}
 
-For a fixed tag let $\mathcal C=\{M,O,I,D\}$. Define the proposal
-$q$ by conditioning $\pi_4$ on membership in $\mathcal C$,
+For a fixed reader tag, take the four complete replies $\mathcal C=\{M,O,I,D\}$.
+Condition $\pi_4$ on this menu to obtain the proposal $q$,
 \[
  c_{\mathcal C}=\sum_{y\in\mathcal C}\pi_4(y\mid a)\simeq0.049563,\qquad
  q_y=\frac{\pi_4(y\mid a)}{c_{\mathcal C}}\quad (y\in\mathcal C).
@@ -44,8 +44,8 @@ of returning $M$?
 
 Let $R=r_w(x,Y)$ for $Y\sim q$. For score $s$ write
 $F_-(s)=\Pr(R<s)$, $F(s)=\Pr(R\le s)$ and
-$p_s=F(s)-F_-(s)$. Denote the distribution of the reply returned
-by best-of-$N$ selection by $q_N$.
+$p_s=F(s)-F_-(s)$. Let $q_N$ be the law of the reply
+that best-of-$N$ selection returns.
 
 \begin{proposition}[Selection with a discrete score]\label{prop:rm-select}
 Take $N\ge1$ i.i.d.\ draws from $q$. For $q_y>0$, let $s=r_w(x,y)$.
@@ -237,8 +237,8 @@ Suppressing the fixed reader tag gives the recursion
                   \mathbf1_{\{s'=\min(8,s\,c(v))\}} .
 \]
 All paths in a state have the same next-word law and the same
-strength update. Summing their probabilities before propagation
-therefore gives exactly the same result as following them separately.
+strength update. We can sum their masses first and propagate
+the total without changing the result.
 
 \sourcepart{06_select}{74}{90}{Propagate prefix probability, merging paths that share a state at the same time.}{rm-dp}
 

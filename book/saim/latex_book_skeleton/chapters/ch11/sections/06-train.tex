@@ -58,7 +58,7 @@ The centered weights sum to zero. This cancels the common
 $-\omega$ vector exactly. Using $B$ in the last denominator would
 scale the expected gradient by $(B-1)/B$.
 
-\sourcepart{06_train}{19}{29}{Chapter~7's leave-one-out estimator with a fixed reference, no clipping and no standardization.}{pipe-loo}
+\sourcepart{06_train}{19}{29}{RLOO with a fixed reference and no clipping or standardization.}{pipe-loo}
 
 \input{shared/figures/ch11/gradient}
 
@@ -98,9 +98,9 @@ agree byte for byte in the reference run. The separate mixed
 experiment is regenerated at export. Its agreement checks
 deterministic replay. Only the four students resume training.
 
-Change a saved draw and the digest check fails. A matching digest
-alone cannot establish how a batch was drawn. Chapter~12 also
-regenerates the draws, winners and updates to check the history.
+Changing a draw breaks the digest check. A match cannot tell
+us how the batch was drawn. Chapter~12 regenerates
+the draws, winners and updates to verify the record.
 
 \clearpage
 \subsection*{Choose a metric before ranking the students}

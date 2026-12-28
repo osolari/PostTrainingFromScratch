@@ -125,10 +125,10 @@ At initialization $2d\simeq0.06269$. A quarter nat added to
 $A$ adds only $0.01567$ to the log odds of continuing cleanly.
 The relative sizes follow from the choice of coordinates.
 
-For a sharper diagnostic define $F=B+e^B-2A$. Under continuous
-gradient flow, $d=1/(1+e^B)$ gives $(1+e^B)\dot B=2\dot A$, so
+Let $F=B+e^B-2A$. Under continuous gradient flow,
+$d=1/(1+e^B)$ gives $(1+e^B)\dot B=2\dot A$, so
 $F$ is conserved.
-For one discrete step use \eqref{eq:dpo-tree-step} to obtain
+For one discrete step, \eqref{eq:dpo-tree-step} gives
 \[
  \Delta F=e^B\big(e^{\Delta B}-1-\Delta B\big)\ge0.
 \]

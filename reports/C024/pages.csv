@@ -1,0 +1,439 @@
+PDF page,Printed page,Section,Figures,Tables,Equations,Listings,Exercises,Solutions,Internal links,Prose edit in C023,Layout edit in C024,Page review
+1,cover,Cover,,,,,,,0,no,no,Cover hierarchy and lab mark sit clear of the trim.
+2,i,Contents,,,,,,,36,no,no,Contents keep the introduction and Chapters 1–3 in complete groups.
+3,ii,Contents,,,,,,,45,no,no,Chapters 4–8 align with their printed folios.
+4,iii,Contents,,,,,,,37,no,no,The Chapter 12 entries and references end the contents cleanly.
+5,iv,Preface,,,,,,,2,no,no,The path list and closing instruction fit above the footer.
+6,v,Introduction,,,,,,,1,no,no,The minimizer table stays with both questions.
+7,vi,A map of post-training methods,I.1,,,,,,1,no,no,All five method families and the caption fit on one page.
+8,vii,A map of post-training methods,,,,,,,15,no,no,Five numbered procedures stay together around the reward formulas.
+9,viii,A map of post-training methods,I.2,,,,,,9,no,no,The three-way branch and baseline equations have clear separation.
+10,ix,Two experiments and two meanings of improvement,I.3,,,,,,3,no,no,The sample grid stays with its legend and voting interpretation.
+11,x,Two experiments and two meanings of improvement,,,I.1 | I.2,,,,2,no,yes,Reflowed the example so the last word of the coverage bound stays with the sentence.
+12,xi,How much should the policy change?,,,I.3 | I.4,,,,2,no,no,Price and divergence displays clear both equation numbers.
+13,xii,How much should the policy change?,I.4,,,,,,1,no,no,The binary pass/fail bars line up with the ratios.
+14,xiii,Which model supplies the next training set?,I.5,,,,,,2,no,no,The model lineage and controlled-comparison paragraphs stay together.
+15,xiv,Which model are we using?,I.6,,,,,,5,no,yes,Shortened the Figure I.6 caption to keep the final word with the rest of the line.
+16,xv,"One answer, three probabilities",I.7,,,,,,4,no,yes,Shortened the reference-policy row to remove an isolated word.
+17,xvi,Figures and tables,,,,,,,25,no,no,The figures list keeps Chapters 1 and 2 together.
+18,xvii,Figures and tables,,,,,,,36,no,no,Chapters 3 and 4 have separate index headings and leaders.
+19,xviii,Figures and tables,,,,,,,45,no,no,Chapters 5 and 6 both end before the footer.
+20,xix,Figures and tables,,,,,,,27,no,no,All Chapter 7 figure links fit under their own heading.
+21,xx,Figures and tables,,,,,,,27,no,no,Chapter 8 has its own uninterrupted figure list.
+22,xxi,Figures and tables,,,,,,,28,no,no,Chapter 9 figure numbers align with the linked folios.
+23,xxii,Figures and tables,,,,,,,32,no,no,Chapter 10's double-digit figure numbers clear the captions.
+24,xxiii,Figures and tables,,,,,,,31,no,no,Chapter 11's index ends with its training comparison.
+25,xxiv,Figures and tables,,,,,,,35,no,no,Chapter 12's 35 entries fit on a single page.
+26,xxv,Figures and tables,,,,,,,22,no,no,The 22 table entries share a clean right alignment.
+27,1,What changes when we post-train a language model?,,,,,,,2,yes,no,The two-line title clears the rule and both learning panels.
+28,2,From completion to instruction following,1.1,1.1,1.1,,,,0,yes,no,"The corpus table, first equation and transition diagram read in order."
+29,3,From completion to instruction following,,,1.2,1.1 | 1.2,,,0,yes,no,The two code excerpts keep their captions and output intact.
+30,4,From completion to instruction following,1.2,,,,,,1,yes,no,The odds schematic leaves room for the full rank calculation.
+31,5,How likely is a complete answer?,1.3,,1.3 | 1.4,,,,0,yes,yes,Rebalanced the opening definition to keep the stop marker with its index.
+32,6,How likely is a complete answer?,,,,1.3,,,1,yes,no,The trace and stopping argument remain above the footer.
+33,7,What does each training record say?,,1.2,,1.4,,,2,yes,no,All three record types remain visible alongside the verification example.
+34,8,Following one gradient through the model,,,1.5,,,,1,yes,no,The derivative and worked row sum have separate clear frames.
+35,9,Following one gradient through the model,,,1.6,1.5,,,1,yes,no,The two gradients and code keep a shared reading order.
+36,10,Following one gradient through the model,1.4,,1.7,,,,2,yes,no,The change in the normalizer and design plot have room for labels.
+37,11,Following one gradient through the model,,,1.8,,,,1,yes,no,The curvature proof ends before the numerical counterexample.
+38,12,Measuring sensitivity to the audience,,,1.9,1.6,,,1,yes,no,The opening control stays with its program and output.
+39,13,Measuring sensitivity to the audience,,1.3,1.10,,,,2,yes,no,The slopes table and closing inference box clear the footer.
+40,14,One update on one or two demonstrations,,,1.11,1.7,,,0,yes,no,The full update excerpt stays with both result blocks.
+41,15,One update on one or two demonstrations,1.5,,,,,,0,yes,no,The two reader rows and margin signs have clear axis labels.
+42,16,One update on one or two demonstrations,1.6,,,,,,1,no,no,The margin plane and coordinates sit above the symmetry explanation.
+43,17,One update on one or two demonstrations,,,,1.8,,,0,yes,no,The restoration trace and the half-step control end before the handoff.
+44,18,Exercises,,,,,1.1 | 1.2 | 1.3 | 1.4 | 1.5,,6,yes,no,Exercises 1.1–1.5 retain full titles and answer links.
+45,19,Exercises,,,,,1.6 | 1.7 | 1.8 | 1.9 | 1.10,,5,no,yes,Reflowed the convexity question to keep its closing phrase together.
+46,20,Exercises,,,,,1.11 | 1.12 | 1.13 | 1.14 | 1.15,,5,yes,no,The two-reader exercises have no separated answer links.
+47,21,Worked solutions,,,,,,1.1 | 1.2 | 1.3 | 1.4 | 1.5,5,yes,no,The first five solutions retain the offset display and all backlinks.
+48,22,Worked solutions,,,,,,1.6 | 1.7 | 1.8 | 1.9 | 1.10,5,no,no,All five gradient answers clear their neighboring headings.
+49,23,Worked solutions,,,,,,1.11 | 1.12 | 1.13 | 1.14 | 1.15,6,no,no,The paired standard error stays with the sampling argument.
+50,24,Supervised fine-tuning from scratch,2.1,,,,,,2,yes,no,"The stop/cut schematic, objectives and command are distinct."
+51,25,What counts as a new example?,2.2,,,,,,0,yes,yes,Tightened the retention note to remove a single-word final line.
+52,26,What counts as a new example?,,,,2.1 | 2.2,,,1,yes,no,Both record listings leave room for the rewording identity.
+53,27,Which token supplies the label?,,2.1,2.1,2.3,,,1,yes,no,The ID table remains distinct from the mask equation.
+54,28,Which token supplies the label?,2.3,,,2.4,,,2,no,no,All six active columns stay aligned above the corresponding code.
+55,29,Which token supplies the label?,2.4,,,,,,1,yes,no,The two branches have clear endpoint labels and mask notes.
+56,30,Who gets equal weight?,,,2.2 | 2.3,,,,4,yes,no,The three reductions align across two numbered equations.
+57,31,Who gets equal weight?,2.5,,,,,,1,yes,yes,Reflowed the final paragraph on minibatch length variation.
+58,32,Who gets equal weight?,2.6,,2.4,,,,1,yes,no,The sign thresholds and plotted points have separate labels.
+59,33,Who gets equal weight?,,,,2.5,,,1,no,no,"The masked loop, numerical check and practice note stay on one page."
+60,34,Training a policy we can recover,,,2.5,2.6,,,1,yes,no,The accumulation formula clears the full program excerpt.
+61,35,Training a policy we can recover,2.7,,,,,,1,yes,no,Both retention curves fit with the loss trace and probability ratio.
+62,36,Training a policy we can recover,,,,2.7,,,0,yes,yes,Tightened the seed explanation so its final word stays with the sentence.
+63,37,Which changes can a low-rank adapter learn?,2.8,,2.6,,,,2,yes,yes,Kept the LoRA citation with the explanation of the transpose.
+64,38,Which changes can a low-rank adapter learn?,,,2.7,2.8,,,2,no,no,The factor-gradient proof and simultaneous update code remain together.
+65,39,Which changes can a low-rank adapter learn?,2.9,,2.8,,,,2,no,yes,Rebalanced the final slope comparison to avoid a single-word line.
+66,40,Which changes can a low-rank adapter learn?,2.10,,,,,,0,yes,no,The paired curves stay with their legend and iteration trace.
+67,41,Which changes can a low-rank adapter learn?,,,,,,,0,no,no,The symmetry proof ends before the separate ice-path inequality.
+68,42,Which changes can a low-rank adapter learn?,,,,2.9 | 2.10,,,2,no,yes,Reflowed the memory estimate after the two merge listings.
+69,43,How much did the demonstrations teach?,,2.2,,2.11,,,0,yes,no,The four schedule rows and column labels fit above their discussion.
+70,44,How much did the demonstrations teach?,2.11,,,,,,0,yes,no,The schedule plot has distinct child and student markers.
+71,45,How much did the demonstrations teach?,,,,,,,3,no,no,Study names and the final design note remain on a single page.
+72,46,How much did the demonstrations teach?,2.12,,,,,,1,yes,no,The parent diagram clears the saved-model command and handoff.
+73,47,Exercises,,,,,2.1 | 2.2 | 2.3 | 2.4 | 2.5,,5,no,no,The masking questions stay in five complete exercise blocks.
+74,48,Exercises,,,,,2.6 | 2.7 | 2.8 | 2.9 | 2.10,,7,yes,no,The microbatch question fits alongside the other four training questions.
+75,49,Exercises,,,,,2.11 | 2.12 | 2.13 | 2.14 | 2.15,,6,no,no,The adapter questions retain complete identifiers and links.
+76,50,Worked solutions,,,,,,2.1 | 2.2 | 2.3 | 2.4 | 2.5,5,no,no,The first five worked answers keep their backlinks aligned.
+77,51,Worked solutions,,,,,,2.6 | 2.7 | 2.8 | 2.9 | 2.10,5,no,no,The signed error display stays within solution 2.8.
+78,52,Worked solutions,,,,,,2.11 | 2.12 | 2.13 | 2.14 | 2.15,5,yes,no,The comparison design ends cleanly beneath the adapter answers.
+79,53,Learning a reward function,3.1,,,,,,1,yes,no,The echo schematic sits between the opening problem and objectives.
+80,54,What did the reader choose?,,,3.1,3.1,,,3,yes,no,"The four replies, likelihood trace and path ratio fit together."
+81,55,What did the reader choose?,3.2,,,3.2,,,0,yes,yes,Shortened the tie explanation to remove a lone final word.
+82,56,From comparisons to a ranking,3.3,,3.2,,,,1,yes,no,The three odds and closure identity are readable together.
+83,57,From comparisons to a ranking,3.4,,,,,,1,no,no,"The component diagram, graph proof and finite-fit argument remain intact."
+84,58,From comparisons to a ranking,3.5,,3.3,,,,4,yes,no,The race schematic has distinct branch probabilities.
+85,59,From comparisons to a ranking,,,,3.3,,,1,yes,no,The permutation trace fits above the covariance calculation.
+86,60,Fitting a two-parameter reward model,3.6,,,3.4,,,0,yes,no,The feature diagram leaves room for the full head listing.
+87,61,Fitting a two-parameter reward model,3.7,,3.4 | 3.5,,,,1,yes,no,The contrast matrix and Hessian stay together.
+88,62,Fitting a two-parameter reward model,,,,3.5,,,1,yes,no,The uniqueness proof and derivative code retain separate headings.
+89,63,Fitting a two-parameter reward model,,,,3.6,,,1,no,no,The two-column Newton update and trace fit comfortably.
+90,64,What changes when we reverse a pair?,3.8,,,,,,1,yes,no,The two orderings have clear markers and a complete worked example.
+91,65,What changes when we reverse a pair?,,,,3.7,,,0,no,no,The reversal equations align above the numerical derivative check.
+92,66,Does the scorer generalize to new pairs?,,3.1,,3.8,,,0,yes,no,All audit rows sit above the three descriptions and program.
+93,67,Does the scorer generalize to new pairs?,3.9,,,,,,0,yes,yes,Kept the squared probability error with its explanation.
+94,68,Does the scorer generalize to new pairs?,3.10,,,3.9,,,0,yes,no,The guard extrapolations and training region are clearly separated.
+95,69,How many candidates should we draw?,3.11,,,3.10,,,0,yes,yes,Rebalanced the definition above the conditional menu formula.
+96,70,How many candidates should we draw?,3.12,,3.6,3.11,,,0,no,yes,Introduced the selected law before the end of the paragraph to avoid stranding its symbol.
+97,71,How many candidates should we draw?,3.13,,3.7,,,,1,no,no,"The nested-event bars, gain threshold and worked example stay together."
+98,72,How many candidates should we draw?,3.14,,,,,,1,no,no,Both budget curves fit with their axes and comparison text.
+99,73,How many candidates should we draw?,3.15,,,,,,2,yes,no,The quantile schematic stays by the full KL bound.
+100,74,How many candidates should we draw?,3.16,,,,,,0,yes,no,The raw output and capped-state schematic are clearly separated.
+101,75,How many candidates should we draw?,,,,3.12,,,0,no,yes,Reflowed the state-merging explanation above the recursion code.
+102,76,How many candidates should we draw?,3.17,,,,,,1,yes,no,The sampling check and exact hit curve keep the peak label clear.
+103,77,How many candidates should we draw?,3.18,,,3.13,,,0,yes,no,"The training diagram, filtering code and pooled winners fit together."
+104,78,How many candidates should we draw?,,3.2,,,,,2,yes,no,The table and log-ratio calculation remain above the chapter handoff.
+105,79,Exercises,,,,,3.1 | 3.2 | 3.3 | 3.4 | 3.5,,5,yes,no,The ballot exercises keep all five answer links.
+106,80,Exercises,,,,,3.6 | 3.7 | 3.8 | 3.9 | 3.10,,5,no,no,The derivative and calibration exercises fit their boxes.
+107,81,Exercises,,,,,3.11 | 3.12 | 3.13 | 3.14 | 3.15,,5,yes,no,The paired selection exercise stays on the question page.
+108,82,Worked solutions,,,,,,3.1 | 3.2 | 3.3 | 3.4 | 3.5,5,yes,no,All five ranking solutions and their return links fit.
+109,83,Worked solutions,,,,,,3.6 | 3.7 | 3.8 | 3.9 | 3.10,5,no,no,The perturbation and reversal answers maintain readable line spacing.
+110,84,Worked solutions,,,,,,3.11 | 3.12 | 3.13 | 3.14 | 3.15,5,no,no,The rare-event asymptotic and paired variance displays remain with their answers.
+111,85,Reinforcement learning for language models,4.1,,,,,,2,yes,no,The two-line title and opening credit diagram clear the objectives.
+112,86,Two decisions inside one reply,4.2,4.1,,,,,1,no,no,The four leaves and decision tree share one page.
+113,87,Two decisions inside one reply,4.3,,4.1,4.1,,,1,yes,no,The two probability scales are distinct above the reference code.
+114,88,Two decisions inside one reply,4.4,,4.2,4.2,,,1,yes,no,The conditional split diagram stays with both coordinate functions.
+115,89,Differentiating an expectation over words,4.5,,4.3,,,,3,yes,no,The score identity and exact-hit derivative remain visually distinct.
+116,90,Differentiating an expectation over words,4.6,,,4.3,,,0,yes,no,The signed contribution chart has space for the values at right.
+117,91,Differentiating an expectation over words,,,,4.4,,,0,yes,yes,Reflowed the opening derivative to keep the subtraction together.
+118,92,Credit relative to the alternatives,4.7,,,,,,0,yes,no,The expected-reward tree sits with the equations for its internal states.
+119,93,Credit relative to the alternatives,,,4.4 | 4.5,4.5,,,1,no,no,The score sums and exact-advantage listing clear the output.
+120,94,Credit relative to the alternatives,4.8,,,,,,3,yes,no,The group schematic stays beside the dependence calculation.
+121,95,Credit relative to the alternatives,4.9,,4.6,,,,2,yes,no,The baseline bars and variance table use separate labels.
+122,96,How far should credit travel?,4.10,,4.7,,,,2,yes,yes,Reflowed the lead-in to the discounted gradient.
+123,97,How far should credit travel?,4.11,,4.8,,,,1,yes,no,"The horizon blocks, weights and recursive formula stay together."
+124,98,How far should credit travel?,4.12,,4.9,,,,0,yes,no,The alias diagram remains between the bias identity and the example.
+125,99,How far should credit travel?,,,,4.6,,,0,yes,no,"The backward pass, two output groups and bias check fit on one page."
+126,100,The price of changing a policy,4.13,,4.10,,,,3,yes,yes,Condensed the four-reply cost note to avoid an isolated mathematical phrase.
+127,101,The price of changing a policy,4.14,,4.11,,,,1,yes,no,The payment identity and distribution reminder remain together.
+128,102,The price of changing a policy,,,4.12,,,,2,yes,no,The certificate proof and irreducible cost argument clear the footer.
+129,103,The price of changing a policy,4.15,,4.13,,,,2,no,yes,Kept the final phrase about a rare continuation together.
+130,104,The price of changing a policy,4.16,,,4.7,,,1,no,yes,Moved the price equality intact beside the crossing plot.
+131,105,Two tests against exact answers,,,,4.8,,,2,yes,no,The root mean square error formula and listing have clear spacing.
+132,106,Two tests against exact answers,4.17,,,,,,0,no,no,The two error scales and numerical reminder stay together.
+133,107,Two tests against exact answers,,,,4.9,,,0,no,no,The trainer and checkpoint trace sit under the gradient calculation.
+134,108,Two tests against exact answers,4.18,,,,,,2,yes,no,The opening and hit curves leave room for the DPO identity and transition.
+135,109,Exercises,,,,,4.1 | 4.2 | 4.3 | 4.4 | 4.5,,5,yes,no,Exercises 4.1–4.5 remain intact with individual solution links.
+136,110,Exercises,,,,,4.6 | 4.7 | 4.8 | 4.9 | 4.10,,5,no,no,All five delayed-credit questions clear their return lines.
+137,111,Exercises,,,,,4.11 | 4.12 | 4.13 | 4.14 | 4.15,,5,no,no,The divergence questions and answer links fit together.
+138,112,Worked solutions,,,,,,4.1 | 4.2 | 4.3 | 4.4 | 4.5,5,no,no,The Fisher and variance solutions align with their question links.
+139,113,Worked solutions,,,,,,4.6 | 4.7 | 4.8 | 4.9 | 4.10,5,yes,yes,Reflowed solution 4.7 to keep the initial zero and value difference together.
+140,114,Worked solutions,,,,,,4.11 | 4.12 | 4.13 | 4.14 | 4.15,5,no,no,Both divergence identities and the final optimizer comparison fit their solution page.
+141,115,Reinforcement learning from human feedback with PPO,5.1,,,,,,1,yes,yes,Tightened the setup above the command on the PPO opener.
+142,116,Which policy generated the data?,5.2,,5.1,,,,5,yes,no,Checked heading and space around the policy diagram.
+143,117,Which policy generated the data?,5.3,,5.2 | 5.3,,,,0,yes,no,Checked the three policies and comparison labels in Figure 5.3.
+144,118,Which policy generated the data?,,,,5.1,,,1,yes,no,Checked the inherited values and closing critic callout.
+145,119,What must a rollout remember?,5.4,,,5.2,,,0,yes,no,Checked the rollout definition and surrounding example.
+146,120,What must a rollout remember?,,,,5.3 | 5.4,,,1,yes,no,Checked the sampling code and associated probabilities.
+147,121,What must a rollout remember?,5.5,,,,,,0,yes,yes,Reflowed the support condition and closing question around Figure 5.5.
+148,122,What should the critic predict?,5.6,,5.4,,,,3,yes,no,Checked spacing of token charges and critic targets.
+149,123,What should the critic predict?,,,5.5,5.5,,,1,yes,no,Checked the frozen prediction derivation and lower margin.
+150,124,What should the critic predict?,5.7,,,,,,1,yes,no,Checked the exact critic diagnostic and labels.
+151,125,What clipping can guarantee,5.8,,5.6,,,,2,yes,no,Checked the transition from the introductory paragraph to Figure 5.8.
+152,126,What clipping can guarantee,5.9,,5.7 | 5.8,,,,2,yes,yes,Reflowed the definition of the statewise mean above the surrogate.
+153,127,What clipping can guarantee,5.10,,5.9,,,,2,no,no,Checked clipped gains and spacing of the closing inequality.
+154,128,What clipping can guarantee,5.11,,,5.6,,,0,no,no,Checked the softmax derivative and fork threshold labels.
+155,129,What clipping can guarantee,5.12,,,,,,2,yes,no,Checked the plateau figure and its two comparison points.
+156,130,Training on a batch more than once,5.13,,5.10,,,,2,yes,no,Checked the batch reuse overview and section break.
+157,131,Training on a batch more than once,,,,5.7,,,2,yes,no,Checked the update listing and surrounding commentary.
+158,132,Training on a batch more than once,5.14,,,,,,0,yes,no,Checked the eight replies and the minibatch illustration.
+159,133,Training on a batch more than once,5.15,,,5.8,,,0,yes,no,Checked Figure 5.15 and the lower margin below the norm cap discussion.
+160,134,Training on a batch more than once,,,,5.9,,,1,yes,no,Checked the frozen quantities and four epochs of updates.
+161,135,Training on a batch more than once,5.16,,,5.10,,,0,no,yes,Reflowed the saved probabilities below the resume test.
+162,136,What did the child gain?,,5.1,,5.11,,,1,yes,no,Checked the setup table and all condition labels.
+163,137,What did the child gain?,5.17,,,,,,1,yes,no,Checked the six measurements in Figure 5.17.
+164,138,What did the child gain?,5.18,,,,,,0,no,no,Checked the comparison of reuse counts and Figure 5.18.
+165,139,What did the child gain?,5.19,,,5.12,,,1,yes,no,Checked the gradient comparison and caption in Figure 5.19.
+166,140,What did the child gain?,5.20,,,5.13,,,1,no,no,Checked the probability comparison in Figure 5.20.
+167,141,What did the child gain?,,5.2,,,,,3,yes,no,Checked Table 5.2 and its evaluation headings.
+168,142,Exercises,,,,,5.1 | 5.2 | 5.3 | 5.4 | 5.5,,5,yes,yes,Shortened the lead to the probability ratio in Exercise 5.3.
+169,143,Exercises,,,,,5.6 | 5.7 | 5.8 | 5.9 | 5.10,,5,no,no,Checked clipping exercise headings and solution links.
+170,144,Exercises,,,,,5.11 | 5.12 | 5.13 | 5.14 | 5.15,,5,no,yes,Kept the chapter number together in the constrained optimum exercise.
+171,145,Worked solutions,,,,,,5.1 | 5.2 | 5.3 | 5.4 | 5.5,5,no,yes,Adjusted the lead to the path ratio in Solution 5.2.
+172,146,Worked solutions,,,,,,5.6 | 5.7 | 5.8 | 5.9 | 5.10,5,yes,yes,Reflowed the denominator example in the clipping solutions.
+173,147,Worked solutions,,,,,,5.11 | 5.12 | 5.13 | 5.14 | 5.15,5,no,no,Checked the last solution and space before Chapter 6.
+174,148,Direct preference optimization,6.1,,,,,,1,yes,no,"Checked DPO opener, question and setup block."
+175,149,What reward would make this policy optimal?,6.2,,6.1,,,,3,yes,no,Checked the reward inversion assumptions and first display.
+176,150,What reward would make this policy optimal?,,,6.2,6.1,,,2,no,yes,Removed an isolated word before the implicit reward definition.
+177,151,What reward would make this policy optimal?,6.3,,,6.2,,,2,yes,no,Checked the recovered scores and closing callout.
+178,152,Which comparisons determine a policy?,6.4,,6.3 | 6.4,,,,3,yes,no,Checked the comparison rows and new section heading.
+179,153,Which comparisons determine a policy?,,,6.5,6.3,,,0,yes,no,Checked the order of the votes and the weighting explanation.
+180,154,Which comparisons determine a policy?,6.5,,,,,,1,no,no,Checked the direct fit argument and display spacing.
+181,155,Which comparisons determine a policy?,6.6,,6.6,6.4,,,3,yes,no,Checked the six-row calculation alongside Figure 6.6.
+182,156,How much does one vote move the logits?,6.7,,,6.5,,,1,yes,no,Checked the opening example and Figure 6.7.
+183,157,How much does one vote move the logits?,6.8,,6.7,,,,1,yes,no,Checked the projected gradient derivation and sign conventions in the display.
+184,158,How much does one vote move the logits?,6.9,,,6.6,,,0,yes,no,Checked the row gradient example and margin arithmetic.
+185,159,How much does one vote move the logits?,6.10,,6.8,,,,1,no,yes,Shortened the lead to the gradient and Hessian.
+186,160,How do we train from the stored pairs?,6.11,,,,,,2,yes,no,Checked the stored pairs and line endings in the masking explanation.
+187,161,How do we train from the stored pairs?,6.12,,,6.7,,,1,yes,no,Checked the tall reference cache listing and bottom clearance.
+188,162,How do we train from the stored pairs?,6.13,,,6.8,,,0,no,no,Checked the two softmax rows and the resulting pair gradient.
+189,163,How do we train from the stored pairs?,,,,6.9,,,1,no,yes,Adjusted the first coordinate and closing lines of the vote gradient.
+190,164,How do we train from the stored pairs?,6.14,,,6.10,,,0,yes,no,Checked Figure 6.14 and the transition to repeated updates.
+191,165,Can a winning answer lose probability?,6.15,,,,,,1,yes,no,Checked the winning reply example and Figure 6.15.
+192,166,Can a winning answer lose probability?,6.16,,,,,,0,yes,no,Checked the majority vote illustration and final callout.
+193,167,Can a winning answer lose probability?,6.17,,6.9,,,,1,yes,no,Checked the four independent logits and prediction.
+194,168,Can a winning answer lose probability?,6.18,,6.10,,,,1,no,yes,Reflowed the continuous and discrete steps in the invariant calculation.
+195,169,Can a winning answer lose probability?,6.19,,,6.11,,,2,yes,no,Checked Figure 6.19 and its update labels.
+196,170,What explains the difference from PPO?,6.20,6.1,,,,,1,yes,no,Checked the pipeline comparison and resource table.
+197,171,What explains the difference from PPO?,,,,6.12 | 6.13,,,2,no,no,Checked the reconstruction from the measured probabilities.
+198,172,What explains the difference from PPO?,6.21,,,,,,0,yes,no,Checked the two rankings and horizontal scales in Figure 6.21.
+199,173,What explains the difference from PPO?,6.22,,6.11,,,,2,yes,no,Checked the decomposition of the policy gap.
+200,174,What explains the difference from PPO?,6.23,,,,,,2,yes,no,Checked the reserved echo comparison and Figure 6.23.
+201,175,What explains the difference from PPO?,6.24,,,,,,4,yes,yes,Removed a short redundant line below the sigmoid example.
+202,176,What explains the difference from PPO?,6.25,,,,,,3,no,no,Checked the length weighting illustration and joint loss.
+203,177,What explains the difference from PPO?,,6.2,,,,,3,yes,no,Checked both evaluation panels in Table 6.2.
+204,178,Exercises,,,,,6.1 | 6.2 | 6.3 | 6.4 | 6.5,,5,yes,no,Checked the exercise conventions and first five question blocks.
+205,179,Exercises,,,,,6.6 | 6.7 | 6.8 | 6.9 | 6.10,,5,no,no,Checked the gradient exercise headings and solution links.
+206,180,Exercises,,,,,6.11 | 6.12 | 6.13 | 6.14 | 6.15,,5,no,no,Checked the pipeline exercise blocks and lower margin.
+207,181,Worked solutions,,,,,,6.1 | 6.2 | 6.3 | 6.4 | 6.5,5,no,yes,Reflowed the information formula in the worked solutions.
+208,182,Worked solutions,,,,,,6.6 | 6.7 | 6.8 | 6.9 | 6.10,5,yes,no,Checked the prefix and gradient solutions against their headings.
+209,183,Worked solutions,,,,,,6.11 | 6.12 | 6.13 | 6.14 | 6.15,5,no,no,Checked the last solution and space before Chapter 7.
+210,184,Reinforcement learning without a critic,7.1,,,,,,2,yes,no,"Checked Chapter 7 question, Figure 7.1 and setup command."
+211,185,What is the score of a whole answer?,7.2,,,,,,1,yes,no,Checked the whole answer score and closing callout.
+212,186,What is the score of a whole answer?,7.3,,7.1,7.1,,,0,yes,no,Checked the path sum and score magnitudes.
+213,187,What is the score of a whole answer?,7.4,,7.2,7.2,,,0,yes,no,Checked the long gradient calculation and bottom clearance.
+214,188,Where can we get a baseline?,7.5,,,7.3,,,0,yes,no,Checked the baseline motivation and first examples.
+215,189,Where can we get a baseline?,7.6,,,7.4,,,1,no,no,Checked the greedy baseline listing and Figure 7.6.
+216,190,Where can we get a baseline?,7.7,,,7.5,,,1,yes,no,Checked the noise calculation in the update coordinates.
+217,191,Can seven replies judge the eighth?,7.8,,7.3,7.6,,,3,yes,yes,Reflowed the group size assumption above the leave-one-out estimator.
+218,192,Can seven replies judge the eighth?,7.9,,,,,,2,yes,no,Checked Theorem 7.1 and its proof as a single unit.
+219,193,Can seven replies judge the eighth?,7.10,,7.4,,,,1,yes,yes,Removed a short line before the covariance identity.
+220,194,Can seven replies judge the eighth?,7.11,,,7.7,,,0,no,no,Checked the enumeration listing and lower margin on a dense page.
+221,195,Can seven replies judge the eighth?,7.12,,,,,,1,yes,no,Checked the small group contribution to the mean.
+222,196,What changes when we standardize a group?,7.13,,7.5,7.8,,,1,yes,no,Checked the standardization diagram and caption in Figure 7.13.
+223,197,What changes when we standardize a group?,7.14,,,,,,0,yes,no,Checked the random denominator calculation and direction comparison.
+224,198,What changes when we standardize a group?,7.15,,7.6,,,,3,yes,no,Checked ratio notation in the frozen group expression.
+225,199,What changes when we standardize a group?,7.16,,7.7,,,,3,yes,no,Checked the divergence comparison and Figure 7.16.
+226,200,What changes when we standardize a group?,,,,7.9,,,0,no,no,Checked the minibatch grid and its associated labels.
+227,201,What changes when we standardize a group?,7.17,,,,,,0,yes,no,Checked estimator rows and the before-training comparison.
+228,202,What do six correct radii teach us?,7.18,,,7.10,,,1,yes,no,Checked the binary radius example and Figure 7.18.
+229,203,What do six correct radii teach us?,7.19,,,,,,1,no,no,Checked the tied group argument and its weight labels.
+230,204,What do six correct radii teach us?,7.20,,,7.11,,,1,yes,no,Checked the success probability calculation and endpoint discussion.
+231,205,What do 512 new replies buy us?,7.21,7.1,,,,,0,yes,no,Checked the rollout budget heading and comparison setup.
+232,206,What do 512 new replies buy us?,,,,7.12 | 7.13,,,0,no,no,Checked the group update schedule and Listing 7.12.
+233,207,What do 512 new replies buy us?,7.22,,,,,,0,yes,no,Checked the stopping point comparison and Figure 7.22.
+234,208,What do 512 new replies buy us?,7.23 | 7.24,,,,,,0,no,no,Checked the vertical scales of Figures 7.23 and 7.24.
+235,209,What do 512 new replies buy us?,7.25,,,,,,0,no,yes,Reflowed the standard error explanation above the display.
+236,210,What do 512 new replies buy us?,7.26,,,7.14,,,0,no,no,Checked the length adjustment comparison and bottom clearance.
+237,211,What do 512 new replies buy us?,7.27,,,,,,1,yes,yes,Reflowed the residual identity under Figure 7.27.
+238,212,What do 512 new replies buy us?,,7.2,,,,,2,yes,no,Checked Table 7.2 and the two evaluation scales.
+239,213,Exercises,,,,,7.1 | 7.2 | 7.3 | 7.4 | 7.5,,5,yes,yes,Shortened the baseline instruction above Exercise 7.1.
+240,214,Exercises,,,,,7.6 | 7.7 | 7.8 | 7.9 | 7.10,,5,no,no,Checked the normalization exercise blocks and links.
+241,215,Exercises,,,,,7.11 | 7.12 | 7.13 | 7.14 | 7.15,,5,no,no,Checked the comparison exercises and final question.
+242,216,Worked solutions,,,,,,7.1 | 7.2 | 7.3 | 7.4 | 7.5,5,yes,yes,Reflowed the numerical advantage in Solution 7.2.
+243,217,Worked solutions,,,,,,7.6 | 7.7 | 7.8 | 7.9 | 7.10,5,no,no,Checked solution displays for normalization and clipping.
+244,218,Worked solutions,,,,,,7.11 | 7.12 | 7.13 | 7.14 | 7.15,5,no,no,Checked the final comparison solution and bottom clearance.
+245,219,Reinforcement learning with verifiable rewards,8.1,,,,,,2,yes,no,Checked the opening word cards and Figure 8.1.
+246,220,What can we certify about the sky answer?,8.2,,,8.1,,,0,no,no,Checked the word contract and individual label tests.
+247,221,What can we certify about the sky answer?,8.3,,,8.2,,,1,yes,no,Checked the checkpoint comparison and Figure 8.3.
+248,222,What can we certify about the sky answer?,8.4,,8.1,,,,0,yes,yes,Removed a stranded word below Figure 8.4.
+249,223,What can we certify about the sky answer?,8.5,,8.2,,,,0,yes,no,Checked the exact prediction and Figure 8.5.
+250,224,Which number counts as the answer?,8.6,,,8.3,,,1,yes,yes,Tightened the answer field explanation before the callout.
+251,225,Which number counts as the answer?,,,,8.4,,,0,yes,no,"Checked rational parsing code, results table and bottom clearance."
+252,226,Which number counts as the answer?,,8.1,,8.5,,,0,yes,no,Checked the structured answers and Table 8.1.
+253,227,How small is a format bonus?,8.7,,,8.6,,,2,yes,yes,Reflowed the rounding example to keep the decimal with its explanation.
+254,228,How small is a format bonus?,8.8,,,8.7,,,0,yes,no,Checked the ranking reversal and slope labels of Figure 8.8.
+255,229,How small is a format bonus?,8.9,,,,,,0,no,no,Checked the tiny bonus figure and closing callout.
+256,230,When does a group teach us anything?,8.10,,,,,,0,yes,no,Checked the group scores and first comparison in Figure 8.10.
+257,231,When does a group teach us anything?,8.11,,,8.8,,,0,yes,no,Checked the tie probability expression and its lower margin.
+258,232,When does a group teach us anything?,8.12,,8.3,,,,2,no,no,Checked the binary verifier expectation and score notation.
+259,233,When does a group teach us anything?,8.13,,,8.9,,,1,yes,no,Checked the denominator comparison and its displayed fractions.
+260,234,When does a group teach us anything?,8.14,,,8.10,,,0,no,no,Checked the first group averages and transition to training.
+261,235,How do we change just the scorer?,8.15,,,8.11,,,1,yes,no,Checked the swap protocol and Figure 8.15.
+262,236,How do we change just the scorer?,8.16,,,,,,0,yes,no,Checked the paired draws and their diverging policies.
+263,237,How do we change just the scorer?,8.17,,,8.12,,,0,yes,no,Checked the minibatch admission diagram and caption.
+264,238,How do we change just the scorer?,8.18,,,8.13,,,0,no,no,Checked the group size and temperature comparison.
+265,239,Which policy would we choose?,,,,8.14,,,0,yes,no,Checked the decision criteria and KL units.
+266,240,Which policy would we choose?,8.19,,,,,,0,yes,no,Checked the two reward curves and lower margin.
+267,241,Which policy would we choose?,8.20,,,8.15,,,0,no,no,Checked the seed differences and uncertainty displays.
+268,242,Which policy would we choose?,8.21,,,,,,1,yes,no,Checked the checker ranking and repeated opening segments.
+269,243,Which policy would we choose?,8.22,,,,,,0,yes,no,Checked the attempt and update ledger in Figure 8.22.
+270,244,Which policy would we choose?,8.23,,,,,,0,no,no,Checked the interruption counts and reproduction command.
+271,245,Which policy would we choose?,8.24,,,8.16,,,1,no,no,Checked the changed card and its alternative verdicts.
+272,246,Which policy would we choose?,8.25,,,,,,4,yes,yes,Reflowed the source citation beside the mixed RL description.
+273,247,Which policy would we choose?,8.26,,,,,,2,no,no,Checked the DAPO comparison and the surrounding white space.
+274,248,Which policy would we choose?,8.27,,,,,,1,yes,no,Checked the critic figure and final callout before exercises.
+275,249,Exercises,,,,,8.1 | 8.2 | 8.3 | 8.4 | 8.5,,5,no,no,Checked the verifier exercise blocks and solution links.
+276,250,Exercises,,,,,8.6 | 8.7 | 8.8 | 8.9 | 8.10,,5,yes,no,Checked the update questions and formula spacing.
+277,251,Exercises,,,,,8.11 | 8.12 | 8.13 | 8.14 | 8.15,,5,no,no,Checked the comparison questions and final link.
+278,252,Worked solutions,,,,,,8.1 | 8.2 | 8.3 | 8.4 | 8.5,5,no,no,Checked the word order solutions and return links.
+279,253,Worked solutions,,,,,,8.6 | 8.7 | 8.8 | 8.9 | 8.10,5,yes,no,Checked the small bonus and disagreement derivations.
+280,254,Worked solutions,,,,,,8.11 | 8.12 | 8.13 | 8.14 | 8.15,5,no,no,Checked the last comparison solution and Chapter 9 boundary.
+281,255,"Process supervision, search and inference-time compute",9.1,,,,,,1,yes,no,"Opening worksheet, objectives and run command fit together."
+282,256,Where was the first mistake?,9.2,,,,,,0,yes,no,Branches and takeaway stay with the definition of a step.
+283,257,Where was the first mistake?,9.3,,,9.1,,,0,no,no,Verdict grid and Listing 9.1 share the same example.
+284,258,Where was the first mistake?,9.4,,,,,,0,yes,no,Trace rows sit above the segmented bar and likelihood calculation.
+285,259,Can a good ending certify an earlier step?,9.5,,9.1,9.2,,,0,yes,no,"Equation 9.1, subtree labels and suffix code clear one another."
+286,260,Can a good ending certify an earlier step?,9.6,,,,,,0,no,no,The two event curves leave room for their direct labels.
+287,261,Can a good ending certify an earlier step?,,,,9.3,,,0,yes,no,Suffix simulation and results stay together above the interpretation.
+288,262,Can a good ending certify an earlier step?,9.7,,,,,,2,no,yes,Reflowed the union bound discussion to remove an isolated final word.
+289,263,How do three local scores become one ranking?,9.8,,,9.4,,,1,yes,no,Cue diagram reads into the eight training examples.
+290,264,How do three local scores become one ranking?,,,,9.5,,,0,yes,no,"Smoothed estimates, derivation and output align."
+291,265,How do three local scores become one ranking?,9.9,,,,,,0,no,no,Matrix headings match the columns. The example ends on this page.
+292,266,How do three local scores become one ranking?,9.10,,,,,,0,yes,no,Both score reductions and their output remain in one view.
+293,267,How do three local scores become one ranking?,9.11,,9.2,,,,0,yes,no,Four-case grids and Equation 9.2 have separate labels.
+294,268,Which attempts should we keep exploring?,9.12,,,9.6,,,0,yes,no,"Selector branches, code and all seven results fit."
+295,269,Which attempts should we keep exploring?,9.13,,,,,,0,yes,no,Error decomposition has room below its underbraces.
+296,270,Which attempts should we keep exploring?,9.14,,9.3,9.7,,,0,no,no,Tied groups stay legible beside the returned-record law.
+297,271,Which attempts should we keep exploring?,9.15,,,9.8,,,0,no,yes,Tightened the mode argument after the vote tally and enumeration.
+298,272,Which attempts should we keep exploring?,9.16,,,9.9,,,0,yes,yes,"Shortened the pruning discussion around the tree, code and results to leave more footer space."
+299,273,What can we buy with another prediction?,9.17,,,9.10,,,0,yes,yes,Reflowed the prediction limit and stop rule above the diagram.
+300,274,What can we buy with another prediction?,9.18,,,,,,0,no,no,Stopping bars and work sum are distinct.
+301,275,What can we buy with another prediction?,9.19,,,9.11,,,0,yes,no,Recount arrows clear both comparison rows.
+302,276,What can we buy with another prediction?,9.20,,,,,,2,no,no,Separate benchmark axes and caveat remain together.
+303,277,What can we buy with another prediction?,9.21,,,9.12,,,0,yes,no,Budget labels and reserve code fit below the common limit.
+304,278,"Did the policy improve, or did search help?",9.22,,,9.13,,,0,yes,yes,Shortened the budget setup before the policy comparison.
+305,279,"Did the policy improve, or did search help?",9.23,,,,,,0,yes,no,Right-hand counts align with both shades of bars.
+306,280,"Did the policy improve, or did search help?",9.24,,,,,,0,yes,no,Slope comparison and braces have separate labels.
+307,281,"Did the policy improve, or did search help?",,,,9.14,,,0,no,no,"Paired code, error formula and takeaway remain in sequence."
+308,282,"Did the policy improve, or did search help?",9.25,,,,,,0,no,no,Return curves and transcript fit above the conclusion.
+309,283,"Did the policy improve, or did search help?",9.26,,,,,,0,no,no,Budget comparison fits between the two sets of results.
+310,284,"Did the policy improve, or did search help?",9.27,,,,,,6,no,yes,Reflowed the closing MATH comparison beside the reported counts.
+311,285,"Did the policy improve, or did search help?",,9.1,,,,,5,no,yes,Tightened the reduction argument after Table 9.1.
+312,286,"Did the policy improve, or did search help?",9.28,,,,,,2,yes,no,The summary diagram leaves room for the Chapter 10 transition.
+313,287,Exercises,,,,,9.1 | 9.2 | 9.3 | 9.4 | 9.5,,5,no,no,Exercises 9.1–9.5 retain their solution links.
+314,288,Exercises,,,,,9.6 | 9.7 | 9.8 | 9.9 | 9.10,,5,yes,no,Exercises 9.6–9.10 keep all reply symbols with the prompts.
+315,289,Exercises,,,,,9.11 | 9.12 | 9.13 | 9.14 | 9.15,,5,no,no,Exercises 9.11–9.15 end above the footer with all links visible.
+316,290,Worked solutions,,,,,,9.1 | 9.2 | 9.3 | 9.4 | 9.5,5,no,no,Solutions 9.1–9.5 fit with the arithmetic for the tie.
+317,291,Worked solutions,,,,,,9.6 | 9.7 | 9.8 | 9.9 | 9.10,5,yes,no,Solutions 9.6–9.10 keep the independence display intact.
+318,292,Worked solutions,,,,,,9.11 | 9.12 | 9.13 | 9.14 | 9.15,5,no,no,Solutions 9.11–9.15 retain the full paired estimate.
+319,293,"AI feedback, Constitutional AI and self-play",10.1,,,,,,1,yes,no,Opening AI choice diagram leaves room for objectives and command.
+320,294,What information came from the judge?,10.2,10.1,,,,,1,yes,yes,Reflowed the final explanation under Table 10.1.
+321,295,What information came from the judge?,10.3,,,10.1,,,0,yes,no,The holdout counts line up with the frequency plot.
+322,296,What information came from the judge?,10.4,,,,,,0,no,no,"Quoted text, order reversal and explanation fit together."
+323,297,What does one good edit teach?,10.5,,,10.2,,,0,yes,no,Deletion mark and replacement arrows clear the token labels.
+324,298,What does one good edit teach?,10.6,,,10.3,,,0,no,yes,Kept the echo conditional intact and trimmed the Listing 10.3 caption.
+325,299,What does one good edit teach?,10.7,,,,,,0,yes,no,Labels above the changes in echo probability are clear.
+326,300,What does one good edit teach?,10.8,,,,,,3,yes,no,Dashed links distinguish data flow from weight transfer.
+327,301,Does the judge prefer the answer or its position?,10.9,,,10.4,,,1,yes,no,Both orderings and the judge code sit together.
+328,302,Does the judge prefer the answer or its position?,10.10,,10.1,10.5,,,0,no,no,Crossed arrows clear Equation 10.1 and the averaging explanation.
+329,303,Does the judge prefer the answer or its position?,10.11,,,,,,3,yes,no,Two averages have distinct labels and room for the conclusion.
+330,304,Does the judge prefer the answer or its position?,10.12,,,,,,1,no,no,Threshold and position bias remain together.
+331,305,Does the judge prefer the answer or its position?,10.13,,,10.6,,,0,yes,yes,Tightened the denominator caveat under the six vote blocks.
+332,306,Can one set of votes train two different learners?,10.14,,,10.7,,,0,yes,no,Odds triangle leaves its three edge labels distinct.
+333,307,Can one set of votes train two different learners?,10.15,,,10.8,,,0,no,no,"Incidence graph, curvature and minimizer fit in sequence."
+334,308,Can one set of votes train two different learners?,10.16,,,,,,0,yes,no,Residual markers are clear of the legend and KL calculation.
+335,309,Can one set of votes train two different learners?,10.17,,10.2,10.9,,,0,no,no,Equation 10.2 and the complete policy fit excerpt share a page.
+336,310,Can one set of votes train two different learners?,10.18,,,,,,0,yes,no,Stacked bars and the comparison summary fit.
+337,311,What if the next judge is the new policy?,10.19,,,,,,2,yes,no,Two feedback loops and reset explanation end a complete topic.
+338,312,What if the next judge is the new policy?,10.20,,10.3,10.10,,,1,no,no,Equation 10.3 and crossing inputs stay above the code.
+339,313,What if the next judge is the new policy?,10.21,,,,,,1,yes,no,Crossover point clears the dashed guide.
+340,314,What if the next judge is the new policy?,10.22,10.2,,,,,2,no,no,Four samples and Table 10.2 stay beside their interpretation.
+341,315,What if the next judge is the new policy?,10.23,,10.4 | 10.5,,,,1,no,no,SPIN derivation keeps Equations 10.4 and 10.5 together.
+342,316,What if the next judge is the new policy?,10.24,,,10.11,,,1,no,no,"Three stability cases, output and code clear the footer."
+343,317,What if the next judge is the new policy?,10.25,,,10.12,,,1,yes,no,Path labels and three trajectories are readable together.
+344,318,Who checks the judge?,10.26,,,10.13,,,0,yes,yes,Tightened the tie rule below the audit branches.
+345,319,Who checks the judge?,10.27,,,10.14,,,0,no,yes,Trimmed Listing 10.14 caption to leave space for replay counts.
+346,320,Who checks the judge?,10.28,,,,,,0,no,no,Answer and note ceilings align across both comparisons.
+347,321,Who checks the judge?,10.29,,,,,,0,yes,yes,Reflowed the order check beside the two sixteen-cell grids.
+348,322,Who checks the judge?,10.30,,,10.15,,,2,no,no,Position effects have room for all three labels.
+349,323,Who checks the judge?,10.31,,,,,,3,no,no,Agreement percentages remain with their respective metrics.
+350,324,Who checks the judge?,10.32,,,,,,0,yes,yes,"Shortened the Chapter 11 transition below the chart, command and takeaway."
+351,325,Exercises,,,,,10.1 | 10.2 | 10.3 | 10.4 | 10.5,,5,no,no,Exercises 10.1–10.5 keep all five solution links.
+352,326,Exercises,,,,,10.6 | 10.7 | 10.8 | 10.9 | 10.10,,5,no,no,Exercises 10.6–10.10 fit through the cache question.
+353,327,Exercises,,,,,10.11 | 10.12 | 10.13 | 10.14 | 10.15,,5,no,no,Exercises 10.11–10.15 finish above the footer.
+354,328,Worked solutions,,,,,,10.1 | 10.2 | 10.3 | 10.4 | 10.5,5,no,no,Solutions 10.1–10.5 keep each derivation intact.
+355,329,Worked solutions,,,,,,10.6 | 10.7 | 10.8 | 10.9 | 10.10,5,yes,no,Solutions 10.6–10.10 fit through the cache example.
+356,330,Worked solutions,,,,,,10.11 | 10.12 | 10.13 | 10.14 | 10.15,5,no,no,Solutions 10.11–10.15 retain the closing checklist.
+357,331,Building a complete post-training pipeline,11.1,,,,,,1,yes,no,Eight opening cards leave room for the run command.
+358,332,Which checkpoint taught the student?,11.2,11.1,,,,,0,yes,no,Lineage diagram and Table 11.1 stay together.
+359,333,Which checkpoint taught the student?,11.3,,,11.1,,,0,yes,yes,"Tightened the reference warning below the teacher plot, code and output."
+360,334,Which checkpoint taught the student?,11.4,,,11.2,,,0,no,yes,Trimmed Listing 11.2 caption below the fork.
+361,335,Which checkpoint taught the student?,11.5,,,,,,0,yes,no,Run identifiers and cost formula fit without wrapping into the margin.
+362,336,What does a filter teach?,11.6,,11.1,11.3,,,1,yes,no,Filtered example and Equation 11.1 share a page.
+363,337,What does a filter teach?,11.7,,,11.4,,,0,yes,no,The ceiling and branch labels are distinct.
+364,338,What does a filter teach?,11.8,,,,,,0,no,no,Filter branches lead into an intact inequality.
+365,339,What does a filter teach?,11.9,,,,,,5,yes,no,STaR paths and external comparison stay together.
+366,340,What does a filter teach?,11.10,,,11.5,,,0,yes,no,Logits and retained worksheet rows have separate space.
+367,341,What can a teacher transfer?,11.11,,,,,,1,yes,yes,Reflowed the takeaway beneath the hard and soft target split.
+368,342,What can a teacher transfer?,11.12,,11.2,11.6,,,0,yes,no,Divergence components remain distinct above Equation 11.2.
+369,343,What can a teacher transfer?,11.13,,,11.7,,,1,yes,no,Fitted targets and exponential factors align with their output.
+370,344,What can a teacher transfer?,11.14,,,,,,0,no,no,Both visit bars have room for their labels.
+371,345,What can a teacher transfer?,11.15,,,11.8,,,1,no,no,Paired temperature bars and equations clear the closing text.
+372,346,What can a teacher transfer?,11.16,,,11.9,,,0,yes,no,Bucket sums align with the probability code.
+373,347,Which gains survive a change of parent?,11.17,,,11.10,,,1,yes,no,Reset and warm-start paths are easy to follow.
+374,348,Which gains survive a change of parent?,11.18,,,11.11,,,0,no,no,Tied roots and the new checkpoint score remain together.
+375,349,Which gains survive a change of parent?,11.19,,,,,,0,yes,no,Dashed links and direct paths have distinct endpoints.
+376,350,Which gains survive a change of parent?,11.20,,,11.12,,,1,yes,yes,Trimmed Listing 11.12 caption below the mixed rewards.
+377,351,How do we read a production recipe?,11.21,,,,,,4,no,no,Production roles have a separate track for each actor.
+378,352,How do we read a production recipe?,11.22,,,,,,5,yes,no,Llama stage rows line up across the recipe.
+379,353,How do we read a production recipe?,11.23,,,,,,4,yes,no,V3 branches keep the weight transfer path visible.
+380,354,How do we read a production recipe?,11.24,11.2,,,,,3,yes,no,Qwen3 stages and Table 11.2 remain together.
+381,355,How do we read a production recipe?,11.25,,,11.13,,,0,no,no,Both failure checks fit with their expected outcomes.
+382,356,What can the student do alone?,11.26,,,11.14,,,0,yes,no,Four student routes keep their labels clear.
+383,357,What can the student do alone?,11.27,,,11.15,,,0,no,yes,Trimmed Listing 11.15 caption between the gradient and schematic.
+384,358,What can the student do alone?,11.28,,,11.16,,,0,no,yes,Reflowed the digest check after the restart command.
+385,359,What can the student do alone?,11.29,,,,,,0,yes,no,Near-coincident curves have separate identification.
+386,360,What can the student do alone?,11.30,,,,,,0,no,no,Dot stems and run labels are aligned.
+387,361,What can the student do alone?,11.31,,,,,,0,yes,no,Feasible bounds leave room for the final question.
+388,362,Exercises,,,,,11.1 | 11.2 | 11.3 | 11.4 | 11.5,,5,no,yes,Reflowed Exercise 11.5 to keep the loss instruction with the question.
+389,363,Exercises,,,,,11.6 | 11.7 | 11.8 | 11.9 | 11.10,,5,no,no,Exercises 11.6–11.10 fit with all solution links.
+390,364,Exercises,,,,,11.11 | 11.12 | 11.13 | 11.14 | 11.15,,5,no,no,Exercises 11.11–11.15 keep the zero-mass qualification intact.
+391,365,Worked solutions,,,,,,11.1 | 11.2 | 11.3 | 11.4 | 11.5,5,yes,no,Solutions 11.1–11.5 keep the score variance calculation on one page.
+392,366,Worked solutions,,,,,,11.6 | 11.7 | 11.8 | 11.9 | 11.10,5,no,no,Solutions 11.6–11.10 have room for the KL calculations.
+393,367,Worked solutions,,,,,,11.11 | 11.12 | 11.13 | 11.14 | 11.15,5,no,yes,Reflowed Solution 11.15 so its coverage statement ends cleanly.
+394,368,What actually improves a language model?,12.1,,,,,,1,yes,no,Opening four-cell diagram leaves room for aims and command.
+395,369,What exactly should improve?,12.2,,12.1,,,,0,yes,no,Selection arrows do not crowd Equation 12.1.
+396,370,What exactly should improve?,12.3,,,12.1,,,0,yes,no,Conflicting visible inputs have separate labels.
+397,371,What exactly should improve?,12.4,12.1,,,,,0,yes,no,Grading grid and Table 12.1 fit with their interpretation.
+398,372,What exactly should improve?,12.5,,,12.2,,,0,yes,yes,Reflowed the Brier comparison to keep the doubled loss with its value.
+399,373,How certain is a four-point gain?,12.6,,,12.3,,,0,yes,no,Training and test units have distinct labels.
+400,374,How certain is a four-point gain?,12.7,,,12.4,,,0,yes,no,Paired draws align across both comparison bars.
+401,375,How certain is a four-point gain?,12.8,,,12.5,,,0,yes,no,Variance decomposition stays with its contrast.
+402,376,How certain is a four-point gain?,12.9,,,,,,2,no,no,Interval and shaded equivalence band remain readable.
+403,377,How certain is a four-point gain?,12.10,,,,,,3,yes,no,Two study axes have room for their own labels.
+404,378,How certain is a four-point gain?,12.11,,,,,,3,yes,no,Voter bars and retained-pair denominators sit together.
+405,379,When does a better policy give a worse answer?,12.12,,,,,,0,yes,no,Three paired results align with the ranking comparison.
+406,380,When does a better policy give a worse answer?,12.13,,12.2,12.6,,,0,yes,yes,Trimmed Listing 12.6 caption below the peak and Equation 12.2.
+407,381,When does a better policy give a worse answer?,12.14,,,,,,1,yes,no,Crossing and thresholds are easy to distinguish.
+408,382,When does a better policy give a worse answer?,12.15,,,,,,0,yes,no,Control paths and limiting behavior stay together.
+409,383,When does a better policy give a worse answer?,12.16,,,,,,4,no,no,Separate KL axes leave room for interpretation.
+410,384,When does a better policy give a worse answer?,12.17,,,,,,0,yes,no,Paired failure examples stay in their grid.
+411,385,When is it worth training?,12.18,,,12.7,,,0,yes,no,Cost arrows and code sit together above the closing text.
+412,386,When is it worth training?,12.19,,,12.8,,,0,no,yes,Trimmed Listing 12.8 caption beside the stopped search.
+413,387,When is it worth training?,12.20,,,,,,0,yes,no,Break-even intersections are clear of the labels.
+414,388,When is it worth training?,12.21,,,,,,0,yes,no,Overlap diagram retains the runtime caveat.
+415,389,Did the model learn something new?,12.22,,,12.9,,,0,yes,yes,Trimmed Listing 12.9 caption and reflowed the rare-event conclusion.
+416,390,Did the model learn something new?,12.23,,,,,,1,no,yes,Kept the shared-data caveat together above the pass curves.
+417,391,Did the model learn something new?,12.24,,,,,,3,yes,yes,Reflowed the comparison of study designs by the two success criteria.
+418,392,Did the model learn something new?,12.25,,,,,,0,yes,yes,Tightened the extra ambiguity explanation below the null direction.
+419,393,Did the model learn something new?,12.26,,,,,,2,yes,no,Weak and strong performance gap remains readable.
+420,394,Did the model learn something new?,12.27,,,12.10,,,1,yes,no,Checkpoint gates and copy code stay in a single view.
+421,395,Did the model learn something new?,12.28,,,,,,1,yes,yes,Reflowed the margin definition so the conditional odds stay intact.
+422,396,Which change would we keep?,12.29,,,,,,1,no,no,Topic branches and one-bit distinction fit together.
+423,397,Which change would we keep?,12.30,,,12.11,,,0,no,no,Cue indicator and update fit with the example.
+424,398,Which change would we keep?,12.31,,,,,,0,yes,no,All four cells retain the correct pairings.
+425,399,Which change would we keep?,12.32,,,,,,0,no,no,Exact and conditional bars have distinct denominators.
+426,400,Which change would we keep?,12.33,,,12.12,,,0,yes,no,Workflow steps and code clear the closing comparison.
+427,401,Which change would we keep?,12.34,12.2,,,,,1,yes,no,Table 12.2 and both decision objectives remain on one page.
+428,402,Which change would we keep?,12.35,,,,,,0,yes,no,Recap and final question close together before the exercises.
+429,403,Exercises,,,,,12.1 | 12.2 | 12.3 | 12.4 | 12.5,,5,no,no,Exercises 12.1–12.5 keep all solution links.
+430,404,Exercises,,,,,12.6 | 12.7 | 12.8 | 12.9 | 12.10,,5,yes,no,Exercises 12.6–12.10 retain the full simplex question.
+431,405,Exercises,,,,,12.11 | 12.12 | 12.13 | 12.14 | 12.15,,5,no,no,Exercises 12.11–12.15 retain the final audience condition.
+432,406,Worked solutions,,,,,,12.1 | 12.2 | 12.3 | 12.4 | 12.5,5,yes,yes,Reflowed Solution 12.3 to keep the conditional mean square intact.
+433,407,Worked solutions,,,,,,12.6 | 12.7 | 12.8 | 12.9 | 12.10,5,no,no,Solutions 12.6–12.10 retain the replay steps.
+434,408,Worked solutions,,,,,,12.11 | 12.12 | 12.13 | 12.14 | 12.15,5,no,no,Solutions 12.11–12.15 finish above the footer.
+435,409,References,,,,,,,0,no,no,References 1–12 have a clear heading and complete entries.
+436,410,References,,,,,,,0,no,no,References 13–30 keep wrapped addresses inside the margins.
+437,411,References,,,,,,,0,no,no,References 31–48 preserve the hanging indents and complete entries.
+438,412,References,,,,,,,0,no,no,References 49–64 fit through the final address.

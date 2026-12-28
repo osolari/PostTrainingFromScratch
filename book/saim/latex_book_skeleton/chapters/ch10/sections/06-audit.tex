@@ -21,9 +21,9 @@ The child has yet to tell us whether the explanation helped.
 
 The ballot gives three wins to $M$, two to $D$, one to $O$
 and none to $I$. We did not ask a model to read a four-way
-list. We ranked replies by total wins. If several candidates
-share the highest available count, we take the earliest draw.
-A cycle among lower-ranked replies need not affect this choice.
+list. We ranked replies by total wins. Ties go to the earliest
+draw with the most wins. A cycle among
+lower ranks need not affect the choice.
 
 \clearpage
 \subsection*{Replay the untouched half of the lists}
@@ -34,7 +34,7 @@ four draws per list. The \tok{first} control returns draw one.
 Coverage uses all four in every row.
 
 % Recover five points from the number gutter to keep the full yield on one line.
-\sourcepart[xleftmargin=7pt,framexleftmargin=2pt,numbersep=9pt]{06_audit}{30}{39}{Every output row retains its generator, seed, trial, rule, one-based index and original trace code.}{feedback-select}
+\sourcepart[xleftmargin=7pt,framexleftmargin=2pt,numbersep=9pt]{06_audit}{30}{39}{Keep the generator, seed, trial, rule, one-based index and trace code.}{feedback-select}
 
 \transcript[firstline=1,lastline=13]{06_audit}
 
@@ -98,8 +98,8 @@ verdicts back to identities. With respect to a uniform draw
 from these pairs, $P(E_1=E_2=1)=16/491$. Independence
 would give $(16/491)^2$. The two observed indicators are
 identical with positive variance, so their correlation is one.
-A second presentation finds position dependence only if the
-mistake responds to that intervention.
+A reversal exposes a position effect only
+if the error changes with order.
 
 For $K$ exchangeable error indicators with common variance
 $\sigma^2>0$ and pairwise correlation $c$, expanding the
@@ -223,7 +223,7 @@ two jobs. A better grade can come from a different answer,
 a different rubric or a different population of candidates.
 \end{keyidea}
 
-Leave the audit lists untouched. Chapter~11 uses the revised
-policy $s$ and the fitted score $u$ to teach a smaller model.
-If we keep only the winners, can that model learn to repeat a
-word more often than before?
+Leave the audit lists untouched. Chapter~11 uses
+policy $s$ and score $u$ to teach a smaller model.
+Can training on winners alone
+make it repeat words more often?

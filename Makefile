@@ -3,7 +3,7 @@ PYTHON ?= python3
 LAB_ROOT ?= book/saim
 BROWSER_OUT ?= build/browser
 
-.PHONY: all chapter replay check check-labs check-browser book map survey-figure sources overleaf companion verify
+.PHONY: all chapter replay check check-labs check-browser book map survey-figure sources overleaf companion verify reader reader-site check-reader-browser
 all: book
 
 chapter:
@@ -43,6 +43,22 @@ check-browser:
 book:
 	$(PYTHON) book/saim/tools/sync_listings.py
 	$(PYTHON) scripts/build_book.py
+
+reader: book companion map
+	$(MAKE) reader-site
+
+# Build against the reviewed PDF and companion without changing their bytes.
+reader-site:
+	$(PYTHON) -m mkdocs build --strict
+	$(PYTHON) website/verify.py
+	$(PYTHON) -m zipfile -c output/sources/Post-Training-from-Scratch-Reader.zip output/site
+
+check-reader-browser:
+	mkdir -p "$(BROWSER_OUT)/reader"
+	clang -Wno-deprecated-declarations -fobjc-arc -framework WebKit -framework AppKit tests/browser/webkit.m -o "$(BROWSER_OUT)/reader/webkit"
+	"$(BROWSER_OUT)/reader/webkit" "$(BROWSER_OUT)/reader" tests/browser/reader.js \
+		output/site/index.html output/site/ch01/1/index.html output/site/ch07/solutions/index.html \
+		output/site/figures/index.html output/site/labs/index.html output/site/programs/index.html output/site/downloads/index.html
 
 map:
 	$(PYTHON) scripts/build_book.py --map

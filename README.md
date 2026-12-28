@@ -2,6 +2,8 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
+[Read the book online](https://solari.stat.berkeley.edu/PostTrainingFromScratch-reader/) · [Build the MkDocs reader](website/README.md) · [Final proof](reports/C024/README.md)
+
 [Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Follow an early decision](book/saim/ch04/control.html) · [Explore clipping](book/saim/ch05/clipping.html) · [Vary the missing comparison](book/saim/ch06/coverage.html) · [Change one reply in a group](book/saim/ch07/groups.html) · [Test a verifier](book/saim/ch08/verifier.html) · [Compare search rules](book/saim/ch09/search.html) · [Swap two replies](book/saim/ch10/judge.html) · [Distill a search](book/saim/ch11/pipeline.html) · [Test the evidence](book/saim/ch12/evidence.html)
 
 [Read the chapter plan](BOOK_PLAN.md) · [Run the 72 programs](book/saim/README_COMPANION_CODE.md) · [Check the current edition](BOOK_STATUS.md)
@@ -119,6 +121,9 @@ Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11
 | `make overleaf` | Build `output/sources/Post-Training-from-Scratch-Overleaf.zip` and compile a fresh local extraction. |
 | `make map` | Compile the standalone one-page method map from its own editable source ZIP. |
 | `make survey-figure` | Create a separate survey source ZIP with revised Figure 1 and introductory discussion. |
+| `make reader` | Build the book, map, companion and verified MkDocs reader with its offline ZIP. Install the [website requirements](website/README.md) first. |
+| `make reader-site` | Rebuild the site from existing publication files. |
+| `make check-reader-browser` | Test the generated reader in macOS WebKit at six viewport widths. |
 | `make verify` | Run the tests, build the book and map, and package both source projects, the lab and the revised survey. |
 
 The PDF and Overleaf commands use TeX Live with pdfLaTeX, BibTeX and latexmk. Select pdfLaTeX and the root `main.tex` in Overleaf. An untracked `.local.mk` can set a local TeX path. Use `make PYTHON=python3.12 verify` to select another Python interpreter.
@@ -132,13 +137,14 @@ With PyTorch installed, run `python3 book/saim/ch08/check_with_torch.py` to chec
 - The [manuscript inventory](history/README.md) identifies the original survey ZIP and the selected `CLAUDE_BASED_FINAL` directory.
 - The [migration notes](docs/IMPORT.md), [file map](docs/import-map.csv) and [line-level survey index](docs/survey-index.csv) connect source material to chapters and record outstanding checks.
 - The [section register](book/saim/section_data/section_status.csv) tracks 72 reader tasks. The [chapter guide](book/saim/latex_book_skeleton/authoring/CHAPTER_PRODUCTION_BLUEPRINT.md) defines the writing and numerical review sequence.
-- The [prose review](reports/C023/README.md) traces each transition between chapters and gives the printed pages on either side of the exercises. Its [page inventory](reports/C023/pages.csv) covers the current edition.
+- The [final layout review](reports/C024/README.md) covers all 438 pages. Its [inventory](reports/C024/pages.csv) distinguishes the 265 pages affected by prose edits from the 77 with layout adjustments.
+- The [prose review](reports/C023/README.md) traces each transition between chapters and gives the printed pages on either side of the exercises.
 - The [code review](reports/C022/README.md) checks all [154 printed listings](reports/C022/listings.csv) and [72 programs](reports/C022/programs.csv) against their derivations and regenerated outputs. Run `python3 reports/C022/reader.py` to build the searchable offline guide in `output/Code-and-Results.html`.
 - The [figure and table review](reports/C021/README.md) includes a [page and source index](reports/C021/visuals.csv) and instructions for generating the offline viewer. Each of the 286 figures and 22 tables has a separate note.
 - The [citation review](reports/C020/README.md) checks the claims in each chapter against the sources. Use the [citation index](reports/C020/citations.csv) to look up a passage by page and the [source register](reports/C020/sources.csv) to find the edition cited.
 - The [mathematical review](reports/C019/README.md) derives the results in the introduction and all 72 sections. The [index](reports/C019/results.csv) links each numbered equation and formal result to its source, printed page and review.
 - The [exercise review](reports/C018/README.md) covers all 180 questions and worked solutions. The [exercise index](reports/C018/exercises.csv) gives page numbers and revision status for each pair.
-- The [visual review](reports/C017/README.md) records the layout changes. Its [page inventory](reports/C017/pages.csv) maps printed numbers to PDF pages for the entire book.
+- The [earlier visual review](reports/C017/README.md) records the layout of the 437-page edition before the bibliography expanded.
 - The [lab and solution review](reports/C016/README.md) records the WebKit checks, worked values and location of every chapter’s answers.
 - The [whole-book review](reports/C015/README.md) traces the notation, figures, derivations and training records across the twelve chapters.
 - The [Chapter 12 review](reports/C014/README.md) covers the frozen tests, paired differences, selector failures, serving costs and audience transfer.

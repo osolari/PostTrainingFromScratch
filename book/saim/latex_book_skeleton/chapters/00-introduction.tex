@@ -258,10 +258,10 @@ indicator that any answer was correct.
 \begin{workedbox}
 With three successes in eight draws the estimate for two attempts is
 $1-\binom{5}{2}/\binom{8}{2}=9/14$. Plugging $3/8$ into the population
-formula gives $39/64$ instead. The plug-in calculation permits drawing
-the same recorded attempt twice. In general, $u\mapsto1-(1-u)^m$
-is concave, so Jensen's inequality puts the expected plug-in estimate
-at or below the true coverage.
+formula gives $39/64$ instead. This allows us to draw
+the same attempt twice. In general, $u\mapsto1-(1-u)^m$
+is concave. By Jensen's inequality the expected plug-in estimate
+cannot exceed true coverage.
 \end{workedbox}
 
 \clearpage

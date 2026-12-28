@@ -31,8 +31,8 @@ three nats. This constant leaves the maximizer on the menu unchanged
 but rules out every such policy under the same budget.
 
 \begin{keyidea}
-For the rest of this experiment we measure the cost of changing
-the four-reply conditional law $q$.
+From here on we measure the cost of changing the
+four-reply law $q$.
 \end{keyidea}
 
 \clearpage
@@ -173,9 +173,9 @@ Compare this recursion with Figure~\ref{fig:rl-values}.
 There we averaged future rewards under the current policy.
 Here we average their exponentials under the reference. Jensen's
 inequality gives $\beta\log Z(s)\ge\E_q[R\mid s]$, strictly when
-the supported continuations have different payoffs. Using the mean
-reward as the exponent would undervalue the branch with a rare,
-high-scoring continuation.
+supported continuations differ in reward. Exponentiating
+the mean would undervalue a branch with a
+rare, high-scoring continuation.
 
 \clearpage
 \subsection*{At what price does the echo win?}
@@ -187,8 +187,8 @@ has the same effect as dividing $\beta$ by that factor. In particular,
  \log\frac{p_\beta(D)}{p_\beta(M)}
  =\log\frac{q_D}{q_M}+\frac{\log6}{\beta} .
 \]
-The initial odds favor $M$ by about $30.90$ to one. The two replies
-trade places at $\beta=\log6/\log(q_M/q_D)\simeq0.52226$.
+The initial odds favor $M$ by about $30.90$ to one.
+The two replies become equally likely at $\beta=\log6/\log(q_M/q_D)\simeq0.52226$.
 
 \input{shared/figures/ch04/crossing}
 

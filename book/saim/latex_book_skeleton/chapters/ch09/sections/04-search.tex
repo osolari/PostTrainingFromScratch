@@ -122,19 +122,19 @@ rises to $1-(1-p_M)^2$.
 
 A strict mode $p_M>\max_{y\ne M}p_y$ implies that the vote
 selects $M$ with probability tending to one, by the strong law
-applied to all four fractions. Even $p_M<1/2$ would suffice
-under that condition. If the unique mode is a wrong answer,
-more votes make that error increasingly reliable.
+applied to all four fractions. The argument allows
+$p_M<1/2$. If the unique mode is wrong,
+the error probability tends to one.
 
 \clearpage
 \subsection*{Search before a reply is complete}
 
-So far we have paid for every word before ranking the attempts.
-Can we discard a prefix without finishing it? On our menu, branch
-on the opening word, the note, the second word and then the
-forced suffix. Every factor in the \emph{product} score lies in
-$[0,1]$, so the partial product $U(h)$ bounds the score of every
-completion of $h$ from above.
+Can we discard a prefix before paying for the whole reply?
+Branch on the opening word, note,
+second word and forced suffix.
+Each factor of the \emph{product} score lies in $[0,1]$,
+so the partial product $U(h)$ bounds every
+completion score for $h$ from above.
 
 \input{shared/figures/ch09/prune}
 
@@ -164,7 +164,7 @@ reach $1/2$. Completing them costs twelve targets including stops.
 We spend $3+6+4+12=25$ generation units and $6+4+3=13$ score calls.
 The best product is $3/7$ on $M_4$. The largest remaining bound is $1/4$.
 
-A floor of $0.6$ discards every branch before any reply finishes.
-Even exact branch and bound guarantees only an optimum of its
-chosen score. Here it knows the entire finite support. Finding
-this deterministic winner differs from sampling four attempts.
+A floor of $0.6$ discards every branch. Exact branch and bound
+optimizes only the chosen score. Here we know the entire support
+and find a deterministic winner. Sampling four attempts
+can give a different answer.

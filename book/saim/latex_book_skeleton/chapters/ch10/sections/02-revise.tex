@@ -43,9 +43,9 @@ predictions through the stop contribute to the loss.
 
 \input{shared/figures/ch10/transition}
 
-The echo has one extra transition with previous word and target
-both equal to \tok{Air}. Every other conditional factor is
-identical to the corresponding one in $M$. Define
+The echo adds one transition from \tok{Air} to \tok{Air}.
+All other conditional factors match those in $M$.
+Define
 $\ell_e=-\log p_\theta(\tok{Air}\mid\tok{Air},\text{child})$.
 Let $L_c$ and $L_d$ average over predicted tokens in the
 corrected batch and the drafts. At any common weights
@@ -59,7 +59,7 @@ The gradient of $\ell_e$ adds the same error vector to the
 \tok{Air} row and to the child row, which participates in
 \emph{every} prediction for this reader.
 
-\sourcepart{02_revise}{19}{26}{One full-batch step at rate one. The revision supplies targets. No gradient goes through the editor.}{feedback-batch}
+\sourcepart{02_revise}{19}{26}{One full batch at learning rate one. No gradient reaches the editor.}{feedback-batch}
 
 The two copies see the same number of answers and different
 numbers of predicted tokens. Fixing the token count would

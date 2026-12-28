@@ -58,8 +58,8 @@ the likelihoods of the unfiltered proposal.
 \clearpage
 \subsection*{Which distribution does a ratio change?}
 
-Fix $p$ and $f$ before sampling. At a prefix $s$, reweighting
-the next action is exact when $p(\cdot\mid s)\ll b(\cdot\mid s)$,
+Fix $p$ and $f$ before sampling. Suppose that at the given prefix $s$
+we have $p(\cdot\mid s)\ll b(\cdot\mid s)$. Reweighting the next action gives
 \[
  \E_{a\sim b(\cdot\mid s)}[\rho(s,a)f(s,a)]
  =\sum_a p(a\mid s) f(s,a).
@@ -94,6 +94,6 @@ on our four replies. After seeing it, give that leaf probability
 $1/2$ in $p$ and each other leaf $1/6$. The observed ratio is
 always two, even though the mean ratio on fresh draws is one.
 Reusing a sample to choose $p$ and to evaluate it breaks the
-fixed-policy argument. Even for fixed $p$, the fork calculation
-leaves a question. What do we lose by keeping the old frequency
-of visits to $H$ when we estimate the gain in $J$?
+fixed-policy argument. Even with $p$ fixed, how does keeping
+the old frequency of visits to $H$ affect our estimate
+of the gain in $J$?

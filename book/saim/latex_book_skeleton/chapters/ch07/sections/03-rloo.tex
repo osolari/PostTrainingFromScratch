@@ -9,8 +9,8 @@ of the remaining replies score $a$. Its excess is $-6a/7$.
 
 \input{shared/figures/ch07/loo}
 
-RLOO \citep[Sec.~2.3]{rloo} uses the with-replacement
-estimator of \citet[App.~B]{koolbaseline}. For $G\ge2$,
+RLOO \citep[Sec.~2.3]{rloo} uses the estimator of
+\citet[App.~B]{koolbaseline}. Draw $G\ge2$ replies with replacement. For this group, define
 \begin{equation}\label{eq:group-loo}
  B_{-i}=\frac{\sum_{j\ne i}F_j}{G-1},\qquad
  A_i=F_i-B_{-i}=\frac{G}{G-1}(F_i-\bar F),\qquad
@@ -102,7 +102,7 @@ Reversing it gives $\E[s_i W_i]\E[W_j s_j^\top]$.
 \input{shared/figures/ch07/covariance}
 
 Each surviving pattern has $G(G-1)$ ordered choices. Since
-$\E V=0$, we get the exact matrix identity
+$\E V=0$, we obtain
 \begin{equation}\label{eq:group-cov}
  \boxed{\Cov(\widehat g_L)=
  \frac{\Cov(Ws)}G+
