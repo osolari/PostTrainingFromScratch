@@ -8,7 +8,9 @@
   const click = key => id(key).click();
   const radio = key => one('input[value="' + key + '"]').labels[0].click();
   const errors = [], observations = [];
-  const chapter = Number(document.baseURI.match(/ch(\d+)\//)[1]);
+  // Published labs share a directory. Their headers identify the chapter.
+  const chapter = Number((document.baseURI.match(/ch(\d+)\//) ||
+                          one('header')?.textContent.match(/Chapter (\d+)/))?.[1]);
   let checks = 0;
   window.addEventListener("error", event => errors.push(event.message));
   function check(ok, message) {

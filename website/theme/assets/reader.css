@@ -93,7 +93,7 @@ aside nav{position:sticky;top:88px;max-height:calc(100vh - 105px);overflow:auto;
 aside a{display:flex;align-items:baseline;gap:9px;padding:7px 9px;border-radius:5px}
 .toc-title{display:block;font:700 19px/1.3 CM,sans-serif;border-top:1px solid var(--line);padding-top:16px;margin:12px 0 6px;border-radius:0}
 .part{color:var(--sub)}
-.part b{min-width:30px;font-variant-numeric:tabular-nums}
+.part b{min-width:34px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .part[aria-current]{background:var(--hover);color:var(--accent);font-weight:600}
 article{min-width:0;padding-top:38px}
 article h1{font-size:clamp(32px,3.5vw,46px);margin:9px 0 12px}
@@ -105,7 +105,7 @@ article h1{font-size:clamp(32px,3.5vw,46px);margin:9px 0 12px}
 .paper{position:relative;background:#fff}
 .paper img{display:block;width:100%;height:auto}
 .paper a{display:block;position:absolute;border-radius:3px}
-.paper a:hover,.paper a:focus-visible{background:#6730bb24;outline:2px solid #6730bb75}
+.paper a:hover,.paper a:focus-visible{background:#6730bb24;outline:2px solid #6730bb}
 .under{margin:0;padding:0 18px;gap:10px 22px}
 .under:has(a),.under:has(button){padding-block:9px}
 .text,summary{padding:10px 18px}
@@ -118,8 +118,8 @@ article h1{font-size:clamp(32px,3.5vw,46px);margin:9px 0 12px}
 .program h2,.downloads h2,.catalog h2{font-size:26px}
 .program h2{margin:14px 0}
 .program p{font-size:16px}
-.code{position:relative;margin:16px 0 25px}
-.code pre{font:16px/1.5 Mono,monospace;color:#211738;background:#f6f4fa;border-radius:8px;overflow:auto;padding:42px 20px 18px;margin:0;tab-size:4;max-height:76vh}
+.code{position:relative;margin:16px 0 25px;padding-top:42px;background:#f6f4fa;border-radius:8px}
+.code pre{font:16px/1.5 Mono,monospace;color:#211738;overflow:auto;padding:0 20px 18px;margin:0;tab-size:4;max-height:calc(76vh - 42px)}
 code{font:inherit}
 .code pre:has(#cmd),.code pre:has(#quick){white-space:pre-wrap;overflow-wrap:anywhere}
 .code button{position:absolute;right:12px;top:8px;font-size:13px;color:#32127a;border:1px solid #c4bad7;border-radius:6px;padding:3px 10px;background:white}
@@ -129,14 +129,23 @@ code{font:inherit}
 .pager a:last-child{margin-left:auto;text-align:right}
 .intro{padding:54px 0 20px}
 .intro h1{margin-top:12px}
+.intro .inline{gap:8px}
+.intro .inline a[href^="#ch"]{min-width:36px;text-align:center;line-height:36px;border-radius:6px;background:var(--wash)}
+.intro .inline a[href^="#ch"]:hover{background:var(--hover)}
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 10px}
 input,select{min-height:43px;border:1px solid var(--glow);padding:10px 14px;border-radius:6px;max-width:100%;color:var(--text);background:var(--paper);font-size:16px}
 .filters input{flex:1 1 260px}
 .filters select{flex:1 1 180px}
+@media(forced-colors:none){
+  .filters select{appearance:none;padding-right:32px;background:
+    linear-gradient(45deg,transparent 50%,var(--sub) 50%) right 18px center/6px 6px no-repeat,
+    linear-gradient(135deg,var(--sub) 50%,transparent 50%) right 12px center/6px 6px no-repeat,var(--paper)}
+}
 .gallery,.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .plate,.lab{border-radius:10px;border:1px solid var(--line);overflow:hidden}
 .plate:target{outline:3px solid var(--accent)}
 .plate button{position:relative;display:block;width:100%;background:#fff}
+.plate button:focus-visible{outline-offset:-4px}
 .plate .icon{position:absolute;right:10px;bottom:10px;color:#341275;background:#fff}
 .plate img{width:100%;height:218px;object-fit:contain;padding:14px}
 .plate .line{border-top:1px solid var(--line);padding:16px 18px 6px;font-size:14px}
@@ -151,7 +160,7 @@ input,select{min-height:43px;border:1px solid var(--glow);padding:10px 14px;bord
 .catalog>div{margin-top:0;border-bottom:1px solid var(--line);padding:12px 0;gap:24px}
 .catalog>div a:first-child{display:flex;gap:12px;color:var(--text)}
 .catalog>div a:last-child{white-space:nowrap}
-.catalog b{font-size:17px;color:var(--accent);min-width:42px}
+.catalog b{font-size:17px;color:var(--accent);min-width:42px;white-space:nowrap}
 .downloads>h2{margin:34px 0 12px}
 .downloads .chapter{max-width:100%}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
@@ -161,19 +170,25 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--paper);c
 dialog::backdrop{background:#151029ad}
 body:has(dialog[open]){overflow:hidden}
 dialog button[data-close]{padding:8px}
+#search[open],#zoom[open]{display:flex;flex-direction:column}
+dialog .line,dialog input,dialog #count{flex:none}
 #search{width:680px;margin-top:8vh}
 #search h2{font-size:25px}
 #query{width:100%;margin:12px 0}
 #count{font-size:14px;color:var(--sub)}
-#matches{max-height:50vh;overflow:auto;margin-top:10px}
+#matches{min-height:0;max-height:50vh;overflow:auto;margin-top:10px}
 #matches a{display:block;padding:12px;border-top:1px solid var(--line);font-size:16px}
 #matches a:focus-visible{outline-offset:-3px}
 #matches b{font-size:13px;margin-right:12px}
 #matches small{display:block;margin-top:5px;color:var(--sub)}
 #zoom{width:95vw;height:94vh;max-height:94vh;padding:12px}
 #zoom .line{margin-bottom:12px}
-.viewer{height:calc(100% - 62px);background:#fff;overflow:auto}
-#full{display:block;margin:auto;max-height:100%;max-width:100%}
+.viewer{display:flex;flex:1;min-height:0;background:#fff;overflow:auto}
+#full{display:block;flex:none;margin:auto;max-height:100%;max-width:100%}
+@supports(height:100dvh){
+  #search{margin-top:8dvh;max-height:90dvh}
+  #zoom{height:94dvh;max-height:94dvh}
+}
 @media(max-width:1100px){
   .brand span,#find span,kbd{display:none}
   .hero{gap:4%;grid-template-columns:1fr 1fr}
@@ -221,8 +236,16 @@ dialog button[data-close]{padding:8px}
   .catalog>div{gap:8px;font-size:14px}.catalog>div a:first-child{gap:2px}
   footer .wrap{gap:12px}footer span{width:100%}
   .toolbar,.under{gap:12px;padding-inline:10px;font-size:13px}
-  .viewer{height:calc(100% - 92px)}#image-title{font-size:13px;max-height:66px;overflow:auto}
-
+  #zoom .line{flex-direction:column;align-items:stretch;gap:4px;margin-bottom:6px}
+  #zoom .tools{justify-content:space-between}
+  #image-title{font-size:14px;line-height:1.3}
+  .intro .inline a[href^="#ch"]{min-width:0;flex:0 0 calc((100% - 40px)/6)}
+  .intro .inline a:last-child:not([href^="#ch"]){margin-top:8px}
   .code pre{font-size:15px;padding-inline:12px}
+}
+@media(max-height:500px){
+  #search{padding:10px 14px;margin-top:3vh;max-height:94vh;max-height:94dvh}
+  #query{margin:4px 0}
+  #image-title{font-size:14px;line-height:1.3}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

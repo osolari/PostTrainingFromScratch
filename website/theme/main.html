@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if route %}{{ article.title|e }} · {% endif %}{{ config.site_name }}</title>
-<meta name="description" content="{{ config.site_description|e }}">
+<title>{% if route %}{{ page_title|e }} · {% endif %}{{ config.site_name }}</title>
+<meta name="description" content="{{ (description or config.site_description)|e }}">
 <meta name="author" content="{{ config.site_author }}">
 <link rel="icon" href="{{ root }}assets/mark.png">
 <link rel="stylesheet" href="{{ root }}assets/reader.css">
@@ -44,7 +44,7 @@
 {% elif article.pages %}{% include "paper.html" %}
 {% else %}{% include "library.html" %}{% endif %}
 </main>
-<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="{{ root }}references/index.html">References</a><a href="{{ root }}downloads/index.html">Downloads</a><a href="#main">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>© Omid Shams Solari · sAIm Labs</span><a href="{{ root }}references/index.html">References</a><a href="{{ root }}downloads/index.html">Downloads</a><a href="{{ config.repo_url }}">GitHub</a><a href="#main">Back to top ↑</a></div></footer>
 <dialog id="search" aria-labelledby="find-title"><div class="line"><h2 id="find-title">Search the book</h2><button data-close aria-label="Close search">{{ icon('close') }}</button></div>
 <input id="query" type="search" aria-label="Search term" placeholder="Try DPO, Figure 3.13 or Exercise 7.2" autocomplete="off">
 <p id="count" role="status"></p><div id="matches"></div></dialog>

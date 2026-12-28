@@ -1,5 +1,6 @@
 site_name: Post-Training from Scratch
 site_author: Omid Shams Solari
+repo_url: https://github.com/osolari/PostTrainingFromScratch
 site_description: Train a 288-parameter language model on three sentences. Follow the same experiment through a complete post-training pipeline.
 docs_dir: website/docs
 site_dir: output/site
@@ -12,4 +13,4 @@ plugins: []
 hooks:
   - website/reader.py
 strict: true
-site_url: https://solari.stat.berkeley.edu/PostTrainingFromScratch-reader/
+site_url: https://solari.stat.berkeley.edu/PostTrainingFromScratch/

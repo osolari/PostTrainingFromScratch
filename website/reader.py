@@ -30,6 +30,10 @@ SHORT = ["The first update", "Supervised fine-tuning", "Reward models",
          "Reinforcement learning", "PPO", "DPO", "RLOO and GRPO",
          "Verifiable rewards", "Search and process supervision", "AI feedback",
          "The training pipeline", "Evaluating improvement"]
+ACRONYMS = {
+    2: "SFT", 3: "RM BT", 4: "RL", 5: "PPO RLHF", 6: "DPO",
+    7: "RLOO GRPO", 8: "RLVR", 9: "PRM", 10: "RLAIF CAI",
+}
 GROUPS = [
     ("I", "From a language model to an assistant", 0, 2),
     ("II", "Learning from human preferences", 2, 5),
@@ -197,7 +201,8 @@ def assemble(config, files, doc):
         index.append([label, name, href, " ".join(words.split())])
 
     for a in paths.values():
-        search(a.get("label", "Library"), a["title"], a["url"])
+        aliases = ACRONYMS.get(a["chapter"], "") if "parts" in a else ""
+        search(a.get("label", "Library"), a["title"], a["url"], aliases)
     asset("downloads/" + NAME, FILE)
     asset("downloads/" + ZIP, OUT / "sources" / ZIP)
     asset("downloads/methods.pdf", OUT / "pdf/Post-Training-Methods.pdf")
@@ -300,6 +305,9 @@ def on_page_context(context, page, **kwargs):
     article = library["routes"].get(route)
     if article:
         context.update(article=article)
+        prefix = article.get("label", "") if article.get("chapter") or route == "illustrations" else ""
+        context["page_title"] = f"{prefix} · {article['title']}" if prefix else article["title"]
+        context["description"] = article.get("task") or article.get("intro") or context["page_title"]
         if "pages" in article:
             context["ch"] = library["chapters"][article["chapter"]-1] if article["chapter"] else None
             context.update(prev=library["pages"].get(article["start"]-1),

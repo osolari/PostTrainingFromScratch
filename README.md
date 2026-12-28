@@ -2,7 +2,7 @@
 
 *From Supervised Fine-Tuning to Reinforcement Learning and Self-Improving Language Models*
 
-[Read the book online](https://solari.stat.berkeley.edu/PostTrainingFromScratch-reader/) · [Build the MkDocs reader](website/README.md) · [Final proof](reports/C024/README.md)
+[Read the book online](https://solari.stat.berkeley.edu/PostTrainingFromScratch/) · [Build the MkDocs reader](website/README.md) · [Final proof](reports/C024/README.md) · [Browser review](reports/C025/README.md) · [Overleaf sync](docs/guides/overleaf_runbook.md)
 
 [Change the audience](book/saim/ch01/sky.html) · [Inspect a training mask](book/saim/ch02/masks.html) · [Choose a sampling budget](book/saim/ch03/selection.html) · [Follow an early decision](book/saim/ch04/control.html) · [Explore clipping](book/saim/ch05/clipping.html) · [Vary the missing comparison](book/saim/ch06/coverage.html) · [Change one reply in a group](book/saim/ch07/groups.html) · [Test a verifier](book/saim/ch08/verifier.html) · [Compare search rules](book/saim/ch09/search.html) · [Swap two replies](book/saim/ch10/judge.html) · [Distill a search](book/saim/ch11/pipeline.html) · [Test the evidence](book/saim/ch12/evidence.html)
 
@@ -119,10 +119,13 @@ Run `python3 book/saim/tools/run_chapter.py 12 --check` to replay the Chapter 11
 | `make companion` | Build and test a standalone `Chapters-1-12-Tiny-Lab.zip` under `output/sources/`. |
 | `make book` | Compile `output/pdf/Post-Training-from-Scratch.pdf`. |
 | `make overleaf` | Build `output/sources/Post-Training-from-Scratch-Overleaf.zip` and compile a fresh local extraction. |
+| `make overleaf-preview` | Compare the current book with its Overleaf mirror and preview a push. |
+| `make overleaf-sync` | Build, verify and publish reviewed manuscript files to the [registered Overleaf project](docs/guides/overleaf_runbook.md). |
 | `make map` | Compile the standalone one-page method map from its own editable source ZIP. |
 | `make survey-figure` | Create a separate survey source ZIP with revised Figure 1 and introductory discussion. |
 | `make reader` | Build the book, map, companion and verified MkDocs reader with its offline ZIP. Install the [website requirements](website/README.md) first. |
 | `make reader-site` | Rebuild the site from existing publication files. |
+| `make check-reader-live` | Open every published reader route and lab over HTTPS in macOS WebKit. |
 | `make check-reader-browser` | Test the generated reader in macOS WebKit at six viewport widths. |
 | `make verify` | Run the tests, build the book and map, and package both source projects, the lab and the revised survey. |
 

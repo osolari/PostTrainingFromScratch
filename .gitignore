@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 .env
 /.local.mk
+
+# Overleaf mirror clones (scripts/overleaf_sync.sh)
+.overleaf/

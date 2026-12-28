@@ -1,0 +1,6 @@
+# Preserve the preceding manuscript on Overleaf.
+/original-survey/
+# These are for local authors and the standalone methods map.
+/authoring/
+/post-training-methods.tex
+/build/

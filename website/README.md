@@ -1,6 +1,6 @@
 # Reading and rebuilding Post-Training from Scratch
 
-[Open the reader](https://solari.stat.berkeley.edu/PostTrainingFromScratch-reader/) · [First experiment](https://solari.stat.berkeley.edu/PostTrainingFromScratch-reader/ch01/1/) · [Exercises and solutions](https://solari.stat.berkeley.edu/PostTrainingFromScratch-reader/practice/)
+[Open the reader](https://solari.stat.berkeley.edu/PostTrainingFromScratch/) · [First experiment](https://solari.stat.berkeley.edu/PostTrainingFromScratch/ch01/1/) · [Exercises and solutions](https://solari.stat.berkeley.edu/PostTrainingFromScratch/practice/)
 
 The reader takes three ideas from *MoE from Scratch* — search across the book, enlarge figures in place and read a program with its recorded output. Start on the home page and switch from **Child only** to **Both readers**. The values come from the log probabilities saved by Program 1.6. Follow the link to the lab to change the learning rate.
 
@@ -8,7 +8,7 @@ Press **/** to search for a phrase or a label such as *Exercise 7.2*. Each secti
 
 ## Build
 
-Start at the root of the private repository. Install the book's TeX dependencies described in the [project guide](../README.md) and use a Python environment with the [reader packages](requirements.txt).
+Start at the root of the repository. Install the book's TeX dependencies described in the [project guide](../README.md) and use a Python environment with the [reader packages](requirements.txt).
 
 ```sh
 python3 -m venv .venv
@@ -32,6 +32,8 @@ The [theme](theme/) uses the supplied SAIM mark and Computer Modern Unicode font
 
 ## GitHub Pages
 
-The [private project](https://github.com/osolari/PostTrainingFromScratch) holds the manuscript, source archives, experiments, editorial notes and reader generator. The [public Pages repository](https://github.com/osolari/PostTrainingFromScratch-reader) has its own history. GitHub publishes the root of its `main` branch. The public downloads are the book PDF, one-page methods map and tested lab companion.
+[PostTrainingFromScratch](https://github.com/osolari/PostTrainingFromScratch) holds both the source and the published site. Work on `main`. GitHub Pages serves the root of the [gh-pages branch](https://github.com/osolari/PostTrainingFromScratch/tree/gh-pages). The public site includes the book PDF, the one-page methods map and the tested lab companion.
 
-For a new release, build the site and review the verification output. In a separate clean checkout of the public repository, replace the tracked site files with only the contents of `output/site/`, including `.nojekyll`. Inspect the staged changes, export the staged tree to an empty directory, then run `python website/verify.py DIRECTORY` from this project against the export. Push only that checked tree to the public repository. Keep the private project, source ZIPs, publication logs and review data out of that checkout. Confirm the Pages build has finished and compare the live downloads with the local copies.
+For a release, build and review the reader. Use a clean worktree of `gh-pages` from the same repository. Update that worktree with the contents of `output/site/`, including `.nojekyll`. Preserve its Git metadata. Inspect the changes and export the staged tree to an empty directory. Run `python website/verify.py DIRECTORY` from `main` against that export before pushing the reviewed commit to `origin gh-pages`.
+
+After GitHub Pages publishes the commit, run `make check-reader-live` on macOS. It verifies the sitemap, opens all 119 routes and exercises the 12 labs from the HTTPS site. Results and screenshots go to a timestamped directory in `build/browser/live/`. The [review report](../reports/C025/README.md) documents the coverage and fixes.

@@ -1,6 +1,6 @@
 # Book status
 
-**C024 · Final layout and [online edition](https://solari.stat.berkeley.edu/PostTrainingFromScratch-reader/)**
+**C025 · Browser review, Overleaf and [online edition](https://solari.stat.berkeley.edu/PostTrainingFromScratch/)**
 
 The reading edition contains 438 PDF pages in the supplied SAIM Technical Book v1.2 format. The introduction and twelve chapters assume familiarity with probability, statistical inference and linear algebra. The [visual review](reports/C024/README.md) and [current page inventory](reports/C024/pages.csv) track the revised layout. The [browser review and page guide](reports/C016/README.md) gives one reproducible check and the exercise and solution pages for each chapter. The [editorial report](reports/C015/README.md) traces the calculations and figures.
 
@@ -11,7 +11,7 @@ The reading edition contains 438 PDF pages in the supplied SAIM Technical Book v
 | Sources | 46 files mapped and 936 indexed locations in the supplied final survey | Rights and permissions review remains open |
 | Evidence | Reconstructed probabilities, optimizer comparisons, revision targets and paired evaluation | New tasks, human evaluation and measured production costs |
 
-The [final proof](reports/C024/README.md) preserves the pagination and all 1,149 internal links. The [MkDocs reader](website/README.md) publishes the reviewed pages, a gallery, exercise and solution links, the 72 programs with transcripts, and twelve labs. A separate public repository holds the generated reader and its three downloads. The manuscript and editorial history remain private.
+The [final proof](reports/C024/README.md) preserves the pagination and all 1,149 internal links. The [MkDocs reader](website/README.md) publishes the reviewed pages, a gallery, exercise and solution links, the 72 programs with transcripts, and twelve labs. The public [project](https://github.com/osolari/PostTrainingFromScratch) holds the source on `main` and the verified site on `gh-pages`. The [live review](reports/C025/README.md) covers 119 reading routes and 12 labs. The [Overleaf sync guide](docs/guides/overleaf_runbook.md) describes the separate manuscript mirror and how to update it.
 
 The [prose review](reports/C023/README.md) covers all 72 sections and the eleven transitions between chapters. The revised text follows the two readers from the first gradient step to the final transfer test. It distinguishes restarts from continued training, identifies the sampling rule behind each comparison and keeps all page numbers unchanged.
 

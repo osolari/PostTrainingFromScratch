@@ -4,6 +4,7 @@ LAB_ROOT ?= book/saim
 BROWSER_OUT ?= build/browser
 
 .PHONY: all chapter replay check check-labs check-browser book map survey-figure sources overleaf companion verify reader reader-site check-reader-browser
+.PHONY: check-reader-live overleaf-status overleaf-preview overleaf-sync
 all: book
 
 chapter:
@@ -44,6 +45,9 @@ book:
 	$(PYTHON) book/saim/tools/sync_listings.py
 	$(PYTHON) scripts/build_book.py
 
+check-reader-live:
+	$(PYTHON) tests/browser/live.py
+
 reader: book companion map
 	$(MAKE) reader-site
 
@@ -71,6 +75,19 @@ sources:
 
 overleaf: check
 	$(PYTHON) scripts/build_book.py --overleaf
+
+overleaf-status:
+	scripts/overleaf_sync.sh status saim
+	scripts/overleaf_sync.sh compare saim
+
+overleaf-preview: overleaf-status
+	scripts/overleaf_sync.sh push saim --dry-run
+
+# Only this explicit target publishes. Normal builds and tests stay local.
+overleaf-sync: overleaf
+	$(MAKE) overleaf-status
+	scripts/overleaf_sync.sh push saim -m "Sync reviewed Post-Training from Scratch manuscript"
+	$(MAKE) overleaf-status
 
 companion: check
 	$(PYTHON) scripts/pack_companion.py

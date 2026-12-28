@@ -129,7 +129,16 @@ def verify(site):
     locations = {e.text for e in fromstring(sitemap).iterfind(".//{*}loc")}
     check(locations == {base, *(base + route + "/" for route in routes)}, "sitemap locations")
 
-    pages = {path: Page(path, read(path)) for path in files if path.endswith(".html")}
+    pages = {}
+    titles = set()
+    for path in sorted(files):
+        if not path.endswith(".html"):
+            continue
+        html = read(path)
+        title = re.search(r"<title>([^<]+)</title>", html)
+        check(title and title[1] not in titles, f"missing or duplicate page title in {path}")
+        titles.add(title[1])
+        pages[path] = Page(path, html)
     links = {url for page in pages.values() for _, _, url, _ in page.links}
     for path in assets:
         if path.endswith((".css", ".js", ".txt")):
